@@ -1,6 +1,13 @@
-# {heading(Deploying Qdrant)[id=marketplace-qdrant-start]}
+# Deploying Qdrant {params[number=1;position=prefix;anchor=marketplace-qdrant-start]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Qdrant is a universal vector DBMS and API service for searching and analyzing data represented as high-dimensional vectors. Qdrant is suitable for applications related to artificial intelligence, machine learning, recommendation systems, natural language processing, and multimodal data.
 
@@ -18,11 +25,11 @@ By using Qdrant, you agree to the license agreements of [Marketplace](../../../.
 
 To deploy the Qdrant service in your project:
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Sign up]} and [go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Sign up](../../../../intro/onboarding/account/create-account#onboarding-create-account) and [go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 1. To have access to the VM with the deployed service and to the Qdrant web interface from the Internet:
 
-   1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Create]} a network with Internet access if it has not been created earlier.
-   1. In the {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=subnet settings]}, where the VM with the deployed service will be located, disable the **Private DNS** option.
+   1. [Create](../../../../networks/vnet/instructions/net#vnet-net-add) a network with Internet access if it has not been created earlier.
+   1. In the [subnet settings](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit), where the VM with the deployed service will be located, disable the **Private DNS** option.
 
 1. Go to the **App Store** section.
 1. On the **Qdrant** service card, click the **Learn more** button.
@@ -33,31 +40,31 @@ To deploy the Qdrant service in your project:
 
       - **How Qdrant will be hosted**: select the service hosting type.
 
-        - `external` — with an external IP address and a domain name provided by {var(cloud)}. Choose this hosting type to access the VM with the deployed Qdrant service from the Internet.
-        - `internal` — with access only within {var(cloud)}.
+        - `external` — with an external IP address and a domain name provided by VK Cloud. Choose this hosting type to access the VM with the deployed Qdrant service from the Internet.
+        - `internal` — with access only within VK Cloud.
 
-      - **Enable S3 backup**: enable the option to create daily backups of Qdrant data in the {var(cloud)} {linkto(../../../../storage/s3/concepts/about#s3-concepts-about)[text=object storage]}. The storage is created automatically. The last 7 copies are kept.
-      - **Enable monitoring**: enable the option to automatically send metrics of the virtual machine where Qdrant is deployed to the {linkto(../../../../monitoring-services/monitoring#monitoring)[text=Cloud Monitoring]} service. These metrics will be available in the **Monitoring** section of the management console.
+      - **Enable S3 backup**: enable the option to create daily backups of Qdrant data in the VK Cloud [object storage](../../../../storage/s3/concepts/about#s3-concepts-about). The storage is created automatically. The last 7 copies are kept.
+      - **Enable monitoring**: enable the option to automatically send metrics of the virtual machine where Qdrant is deployed to the [Cloud Monitoring](../../../../monitoring-services/monitoring#monitoring) service. These metrics will be available in the **Monitoring** section of the management console.
 
    1. Specify the parameters of the virtual machine where the service instance will be deployed:
 
       - **Network**: select the network where the VM with the deployed service will be located. If you selected the `external` hosting type, choose a network with Internet access and a subnet for which the **Private DNS** option is disabled.
-      - **Availability zone**: select the {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zone]} where the VM will be launched.
-      - **Type of virtual machine**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preinstalled VM configuration]}.
+      - **Availability zone**: select the [availability zone](../../../../start/concepts/architecture#architecture-az) where the VM will be launched.
+      - **Type of virtual machine**: select a [preinstalled VM configuration](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor).
 
    1. Specify the parameters of the system disk and the data disk.
 
       - **Disk size**: specify the required disk size of the VM in gigabytes.
-      - **Disk type**: select {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=one of the disk types]} — `HDD`, `SSD`, or `High-IOPS SSD`.
+      - **Disk type**: select [one of the disk types](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) — `HDD`, `SSD`, or `High-IOPS SSD`.
 
 1. Click the **Next step** button.
 1. Review the cost of the infrastructure for deploying the service and click the **Connect plan** button.
 
    The cloud infrastructure deployment will begin, and the service properties page will open. The process status will also be displayed in the **App Store** → **My services** section.
 
-   After a successful deployment, messages will be sent to the email address associated with your {var(cloud)} account:
+   After a successful deployment, messages will be sent to the email address associated with your VK Cloud account:
 
-   - a notification with a link to the service instance in the {var(cloud)} management console;
+   - a notification with a link to the service instance in the VK Cloud management console;
    - an email with a one-time link to the service access data.
 
 1. Follow the one-time link from the email and save the service access data:
@@ -66,9 +73,13 @@ To deploy the Qdrant service in your project:
    - `api_key` — key for connecting to the Qdrant API;
    - `keypair` — private key for connecting via SSH to the virtual machine where the service is deployed.
 
-   {note:info}
-   If the access data is lost, {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=generate]} new ones.
-   {/note}
+   <info>
+
+   
+   If the access data is lost, [generate](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) new ones.
+   
+
+   </info>
 
 1. Go to the Qdrant service web interface:
 

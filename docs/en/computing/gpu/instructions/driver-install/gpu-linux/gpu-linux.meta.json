@@ -1,14 +1,8 @@
 {
-  "title": "Installing the Linux GPU driver",
-  "sectionTitle": "Installing the Linux GPU driver",
-  "shortDescription": "How to install the GPU driver on Linux OS correctly",
-  "metaDescription": "Step-by-step instructions for installing the GPU driver on Linux OS on VK Cloud virtual machines with GPU.",
-  "icon": "",
-  "weight": 0,
-  "uuid": "79c00b28-c6e6-4487-b3e8-a5fef2c40a82",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Installing the Linux GPU driver",
+    "sectionTitle": "Installing the Linux GPU driver",
+    "shortDescription": "How to install the GPU driver on Linux OS correctly",
+    "metaDescription": "Step-by-step instructions for installing the GPU driver on Linux OS on VK Cloud virtual machines with GPU.",
+    "icon": "",
+    "weight": 0
 }

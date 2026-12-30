@@ -1,25 +1,10 @@
 {
-  "title": "«Cloud Servers» сервисіне арналған пайдаланушылық келісім",
-  "shortDescription": "",
-  "metaDescription": "Осы құжат «Цифровое облако» ЖШҚ-ның (бұдан әрі – «Компания») Сізбен пайдаланушылық келісім (бұдан әрі – «Келісім») жасасуға арналған ресми ұсынысы болып табылады",
-  "sectionTitle": "«Cloud Servers» сервисіне арналған пайдаланушылық келісім",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 10,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "e7f1a7d4-6342-4e51-8965-3e198fcad14a"
+    "title": "«Cloud Servers» сервисіне арналған пайдаланушылық келісім",
+    "shortDescription": "",
+    "metaDescription": "Осы құжат «Цифровое облако» ЖШҚ-ның (бұдан әрі – «Компания») Сізбен пайдаланушылық келісім (бұдан әрі – «Келісім») жасасуға арналған ресми ұсынысы болып табылады",
+    "sectionTitle": "«Cloud Servers» сервисіне арналған пайдаланушылық келісім",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 10
 }

@@ -1,1 +1,1 @@
-# {heading(Хранилище данных)[id=iaas-data-storage]}
+# Хранилище данных {params[number=1;position=prefix;anchor=iaas-data-storage]}

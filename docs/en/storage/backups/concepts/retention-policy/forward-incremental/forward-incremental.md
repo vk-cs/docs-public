@@ -1,10 +1,12 @@
 The Forward Incremental Backup allows you to set the maximum number of full backups to keep. If the number of backups exceeds the maximum, VK Cloud will automatically delete the oldest of them.
 
-{note:info}
+<info>
+
+
 
 Backups can be created successfully or with an error. Backups created with an error are not charged and cannot be used for recovery.
 
-{/note}
+</info>
 
 Backups are deleted according to the following algorithm:
 
@@ -14,7 +16,9 @@ Backups are deleted according to the following algorithm:
 
 The deletion process starts after each backup and one hour after you change the backup plan settings.
 
-{cut(Example of the algorithm operation)}
+<details>
+<summary>Example of the algorithm operation</summary>
+
 
 The parameter **Max. number of full backups** is set to: `2`.
 
@@ -45,11 +49,12 @@ Backups that will remain:
 - **Copy 4**, created with an error
 - **Copy 5**, created with an error
 - **Copy 6**, created successfully
+</details>
 
-{/cut}
+<err>
 
-{note:err}
+
 
 Deleting a full backup will also delete all incremental backups based on it.
 
-{/note}
+</err>

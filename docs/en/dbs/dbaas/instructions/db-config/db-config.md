@@ -2,9 +2,13 @@ The Cloud Databases service allows you to configure DB instance parameters, lett
 
 To add, change, or delete parameters:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go](https://msk.cloud.vk.com/app/) to the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required DB instance is located.
@@ -31,6 +35,5 @@ To add, change, or delete parameters:
      1. Click the ![Trash can](./assets/trash-icon.svg "inline") icon in the parameter row.
      1. Click **Save**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

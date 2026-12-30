@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is an official offer of LLC "VK" (hereinafter — the "Company") to conclude a user agreement (hereinafter — the "Agreement") with You (hereinafter — the "Customer") on the provision of services granting access to the "Cold Data Cloud" Service within the "VK Cloud" Platform (hereinafter — the "Platform"), on the terms set forth in this Agreement, which is available on the Internet at: [https://cloud.vk.ru/docs/ru/start/legal/archive/vk/policy-icebox](/en/start/legal/archive/vk/policy-icebox).
 

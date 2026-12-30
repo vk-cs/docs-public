@@ -1,9 +1,16 @@
-# {heading(Viewing deals)[id=pp-deals]}
+# Viewing deals {params[number=1;position=prefix;anchor=pp-deals]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 1. Go to the [VK Tech partner management console](https://partners.tech.vk.ru).
-1. On the main page, click the **Partner Cabinet** button in the {var(cloud)} card.
+1. On the main page, click the **Partner Cabinet** button in the VK Cloud card.
 1. Go to the **Deal Registration** section.
 1. Go to the **Confirmed Registrations** tab. A list of deals will open.
 1. (Optional) Configure the list:

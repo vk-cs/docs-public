@@ -5,29 +5,41 @@ Terraform манифесі Marketplace-те image-based қолданбаның �
 - [Фикрленген IP-мекенжайды тағайындау](#tf_manifest_ip);
 - [Сервистің инстансына кіру құпиясөздерін генерациялау](#tf_manifest_password).
 
-## {heading(Инстанс ВМ құру)[id=tf_manifest_image]}
+## Инстанс ВМ құру {params[anchor=tf_manifest_image]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервистің жүктеме образынан ВМ құру мына компоненттерді қамтиды:
 
 1. `vkcs_networking_subnet` деректер көзінен ВМ-нің виртуалды желісінің деректерін алу.
 
-   {cut(Виртуалды желі деректерін алу мысалы)}
+   <details>
+   <summary>Виртуалды желі деректерін алу мысалы</summary>
+
    ```hcl
    data "vkcs_networking_subnet" subnet {
      # Поджеліфтің идентификаторы
      id = var.ds-subnet
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. (Қосымша) Келесі ресурстар арқылы қауіпсіздік тобын құру:
 
    - `vkcs_networking_secgroup` — қауіпсіздік тобы.
    - `vkcs_networking_secgroup_rule` — қауіпсіздік тобына кіру ережелері.
 
-   {cut(Қауіпсіздік тобын құру мысалы)}
+   <details>
+   <summary>Қауіпсіздік тобын құру мысалы</summary>
+
    ```hcl
    resource "vkcs_networking_secgroup" "secgroup" {
      name = "security_group"
@@ -49,7 +61,8 @@ Terraform манифесі Marketplace-те image-based қолданбаның �
      description = "secgroup_rule"
    }
     ```
-   {/cut}
+   
+   </details>
 
 1. `vkcs_blockstorage_volume` ресурсы арқылы root-дискті құру.
 
@@ -62,7 +75,9 @@ Terraform манифесі Marketplace-те image-based қолданбаның �
       metadata = { "sid" : "xaas", "product" : "<ИМЯ_СЕРВИСА>" }
       ```
 
-   {cut(Root-дискті құру мысалы)}
+   <details>
+   <summary>Root-дискті құру мысалы</summary>
+
    ```hcl
    resource "vkcs_blockstorage_volume" "boot" {
      name              = "root"
@@ -75,17 +90,24 @@ Terraform манифесі Marketplace-те image-based қолданбаның �
      availability_zone = "ME1"
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. `vkcs_blockstorage_volume` ресурсы арқылы сервис деректерін сақтауға арналған жеке томды құру. Ресурста дисктің метадеректері root-дисктегідей көрсетіледі.
 
-   {note:info}
+   <info>
+
+   
 
    Сервисті қайта орнатқанда деректерді жоғалтпау үшін деректерді сақтауға арналған жеке том қажет.
 
-   {/note}
+   
 
-   {cut(Жеке диск томын құру мысалы)}
+   </info>
+
+   <details>
+   <summary>Жеке диск томын құру мысалы</summary>
+
    ```hcl
    resource "vkcs_blockstorage_volume" "data" {
      name = "volume"
@@ -99,22 +121,28 @@ Terraform манифесі Marketplace-те image-based қолданбаның �
      volume_type = "ceph-ssd"
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. `ivkcs_ssh_keypair` ресурсы арқылы ВМ-нің кілттік жұбын құру.
 
-   {cut(Кілттік жұпты құру мысалы)}
+   <details>
+   <summary>Кілттік жұпты құру мысалы</summary>
+
    ```hcl
    resource "ivkcs_ssh_keypair" "keypair" {}
    ```
-   {/cut}
+   
+   </details>
 
 1. Сервистің жүктеме образынан ВМ құру және келесі ресурстар арқылы агентті орнату:
 
    - `vkcs_compute_instance`. Ресурста ВМ-нің метадеректері root-дисктегідей көрсетіледі. Бұл сервис инстансының ВМ-і жеке кабинеттің **Виртуалды машиналар** бетінде Marketplace виртуалды машиналарына арналған жеке блокта көрсетілуі үшін қажет.
    - `ivkcs_user_data`.
 
-    {cut(Сервистің жүктеме образынан ВМ құру мысалы)}
+    <details>
+    <summary>Сервистің жүктеме образынан ВМ құру мысалы</summary>
+
     ```hcl
     # Сервисті орналастыру идентификаторы
     variable "instance_uuid" {
@@ -170,13 +198,16 @@ Terraform манифесі Marketplace-те image-based қолданбаның �
       }
     }
     ```
-    {/cut}
+    
+    </details>
 
     Сервисті жариялағанға дейін `vkcs_compute_instance` ресурсындағы сервис образының ID-сы публиалық ID-ға ауыстырылуы керек. Толығырақ — [сервис образын жариялау](../../../instructions/manage-ib-apps/ib-add#publish_service_image) туралы бөлімде.
 
 1. `vkcs_compute_volume_attach` ресурсы арқылы жеке деректер томын ВМ-ге қосу.
 
-   {cut(Диск томын ВМ-ге қосу мысалы)}
+   <details>
+   <summary>Диск томын ВМ-ге қосу мысалы</summary>
+
    ```hcl
    resource "vkcs_compute_volume_attach" "attached" {
      # Жасалған ВМ-нің идентификаторы
@@ -190,17 +221,20 @@ Terraform манифесі Marketplace-те image-based қолданбаның �
      ]
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. ВМ деректерін (мысалы, жеке SSH-кілтін) [шығыс параметрлерінде](../tfmanifest_output) беру.
 
-{note:info}
+<info>
+
+
 
 ВМ баптаулары нақты сервиске байланысты әр түрлі болуы мүмкін.
 
-{/note}
+</info>
 
-## {heading(SDN түрін алу және оны Terraform ресурстарында қолдану)[id=tf_manifest_image_sdn]}
+## SDN түрін алу және оны Terraform ресурстарында қолдану {params[anchor=tf_manifest_image_sdn]}
 
 SDN түрі `vkcs_networking_subnet` ресурсының `sdn` параметрінде орнатылады. Параметр мына мәндердің бірін қабылдауы мүмкін:
 
@@ -245,13 +279,15 @@ resource "vkcs_networking_floatingip" "base_fip" {
 }
 ```
 
-{note:err}
+<err>
+
+
 
 `pool` параметрінде `vkcs_networking_subnet` деректер көзін қолданудың орнына нақты мән көрсетсе, басқа SDN түрі бар жобаларда сервис инстансын орналастыру кезінде қате шығады.
 
-{/note}
+</err>
 
-## {heading(Фикрленген IP-мекенжайды тағайындау)[id=tf_manifest_ip]}
+## Фикрленген IP-мекенжайды тағайындау {params[anchor=tf_manifest_ip]}
 
 Инстанс ВМ-нің IP-мекенжайын фиксациялау қажет, себебі сервисті қайта орнатқанда ол өзгермеуі керек. Фикрленген IP-мекенжайды тағайындау мына компоненттерді қамтиды:
 
@@ -289,7 +325,7 @@ resource "vkcs_networking_floatingip" "base_fip" {
     }
     ```
 
-## {heading(Сервистің инстансына кіру құпиясөздерін генерациялау)[id=tf_manifest_password]}
+## Сервистің инстансына кіру құпиясөздерін генерациялау {params[anchor=tf_manifest_password]}
 
 Сервистің инстансына кіру құпиясөздері `random_password` ресурсы арқылы генерацияланады.
 

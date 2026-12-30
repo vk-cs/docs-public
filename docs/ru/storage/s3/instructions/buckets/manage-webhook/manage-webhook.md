@@ -1,30 +1,29 @@
-# {heading(Управление вебхуками)[id=s3-instructions-manage-webhook]}
+# Управление вебхуками {params[number=1;position=prefix;anchor=s3-instructions-manage-webhook]}
 
-{var(s3)} позволяет настроить уведомления о добавлении или удалении объекта из бакета.
+VK Object Storage позволяет настроить уведомления о добавлении или удалении объекта из бакета.
 
-{note:info}
+<info>
+
+
 Обычно уведомления доставляются за секунды, но иногда это может занять минуту или больше.
-{/note}
 
-## {heading(Добавление вебхука)[id=s3-instructions-manage-webhook-add]}
+</info>
 
-{tabs}
+## Добавление вебхука {params[number=1.1;position=prefix;anchor=s3-instructions-manage-webhook-add]}
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
 
-{/ifdef}
-
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Перейдите в настройки бакета одним из способов:
 
@@ -50,31 +49,26 @@
 
 1. Нажмите кнопку **Добавить hook**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+Вы можете подробно изучить механизм обмена вебхуками в VK Object Storage на [примере создания event-driven приложения](https://habr.com/ru/companies/vk/articles/510110).
 
-Вы можете подробно изучить механизм обмена вебхуками в {var(s3)} на [примере создания event-driven приложения](https://habr.com/ru/companies/vk/articles/510110).
+## Редактирование вебхука {params[number=1.2;position=prefix;anchor=s3-instructions-manage-webhook-edit]}
 
-## {heading(Редактирование вебхука)[id=s3-instructions-manage-webhook-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
-
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Перейдите в настройки бакета одним из способов:
 
@@ -83,34 +77,29 @@
 
 1. Перейдите на вкладку **Webhooks**.
 1. Нажмите ![ ](../../../assets/more-icon.svg "inline") для нужного вебхука и выберите пункт ![pencil-icon](../../../assets/pencil-icon.svg "inline") **Редактировать hook**.
-1. Отредактируйте {linkto(#s3-instructions-manage-webhook-add)[text=параметры]} вебхука.
+1. Отредактируйте [параметры](#s3-instructions-manage-webhook-add) вебхука.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление вебхука {params[number=1.3;position=prefix;anchor=s3-instructions-manage-webhook-delete]}
 
-## {heading(Удаление вебхука)[id=s3-instructions-manage-webhook-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
 Это групповая операция: при необходимости можно удалить несколько вебхуков, выбрав их с помощью флажков.
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
-
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Перейдите в настройки бакета одним из способов:
 
@@ -125,6 +114,5 @@
 
 1. Подтвердите удаление.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

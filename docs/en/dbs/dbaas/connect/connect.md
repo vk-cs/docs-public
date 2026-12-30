@@ -1,20 +1,31 @@
-# {heading(Connecting to databases)[id=dbaas-connect]}
+# Connecting to databases {params[number=1;position=prefix;anchor=dbaas-connect]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 You can connect to the database of instances deployed in VK Cloud using the SDK.
 
-{ifndef(private-pg, private-pg-pdf)}
-## {heading(PostgreSQL)[id=dbaas-connect-postgresql]}
-{/ifndef}
+## PostgreSQL {params[number=1.1;position=prefix;anchor=dbaas-connect-postgresql]}
 
-{ifdef(private-pg, private-pg-pdf)}
-## {heading(PostgreSQL, Postgres Pro Standard, Postgres Pro Enterprise)[id=dbaas-connect-postgresql]}
-{/ifdef}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+<tab>ODBC</tab>
+</tablist>
+<tabpanel>
 
-{tab(PHP)}
+
 
 1. Make sure that [PHP](https://www.php.net/manual/en/install.php) and [composer](https://getcomposer.org/doc/) are installed.
 1. [Install](https://www.php.net/manual/en/book.pgsql.php) `php-pgsql` library.
@@ -33,9 +44,10 @@ You can connect to the database of instances deployed in VK Cloud using the SDK.
 
 Read more about connecting to PostgreSQL in PHP in [documentation](https://www.php.net/manual/en/book.pgsql.php).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Make sure Python [is installed](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Install](https://www.psycopg.org/docs/install.html#quick-install) `psycopg` module.
@@ -54,9 +66,10 @@ Read more about connecting to PostgreSQL in PHP in [documentation](https://www.p
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Make sure Ruby [is installed](https://www.ruby-lang.org/en/documentation/installation/).
 1. [Install](https://www.rubydoc.info/gems/pg#how-to-install) `pg` library.
@@ -75,9 +88,10 @@ Read more about connecting to PostgreSQL in PHP in [documentation](https://www.p
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. Make sure that [Oracle Java](http://www.java.com/en/download/manual.jsp) or [OpenJDK](http://openjdk.java.net) are installed.
 1. [Install](http://jdbc.postgresql.org/download.html) JDBC driver for PostgreSQL.
@@ -96,9 +110,10 @@ Read more about connecting to PostgreSQL in PHP in [documentation](https://www.p
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. Make sure that the Node.js [installed](https://nodejs.org/en/download).
 1. [Install](https://node-postgres.com/) `node-postgres` modules.
@@ -116,9 +131,10 @@ Read more about connecting to PostgreSQL in PHP in [documentation](https://www.p
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ODBC)}
+
 
 1. [Install](https://www.postgresql.org/ftp/odbc/versions/) ODBC driver.
 1. Connect to the database:
@@ -134,31 +150,23 @@ Read more about connecting to PostgreSQL in PHP in [documentation](https://www.p
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{ifndef(public)}
-{tab(Shell)}
+## MySQL {params[number=1.2;position=prefix;anchor=dbaas-connect-mysql]}
 
-```shell
-psql -h <IP-ADDRESS> -p 5432 -d <DATABASE> -U <USERNAME> -W
-```
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+<tab>ODBC</tab>
+</tablist>
+<tabpanel>
 
-Here:
 
-- `<IP-ADDRESS>` — internal IP address;
-- `<DATABASE>` — database name;
-- `<USERNAME>` — DB user name.
-
-{/tab}
-{/ifndef}
-
-{/tabs}
-
-## {heading(MySQL)[id=dbaas-connect-mysql]}
-
-{tabs}
-
-{tab(PHP)}
 
 1. Make sure that [PHP](https://www.php.net/manual/en/install.php) and [composer](https://getcomposer.org/doc/) are installed.
 1. [Install](https://www.php.net/manual/en/book.mysql.php) `php-mysql` library.
@@ -180,9 +188,10 @@ Here:
 
 Read more about connecting to MySQL in PHP in [documentation](https://www.php.net/manual/en/set.mysqlinfo.php).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Make sure Python [is installed](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Install](https://dev.mysql.com/doc/connector-python/en/) `mysql.connector` module.
@@ -202,9 +211,10 @@ Read more about connecting to MySQL in PHP in [documentation](https://www.php.ne
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Make sure Ruby [is installed](https://www.ruby-lang.org/en/documentation/installation/).
 1. [Install](https://rubygems.org/gems/mysql2/versions/0.5.2) `mysql2` module.
@@ -224,9 +234,10 @@ Read more about connecting to MySQL in PHP in [documentation](https://www.php.ne
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. Install [Oracle Java](http://www.java.com/en/download/manual.jsp) or [OpenJDK](http://openjdk.java.net).
 1. [Install](http://dev.mysql.com/downloads/connector/j/) JDBC driver for MySQL.
@@ -246,9 +257,10 @@ Read more about connecting to MySQL in PHP in [documentation](https://www.php.ne
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. Install [Node.js](https://nodejs.org/en/download).
 1. [Install](https://github.com/mysqljs/mysql) `mysql` module.
@@ -273,9 +285,10 @@ Read more about connecting to MySQL in PHP in [documentation](https://www.php.ne
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ODBC)}
+
 
 1. [Install](https://dev.mysql.com/downloads/connector/odbc/) ODBC driver.
 1. Connect to the database:
@@ -292,21 +305,30 @@ Read more about connecting to MySQL in PHP in [documentation](https://www.php.ne
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Tarantool {params[number=1.3;position=prefix;anchor=dbaas-connect-tarantool]}
 
-## {heading(Tarantool)[id=dbaas-connect-tarantool]}
+<info>
 
-{note:info}
+
 
 You can connect to the Tarantool database as a guest user.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Java</tab>
+<tab>Shell</tab>
+<tab>Go</tab>
+</tablist>
+<tabpanel>
 
-{tab(PHP)}
+
 
 1. Make sure that [PHP](https://www.php.net/manual/en/install.php) and [composer](https://getcomposer.org/doc/) are installed.
 1. [Install](https://github.com/tarantool-php/client#installation) `tarantool/client` library.
@@ -327,9 +349,10 @@ You can connect to the Tarantool database as a guest user.
 
 Read more about connecting to Tarantool in PHP in [documentation](https://www.tarantool.io/en/doc/latest/how-to/getting_started_php/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. [Install](https://wiki.python.org/moin/BeginnersGuide/Download) Python.
 1. [Install](https://github.com/tarantool/tarantool-python#download-and-install) `tarantool` module.
@@ -350,9 +373,10 @@ Read more about connecting to Tarantool in PHP in [documentation](https://www.ta
 
 Read more about connecting to Tarantool in Python in [documentation](https://www.tarantool.io/en/doc/latest/how-to/getting_started_python/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Java)}
+
 
 1. Install [Oracle Java](http://www.java.com/en/download/manual.jsp) or [OpenJDK](http://openjdk.java.net).
 1. [Install](https://github.com/tarantool/cartridge-java/) Java connector `cartridge-java`.
@@ -371,9 +395,10 @@ Read more about connecting to Tarantool in Python in [documentation](https://www
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Shell)}
+
 
 1. [Install](https://www.tarantool.io/en/download/os-installation/) Tarantool.
 1. Connect to the database:
@@ -388,9 +413,10 @@ Read more about connecting to Tarantool in Python in [documentation](https://www
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Go)}
+
 
 1. Make sure that Go [is installed](https://go.dev/doc/install).
 1. [Install](https://github.com/tarantool/go-tarantool#installation) `go-tarantool` library.
@@ -416,15 +442,23 @@ Read more about connecting to Tarantool in Python in [documentation](https://www
 
 Read more about connecting to Tarantool in Go in [documentation](https://www.tarantool.io/en/doc/latest/how-to/getting_started_go/).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## ClickHouse {params[number=1.4;position=prefix;anchor=dbaas-connect-clickhouse]}
 
-## {heading(ClickHouse)[id=dbaas-connect-clickhouse]}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+<tab>ODBC</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(PHP)}
 
 1. Make sure that [PHP](https://www.php.net/manual/en/install.php) and [composer](https://getcomposer.org/doc/) are installed.
 1. [Install](https://www.php.net/manual/en/book.curl.php) `php-curl`.
@@ -452,9 +486,10 @@ Read more about connecting to Tarantool in Go in [documentation](https://www.tar
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Make sure Python [is installed](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Install](https://clickhouse-driver.readthedocs.io/en/latest/api.html) `clickhouse-driver` driver.
@@ -473,9 +508,10 @@ Read more about connecting to Tarantool in Go in [documentation](https://www.tar
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Make sure Ruby [is installed](https://www.ruby-lang.org/en/documentation/installation/).
 1. [Install](https://github.com/shlima/click_house) `ClickHouse` driver.
@@ -494,9 +530,10 @@ Read more about connecting to Tarantool in Go in [documentation](https://www.tar
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. Make sure that [Oracle Java](http://www.java.com/en/download/manual.jsp) or [OpenJDK](http://openjdk.java.net) are installed.
 1. [Install](https://github.com/ClickHouse/clickhouse-java) JDBC driver for ClickHouse.
@@ -518,9 +555,10 @@ Read more about connecting to Tarantool in Go in [documentation](https://www.tar
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. [Install](https://nodejs.org/en/download) Node.js.
 1. [Install](https://clickhouse.com/docs/en/integrations/language-clients/nodejs) `ClickHouse JS` module.
@@ -548,9 +586,10 @@ Read more about connecting to Tarantool in Go in [documentation](https://www.tar
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ODBC)}
+
 
 1. [Install](https://github.com/ClickHouse/clickhouse-odbc) ODBC driver for ClickHouse.
 1. Connect to the database:
@@ -567,31 +606,21 @@ Read more about connecting to Tarantool in Go in [documentation](https://www.tar
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{ifndef(public)}
-{tab(Shell)}
+## MongoDB {params[number=1.5;position=prefix;anchor=dbaas-connect-mongodb]}
 
-```shell
-clickhouse-client --host <IP-ADDRESS> --database <DATABASE> --port 9000 --user <USERNAME> --ask-password
-```
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+</tablist>
+<tabpanel>
 
-Here:
 
-- `<IP-ADDRESS>` — internal IP address;
-- `<DATABASE>` — database name;
-- `<USERNAME>` — DB user name.
-
-{/tab}
-{/ifndef}
-
-{/tabs}
-
-## {heading(MongoDB)[id=dbaas-connect-mongodb]}
-
-{tabs}
-
-{tab(PHP)}
 
 1. Make sure that [PHP](https://www.php.net/manual/en/install.php) and [composer](https://getcomposer.org/doc/) are installed.
 1. [Install](https://www.php.net/manual/en/mongodb.tutorial.library.php) PHP library for MongoDB.
@@ -608,9 +637,10 @@ Here:
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Make sure Python [is installed](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Install](https://www.mongodb.com/docs/drivers/pymongo/) `PyMongo` driver.
@@ -630,9 +660,10 @@ Here:
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. Make sure that [Oracle Java](http://www.java.com/en/download/manual.jsp) or [OpenJDK](http://openjdk.java.net) are installed.
 1. [Install](https://www.mongodb.com/docs/atlas/data-federation/query/sql/drivers/jdbc/connect/) JDBC driver for MongoDB.
@@ -653,9 +684,10 @@ Here:
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. [Install](https://nodejs.org/en/download) Node.js.
 1. [Install](https://www.mongodb.com/docs/drivers/node/current/) driver for MongoDB.
@@ -679,15 +711,22 @@ Here:
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Redis {params[number=1.6;position=prefix;anchor=dbaas-connect-redis]}
 
-## {heading(Redis)[id=dbaas-connect-redis]}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>Java</tab>
+<tab>Node.js</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(PHP)}
 
 1. Make sure that [PHP](https://www.php.net/manual/en/install.php) and [composer](https://getcomposer.org/doc/) are installed.
 1. [Install](https://github.com/predis/predis) `predis`.
@@ -708,9 +747,10 @@ Here:
    - `<USERNAME>` — DB user name;
    - `<PASSWORD>` — DB user password.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Make sure Python [is installed](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Install](https://github.com/redis/redis-py) `redis-py` client.
@@ -731,9 +771,10 @@ Here:
 
 Read more about connecting to Redis in Python in [documentation](https://redis.io/docs/clients/python/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Make sure Ruby [is installed](https://www.ruby-lang.org/en/documentation/installation/).
 1. [Install](https://www.rubydoc.info/gems/redis) `redis-rb` driver.
@@ -750,9 +791,10 @@ Read more about connecting to Redis in Python in [documentation](https://redis.i
    - `<IP-ADDRESS>` — external IP address of the DB instance;
    - `<PORT>` — connection port, standard — `6379`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Java)}
+
 
 1. Make sure that [Oracle Java](http://www.java.com/en/download/manual.jsp) or [OpenJDK](http://openjdk.java.net) are installed.
 1. [Install](https://github.com/redis/jedis) `Jedis` client.
@@ -766,9 +808,10 @@ Read more about connecting to Redis in Python in [documentation](https://redis.i
 
    Here `<IP-ADDRESS>` — external IP address of the DB instance.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. Make sure that the Node.js [installed](https://nodejs.org/en/download).
 1. [Install](https://github.com/redis/node-redis) `node-redis` client.
@@ -787,18 +830,5 @@ Read more about connecting to Redis in Python in [documentation](https://redis.i
 
 Learn more about connecting to Redis in Node.js read in [documentation](https://redis.io/docs/clients/nodejs/).
 
-{/tab}
-
-{ifndef(public)}
-{tab(Shell)}
-
-```shell
-redis-cli -h <IP-ADDRESS> -p 6379
-```
-
-Here `<IP-ADDRESS>` — internal IP address.
-
-{/tab}
-{/ifndef}
-
-{/tabs}
+</tabpanel>
+</tabs>

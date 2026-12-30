@@ -2,15 +2,17 @@ You can create a Kubernetes cluster not only with Terraform but also [via the VK
 
 Ready-to-use examples of configuration files to create different clusters are listed in the [Terraform](/en/tools-for-using-services/terraform/how-to-guides/k8s/create) section.
 
-{note:warn}
+<warn>
 
-When installing the cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types). When you select [add-on](/en/kubernetes/k8s/concepts/addons-and-settings/addons) NGINX Ingress Controller, VK Cloud also creates a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) for it.
+
+
+When installing the cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types).
 
 Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 
-{/note}
+</warn>
 
-## {heading(Before creating cluster)[id=k8s-create-terraform-prepare]}
+## Before creating cluster {params[anchor=k8s-create-terraform-prepare]}
 
 1. Check out the available resources and [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits) for the [region](/en/tools-for-using-services/account/concepts/regions) in which you plan to create the cluster. Different quotas may be configured for different regions.
 
@@ -24,13 +26,17 @@ Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 
 1. Create a Terraform configuration file.
 
-   {note:info}
+   <info>
+
+   
 
    The following steps list only the basic Terraform resource parameters you need to specify in this file. For a complete list of parameters, see [Terraform provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs) for [Kubernetes cluster](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_cluster.md).
 
-   {/note}
+   
 
-## {heading({counter(terraform)}. Prepare the necessary data sources)[id=k8s-create-terraform-prepare-data-sources]}
+   </info>
+
+## 1. Prepare the necessary data sources {params[anchor=k8s-create-terraform-prepare-data-sources]}
 
 1. Determine what type of virtual machine to use for the cluster master nodes:
 
@@ -94,7 +100,7 @@ Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 
       As a version, specify the version number obtained earlier.
 
-## {heading({counter(terraform)}. Describe the cluster configuration)[id=k8s-create-terraform-describe-conf]}
+## 2. Describe the cluster configuration {params[anchor=k8s-create-terraform-describe-conf]}
 
 Add the cluster resource to the configuration file:
 
@@ -126,18 +132,28 @@ Here:
 - `labels.cluster_node_volume_type` — the volume type for the [storage](/en/kubernetes/k8s/concepts/storage#storage_types) of master nodes. The selected volume type affects the cluster performance. Available values: `ceph-ssd` (default) and `high-iops`.
 - `availability_zone` — cluster availability zone. Use this parameter if the cluster type is standard. For the `Moscow` region, specify one of three availability zones: `GZ1`, `ME1`, or `PA2`.
 
-   {note:info}
+   <info>
+
+   
 
    You can only select the `PA2` availability zone for the projects that use the [Sprut SDN](/en/networks/vnet/concepts/architecture#sdns_used).
 
-   {/note}
+   
+
+   </info>
 
 - `availability_zones` — cluster availability zones. Use this parameter if the cluster type is regional. For the `Moscow` region, specify three availability zones: `["GZ1", "ME1", "PA2"]`. If the cluster is regional and the `availability_zones` parameter is not specified, availability zones are set up automatically.
 - `network_id` and `subnet_id` are the network and subnet identifiers, respectively. They can be specified in different ways:
 
-  {tabs}
-
-  {tab(Setting IDs explicitly)}
+  <tabs>
+  <tablist>
+  <tab>Setting IDs explicitly</tab>
+  <tab>Using data sources</tab>
+  <tab>Using created resources</tab>
+  </tablist>
+  <tabpanel>
+  
+  
     
   If the required network and subnet already exist and you know their identifiers, specify the identifiers explicitly.
 
@@ -152,9 +168,12 @@ Here:
     ...
   }
   ```
-  {/tab}
-
-  {tab(Using data sources)}
+  
+  
+  </tabpanel>
+  <tabpanel>
+  
+  
   
   If the required networks and subnets already exist, but you do not know their identifiers, specify the appropriate data sources and get the identifiers.
 
@@ -178,9 +197,12 @@ Here:
     ...
   }
   ```
-  {/tab}
   
-  {tab(Using created resources)}
+  
+  </tabpanel>
+  <tabpanel>
+  
+  
   
   If the required network and subnet do not already exist, create them and get the IDs:
 
@@ -204,16 +226,21 @@ Here:
     ...
   }
   ```
-  {/tab}
   
-  {/tabs}
+  
+  </tabpanel>
+  </tabs>
 
 
-    {note:info}
+    <info>
+
+    
 
     To create a cluster without internet access, specify a network with a connected [Shadow port](/en/networks/vnet/concepts/ips-and-inet#shadow_port).
 
-    {/note}
+    
+
+    </info>
 
 - `floating_ip_enabled` — assign a public IP address to the API cluster:
 
@@ -222,18 +249,20 @@ Here:
 
 To install add-ons in the cluster via Terraform, [get the list of availible add-ons](/en/kubernetes/k8s/instructions/addons/manage-addons#348-tabpanel-1) and [install that you need](/en/kubernetes/k8s/instructions/addons/advanced-installation).
 
-## {heading({counter(terraform)}. Describe the configuration of one or more worker node groups)[id=k8s-create-terraform-describe-workers]}
+## 3. Describe the configuration of one or more worker node groups {params[anchor=k8s-create-terraform-describe-workers]}
 
-{note:info}
+<info>
+
+
 
 This is an optional step.
 You can use Terraform to create a cluster of master nodes only, and add worker node groups later.
 
-{/note}
+</info>
 
 This operation is described in detail in [Worker node group management](/en/kubernetes/k8s/instructions/manage-node-group).
 
-## {heading({counter(terraform)}. Run the cluster creation procedure)[id=k8s-create-terraform-apply]}
+## 4. Run the cluster creation procedure {params[anchor=k8s-create-terraform-apply]}
 
 1. Check the Terraform configuration file for correctness:
 
@@ -255,7 +284,7 @@ This operation is described in detail in [Worker node group management](/en/kube
 
    This starts creating the Kubernetes cluster. This process can take a long time, depending on the size of the cluster.
 
-## {heading(What's next?)[id=k8s-create-terraform-what-next]}
+## What's next? {params[anchor=k8s-create-terraform-what-next]}
 
 - [Set up the environment](/en/kubernetes/k8s/connect) on the host from which you plan to connect to the cluster.
 - [Familiarize yourself with the usage scenarios](/en/kubernetes/k8s/how-to-guides) of the cluster.

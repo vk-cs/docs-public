@@ -1,34 +1,46 @@
-# {heading(Организация VPN-туннеля с использованием SDN Neutron)[id=vnet-vpn-tunnel]}
+# Организация VPN-туннеля с использованием SDN Neutron {params[number=1;position=prefix;anchor=vnet-vpn-tunnel]}
 
-{var(cloud)} позволяет устанавливать сетевую связность между инфраструктурой on-premises и виртуальной сетью {var(cloud)} с {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron)[text=SDN Neutron]} при помощи VPN-туннеля.
+VK Cloud позволяет устанавливать сетевую связность между инфраструктурой on-premises и виртуальной сетью VK Cloud с [SDN Neutron](../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron) при помощи VPN-туннеля.
 
-Для примера будет построен VPN-туннель на основе стандартного маршрутизатора до другой сети в {var(cloud)}. В качестве VPN-эндпоинта будет использоваться виртуальная машина. Инструкции по настройке VPN-туннеля можно адаптировать под работу с любым другим VPN-эндпоинтом, например, корпоративным файерволом или другим сетевым оборудованием.
+Для примера будет построен VPN-туннель на основе стандартного маршрутизатора до другой сети в VK Cloud. В качестве VPN-эндпоинта будет использоваться виртуальная машина. Инструкции по настройке VPN-туннеля можно адаптировать под работу с любым другим VPN-эндпоинтом, например, корпоративным файерволом или другим сетевым оборудованием.
 
 VPN-туннель в примере будет связывать следующие сети:
 
-- Клиентская сеть — сеть в {var(cloud)}, которая имитирует сеть в инфраструктуре on-premises.
-- Виртуальная сеть — сеть в {var(cloud)}, подключенная к стандартному маршрутизатору.
+- Клиентская сеть — сеть в VK Cloud, которая имитирует сеть в инфраструктуре on-premises.
+- Виртуальная сеть — сеть в VK Cloud, подключенная к стандартному маршрутизатору.
 
 В каждой сети будут созданы виртуальные машины для проверки работоспособности туннеля.
 
-{note:warn}
-Далее приведен пример настройки VPN-туннеля для сетей с SDN {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron)[text=Neutron]}.
-В сетях с SDN {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut)[text=Sprut]} соединение виртуальной сети {var(cloud)} с клиентской сетью настраивается при помощи {linkto(../../../../../networks/directconnect/how-to-guides/dc-advanced-router#directconnect-dc-advanced-router)[text=продвинутого маршрутизатора]}.
-{/note}
+<warn>
 
-## {heading(Подготовительные шаги)[id=vnet-vpn-tunnel-prep]}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+Далее приведен пример настройки VPN-туннеля для сетей с SDN [Neutron](../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron).
+В сетях с SDN [Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut) соединение виртуальной сети VK Cloud с клиентской сетью настраивается при помощи [продвинутого маршрутизатора](../../../../../networks/directconnect/how-to-guides/dc-advanced-router#directconnect-dc-advanced-router).
 
-1. {linkto(../../../../../networks/vnet/instructions/net#vnet-net-add)[text=Создайте]} сети.
+</warn>
 
-   {note:info}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=vnet-vpn-tunnel-prep]}
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+
+1. [Создайте](../../../../../networks/vnet/instructions/net#vnet-net-add) сети.
+
+   <info>
+
+   
    Можно создать сеть с любыми параметрами на ваш выбор. Скорректируйте дальнейшие шаги в этом сценарии при необходимости.
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Клиентская сеть)}
+   <tabs>
+   <tablist>
+   <tab>Клиентская сеть</tab>
+   <tab>Виртуальная сеть</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Эта сеть будет выступать в роли клиентской сети.
 
@@ -47,9 +59,12 @@ VPN-туннель в примере будет связывать следую�
      - **Пул DHCP IP-адресов**: `172.16.0.2 - 172.16.0.6`.
      - **Приватный DNS**: убедитесь, что эта опция выбрана.
 
-   {/tab}
-
-   {tab(Виртуальная сеть)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Эта сеть будет выступать в роли виртуальной сети.
 
@@ -68,9 +83,10 @@ VPN-туннель в примере будет связывать следую�
      - **Пул DHCP IP-адресов**: `10.0.0.2 - 10.0.0.6`.
      - **Приватный DNS**: убедитесь, что эта опция выбрана.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Определите, какие маршрутизаторы были созданы для этих сетей. Эта информация понадобится для дальнейшей настройки VPN.
 
@@ -86,9 +102,13 @@ VPN-туннель в примере будет связывать следую�
    1. Перейдите на вкладку **Порты**.
    1. Найдите в списке портов порт устройства `SNAT` и скопируйте его IP-адрес.
 
-      {note:info}
+      <info>
+
+      
       Если вы не находите в списке порт устройства `SNAT`, убедитесь в том, что при создании виртуальной сети выбрана SDN Neutron.
-      {/note}
+      
+
+      </info>
 
 1. Создайте виртуальную машину, которая будет выступать в качестве VPN-шлюза в клиентской сети `clientNet`, со следующими параметрами:
 
@@ -105,39 +125,61 @@ VPN-туннель в примере будет связывать следую�
 
 1. Соберите сведения, необходимые для дальнейшей работы. Далее предполагается, что:
 
-[cols="5,1", options="header"]
-|===
-|Объект 
-|Значение
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 83.3333%;">
+<col style="width: 16.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Объект</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Публичный IP-адрес маршрутизатора `router_5678`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.0.2.100`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP-адрес виртуальной машины `client_vpn_gw` в подсети `clientSubnet`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`172.16.0.5`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Floating IP-адрес виртуальной машины `client_vpn_gw`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.0.2.200`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Клиентская подсеть со стороны клиентского VPN-шлюза `client_vpn_gw`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`172.16.0.0/29`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Виртуальная подсеть со стороны облачного VPN-шлюза</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`10.0.0.0/29`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP-адрес порта `SNAT` в облачной подсети</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`10.0.0.5`</p></td>
+</tr>
+</tbody>
+</table>
 
-|Публичный IP-адрес маршрутизатора `router_5678`
-|`192.0.2.100`
+<img src="./assets/vpn-tunnel.png" alt="Example Infrastructure" class="pp-img--align-left pp-img-noBorder" />
 
-|IP-адрес виртуальной машины `client_vpn_gw` в подсети `clientSubnet`
-|`172.16.0.5`
+## 1. Настройте VPN-туннель на стороне облачной сети {params[number=1.2;position=prefix;anchor=vnet-vpn-tunnel-cloud-network-tunnel]}
 
-|Floating IP-адрес виртуальной машины `client_vpn_gw`
-|`192.0.2.200`
+[Создайте VPN-туннель](../../../../../networks/vnet/instructions/vpn#vnet-vpn) со следующими параметрами:
 
-|Клиентская подсеть со стороны клиентского VPN-шлюза `client_vpn_gw`
-|`172.16.0.0/29`
+<tabs>
+<tablist>
+<tab>1. Настройка IKE</tab>
+<tab>2. Настройка IPsec</tab>
+<tab>3. Создание Endpoint Groups</tab>
+<tab>4. Настройка туннеля</tab>
+</tablist>
+<tabpanel>
 
-|Виртуальная подсеть со стороны облачного VPN-шлюза
-|`10.0.0.0/29`
 
-|IP-адрес порта `SNAT` в облачной подсети
-|`10.0.0.5`
-|===
-
-![Example Infrastructure](./assets/vpn-tunnel.png){params[noBorder=true]}
-
-## {heading(1. Настройте VPN-туннель на стороне облачной сети)[id=vnet-vpn-tunnel-cloud-network-tunnel]}
-
-{linkto(../../../../../networks/vnet/instructions/vpn#vnet-vpn)[text=Создайте VPN-туннель]} со следующими параметрами:
-
-{tabs}
-
-{tab(1. Настройка IKE)}
 
 Выберите **IKE-политика** — `Новая IKE-политика`, и задайте:
 
@@ -148,9 +190,10 @@ VPN-туннель в примере будет связывать следую�
 - **Версия IKE**: `v2`.
 - **Группа Диффи-Хеллмана**: `group14`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(2. Настройка IPsec)}
+
 
 Выберите **IPsec-политика** — `Новая IPsec-политика`, и задайте:
 
@@ -160,9 +203,10 @@ VPN-туннель в примере будет связывать следую�
 - **Алгоритм шифрования**: `aes-256`.
 - **Группа Диффи-Хеллмана**: `group14`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(3. Создание Endpoint Groups)}
+
 
 Выберите:
 
@@ -176,9 +220,10 @@ VPN-туннель в примере будет связывать следую�
   - **Имя группы**: `client-endpoint-group`.
   - **Адрес подсети**: `172.16.0.0/29`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(4. Настройка туннеля)}
+
 
 Выберите **Настройки** — `Базовые`, и задайте:
 
@@ -195,15 +240,14 @@ VPN-туннель в примере будет связывать следую�
     - цифры;
     - спецсимволы `-`, `+`, `&`, `!`, `@`, `#`, `$`, `%`, `^`, `*`, `(`, `)`, `,`, `.`, `:`, `;`, `_`, `=`, `<`, `>`, `{`, `}`, `/`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## 2. Настройте VPN-туннель на стороне клиентской сети {params[number=1.3;position=prefix;anchor=vnet-vpn-tunnel-client-network-tunnel]}
 
-## {heading(2. Настройте VPN-туннель на стороне клиентской сети)[id=vnet-vpn-tunnel-client-network-tunnel]}
+1. Отключите [IP Source Guard](../../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard) для порта VPN-шлюза, чтобы он мог пересылать любой трафик:
 
-1. Отключите {linkto(../../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard)[text=IP Source Guard]} для порта VPN-шлюза, чтобы он мог пересылать любой трафик:
-
-   1. Найдите порт с приватным IP-адресом `172.16.0.5` виртуальной машины `client_vpn_gw`. {linkto(../../../../../networks/vnet/instructions/ports#vnet-ports-view)[text=Получите]} идентификатор этого порта.
+   1. Найдите порт с приватным IP-адресом `172.16.0.5` виртуальной машины `client_vpn_gw`. [Получите](../../../../../networks/vnet/instructions/ports#vnet-ports-view) идентификатор этого порта.
 
    1. Разрешите прохождение трафика с любых адресов через этот порт:
 
@@ -227,7 +271,7 @@ VPN-туннель в примере будет связывать следую�
    sudo apt install -y strongswan libcharon-extra-plugins libcharon-extauth-plugins libstrongswan-extra-plugins
    ```
 
-1. Добавьте параметры VPN-соединения со стороны клиентской сети в файл `/etc/ipsec.conf`. Эти параметры — зеркальное отражение настроек туннеля, сделанных {linkto(#vnet-vpn-tunnel-cloud-network-tunnel)[text=на стороне облачной сети]}.
+1. Добавьте параметры VPN-соединения со стороны клиентской сети в файл `/etc/ipsec.conf`. Эти параметры — зеркальное отражение настроек туннеля, сделанных [на стороне облачной сети](#vnet-vpn-tunnel-cloud-network-tunnel).
 
    ```ini
    conn client-vkcloud-vpn
@@ -248,17 +292,23 @@ VPN-туннель в примере будет связывать следую�
       auto=start
    ```
 
-   {note:info}
-   Для группы Диффи-Хеллмана `group14` эквивалентное обозначение — `modp_2048`. Соответствие `modp` именам групп приводится в [RFC 3526](https://www.rfc-editor.org/rfc/rfc3526).
-   {/note}
+   <info>
 
-1. Укажите в файле `/etc/ipsec.secrets` ключ совместного использования (PSK). Ключ должен совпадать с ключом, указанным {linkto(#vnet-vpn-tunnel-cloud-network-tunnel)[text=на стороне облачной сети]}:
+   
+   Для группы Диффи-Хеллмана `group14` эквивалентное обозначение — `modp_2048`. Соответствие `modp` именам групп приводится в [RFC 3526](https://www.rfc-editor.org/rfc/rfc3526).
+   
+
+   </info>
+
+1. Укажите в файле `/etc/ipsec.secrets` ключ совместного использования (PSK). Ключ должен совпадать с ключом, указанным [на стороне облачной сети](#vnet-vpn-tunnel-cloud-network-tunnel):
 
    ```ini
    192.0.2.200 192.0.2.100 : PSK "<КЛЮЧ_СОВМЕСТНОГО_ИСПОЛЬЗОВАНИЯ_ЗАДАННЫЙ_ЗАРАНЕЕ>"
    ```
 
-    {note:warn}
+    <warn>
+
+    
     Некоторые спецсимволы, например `#`, `&` или `{`, могут интерпретироваться операционной системой. В этом случае ключ будет некорректным и VPN-туннель не заработает, поэтому обязательно экранируйте ключ с помощью символов `""`.
 
     Пример:
@@ -266,7 +316,9 @@ VPN-туннель в примере будет связывать следую�
     ```plaintext
     192.0.2.200 192.0.2.100 : PSK "k7@Jm4Px&9Lq#Wn2!v5*Cz8$Ys3%Ft6^Rg1=Hd0+Bl9}Qw7{Ko5&Np3@Xr1*Mj4"
     ```
-   {/note}
+   
+
+    </warn>
 
 1. Перезапустите сервис StrongSwan:
 
@@ -274,13 +326,18 @@ VPN-туннель в примере будет связывать следую�
    sudo systemctl restart strongswan-starter
    ```
 
-## {heading(3. Добавьте статические маршруты)[id=vnet-vpn-tunnel-add-static-routs]}
+## 3. Добавьте статические маршруты {params[number=1.4;position=prefix;anchor=vnet-vpn-tunnel-add-static-routs]}
 
 Чтобы трафик проходил через VPN-туннель, требуется добавить статические маршруты:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>На стороне облачной сети</tab>
+<tab>На стороне клиентской сети</tab>
+</tablist>
+<tabpanel>
 
-{tab(На стороне облачной сети)}
+
 
 1. Откройте в личном кабинете страницу со списком подсетей для сети `vkcloudNet`.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для подсети `vkcloudSubnet` и выберите пункт `Редактировать подсеть`.
@@ -291,9 +348,10 @@ VPN-туннель в примере будет связывать следую�
    172.16.0.0/29 - 10.0.0.5
    ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(На стороне клиентской сети)}
+
 
 1. Откройте в личном кабинете страницу с информацией о маршрутизаторе `router_1234`, к которому подключены клиентская подсеть `clientSubnet` и VPN-шлюз `client_vpn_gw`.
 1. На вкладке **Статические маршруты** нажмите кнопку **Добавить статический маршрут**.
@@ -304,17 +362,16 @@ VPN-туннель в примере будет связывать следую�
 
 1. Нажмите кнопку **Добавить маршрут**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## 4. Проверьте работоспособность VPN-туннеля {params[number=1.5;position=prefix;anchor=vnet-vpn-tunnel-check]}
 
-## {heading(4. Проверьте работоспособность VPN-туннеля)[id=vnet-vpn-tunnel-check]}
-
-1. Посмотрите состояние VPN-туннеля со стороны платформы {var(cloud)}.
+1. Посмотрите состояние VPN-туннеля со стороны платформы VK Cloud.
 
    Для этого откройте страницу VPN `vkcloud-client-vpn` в личном кабинете и перейдите на вкладку **Параметры туннеля**. VPN должен находиться в статусе `ACTIVE`.
 
-1. {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add)[text=Создайте]} группу безопасности `icmp`, разрешающую ICMP-трафик.
+1. [Создайте](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add) группу безопасности `icmp`, разрешающую ICMP-трафик.
 
    В этой группе создайте входящее правило:
 
@@ -323,7 +380,7 @@ VPN-туннель в примере будет связывать следую�
 
    Это нужно, чтобы тестовые виртуальные машины могли пинговать друг друга.
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте]} две виртуальные машины:
+1. [Создайте](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) две виртуальные машины:
 
    - `clientVM`:
 
@@ -351,18 +408,22 @@ VPN-туннель в примере будет связывать следую�
 
    Хост `clientVM` должен отвечать на пинг.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=vnet-vpn-tunnel-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=vnet-vpn-tunnel-delete]}
 
 Если созданные ресурсы вам больше не нужны, удалите их:
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Удалите]} виртуальные машины.
-1. {linkto(../../../../../networks/vnet/instructions/vpn#vnet-vpn-delete)[text=Удалите]} VPN-туннель.
-1. {linkto(../../../../../networks/vnet/instructions/router#vnet-router-static-routs-manage)[text=Удалите]} статические маршруты, прописанные на стороне клиентской сети.
+1. [Удалите](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) виртуальные машины.
+1. [Удалите](../../../../../networks/vnet/instructions/vpn#vnet-vpn-delete) VPN-туннель.
+1. [Удалите](../../../../../networks/vnet/instructions/router#vnet-router-static-routs-manage) статические маршруты, прописанные на стороне клиентской сети.
 
-   {note:info}
+   <info>
+
+   
    Статические маршруты на стороне облачной сети будут удалены вместе с подсетью, для которой они были прописаны.
-   {/note}
+   
 
-1. {linkto(../../../../../networks/vnet/instructions/router#vnet-router-delete)[text=Удалите]} маршрутизаторы клиентской и облачной сетей.
-1. Удалите клиентскую и облачную {linkto(../../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=подсети]} и {linkto(../../../../../networks/vnet/instructions/net#vnet-net-delete)[text=сети]}.
-1. {linkto(../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Удалите]} Floating IP-адреса.
+   </info>
+
+1. [Удалите](../../../../../networks/vnet/instructions/router#vnet-router-delete) маршрутизаторы клиентской и облачной сетей.
+1. Удалите клиентскую и облачную [подсети](../../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) и [сети](../../../../../networks/vnet/instructions/net#vnet-net-delete).
+1. [Удалите](../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete) Floating IP-адреса.

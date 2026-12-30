@@ -1,10 +1,15 @@
 You can manage load balancers: view, edit and delete them, add and modify balancing rules, manipulate public IP addresses.
 
-## {heading(Viewing a list of load balancers and information about them)[id=balancing-manage-lb-list]}
+## Viewing a list of load balancers and information about them {params[anchor=balancing-manage-lb-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -16,9 +21,10 @@ You can manage load balancers: view, edit and delete them, add and modify balanc
 
    A page will open with detailed information about the balancer. In this page you can also [edit](#balancing-manage-lb-edit) the balancer parameters.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -65,24 +71,30 @@ You can manage load balancers: view, edit and delete them, add and modify balanc
 
    Information will be displayed for the member, including the traffic destination port.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Viewing load balancer statuses {params[anchor=balancing-manage-lb-statuses]}
 
-## {heading(Viewing load balancer statuses)[id=balancing-manage-lb-statuses]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
 1. Select a project.
 1. Go to **Virtual networks** → **Load balancers**.
 
-   A list of load balancers with their {linkto(../../concepts/lb-statuses#balancing-lb-statuses-provisioning)[text=provisioning statuses]} and {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating-common)[text=common operating statuses]} will be displayed.
+   A list of load balancers with their [provisioning statuses](../../concepts/lb-statuses#balancing-lb-statuses-provisioning) and [common operating statuses](../../concepts/lb-statuses#balancing-lb-statuses-operating-common) will be displayed.
 
-{/tab}
-{tab(OpenStack CLI)}
+</tabpanel>
+<tabpanel>
+
+
 1. Make sure that:
 
    1. OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) together with the `python-octaviaclient` additional package.
@@ -99,16 +111,21 @@ You can manage load balancers: view, edit and delete them, add and modify balanc
    ```console
    openstack loadbalancer member list <POOL_ID>
    ```
-   The {linkto(../../concepts/lb-statuses#balancing-lb-statuses-provisioning)[text=provisioning status]} and the {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=operating status]} are displayed in the corresponding columns.
+   The [provisioning status](../../concepts/lb-statuses#balancing-lb-statuses-provisioning) and the [operating status](../../concepts/lb-statuses#balancing-lb-statuses-operating) are displayed in the corresponding columns.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Adding a load balancer)[id=balancing-manage-lb-add]}
+## Adding a load balancer {params[anchor=balancing-manage-lb-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -121,11 +138,15 @@ You can manage load balancers: view, edit and delete them, add and modify balanc
 
      The balancer will distribute incoming traffic to the selected services located in this subnet.
 
-     {note:warn}
+     <warn>
+
+     
 
      It is not possible to change this parameter later.
 
-     {/note}
+     
+
+     </warn>
 
    - **Availability zone**: select the [availability zone](/en/intro/start/concepts/architecture#architecture-az) from the list. To optimize and speed up the
      balancer connection to VMs, place them in the same zone.
@@ -138,9 +159,10 @@ You can manage load balancers: view, edit and delete them, add and modify balanc
 1. Set the balancer rules.
 1. Click the **Add balancer** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -168,15 +190,19 @@ You can manage load balancers: view, edit and delete them, add and modify balanc
 
    The address must be assigned if you plan to place services behind the load balancer which must be accessible from the Internet. You can assign an address only if the network for the selected subnet earlier is behind a router that has access to the Internet.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing a load balancer name {params[anchor=balancing-manage-lb-edit]}
 
-## {heading(Editing a load balancer name)[id=balancing-manage-lb-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -194,9 +220,10 @@ You can manage load balancers: view, edit and delete them, add and modify balanc
    1. Set the new name.
    1. Click the **Rename** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -207,41 +234,54 @@ You can manage load balancers: view, edit and delete them, add and modify balanc
 
 1. Change the name of the load balancer:
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
       
    ```console
    openstack loadbalancer <load balancer ID> \
      --name <new name>
    ```
 
-   {/tab}
    
-   {tab(Windows (PowerShell))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    openstack loadbalancer <load balancer ID> `
      --name <new name>
    ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Managing public IP addresses {params[anchor=balancing-manage-lb-ip]}
 
-## {heading(Managing public IP addresses)[id=balancing-manage-lb-ip]}
-
-### {heading(Assign a public IP address)[id=balancing-manage-lb-assign-ip]}
+### Assign a public IP address {params[anchor=balancing-manage-lb-assign-ip]}
 
 If the balancer network is connected to a router with Internet access, you can assign a public (external) IP address to the balancer.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -257,9 +297,10 @@ If the balancer network is connected to a router with Internet access, you can a
 1. Select the necessary public IP address from the list, or create a new one.
 1. Click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -269,17 +310,21 @@ If the balancer network is connected to a router with Internet access, you can a
 1. [Get port ID](/en/networks/vnet/instructions/ports#vnet-ports-view) with Virtual IP for the necessary load balancer.
 1. [Assign a floating IP address](/en/networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-associate) to a port with this ID.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Unassign the public IP address)[id=balancing-manage-lb-unlink-ip]}
+### Unassign the public IP address {params[anchor=balancing-manage-lb-unlink-ip]}
 
 If the balancer network is connected to a router with Internet access, and a public (external) IP address is assigned to the balancer, this address can be unassigned.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -294,9 +339,10 @@ If the balancer network is connected to a router with Internet access, and a pub
 
 1. Click **Confirm**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -306,17 +352,21 @@ If the balancer network is connected to a router with Internet access, and a pub
 1. [Get port ID](/en/networks/vnet/instructions/ports#vnet-ports-view) with Virtual IP for the necessary load balancer.
 1. [Unlink floating IP address](/en/networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate) from the port with this ID.
 
-{/tab}
-
-{/tabs}
-
+</tabpanel>
+</tabs>
 
 
-## {heading(Removing the load balancer)[id=balancing-manage-lb-delete]}
 
-{tabs}
+## Removing the load balancer {params[anchor=balancing-manage-lb-delete]}
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 This is a group operation: if necessary, you can remove multiple load balancers at once by selecting them using the checkboxes.
 
@@ -332,9 +382,10 @@ To remove a load balancer:
 
 1. Confirm the removal of the balancer.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -349,6 +400,5 @@ To remove a load balancer:
    openstack loadbalancer delete <load balancer ID>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

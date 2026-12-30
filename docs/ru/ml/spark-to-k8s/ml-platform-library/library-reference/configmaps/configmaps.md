@@ -1,76 +1,106 @@
-# {heading(Работа с ConfigMaps)[id=mlspark-library-reference-configmaps]}
+# Работа с ConfigMaps {params[number=1;position=prefix;anchor=mlspark-library-reference-configmaps]}
 
 Эти методы позволяют работать с [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) (картами конфигурации) кластера Kubernetes в сервисе Managed Containers, который обеспечивает работу кластера Managed Spark. Они используются для хранения конфигурационных данных: переменных окружения, аргументов командной строки или файлов конфигурации. Применение ConfigMap позволяет отделить настройку конфигурационных данных, зависящих от конкретной среды исполнения, от кода приложения. Это облегчает перенос ваших приложений Spark между средами исполнения кода.
 
-{note:warn}
+<warn>
 
-Класс ConfigMap не обеспечивает секретность и шифрование хранимых данных. Для работы с конфиденциальными данными используйте {linkto(../secrets#mlspark-library-reference-secrets)[text=методы работы с секретами]} или сторонние инструменты.
 
-{/note}
 
-## {heading(create_configmap_from_yaml)[id=mlspark-library-reference-configmaps-create_configmap_from_yaml]}
+Класс ConfigMap не обеспечивает секретность и шифрование хранимых данных. Для работы с конфиденциальными данными используйте [методы работы с секретами](../secrets#mlspark-library-reference-secrets) или сторонние инструменты.
+
+</warn>
+
+## create_configmap_from_yaml {params[number=1.1;position=prefix;anchor=mlspark-library-reference-configmaps-create_configmap_from_yaml]}
 
 Создать ConfigMap в указанном пространстве имен на основе предоставленного манифеста. Манифест должен быть в формате YAML.
 
-Необходимая роль токена: `Администратор`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
+Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-configmaps-create_configmap_from_yaml-arguments]}
+### Аргументы метода {params[number=1.1.1;position=prefix;anchor=mlspark-library-reference-configmaps-create_configmap_from_yaml-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор кластера Managed Spark.
 
-(обязательный)
-|`str`
-|Идентификатор кластера Managed Spark.
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`configmap_yaml_path`
 
-Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Путь к YAML-файлу с манифестом, который нужно передать кластеру Managed Spark</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-|`configmap_yaml_path`
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором нужно создать ConfigMap. Пространство имен должно существовать, иначе ConfigMap не будет создан.
 
-(обязательный)
-|`str`
-|Путь к YAML-файлу с манифестом, который нужно передать кластеру Managed Spark
+При отсутствии аргумента используется значение по умолчанию: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`namespace`
-
-(необязательный)
-|`str`
-|Имя пространства имен, в котором нужно создать ConfigMap. Пространство имен должно существовать, иначе ConfigMap не будет создан.
-
-При отсутствии аргумента используется значение по умолчанию: `default`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-configmaps-create_configmap_from_yaml-result]}
+### Возвращаемое значение {params[number=1.1.2;position=prefix;anchor=mlspark-library-reference-configmaps-create_configmap_from_yaml-result]}
 
 Объект класса `K8sConfigmap` с информацией о созданном ConfigMap.
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Поле
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Поле</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`dict[str,str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Данные ConfigMap в виде пар `ключ: значение`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя ConfigMap</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором создан ConfigMap</p></td>
+</tr>
+</tbody>
+</table>
 
-|`data`
-|`dict[str,str]`
-|Данные ConfigMap в виде пар `ключ: значение`
+### Сигнатура метода, примеры манифестов и пример использования метода {params[number=1.1.3;position=prefix;anchor=mlspark-library-reference-configmaps-create_configmap_from_yaml-signature]}
 
-|`name`
-|`str`
-|Имя ConfigMap
+<details>
+<summary>Сигнатура метода</summary>
 
-|`namespace`
-|`str`
-|Имя пространства имен, в котором создан ConfigMap
-|===
-
-### {heading(Сигнатура метода, примеры манифестов и пример использования метода)[id=mlspark-library-reference-configmaps-create_configmap_from_yaml-signature]}
-
-{cut(Сигнатура метода)}
 
 ```python
 create_configmap_from_yaml(cluster_id: str,
@@ -79,10 +109,11 @@ create_configmap_from_yaml(cluster_id: str,
                            **kwargs
                           ) -> mlplatform_client.serializers.spark_proxy.K8sConfigmap
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример манифеста с кодом приложения для кластера Managed Spark</summary>
 
-{cut(Пример манифеста с кодом приложения для кластера Managed Spark)}
 
 ```yaml
 apiVersion: v1
@@ -123,10 +154,11 @@ data:
 
     spark.stop()
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример манифеста с настройками доступа к инстансу базы данных MongoDB (mongodb_configmap.yaml)</summary>
 
-{cut(Пример манифеста с настройками доступа к инстансу базы данных MongoDB (mongodb_configmap.yaml))}
 
 ```yaml
 kind: ConfigMap
@@ -142,21 +174,24 @@ data:
     image.public.key=771 
     rsa.public.key=42
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода для манифеста mongodb_configmap.yaml</summary>
 
-{cut(Пример использования метода для манифеста mongodb_configmap.yaml)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
-При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../authz#mlspark-library-authz)[text=Подробнее про токены]}.
+При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор`, если это еще не сделано.
+1. [Установите библиотеку](../../install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../authz#mlspark-library-authz) с ролью `Администратор`, если это еще не сделано.
 1. Выполните скрипт Python:
 
 ```python
@@ -183,48 +218,62 @@ data:
 name: example-configmap
 namespace: default      
 ```
+</details>
 
-{/cut}
-
-## {heading(list_configmaps)[id=mlspark-library-reference-configmaps-list_configmaps]}
+## list_configmaps {params[number=1.2;position=prefix;anchor=mlspark-library-reference-configmaps-list_configmaps]}
 
 Получить список имен всех ConfigMap в указанном пространстве имен.
 
 Чтобы получить детальную информацию об отдельном ConfigMap из списка, используйте метод [get_configmap_detail](#mlspark-library-reference-configmaps-get_configmap_detail).
 
-Необходимая роль токена: `Администратор` или `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
+Необходимая роль токена: `Администратор` или `Пользователь`. [Подробнее о ролях токенов](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-configmaps-list_configmaps-arguments]}
+### Аргументы метода {params[number=1.2.1;position=prefix;anchor=mlspark-library-reference-configmaps-list_configmaps-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор кластера Managed Spark.
 
-(обязательный)
-|`str`
-|Идентификатор кластера Managed Spark.
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
-|`namespace`
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, для которого нужно получить список всех ConfigMap.
 
-(необязательный)
-|`str`
-|Имя пространства имен, для которого нужно получить список всех ConfigMap.
+При отсутствии аргумента используется значение по умолчанию: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-При отсутствии аргумента используется значение по умолчанию: `default`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-configmaps-list_configmaps-result]}
+### Возвращаемое значение {params[number=1.2.2;position=prefix;anchor=mlspark-library-reference-configmaps-list_configmaps-result]}
 
 Объект класса `K8sObjectNamesList[str]`, который содержит список имен всех ConfigMap в указанном пространстве имен.
 
-### {heading(Сигнатура метода и пример использования)[id=mlspark-library-reference-configmaps-list_configmaps-signature]}
+### Сигнатура метода и пример использования {params[number=1.2.3;position=prefix;anchor=mlspark-library-reference-configmaps-list_configmaps-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 list_configmaps(cluster_id: str,
@@ -232,21 +281,24 @@ list_configmaps(cluster_id: str,
                 **kwargs
                ) -> mlplatform_client.serializers.spark_proxy.K8sObjectNamesList[str]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
-При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../authz#mlspark-library-authz)[text=Подробнее про токены]}.
+При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор` или `Пользователь`, если это еще не сделано.
+1. [Установите библиотеку](../../install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../authz#mlspark-library-authz) с ролью `Администратор` или `Пользователь`, если это еще не сделано.
 1. Выполните скрипт Python:
 
    ```python
@@ -263,72 +315,101 @@ list_configmaps(cluster_id: str,
    ```
 
    В случае успеха будут выведены имена всех ConfigMap в пространстве имен `default`.
+</details>
 
-{/cut}
-
-## {heading(get_configmap_detail)[id=mlspark-library-reference-configmaps-get_configmap_detail]}
+## get_configmap_detail {params[number=1.3;position=prefix;anchor=mlspark-library-reference-configmaps-get_configmap_detail]}
 
 Получить информацию о ConfigMap с указанным именем.
 
-Необходимая роль токена: `Администратор` или `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
+Необходимая роль токена: `Администратор` или `Пользователь`. [Подробнее о ролях токенов](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-configmaps-get_configmap_detail-arguments]}
+### Аргументы метода {params[number=1.3.1;position=prefix;anchor=mlspark-library-reference-configmaps-get_configmap_detail-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор кластера Managed Spark.
 
-(обязательный)
-|`str`
-|Идентификатор кластера Managed Spark.
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`configmap_name`
 
-Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
-|`configmap_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя ConfigMap.
 
-(обязательный)
-|`str`
-|Имя ConfigMap.
+Список имен всех ConfigMap можно получить с помощью метода [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-Список имен всех ConfigMap можно получить с помощью метода [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps)
-|`namespace`
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором находится ConfigMap.
 
-(необязательный)
-|`str`
-|Имя пространства имен, в котором находится ConfigMap.
+При отсутствии аргумента используется значение по умолчанию: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-При отсутствии аргумента используется значение по умолчанию: `default`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-configmaps-get_configmap_detail-result]}
+### Возвращаемое значение {params[number=1.3.2;position=prefix;anchor=mlspark-library-reference-configmaps-get_configmap_detail-result]}
 
 Объект класса `K8sConfigmap` с информацией о ConfigMap с указанным именем.
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Поле
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Поле</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`dict[str,str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Данные ConfigMap в виде пар `ключ: значение`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя объекта ConfigMap</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором находится ConfigMap</p></td>
+</tr>
+</tbody>
+</table>
 
-|`data`
-|`dict[str,str]`
-|Данные ConfigMap в виде пар `ключ: значение`
+### Сигнатура метода и пример использования {params[number=1.3.3;position=prefix;anchor=mlspark-library-reference-configmaps-get_configmap_detail-signature]}
 
-|`name`
-|`str`
-|Имя объекта ConfigMap
+<details>
+<summary>Сигнатура метода</summary>
 
-|`namespace`
-|`str`
-|Имя пространства имен, в котором находится ConfigMap
-|===
-
-### {heading(Сигнатура метода и пример использования)[id=mlspark-library-reference-configmaps-get_configmap_detail-signature]}
-
-{cut(Сигнатура метода)}
 
 ```python
 get_configmap_detail(cluster_id: str,
@@ -337,21 +418,24 @@ get_configmap_detail(cluster_id: str,
                      **kwargs
                     ) -> mlplatform_client.serializers.spark_proxy.K8sConfigmap
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
-При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../authz#mlspark-library-authz)[text=Подробнее про токены]}.
+При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор` или `Пользователь`, если это еще не сделано.
+1. [Установите библиотеку](../../install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../authz#mlspark-library-authz) с ролью `Администратор` или `Пользователь`, если это еще не сделано.
 1. Выполните скрипт Python:
 
    ```python
@@ -369,53 +453,69 @@ get_configmap_detail(cluster_id: str,
    ```
 
    В случае успеха будет выведена информация о ConfigMap с именем `example-configmap`.
+</details>
 
-{/cut}
-
-## {heading(delete_configmap)[id=mlspark-library-reference-configmaps-delete_configmap]}
+## delete_configmap {params[number=1.4;position=prefix;anchor=mlspark-library-reference-configmaps-delete_configmap]}
 
 Удалить ConfigMap с указанным именем.
 
-Необходимая роль токена: `Администратор`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
+Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-configmaps-delete_configmap-arguments]}
+### Аргументы метода {params[number=1.4.1;position=prefix;anchor=mlspark-library-reference-configmaps-delete_configmap-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор кластера Managed Spark.
 
-(обязательный)
-|`str`
-|Идентификатор кластера Managed Spark.
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`configmap_name`
 
-Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
-|`configmap_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя ConfigMap.
 
-(обязательный)
-|`str`
-|Имя ConfigMap.
+Список имен всех ConfigMap можно получить с помощью метода [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-Список имен всех ConfigMap можно получить с помощью метода [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps)
-|`namespace`
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором находится ConfigMap.
 
-(необязательный)
-|`str`
-|Имя пространства имен, в котором находится ConfigMap.
+При отсутствии аргумента используется значение по умолчанию: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-При отсутствии аргумента используется значение по умолчанию: `default`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-configmaps-delete_configmap-result]}
+### Возвращаемое значение {params[number=1.4.2;position=prefix;anchor=mlspark-library-reference-configmaps-delete_configmap-result]}
 
 Возвращаемого значения нет.
 
-### {heading(Сигнатура метода и пример использования)[id=mlspark-library-reference-configmaps-delete_configmap-signature]}
+### Сигнатура метода и пример использования {params[number=1.4.3;position=prefix;anchor=mlspark-library-reference-configmaps-delete_configmap-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 delete_configmap(cluster_id: str,
@@ -423,21 +523,24 @@ delete_configmap(cluster_id: str,
                  namespace: str = 'default',
                  **kwargs)
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
-При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../authz#mlspark-library-authz)[text=Подробнее про токены]}.
+При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор`, если это еще не сделано.
+1. [Установите библиотеку](../../install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../authz#mlspark-library-authz) с ролью `Администратор`, если это еще не сделано.
 1. Выполните скрипт Python:
 
    ```python
@@ -453,5 +556,4 @@ delete_configmap(cluster_id: str,
    ```
 
    ConfigMap с указанным именем будет удален из кластера Managed Spark. Это можно проверить с помощью метода [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps).
-
-{/cut}
+</details>

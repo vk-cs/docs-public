@@ -1,5 +1,3 @@
-# {heading(Работа с проектами)[id=tools-account-project-settings]}
+# Работа с проектами {params[number=1;position=prefix;anchor=tools-account-project-settings]}
 
-{ifdef(public)}
-Операции по управлению проектами в {var(cloud)}.
-{/ifdef}
+Операции по управлению проектами в VK Cloud.

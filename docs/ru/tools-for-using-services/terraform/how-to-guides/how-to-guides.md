@@ -1,5 +1,3 @@
-# {heading(Практические руководства)[id=terraform-how-to]}
+# Практические руководства {params[number=1;position=prefix;anchor=terraform-how-to]}
 
-{ifdef(public)}
-Использование Terraform в {var(cloud)}.
-{/ifdef}
+Использование Terraform в VK Cloud.

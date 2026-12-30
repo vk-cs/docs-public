@@ -1,53 +1,86 @@
-# {heading(ivkcs_dns ресурсы)[id=ivkcs_dns]}
+# ivkcs_dns ресурсы {params[number=1;position=prefix;anchor=ivkcs_dns]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-`ivkcs_dns` ресурсының аргументтері {linkto(#tab_arguments)[text=%number кестеде]} келтірілген.
 
-{caption(Кесте {counter(table)[id=numb_tab_arguments]} — ivkcs_dns ресурсының аргументтері)[align=right;position=above;id=tab_arguments;number={const(numb_tab_arguments)}]}
-[cols="2,5,2,2,2", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Форматы
-|Міндетті
-|Мән өзгергенде ресурсты қайта жасау
+<info>
 
-|
-`name`
-|
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+`ivkcs_dns` ресурсының аргументтері [1 кестеде](#tab_arguments) келтірілген.
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_arguments" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Кесте 1 — ivkcs_dns ресурсының аргументтері</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+<th class="tableblock halign-left valign-top">Мән өзгергенде ресурсты қайта жасау</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 5-ші немесе одан кейінгі деңгейдің бірегей домен атауы.
 
-{note:info}
+<info>
+
+
 
 Атаудың бірегейлігін қамтамасыз ету үшін қызметті орналастыру UUID идентификаторын атау бөлігі ретінде пайдаланыңыз.
 
-{/note}
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`domain`
-|
+</info></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`domain`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Бұлтты платформа қолдайтын домен.
 
-Мән `xaas.msk.vkcs.cloud` болуы тиіс
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
+Мән `xaas.msk.vkcs.cloud` болуы тиіс</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Хосттың IP-адресі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`ip`
-|
-Хосттың IP-адресі
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
-{caption(`ivkcs_dns` ресурсының мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`ivkcs_dns` ресурсының мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "ivkcs_dns" "dns" {
   name = "<UUID>_testname"
@@ -55,4 +88,6 @@ resource "ivkcs_dns" "dns" {
   ip = "8.8.8.8"
 }
 ```
-{/caption}
+
+</div>
+</div>

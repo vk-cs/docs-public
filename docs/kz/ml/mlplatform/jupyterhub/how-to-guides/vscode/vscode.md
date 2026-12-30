@@ -1,6 +1,13 @@
-# {heading(Visual Studio Code көмегімен JupyterHub-қа қосылу)[id=mlplatform-jupyterhub-htg-vscode]}
+# Visual Studio Code көмегімен JupyterHub-қа қосылу {params[number=1;position=prefix;anchor=mlplatform-jupyterhub-htg-vscode]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұл нұсқаулық жергілікті жұмыс орныңызда орнатылған VS Code пайдаланып, бұлттағы JupyterHub серверіне қосылуға көмектеседі. Осылайша, ресурсты көп қажет ететін есептеулерді іске қосу үшін жергілікті ноутбугыңыздан қуаттырақ бұлт серверлерін пайдалана аласыз.
 
@@ -10,11 +17,15 @@
 
 1. JupyterHub access token-ын алыңыз.
 
-    {note:info}
+    <info>
+
+    
 
     JupyterHub үшінші тарап қолданбаларымен пайдалану үшін өз токендерін жасауға мүмкіндік береді. Бұл токендерді Jupyter Notebook қол жеткізу токені қажет болатын барлық жерде пайдалануға болады. Бұл токен Visual Studio Code үшін қажет.
 
-    {/note}
+    
+
+    </info>
 
     1. JupyterHub-қа логиніңіз бен құпиясөзіңізді енгізіп, авторизациядан өтіңіз.
 
@@ -38,7 +49,9 @@
         https://ml-platform-3c000000000000.ml.msk.vkcs.cloud/jh/user/admin/?token=000f00bdf7d00fbd0000000c0006ebfd
         ```
 
-        {note:warn}
+        <warn>
+
+        
 
         JupyterHub пайдаланушы атыңызда арнайы таңбалар болса, ол экрандалып көрсетілуі мүмкін екеніне назар аударыңыз. Сервер URL-ін құрастыруға арналған дұрыс пайдаланушы атын браузер жолындағы `/user/` бөлігінен кейін көруге болады.
 
@@ -48,7 +61,9 @@
         https://ml-platform-3c000000000000.ml.msk.vkcs.cloud/jh/user/admin/lab
         ```
 
-        {/note}
+        
+
+        </warn>
 
 1. (Қалауыңызша) VS Code үшін [Jupyter Extension](https://devblogs.microsoft.com/python/introducing-the-jupyter-extension-for-vs-code/) кеңейтімін орнатыңыз.
 1. Жасалған қосылымды тексеріңіз.
@@ -59,28 +74,42 @@
 
     Сондай-ақ, жергілікті ортаңызда жоқ, бірақ қашықтағы JupyterHub серверінде бар кітапханаларды импорттап көруге болады.
 
-    {note:info}
+    <info>
+
+    
 
     Пайдаланушыға арналған қашықтағы JupyterHub сервері Notebook ашуға тырысқан сәтте іске қосылып тұруы керек — Visual Studio Code оны автоматты түрде іске қоспайды. Егер ол тоқтатылған болса, JupyterHub-қа кіріп, оны қайта іске қосуыңыз қажет. Бұл үшін жаңа токен керек емес.
 
-    {/note}
+    
 
-    {note:warn}
+    </info>
+
+    <warn>
+
+    
 
     Файлдық жүйеге қол жеткізуді қадағалаңыз. `open()` шақырған кезде (немесе түптеп келгенде оқу үшін файлға жүгінетін көмекші функцияны), ол жергілікті жүйеңіздің ағымдағы директориясынан емес, қашықтағы JupyterHub серверіңіздің үй директориясынан оқылады.
 
     Егер жаңа файлды жергілікті түрде Jupyter notebook жанында қоссаңыз, ол VS Code-тағы Jupyter notebook ішінде оқу үшін автоматты түрде қолжетімді болмайды.
 
-    {/note}
+    
 
-    {note:warn}
+    </warn>
+
+    <warn>
+
+    
 
     Жергілікті түрде `pip` немесе `conda` пакеттерін орнату ешқандай әсер бермейді, себебі сіздің Python kernel бұлттағы қашықтағы JupyterHub серверінде жұмыс істеп тұр. Қажетті пакеттерді бұлттағы JupyterHub ортасына `pip` немесе `conda` арқылы орнатуға болады.
 
-    {/note}
+    
 
-{note:info}
+    </warn>
+
+<info>
+
+
 
 JupyterHub серверіне қосылу туралы қосымша ақпарат [VS Code ресми құжаттамасында](https://code.visualstudio.com/docs/datascience/jupyter-notebooks#_connect-to-a-remote-jupyter-server) берілген.
 
-{/note}
+</info>

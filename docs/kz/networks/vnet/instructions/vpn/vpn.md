@@ -1,21 +1,33 @@
-# {heading(VPN)[id=vnet-vpn]}
+# VPN {params[number=1;position=prefix;anchor=vnet-vpn]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VPN-туннельдерін басқаруға болады: оларды қарау, жобаға қосу және жобадан жою, сондай-ақ туннельдерді өңдеу және қайта іске қосу.
 
-VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[text=SDN]} ішінде қолжетімді. Қолжетімді басқару құралдары қолданылатын SDN-ге байланысты:
+VPN сервисі Neutron және Sprut [SDN](../../concepts/sdn#vnet-sdn) ішінде қолжетімді. Қолжетімді басқару құралдары қолданылатын SDN-ге байланысты:
 
 - Sprut SDN: жеке кабинет интерфейсі, API және Terraform.
-- Neutron SDN: жеке кабинет интерфейсі, API, {linkto(../../../../tools-for-using-services/terraform/how-to-guides/vnet/vpn#terraform-vpn)[text=Terraform]} және {linkto(../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI]}.
+- Neutron SDN: жеке кабинет интерфейсі, API, [Terraform](../../../../tools-for-using-services/terraform/how-to-guides/vnet/vpn#terraform-vpn) және [OpenStack CLI](../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack).
 
-## {heading(VPN-туннельдері тізімін және олар туралы ақпаратты қарау)[id=vnet-vpn-view]}
+## VPN-туннельдері тізімін және олар туралы ақпаратты қарау {params[number=1.1;position=prefix;anchor=vnet-vpn-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **VPN** бөліміне өтіңіз.
 
@@ -25,14 +37,15 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
    Ол туралы толық ақпараты бар бет ашылады. IKE және IPsec параметрлері, endpoint-топтары және туннель туралы ақпаратты көру үшін бет қойындылары арасында ауысыңыз. Осы бетте VPN-туннелінің параметрлерін де өңдеуге болады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} және {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакет]} `python-neutronclient` бірге орнатылған.
-    1. Сіз OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) және [қосымша пакет](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-neutronclient` бірге орнатылған.
+    1. Сіз OpenStack CLI ішінде [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. VPN-туннельдерінің тізімін көру үшін команданы орындаңыз:
 
@@ -78,24 +91,28 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
       openstack vpn service show <VPN-сервис идентификаторы>
       ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## VPN-туннелін қосу {params[number=1.2;position=prefix;anchor=vnet-vpn-add]}
 
-## {heading(VPN-туннелін қосу)[id=vnet-vpn-add]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **VPN** бөліміне өтіңіз.
 1. **VPN қосу** немесе **Қосу** батырмасын басыңыз. Жаңа VPN-туннелін жасау шебері ашылады.
 1. VPN қай SDN ішінде жасалатынын таңдаңыз:
 
-    - **SDN Neutron**: VPN-ді тек {linkto(../../concepts/router#vnet-router-standard)[text=стандартты маршрутизаторға]} Sprut немесе Neutron қосуға болады.
-    - **SDN Sprut**: VPN-ді тек {linkto(../../concepts/router#vnet-router-advanced)[text=жетілдірілген маршрутизаторға]} қосуға болады.
+    - **SDN Neutron**: VPN-ді тек [стандартты маршрутизаторға](../../concepts/router#vnet-router-standard) Sprut немесе Neutron қосуға болады.
+    - **SDN Sprut**: VPN-ді тек [жетілдірілген маршрутизаторға](../../concepts/router#vnet-router-advanced) қосуға болады.
 
 1. IKE баптаңыз:
 
@@ -132,33 +149,46 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
     1. **Маршрутизатор** — ішкі желілері VPN-туннелі арқылы қолжетімді болуы тиіс маршрутизаторды таңдаңыз. Қолжетімді опциялар таңдалған SDN-ге байланысты және олардың арасында тек сыртқы желіге қосылған әрі тағайындалған сыртқы IP-мекенжайы бар маршрутизаторлар ғана болады.
 
-   {note:warn}
+   <warn>
+
+   
    Бір маршрутизатор үшін 500-ден артық қосылым жасамау ұсынылады. Қосылымдар саны бұдан көп болса, қателер туындауы мүмкін.
-   {/note}
+   
+
+   </warn>
 
     1. **Local Endpoint** — ашылмалы тізімнен жергілікті endpoint-топты таңдаңыз. Қажетті топ болмаса, жаңасын жасаңыз:
 
         1. Ашылмалы тізімнен `Жаңа endpoint-топ` тармағын таңдаңыз.
         1. Топ параметрлерін беріңіз:
 
-           {tabs}
-
-           {tab(Neutron)}
+           <tabs>
+           <tablist>
+           <tab>Neutron</tab>
+           <tab>Sprut</tab>
+           </tablist>
+           <tabpanel>
+           
+           
 
             - **Атауы** — жергілікті endpoint-топтың атауы.
             - **Ішкі желілер** — бұрын таңдалған маршрутизаторға қосылған бір немесе бірнеше ішкі желіні таңдаңыз. Бұл ішкі желілер VPN-туннелі арқылы қолжетімді болады.
 
-           {/tab}
-
-           {tab(Sprut)}
+           
+           
+           </tabpanel>
+           <tabpanel>
+           
+           
 
             - **Атауы** — жергілікті endpoint-топтың атауы.
             - **Ішкі желі мекенжайы** — бұрын таңдалған маршрутизаторға қосылған ішкі желінің IP-мекенжайын (CIDR) көрсетіңіз. Бұл ішкі желі VPN-туннелі арқылы қолжетімді болады.
             - (Опционалды түрде) Қосымша ішкі желіні қосу үшін **Тағы бір CIDR қосу** батырмасын басып, VPN-туннелі арқылы қолжетімді болуы тиіс ішкі желінің IP-мекенжайын көрсетіңіз.
 
-           {/tab}
-
-           {/tabs}
+           
+           
+           </tabpanel>
+           </tabs>
 
     1. **Remote Endpoint** — ашылмалы тізімнен қашықтағы (remote) endpoint-топты таңдаңыз. Қажетті топ болмаса, жаңасын жасаңыз:
 
@@ -182,7 +212,9 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
           Қажет болса, тиісті батырманы басып кілтті генерациялаңыз.
 
-          {note:info}
+          <info>
+
+          
           Рұқсат етілген таңбалар:
 
             - латын әліпбиінің бас және кіші әріптері;
@@ -190,7 +222,9 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
             - `-`, `+`, `&`, `!`, `@`, `#`, `$`, `%`, `^`, `*`, `(`, `)`, `,`, `.`, `:`, `;`, `_`, `=`, `<`, `>`, `{`, `}`, `/` арнайы таңбалары.
 
           Кілтте кемінде бір әріп немесе цифр болуы керек.
-          {/note}
+          
+
+          </info>
 
     1. (Опционалды түрде) кеңейтілген параметрлерді көрсетіңіз:
 
@@ -200,16 +234,16 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
             - **Разделить** — трафик селекторларын бөлшектеу, яғни әрбір адрестік префикс жұбы үшін жеке деректерді беру туннелін жасау.
         - **Инициатор күйі** — IPsec-қосылымын орнату кезіндегі мінез-құлық:
 
-            - `bi-directional` (әдепкі бойынша) — {var(cloud)} платформасы жағынан қашықтағы пирмен (remote peer) қосылым орнату әрекеттері жасалады.
+            - `bi-directional` (әдепкі бойынша) — VK Cloud платформасы жағынан қашықтағы пирмен (remote peer) қосылым орнату әрекеттері жасалады.
             - `response-only` — платформа VPN-қосылымын қашықтағы пир бастайды деп күтеді және оны өздігінен орнатуға тырыспайды.
 
         - Қашықтағы пирдің қолжетімсіздігін анықтау параметрлері (Dead Peer Detection, DPD):
 
-            - **Пирдің қолжетімсіздігі анықталғанда** — қашықтағы пир қолжетімсіз болса, {var(cloud)} платформасының әрекетін анықтайды:
+            - **Пирдің қолжетімсіздігі анықталғанда** — қашықтағы пир қолжетімсіз болса, VK Cloud платформасының әрекетін анықтайды:
 
                 - `hold` (әдепкі бойынша) — қолжетімсіздік анықталғанда IPsec-қосылымы үзіледі. Қосылымды тек қашықтағы пир ғана қайта орната алады.
                 - `clear` — қолжетімсіздік анықталғанда IPsec-қосылымы үзіледі. Қашықтағы пир бұған әрекеттенсе де, қосылым қайта орнатылмайды.
-                - `restart` — қолжетімсіздік анықталғанда IPsec-қосылымы үзіледі. {var(cloud)} платформасы қашықтағы пирмен қосылымды қайта орнатуға тырысады.
+                - `restart` — қолжетімсіздік анықталғанда IPsec-қосылымы үзіледі. VK Cloud платформасы қашықтағы пирмен қосылымды қайта орнатуға тырысады.
 
             - **Пирдің қолжетімсіздігін анықтау интервалы** — тексеру DPD-хабарламалары қандай аралықпен (секундпен) жіберілетіні.
 
@@ -219,14 +253,15 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
 1. **VPN-туннелін жасау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} және {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакет]} `python-neutronclient` бірге орнатылған.
-    1. Сіз OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) және [қосымша пакет](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-neutronclient` бірге орнатылған.
+    1. Сіз OpenStack CLI ішінде [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. IKE баптаңыз:
 
@@ -244,9 +279,14 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
     1. Егер алдыңғы қадамда сәйкес IKE-саясаты табылмаса, оны жасаңыз:
 
-       {tabs}
-
-       {tab(Linux/macOS (bash, zsh))}
+       <tabs>
+       <tablist>
+       <tab>Linux/macOS (bash, zsh)</tab>
+       <tab>Windows (PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn ike policy create <саясат атауы> \
@@ -257,9 +297,12 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --pfs <Диффи-Хеллман тобы: group5, group2, group14>
        ```
 
-       {/tab}
-
-       {tab(Windows (PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn ike policy create <саясат атауы> `
@@ -270,9 +313,10 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --pfs <Диффи-Хеллман тобы: group5, group2, group14>
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Жасалғаннан кейін оның идентификаторын қамтитын жасалған объект туралы ақпарат шығарылады. VPN-туннелі пайдаланатын саясат идентификаторын (`id`) жазып алыңыз.
 
@@ -292,9 +336,14 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
     1. Егер алдыңғы қадамда сәйкес IPsec-саясаты табылмаса, оны жасаңыз:
 
-       {tabs}
-
-       {tab(Linux/macOS (bash, zsh))}
+       <tabs>
+       <tablist>
+       <tab>Linux/macOS (bash, zsh)</tab>
+       <tab>Windows (PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn ipsec policy create <саясат атауы> \
@@ -304,9 +353,12 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --pfs <Диффи-Хеллман тобы: group5, group2, group14>
        ```
 
-       {/tab}
-
-       {tab(Windows (PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn ipsec policy create <саясат атауы> `
@@ -316,9 +368,10 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --pfs <Диффи-Хеллман тобы: group5, group2, group14>
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Жасалғаннан кейін оның идентификаторын қамтитын жасалған объект туралы ақпарат шығарылады. VPN-туннелі пайдаланатын саясат идентификаторын жазып алыңыз.
 
@@ -340,9 +393,14 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
     1. Осы маршрутизаторды пайдаланатын VPN-сервисті жасаңыз:
 
-       {tabs}
-
-       {tab(Linux/macOS (bash, zsh))}
+       <tabs>
+       <tablist>
+       <tab>Linux/macOS (bash, zsh)</tab>
+       <tab>Windows (PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn service create <VPN-СЕРВИС_АТАУЫ> \
@@ -350,9 +408,12 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --enable
        ```
 
-       {/tab}
-
-       {tab(Windows (PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn service create <VPN-СЕРВИС_АТАУЫ> `
@@ -360,9 +421,10 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --enable
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Жасалғаннан кейін оның идентификаторын қамтитын жасалған объект туралы ақпарат шығарылады. VPN-туннелі пайдаланатын VPN-сервис идентификаторын жазып алыңыз.
 
@@ -387,9 +449,14 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
     1. Егер сәйкес жергілікті endpoint-топ табылмаса, оны жасаңыз:
 
-       {tabs}
-
-       {tab(Linux/macOS (bash, zsh))}
+       <tabs>
+       <tablist>
+       <tab>Linux/macOS (bash, zsh)</tab>
+       <tab>Windows (PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn endpoint group create <ЖЕРГІЛІКТІ_ENDPOINT-ТОП_АТАУЫ> \
@@ -399,9 +466,12 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --value <ҚОСЫМША_ІШКІ_ЖЕЛІ_ID>
        ```
 
-       {/tab}
-
-       {tab(Windows (PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn endpoint group create <ЖЕРГІЛІКТІ_ENDPOINT-ТОП_АТАУЫ> `
@@ -411,17 +481,23 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --value <ҚОСЫМША_ІШКІ_ЖЕЛІ_ID>
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Жасалғаннан кейін оның идентификаторын қамтитын жасалған объект туралы ақпарат шығарылады. VPN-туннелі пайдаланатын жергілікті endpoint-топ идентификаторын жазып алыңыз.
 
     1. Егер сәйкес қашықтағы endpoint-топ табылмаса, оны жасаңыз:
 
-       {tabs}
-
-       {tab(Linux/macOS (bash, zsh))}
+       <tabs>
+       <tablist>
+       <tab>Linux/macOS (bash, zsh)</tab>
+       <tab>Windows (PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn endpoint group create <ҚАШЫҚТАҒЫ_ENDPOINT-ТОП_АТАУЫ> \
@@ -431,9 +507,12 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --value "<ҚОСЫМША_ҚАШЫҚТАҒЫ_ІШКІ_ЖЕЛІ>"
        ```
 
-       {/tab}
-
-       {tab(Windows (PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        openstack vpn endpoint group create <ҚАШЫҚТАҒЫ_ENDPOINT-ТОП_АТАУЫ> `
@@ -443,17 +522,23 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --value "<ҚОСЫМША_ҚАШЫҚТАҒЫ_ІШКІ_ЖЕЛІ>"
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Жасалғаннан кейін оның идентификаторын қамтитын жасалған объект туралы ақпарат шығарылады. VPN-туннелі пайдаланатын қашықтағы endpoint-топ идентификаторын жазып алыңыз.
 
 1. VPN-туннелін жасаңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack vpn ipsec site connection create <VPN-ТУННЕЛІ_АТАУЫ> \
@@ -470,9 +555,12 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
      --enable
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack vpn ipsec site connection create <VPN_ТУННЕЛІ_АТАУЫ_> `
@@ -489,9 +577,10 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
      --enable
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Ортақ пайдаланылатын кілтте рұқсат етілген таңбалар:
 
@@ -501,7 +590,9 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
    Кілтте кемінде бір әріп немесе цифр болуы керек.
 
-   {note:warn}
+   <warn>
+
+   
    Кейбір арнайы таңбалар, мысалы `#`, `&` немесе `{`, операциялық жүйе тарапынан интерпретациялануы мүмкін. Бұл жағдайда ортақ пайдаланылатын кілт қате болады және VPN-туннелі жұмыс істемейді, сондықтан кілтті міндетті түрде `""` таңбалары арқылы экранирлеңіз.
    Мысал:
 
@@ -509,19 +600,25 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
     --psk "k7@Jm4Px&9Lq#Wn2!v5*Cz8$Ys3%Ft6^Rg1=Hd0+Bl9}Qw7{Ko5&Np3@Xr1*Mj4"
     ```
 
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(VPN-туннелін өңдеу)[id=vnet-vpn-edit]}
+## VPN-туннелін өңдеу {params[number=1.3;position=prefix;anchor=vnet-vpn-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **VPN** бөліміне өтіңіз.
 1. Қажетті VPN-туннелі үшін ![ ](../../../../assets/more-icon.svg "inline") батырмасын басып, **VPN өңдеу** тармағын таңдаңыз.
@@ -532,24 +629,33 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
         1. Ашылмалы тізімнен `Жаңа endpoint-тобы` тармағын таңдаңыз.
         1. Топ баптауларын орнатыңыз:
 
-           {tabs}
-
-           {tab(Neutron)}
+           <tabs>
+           <tablist>
+           <tab>Neutron</tab>
+           <tab>Sprut</tab>
+           </tablist>
+           <tabpanel>
+           
+           
 
             - **Атауы** — жергілікті endpoint-тобының атауы.
             - **Ішкі желілер** — бұрын таңдалған маршрутизаторға қосылған бір немесе бірнеше ішкі желіні таңдаңыз. Бұл ішкі желілер VPN-туннелі арқылы қолжетімді болады.
 
-           {/tab}
-
-           {tab(Sprut)}
+           
+           
+           </tabpanel>
+           <tabpanel>
+           
+           
 
             - **Атауы** — жергілікті endpoint-тобының атауы.
             - **Ішкі желі мекенжайы** — бұрын таңдалған маршрутизаторға қосылған ішкі желінің IP-мекенжайын (CIDR) көрсетіңіз. Бұл ішкі желі VPN-туннелі арқылы қолжетімді болады.
             - (Опционалды) Қосымша ішкі желіні қосу үшін **Тағы бір CIDR қосу** түймесін басып, VPN-туннелі арқылы қолжетімді болуы тиіс ішкі желінің IP-мекенжайын көрсетіңіз.
 
-           {/tab}
-
-           {/tabs}
+           
+           
+           </tabpanel>
+           </tabs>
 
     1. **Remote Endpoint** — ашылмалы тізімнен қашықтағы (remote) endpoint-тобын таңдаңыз. Егер қажетті топ болмаса, жаңасын жасаңыз:
 
@@ -572,7 +678,9 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
           Қажет болса, тиісті батырманы басып кілтті генерациялаңыз.
 
-          {note:info}
+          <info>
+
+          
           Рұқсат етілген таңбалар:
 
             - латын әліпбиінің бас және кіші әріптері;
@@ -580,7 +688,9 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
             - `-`, `+`, `&`, `!`, `@`, `#`, `$`, `%`, `^`, `*`, `(`, `)`, `,`, `.`, `:`, `;`, `_`, `=`, `<`, `>`, `{`, `}`, `/` арнайы таңбалары.
 
           Кілтте кемінде бір әріп немесе бір цифр болуы керек.
-          {/note}
+          
+
+          </info>
 
     1. (Опционалды) кеңейтілген баптаулар:
 
@@ -590,16 +700,16 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
             - **Бөлу** — трафик селекторларын бөлшектеу, яғни адрестік префикстердің әрбір жұбы үшін жеке деректерді беру туннелін жасау.
         - **Инициатор күйі** — IPsec-қосылымын орнату кезіндегі әрекет:
 
-            - `bi-directional` (әдепкі бойынша) — {var(cloud)} платформасы жағынан қашықтағы пирмен (remote peer) қосылым орнату әрекеттері жасалады.
+            - `bi-directional` (әдепкі бойынша) — VK Cloud платформасы жағынан қашықтағы пирмен (remote peer) қосылым орнату әрекеттері жасалады.
             - `response-only` — платформа VPN-қосылымын қашықтағы пир бастайды деп күтеді және оны өздігінен орнатуға тырыспайды.
 
         - Қашықтағы пирдің қолжетімсіздігін анықтау баптаулары (Dead Peer Detection, DPD):
 
-            - **Пирдің қолжетімсіздігі анықталған кезде** — қашықтағы пир қолжетімсіз болса, {var(cloud)} платформасының әрекетін анықтайды:
+            - **Пирдің қолжетімсіздігі анықталған кезде** — қашықтағы пир қолжетімсіз болса, VK Cloud платформасының әрекетін анықтайды:
 
                 - `hold` (әдепкі бойынша) — қолжетімсіздік анықталғанда IPsec-қосылымы үзіледі. Қосылымды тек қашықтағы пир ғана қайта орната алады.
                 - `clear` — қолжетімсіздік анықталғанда IPsec-қосылымы үзіледі. Қашықтағы пир бұған әрекет жасаса да, қосылым қайта орнатылмайды.
-                - `restart` — қолжетімсіздік анықталғанда IPsec-қосылымы үзіледі. {var(cloud)} платформасы қашықтағы пирмен қосылымды қайта орнатуға тырысады.
+                - `restart` — қолжетімсіздік анықталғанда IPsec-қосылымы үзіледі. VK Cloud платформасы қашықтағы пирмен қосылымды қайта орнатуға тырысады.
 
             - **Пирдің қолжетімсіздігін анықтау аралығы** — тексеру DPD-хабарламаларын қандай аралықпен (секундпен) жіберу керек.
 
@@ -609,14 +719,15 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
 1. **Сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI `python-neutronclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI `python-neutronclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Өңдеу қажет VPN-туннелі туралы толық ақпаратты қараңыз.
 
@@ -641,9 +752,14 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
     1. Егер қолайлы жергілікті endpoint-тобы табылмаса, оны жасаңыз:
 
-      {tabs}
-
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack vpn endpoint group create <ИМЯ_ЛОКАЛЬНОЙ_ENDPOINT-ГРУППЫ> \
@@ -653,9 +769,12 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
         --value <ID_ДОПОЛНИТЕЛЬНОЙ_ПОДСЕТИ>
       ```
 
-       {/tab}
-
-       {tab(Windows (PowerShell))}
+       
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
        ```console
        openstack vpn endpoint group create <ИМЯ_ЛОКАЛЬНОЙ_ENDPOINT-ГРУППЫ> `
@@ -665,17 +784,23 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --value <ID_ДОПОЛНИТЕЛЬНОЙ_ПОДСЕТИ>
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+      
+      </tabpanel>
+      </tabs>
 
        Жасалғаннан кейін оның идентификаторын қамтитын жасалған объект туралы ақпарат шығарылады. VPN-туннель пайдаланатын жергілікті endpoint-топ идентификаторын жазып алыңыз.
 
     1. Егер қолайлы қашықтағы endpoint-тобы табылмаса, оны жасаңыз:
 
-      {tabs}
-
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack vpn endpoint group create <ИМЯ_УДАЛЕННОЙ_ENDPOINT-ГРУППЫ> \
@@ -685,9 +810,12 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
         --value "<ДОПОЛНИТЕЛЬНАЯ_УДАЛЕННАЯ_ПОДСЕТЬ>"
       ```
 
-      {/tab}
-
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
        openstack vpn endpoint group create <ИМЯ_УДАЛЕННОЙ_ENDPOINT-ГРУППЫ> `
@@ -697,17 +825,23 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
          --value "<ДОПОЛНИТЕЛЬНАЯ_УДАЛЕННАЯ_ПОДСЕТЬ>"
      ```
 
-     {/tab}
-
-     {/tabs}
+     
+      
+      </tabpanel>
+      </tabs>
 
      Жасалғаннан кейін оның идентификаторын қамтитын жасалған объект туралы ақпарат шығарылады. VPN-туннель пайдаланатын қашықтағы endpoint-топ идентификаторын жазып алыңыз.
 
 1. VPN-туннелі баптауларын өңдеңіз:
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack vpn ipsec site connection set <ID_VPN-ТУННЕЛЯ> \
@@ -722,9 +856,12 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
      --enable
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack vpn ipsec site connection set <ID_VPN-ТУННЕЛЯ> `
@@ -739,9 +876,10 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
      --enable
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Ортақ пайдалану кілтінде рұқсат етілген таңбалар:
 
@@ -751,80 +889,105 @@ VPN сервисі Neutron және Sprut {linkto(../../concepts/sdn#vnet-sdn)[t
 
    Кілтте кемінде бір әріп немесе бір цифр болуы керек.
 
-   {note:warn}
+   <warn>
+
+   
    Кейбір арнайы таңбалар, мысалы `#`, `&` немесе `{`, операциялық жүйе арқылы интерпретациялануы мүмкін. Бұл жағдайда ортақ пайдалану кілті қате болады және VPN-туннелі жұмыс істемейді, сондықтан кілтті `""` таңбаларының көмегімен міндетті түрде экрандаңыз.
    Мысал:
 
     ```console
     --psk "k7@Jm4Px&9Lq#Wn2!v5*Cz8$Ys3%Ft6^Rg1=Hd0+Bl9}Qw7{Ko5&Np3@Xr1*Mj4"
     ```
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(VPN-туннелін қайта іске қосу)[id=vnet-vpn-restart]}
+## VPN-туннелін қайта іске қосу {params[number=1.4;position=prefix;anchor=vnet-vpn-restart]}
 
-{note:info}
+<info>
+
+
 VPN-туннелін қайта іске қосу тек SDN Neutron-тағы VPN үшін қолжетімді. SDN Sprut-та туннельдің барлық өзгерістері автоматты түрде қолданылады, қайта іске қосу талап етілмейді.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **VPN** бөліміне өтіңіз.
 1. Қажетті VPN-туннелі үшін ![ ](../../../../assets/more-icon.svg "inline") батырмасын басып, **VPN қайта іске қосу** тармағын таңдаңыз.
 1. Ескертуді оқыңыз.
 1. **Қайта жүктеу** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI `python-neutronclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI `python-neutronclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Қайта іске қосу қажет VPN-туннелі туралы толық ақпаратты қараңыз.
 
 1. Келесі команданы орындаңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack vpn service set <ID_VPN-СЕРВИСА> --disable && openstack vpn service set <ID_VPN-СЕРВИСА> --enable
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack vpn service set <ID_VPN-СЕРВИСА> --disable; openstack vpn service set <ID_VPN-СЕРВИСА> --enable
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## VPN-туннелін жою {params[number=1.5;position=prefix;anchor=vnet-vpn-delete]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-## {heading(VPN-туннелін жою)[id=vnet-vpn-delete]}
 
-{tabs}
 
-{tab(Жеке кабинет)}
-
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **VPN** бөліміне өтіңіз.
 1. Қажетті VPN-туннелі үшін ![ ](../../../../assets/more-icon.svg "inline") батырмасын басып, **VPN жою** тармағын таңдаңыз.
@@ -838,14 +1001,15 @@ VPN-туннелін қайта іске қосу тек SDN Neutron-тағы VP
 
 1. **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI `python-neutronclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI `python-neutronclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. VPN-туннельдер тізімін қарап, жою қажет туннельдің идентификаторын табыңыз.
 
@@ -867,9 +1031,14 @@ VPN-туннелін қайта іске қосу тек SDN Neutron-тағы VP
 
 1. VPN-туннелін және онымен байланысты барлық объектілерді жою үшін келесі команданы орындаңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack vpn ipsec site connection delete <ID_VPN-ТУННЕЛЯ>
@@ -881,9 +1050,12 @@ VPN-туннелін қайта іске қосу тек SDN Neutron-тағы VP
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack vpn ipsec site connection delete <ID_VPN-ТУННЕЛЯ>; `
@@ -894,10 +1066,10 @@ VPN-туннелін қайта іске қосу тек SDN Neutron-тағы VP
    openstack vpn service delete <ID_VPN-СЕРВИСА,_КОТОРЫЙ_ОБСЛУЖИВАЕТ_ЭТОТ_VPN-ТУННЕЛЬ>
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

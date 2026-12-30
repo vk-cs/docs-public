@@ -1,16 +1,47 @@
-# {heading(Просмотр статистики потребления)[id=ai-space-instructions-billing-statistics]}
+# Просмотр статистики потребления {params[number=1;position=prefix;anchor=ai-space-instructions-billing-statistics]}
 
-Личную статистику видит каждый пользователь. Просматривать статистику организации и выгружать отчет по ней могут {linkto(../../../concepts/roles#ai-space-concepts-roles)[text=владелец и администраторы организации]}.
+Личную статистику видит каждый пользователь. Просматривать статистику организации и выгружать отчет по ней могут [владелец и администраторы организации](../../../concepts/roles#ai-space-concepts-roles).
 
-Построчные операции и детализацию по ключам можно {linkto(../balance#ai-space-instructions-billing-balance-detail)[text=выгрузить]} в разделе **Баланс**.
+Построчные операции и детализацию по ключам можно [выгрузить](../balance#ai-space-instructions-billing-balance-detail) в разделе **Баланс**.
 
-## {heading(Просмотр личной статистики)[id=ai-space-instructions-billing-statistics-personal]}
+## Просмотр личной статистики {params[number=1.1;position=prefix;anchor=ai-space-instructions-billing-statistics-personal]}
 
 Личная статистика показывает расход по вашим запросам во всех проектах организации, в которых вы состоите.
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на имя пользователя в шапке страницы и выберите пункт **Моя статистика**.
 1. Перейдите на вкладку **По проектам** или **По моделям**.
@@ -18,11 +49,42 @@
 
 Чтобы выгрузить отчет в формате XLSX, нажмите кнопку **Скачать Excel**. Файл будет загружен на ваш компьютер.
 
-## {heading(Просмотр статистики организации)[id=ai-space-instructions-billing-statistics-view]}
+## Просмотр статистики организации {params[number=1.2;position=prefix;anchor=ai-space-instructions-billing-statistics-view]}
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Откройте раздел **Статистика** одним из способов:
 
@@ -33,13 +95,44 @@
 1. Перейдите на вкладку **По проектам**, **По пользователям** или **По виртуальным пользователям**.
 1. (Опционально) Найдите нужную строку через поиск.
 
-Расход {linkto(../../../concepts/organization#ai-space-concepts-organization-users)[text=виртуальных пользователей]} смотрите в разрезе **По виртуальным пользователям**. В разрезе **По пользователям** их нет, поэтому сумма по пользователям может быть меньше итога организации.
+Расход [виртуальных пользователей](../../../concepts/organization#ai-space-concepts-organization-users) смотрите в разрезе **По виртуальным пользователям**. В разрезе **По пользователям** их нет, поэтому сумма по пользователям может быть меньше итога организации.
 
-## {heading(Выгрузка отчета по организации)[id=ai-space-instructions-billing-statistics-export]}
+## Выгрузка отчета по организации {params[number=1.3;position=prefix;anchor=ai-space-instructions-billing-statistics-export]}
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Откройте раздел **Статистика** одним из способов:
 

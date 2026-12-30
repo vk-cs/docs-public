@@ -1,7 +1,7 @@
-# {heading(Ошибка при добавлении POST в список разрешенных методов)[id=cdn-post-method-add-error]}
+# Ошибка при добавлении POST в список разрешенных методов {params[number=1;position=prefix;anchor=cdn-post-method-add-error]}
 
 При добавлении POST в список разрешенных HTTP-методов возникает ошибка. Метод POST обычно не подлежит кешированию и часто исключается из списков разрешенных методов для кеширования в CDN. 
 
-### {heading(Решение)[id=cdn-post-method-add-error-decision]}
+### Решение {params[anchor=cdn-post-method-add-error-decision]}
 
 Если вы настраиваете список методов, которые проксируются на источник, метод POST не получится добавить в настройки кеширования.

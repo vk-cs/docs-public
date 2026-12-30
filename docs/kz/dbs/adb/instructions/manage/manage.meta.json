@@ -1,14 +1,8 @@
 {
-  "title": "Кластерді басқару",
-  "shortDescription": "Кластер ресурстарын масштабтау және ADB кластерін жою",
-  "metaDescription": "Arenadata DB as a Service VK Cloud: өрістетілген кластерді басқару жөніндегі нұсқаулықтар",
-  "sectionTitle": "Кластерді басқару",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "3c5e5ba7-fed4-4b31-a948-9d3d904c3e7b"
+    "title": "Кластерді басқару",
+    "shortDescription": "Кластер ресурстарын масштабтау және ADB кластерін жою",
+    "metaDescription": "Arenadata DB as a Service VK Cloud: өрістетілген кластерді басқару жөніндегі нұсқаулықтар",
+    "sectionTitle": "Кластерді басқару",
+    "icon": "",
+    "weight": 2
 }

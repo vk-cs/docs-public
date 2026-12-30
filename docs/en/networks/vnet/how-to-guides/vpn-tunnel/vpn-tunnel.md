@@ -1,12 +1,14 @@
 
 Throughout this guide, a VK Cloud subnet will be connected with the client subnet via a VPN tunnel. This VPN tunnel will be built to another network of the VK Cloud platform, and a virtual machine will be used as a VPN endpoint. Several virtual machines will also be created to test the functionality of the tunnel.
 
-{note:warn}
+<warn>
+
+
 
 The VPN service is only available in networks created with use of [Neutron SDN]( ../../concepts/architecture#sdns_used).
 For networks created with use of Sprut SDN, set up a tunnel via [advanced router](/en/networks/directconnect/how-to-guides/dc-advanced-router).
 
-{/note}
+</warn>
 
 The guide can be adapted to work with any other VPN endpoint, such as a corporate firewall or other network equipment.
 
@@ -16,15 +18,24 @@ The guide can be adapted to work with any other VPN endpoint, such as a corporat
 
 1. [Create](/en/networks/vnet/instructions/net#vnet-net-add) networks.
 
-   {note:info}
+   <info>
+
+   
 
    You can create a network with any parameters you choose. Adjust the next steps in this scenario as needed.
 
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Client network)}
+   <tabs>
+   <tablist>
+   <tab>Client network</tab>
+   <tab>Virtual network</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    This network will act as the client network.
 
@@ -43,9 +54,12 @@ The guide can be adapted to work with any other VPN endpoint, such as a corporat
       - **DHCP IP address pool**: `172.16.0.2 - 172.16.0.6`.
       - **Private DNS**: Make sure this option is selected.
 
-   {/tab}
-
-   {tab(Virtual network)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     This network will act as a virtual network.
 
@@ -63,9 +77,10 @@ The guide can be adapted to work with any other VPN endpoint, such as a corporat
       - **Enable DHCP**: Make sure this option is selected.
       - **DHCP IP address pool**: `10.0.0.2 - 10.0.0.6`.
       - **Private DNS**: Make sure this option is selected.
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Determine which routers have been created for these networks. This information will be needed when you configure the VPN further.
 
@@ -81,11 +96,15 @@ The guide can be adapted to work with any other VPN endpoint, such as a corporat
     1. Click the **Ports** tab.
     1. Find the `SNAT` device port in the list of ports and copy its IP address.
 
-       {note:info}
+       <info>
+
+       
 
        If you do not find the `SNAT` device port in the list, make sure that SDN Neutron was selected when creating the virtual network.
 
-       {/note}
+       
+
+       </info>
 
 1. Create a virtual machine that will act as a VPN gateway on the `clientNet` client network, with the following settings:
 
@@ -111,15 +130,22 @@ The guide can be adapted to work with any other VPN endpoint, such as a corporat
    | Cloud VPN Gateway Virtual Subnet                                     | `10.0.0.0/29`   |
    | IP address of the `SNAT` port in the cloud subnet                    | `10.0.0.5`      |
 
-![Example Infrastructure](./assets/vpn-tunnel.png){params[noBorder=true]}
+<img src="./assets/vpn-tunnel.png" alt="Example Infrastructure" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(1. Set up a VPN tunnel on the cloud side)[id=1_set_up_a_vpn_tunnel_on_the_cloud_side]}
+## 1. Set up a VPN tunnel on the cloud side {params[anchor=1_set_up_a_vpn_tunnel_on_the_cloud_side]}
 
 [Create a VPN](/en/networks/vnet/instructions/vpn) with the following settings:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>1. Setting up IKE</tab>
+<tab>2. Configuring IPsec</tab>
+<tab>3. Creating Endpoint Groups</tab>
+<tab>4. Tunnel setup</tab>
+</tablist>
+<tabpanel>
 
-{tab(1. Setting up IKE)}
+
 
 Select **IKE Policy** - `New IKE Policy`, and set:
 
@@ -130,9 +156,10 @@ Select **IKE Policy** - `New IKE Policy`, and set:
 - **IKE version**: `v2`.
 - **Diffie-Hellman group**: `group14`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(2. Configuring IPsec)}
+
 
 Select **IPsec Policy** - `New IPsec Policy`, and set:
 
@@ -142,9 +169,10 @@ Select **IPsec Policy** - `New IPsec Policy`, and set:
 - **Encryption algorithm**: `aes-256`.
 - **Diffie-Hellman group**: `group14`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(3. Creating Endpoint Groups)}
+
 
 Choose:
 
@@ -158,9 +186,10 @@ Choose:
   - **Group name**: `client-endpoint-group`.
   - **Subnet address**: `172.16.0.0/29`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(4. Tunnel setup)}
+
 
 Select **Settings** - `Basic`, and set:
 
@@ -177,9 +206,8 @@ Select **Settings** - `Basic`, and set:
     - numbers
     - special characters `-`, `+`, `&`, `!`, `@`, `#`, `$`, `%`, `^`, `*`, `(`, `)`, `,`, `.`, `:`, `;`, `_`, `=`, `<`, `>`, `{`, `}`, `/`
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## 2. Set up a VPN tunnel on the side of the client network
 
@@ -232,11 +260,15 @@ Select **Settings** - `Basic`, and set:
       auto=start
    ```
 
-   {note:info}
+   <info>
+
+   
 
    For the Diffie-Hellman group `group14`, the equivalent notation is `modp_2048`. The mapping of `modp` to group names is given in [RFC 3526](https://www.rfc-editor.org/rfc/rfc3526).
 
-   {/note}
+   
+
+   </info>
 
 1. Specify the pre-shared key (PSK) in the `/etc/ipsec.secrets` file. The key must match the key specified [on the cloud side](#1_set_up_a_vpn_tunnel_on_the_cloud_side):
 
@@ -244,7 +276,9 @@ Select **Settings** - `Basic`, and set:
    192.0.2.200 192.0.2.100 : PSK "<PRE-SHARED_KEY_SPECIFIED_PREVIOUSLY>"
    ```
 
-    {note:warn}
+    <warn>
+
+    
 
     Some special characters, such as `#`, `&`, or `{`, can be interpreted by the operating system. In this case, the key will be invalid and the VPN tunnel will not work. Don't forget to escape the PSK using the `""` characters.
 
@@ -254,7 +288,9 @@ Select **Settings** - `Basic`, and set:
     192.0.2.200 192.0.2.100 : PSK "k7@Jm4Px&9Lq#Wn2!v5*Cz8$Ys3%Ft6^Rg1=Hd0+Bl9}Qw7{Ko5&Np3@Xr1*Mj4"
     ```
 
-    {/note}
+    
+
+    </warn>
 
 1. Restart the StrongSwan service:
 
@@ -266,9 +302,14 @@ Select **Settings** - `Basic`, and set:
 
 In order for traffic to pass through the VPN tunnel, you need to add static routes:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>On the side of the cloud network</tab>
+<tab>On the side of the client network</tab>
+</tablist>
+<tabpanel>
 
-{tab(On the side of the cloud network)}
+
 
 1. Open the page with the list of subnets for the `vkcloudNet` network in your management console.
 1. Expand the `vkcloudSubnet` subnet menu and select `Edit Subnet`.
@@ -279,9 +320,10 @@ In order for traffic to pass through the VPN tunnel, you need to add static rout
    172.16.0.0/29 - 10.0.0.5
    ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(On the side of the client network)}
+
 
 1. Open the page with information about the router `router_1234` in your management console, to which the client subnet `clientSubnet` and the VPN gateway `client_vpn_gw` are connected.
 1. On the **Static Routes** tab, click the **Add Static Route** button.
@@ -292,9 +334,8 @@ In order for traffic to pass through the VPN tunnel, you need to add static rout
 
 1. Click the **Add route** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## 4. Check if the VPN tunnel is working
 
@@ -347,11 +388,15 @@ If you no longer need the created resources, delete them:
 1. [Delete](../../instructions/vpn#vnet-vpn-delete) VPN tunnel.
 1. [Delete](../../instructions/router#vnet-router-static-routs-manage) static routes defined on the side of the client network.
 
-   {note:info}
+   <info>
+
+   
 
    Static routes on the side of the cloud network will be deleted along with the subnet for which they were registered.
 
-   {/note}
+   
+
+   </info>
 
 1. [Delete](../../instructions/router#vnet-router-delete) client and cloud network routers.
 1. Delete the client and cloud [subnets](../../instructions/net#vnet-net-subnet-delete) and [networks](../../instructions/net#vnet-net-delete).

@@ -1,13 +1,22 @@
-# {heading(Check Point CloudGuard Network орнату)[id=marketplace-checkpoint-start]}
+# Check Point CloudGuard Network орнату {params[number=1;position=prefix;anchor=marketplace-checkpoint-start]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Инфрақұрылымыңызды мүмкін болатын веб-қауіптерден Check Point CloudGuard Network қызметі арқылы қорғауға болады. Бұл қызмет — кез келген типтегі бұлдыртта (облыста) қауіптердің алдын алудың жетілдірілген шешімі мен желіні қорғауды қамтитын кешенді шешім. Check Point CloudGuard Network қызметі мыналарды қамтиды:
 
 - Security Gateway BYOL — виртуалды қақпа (жаңа буын файерволы);
 - Security Management BYOL — қызметті басқару сервері.
 
-{cut(Қызметтің жұмыс принципі)}
+<details>
+<summary>Қызметтің жұмыс принципі</summary>
+
 
 1. Бір немесе әр түрлі желілерде екі ВМ жасалады: виртуалды қақпа және басқару сервері, — олардың ішінде GAiA ОС алдын ала орнатылған.
 1. Осы ВМ-дердің әрқайсысында алғашқы қосылғанда алғашқы баптау шебері іске қосылады, ол осы ВМ-дермен веб-интерфейс арқылы кейінгі жұмыс үшін бастапқы параметрлерді баптауға мүмкіндік береді.
@@ -17,8 +26,7 @@
    - виртуалды қақпаның басқару серверімен байланысын баптау;
    - қажетті лицензияларды қосу арқылы қауіпсіздік саясатын баптау;
    - резервтік көшірмелеуді баптау.
-
-{/cut}
+</details>
 
 Нұсқаулықтың барлық қадамдарынан өткеннен кейін сіз:
 
@@ -31,26 +39,34 @@
 
 Check Point CloudGuard Network қызметін пайдалана отырып, сіз [қолданбалар дүкенінің](../../../../start/legal/offer/private-special-conditions/policy-marketplace) лицензиялық келісіміне, сондай-ақ [Check Point лицензиялық келісіміне](https://www.checkpoint.com/support-services/software-license-agreement-limited-hardware-warranty) келісесіз.
 
-{note:warn}
-Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бойынша ұсынылады. Қызметті пайдалану лицензиясын сатып алу үшін Check Point серіктесіне [cpcloud@proway.tech](mailto:cpcloud@proway.tech) поштасы арқылы жазыңыз.
-{/note}
+<warn>
 
-## {heading(Подготовительные шаги)[id=preparatory_steps]}
+
+Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бойынша ұсынылады. Қызметті пайдалану лицензиясын сатып алу үшін Check Point серіктесіне [cpcloud@proway.tech](mailto:cpcloud@proway.tech) поштасы арқылы жазыңыз.
+
+</warn>
+
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=preparatory_steps]}
 
 1. VK Cloud-та [тіркеліңіз](/kz/intro/onboarding/account).
 1. Желі топологиясы мен адрестеуді жоспарлаңыз: виртуалды шлюз бен басқару сервері бір желіде ме, әлде әртүрлі желілерде ме орналасатынын ойластырыңыз. Әдепкі бойынша шлюз бен басқару серверін өрістету кезінде бір желі пайдаланылады.
 1. (Опционалды) Сатып алынған Check Point лицензияларына байланысты Check Point CloudGuard Network басқару сервері өрістетілетін ВМ дискінің қажетті көлемін бағалаңыз.
 
-   {cut(Требования к инфраструктуре виртуального шлюза)}
+   <details>
+   <summary>Требования к инфраструктуре виртуального шлюза</summary>
+
 
    | Жүйелік талаптар | CPU саны, дана | RAM көлемі, ГБ | Қатты диск көлемі, кемінде ГБ |
    |------------------|----------------|----------------|-------------------------------|
    | Минималды        | 1              | 8              | 100                           |
    | Оңтайлы          | 2              | 12             | 150                           |
 
-   {/cut}
+   
+   </details>
 
-   {cut(Требования к инфраструктуре сервера управления)}
+   <details>
+   <summary>Требования к инфраструктуре сервера управления</summary>
+
 
    | Лицензия             | CPU саны, дана | RAM көлемі, ГБ | Қатты диск көлемі, кемінде ГБ |
    |----------------------|----------------|----------------|-------------------------------|
@@ -58,7 +74,8 @@ Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бой
    | Network Policy Management blade \+ SmartLog | 2 | 10 | 200                           |
    | Network Policy Management blade \+ SmartLog \+ SmartEvent/SmartReporter | 4 | 12 | 200 |
 
-   {/cut}
+   
+   </details>
 
 1. (Опционалды) Егер бұрын жасалмаған болса, интернетке қолжетімділігі бар [желіні жасаңыз](/kz/networks/vnet/instructions/net#vnet-net-add).
 
@@ -96,7 +113,7 @@ Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бой
 
    Өрістету аяқталғаннан кейін поштаңызға басқару серверін баптау нұсқаулығына арналған бір реттік сілтеме келеді. Осы нұсқаулықты сақтап қойыңыз.
 
-## {heading(2. Настройте виртуальный шлюз)[id=setup_gateway]}
+## 2. Настройте виртуальный шлюз {params[number=1.2;position=prefix;anchor=setup_gateway]}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Облачные вычисления** → **Виртуальные машины** бөліміне өтіңіз.
@@ -124,7 +141,7 @@ Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бой
    * `<МАСКА_ПОДСЕТИ>` — шлюзді баптау нұсқаулығында көрсетілген ішкі желі маскасы.
    * `<IP_ШЛЮЗА_ПО_УМОЛЧАНИЮ>` — шлюзді баптау нұсқаулығында көрсетілген әдепкі шлюзге дейінгі статикалық маршрут.
 
-## {heading(3. Настройте сервер управления)[id=setup_management]}
+## 3. Настройте сервер управления {params[number=1.3;position=prefix;anchor=setup_management]}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Облачные вычисления** → **Виртуальные машины** бөліміне өтіңіз.
@@ -200,7 +217,7 @@ Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бой
 
 Қосымша ақпарат [sk95566 мақаласында](https://support.checkpoint.com/results/sk/sk95566) берілген (мақалаға қолжетімділік Check Point CloudGuard Network өнімін сатып алғаннан кейін ашылады).
 
-## {heading(5. Настройте сетевой доступ к шлюзу)[id=configure_network_access_to_gateway]}
+## 5. Настройте сетевой доступ к шлюзу {params[number=1.4;position=prefix;anchor=configure_network_access_to_gateway]}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Виртуальные сети** → **Настройки firewall** бөліміне өтіңіз.
@@ -209,30 +226,43 @@ Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бой
    1. **Входящий трафик** блогында **+ Добавить правило** түймесін басыңыз.
    1. Трафик түрін таңдап, порттарды көрсетіңіз:
 
-      {tabs}
-
-      {tab(Все протоколы и все порты)}
+      <tabs>
+      <tablist>
+      <tab>Все протоколы и все порты</tab>
+      <tab>HTTPS</tab>
+      <tab>SSH</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       Желіңіздегі IP мекенжайларынан кез келген кіріс трафикке рұқсат беру үшін:
 
       1. **Тип** өрісінде **Все протоколы и все порты** таңдаңыз.
       1. **Удаленный адрес** бөлімінде **Диапазон IP-адресов** таңдаңыз және желіңіздегі IP мекенжайлары ауқымын автоматты түрде қою үшін **Использовать мой IP** түймесін басыңыз.
 
-      {/tab}
-
-      {tab(HTTPS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Кез келген IP мекенжайларынан TCP `443` портына кіріс трафикке рұқсат беру үшін **HTTPS** таңдап, `443` портын көрсетіңіз.
 
-      {/tab}
-
-      {tab(SSH)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Кез келген IP мекенжайларынан TCP `22` портына кіріс трафикке рұқсат беру үшін **SSH** таңдап, `22` портын көрсетіңіз.
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. **Сохранить правило** түймесін басыңыз.
 
@@ -244,7 +274,7 @@ Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бой
 
 Енді сіз GAiA Portal веб-интерфейсі арқылы `https://<ВНЕШНИЙ_IP_АДРЕС>` адресі бойынша (немесе SSH арқылы `<ВНЕШНИЙ_IP_АДРЕС>:22`) шлюз ВМ-іне қосыла аласыз.
 
-## {heading(6. Настройте сетевой доступ к серверу управления)[id=configure_network_access_to_management]}
+## 6. Настройте сетевой доступ к серверу управления {params[number=1.5;position=prefix;anchor=configure_network_access_to_management]}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Виртуальные сети** → **Настройки firewall** бөліміне өтіңіз.
@@ -253,39 +283,56 @@ Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бой
    1. **Входящий трафик** блогында **+ Добавить правило** түймесін басыңыз.
    1. Трафик түрін таңдап, порттарды көрсетіңіз:
 
-      {tabs}
-
-      {tab(Все протоколы и все порты)}
+      <tabs>
+      <tablist>
+      <tab>Все протоколы и все порты</tab>
+      <tab>HTTPS</tab>
+      <tab>SSH</tab>
+      <tab>Другое</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       Желіңіздегі IP мекенжайларынан кез келген кіріс трафикке рұқсат беру үшін:
 
       1. **Тип** өрісінде **Все протоколы и все порты** таңдаңыз.
       1. **Удаленный адрес** бөлімінде **Диапазон IP-адресов** таңдаңыз және желіңіздегі IP мекенжайлары ауқымын автоматты түрде қою үшін **Использовать мой IP** түймесін басыңыз.
 
-      {/tab}
-
-      {tab(HTTPS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Кез келген IP мекенжайларынан TCP `443` портына кіріс трафикке рұқсат беру үшін **HTTPS** таңдап, `443` портын көрсетіңіз.
 
-      {/tab}
-
-      {tab(SSH)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Кез келген IP мекенжайларынан TCP `22` портына кіріс трафикке рұқсат беру үшін **SSH** таңдап, `22` портын көрсетіңіз.
 
-      {/tab}
-
-      {tab(Другое)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       SmartConsole қолданбасы арқылы басқару серверіне қосылу үшін басқа порттарды орната аласыз:
 
       1. **Тип** өрісінде **Другое** таңдаңыз.
       1. Кез келген IP мекенжайларынан осы порттарға кіріс трафикке рұқсат беру үшін TCP `19009`, `18210`, `18190`, `443` порттарын көрсетіңіз.
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. **Сохранить правило** түймесін басыңыз.
 
@@ -316,11 +363,15 @@ Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бой
 1. **Сети** қойындысына өтіңіз.
 1. Қажетті желіні шлюз ВМ-іне [қосыңыз](/kz/computing/iaas/instructions/vm/vm-add-net#podklyuchenie_seti_k_vm) және осы желі үшін қауіпсіздік тобына ережелерді [қосыңыз](/kz/networks/vnet/instructions/secgroups#vnet-secgroups-add-rule).
 
-   {note:info}
+   <info>
+
+   
 
    Желілік интерфейс қайта жүктеуді қажет етпей, GAiA операциялық жүйесінде қосылады және жойылады.
 
-   {/note}
+   
+
+   </info>
 
 1. GAiA Portal веб-интерфейсін немесе SSH пайдаланып, GAiA ОЖ-сында желілік интерфейсті [баптаңыз](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm?tocpath=Network%20Management%7CNetwork%20Interfaces%7C_____1).
 
@@ -354,11 +405,13 @@ Check Point CloudGuard Network BYOL (Bring Your Own Licence) моделі бой
 
 ## 9. Резервтік көшіруді қарастырыңыз
 
-{note:warn}
+<warn>
+
+
 
 Check Point CloudGuard Network сервисі инстанстарын VK Cloud құралдарымен резервтік көшіру және қалпына келтіру қолдау көрсетілмейді.
 
-{/note}
+</warn>
 
 Резервтік көшіру нұсқалары [sk108902 мақаласында](https://support.checkpoint.com/results/sk/sk108902) сипатталған және GAiA-ның келесі кіріктірілген резервтік көшіру рәсімдерін қамтиды:
 

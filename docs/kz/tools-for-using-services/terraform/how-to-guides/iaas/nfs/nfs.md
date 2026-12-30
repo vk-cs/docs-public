@@ -1,22 +1,32 @@
-# {heading(NFS құру)[id=terraform-nfs]}
+# NFS құру {params[number=1;position=prefix;anchor=terraform-nfs]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:warn}
-{linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатып, баптағаныңызға]} көз жеткізіңіз.
-{/note}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
+[Terraform орнатып, баптағаныңызға](../../../quick-start#terraform-quick-start) көз жеткізіңіз.
+
+</warn>
 
 NFS құру үшін жасалатын NFS конфигурациясы сипатталатын `nfs.tf` файлын жасаңыз. Осы мысалда NFS жасалады және екі IP мекенжайдан оқу мен жазу құқығы беріледе. Төмендегі мысалдағы мәтінді қосып, өзіңіздің NFS-іңіз үшін баптаулар мәндерін түзетіңіз.
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(NFS үшін виртуалды желі құру)[id=terraform-nfs-net-create]}
+## NFS үшін виртуалды желі құру {params[number=1.1;position=prefix;anchor=terraform-nfs-net-create]}
 
-NFS құрғанда бұл ресурс жасалатын желі мен подсеть көрсету қажет. Желі мен подсетьді {linkto(../create#terraform-iaas-create)[text=нұсқаулыққа]} сәйкес жасап, оларды төмендегі мысалдағы `vkcs_networking_network` және `vkcs_networking_subnet` ресурстарында көрсетуге болады.
+NFS құрғанда бұл ресурс жасалатын желі мен подсеть көрсету қажет. Желі мен подсетьді [нұсқаулыққа](../create#terraform-iaas-create) сәйкес жасап, оларды төмендегі мысалдағы `vkcs_networking_network` және `vkcs_networking_subnet` ресурстарында көрсетуге болады.
 
 Егер желі мен подсетьді басқа жолмен жасалған күйінде пайдаланғыңыз келсе, оларды тиісті ресурстардың орнына [vkcs_networking_network](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_network.md) және [vkcs_networking_subnet](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_subnet.md) data source ретінде көрсетіңіз.
 
-## {heading(NFS құру)[id=terraform-nfs-create]}
+## NFS құру {params[number=1.2;position=prefix;anchor=terraform-nfs-create]}
 
 NFS құру үшін сізге келесі нысандар қажет:
 
@@ -90,7 +100,7 @@ resource "vkcs_sharedfilesystem_share_access" "share_access_2" {
 }
 ```
 
-## {heading(Өзгерістерді қолдану)[id=terraform-nfs-apply]}
+## Өзгерістерді қолдану {params[number=1.3;position=prefix;anchor=terraform-nfs-apply]}
 
 Мысал мәтінін `nfs.tf` файлына қосып, келесі командаларды орындаңыз:
 

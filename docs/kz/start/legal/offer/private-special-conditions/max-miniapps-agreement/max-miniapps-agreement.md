@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Осы құжат «Цифровое Облако» ЖШС (бұдан әрі — «Компания») ұсынатын ұсыныс болып табылады, оған сәйкес Компания Сізбен (бұдан әрі — «Тапсырыс беруші») «VK Cloud» Платформасы (бұдан әрі — «Платформа») аясында мини-қосымшаларды хостингтеудің кешенді қызметін көрсету туралы келісімді (бұдан әрі — «Келісім») осы Келісімде баяндалған шарттарда жасасуды ұсынады. Келісім интернетте мына мекенжай бойынша қолжетімді: [https://cloud.vk.ru/docs/start/legal/offer/private-special-conditions/max-miniapps-agreement](https://cloud.vk.ru/docs/start/legal/offer/private-special-conditions/max-miniapps-agreement).
 

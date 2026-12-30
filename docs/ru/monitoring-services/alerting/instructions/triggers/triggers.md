@@ -1,8 +1,8 @@
-# {heading(Триггеры)[id=alerting-triggers]}
+# Триггеры {params[number=1;position=prefix;anchor=alerting-triggers]}
 
-## {heading(Создание триггера)[id=alerting-triggers-add]}
+## Создание триггера {params[number=1.1;position=prefix;anchor=alerting-triggers-add]}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto({@root}/tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Добавьте триггер одним из способов:
 
     - Через вкладку **Триггеры**:
@@ -13,78 +13,116 @@
         1. В блоке **Алертинг** нажмите кнопку **Создать триггеры**.
 1. Выберите источник данных:
 
-   - `Мониторинг` — по метрикам сервиса {linkto({@root}/monitoring-services/monitoring/concepts/architecture#monitoring-architecture)[text=Cloud Monitoring]};
-   - `Логирование` — по записям сервиса {linkto({@root}/monitoring-services/logging/concepts/about#logging-about)[text=Cloud Logging]};
-   - `Журнал событий` — по событиям сервиса {linkto({@root}/monitoring-services/event-log/concepts/about#event-log-about)[text=Cloud Audit]}.
+   - `Мониторинг` — по метрикам сервиса [Cloud Monitoring](/ru/monitoring-services/monitoring/concepts/architecture#monitoring-architecture);
+   - `Логирование` — по записям сервиса [Cloud Logging](/ru/monitoring-services/logging/concepts/about#logging-about);
+   - `Журнал событий` — по событиям сервиса [Cloud Audit](/ru/monitoring-services/event-log/concepts/about#event-log-about).
 
 1. Укажите название триггера.
 1. (Опционально) Нажмите кнопку ![plus-icon](../../../../assets/plus-icon.svg "inline") **Добавить описание** и добавьте описание триггера.
 1. Укажите параметры триггера:
 
-   {tabs}
-   {tab(Мониторинг)}
-   - **Тип ресурса**: выберите из списка тип ресурса {var(cloud)}, с которого собираются данные мониторинга.
+   <tabs>
+   <tablist>
+   <tab>Мониторинг</tab>
+   <tab>Логирование</tab>
+   <tab>Журнал событий</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   - **Тип ресурса**: выберите из списка тип ресурса VK Cloud, с которого собираются данные мониторинга.
    - **Источник**: выберите из списка источник (название ВМ, БД, контейнера и т.п.).
-   - **Название метрики**: выберите из списка нужную метрику. Если список пуст, значит, для инстанса не включен мониторинг. {linkto(../../../monitoring/instructions/mon-setup-current#monitoring-mon-setup-current)[text=Установите]} агент мониторинга на нужную ВМ.
-   - (Опционально) ![plus-icon](../../../../assets/plus-icon.svg "inline") **Добавить метку**: нажмите на кнопку и выберите из списков название и значение {linkto(../../../monitoring/concepts/architecture#monitoring-label)[text=метки]}.
+   - **Название метрики**: выберите из списка нужную метрику. Если список пуст, значит, для инстанса не включен мониторинг. [Установите](../../../monitoring/instructions/mon-setup-current#monitoring-mon-setup-current) агент мониторинга на нужную ВМ.
+   - (Опционально) ![plus-icon](../../../../assets/plus-icon.svg "inline") **Добавить метку**: нажмите на кнопку и выберите из списков название и значение [метки](../../../monitoring/concepts/architecture#monitoring-label).
    - **Условие срабатывания триггера**: выберите из списка операцию сравнения и укажите пороговое значение.
    - **Интервал сравнения**: выберите из списка интервал, в течение которого должно выполняться условие, чтобы триггер сработал.
-   {/tab}
-   {tab(Логирование)}
-   - **Продукт**: выберите из списка один из сервисов {var(cloud)}.
-   - **Введите запрос для создания триггера**: чтобы найти нужную запись в логах, введите запрос на {linkto(../../../logging/concepts/search-tools#logging-search-tools)[text=языке поисковых запросов]} и нажмите кнопку **Проверить запрос**.
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   - **Продукт**: выберите из списка один из сервисов VK Cloud.
+   - **Введите запрос для создания триггера**: чтобы найти нужную запись в логах, введите запрос на [языке поисковых запросов](../../../logging/concepts/search-tools#logging-search-tools) и нажмите кнопку **Проверить запрос**.
 
      Если запрос составлен корректно, в правой части экрана отобразится предварительный график срабатываний триггера на основе найденных записей.
-   {/tab}
-   {tab(Журнал событий)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    - **Слой**: выберите из списка слой, из которого будут собираться события:
-     - `Управляющий слой` — {linkto(../../../event-log/concepts/logged-events#event-log-logged-events)[text=события]} внутренних компонентов, отвечающих за работу сервисов {var(cloud)};
+     - `Управляющий слой` — [события](../../../event-log/concepts/logged-events#event-log-logged-events) внутренних компонентов, отвечающих за работу сервисов VK Cloud;
      - `Слой данных` — события обработки и передачи данных в развернутых пользователем компонентах сервиса.
-   - **Продукт**: выберите из списка один из сервисов {var(cloud)}.
-   - **Введите запрос для создания триггера**: чтобы найти нужное событие, введите запрос на {linkto(../../../logging/concepts/search-tools#logging-search-tools)[text=языке поисковых запросов]} и нажмите кнопку **Проверить запрос**.
+   - **Продукт**: выберите из списка один из сервисов VK Cloud.
+   - **Введите запрос для создания триггера**: чтобы найти нужное событие, введите запрос на [языке поисковых запросов](../../../logging/concepts/search-tools#logging-search-tools) и нажмите кнопку **Проверить запрос**.
 
      Если запрос составлен корректно, в правой части экрана отобразится предварительный график срабатываний триггера на основе найденных записей.
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Выберите из списка существующий канал уведомлений или опцию `Создать новый канал`. Если вы создаете новый канал уведомлений, укажите его параметры:
 
    - **Имя канала**: введите название для канала.
-   {ifdef(public)}
    - **Тип уведомлений**: выберите опцию `Email` или `SMS`.
-   {/ifdef}
+   
    - **Получатель**: введите электронный адрес или телефон получателя уведомлений.
 
 1. (Опционально) Нажмите ![plus-icon](../../../../assets/plus-icon.svg "inline") **Добавить канал**, чтобы добавить еще один канал уведомлений и укажите его параметры.
 1. Нажмите кнопку **Создать триггер**.
 
-## {heading(Создание триггера из логов)[id=alerting-triggers-events-add]}
+## Создание триггера из логов {params[number=1.2;position=prefix;anchor=alerting-triggers-events-add]}
 
-{include(../../../../_includes/_add-event-trigger.md)[tags=alerting]}
 
-## {heading(Редактирование триггера)[id=alerting-triggers-edit]}
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Перейдите в раздел **Мониторинг → Логирование**.
+1. [Найдите](../../../logging/instructions/view-logs#logging-view-logs) нужное событие.
+1. Добавьте триггер одним из способов:
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+    - В представлении `Поток` нажмите ![more-icon](../../../../assets/more-icon.svg "inline") для нужного лога и выберите **Создать алерт**.
+    - В представлении `Таблица` нажмите на нужный лог, затем на открывшейся панели нажмите кнопку **Создать триггер**.
+1. Укажите название триггера.
+1. (Опционально) Отредактируйте запрос, используя [язык поисковых запросов](../../../logging/concepts/search-tools#logging-search-tools).
+1. Нажмите кнопку **Проверить запрос**.
+
+   Если запрос составлен корректно, в правой части экрана отобразится предварительный график срабатываний триггера на основе найденных записей.
+
+1. Выберите из списка существующий канал уведомлений или опцию `Создать новый канал`. Если вы создаете новый канал уведомлений, укажите его параметры:
+
+   - **Имя канала**: введите название для канала.
+   - **Тип уведомлений**: выберите опцию `Email` или `SMS`.
+   
+   - **Получатель**: введите электронный адрес или телефон получателя уведомлений.
+
+1. (Опционально) Нажмите ![plus-icon](../../../../assets/plus-icon.svg "inline") **Добавить канал**, чтобы добавить еще один канал уведомлений, и укажите его параметры.
+1. Нажмите кнопку **Создать триггер**.
+
+## Редактирование триггера {params[number=1.3;position=prefix;anchor=alerting-triggers-edit]}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Мониторинг → Алертинг**.
 1. Нажмите ![more-icon](../../../../assets/more-icon.svg "inline") для нужного триггера и выберите пункт **Изменить**.
 1. Введите необходимые изменения.
 1. Нажмите кнопку **Сохранить**.
 
-## {heading(Запуск триггера)[id=alerting-triggers-start]}
+## Запуск триггера {params[number=1.4;position=prefix;anchor=alerting-triggers-start]}
 
 Если триггер сработал более 100 раз в течение 24 часов, он автоматически отключается. Вы получите электронное письмо с рекомендациями.
 
-Наиболее распространенная причина частого срабатывания триггера — его неправильная настройка. Перед запуском триггера {linkto(#alerting-triggers-add)[text=проверьте]}, что он настроен правильно.
+Наиболее распространенная причина частого срабатывания триггера — его неправильная настройка. Перед запуском триггера [проверьте](#alerting-triggers-add), что он настроен правильно.
 
 Чтобы запустить триггер:
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Мониторинг → Алертинг**.
 1. Нажмите ![more-icon](../../../../assets/more-icon.svg "inline") для нужного триггера, выберите пункт **Включить** и подтвердите действие.
 
-## {heading(Удаление триггера)[id=alerting-triggers-delete]}
+## Удаление триггера {params[number=1.5;position=prefix;anchor=alerting-triggers-delete]}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Мониторинг → Алертинг**.
 1. Нажмите ![more-icon](../../../../assets/more-icon.svg "inline") для нужного триггера и выберите пункт **Удалить**.
 1. Подтвердите удаление.

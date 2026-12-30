@@ -5,34 +5,48 @@ Spark jobs can be submitted to the cluster in a variety of ways:
 
 As an example, an application that executes an SQL query against a ClickHouse deployed as a [Cloud Databases](/en/dbs/dbaas) instance will be used.
 
-## {heading(Preparatory steps)[id=mlspark-htg-advanced-prerequirements]}
+## Preparatory steps {params[anchor=mlspark-htg-advanced-prerequirements]}
 
 1. Prepare the environment for working with Python in any convenient way:
 
-   {tabs}
-
-   {tab(Using VK Cloud)}
+   <tabs>
+   <tablist>
+   <tab>Using VK Cloud</tab>
+   <tab>By yourself</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    [Create a JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/create) in your VK Cloud project. It already contains the configured Python 3.x and pip, which you can work with from the JupyterHub notebook.
 
-   {/tab}
-
-   {tab(By yourself)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Install Python 3.x and pip.
    1. If necessary, set up a virtual environment for Python.
 
    For example, you can use [conda](https://conda.io/projects/conda/en/latest/index.html) or perform these steps manually.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the Cloud ML Platform library for Python.
 
-   {tabs}
-
-   {tab(JupyterHub)}
+   <tabs>
+   <tablist>
+   <tab>JupyterHub</tab>
+   <tab>pip</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Connect to the JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/connect).
    1. In the JupyterHub notebook, create and execute a cell with the following contents:
@@ -41,9 +55,12 @@ As an example, an application that executes an SQL query against a ClickHouse de
       %pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
       ```
 
-   {/tab}
-
-   {tab(pip)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Execute the command:
 
@@ -51,21 +68,26 @@ As an example, an application that executes an SQL query against a ClickHouse de
    pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The up-to-date version of the library is always available at the link provided.
 
 1. [Create an access token](../../instructions/tokens#creating_an_access_token) with the `Administrator` role. This token is required to work with the library.
 
-   {note:err}
+   <err>
+
+   
 
    For simplicity, the token value is specified in the Python script examples in plain text.
 
    When working in a production environment, do not place the token in scripts in plain text. Use environment variables, vaults for secrets, or other tools to work with sensitive data.
 
-   {/note}
+   
+
+   </err>
 
 1. [Create](../../instructions/create) a Managed Spark cluster.
 
@@ -104,7 +126,7 @@ As an example, an application that executes an SQL query against a ClickHouse de
    1. Click the name of the instance and then click the **Information** tab.
    1. Make a note of the external IP address of the instance.
 
-## {heading(1. Create a file with the Spark application code)[id=mlspark-htg-advanced-create-spark-file]}
+## 1. Create a file with the Spark application code {params[anchor=mlspark-htg-advanced-create-spark-file]}
 
 Create a `query-clickhouse.py` file with the following contents:
 
@@ -150,7 +172,7 @@ To simplify the use of this application, some connection parameters are set usin
 
 All mentioned environment variables [will be set up later](#mlspark-htg-advanced-send-to-cluster) when submitting a Spark job to the cluster.
 
-## {heading(2. Upload the necessary files to the bucket)[id=mlspark-htg-advanced-upload-to-bucket]}
+## 2. Upload the necessary files to the bucket {params[anchor=mlspark-htg-advanced-upload-to-bucket]}
 
 1. Find out the name of the VK Object Storage bucket used by the cluster:
 
@@ -181,15 +203,19 @@ All mentioned environment variables [will be set up later](#mlspark-htg-advanced
 
      If necessary, download another version of the driver from the [Maven repository](https://repo1.maven.org/maven2/com/clickhouse/clickhouse-jdbc/). In this case, in the script below, replace the driver version with the correct one.
 
-   {note:warn}
+   <warn>
+
+   
 
    When uploading files, do not change the default ACL selected (`private`).
 
-   {/note}
+   
+
+   </warn>
 
 When submitting a Spark job, the paths to the files uploaded to the bucket will be specified. The Managed Spark cluster already has access to objects from this bucket, no additional configuration is needed.
 
-## {heading(3. Send the Spark job to the cluster)[id=mlspark-htg-advanced-send-to-cluster]}
+## 3. Send the Spark job to the cluster {params[anchor=mlspark-htg-advanced-send-to-cluster]}
 
 1. Create a `clickhouse-secret.yaml` file with the following contents:
 
@@ -260,7 +286,7 @@ When submitting a Spark job, the paths to the files uploaded to the bucket will 
 
    Also, the values of [required environment variables](#mlspark-htg-advanced-send-to-cluster) are added to the manifest. The variables `CH_USER` and `CH_PASSWORD` are used for authentication in ClickHouse, so their values are extracted from the Kubernetes `clickhouse-secret` secret. This secret was previously created from the `clickhouse-secret.yaml` file.
 
-## {heading(4. Track the status of the Spark job)[id=mlspark-htg-advanced-check-jobs]}
+## 4. Track the status of the Spark job {params[anchor=mlspark-htg-advanced-check-jobs]}
 
 1. Make sure that the result of executing the SQL query to ClickHouse appears in the job logs. If the result does not appear, run the script to retrieve the logs again: intermediate job logs may be displayed at the time when the job has not yet completed.
 
@@ -277,7 +303,9 @@ When submitting a Spark job, the paths to the files uploaded to the bucket will 
    print(logs)
    ```
 
-   {cut(Example of partial output when the job completes successfully)}
+   <details>
+   <summary>Example of partial output when the job completes successfully</summary>
+
 
    ```text
    ...
@@ -314,7 +342,8 @@ When submitting a Spark job, the paths to the files uploaded to the bucket will 
    ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. (Optional) Get information about events in the cluster. Such information allows you to find out the current status of the cluster and jobs, for example, when investigating issues.
 
@@ -330,7 +359,7 @@ When submitting a Spark job, the paths to the files uploaded to the bucket will 
    print(events)
    ```
 
-## {heading(Delete unused resources)[id=mlspark-htg-advanced-delete-unused-resources]}
+## Delete unused resources {params[anchor=mlspark-htg-advanced-delete-unused-resources]}
 
 If you no longer need the created resources, delete them:
 

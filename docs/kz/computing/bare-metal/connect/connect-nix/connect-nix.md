@@ -1,16 +1,23 @@
-# {heading(Linux ОС бар Bare Metal серверіне қосылу)[id=bare-metal-connect-nix]}
+# Linux ОС бар Bare Metal серверіне қосылу {params[number=1;position=prefix;anchor=bare-metal-connect-nix]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 SSH — Linux ОС бар серверге қосылудың ең кең таралған және қауіпсіз тәсілі. Аутентификацияның екі негізгі тәсілі бар:
 
-- Құпиясөз арқылы: {var(cloud)} образдарында әдепкі бойынша қауіпсіздік мақсатында өшірілген.
-- SSH кілті арқылы: қосылудың ең қауіпсіз тәсілі. {var(cloud)} образдарында әдепкі бойынша пайдаланылады.
+- Құпиясөз арқылы: VK Cloud образдарында әдепкі бойынша қауіпсіздік мақсатында өшірілген.
+- SSH кілті арқылы: қосылудың ең қауіпсіз тәсілі. VK Cloud образдарында әдепкі бойынша пайдаланылады.
 
-## {heading(Дайындық қадамдары)[id=bare-metal-connect-server-preparatory-steps]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=bare-metal-connect-server-preparatory-steps]}
 
-1. {linkto(../../../../computing/bare-metal/instructions/os-setup#bare-metal-os-setup)[text=ОС орнату]} кезінде {var(cloud)} образдарынан жүктелетін `*.pem` жеке кілт файлы бар екеніне көз жеткізіңіз.
-1. Bare Metal сервері іске қосылғанына және ОС жүктелу процесі аяқталғанына, мысалы, {linkto(../../../../computing/bare-metal/connect/console#bare-metal-console)[text=VNC-консоль]} арқылы көз жеткізіңіз.
+1. [ОС орнату](../../../../computing/bare-metal/instructions/os-setup#bare-metal-os-setup) кезінде VK Cloud образдарынан жүктелетін `*.pem` жеке кілт файлы бар екеніне көз жеткізіңіз.
+1. Bare Metal сервері іске қосылғанына және ОС жүктелу процесі аяқталғанына, мысалы, [VNC-консоль](../../../../computing/bare-metal/connect/console#bare-metal-console) арқылы көз жеткізіңіз.
 1. Егер серверде желілік сүзгілеу құралдары (`ufw`, `nftables`, `iptables` және т.б.) пайдаланылса, SSH протоколы бойынша қолжетімділік үшін (`22` TCP порты) ереже қосыңыз.
 1. Bare Metal серверінде SSH қызметі іске қосылғанына және жұмыс істеп тұрғанына көз жеткізіңіз. Қызметтің күйін келесі команда арқылы тексеруге болады:
 
@@ -18,17 +25,24 @@ SSH — Linux ОС бар серверге қосылудың ең кең тар
    sudo service sshd status
    ```
 
-{note:warn}
+<warn>
 
-Егер виртуалды машинаға SSH арқылы қосылу мүмкін болмаса немесе қолжетімсіз болса, {linkto(../../../../computing/bare-metal/connect/console#bare-metal-console)[text=VNC-консольді]} пайдаланыңыз.
 
-{/note}
 
-## {heading(Bare Metal серверіне қосу)[id=bare-metal-connect-server]}
+Егер виртуалды машинаға SSH арқылы қосылу мүмкін болмаса немесе қолжетімсіз болса, [VNC-консольді](../../../../computing/bare-metal/connect/console#bare-metal-console) пайдаланыңыз.
 
-{tabs}
+</warn>
 
-{tab(Linux/macOS)}
+## Bare Metal серверіне қосу {params[number=1.2;position=prefix;anchor=bare-metal-connect-server]}
+
+<tabs>
+<tablist>
+<tab>Linux/macOS</tab>
+<tab>Windows 10/11</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Терминалды ашып, кілт файлына қатынас құқықтарын конфигурациялаңыз:
 
@@ -46,9 +60,14 @@ SSH — Linux ОС бар серверге қосылудың ең кең тар
 
 1. Серверге қосылыңыз:
 
-   {tabs}
-
-   {tab(Сыртқы IP-адрес арқылы)}
+   <tabs>
+   <tablist>
+   <tab>Сыртқы IP-адрес арқылы</tab>
+   <tab>Ішкі IP-адрес арқылы</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Егер серверіңіз үшін сыртқы IP-адрес арқылы қосылу конфигурацияланған болса (мысалы, дамытылған роутер арқылы), команданы орындаңыз:
 
@@ -60,29 +79,42 @@ SSH — Linux ОС бар серверге қосылудың ең кең тар
    Мұнда:
 
    - `<КИЛТ_ФАЙЛЫ>` — жеке кілті бар `*.pem` файлына дейінгі жол.
-   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі тіркелгі атауы, ол {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text={var(cloud)} бейнелерінде қолданылады]}.
+   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі тіркелгі атауы, ол [VK Cloud бейнелерінде қолданылады](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account).
    - `<СЕРВЕРДІҢ_СЫРТҚЫ_IP-АДРЕСІ>` — серверге сырттан қосылу үшін конфигурацияланған IP-адрес.
 
-   {include(../../../../_includes/_ssh-warning.md)[tags=new-host]}
+   
+   Алғашқы қосылу кезінде бұрын белгісіз болған хостқа қосылуды растаңыз:
+   
+   ```txt
+   The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+   ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+   Are you sure you want to continue connecting (yes/no)?
+   ```
+   
+   Терминалда `yes` енгізіп, ENTER пернесін басыңыз.
+   
 
-   {/tab}
-
-   {tab(Ішкі IP-адрес арқылы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Егер Bare Metal серверіңізде сыртқы IP-адрес болмаса, оған аралық сервер арқылы қосылыңыз:
 
-   1. Аралық сервер әлі конфигурацияланбаған болса, конфигурациялаңыз. Аралық сервер, мысалы, мынадай {linkto(../../../../computing/iaas/concepts/vm#iaas-concepts-vm)[text=виртуалды машина]} болуы мүмкін, ол:
+   1. Аралық сервер әлі конфигурацияланбаған болса, конфигурациялаңыз. Аралық сервер, мысалы, мынадай [виртуалды машина](../../../../computing/iaas/concepts/vm#iaas-concepts-vm) болуы мүмкін, ол:
 
       - Bare Metal серверімен бір желіде орналасады;
       - сыртқы IP-адресі бар.
 
       Егер мұндай талаптарға сәйкес ВМ болмаса:
 
-      1. Bare Metal серверіңіздің қай желіге қосылғанын және оның ішкі IP-мекенжайын {linkto(../../../../computing/bare-metal/instructions/manage-server#bare-metal-server-get-info)[text=біліңіз]}.
-      1. Келесі параметрлері бар жаңа ВМ {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасаңыз]} немесе бұрыннан барын {linkto(../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net)[text=қосыңыз]}:
+      1. Bare Metal серверіңіздің қай желіге қосылғанын және оның ішкі IP-мекенжайын [біліңіз](../../../../computing/bare-metal/instructions/manage-server#bare-metal-server-get-info).
+      1. Келесі параметрлері бар жаңа ВМ [жасаңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) немесе бұрыннан барын [қосыңыз](../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net):
 
          - **Желі**: Bare Metal сервері қосылған сол желіні таңдаңыз.
-         - **Сыртқы IP тағайындау**: бұл опцияны қосыңыз. ВМ-ге {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адрес]} қосылады.
+         - **Сыртқы IP тағайындау**: бұл опцияны қосыңыз. ВМ-ге [Floating IP-адрес](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip) қосылады.
 
       1. Аралық серверге сыртқы IP-адрес арқылы қосылудың жұмыс істейтінін тексеріңіз.
 
@@ -99,19 +131,31 @@ SSH — Linux ОС бар серверге қосылудың ең кең тар
       Мұнда:
 
       - `<КИЛТ_ФАЙЛЫ>` — жеке кілті бар `*.pem` файлына дейінгі жол.
-      - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі тіркелгі атауы, ол {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text={var(cloud)} бейнелерінде қолданылады]}. Аралық сервер үшін де, Bare Metal сервері үшін де оларда қолданылатын ОС бейнесіне сәйкес пайдаланушы атын енгізу қажет.
+      - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі тіркелгі атауы, ол [VK Cloud бейнелерінде қолданылады](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account). Аралық сервер үшін де, Bare Metal сервері үшін де оларда қолданылатын ОС бейнесіне сәйкес пайдаланушы атын енгізу қажет.
       - `<АРАЛЫҚ_СЕРВЕРДІҢ_IP-АДРЕСІ>` — аралық сервердің сыртқы IP-адресі.
       - `<СЕРВЕРДІҢ_ІШКІ_IP-АДРЕСІ>` — Bare Metal серверіңіздің ішкі IP-адресі.
 
-      {include(../../../../_includes/_ssh-warning.md)[tags=new-host]}
+      
+      Алғашқы қосылу кезінде бұрын белгісіз болған хостқа қосылуды растаңыз:
+      
+      ```txt
+      The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+      ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+      Are you sure you want to continue connecting (yes/no)?
+      ```
+      
+      Терминалда `yes` енгізіп, ENTER пернесін басыңыз.
+      
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Windows 10/11)}
 
 1. Жеке кілт файлына қатынас құқықтарын конфигурациялаңыз:
 
@@ -124,9 +168,14 @@ SSH — Linux ОС бар серверге қосылудың ең кең тар
 
 1. Серверге қосылыңыз:
 
-   {tabs}
-
-   {tab(Сыртқы IP-адрес арқылы)}
+   <tabs>
+   <tablist>
+   <tab>Сыртқы IP-адрес арқылы</tab>
+   <tab>Ішкі IP-адрес арқылы</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Егер серверіңіз үшін сыртқы IP-адрес арқылы қосылу конфигурацияланған болса (мысалы, дамытылған роутер арқылы), команданы орындаңыз:
 
@@ -138,31 +187,44 @@ SSH — Linux ОС бар серверге қосылудың ең кең тар
    Мұнда:
 
    - `<КИЛТ_ФАЙЛЫ>` — жеке кілті бар `*.pem` файлына дейінгі жол.
-   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі тіркелгі атауы, ол {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text={var(cloud)} бейнелерінде қолданылады]}.
+   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі тіркелгі атауы, ол [VK Cloud бейнелерінде қолданылады](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account).
    - `<СЕРВЕРДІҢ_СЫРТҚЫ_IP-АДРЕСІ>` — серверге сырттан қосылу үшін конфигурацияланған IP-адрес.
 
-   {include(../../../../_includes/_ssh-warning.md)[tags=new-host]}
+   
+   Алғашқы қосылу кезінде бұрын белгісіз болған хостқа қосылуды растаңыз:
+   
+   ```txt
+   The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+   ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+   Are you sure you want to continue connecting (yes/no)?
+   ```
+   
+   Терминалда `yes` енгізіп, ENTER пернесін басыңыз.
+   
 
-   {/tab}
-
-   {tab(Ішкі IP-адрес арқылы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Егер Bare Metal серверіңізде сыртқы IP-адрес болмаса, оған аралық сервер арқылы қосылыңыз:
 
-   1. Аралық сервер әлі конфигурацияланбаған болса, конфигурациялаңыз. Аралық сервер, мысалы, мынадай {linkto(../../../../computing/iaas/concepts/vm#iaas-concepts-vm)[text=виртуалды машина]} болуы мүмкін, ол:
+   1. Аралық сервер әлі конфигурацияланбаған болса, конфигурациялаңыз. Аралық сервер, мысалы, мынадай [виртуалды машина](../../../../computing/iaas/concepts/vm#iaas-concepts-vm) болуы мүмкін, ол:
 
       - Bare Metal серверімен бір желіде орналасады;
       - сыртқы IP-адресі бар.
 
       Егер мұндай талаптарға сәйкес ВМ болмаса:
 
-      1. Bare Metal серверіңіздің қай желіге қосылғанын және оның ішкі IP-мекенжайын {linkto(../../../../computing/bare-metal/instructions/manage-server#bare-metal-server-get-info)[text=біліңіз]}.
-      1. Келесі параметрлері бар жаңа ВМ {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасаңыз]} немесе бұрыннан барын {linkto(../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net)[text=қосыңыз]}:
+      1. Bare Metal серверіңіздің қай желіге қосылғанын және оның ішкі IP-мекенжайын [біліңіз](../../../../computing/bare-metal/instructions/manage-server#bare-metal-server-get-info).
+      1. Келесі параметрлері бар жаңа ВМ [жасаңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) немесе бұрыннан барын [қосыңыз](../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net):
 
          - **Желі**: Bare Metal сервері қосылған сол желіні таңдаңыз.
-         - **Сыртқы IP тағайындау**: бұл опцияны қосыңыз. ВМ-ге {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адрес]} қосылады.
+         - **Сыртқы IP тағайындау**: бұл опцияны қосыңыз. ВМ-ге [Floating IP-адрес](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip) қосылады.
 
-      1. Аралық серверге сыртқы IP арқылы қосылудың жұмыс істейтінін {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-os)[text=тексеріңіз]}.
+      1. Аралық серверге сыртқы IP арқылы қосылудың жұмыс істейтінін [тексеріңіз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-os).
 
    1. Bare Metal серверіне қосылыңыз.
 
@@ -177,16 +239,26 @@ SSH — Linux ОС бар серверге қосылудың ең кең тар
       Мұнда:
 
       - `<КИЛТ_ФАЙЛЫ>` — жеке кілті бар `*.pem` файлына дейінгі жол.
-      - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі тіркелгі атауы, ол {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text={var(cloud)} бейнелерінде қолданылады]}. Аралық сервер үшін де, Bare Metal сервері үшін де оларда қолданылатын ОС бейнесіне сәйкес пайдаланушы атын енгізу қажет.
+      - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі тіркелгі атауы, ол [VK Cloud бейнелерінде қолданылады](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account). Аралық сервер үшін де, Bare Metal сервері үшін де оларда қолданылатын ОС бейнесіне сәйкес пайдаланушы атын енгізу қажет.
       - `<АРАЛЫҚ_СЕРВЕРДІҢ_IP-АДРЕСІ>` — аралық сервердің сыртқы IP-адресі.
       - `<СЕРВЕРДІҢ_ІШКІ_IP-АДРЕСІ>` — Bare Metal серверіңіздің ішкі IP-адресі.
 
-      {include(../../../../_includes/_ssh-warning.md)[tags=new-host]}
+      
+      Алғашқы қосылу кезінде бұрын белгісіз болған хостқа қосылуды растаңыз:
+      
+      ```txt
+      The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+      ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+      Are you sure you want to continue connecting (yes/no)?
+      ```
+      
+      Терминалда `yes` енгізіп, ENTER пернесін басыңыз.
+      
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

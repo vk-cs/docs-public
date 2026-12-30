@@ -5,15 +5,17 @@ To run this monitoring scenario, install and configure servers using the followi
 - Docker on Ubuntu 18.04 LTS x86_64.
 - Elasticsearch and Kibana on Ubuntu 18.04 LTS x86_64.
 
-{note:warn}
+<warn>
+
+
 
 If you use other servers and hardware, some script steps may differ from those described below.
 
-{/note}
+</warn>
 
 ## Scheme of work
 
-![Scheme of work](assets/1575015458286-1575015458286.png){params[width=74%; height=74%; noBorder=true]}
+<img src="assets/1575015458286-1575015458286.png" alt="Scheme of work" class="pp-img--align-left pp-img-noBorder" width="74%" height="74%" />
 
 **Docker Swarm** is Docker in cluster mode. A cluster can consist of one node or several nodes. For this scenario, one node is enough.
 
@@ -133,13 +135,15 @@ tag: "nginx"
 
 
 ```
-{note:warn}
+<warn>
+
+
 
 **Attention**
 
 change wordpressPASS to a random password.
 
-{/note}
+</warn>
 
 For each container, the Fluentd log driver is described, the background connection to the Fluentd collector is indicated, and additional tags are affixed for further processing (if necessary).
 
@@ -198,13 +202,15 @@ The result is a system consisting of three containers: a MySQL database, Nginx a
 
 ## Install Fluentd
 
-{note:info}
+<info>
+
+
 
 **Note**
 
 The Fluentd version being used is td-agent 3.5.1-0.
 
-{/note}
+</info>
 
 1. Install fluentd:
 

@@ -1,23 +1,34 @@
-# {heading(Кілттер менеджері)[id=api-spec-km]}
+# Кілттер менеджері {params[number=1;position=prefix;anchor=api-spec-km]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../../../../security/key-manager#security-key-manager)[text=Кілттер менеджерінің]} API шифрлау кілттерін және олардың нұсқаларын басқаруға мүмкіндік береді.
 
-{cut(Эндпоинтті алу, авторизация және аутентификация)}
+<info>
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
-1. Егер бұрын жасалмаса, {linkto(../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on)[text=қосыңыз]} екі факторлы аутентификацияны.
-1. Егер бұрын жасалмаса, {linkto(../../rest-api/enable-api#rest-api-enable-activate)[text=қосыңыз]} API арқылы қолжетімділікті.
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Кілттер менеджерінің](../../../../security/key-manager#security-key-manager) API шифрлау кілттерін және олардың нұсқаларын басқаруға мүмкіндік береді.
+
+<details>
+<summary>Эндпоинтті алу, авторизация және аутентификация</summary>
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. Егер бұрын жасалмаса, [қосыңыз](../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on) екі факторлы аутентификацияны.
+1. Егер бұрын жасалмаса, [қосыңыз](../../rest-api/enable-api#rest-api-enable-activate) API арқылы қолжетімділікті.
 1. Беттің жоғарғы жағындағы пайдаланушы атын басып, **Жоба баптаулары** тармағын таңдаңыз.
 1. **API Endpoints** қойындысына өтіңіз.
 1. Кілттер менеджеріне арналған эндпоинтті табыңыз. Егер ол тізімде болмаса, `https://msk.cloud.vk.ru/kms/user/v1/` мекенжайын пайдаланыңыз.
-1. {linkto(../../rest-api/case-keystone-token#rest-api-keystone-token)[text=Алыңыз]} `X-Auth-Token` қолжетімділік токенін.
+1. [Алыңыз](../../rest-api/case-keystone-token#rest-api-keystone-token) `X-Auth-Token` қолжетімділік токенін.
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 JSON форматындағы бастапқы спецификацияны [сілтеме](assets/key-manager-api.json "download") арқылы жүктеп алуға болады.
-{/note}
+
+</info>
 
 ![{swagger}](assets/key-manager-api.json)

@@ -1,16 +1,23 @@
-# {heading({var(cloud)} жүйесіне екі Cloud Direct Connect арнасы арқылы қосылу)[id=directconnect-dc-two-channels]}
+# VK Cloud жүйесіне екі Cloud Direct Connect арнасы арқылы қосылу {params[number=1;position=prefix;anchor=directconnect-dc-two-channels]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Cloud Direct Connect жергілікті инфрақұрылымыңыздың желілерін {var(cloud)} виртуалды желілеріне қосуға мүмкіндік береді. Төменде келесілердің көмегімен қосылымды қалай жасау керектігі көрсетіледі:
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Cloud Direct Connect жергілікті инфрақұрылымыңыздың желілерін VK Cloud виртуалды желілеріне қосуға мүмкіндік береді. Төменде келесілердің көмегімен қосылымды қалай жасау керектігі көрсетіледі:
 
 - екі бөлінген Cloud Direct Connect байланыс арнасы;
 - [BGP](https://datatracker.ietf.org/doc/html/rfc1163) протоколы бойынша динамикалық маршруттауы бар кеңейтілген маршрутизатор;
 - қосымша стандартты маршрутизатор.
 
-Екі бөлінген Cloud Direct Connect байланыс арнасы екі тәуелсіз {var(cloud)} ДОД-на тәуелсіз кабельдермен тартылған және ақауға төзімді конфигурацияны құрайды.
+Екі бөлінген Cloud Direct Connect байланыс арнасы екі тәуелсіз VK Cloud ДОД-на тәуелсіз кабельдермен тартылған және ақауға төзімді конфигурацияны құрайды.
 
-Бұл мысалда кеңейтілген маршрутизатор интеграцияға жауап береді және қашықтағы инфрақұрылыммен байланысты қамтамасыз етеді. Виртуалды машиналар орналастырылатын желіге {var(cloud)} стандартты маршрутизаторы қызмет көрсетеді.
+Бұл мысалда кеңейтілген маршрутизатор интеграцияға жауап береді және қашықтағы инфрақұрылыммен байланысты қамтамасыз етеді. Виртуалды машиналар орналастырылатын желіге VK Cloud стандартты маршрутизаторы қызмет көрсетеді.
 
 Қарастырылып отырған қосылу нұсқасы төрт виртуалды желіні пайдалануды болжайды:
 
@@ -20,16 +27,19 @@ Cloud Direct Connect жергілікті инфрақұрылымыңыздың
 
 Желілік байланысты ұйымдастыру сызбасы келесідей көрінеді:
 
-![Желілік байланысты ұйымдастыру сызбасы](../../../../networks/directconnect/how-to-guides/dc-two-channels/assets/cdc-p3.png){params[noBorder=true]}
+<img src="../../../../networks/directconnect/how-to-guides/dc-two-channels/assets/cdc-p3.png" alt="Желілік байланысты ұйымдастыру сызбасы" class="pp-img--align-left pp-img-noBorder" />
 
-{note:info}
-{var(cloud)} қашықтағы инфрақұрылымға {linkto(../../../../networks/vnet/concepts/onpremise-connect#vnet-onpremise-connect)[text=қосылудың әртүрлі нұсқаларын]} баптауға мүмкіндік береді. Нұсқаны таңдау жоба SDN-іне, қашықтағы инфрақұрылымнан интернетке қолжетімділікке және қосылымның ақауға төзімділігіне қойылатын талаптарға байланысты.
-{/note}
+<info>
 
-## {heading(Дайындық қадамдары)[id=directconnect-dc-two-channels-prep]}
 
-1. Егер мұны әлі жасамаған болсаңыз, {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=API арқылы қолжетімділікті белсендіріңіз]}.
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+VK Cloud қашықтағы инфрақұрылымға [қосылудың әртүрлі нұсқаларын](../../../../networks/vnet/concepts/onpremise-connect#vnet-onpremise-connect) баптауға мүмкіндік береді. Нұсқаны таңдау жоба SDN-іне, қашықтағы инфрақұрылымнан интернетке қолжетімділікке және қосылымның ақауға төзімділігіне қойылатын талаптарға байланысты.
+
+</info>
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=directconnect-dc-two-channels-prep]}
+
+1. Егер мұны әлі жасамаған болсаңыз, [API арқылы қолжетімділікті белсендіріңіз](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate).
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Компьютеріңізде [curl](https://curl.se/docs) және [jq](https://jqlang.org) пакеттері орнатылғанына көз жеткізіңіз.
 1. Жергілікті инфрақұрылымыңыздағы желіні таңдаңыз немесе жасаңыз. Желінің интернетке қолжетімділігі болмауы мүмкін, бірақ ол келесі талаптарға сай екі маршрутизаторға қосылған болуы керек:
 
@@ -47,17 +57,17 @@ Cloud Direct Connect жергілікті инфрақұрылымыңыздың
 
    Мысал ретінде BGP маршрутизаторларының функцияларын орындайтын Router OS 7.10 (MikroTik) жүйесіндегі екі виртуалды машинасы бар желі пайдаланылады.
 
-1. Жобаңызда {var(cloud)} ішінде виртуалды желіні таңдаңыз немесе {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=жасаңыз]}. Желіні маршрутизаторға қосуға болмайды.
+1. Жобаңызда VK Cloud ішінде виртуалды желіні таңдаңыз немесе [жасаңыз](../../../../networks/vnet/instructions/net#vnet-net-add). Желіні маршрутизаторға қосуға болмайды.
 
    Келесі ақпаратты жазып алыңыз:
 
     - ішкі желінің атауы мен IP мекенжайы;
     - ішкі желі орналасқан желінің атауы.
 
-1. Таңдалған желіде {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=виртуалды машина жасаңыз]}. Жасалған ВМ IP мекенжайын жазып алыңыз.
-1. Жобаңызда {var(cloud)} ішінде транзиттік виртуалды желіні {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=жасаңыз]}. Желіні маршрутизаторға қосуға болмайды.
-1. Транзиттік желінің {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=UUID мәнін біліңіз]}. Бұл мысалда: `323d97cf-aaaa-bbbb-cccc-deaa6a11ab25`.
-1. Егер мұны әлі жасамаған болсаңыз, Cloud Direct Connect сервисіне {linkto(../../../../networks/directconnect/connect#directconnect-connect)[text=қосылыңыз]}.
+1. Таңдалған желіде [виртуалды машина жасаңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create). Жасалған ВМ IP мекенжайын жазып алыңыз.
+1. Жобаңызда VK Cloud ішінде транзиттік виртуалды желіні [жасаңыз](../../../../networks/vnet/instructions/net#vnet-net-add). Желіні маршрутизаторға қосуға болмайды.
+1. Транзиттік желінің [UUID мәнін біліңіз](../../../../networks/vnet/instructions/net#vnet-net-view). Бұл мысалда: `323d97cf-aaaa-bbbb-cccc-deaa6a11ab25`.
+1. Егер мұны әлі жасамаған болсаңыз, Cloud Direct Connect сервисіне [қосылыңыз](../../../../networks/directconnect/connect#directconnect-connect).
 1. Cloud direct Connect желілік түйісуіне қосылған желілердің UUID мәндерін біліңіз:
 
     1. [Жеке кабинетте](https://kz.cloud.vk.kz/app/) **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
@@ -67,47 +77,66 @@ Cloud Direct Connect жергілікті инфрақұрылымыңыздың
         - екінші түйісу желісі `external-vni-10XX2`: `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`.
 1. Әрі қарай жұмыс істеуге қажетті барлық мәлімет жиналғанына көз жеткізіңіз. Төменде мысал ретінде келесі деректер пайдаланылады:
 
-   [cols="1,1,1,1,1", options="header"]
-   |===
-   |Нысан
-   |Клиент желісі
-   |Виртуалды желі
-   |Транзиттік желі
-   |Cloud Direct Connect желісі
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Нысан</th>
+   <th class="tableblock halign-left valign-top">Клиент желісі</th>
+   <th class="tableblock halign-left valign-top">Виртуалды желі</th>
+   <th class="tableblock halign-left valign-top">Транзиттік желі</th>
+   <th class="tableblock halign-left valign-top">Cloud Direct Connect желісі</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Желі</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`customer-net`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-net`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`transit-net`, `323d97cf-aaaa-bbbb-cccc-deaa6a11ab25`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`external-vni-10XX1`, `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`
+   `external-vni-10XX2`, `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желі</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`customer-subnet`, `10.0.0.0/24`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-subnet`, `172.17.0.0/24`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Виртуалды машина</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`client-vm`, `10.0.0.5`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-vm`, `172.17.0.8`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">BGP маршрутизаторы</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`MikroTik`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   </tbody>
+   </table>
 
-   |Желі
-   |`customer-net`
-   |`vkcloud-net`
-   |`transit-net`, `323d97cf-aaaa-bbbb-cccc-deaa6a11ab25`
-   |`external-vni-10XX1`, `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`
-   `external-vni-10XX2`, `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`
+<info>
 
-   |Ішкі желі
-   |`customer-subnet`, `10.0.0.0/24`
-   |`vkcloud-subnet`, `172.17.0.0/24`
-   |![](../../../../assets/no.svg "inline")
-   |![](../../../../assets/no.svg "inline")
 
-   |Виртуалды машина
-   |`client-vm`, `10.0.0.5`
-   |`vkcloud-vm`, `172.17.0.8`
-   |![](../../../../assets/no.svg "inline")
-   |![](../../../../assets/no.svg "inline")
+Төменде мысалда желілік түйісу мен транзиттік желі үшін `/30` маскасы бар ішкі желілер пайдаланылатын нұсқа қарастырылады. Сондай-ақ `/24` маскасы бар стандартты ішкі желілерді [жасай](../../../../networks/vnet/instructions/net#vnet-net-subnet-add) аласыз.
 
-   |BGP маршрутизаторы
-   |`MikroTik`
-   |![](../../../../assets/no.svg "inline")
-   |![](../../../../assets/no.svg "inline")
-   |![](../../../../assets/no.svg "inline")
-   |===
+</info>
 
-{note:info}
-Төменде мысалда желілік түйісу мен транзиттік желі үшін `/30` маскасы бар ішкі желілер пайдаланылатын нұсқа қарастырылады. Сондай-ақ `/24` маскасы бар стандартты ішкі желілерді {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-add)[text=жасай]} аласыз.
-{/note}
+## 1. Cloud Direct Connect үшін ішкі желілерді қосыңыз {params[number=1.2;position=prefix;anchor=directconnect-dc-two-channels-add-cdc-subnets]}
 
-## {heading(1. Cloud Direct Connect үшін ішкі желілерді қосыңыз)[id=directconnect-dc-two-channels-add-cdc-subnets]}
-
-1. Cloud Direct Connect желілік түйісуінің `external-vni-10XX1` желісіне {linkto(../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=`/30` маскасы бар ішкі желіні]} қосыңыз.
+1. Cloud Direct Connect желілік түйісуінің `external-vni-10XX1` желісіне [`/30` маскасы бар ішкі желіні](../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet) қосыңыз.
    Қоршаған орта айнымалыларын қосқанда келесі параметрлерді көрсетіңіз:
 
     - `N_CIDR="192.168.0.0/30"`;
@@ -121,7 +150,7 @@ Cloud Direct Connect жергілікті инфрақұрылымыңыздың
     - CIDR: `192.168.0.0/30`;
     - UUID: `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`.
 
-1. Cloud Direct Connect желілік түйісуінің `external-vni-10XX2` желісіне {linkto(../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=`/30` маскасы бар ішкі желіні]} қосыңыз.
+1. Cloud Direct Connect желілік түйісуінің `external-vni-10XX2` желісіне [`/30` маскасы бар ішкі желіні](../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet) қосыңыз.
    Қоршаған орта айнымалыларын қосқанда келесі параметрлерді көрсетіңіз:
 
     - `N_CIDR="192.168.1.0/30"`;
@@ -135,9 +164,9 @@ Cloud Direct Connect жергілікті инфрақұрылымыңыздың
     - CIDR: `192.168.1.0/30`;
     - UUID: `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`.
 
-## {heading(2. Транзиттік желі үшін ішкі желіні қосыңыз)[id=directconnect-dc-two-channels-add-transit-subnet]}
+## 2. Транзиттік желі үшін ішкі желіні қосыңыз {params[number=1.3;position=prefix;anchor=directconnect-dc-two-channels-add-transit-subnet]}
 
-Транзиттік желіге {linkto(../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=`/30` маскасы бар ішкі желіні]} қосыңыз.
+Транзиттік желіге [`/30` маскасы бар ішкі желіні](../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet) қосыңыз.
 Қоршаған орта айнымалыларын қосқанда келесі параметрлерді көрсетіңіз:
 
 - `N_CIDR="192.168.2.0/30"`;
@@ -148,46 +177,46 @@ Cloud Direct Connect ішкі желісінде бұл параметр `null` 
 
 Ішкі желінің атауы мен CIDR мәнін жазып алыңыз. Бұл мысалда: `transit-subnet`, `192.168.2.0/30`.
 
-## {heading(3. Стандартты маршрутизаторды қосыңыз)[id=directconnect-dc-two-channels-add-standart-router]}
+## 3. Стандартты маршрутизаторды қосыңыз {params[number=1.4;position=prefix;anchor=directconnect-dc-two-channels-add-standart-router]}
 
-Келесі параметрлері бар стандартты маршрутизаторды {linkto(../../../../networks/vnet/instructions/router#vnet-router-add)[text=жасаңыз]}:
+Келесі параметрлері бар стандартты маршрутизаторды [жасаңыз](../../../../networks/vnet/instructions/router#vnet-router-add):
 
 - **SDN**: `Sprut`. Өріс жобаға SDN Sprut және Neutron қосылған болса көрсетіледі.
 - **Атауы**: бұл мысалда `Standard router`.
 - **Сыртқы желіге қосылу**: опция қосулы.
 
-## {heading(4. Кеңейтілген маршрутизаторды қосыңыз)[id=directconnect-dc-two-channels-add-advanced-router]}
+## 4. Кеңейтілген маршрутизаторды қосыңыз {params[number=1.5;position=prefix;anchor=directconnect-dc-two-channels-add-advanced-router]}
 
-Келесі параметрлері бар кеңейтілген маршрутизаторды {linkto(../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=жасаңыз]}:
+Келесі параметрлері бар кеңейтілген маршрутизаторды [жасаңыз](../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add):
 
 - **Атауы**: бұл мысалда `Advanced router`.
 - **SNAT**: опция өшірулі.
 
-## {heading(5. Кеңейтілген маршрутизатордың желілік интерфейстерін баптаңыз)[id=directconnect-dc-two-channels-advanced-network-configure]}
+## 5. Кеңейтілген маршрутизатордың желілік интерфейстерін баптаңыз {params[number=1.6;position=prefix;anchor=directconnect-dc-two-channels-advanced-network-configure]}
 
-1. Виртуалды желіге бағытталған кеңейтілген маршрутизатор интерфейсін {linkto(../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=қосыңыз]}:
+1. Виртуалды желіге бағытталған кеңейтілген маршрутизатор интерфейсін [қосыңыз](../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add):
 
     - **Атауы**: `transit-net-iface`;
     - **Ішкі желі**: `transit-subnet`;
     - **Интерфейс IP мекенжайы**: `192.168.2.1`.
 
-1. Cloud Direct Connect `external-vni-10XX1` желісіне бағытталған кеңейтілген маршрутизатор интерфейсін {linkto(../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=қосыңыз]}:
+1. Cloud Direct Connect `external-vni-10XX1` желісіне бағытталған кеңейтілген маршрутизатор интерфейсін [қосыңыз](../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add):
 
     - **Атауы**: `dc-iface1`;
     - **Ішкі желі**: `dc-subnet1`;
     - **Интерфейс IP мекенжайы**: `192.168.0.1`.
 
-1. Cloud Direct Connect `external-vni-10XX1` желісіне бағытталған кеңейтілген маршрутизатор интерфейсін {linkto(../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=қосыңыз]}:
+1. Cloud Direct Connect `external-vni-10XX1` желісіне бағытталған кеңейтілген маршрутизатор интерфейсін [қосыңыз](../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add):
 
     - **Атауы**: `dc-iface2`;
     - **Ішкі желі**: `dc-subnet2`;
     - **Интерфейс IP мекенжайы**: `192.168.1.1`.
 
-## {heading(6. Клиент желісіндегі BGP маршрутизаторларының желілік интерфейстерін баптаңыз)[id=directconnect-dc-two-channels-client-network-configure]}
+## 6. Клиент желісіндегі BGP маршрутизаторларының желілік интерфейстерін баптаңыз {params[number=1.7;position=prefix;anchor=directconnect-dc-two-channels-client-network-configure]}
 
 1. Бірінші маршрутизатор үшін желілік интерфейстерді қосыңыз:
 
-    - Cloud Direct Connect `dc-subnet1` желісіне бағытталған. Бұл интерфейс {var(cloud)} пен клиент желісі арасындағы байланысты ұйымдастыруға көмектеседі.
+    - Cloud Direct Connect `dc-subnet1` желісіне бағытталған. Бұл интерфейс VK Cloud пен клиент желісі арасындағы байланысты ұйымдастыруға көмектеседі.
     - BGP маршрутизаторы орналасқан клиент желісіне бағытталған. Бұл интерфейс желі ішіндегі ресурстарға қосылу үшін пайдаланылады. Мұндай интерфейстер саны желі құрылымына байланысты.
 
    Бұл мысалда:
@@ -203,7 +232,9 @@ Cloud Direct Connect ішкі желісінде бұл параметр `null` 
 
 1. (Міндетті емес) Егер маршрутизатор BFD-ні қолдаса, BFD протоколын баптаңыз.
 
-   {cut(MikroTik үшін баптау мысалы)}
+   <details>
+   <summary>MikroTik үшін баптау мысалы</summary>
+
 
     1. Желілік интерфейстерді қосу үшін MikroTik-ке SSH арқылы қосылып, команданы орындаңыз:
 
@@ -241,11 +272,12 @@ Cloud Direct Connect ішкі желісінде бұл параметр `null` 
        add disabled=no interfaces=ether1
        ```
 
-   {/cut}
+   
+   </details>
 
 1. Екінші маршрутизатор үшін желілік интерфейстерді қосыңыз:
 
-    - Cloud Direct Connect `dc-subnet2` желісіне бағытталған. Бұл интерфейс {var(cloud)} пен клиент желісі арасындағы байланысты ұйымдастыруға көмектеседі.
+    - Cloud Direct Connect `dc-subnet2` желісіне бағытталған. Бұл интерфейс VK Cloud пен клиент желісі арасындағы байланысты ұйымдастыруға көмектеседі.
     - BGP маршрутизаторы орналасқан клиент желісіне бағытталған. Бұл интерфейс желі ішіндегі ресурстарға қосылу үшін пайдаланылады. Мұндай интерфейстер саны желі құрылымына байланысты.
 
    Бұл мысалда:
@@ -261,7 +293,9 @@ Cloud Direct Connect ішкі желісінде бұл параметр `null` 
 
 1. (Міндетті емес) Егер маршрутизатор BFD-ні қолдаса, BFD протоколын баптаңыз.
 
-   {cut(MikroTik үшін баптау мысалы)}
+   <details>
+   <summary>MikroTik үшін баптау мысалы</summary>
+
 
     1. Желілік интерфейстерді қосу үшін MikroTik-ке SSH арқылы қосылып, команданы орындаңыз:
 
@@ -299,9 +333,10 @@ Cloud Direct Connect ішкі желісінде бұл параметр `null` 
        add disabled=no interfaces=ether1
        ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(7. Транзиттік желіні стандартты маршрутизаторға қосыңыз)[id=directconnect-dc-two-channels-connect-transit-network]}
+## 7. Транзиттік желіні стандартты маршрутизаторға қосыңыз {params[number=1.8;position=prefix;anchor=directconnect-dc-two-channels-connect-transit-network]}
 
 1. [Жеке кабинетте](https://kz.cloud.vk.kz/app) **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. `transit-net` транзиттік желісінің атауын басып, **Желіні баптау** қойындысына өтіңіз.
@@ -314,9 +349,9 @@ Cloud Direct Connect ішкі желісінде бұл параметр `null` 
     1. `transit-net` транзиттік желісінің атауын, содан кейін `transit-subnet` ішкі желісінің атауын басып, **Порттар** қойындысына өтіңіз.
     1. Шлюздің IP мекенжайы бар порт ішкі желіде тіркелгеніне және **Қосылған** мәртебесіне ие екеніне көз жеткізіңіз.
 
-## {heading(8. Жетілдірілген маршрутизатор үшін бірінші стык желісі арқылы eBGP-көршілікті баптау)[id=directconnect-dc-two-channels-ebgp-advanced-first]}
+## 8. Жетілдірілген маршрутизатор үшін бірінші стык желісі арқылы eBGP-көршілікті баптау {params[number=1.9;position=prefix;anchor=directconnect-dc-two-channels-ebgp-advanced-first]}
 
-BGP-хаттамосы бойынша байланысты баптау үшін динамикалық маршруттарды қосу және BGP-көршілерді көрсету қажет. Динамикалық маршрутизацияны баптау үшін `64512`–`65534` диапазонындағы жеке автономды желілердің (ASN) нөмірлерін пайдаланыңыз. {var(cloud)} ішіндегі маршрутизаторлардағы ASN нөмірлері және қашықтағы инфрақұрылым жағындағылар әр түрлі болуы тиіс. Мысалда келесі нөмірлер пайдаланылады:
+BGP-хаттамосы бойынша байланысты баптау үшін динамикалық маршруттарды қосу және BGP-көршілерді көрсету қажет. Динамикалық маршрутизацияны баптау үшін `64512`–`65534` диапазонындағы жеке автономды желілердің (ASN) нөмірлерін пайдаланыңыз. VK Cloud ішіндегі маршрутизаторлардағы ASN нөмірлері және қашықтағы инфрақұрылым жағындағылар әр түрлі болуы тиіс. Мысалда келесі нөмірлер пайдаланылады:
 
 - `customer-net` желісі үшін `65512`;
 - `vkcloud-net` желісі үшін `64512`.
@@ -352,9 +387,9 @@ BGP-хаттамосы бойынша байланысты баптау үшін
 
 Барлық анонстардың жасыл маркерлері болуы тиіс.
 
-## {heading(9. Жетілдірілген маршрутизатор үшін екінші стык желісі арқылы eBGP-көршілікті баптау)[id=directconnect-dc-two-channels-ebgp-advanced-second]}
+## 9. Жетілдірілген маршрутизатор үшін екінші стык желісі арқылы eBGP-көршілікті баптау {params[number=1.10;position=prefix;anchor=directconnect-dc-two-channels-ebgp-advanced-second]}
 
-BGP-хаттамосы бойынша байланысты баптау үшін динамикалық маршруттарды қосу және BGP-көршілерді көрсету қажет. Динамикалық маршрутизацияны баптау үшін `64512`–`65534` диапазонындағы жеке автономды желілердің (ASN) нөмірлерін пайдаланыңыз. {var(cloud)} ішіндегі маршрутизаторлардағы ASN нөмірлері және қашықтағы инфрақұрылым жағындағылар әр түрлі болуы тиіс. Мысалда келесі нөмірлер пайдаланылады:
+BGP-хаттамосы бойынша байланысты баптау үшін динамикалық маршруттарды қосу және BGP-көршілерді көрсету қажет. Динамикалық маршрутизацияны баптау үшін `64512`–`65534` диапазонындағы жеке автономды желілердің (ASN) нөмірлерін пайдаланыңыз. VK Cloud ішіндегі маршрутизаторлардағы ASN нөмірлері және қашықтағы инфрақұрылым жағындағылар әр түрлі болуы тиіс. Мысалда келесі нөмірлер пайдаланылады:
 
 - `customer-net` желісі үшін `65512`;
 - `vkcloud-net` желісі үшін `64512`.
@@ -390,7 +425,7 @@ BGP-хаттамосы бойынша байланысты баптау үшін
 
 Барлық анонстардың жасыл маркерлері болуы тиіс.
 
-## {heading(10. Бірінші түйісу желісі арқылы клиент желісінің маршрутизаторы үшін BGP көршілігін баптаңыз)[id=directconnect-dc-two-channels-bgp-client-first]}
+## 10. Бірінші түйісу желісі арқылы клиент желісінің маршрутизаторы үшін BGP көршілігін баптаңыз {params[number=1.11;position=prefix;anchor=directconnect-dc-two-channels-bgp-client-first]}
 
 1. Жергілікті желіңіздегі маршрутизаторға қосылыңыз.
 1. `external-vni-10XX1` желісі арқылы BGP протоколы бойынша қосылу үшін параметрлерді көрсетіңіз:
@@ -405,7 +440,9 @@ BGP-хаттамосы бойынша байланысты баптау үшін
 1. BGP көршісімен байланыс орнатылғанын тексеріңіз. Егер BGP қосылымы орнатылса, жауапта нөлден өзгеше `keepalive-time` және `uptime` мәндері келуі керек.
 1. Қолжетімді барлық BGP маршруттарын қарап шығыңыз. Маршруттар тізімінде `172.17.0.0/24` және `192.168.0.0/30` желілері көрсетілуі керек.
 
-{cut(MikroTik үшін баптау мысалы)}
+<details>
+<summary>MikroTik үшін баптау мысалы</summary>
+
 
 1. MikroTik-ке SSH арқылы қосылып, команданы орындаңыз:
 
@@ -460,10 +497,9 @@ BGP-хаттамосы бойынша байланысты баптау үшін
    DAb 172.17.0.0/24  192.168.0.1        20
    D b 192.168.0.0/30 192.168.0.1        20
    ```
+</details>
 
-{/cut}
-
-## {heading(11. Екінші түйісу желісі арқылы клиент желісінің маршрутизаторы үшін BGP көршілігін баптаңыз)[id=directconnect-dc-two-channels-bgp-client-second]}
+## 11. Екінші түйісу желісі арқылы клиент желісінің маршрутизаторы үшін BGP көршілігін баптаңыз {params[number=1.12;position=prefix;anchor=directconnect-dc-two-channels-bgp-client-second]}
 
 1. Жергілікті желіңіздегі маршрутизаторға қосылыңыз.
 1. `external-vni-10XX2` желісі арқылы BGP протоколы бойынша қосылу үшін параметрлерді көрсетіңіз:
@@ -478,7 +514,9 @@ BGP-хаттамосы бойынша байланысты баптау үшін
 1. BGP көршісімен байланыс орнатылғанын тексеріңіз. Егер BGP қосылымы орнатылса, жауапта нөлден өзгеше `keepalive-time` және `uptime` мәндері келуі керек.
 1. Қолжетімді барлық BGP маршруттарын қарап шығыңыз. Маршруттар тізімінде `172.17.0.0/24` және `192.168.0.0/30` желілері көрсетілуі керек.
 
-{cut(MikroTik үшін баптау мысалы)}
+<details>
+<summary>MikroTik үшін баптау мысалы</summary>
+
 
 1. MikroTik-ке SSH арқылы қосылып, команданы орындаңыз:
 
@@ -534,10 +572,9 @@ BGP-хаттамосы бойынша байланысты баптау үшін
    DAb 172.17.0.0/24  192.168.1.1        20
    D b 192.168.1.0/30 192.168.1.1        20
    ```
+</details>
 
-{/cut}
-
-## {heading(12. Стандартты маршрутизаторда клиент желісіне статикалық маршруттарды баптаңыз)[id=directconnect-dc-two-channels-standart-static-routs]}
+## 12. Стандартты маршрутизаторда клиент желісіне статикалық маршруттарды баптаңыз {params[number=1.13;position=prefix;anchor=directconnect-dc-two-channels-standart-static-routs]}
 
 1. [Жеке кабинетте](https://kz.cloud.vk.kz/app/) **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. `Standard router` стандартты маршрутизаторының атауын басып, **Статикалық маршруттар** қойындысына өтіңіз.
@@ -546,7 +583,7 @@ BGP-хаттамосы бойынша байланысты баптау үшін
 1. Аралық түйінді (Next HOP) көрсетіңіз: кеңейтілген маршрутизатордың IP мекенжайын.
 1. **Маршрутты қосу** түймесін басыңыз.
 
-## {heading(13. Кеңейтілген маршрутизаторда виртуалды машиналар желісіне статикалық маршруттарды баптаңыз)[id=directconnect-dc-two-channels-advanced-static-routs]}
+## 13. Кеңейтілген маршрутизаторда виртуалды машиналар желісіне статикалық маршруттарды баптаңыз {params[number=1.14;position=prefix;anchor=directconnect-dc-two-channels-advanced-static-routs]}
 
 1. [Жеке кабинетте](https://kz.cloud.vk.kz/app/) **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. `Advanced router` кеңейтілген маршрутизаторының атауын басып, **Статикалық маршруттар** қойындысына өтіңіз.
@@ -555,7 +592,7 @@ BGP-хаттамосы бойынша байланысты баптау үшін
 1. Аралық түйінді (Next HOP) көрсетіңіз: стандартты маршрутизатордың IP мекенжайын.
 1. **Қосу** түймесін басыңыз.
 
-## {heading(14. Виртуалды машиналар желісіне арналған статикалық маршрутты BGP анонсына қосыңыз)[id=directconnect-dc-two-channels-bgp-static-route]}
+## 14. Виртуалды машиналар желісіне арналған статикалық маршрутты BGP анонсына қосыңыз {params[number=1.15;position=prefix;anchor=directconnect-dc-two-channels-bgp-static-route]}
 
 1. [Жеке кабинетте](https://kz.cloud.vk.kz/app/) **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. `Advanced router` кеңейтілген маршрутизаторының атауын басып, **Динамикалық маршруттау** қойындысына өтіңіз.
@@ -569,7 +606,7 @@ BGP-хаттамосы бойынша байланысты баптау үшін
 1. **Қосу** түймесін басыңыз.
 1. `172.17.0.8` және `10.0.0.5` машиналарын маршруттар олардың маршруттау желісіне түсуі үшін қайта жүктеңіз.
 
-## {heading(15. Жұмысқа қабілеттілікті тексеріңіз)[id=directconnect-dc-two-channels-check]}
+## 15. Жұмысқа қабілеттілікті тексеріңіз {params[number=1.16;position=prefix;anchor=directconnect-dc-two-channels-check]}
 
 Бір желіден қосылған желідегі машинаға дейін `ping` немесе `traceroute` жіберіңіз. Егер басқа желіден жауап келсе, онда желілердің байланысын баптау дұрыс орындалған.
 
@@ -584,10 +621,10 @@ BGP-хаттамосы бойынша байланысты баптау үшін
 
 IP мекенжайы пингке жауап беруі керек.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=directconnect-dc-two-channels-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.17;position=prefix;anchor=directconnect-dc-two-channels-delete]}
 
 Егер жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 
-1. Виртуалды машинаны {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=жойыңыз]}.
-1. Маршрутизаторларды {linkto(../../../../networks/vnet/instructions/router#vnet-router-delete)[text=жойыңыз]}.
-1. Транзиттік және виртуалды машиналарды орналастыруға арналған {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=ішкі желілер мен]} {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=желілерді]} жойыңыз.
+1. Виртуалды машинаны [жойыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
+1. Маршрутизаторларды [жойыңыз](../../../../networks/vnet/instructions/router#vnet-router-delete).
+1. Транзиттік және виртуалды машиналарды орналастыруға арналған [ішкі желілер мен](../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) [желілерді](../../../../networks/vnet/instructions/net#vnet-net-delete) жойыңыз.

@@ -1,23 +1,33 @@
-# {heading(Vertical Pod Autoscaler пайдалану)[id=k8s-vertical-pod-autoscaler]}
+# Vertical Pod Autoscaler пайдалану {params[number=1;position=prefix;anchor=k8s-vertical-pod-autoscaler]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../../concepts/addons-and-settings/addons#k8s-addons-vpa)[text=Vertical Pod Autoscaler]} (VPA) — Kubernetes контейнерлері үшін ресурстарды (CPU және RAM) автоматты түрде баптауға арналған құрал. Оның жұмысын толық көлемде зерделеу үшін оны Updater компонентімен `Recreate` режимінде пайдаланыңыз. Бұл режимде VPA:
 
-1. Бар подтар үшін {linkto(../../reference/resource-limiting#k8s-resource-limiting)[text=ресурстар сұрауы]} бойынша ұсынымдар жасайды.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Vertical Pod Autoscaler](../../concepts/addons-and-settings/addons#k8s-addons-vpa) (VPA) — Kubernetes контейнерлері үшін ресурстарды (CPU және RAM) автоматты түрде баптауға арналған құрал. Оның жұмысын толық көлемде зерделеу үшін оны Updater компонентімен `Recreate` режимінде пайдаланыңыз. Бұл режимде VPA:
+
+1. Бар подтар үшін [ресурстар сұрауы](../../reference/resource-limiting#k8s-resource-limiting) бойынша ұсынымдар жасайды.
 1. Осы подтарды жояды және оларды ұсынылған мәндермен қайта жасайды.
 
-## {heading(Дайындық қадамдары)[id=k8s-vertical-pod-autoscaler-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-vertical-pod-autoscaler-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
-1. {linkto(../../connect/kubectl#k8s-kubectl)[text=Орнатып, баптаңыз]} `kubectl`, егер бұл әлі жасалмаса.
-1. {linkto(../../connect/kubectl#k8s-kubectl-check-connection)[text=Қосылыңыз]} `kubectl` көмегімен кластерге.
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-vpa#k8s-install-advanced-vpa)[text=VPA аддонын орнатыңыз]}, егер бұл әлі жасалмаса.
-1. (Опционалды) {linkto(../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring)[text=Kube Prometheus Stack аддонын орнатыңыз]}, егер бұл әлі жасалмаса. Оны VPA дашбордтарын қарау үшін пайдалана аласыз.
 
-   Аддонды орнату кезінде {linkto(../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring-edit-code)[text=өңдеңіз]} оның кодын, `kube-state-metrics` компонентіне VPA дашбордтарын баптауға арналған метрикаларды қосып:
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
+1. [Орнатып, баптаңыз](../../connect/kubectl#k8s-kubectl) `kubectl`, егер бұл әлі жасалмаса.
+1. [Қосылыңыз](../../connect/kubectl#k8s-kubectl-check-connection) `kubectl` көмегімен кластерге.
+1. [VPA аддонын орнатыңыз](../../instructions/addons/advanced-installation/install-advanced-vpa#k8s-install-advanced-vpa), егер бұл әлі жасалмаса.
+1. (Опционалды) [Kube Prometheus Stack аддонын орнатыңыз](../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring), егер бұл әлі жасалмаса. Оны VPA дашбордтарын қарау үшін пайдалана аласыз.
 
-   {cut(VPA дашбордтарын баптауға арналған метрикалар)}
+   Аддонды орнату кезінде [өңдеңіз](../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring-edit-code) оның кодын, `kube-state-metrics` компонентіне VPA дашбордтарын баптауға арналған метрикаларды қосып:
+
+   <details>
+   <summary>VPA дашбордтарын баптауға арналған метрикалар</summary>
+
 
    ```yaml
    # to kube-state-metrics
@@ -154,9 +164,10 @@
        enabled: true
    # end
    ```
-   {/cut}
+   
+   </details>
 
-## {heading(1. Deployment жұмыс жүктемесі контроллерін жасаңыз)[id=k8s-vertical-pod-autoscaler-create-deployment]}
+## 1. Deployment жұмыс жүктемесі контроллерін жасаңыз {params[number=1.2;position=prefix;anchor=k8s-vertical-pod-autoscaler-create-deployment]}
 
 1. `nginx` қосымшасы үшін `Deployment` түріндегі [жұмыс жүктемесі](https://kubernetes.io/docs/concepts/workloads/) контроллеріне арналған манифест файлын жасаңыз: 
 
@@ -190,7 +201,7 @@
              cpu: 100m
              memory: 100Mi
    ```
-   Мұнда подтар үшін `resources` блогында {linkto(../../reference/resource-limiting#k8s-resource-limiting)[text=50 мебибайт RAM және 50m CPU сұралады]}, ал шектеу 100 мебибайт RAM және 100m CPU болып орнатылады. 
+   Мұнда подтар үшін `resources` блогында [50 мебибайт RAM және 50m CPU сұралады](../../reference/resource-limiting#k8s-resource-limiting), ал шектеу 100 мебибайт RAM және 100m CPU болып орнатылады. 
 
 1. `Deployment` контроллері үшін `LoadBalancer` түрін көрсетіңіз:
 
@@ -211,7 +222,7 @@
    nginx    LoadBalancer     ...          100.70.146.28           ...
    ```
 
-## {heading(2. Recreate режиміндегі Updater компоненті бар VPA аддонының объектісін жасаңыз және тестілеуді іске қосыңыз)[id=k8s-vertical-pod-autoscaler-create-vpa]}
+## 2. Recreate режиміндегі Updater компоненті бар VPA аддонының объектісін жасаңыз және тестілеуді іске қосыңыз {params[number=1.3;position=prefix;anchor=k8s-vertical-pod-autoscaler-create-vpa]}
 
 1. `Recreate` жұмыс режиміндегі Updater компоненті бар VPA аддоны үшін манифест файлын жасаңыз (`updateMode: "Recreate"`):
 
@@ -245,7 +256,7 @@
    hey -z 300s -c 1000 http://100.70.146.28
    ```
 
-## {heading(3. Нәтижелерді қараңыз)[id=k8s-vertical-pod-autoscaler-results]}
+## 3. Нәтижелерді қараңыз {params[number=1.4;position=prefix;anchor=k8s-vertical-pod-autoscaler-results]}
 
 1. VPA ұсынымдарын келесі командамен қараңыз:
 
@@ -382,9 +393,14 @@
 
 1. (Опционалды) Аддон жұмысының нәтижелерін Grafana дашбордында қараңыз:
 
-   1. {linkto(../../connect/addons-ui#k8s-addons-ui-web-ui)[text=Қосылыңыз]} Kube Prometheus Stack аддоны құрамына кіретін Grafana веб-интерфейсіне. 
+   1. [Қосылыңыз](../../connect/addons-ui#k8s-addons-ui-web-ui) Kube Prometheus Stack аддоны құрамына кіретін Grafana веб-интерфейсіне. 
    1. **Home → Dashboards → General → VPA Recommendations** бөліміндегі дашбордтарды қараңыз. 
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-vertical-pod-autoscaler-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=k8s-vertical-pod-autoscaler-delete]}
 
-{include(/kz/_includes/_delete-test-cluster.md)}
+
+Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер сіз кластерді тестілеу мақсатында жасап, ол енді қажет болмаса:
+
+- [тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) оны кейінірек пайдалану үшін;
+- [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

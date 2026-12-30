@@ -1,31 +1,42 @@
-# {heading(Развертывание VictoriaMetrics)[id=marketplace-victoriametrics-start]}
+# Развертывание VictoriaMetrics {params[number=1;position=prefix;anchor=marketplace-victoriametrics-start]}
 
 Вы можете собирать, хранить и анализировать метрики в базе данных временных рядов (time series database) с помощью сервиса [VictoriaMetrics](https://msk.cloud.vk.ru/app/services/marketplace/v2/apps/service/f260ad2b-bdc1-4ccc-a35f-2f440681e0f6/latest/info).
 
-Инструкция поможет развернуть сервис VictoriaMetrics (на примере версии 1.93.9) на ВМ в {var(cloud)} и настроить сбор метрик.
+Инструкция поможет развернуть сервис VictoriaMetrics (на примере версии 1.93.9) на ВМ в VK Cloud и настроить сбор метрик.
 
 Используя VictoriaMetrics, вы соглашаетесь с лицензионными соглашениями [Marketplace](../../../../start/legal/offer/private-special-conditions/policy-marketplace) и [VictoriaMetrics](https://victoriametrics.com/assets/VM_EULA.pdf).
 
 Чтобы развернуть сервис VictoriaMetrics в проекте:
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Зарегистрируйтесь]} в {var(cloud)}.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Создайте]} сеть, если она не была создана ранее.
-1. В {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=настройках подсети]}, где будет размещены один или несколько серверов с развернутым сервисом, отключите опцию **Приватный DNS**.
-1. {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-add#marketplace-pr-instance-add)[text=Разверните]} сервис в проекте, выбрав подходящий тарифный план (**Single**, **Cluster Mini**, **Cluster Maxi**):
+1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) в VK Cloud.
+1. [Создайте](../../../../networks/vnet/instructions/net#vnet-net-add) сеть, если она не была создана ранее.
+1. В [настройках подсети](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit), где будет размещены один или несколько серверов с развернутым сервисом, отключите опцию **Приватный DNS**.
+1. [Разверните](../../../../applications-and-services/marketplace/instructions/pr-instance-add#marketplace-pr-instance-add) сервис в проекте, выбрав подходящий тарифный план (**Single**, **Cluster Mini**, **Cluster Maxi**):
 
-   {cut(Подробнее о конфигурациях для тарифных планов)}
+   <details>
+   <summary>Подробнее о конфигурациях для тарифных планов</summary>
 
-   {tabs}
 
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Cluster Mini</tab>
+   <tab>Cluster Maxi</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Один сервер, отвечающий за прием, хранение и обработку метрик. Сервис разворачивается на одной ВМ, поддерживает вертикальное масштабирование (увеличение CPU и RAM).
 
    ![](./assets/single_scheme.png)
 
-   {/tab}
-
-   {tab(Cluster Mini)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Кластер из нескольких узлов с [компонентами](https://docs.victoriametrics.com/Cluster-VictoriaMetrics.html#architecture-overview):
 
@@ -35,13 +46,16 @@
 
    Дополнительно на любом узле можно настроить [vmagent](https://docs.victoriametrics.com/vmagent.html), исполняемый файл входит в поставку.
 
-   Экземпляр сервиса разворачивается на заданном количестве узлов, каждый узел включает все три компонента. Все узлы в кластере равнозначные. {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=Тип конфигурации]} и размер дисков устанавливается одинаковым для всех узлов кластера. Поддерживает вертикальное (увеличение CPU и RAM) и горизонтальное (добавление узлов) масштабирование.
+   Экземпляр сервиса разворачивается на заданном количестве узлов, каждый узел включает все три компонента. Все узлы в кластере равнозначные. [Тип конфигурации](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) и размер дисков устанавливается одинаковым для всех узлов кластера. Поддерживает вертикальное (увеличение CPU и RAM) и горизонтальное (добавление узлов) масштабирование.
 
    ![](./assets/cluster_mini_scheme.png)
 
-   {/tab}
-
-   {tab(Cluster Maxi)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Кластер из нескольких узлов с [компонентами](https://docs.victoriametrics.com/Cluster-VictoriaMetrics.html#architecture-overview):
 
@@ -51,23 +65,31 @@
 
    Дополнительно на любом узле можно настроить [vmagent](https://docs.victoriametrics.com/vmagent.html), исполняемый файл входит в поставку.
 
-   Экземпляр сервиса разворачивается на заданном количестве узлов, каждый узел включает только один из компонентов. {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=Тип конфигурации]} и размер дисков устанавливается индивидуально для каждого узла кластера. Поддерживает вертикальное (увеличение CPU и RAM) и горизонтальное (добавление узлов) масштабирование.
+   Экземпляр сервиса разворачивается на заданном количестве узлов, каждый узел включает только один из компонентов. [Тип конфигурации](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) и размер дисков устанавливается индивидуально для каждого узла кластера. Поддерживает вертикальное (увеличение CPU и RAM) и горизонтальное (добавление узлов) масштабирование.
 
    ![](./assets/cluster_maxi_scheme.png)
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   
+   </details>
 
-   {/cut}
-
-   {tabs}
-
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Cluster Mini</tab>
+   <tab>Cluster Maxi</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. На шаге **Настройки VictoriaMetrics**:
 
-      - **Резервное копирование**: выберите вариант `no`, чтобы не сохранять данные в объектное хранилище {linkto(../../../../storage/s3/concepts/about#s3-concepts-about)[text=VK Object Storage]}. При варианте `yes` будут скопированы данные за последние 7 дней.
+      - **Резервное копирование**: выберите вариант `no`, чтобы не сохранять данные в объектное хранилище [VK Object Storage](../../../../storage/s3/concepts/about#s3-concepts-about). При варианте `yes` будут скопированы данные за последние 7 дней.
       - **Сколько хранить все метрики**: укажите время хранения метрик с нужным суффиксом: `h` (час), `d` (день), `w` (неделя), `y` (год). Если не указать суффикс, в качестве единицы измерения используются месяцы. Минимальное значение — `24h` (`1d`), по умолчанию — `12` (12 месяцев).
       - **Параметры дедупликаци**: укажите периодичность удаления одинаковых метрик, используйте суффиксы `ms`, `s`, `m`, `h`. Метрика — это совокупность самой метрики и ее метаданных. Например, метрики `cpu{host=hostname1}` и `cpu{host=hostname2}` считаются разными. Значение по умолчанию — `1ms`.
 
@@ -76,22 +98,25 @@
 
       - **Сеть**: выберите ранее созданные сеть и подсеть.
       - **Зона доступности**: выберите, в каком из центров обработки данных будет запущена ВМ.
-      - **Тип виртуальной машины**: выберите предустановленную {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=конфигурацию ВМ]}.
+      - **Тип виртуальной машины**: выберите предустановленную [конфигурацию ВМ](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor).
       - Для системного диска и диска с данными:
 
         - **Размер диска**: укажите нужный размер диска ВМ в гигабайтах.
-        - **Тип диска**: выберите {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=один из типов диска]} — HDD, SSD или High-IOPS SSD.
+        - **Тип диска**: выберите [один из типов диска](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) — HDD, SSD или High-IOPS SSD.
 
    1. Нажмите кнопку **Следующий шаг**.
    1. На шаге **Подтверждение** ознакомьтесь с рассчитанной стоимостью сервиса и нажмите кнопку **Подключить тариф**.
 
-   {/tab}
-
-   {tab(Cluster Mini)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. На шаге **Настройки VictoriaMetrics**:
 
-      - **Резервное копирование**: выберите вариант `no`, чтобы не сохранять данные в объектное хранилище {linkto(../../../../storage/s3/concepts/about#s3-concepts-about)[text=VK Object Storage]}. При варианте `yes` будут скопированы данные за последние 7 дней.
+      - **Резервное копирование**: выберите вариант `no`, чтобы не сохранять данные в объектное хранилище [VK Object Storage](../../../../storage/s3/concepts/about#s3-concepts-about). При варианте `yes` будут скопированы данные за последние 7 дней.
       - **Replication factor**: укажите количество копий метрик, которые будут записываться в `vmstorage` на разных ВМ.
       - **Сколько хранить все метрики**: укажите время хранения метрик с нужным суффиксом: `h` (час), `d` (день), `w` (неделя), `y` (год). Если не указать суффикс, в качестве единицы измерения используются месяцы. Минимальное значение — `24h` (`1d`), по умолчанию — `12` (12 месяцев).
       - **Параметры дедупликаци**: укажите периодичность удаления одинаковых метрик, используйте суффиксы `ms`, `s`, `m`, `h`. Метрика — это совокупность самой метрики и ее метаданных. Например, метрики `cpu{host=hostname1}` и `cpu{host=hostname2}` считаются разными. Значение по умолчанию — `1ms`.
@@ -102,22 +127,25 @@
       - **Количество серверов**: укажите количество разворачиваемых ВМ в кластере.
       - **Сеть**: выберите ранее созданные сеть и подсеть.
       - **Зона доступности**: выберите, в каком из центров обработки данных будет запущена ВМ.
-      - **Тип виртуальной машины**: выберите предустановленную {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=конфигурацию ВМ]}.
+      - **Тип виртуальной машины**: выберите предустановленную [конфигурацию ВМ](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor).
       - Для системного диска и диска с данными:
 
         - **Размер диска**: укажите нужный размер диска ВМ в гигабайтах.
-        - **Тип диска**: выберите {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=один из типов диска]} — HDD, SSD или High-IOPS SSD.
+        - **Тип диска**: выберите [один из типов диска](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) — HDD, SSD или High-IOPS SSD.
 
    1. Нажмите кнопку **Следующий шаг**.
    1. На шаге **Подтверждение** ознакомьтесь с рассчитанной стоимостью сервиса и нажмите кнопку **Подключить тариф**.
 
-   {/tab}
-
-   {tab(Cluster Maxi)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. На шаге **Настройки Кластера**:
 
-      - **Резервное копирование**: выберите вариант `no`, чтобы не сохранять данные в объектное хранилище {linkto(../../../../storage/s3/concepts/about#s3-concepts-about)[text=VK Object Storage]}. При варианте `yes` будут скопированы данные за последние 7 дней.
+      - **Резервное копирование**: выберите вариант `no`, чтобы не сохранять данные в объектное хранилище [VK Object Storage](../../../../storage/s3/concepts/about#s3-concepts-about). При варианте `yes` будут скопированы данные за последние 7 дней.
       - **Replication factor**: укажите количество копий метрик, которые будут записываться в `vmstorage` на разных ВМ.
       - **Сколько хранить все метрики**: укажите время хранения метрик с нужным суффиксом: `h` (час), `d` (день), `w` (неделя), `y` (год). Если не указать суффикс, в качестве единицы измерения используются месяцы. Минимальное значение — `24h` (`1d`), по умолчанию — `12` (12 месяцев).
       - **Параметры дедупликаци**: укажите периодичность удаления одинаковых метрик, используйте суффиксы `ms`, `s`, `m`, `h`. Метрика — это совокупность самой метрики и ее метаданных. Например, метрики `cpu{host=hostname1}` и `cpu{host=hostname2}` считаются разными. Значение по умолчанию — `1ms`.
@@ -128,31 +156,36 @@
       - **Сеть**: выберите ранее созданные сеть и подсеть.
       - **Зона доступности**: выберите, в каком из центров обработки данных будет запущена ВМ.
       - **Размер диска**: укажите нужный размер диска ВМ в гигабайтах.
-      - **Тип диска**: выберите {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=один из типов диска]} — HDD, SSD или High-IOPS SSD.
+      - **Тип диска**: выберите [один из типов диска](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) — HDD, SSD или High-IOPS SSD.
 
    1. Нажмите кнопку **Следующий шаг**.
    1. На шаге **Параметры компонентов**:
 
-      - Для каждого из компонентов `vmselect`, `vminsert` и `vmstorage` укажите количество разворачиваемых ВМ в кластере и {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=тип виртуальной машины]}.
+      - Для каждого из компонентов `vmselect`, `vminsert` и `vmstorage` укажите количество разворачиваемых ВМ в кластере и [тип виртуальной машины](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor).
       - Для диска с данными для `vmstorage`:
 
         - **Размер диска**: укажите нужный размер диска ВМ в гигабайтах.
-        - **Тип диска**: выберите {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=один из типов диска]} — HDD, SSD или High-IOPS SSD.
+        - **Тип диска**: выберите [один из типов диска](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) — HDD, SSD или High-IOPS SSD.
 
    1. На шаге **Подтверждение** ознакомьтесь с рассчитанной стоимостью сервиса и нажмите кнопку **Подключить тариф**.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    После завершения установки на почту придет одноразовая ссылка с доступами.
 
 1. Перейдите по ссылке из письма.
 1. Сохраните данные для доступа к VictoriaMetrics.
 
-   {note:info}
-   Если вы не сохранили данные для доступа, {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=сгенерируйте]} новые.
-   {/note}
+   <info>
+
+   
+   Если вы не сохранили данные для доступа, [сгенерируйте](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) новые.
+   
+
+   </info>
 
 1. (Опционально) Настройте сбор метрик в зависимости от выбранной конфигурации:
 

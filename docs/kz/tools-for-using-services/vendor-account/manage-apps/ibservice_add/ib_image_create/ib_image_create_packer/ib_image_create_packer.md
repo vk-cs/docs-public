@@ -1,12 +1,19 @@
-# {heading(Packer көмегімен жасау)[id=ib_image_create_packer]}
+# Packer көмегімен жасау {params[number=1;position=prefix;anchor=ib_image_create_packer]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Packer көмегімен сервис бейнесін жасау үшін:
 
 1. Packer орнатыңыз:
 
-   1. Packer пакетін [ресми {var(cloud)} айнасынан](https://hashicorp-releases.mcs.mail.ru/packer/) жүктеп алыңыз.
+   1. Packer пакетін [ресми VK Cloud айнасынан](https://hashicorp-releases.mcs.mail.ru/packer/) жүктеп алыңыз.
    1. Архивті тарап, `Path` орта айнымалысында таратылған файлға жолды көрсетіңіз.
    1. Packer сәтті орнатылғанын тексеру үшін `packer` командасын орындаңыз.
 
@@ -18,26 +25,40 @@ Packer көмегімен сервис бейнесін жасау үшін:
 
    [OpenStack ресми сайтында](https://docs.openstack.org/image-guide/obtain-images.html) бұлтты платформалармен жұмыс істеуді қолдайтын кейбір ОҚ бейнелерінің сілтемелері орналастырылған.
 
-   {note:info}
+   <info>
 
-   Базалық бейнені бұлтты платформаға өз бетінше жүктемеу үшін, {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os)[text=%text]} бөліміндегі кестеден дайынын пайдаланыңыз. Бұл жағдайда бірден packer-файлын конфигурациялау қадамына өтіңіз.
+   
 
-   {/note}
+   Базалық бейнені бұлтты платформаға өз бетінше жүктемеу үшін, [target_os аргументі](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os) бөліміндегі кестеден дайынын пайдаланыңыз. Бұл жағдайда бірден packer-файлын конфигурациялау қадамына өтіңіз.
+
+   
+
+   </info>
 1. Базалық бейнені `RAW` пішіміне түрлендіріңіз:
 
    1. Жергілікті компьютерге [qemu-img](https://www.qemu.org/docs/master/tools/qemu-img.html) утилитасын орнатыңыз.
 
-      {caption(RHEL (CentOS, AlmaLinux, Rocky Linux) негізіндегі бейнелер үшін qemu-img орнату мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">RHEL (CentOS, AlmaLinux, Rocky Linux) негізіндегі бейнелер үшін qemu-img орнату мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```console
       sudo yum install qemu-img
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-      {caption(Debian (Ubuntu) негізіндегі бейнелер үшін qemu-img орнату мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Debian (Ubuntu) негізіндегі бейнелер үшін qemu-img орнату мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```console
       sudo apt install qemu-utils
       ```
-      {/caption}
+      
+      </div>
+      </div>
    1. Команданы орындаңыз:
 
       ```console
@@ -75,12 +96,15 @@ Packer көмегімен сервис бейнесін жасау үшін:
       Мұнда:
 
       * `<NETWORK_ID>` — желінің ID. Мән бұлтты платформаның ЛК-да желілер тізімі бар бетте көрсетіледі.
-      * `<IMAGE_ID>` — базалық бейненің ID. Мән бұлтты платформаның ЛК-да бейнелер тізімі бар бетте көрсетіледі. Дайын базалық бейне пайдаланылса, {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os)[text=%text]} бөліміндегі ID көрсетіңіз.
+      * `<IMAGE_ID>` — базалық бейненің ID. Мән бұлтты платформаның ЛК-да бейнелер тізімі бар бетте көрсетіледі. Дайын базалық бейне пайдаланылса, [target_os аргументі](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os) бөліміндегі ID көрсетіңіз.
 
    1. `<FILE_NAME>.pkr.hcl` файлын жасаңыз. Мысалы, `altlinux.pkr.hcl`.
    1. Файлда сервис бейнесі жасалатын ВМ конфигурациясын сипаттаңыз (синтаксис — [Packer ресми сайтында](https://developer.hashicorp.com/packer/docs/templates/hcl_templates)).
 
-      {caption(Ansible плейбогынан image-based қосымшаны орнатумен Alt Linux P9 ОҚ бар ВМ конфигурациясының мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Ansible плейбогынан image-based қосымшаны орнатумен Alt Linux P9 ОҚ бар ВМ конфигурациясының мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```console
       # Желі ID
       variable "network_id" {
@@ -138,13 +162,19 @@ Packer көмегімен сервис бейнесін жасау үшін:
         }
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-      {note:info}
+      <info>
+
+      
 
       Метриктерді Cloud Monitoring сервисіне жіберу қажет болса, ВМ конфигурациясында мониторинг агентін орнатуды сипаттаңыз (толығырақ — [ВМ жүйелік метриктері](../../../ib_cloud_monitoring/ib_cloud_monitoring_vm) бөлімінде).
 
-      {/note}
+      
+
+      </info>
 
       ОҚ пайдаланушысының атауы ОҚ-ға байланысты. Атаулар тізімі [Linux ВМ-ге қосылу](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-nix) бөлімінде берілген.
 
@@ -153,7 +183,9 @@ Packer көмегімен сервис бейнесін жасау үшін:
       * `default` — OpenStack Neutron негізіндегі бұлтты платформа жобасында.
       * `default-sprut` — Sprut негізіндегі бұлтты платформа жобасында.
 
-         {note:info}
+         <info>
+
+         
 
          Қолжетімді қауіпсіздік топтарын команда көмегімен қараңыз:
 
@@ -161,7 +193,9 @@ Packer көмегімен сервис бейнесін жасау үшін:
          # openstack security group list
          ```
 
-         {/note}
+         
+
+         </info>
 
    1. Жасалған конфигурацияны тексеріңіз:
 
@@ -182,12 +216,17 @@ Packer көмегімен сервис бейнесін жасау үшін:
       Мұнда `<PACKER_FILE>` — packer-файлының атауы.
    1. Сәтті жасалғаны туралы хабарламаның пайда болуын күтіңіз. Хабарламада сервис бейнесінің ID көрсетіледі.
 
-      {caption(Сервис бейнесі сәтті жасалғаны туралы хабарламаның мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Сервис бейнесі сәтті жасалғаны туралы хабарламаның мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```console
       ==> Builds finished. The artifacts of successful builds are:
       --> openstack.altlinux: An image was created: c6320138-035f-40d8-XXXX-e814edb2ce5f
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       Мұнда `c6320138-035f-40d8-XXXX-e814edb2ce5f` — сервис бейнесінің ID.
    1. Сервис бейнесі бұлтты платформаның ЛК-да көрсетілгеніне көз жеткізіңіз.

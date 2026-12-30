@@ -1,6 +1,6 @@
-# {heading(Миграция из локальной PostgreSQL)[id=dbaas-db-migration]}
+# Миграция из локальной PostgreSQL {params[number=1;position=prefix;anchor=dbaas-db-migration]}
 
-{var(cloud)} поддерживает миграцию из внешних СУБД в сервис Cloud Databases с помощью инструментов дампа [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) и [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html).
+VK Cloud поддерживает миграцию из внешних СУБД в сервис Cloud Databases с помощью инструментов дампа [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) и [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html).
 
 Будет рассмотрена миграция данных из источника:
 
@@ -17,20 +17,23 @@
     3 | c    |  3
   ```
 
-Приемником станет инстанс БД с {linkto(../../concepts/work-configs#dbaas-work-configs)[text=типом конфигурации]} Single, развернутый в проекте {var(cloud)}.
+Приемником станет инстанс БД с [типом конфигурации](../../concepts/work-configs#dbaas-work-configs) Single, развернутый в проекте VK Cloud.
 
 Все действия инструкции необходимо выполнить с локальной машины.
 
-{note:warn}
+<warn>
+
+
 При миграции у кластера-источника и кластера-приемника должны совпадать:
 
 - версия PostgreSQL;
-- установленные {linkto(../../extensions#dbaas-extensions)[text=расширения]}.
-{/note}
+- установленные [расширения](../../extensions#dbaas-extensions).
 
-## {heading(Подготовительные шаги)[id=dbaas-db-migration-prepare]}
+</warn>
 
-1. {linkto(../../instructions/create/create-single-replica#dbaas-create-single-replica)[text=Разверните]} в {var(cloud)} инстанс БД PostgreSQL:
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=dbaas-db-migration-prepare]}
+
+1. [Разверните](../../instructions/create/create-single-replica#dbaas-create-single-replica) в VK Cloud инстанс БД PostgreSQL:
 
    - версия СУБД: 13;
    - название инстанса БД: `PostgreSQL-7313`;
@@ -39,10 +42,10 @@
    - имя пользователя: `user`;
    - пароль пользователя: `AN0r25e0ae4d626p!`.
 
-1. Проверьте, установлены ли {linkto(../../extensions#dbaas-extensions)[text=расширения]} на локальной БД. Установите тот же набор расширений в развернутом инстансе.
+1. Проверьте, установлены ли [расширения](../../extensions#dbaas-extensions) на локальной БД. Установите тот же набор расширений в развернутом инстансе.
 1. Убедитесь, что версия `pg_restore` БД-источника совпадает с версией `pg_dump` БД-приемника.
 
-## {heading(1. Создайте дамп БД-источника)[id=dbaas-db-migration-create-dump]}
+## 1. Создайте дамп БД-источника {params[number=1.2;position=prefix;anchor=dbaas-db-migration-create-dump]}
 
 1. Подключитесь к БД-источнику под пользователем `postgres`:
 
@@ -73,7 +76,7 @@
    alter database "PostgreSQL-7313" set default_transaction_read_only=off;
    ```
 
-## {heading(2. Восстановите данные из дампа в БД-приемник)[id=dbaas-db-migration-restore]}
+## 2. Восстановите данные из дампа в БД-приемник {params[number=1.3;position=prefix;anchor=dbaas-db-migration-restore]}
 
 1. (Опционально) Убедитесь, что в СУБД-приемнике создана БД `PostgreSQL-7313`:
 
@@ -100,7 +103,9 @@
 
 1. В появившейся строке введите пароль `AN0r25e0ae4d626p!` для пользователя `user`.
 
-   {cut(Ожидаемый вывод команды)}
+   <details>
+   <summary>Ожидаемый вывод команды</summary>
+
 
       ```console
        pg_restore: creating TABLE "public.test-db"
@@ -116,9 +121,10 @@
        pg_restore: creating CONSTRAINT "public.test-db test-db_pkey"
        ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(3. Проверьте загруженные данные в {var(cloud)})[id=dbaas-db-migration-check-data]}
+## 3. Проверьте загруженные данные в VK Cloud {params[number=1.4;position=prefix;anchor=dbaas-db-migration-check-data]}
 
 1. Подключитесь к БД `PostgreSQL-7313` в инстансе-приемнике под пользователем `user`:
 
@@ -159,9 +165,9 @@
    (3 rows)
    ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=dbaas-db-migration-delete-resources]}
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=dbaas-db-migration-delete-resources]}
 
-Развернутый инстанс БД {linkto(../../tariffication#dbaas-tariffication)[text=тарифицируется]} и потребляет вычислительные ресурсы. Если он вам больше не нужен:
+Развернутый инстанс БД [тарифицируется](../../tariffication#dbaas-tariffication) и потребляет вычислительные ресурсы. Если он вам больше не нужен:
 
-- {linkto(../../instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete)[text=Удалите]} инстанс БД.
+- [Удалите](../../instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete) инстанс БД.
 - При необходимости [удалите](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete) Floating IP-адрес, назначенный инстансу БД.

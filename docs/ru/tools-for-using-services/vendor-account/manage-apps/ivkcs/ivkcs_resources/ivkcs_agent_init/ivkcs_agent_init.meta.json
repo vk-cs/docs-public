@@ -1,13 +1,7 @@
 {
-  "title": "Ресурс ivkcs_agent_init",
-  "shortDescription": "",
-  "metaDescription": "Ресурс ivkcs_agent_init",
-  "sectionTitle": "Ресурс ivkcs_agent_init",
-  "uuid": "a5da6854-ccd9-43bc-ac5c-11df08153e15",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Ресурс ivkcs_agent_init",
+    "shortDescription": "",
+    "metaDescription": "Ресурс ivkcs_agent_init",
+    "sectionTitle": "Ресурс ivkcs_agent_init",
+    "weight": 4
 }

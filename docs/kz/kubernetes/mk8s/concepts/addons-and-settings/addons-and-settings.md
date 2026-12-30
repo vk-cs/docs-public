@@ -1,5 +1,12 @@
-# {heading(Аддондар мен баптаулар)[id=mk8s-addons-and-settings]}
+# Аддондар мен баптаулар {params[number=1;position=prefix;anchor=mk8s-addons-and-settings]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Managed Containers-тің әрбір кластері сізге ыңғайлы болу үшін әлдеқашан алдын ала бапталған. Бұл бөлімде кластерде қолданылатын баптаулар, сондай-ақ кластерге орнатуға болатын аддондар сипатталған.

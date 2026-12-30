@@ -1,6 +1,13 @@
-# {heading(Kubernetes Dashboard көмегімен кластерге қосылу)[id=k8s-k8s-dashboard]}
+# Kubernetes Dashboard көмегімен кластерге қосылу {params[number=1;position=prefix;anchor=k8s-k8s-dashboard]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes Dashboard — бұл Kubernetes кластерлеріне арналған әмбебап веб-интерфейс. Ол пайдаланушыларға кластердің өзін де, онда жұмыс істеп тұрған қолданбаларды да басқаруға мүмкіндік береді. Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/).
 
@@ -11,9 +18,9 @@ Kubernetes Dashboard-қа қосылу тәсілі кластердің IP ме
 
 Kubernetes Dashboard-қа қосылу үшін хостта браузер орнатылған болуы керек.
 
-## {heading(Дайындық қадамдары)[id=k8s-k8s-dashboard-before-work]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-k8s-dashboard-before-work]}
 
-1. {linkto(../kubectl#k8s-kubectl-check-connection)[text=Көз жеткізіңіз]}, `kubectl` көмегімен кластерге қосыла алатыныңызға.
+1. [Көз жеткізіңіз](../kubectl#k8s-kubectl-check-connection), `kubectl` көмегімен кластерге қосыла алатыныңызға.
 
 1. Кластерге қосылу жоспарланып отырған хостта, егер `kauthproxy` утилитасы әлі орнатылмаған болса, оны орнатыңыз:
 
@@ -30,11 +37,16 @@ Kubernetes Dashboard-қа қосылу үшін хостта браузер ор
       * Linux/macOS үшін `/usr/local/bin`;
       * Windows үшін `C:\`.
 
-## {heading(Кластерге қосылу)[id=k8s-k8s-dashboard-connect-to-cluster]}
+## Кластерге қосылу {params[number=1.2;position=prefix;anchor=k8s-k8s-dashboard-connect-to-cluster]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Kubernetes 1.23 және одан жоғары нұсқасы</tab>
+<tab>Kubernetes 1.22 және одан төмен нұсқасы</tab>
+</tablist>
+<tabpanel>
 
-{tab(Kubernetes 1.23 және одан жоғары нұсқасы)}
+
 
 1. Хостта терминалдың бөлек сессиясында мына пәрменді орындаңыз:
 
@@ -42,11 +54,15 @@ Kubernetes Dashboard-қа қосылу үшін хостта браузер ор
    kauthproxy -n kubernetes-dashboard https://kubernetes-dashboard.svc
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    Бұл терминал сессиясын жаппаңыз, әйтпесе Kubernetes Dashboard веб-интерфейсіне қолжетімділік жоғалады.
 
-   {/note}
+   
+
+   </warn>
 
 1. Егер ол kubeconfig конфигурация файлына жазылмаған болса, VK Cloud жеке кабинетінің құпиясөзін енгізіңіз.
 
@@ -54,9 +70,10 @@ Kubernetes Dashboard-қа қосылу үшін хостта браузер ор
 
    Браузер ашылады және сіз Kubernetes Dashboard веб-интерфейсіне бағытталасыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Kubernetes 1.22 және одан төмен нұсқасы)}
+
 
 1. Secret алыңыз:
 
@@ -74,11 +91,15 @@ Kubernetes Dashboard-қа қосылу үшін хостта браузер ор
    kauthproxy -n kube-system https://kubernetes-dashboard.svc
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    Бұл терминал сессиясын жаппаңыз, әйтпесе Kubernetes Dashboard веб-интерфейсіне қолжетімділік жоғалады.
 
-   {/note}
+   
+
+   </warn>
 
    Браузер ашылады және сіз Kubernetes Dashboard авторизация бетіне бағытталасыз.
 
@@ -88,6 +109,5 @@ Kubernetes Dashboard-қа қосылу үшін хостта браузер ор
 
    Kubernetes Dashboard веб-интерфейсі ашылады.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

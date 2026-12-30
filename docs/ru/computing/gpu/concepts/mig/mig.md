@@ -1,15 +1,15 @@
-# {heading(Аппаратное разделение GPU с помощью MIG)[id=gpu-concepts-mig]}
+# Аппаратное разделение GPU с помощью MIG {params[number=1;position=prefix;anchor=gpu-concepts-mig]}
 
-_MIG (Multi-Instance GPU)_ позволяет разделять память и вычислительные ресурсы одного GPU на _MIG-устройства_ — логические GPU с выделенной долей вычислительных ресурсов и памяти, изолированные на аппаратном уровне согласно используемому {linkto(#gpu-concepts-mig-profiles)[text=MIG-профилю]}.
+_MIG (Multi-Instance GPU)_ позволяет разделять память и вычислительные ресурсы одного GPU на _MIG-устройства_ — логические GPU с выделенной долей вычислительных ресурсов и памяти, изолированные на аппаратном уровне согласно используемому [MIG-профилю](#gpu-concepts-mig-profiles).
 
-{var(cloud)} поддерживает работу с MIG в сервисе {linkto(../../../../kubernetes/k8s/concepts/about#k8s-about)[text=Managed Containers]}. Через {linkto(../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-gpu-operator)[text=аддон GPU Operator]} создаются MIG-устройства, после чего их можно назначать отдельным подам. Подробнее о настройке аддона в руководстве {linkto(../../how-to-guides/gpu-operator#gpu-operator)[text=%text]}.
+VK Cloud поддерживает работу с MIG в сервисе [Managed Containers](../../../../kubernetes/k8s/concepts/about#k8s-about). Через [аддон GPU Operator](../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-gpu-operator) создаются MIG-устройства, после чего их можно назначать отдельным подам. Подробнее о настройке аддона в руководстве [Управление ресурсами GPU в сервисе Managed Containers](../../how-to-guides/gpu-operator#gpu-operator).
 
-### {heading(Ограничения)[id=gpu-concepts-mig-limitations]}
+### Ограничения {params[anchor=gpu-concepts-mig-limitations]}
 
-- Поддерживается только на определенных моделях GPU. Для каждой поддерживаемой модели существует фиксированный набор {linkto(#gpu-concepts-mig-profiles)[text=MIG-профилей]}, из которых можно создать конфигурацию со своим набором MIG-устройств.
-- Изменить конфигурацию MIG можно, только когда ни одно из MIG-устройств не используется. Для этого в кластере {linkto(../../../../kubernetes/k8s/concepts/about#k8s-about)[text=Managed Containers]} необходимо удалить поды, которые их используют. После изменения конфигурации поды нужно создать заново согласно новой конфигурации.
+- Поддерживается только на определенных моделях GPU. Для каждой поддерживаемой модели существует фиксированный набор [MIG-профилей](#gpu-concepts-mig-profiles), из которых можно создать конфигурацию со своим набором MIG-устройств.
+- Изменить конфигурацию MIG можно, только когда ни одно из MIG-устройств не используется. Для этого в кластере [Managed Containers](../../../../kubernetes/k8s/concepts/about#k8s-about) необходимо удалить поды, которые их используют. После изменения конфигурации поды нужно создать заново согласно новой конфигурации.
 
-## {heading(MIG-профили)[id=gpu-concepts-mig-profiles]}
+## MIG-профили {params[number=1.1;position=prefix;anchor=gpu-concepts-mig-profiles]}
 
 Доступные MIG-профилю ресурсы указываются в его названии в формате `Xg.Ygb`:
 
@@ -18,7 +18,7 @@ _MIG (Multi-Instance GPU)_ позволяет разделять память и
 
 Некоторые MIG-профили имеют суффикс `+me` (media extensions) с расширенными квотами на использование технологий обработки медиа: NVDEC, аппаратное ускорение при обработке JPEG, OFA (Optical Flow Accelerator).
 
-## {heading(Профили H200)[id=gpu-concepts-mig-h200]}
+## Профили H200 {params[number=1.2;position=prefix;anchor=gpu-concepts-mig-h200]}
 
 - `1g.18gb` — Jupyter-среды для разработчиков, инференс небольших нейросетей (до 10–14 млрд параметров в INT8), задачи компьютерного зрения (распознавание объектов), обработка аудио.
 - `1g.18gb+me` — профиль H200 с дополнительной квотой на обработку медиа с помощью OFA. Аналогичные квоты доступны в конфигурации `7g.141gb`.
@@ -34,11 +34,16 @@ INT8 и INT4 — форматы квантования весов модели, 
 
 Подробные характеристики доступны в [официальной документации](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-mig-profiles.html#h200-mig-profiles) поставщика.
 
-{cut(Доступные комбинации при полной утилизации H200)}
+<details>
+<summary>Доступные комбинации при полной утилизации H200</summary>
 
-{note:info}
+
+<info>
+
+
 В комбинациях с `1g.18gb` один такой MIG-профиль может быть заменен на `1g.18gb+me`.
-{/note}
+
+</info>
 
 - `7g.141gb`
 
@@ -78,5 +83,4 @@ INT8 и INT4 — форматы квантования весов модели, 
 - `2 × 1g.35gb` + `5 × 1g.18gb`
 - `3 × 1g.35gb` + `4 × 1g.18gb`
 - `4 × 1g.35gb` + `3 × 1g.18gb`
-
-{/cut}
+</details>

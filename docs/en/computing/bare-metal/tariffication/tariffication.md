@@ -1,26 +1,36 @@
-# {heading(Tariffication)[id=bare-metal-tariffication]}
+# Tariffication {params[number=1;position=prefix;anchor=bare-metal-tariffication]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Tariffication when using the Bare Metal service depends on the cost of the selected configuration, as well as the cost of additional services, if they are used.
 
-{include(/en/_includes/_tariffication.md)[tags=prices]}
 
-## {heading(Paid resources)[id=bare-metal-tariffication-paid-resources]}
+
+Prices are listed in the [project settings](https://msk.cloud.vk.ru/app/project/prices) in accordance with the [price list](https://cloud.vk.ru/pricelist) or current terms of the contract. For information on how the tools related to VK Cloud service billing work, see the [Billing](/en/intro/billing#billing) section.
+
+
+## Paid resources {params[number=1.1;position=prefix;anchor=bare-metal-tariffication-paid-resources]}
 
 - Bare Metal server: every hour, based on the monthly cost of the selected configuration.
     
   If the balance is insufficient to pay for the next hour of rent, the server operation is suspended.
 
-- {linkto(../../../computing/iaas/tariffication#iaas-tariffication)[text=Virtual machine]}: as an intermediate host (if used).
-- {linkto(../../../networks/vnet/tariffication#vnet-tariffication)[text=Public IP address]}: for the intermediate host (if used).
+- [Virtual machine](../../../computing/iaas/tariffication#iaas-tariffication): as an intermediate host (if used).
+- [Public IP address](../../../networks/vnet/tariffication#vnet-tariffication): for the intermediate host (if used).
 
-## {heading(Non-paid resources)[id=bare-metal-non-tariffication-resources]}
+## Non-paid resources {params[number=1.2;position=prefix;anchor=bare-metal-non-tariffication-resources]}
 
 - Incoming and outgoing traffic.
-- Bare Metal images from {var(cloud)} that do not require an additional license.
+- Bare Metal images from VK Cloud that do not require an additional license.
 
-## {heading(Example of rent cost calculation)[id=bare-metal-billing-example]}
+## Example of rent cost calculation {params[number=1.3;position=prefix;anchor=bare-metal-billing-example]}
 
 Starting from the moment the server is leased, the rent cost for each hour of use is debited from the management console, based on 720 hours per month.
 

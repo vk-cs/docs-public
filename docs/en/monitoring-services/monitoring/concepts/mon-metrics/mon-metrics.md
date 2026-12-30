@@ -1,6 +1,14 @@
-# {heading(Standard metrics)[id=monitoring-mon-metrics]}
+# Standard metrics {params[number=1;position=prefix;anchor=monitoring-mon-metrics]}
 
-{include(/en/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Article translated using artificial intelligence.
+
+</info>
+
 
 On Linux virtual machines, the standard monitoring agent collects the following information from the operating system:
 

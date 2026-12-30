@@ -1,25 +1,10 @@
 {
-  "title": "Пользовательское соглашение для сервиса CDN",
-  "shortDescription": "",
-  "metaDescription": "Настоящий документ представляет собой оферту в соответствии со ст. 435 ГК РФ (далее по тексту – «Оферта») на заключение между ООО «ВК» (125167, г. Мос",
-  "sectionTitle": "Пользовательское соглашение для сервиса CDN",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 9,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "af755562-7975-4c77-894b-3100a3f17beb"
+    "title": "Пользовательское соглашение для сервиса CDN",
+    "shortDescription": "",
+    "metaDescription": "Настоящий документ представляет собой оферту в соответствии со ст. 435 ГК РФ (далее по тексту – «Оферта») на заключение между ООО «ВК» (125167, г. Мос",
+    "sectionTitle": "Пользовательское соглашение для сервиса CDN",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 9
 }

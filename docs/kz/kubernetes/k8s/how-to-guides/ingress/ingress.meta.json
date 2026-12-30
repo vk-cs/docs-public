@@ -1,14 +1,8 @@
 {
-  "title": "Ingress пайдалану",
-  "shortDescription": "Кластерде жайылған сервистерге Ingress көмегімен қолжетімділікті қалай ұсынуға болады",
-  "metaDescription": "Кластерде жайылған Kubernetes сервистеріне Ingress-контроллері немесе Canary Deployment Ingress көмегімен қолжетімділікті қалай баптау керегін біліңіз",
-  "sectionTitle": "Ingress пайдалану",
-  "icon": "",
-  "weight": 11,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "490163e2-8aad-4302-9d03-12a09419257e"
+    "title": "Ingress пайдалану",
+    "shortDescription": "Кластерде жайылған сервистерге Ingress көмегімен қолжетімділікті қалай ұсынуға болады",
+    "metaDescription": "Кластерде жайылған Kubernetes сервистеріне Ingress-контроллері немесе Canary Deployment Ingress көмегімен қолжетімділікті қалай баптау керегін біліңіз",
+    "sectionTitle": "Ingress пайдалану",
+    "icon": "",
+    "weight": 11
 }

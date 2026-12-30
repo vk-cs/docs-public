@@ -1,6 +1,13 @@
-# {heading(Tarantool)[id=dbaas-concepts-tarantool]}
+# Tarantool {params[number=1;position=prefix;anchor=dbaas-concepts-tarantool]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Tarantool](https://www.tarantool.io/ru/) — бұл in-memory есептеулер платформасы, оның құрамына NoSQL түріндегі СУБД және ендірілген Lua қолданбалар сервері кіреді.
 
@@ -28,7 +35,7 @@ Single және Кластер конфигурациялары үшін бас�
 Enterprise конфигурациясы үшін [Tarantool Enterprise Edition](https://www.tarantool.io/ru/enterprise_doc/) пайдаланылады,
 ал Data Grid конфигурациясы үшін — [Tarantool Data Grid](https://www.tarantool.io/ru/datagrid/) деректерді интеграциялау жүйесі.
 
-## {heading(Әрі қарай не істеу керек?)[id=dbaas-concepts-tarantool-whats-next]}
+## Әрі қарай не істеу керек? {params[number=1.1;position=prefix;anchor=dbaas-concepts-tarantool-whats-next]}
 
-- СУБД инстансын {linkto(../../../instructions/create#dbaas-create)[text=құрыңыз]}.
-- СУБД-ға {linkto(../../../connect#dbaas-connect)[text=қосылыңыз]}.
+- СУБД инстансын [құрыңыз](../../../instructions/create#dbaas-create).
+- СУБД-ға [қосылыңыз](../../../connect#dbaas-connect).

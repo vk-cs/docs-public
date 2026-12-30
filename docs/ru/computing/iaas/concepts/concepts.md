@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=iaas-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=iaas-concepts]}
 
-{ifdef(public)}
 Основные понятия и характеристики сервиса.
-{/ifdef}

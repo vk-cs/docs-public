@@ -1,23 +1,30 @@
-# {heading(AWS S3-дан VK Cloud объектілік қоймасына деректерді көшіру)[id=aws-s3-migration]}
+# AWS S3-дан VK Cloud объектілік қоймасына деректерді көшіру {params[number=1;position=prefix;anchor=aws-s3-migration]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} сервисінің көмегімен AWS S3-тан деректерді көшіруге болады, бұл сақтау шығындарын азайтады және жеткізушіге тәуелділіктен (Vendor Lock-in) құтылуды қамтамасыз етеді. Көшіру AWS CLI немесе rclone құралдарымен орындалады, содан кейін деректердің тұтастығын тексеру және қосымшаларды жаңа эндпоинтқа ауыстыру жүзеге асырылады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage сервисінің көмегімен AWS S3-тан деректерді көшіруге болады, бұл сақтау шығындарын азайтады және жеткізушіге тәуелділіктен (Vendor Lock-in) құтылуды қамтамасыз етеді. Көшіру AWS CLI немесе rclone құралдарымен орындалады, содан кейін деректердің тұтастығын тексеру және қосымшаларды жаңа эндпоинтқа ауыстыру жүзеге асырылады.
 
 Мысал ретінде кейіннен мына деректер қолданылады:
 
 - **Дереккөз:** AWS S3-тағы `my-aws-bucket` бакеті, `us-east-1` аймағы.
-- **Мақсат:** {var(s3)}-тағы `my-vk-bucket` бакеті, `ru-msk` аймағы.
+- **Мақсат:** VK Object Storage-тағы `my-vk-bucket` бакеті, `ru-msk` аймағы.
 - **Дереккөзге арналған AWS CLI профилі:** `aws-source`.
 - **Мақсатқа арналған AWS CLI профилі:** `vk-dest`.
-- **{var(s3)} эндпоинті:** `https://hb.ru-msk.vkcloud-storage.ru`.
+- **VK Object Storage эндпоинті:** `https://hb.ru-msk.vkcloud-storage.ru`.
 
 Сынақ мәндерін өзіңіздің нақты деректеріңізбен ауыстырыңыз.
 
-## {heading(Дайындық қадамдар)[id=aws-s3-migration-prepare]}
+## Дайындық қадамдар {params[number=1.1;position=prefix;anchor=aws-s3-migration-prepare]}
 
-1. {var(s3)} сервисіне арналған аккаунт жасаңыз, егер бұрын жасалмаса:
-   1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Object Storage сервисіне арналған аккаунт жасаңыз, егер бұрын жасалмаса:
+   1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
    1. Жобаны таңдаңыз.
    1. **Object Storage** → **Аккаунтар** бөліміне өтіңіз.
    1. **Аккаунт қосу** немесе **Қосу** түймесін басыңыз.
@@ -25,29 +32,36 @@
    1. **Жасау** түймесін басыңыз.
    1. Ашылған терезеде қол жеткізу кілтінің идентификаторын (**Access Key ID**) және құпия кілтті (**Secret Key**) көшіріп сақтаңыз.
 
-      {note:warn}
-      Терезе жабылғаннан кейін құпия кілтті қалпына келтіру мүмкін болмайды. Егер кілт жоғалса, жаңасын жасаңыз.
-      {/note}
+      <warn>
 
-1. [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) орнатылып, жасалған {var(s3)} аккаунтымен жұмыс істеуге бапталғанына көз жеткізіңіз.
+      
+      Терезе жабылғаннан кейін құпия кілтті қалпына келтіру мүмкін болмайды. Егер кілт жоғалса, жаңасын жасаңыз.
+      
+
+      </warn>
+
+1. [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) орнатылып, жасалған VK Object Storage аккаунтымен жұмыс істеуге бапталғанына көз жеткізіңіз.
 1. (Қалауыңыз бойынша) Көшіру үшін AWS CLI орнына rclone қолдануды жоспарласаңыз, [rclone](https://rclone.org/install/) орнатыңыз.
 
-## {heading(1. Көшіру стратегиясын таңдаңыз)[id=aws-s3-migration-strategy]}
+## 1. Көшіру стратегиясын таңдаңыз {params[number=1.2;position=prefix;anchor=aws-s3-migration-strategy]}
 
 Көшірудің екі стратегиясы қолжетімді:
 
 - **Big Bang** — деректерді бір рет өткізумен толық көшіру, содан кейін барлық қосымшаларды жаңа эндпоинтқа ауыстыру. Аз көлемдегі деректер немесе тоқтау уақытына рұқсат етілген жүйелерге жарамды. Көшіру басталғаннан кейін бастапқы бакеттегі өзгерістерді қайта көшіру қажет.
-- **Кезең-кезеңмен көшіру (Dual write)** — қосымшалар деректерді екі қоймаға да параллель жазады, ал фондық процесс тарихи деректерді көшіреді. Көшіру аяқталғаннан кейін қосымшалар {var(s3)}-қа ауыстырылады. Тоқтау уақытына рұқсат етілмейтін жүйелер мен үлкен көлемдегі деректерге жарамды.
+- **Кезең-кезеңмен көшіру (Dual write)** — қосымшалар деректерді екі қоймаға да параллель жазады, ал фондық процесс тарихи деректерді көшіреді. Көшіру аяқталғаннан кейін қосымшалар VK Object Storage-қа ауыстырылады. Тоқтау уақытына рұқсат етілмейтін жүйелер мен үлкен көлемдегі деректерге жарамды.
 
-{note:info}
+<info>
+
+
 Кезең-кезеңмен көшіру кезінде қосымшалар екі қоймаға да бір мезгілде жазуды қолдауы қажет. Егер бұл мүмкін болмаса — Big Bang стратегиясын қолданыңыз.
-{/note}
+
+</info>
 
 Әрі қарай `aws s3 sync` көмегімен Big Bang стратегиясы бойынша көшіру қарастырылады. Кезең-кезеңмен көшіру үшін сол құралды қолданыңыз, бірақ қосымшалар толық ауыстырылғанша синхронизацияны қайта-қайта іске қосыңыз.
 
-## {heading(2. Дереккөз бен мақсат үшін AWS CLI профильдерін баптаңыз)[id=aws-s3-migration-profiles]}
+## 2. Дереккөз бен мақсат үшін AWS CLI профильдерін баптаңыз {params[number=1.3;position=prefix;anchor=aws-s3-migration-profiles]}
 
-`aws s3 sync` көмегімен көшіру үшін екі AWS CLI профилі қажет: біреуі AWS S3-тан оқуға, екіншісі {var(s3)}-қа жазуға.
+`aws s3 sync` көмегімен көшіру үшін екі AWS CLI профилі қажет: біреуі AWS S3-тан оқуға, екіншісі VK Object Storage-қа жазуға.
 
 1. AWS S3-қа қолжетімділік үшін `aws-source` профилін баптаңыз, егер ол бұрын бапталмаса:
 
@@ -62,7 +76,7 @@
    - `Default region name` — AWS S3 аймағы, мысалы `us-east-1`.
    - `Default output format` — `json`.
 
-1. {var(s3)}-қа қолжетімділік үшін `vk-dest` профилін баптаңыз:
+1. VK Object Storage-қа қолжетімділік үшін `vk-dest` профилін баптаңыз:
 
    ```console
    aws configure --profile vk-dest
@@ -70,8 +84,8 @@
 
    Мәндерді енгізіңіз:
 
-   - `AWS Access Key ID` — бұрын сақталған {var(s3)} аккаунтының кілт идентификаторы (**Access Key ID**).
-   - `AWS Secret Access Key` — бұрын сақталған {var(s3)} аккаунтының құпия кілті (**Secret Key**).
+   - `AWS Access Key ID` — бұрын сақталған VK Object Storage аккаунтының кілт идентификаторы (**Access Key ID**).
+   - `AWS Secret Access Key` — бұрын сақталған VK Object Storage аккаунтының құпия кілті (**Secret Key**).
    - `Default region name` — `ru-msk`.
    - `Default output format` — `json`.
 
@@ -82,11 +96,11 @@
    aws s3 ls --endpoint-url https://hb.ru-msk.vkcloud-storage.ru --profile vk-dest
    ```
 
-   Бірінші команда AWS S3 бакеттерінің тізімін, екіншісі {var(s3)} бакеттерінің тізімін шығаруы қажет.
+   Бірінші команда AWS S3 бакеттерінің тізімін, екіншісі VK Object Storage бакеттерінің тізімін шығаруы қажет.
 
-## {heading(3. VK Cloud-та мақсатты бакетті жасаңыз)[id=aws-s3-migration-create-bucket]}
+## 3. VK Cloud-та мақсатты бакетті жасаңыз {params[number=1.4;position=prefix;anchor=aws-s3-migration-create-bucket]}
 
-{linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Бакетті жасаңыз]} — `my-vk-bucket` {var(s3)}-та жеке кабинет арқылы немесе AWS CLI көмегімен:
+[Бакетті жасаңыз](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) — `my-vk-bucket` VK Object Storage-та жеке кабинет арқылы немесе AWS CLI көмегімен:
 
 ```console
 aws s3api create-bucket \
@@ -96,15 +110,23 @@ aws s3api create-bucket \
     --profile vk-dest
 ```
 
-{note:warn}
+<warn>
+
+
 Бакет жасалғаннан кейін оның атауын өзгерту мүмкін болмайды.
-{/note}
 
-## {heading(4. Деректерді көшіруді орындаңыз)[id=aws-s3-migration-sync]}
+</warn>
 
-{tabs}
+## 4. Деректерді көшіруді орындаңыз {params[number=1.5;position=prefix;anchor=aws-s3-migration-sync]}
 
-{tab(AWS CLI)}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>rclone</tab>
+</tablist>
+<tabpanel>
+
+
 
 `aws s3 sync` командасы объектілерді бастапқы бакеттен мақсатты бакетке көшіреді, ETag және өлшемі сәйкес келетін бұрын көшірілген файлдарды өткізіп жібереді.
 
@@ -121,21 +143,26 @@ aws s3api create-bucket \
    Мұнда:
 
    - `s3://my-aws-bucket` — AWS S3-тың бастапқы бакеті.
-   - `s3://my-vk-bucket` — {var(s3)}-тың мақсатты бакеті.
+   - `s3://my-vk-bucket` — VK Object Storage-тың мақсатты бакеті.
    - `--source-region us-east-1` — дереккөз аймағы.
    - `--region ru-msk` — мақсат аймағы.
-   - `--endpoint-url` — {var(s3)} эндпоинті.
-   - `--profile vk-dest` — {var(s3)}-қа қолжетімділік кілттері бар профиль.
+   - `--endpoint-url` — VK Object Storage эндпоинті.
+   - `--profile vk-dest` — VK Object Storage-қа қолжетімділік кілттері бар профиль.
 
-   {note:info}
+   <info>
+
+   
    `aws s3 sync` командасы екі бакетке де қолжетімділік үшін `vk-dest` профилін қолданады. AWS S3-тан оқу үшін `--profile` көрсетілмесе, әдепкі профиль қолданылады. Егер AWS S3 үшін бөлек профиль қажет болса, алдымен деректерді жергілікті түрде көшіріңіз немесе rclone қолданыңыз.
-   {/note}
+   
+
+   </info>
 
 1. Синхронизацияның аяқталуын күтіңіз. Үлкен көлемдегі деректер үшін процесс айтарлықтай уақыт алуы мүмкін.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(rclone)}
+
 
 1. rclone баптаңыз, конфигурация файлын жасап немесе өңдеп:
 
@@ -143,7 +170,7 @@ aws s3api create-bucket \
    rclone config
    ```
 
-1. Екі remote қосыңыз: AWS S3 үшін `aws-source` және {var(s3)} үшін `vk-dest`. Конфигурация мысалы:
+1. Екі remote қосыңыз: AWS S3 үшін `aws-source` және VK Object Storage үшін `vk-dest`. Конфигурация мысалы:
 
    ```ini
    [aws-source]
@@ -162,7 +189,7 @@ aws s3api create-bucket \
    region = ru-msk
    ```
 
-   Мұнда `<AWS_ACCESS_KEY>`, `<AWS_SECRET_KEY>` — AWS S3-қа қолжетімділік кілттері, `<VK_ACCESS_KEY>`, `<VK_SECRET_KEY>` — {var(s3)}-қа қолжетімділік кілттері.
+   Мұнда `<AWS_ACCESS_KEY>`, `<AWS_SECRET_KEY>` — AWS S3-қа қолжетімділік кілттері, `<VK_ACCESS_KEY>`, `<VK_SECRET_KEY>` — VK Object Storage-қа қолжетімділік кілттері.
 
 1. Көшіруді орындаңыз:
 
@@ -172,11 +199,10 @@ aws s3api create-bucket \
 
 1. Көшірудің аяқталуын күтіңіз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(5. Көшірілген деректердің тұтастығын тексеріңіз)[id=aws-s3-migration-validate]}
+## 5. Көшірілген деректердің тұтастығын тексеріңіз {params[number=1.6;position=prefix;anchor=aws-s3-migration-validate]}
 
 Көшіру аяқталғаннан кейін барлық объектілер дұрыс көшірілгеніне көз жеткізіңіз.
 
@@ -212,22 +238,26 @@ aws s3api create-bucket \
        --profile vk-dest
    ```
 
-   {note:warn}
-   Құрама жүктеумен (multipart upload) жүктелген объектілердің ETag мәні AWS S3 пен {var(s3)} арасында өзгеше болуы мүмкін. Мұндай объектілер үшін объектінің өлшемін және кілтін салыстырыңыз, ал тұтастықты толық тексеру үшін жүкті алып, бақылау сомасын жергілікті түрде есептеуді қолданыңыз.
-   {/note}
+   <warn>
 
-## {heading(6. Қосымшаларды жаңа эндпоинтқа ауыстырыңыз)[id=aws-s3-migration-switch]}
+   
+   Құрама жүктеумен (multipart upload) жүктелген объектілердің ETag мәні AWS S3 пен VK Object Storage арасында өзгеше болуы мүмкін. Мұндай объектілер үшін объектінің өлшемін және кілтін салыстырыңыз, ал тұтастықты толық тексеру үшін жүкті алып, бақылау сомасын жергілікті түрде есептеуді қолданыңыз.
+   
 
-1. {var(s3)} эндпоинтын қолдану үшін қосымшалардың конфигурациясын жаңартыңыз:
+   </warn>
+
+## 6. Қосымшаларды жаңа эндпоинтқа ауыстырыңыз {params[number=1.7;position=prefix;anchor=aws-s3-migration-switch]}
+
+1. VK Object Storage эндпоинтын қолдану үшін қосымшалардың конфигурациясын жаңартыңыз:
 
    - **Endpoint URL:** `https://hb.ru-msk.vkcloud-storage.ru`
    - **Region:** `ru-msk`
-   - **Access Key ID** және **Secret Key** — {var(s3)} аккаунтының кілттері.
+   - **Access Key ID** және **Secret Key** — VK Object Storage аккаунтының кілттері.
    - **Bucket name:** `my-vk-bucket`
 
 1. Егер қосымшалар бакетке домен атауы арқылы қол жеткізсе, DNS-жазбаларды жаңартыңыз. Публикті объектілер үшін `https://<БАКЕТ_АТАУЫ>.hb.ru-msk.vkcloud-storage.ru/<ОБЪЕКТ_КІЛТІ>` форматындағы URL қолданыңыз.
 
-1. Егер Dual write стратегиясы қолданылса, қосымшалардың {var(s3)}-пен дұрыс жұмыс істеуі расталғаннан кейін AWS S3-қа жазуды тоқтатыңыз.
+1. Егер Dual write стратегиясы қолданылса, қосымшалардың VK Object Storage-пен дұрыс жұмыс істеуі расталғаннан кейін AWS S3-қа жазуды тоқтатыңыз.
 
 1. Негізгі көшіруден кейін өзгертілген объектілерді көшіру үшін соңғы синхронизацияны орындаңыз:
 
@@ -239,15 +269,18 @@ aws s3api create-bucket \
        --profile vk-dest
    ```
 
-## {heading(Қолданылмайтын ресурстарды жойыңыз)[id=aws-s3-migration-delete]}
+## Қолданылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=aws-s3-migration-delete]}
 
-Көшіру аяқталғаннан және қосымшалардың {var(s3)}-пен дұрыс жұмыс істеуі расталғаннан кейін AWS документациясына сәйкес AWS S3-тағы деректер мен бакетті жойыңыз.
+Көшіру аяқталғаннан және қосымшалардың VK Object Storage-пен дұрыс жұмыс істеуі расталғаннан кейін AWS документациясына сәйкес AWS S3-тағы деректер мен бакетті жойыңыз.
 
-{var(s3)}-тағы бакет және оған жүктелген объектілер {linkto(../../tariffication#s3-tariffication)[text=тарифтеленеді]}. Егер олар сізге қажет болмаса:
+VK Object Storage-тағы бакет және оған жүктелген объектілер [тарифтеленеді](../../tariffication#s3-tariffication). Егер олар сізге қажет болмаса:
 
-1. {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=Объектілерді жойыңыз]}.
-1. {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Бакетті жойыңыз]}.
+1. [Объектілерді жойыңыз](../../instructions/objects/manage-object#s3-instructions-manage-object-delete).
+1. [Бакетті жойыңыз](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).
 
-{note:warn}
-Қосымшалар толық ауыстырылғанша және олардың {var(s3)}-пен жұмыс істеуі расталғанша AWS S3-тағы деректерді жоймаңыз.
-{/note}
+<warn>
+
+
+Қосымшалар толық ауыстырылғанша және олардың VK Object Storage-пен жұмыс істеуі расталғанша AWS S3-тағы деректерді жоймаңыз.
+
+</warn>

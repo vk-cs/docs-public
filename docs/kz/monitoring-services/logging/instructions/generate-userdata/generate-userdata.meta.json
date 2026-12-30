@@ -1,18 +1,8 @@
 {
-  "title": "Тіркелгі деректерін жасау",
-  "shortDescription": "Cloud Logging сервисіне қосылу үшін пайдаланушы ID-ін және құпиясөзді қалай жасауға болады",
-  "metaDescription": "VK Cloud: Cloud Logging сервисіне қосылу үшін пайдаланушы ID-ін және құпиясөзді қалай жасауға болады",
-  "sectionTitle": "Тіркелгі деректерін жасау",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  },
-  "uuid": "05ff03ed-ff81-430d-b3f4-1e1eca621e81"
+    "title": "Тіркелгі деректерін жасау",
+    "shortDescription": "Cloud Logging сервисіне қосылу үшін пайдаланушы ID-ін және құпиясөзді қалай жасауға болады",
+    "metaDescription": "VK Cloud: Cloud Logging сервисіне қосылу үшін пайдаланушы ID-ін және құпиясөзді қалай жасауға болады",
+    "sectionTitle": "Тіркелгі деректерін жасау",
+    "icon": "",
+    "weight": 1
 }

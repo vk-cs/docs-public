@@ -1,5 +1,12 @@
-# {heading(Қадамдық нұсқаулықтар)[id=dbaas-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=dbaas-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Cloud ДҚБЖ инстанстарын және олардың ресурстарын басқаруға арналған стандартты операциялар.

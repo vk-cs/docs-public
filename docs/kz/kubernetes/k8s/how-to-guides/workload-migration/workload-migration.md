@@ -1,5 +1,12 @@
-# {heading(Қолжетімділік аймақтары арасында жұмыс жүктемесін (workload) тасымалдау)[id=k8s-az-migration-magnum]}
+# Қолжетімділік аймақтары арасында жұмыс жүктемесін (workload) тасымалдау {params[number=1;position=prefix;anchor=k8s-az-migration-magnum]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes кластерлеріндегі жұмыс жүктемесін (workload) басқа қолжетімділік аймағына қалай тасымалдау.

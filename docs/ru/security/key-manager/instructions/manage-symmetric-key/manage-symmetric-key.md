@@ -1,28 +1,35 @@
-# {heading(Управление симметричным ключом)[id=km-manage-symmetric-key]}
+# Управление симметричным ключом {params[number=1;position=prefix;anchor=km-manage-symmetric-key]}
 
-## {heading(Просмотр списка симметричных ключей)[id=km-manage-symmetric-key-list]}
+## Просмотр списка симметричных ключей {params[number=1.1;position=prefix;anchor=km-manage-symmetric-key-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер ключей**. Откроется страница со списком ключей, созданных в проекте.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Создание симметричного ключа {params[number=1.2;position=prefix;anchor=km-manage-symmetric-key-create]}
 
-## {heading(Создание симметричного ключа)[id=km-manage-symmetric-key-create]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер ключей**.
 1. Нажмите кнопку **Создать**.
-1. Задайте идентификатор ключа. Может содержать только цифры, латинские буквы и символы `-`, `_` и `.`, должен быть уникальным среди всех ключей в проекте {var(cloud)}.
+1. Задайте идентификатор ключа. Может содержать только цифры, латинские буквы и символы `-`, `_` и `.`, должен быть уникальным среди всех ключей в проекте VK Cloud.
 1. Выберите **Алгоритм шифрования**:
 
     - `AES-128`,
@@ -34,26 +41,29 @@
 1. Выберите тип ротации:
 
     - `Автоматическая` — укажите период для автоматической ротации в днях, часах, минутах и секундах. Ротация выполняется асинхронно, поэтому фактическое время ее выполнения может немного отличаться от заданного.
-    - `Ручная` — автоматическая ротация не выполняется, но после создания ключа можно {linkto(#km-manage-symmetric-key-rotate)[text=выполнить]} ее вручную.
+    - `Ручная` — автоматическая ротация не выполняется, но после создания ключа можно [выполнить](#km-manage-symmetric-key-rotate) ее вручную.
 
-1. Опция **Защита от удаления** включена по умолчанию. Отключить ее на этапе создания ключа нельзя, только {linkto(#km-manage-symmetric-key-edit)[text=отредактировав]} параметры ключа после его создания.
+1. Опция **Защита от удаления** включена по умолчанию. Отключить ее на этапе создания ключа нельзя, только [отредактировав](#km-manage-symmetric-key-edit) параметры ключа после его создания.
 1. Нажмите кнопку **Создать**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Просмотр информации о симметричном ключе {params[number=1.3;position=prefix;anchor=km-manage-symmetric-key-view]}
 
-## {heading(Просмотр информации о симметричном ключе)[id=km-manage-symmetric-key-view]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер ключей**.
 1. В списке ключей нажмите на идентификатор нужного ключа. Откроется карточка ключа на вкладке **Общая информация** со следующими параметрами:
 
-    - **Идентификатор**: уникальное имя ключа в рамках проекта {var(cloud)}.
+    - **Идентификатор**: уникальное имя ключа в рамках проекта VK Cloud.
     - **Описание**: текстовое описание ключа в свободной форме.
     - **Статус**: текущее состояние ключа.
 
@@ -64,7 +74,7 @@
     - **Ротация**: тип ротации ключа.
 
         - `Автоматическая` — ротация выполняется автоматически через заданный временной интервал. Задается количество дней, часов, минут и секунд.
-        - `Ручная` — автоматическая ротация не выполняется, но можно {linkto(#km-manage-symmetric-key-rotate)[text=выполнить]} ее вручную.
+        - `Ручная` — автоматическая ротация не выполняется, но можно [выполнить](#km-manage-symmetric-key-rotate) ее вручную.
 
     - **Последняя ротация**: дата и время последней ротации.
     - **Текущая версия**: номер текущей версии.
@@ -72,19 +82,22 @@
     - **Защита от удаления**: статус опции, запрещающей удаление ключа.
     - **Создано**: дата и время создания ключа.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование параметров симметричного ключа {params[number=1.4;position=prefix;anchor=km-manage-symmetric-key-edit]}
 
-## {heading(Редактирование параметров симметричного ключа)[id=km-manage-symmetric-key-edit]}
+Отредактировать можно только параметры ключа. Чтобы создать новую версию, [выполните ротацию](#km-manage-symmetric-key-rotate).
 
-Отредактировать можно только параметры ключа. Чтобы создать новую версию, {linkto(#km-manage-symmetric-key-rotate)[text=выполните ротацию]}.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер ключей**.
 1. Откройте окно редактирования одним из способов.
 
@@ -104,27 +117,33 @@
     - **Ротация**: выберите тип ротации ключа.
 
         - `Автоматическая` — ротация выполняется автоматически через заданный временной интервал. Задается количество дней, часов, минут и секунд.
-        - `Ручная` — автоматическая ротация не выполняется, но можно {linkto(#km-manage-symmetric-key-rotate)[text=выполнить]} ее вручную.
+        - `Ручная` — автоматическая ротация не выполняется, но можно [выполнить](#km-manage-symmetric-key-rotate) ее вручную.
 
     - **Защита от удаления**: включите или отключите опцию защиты от случайного удаления ключа.
 
 1. Нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление симметричного ключа {params[number=1.5;position=prefix;anchor=km-manage-symmetric-key-delete]}
 
-## {heading(Удаление симметричного ключа)[id=km-manage-symmetric-key-delete]}
+<warn>
 
-{note:warn}
-Перед удалением ключа {linkto(#km-manage-symmetric-key-edit)[text=снимите]} защиту от удаления.
-{/note}
 
-{tabs}
+Перед удалением ключа [снимите](#km-manage-symmetric-key-edit) защиту от удаления.
 
-{tab(Личный кабинет)}
+</warn>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер ключей**.
 1. Удалите ключ одним из способов.
 
@@ -141,21 +160,27 @@
 
             Ключ удаляется безвозвратно, все данные, зашифрованные данным ключом, будут утеряны.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Ручная ротация симметричного ключа {params[number=1.6;position=prefix;anchor=km-manage-symmetric-key-rotate]}
 
-## {heading(Ручная ротация симметричного ключа)[id=km-manage-symmetric-key-rotate]}
+<info>
 
-{note:info}
+
 Ротация выполняется асинхронно, ключевой материал обновляется не сразу.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер ключей**.
 1. Ротируйте ключ одним из способов.
 
@@ -169,17 +194,20 @@
         1. В списке ключей нажмите на идентификатор нужного ключа.
         1. На странице ключа нажмите **Ротировать** и подтвердите действие.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Просмотр истории версий симметричного ключа {params[number=1.7;position=prefix;anchor=km-manage-symmetric-key-versions]}
 
-## {heading(Просмотр истории версий симметричного ключа)[id=km-manage-symmetric-key-versions]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер ключей**.
 1. В списке ключей нажмите на идентификатор нужного ключа.
 1. Перейдите на вкладку **История версий**. Отобразится список версий ключа с параметрами.
@@ -189,6 +217,5 @@
     - **Создано**: дата и время создания версии.
     - **Удалено**: дата и время удаления версии.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

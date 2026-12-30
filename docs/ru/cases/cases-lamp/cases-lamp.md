@@ -24,19 +24,27 @@
 
    Остальные параметры выберите на свое усмотрение.
 
-   {note:info}
+   <info>
+
+   
 
    Внутренний IP созданного инстанса: `10.0.0.7` — используйте его для дальнейшей работы со стеком.
 
-   {/note}
+   
+
+   </info>
 
 1. [Создайте](/ru/networks/dns/instructions/publicdns/dns-zone#dns-dns-zone-add) DNS-зону.
 
-   {note:warn}
+   <warn>
+
+   
 
    Убедитесь, что DNS-зона делегирована успешно и NS-записи настроены верно: зона должна находиться в статусе **NS-записи настроены верно**.
 
-   {/note}
+   
+
+   </warn>
 
 1. [Создайте](/ru/networks/dns/instructions/publicdns/records#dns-records-add) запись в выделенной зоне:
 

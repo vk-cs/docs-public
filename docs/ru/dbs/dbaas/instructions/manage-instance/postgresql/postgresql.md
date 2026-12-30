@@ -1,25 +1,36 @@
-# {heading(PostgreSQL)[id=dbaas-postgresql]}
+# PostgreSQL {params[number=1;position=prefix;anchor=dbaas-postgresql]}
 
-## {heading(Запуск, перезапуск и остановка инстанса БД или его хостов)[id=dbaas-postgresql-start-restart]}
+## Запуск, перезапуск и остановка инстанса БД или его хостов {params[number=1.1;position=prefix;anchor=dbaas-postgresql-start-restart]}
 
-{note:info}
+<info>
+
+
 Инстанс БД в конфигурации **Кластер** нельзя запустить, перезапустить или остановить.
-{/note}
 
-{ifdef(public)}
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Выполните нужную операцию:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Запустить инстанс</tab>
+   <tab>Перезапустить инстанс</tab>
+   <tab>Остановить инстанс</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Запустить инстанс)}
+   
       
    - Для запуска инстанса БД целиком со всеми его хостами выполните одно из действий:
 
@@ -28,9 +39,12 @@
 
    - Для запуска отдельной реплики инстанса БД нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного хоста с ролью `Replica` и выберите пункт **Запустить**.
 
-   {/tab}
    
-   {tab(Перезапустить инстанс)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    - Для перезапуска инстанса БД целиком со всеми его хостами выполните одно из действий:
 
@@ -39,9 +53,12 @@
 
    - Для перезапуска отдельной реплики инстанса БД нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного хоста с ролью `Replica` и выберите пункт **Перезапустить**.
 
-   {/tab}
    
-   {tab(Остановить инстанс)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    - Для остановки инстанса БД целиком со всеми его хостами выполните одно из действий:
 
@@ -50,28 +67,28 @@
 
    - Для остановки отдельной реплики инстанса БД нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного хоста с ролью `Replica` и выберите пункт **Остановить**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Получение информации об инстансе БД)[id=dbaas-postgresql-get-info]}
+## Получение информации об инстансе БД {params[number=1.2;position=prefix;anchor=dbaas-postgresql-get-info]}
 
 Для активного и остановленного инстансов БД доступна разная информация.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Выполните нужную операцию:
 
@@ -81,242 +98,275 @@
 
    Откроется страница с информацией.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-{ifdef(public)}
-## {heading(Управление внешним IP-адресом)[id=dbaas-postgresql-ip-management]}
+## Управление внешним IP-адресом {params[number=1.3;position=prefix;anchor=dbaas-postgresql-ip-management]}
 
 Вы можете назначить внешний IP-адрес или отвязать его на уровне отдельного хоста, входящего в состав инстанса БД:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Выполните нужную операцию:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Назначить внешний IP-адрес хосту</tab>
+   <tab>Отвязать внешний IP-адрес от хоста</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Назначить внешний IP-адрес хосту)}
+   
       
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного хоста и выберите пункт **Назначить внешний IP**.
    1. Выберите существующий IP-адрес или пункт **Добавить новый IP** из выпадающего списка.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {tab(Отвязать внешний IP-адрес от хоста)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного хоста и выберите пункт **Отвязать внешний IP**.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Создание резервной копии {params[number=1.4;position=prefix;anchor=dbaas-postgresql-create-backup]}
 
-## {heading(Создание резервной копии)[id=dbaas-postgresql-create-backup]}
+Операция подробно описана в разделе [Создание резервной копии вручную](../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create).
 
-Операция подробно описана в разделе {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Создание резервной копии вручную]}.
+## Расширение инстанса БД {params[number=1.5;position=prefix;anchor=dbaas-postgresql-scaling]}
 
-## {heading(Расширение инстанса БД)[id=dbaas-postgresql-scaling]}
+<tabs>
+<tablist>
+<tab>Конфигурация Single</tab>
+<tab>Конфигурация Master-Replica</tab>
+<tab>Конфигурация Кластер</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Конфигурация Single)}
 
-Для расширения инстанса добавьте в него реплику. Операция подробно описана в разделе {linkto(../../../instructions/replication#dbaas-replication)[text=Репликации]}.
+Для расширения инстанса добавьте в него реплику. Операция подробно описана в разделе [Репликации](../../../instructions/replication#dbaas-replication).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Конфигурация Master-Replica)}
 
-Для расширения инстанса добавьте в него реплику. Операция подробно описана в разделе {linkto(../../../instructions/replication#dbaas-replication)[text=Репликации]}.
 
-{/tab}
+Для расширения инстанса добавьте в него реплику. Операция подробно описана в разделе [Репликации](../../../instructions/replication#dbaas-replication).
 
-{tab(Конфигурация Кластер)}
+</tabpanel>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Расширить кластер**.
-{ifdef(public)}
 1. Задайте для добавляемой реплики:
 
    - зону доступности;
    - тип диска.
-{/ifdef}
-{ifndef(public)}
-1. Задайте параметры кластера:
-
-   * **Зона доступности** — зона доступности ВМ (можно выбрать из списка доступных зон, либо она будет назначена автоматически).
-   * **Тип диска** — {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=тип диска]} из списка. Выберите тип, либо он будет назначен автоматически.
-{/ifndef}
-{ifdef(public)}
 1. При необходимости включите опцию **Мониторинг**.
-{/ifdef}
 1. Нажмите кнопку **Добавить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Вертикальное масштабирование)[id=dbaas-postgresql-vertical-scaling]}
+## Вертикальное масштабирование {params[number=1.6;position=prefix;anchor=dbaas-postgresql-vertical-scaling]}
 
 Вы можете изменять тип виртуальной машины, который используется хостами инстанса БД:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Чтобы выполнить вертикальное масштабирование:
 
-   {tabs}
-
-   {tab(Конфигурация Single)}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   <tab>Конфигурация Master-Replica</tab>
+   <tab>Конфигурация Кластер</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД с ролью `Master` и выберите пункт **Вертикальное масштабирование**.
    1. Выберите нужную категорию и тип виртуальной машины.
    1. Нажмите кнопку **Сохранить размер**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Конфигурация Master-Replica)}
+   <info>
 
-   {note:info}
+   
    В этой конфигурации хосты масштабируются независимо друг от друга.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД с ролью `Master` или `Replica`, для которого нужно выполнить масштабирование, и выберите пункт **Вертикальное масштабирование**.
    1. Выберите нужную категорию и тип виртуальной машины.
    1. Нажмите кнопку **Сохранить размер**.
 
-   {/tab}
    
-   {tab(Конфигурация Кластер)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    В этой конфигурации масштабирование производится для всех хостов, входящих в кластер.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Вертикальное масштабирование**.
    1. Выберите нужную категорию и тип виртуальной машины.
    1. Нажмите кнопку **Сохранить размер**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{ifdef(public)}
-{/tab}
 
-{/tabs}
-{/ifdef}
-
-{ifdef(public)}
-
-## {heading(Обновление инстанса БД)[id=dbaas-postgresql-update-instance]}
+## Обновление инстанса БД {params[number=1.7;position=prefix;anchor=dbaas-postgresql-update-instance]}
 
 Чтобы обновить инстанс БД до более новой версии PostgreSQL, создайте новый инстанс из резервной копии Cloud Backup.
 
-{note:warn}
+<warn>
+
+
 Механизм [репликации](https://www.postgresql.org/docs/current/runtime-config-replication.html) не поддерживается. Перед началом обновления рекомендуется остановить запись в базы данных инстанса, чтобы избежать утери данных, добавленных после создания резервной копии.
-{/note}
 
-1. {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Создайте]} резервную копию.
-1. Подготовьте новый инстанс БД с версией, на которую необходимо обновиться, с помощью {linkto(../../db-instance-rebuild#dbaas-db-instance-rebuild)[text=восстановления]} из созданной ранее резервной копии Cloud Backup.
-1. {linkto(../../managing-extensions#dbaas-managing-extensions-install)[text=Установите]} те же расширения, что и на изначальном инстансе БД.
+</warn>
+
+1. [Создайте](../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create) резервную копию.
+1. Подготовьте новый инстанс БД с версией, на которую необходимо обновиться, с помощью [восстановления](../../db-instance-rebuild#dbaas-db-instance-rebuild) из созданной ранее резервной копии Cloud Backup.
+1. [Установите](../../managing-extensions#dbaas-managing-extensions-install) те же расширения, что и на изначальном инстансе БД.
 1. Переключите сервисы и приложения на работу с новым инстансом БД. Убедитесь, что прежний инстанс БД больше не используется.
-1. Выполните тестовое отключение прежнего инстанса. Для этого {linkto(#dbaas-postgresql-ip-management)[text=отвяжите]} внешний Floating IP-адрес от прежнего инстанса БД.
+1. Выполните тестовое отключение прежнего инстанса. Для этого [отвяжите](#dbaas-postgresql-ip-management) внешний Floating IP-адрес от прежнего инстанса БД.
 
-   Если тестовое отключение завершилось неудачно, {linkto(#dbaas-postgresql-ip-management)[text=назначьте]} снова тот же самый Floating IP-адрес и повторно проверьте, что все необходимые сервисы и приложения работают с новым инстансом БД.
+   Если тестовое отключение завершилось неудачно, [назначьте](#dbaas-postgresql-ip-management) снова тот же самый Floating IP-адрес и повторно проверьте, что все необходимые сервисы и приложения работают с новым инстансом БД.
 
-1. {linkto(#dbaas-postgresql-disk-delete)[text=Удалите]} прежний инстанс БД.
+1. [Удалите](#dbaas-postgresql-disk-delete) прежний инстанс БД.
 
-{/ifdef}
-
-## {heading(Преобразование реплики в мастер)[id=dbaas-postgresql-replica-to-master]}
+## Преобразование реплики в мастер {params[number=1.8;position=prefix;anchor=dbaas-postgresql-replica-to-master]}
 
 Для инстансов БД в конфигурации **Master-Replica** можно выделить реплику в отдельный инстанс БД.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного хоста инстанса БД с ролью `Replica` и выберите пункт **Преобразовать в мастер**.
 1. Прочитайте предупреждение и нажмите кнопку **Подтвердить**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Переключение мастера)[id=dbaas-postgresql-switch-master]}
+## Переключение мастера {params[number=1.9;position=prefix;anchor=dbaas-postgresql-switch-master]}
 
 Для инстансов БД в конфигурации **Кластер** можно переключить роль `Master` с текущего хоста на хост с ролью `Sync replica`:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД с ролью `Sync replica` и выберите пункт **Назначить мастером**.
 1. Прочитайте предупреждение и нажмите кнопку **Назначить**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Увеличение размера WAL-диска {params[number=1.10;position=prefix;anchor=dbaas-postgresql-wal-increase]}
 
-## {heading(Увеличение размера WAL-диска)[id=dbaas-postgresql-wal-increase]}
+<info>
 
-{note:info}
+
 Размер диска нельзя уменьшить.
-{/note}
+
+</info>
 
 WAL-диск — это диск, на котором хранится журнал предзаписи (Write-Ahead Log, WAL). Чтобы увеличить его размер:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Увеличьте размер WAL-диска:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   <tab>Конфигурация Master-Replica</tab>
+   <tab>Конфигурация Кластер</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Конфигурация Single)}
+   
       
    1. Выполните одно из действий:
 
@@ -326,13 +376,20 @@ WAL-диск — это диск, на котором хранится журн�
    1. Укажите новый размер диска.
    1. Нажмите кнопку **Сохранить**.
 
-   {/tab}
-
-   {tab(Конфигурация Master-Replica)}
    
-   {note:info}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    В этой конфигурации размер диска изменяется для каждого хоста в отдельности. Можно изменить размер диска хоста с ролью `Master` или `Replica`.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД с ролью `Master` или `Replica`, для которого нужно изменить размер диска, и выберите пункт **Изменить размер WAL-диска**.
 
@@ -341,48 +398,64 @@ WAL-диск — это диск, на котором хранится журн�
    1. Укажите новый размер диска.
    1. Нажмите кнопку **Сохранить**.
 
-   {/tab}
    
-   {tab(Конфигурация Кластер)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    В этой конфигурации размер диска изменяется для всех хостов, входящих в кластер.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Изменить размер WAL-дисков**.
    1. Укажите новый размер диска.
    1. Нажмите кнопку **Сохранить**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Увеличение размера диска с данными {params[number=1.11;position=prefix;anchor=dbaas-postgresql-disk-increase]}
 
-## {heading(Увеличение размера диска с данными)[id=dbaas-postgresql-disk-increase]}
+<info>
 
-{note:info}
+
 Размер диска нельзя уменьшить.
-{/note}
 
-{ifdef(public)}
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Увеличьте размер диска, на котором хранятся данные:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   <tab>Конфигурация Master-Replica</tab>
+   <tab>Конфигурация Кластер</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Конфигурация Single)}
+   
       
    1. Выполните одно из действий:
 
@@ -392,13 +465,20 @@ WAL-диск — это диск, на котором хранится журн�
    1. Укажите новый размер диска.
    1. Нажмите кнопку **Сохранить**.
 
-   {/tab}
    
-   {tab(Конфигурация Master-Replica)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    В этой конфигурации размер диска изменяется для каждого хоста в отдельности. Можно изменить размер диска хоста с ролью `Master` или `Replica`.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД с ролью `Master` или `Replica`, для которого нужно изменить размер диска, и выберите пункт **Изменить размер диска**.
 
@@ -407,44 +487,57 @@ WAL-диск — это диск, на котором хранится журн�
    1. Укажите новый размер диска.
    1. Нажмите кнопку **Сохранить**.
 
-   {/tab}
    
-   {tab(Конфигурация Кластер)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    В этой конфигурации размер диска изменяется для всех хостов, входящих в кластер.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Изменить размер диска**.
    1. Укажите новый размер диска.
    1. Нажмите кнопку **Сохранить**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Настройка автомасштабирования размера диска с данными {params[number=1.12;position=prefix;anchor=dbaas-postgresql-disk-autoscaling]}
 
-## {heading(Настройка автомасштабирования размера диска с данными)[id=dbaas-postgresql-disk-autoscaling]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Настройте автомасштабирование размера диска, на котором хранятся данные:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   <tab>Конфигурация Master-Replica</tab>
+   <tab>Конфигурация Кластер</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Конфигурация Single)}
+   
       
    1. Выполните одно из действий:
 
@@ -455,15 +548,22 @@ WAL-диск — это диск, на котором хранится журн�
    1. Если опция автомасштабирования включена, задайте максимальный размер диска.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
-
-   {tab(Конфигурация Master-Replica)}
    
-   {note:info}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    В этой конфигурации настройки автомасштабирования диска изменяются для каждого хоста в отдельности. Можно изменить настройки для хоста с ролью `Master` или `Replica`.
 
    Автомасштабирование будет проходить последовательно на каждом из хостов.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД с ролью `Master` или `Replica`, для которого нужно изменить настройки автомасштабирования диска, и выберите пункт **Изменить автомасштабирование дисков**.
 
@@ -473,58 +573,78 @@ WAL-диск — это диск, на котором хранится журн�
    1. Если опция автомасштабирования включена, задайте максимальный размер диска.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Конфигурация Кластер)}
+   <info>
 
-   {note:info}
+   
    В этой конфигурации настройки автомасштабирования изменяются сразу для всех хостов, входящих в кластер.
 
    Автомасштабирование будет проходить синхронно на всех хостах.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Изменить автомасштабирование дисков**.
    1. Включите или выключите опцию автомасштабирования дисков.
    1. Если опция автомасштабирования включена, задайте максимальный размер диска.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Удаление инстанса БД или его хостов {params[number=1.13;position=prefix;anchor=dbaas-postgresql-disk-delete]}
 
-## {heading(Удаление инстанса БД или его хостов)[id=dbaas-postgresql-disk-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. В зависимости от конфигурации вы можете удалить как инстанс целиком, так и его отдельные реплики:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   <tab>Конфигурация Master-Replica</tab>
+   <tab>Конфигурация Кластер</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Конфигурация Single)}
+   
       
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Удалить**.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {tab(Конфигурация Master-Replica)}
    
-   {note:warn}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <warn>
+
+   
    В этой конфигурации можно удалить как отдельный хост с ролью `Replica`, так и инстанс БД целиком.
-   {/note}
+   
+
+   </warn>
 
    - Чтобы удалить отдельную реплику:
 
@@ -536,23 +656,28 @@ WAL-диск — это диск, на котором хранится журн�
      1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Удалить**.
      1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {tab(Конфигурация Кластер)}
    
-   {note:warn}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <warn>
+
+   
    В этой конфигурации можно удалить только инстанс БД целиком, со всеми входящими в него хостами.
-   {/note}
+   
+
+   </warn>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Удалить кластер**.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
-
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>

@@ -1,24 +1,30 @@
-# {heading(Работа со снимками)[id=iaas-fs-snapshots]}
+# Работа со снимками {params[number=1;position=prefix;anchor=iaas-fs-snapshots]}
 
-## {heading(Создание снимка)[id=iaas-fs-snapshots-creating]}
+## Создание снимка {params[number=1.1;position=prefix;anchor=iaas-fs-snapshots-creating]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужное файловое хранилище.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного хранилища и выберите пункт **Создать снимок**.
 1. (Опционально) Измените название снимка и добавьте описание.
 1. Нажмите **Создать снимок**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Выполните команду:
 
    ```console
@@ -29,27 +35,32 @@
    - `<ИМЯ_СНИМКА>` — имя для создаваемого снимка файлового хранилища.
    - `<ХРАНИЛИЩЕ>` — имя или идентификатор файлового хранилища.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Получение списка снимков {params[number=1.2;position=prefix;anchor=iaas-fs-snapshots-getting]}
 
-## {heading(Получение списка снимков)[id=iaas-fs-snapshots-getting]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужное файловое хранилище.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного хранилища и выберите пункт **Список снимков**. Отобразится информация о снимках.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Выполните команду:
 
    ```console
@@ -58,29 +69,34 @@
 
    Здесь `<ХРАНИЛИЩЕ>` — имя или идентификатор файлового хранилища.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Восстановление хранилища из снимка {params[number=1.3;position=prefix;anchor=iaas-fs-snapshots-restoring]}
 
-## {heading(Восстановление хранилища из снимка)[id=iaas-fs-snapshots-restoring]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужное файловое хранилище.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного хранилища и выберите пункт **Список снимков**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного снимка и выберите пункт **Восстановить файловое хранилище**.
 1. Нажмите **Подтвердить**. Начнется процесс создания нового хранилища из снимка.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Выполните команду:
 
    ```console
@@ -97,29 +113,34 @@
 
    Значения `<ТИП_ХРАНИЛИЩА>`, `<ПРОТОКОЛ>` и `<РАЗМЕР>` должны совпадать с соответствующими характеристиками снимка.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление снимка {params[number=1.4;position=prefix;anchor=iaas-fs-snapshots-deleting]}
 
-## {heading(Удаление снимка)[id=iaas-fs-snapshots-deleting]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужное файловое хранилище.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного хранилища и выберите пункт **Список снимков**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного снимка и выберите пункт **Удалить снимок**.
 1. Нажмите **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Выполните команду:
 
    ```console
@@ -128,6 +149,5 @@
 
    Здесь `<СНИМОК>` — имя или идентификатор снимка, который нужно удалить.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

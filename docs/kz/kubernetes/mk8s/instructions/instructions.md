@@ -1,5 +1,12 @@
-# {heading(Қадамдық нұсқаулықтар)[id=mk8s-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=mk8s-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes кластері master-түйіндерден және worker-түйіндер топтарынан тұрады. Мұнда кластермен және оның түйіндерімен орындауға болатын операциялар туралы айтылады.

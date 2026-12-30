@@ -1,6 +1,13 @@
-# {heading(Мониторинг қызметі туралы)[id=monitoring-architecture]}
+# Мониторинг қызметі туралы {params[number=1;position=prefix;anchor=monitoring-architecture]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Cloud Monitoring қызметі бірнеше бөліктен тұрады:
 
@@ -11,84 +18,65 @@ Cloud Monitoring қызметі бірнеше бөліктен тұрады:
 - Дашбордтар мен графиктер құру мүмкіндігі бар пайдаланушы интерфейсі.
 - Мониторинг агенттерін орталықтандырылған жаңарту қызметі.
 
-#### {heading(Стандартты атаулар кеңістіктері)[id=monitoring-standard-namespace]}
+#### Стандартты атаулар кеңістіктері {params[anchor=monitoring-standard-namespace]}
 
-{ifdef(public)}
-[cols="1,1", options="header"]
-|===
-|Сервис атауы
-|Атаулар кеңістігінің атауы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Сервис атауы</th>
+<th class="tableblock halign-left valign-top">Атаулар кеңістігінің атауы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud Servers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/vm`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud Networks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/network`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK Object Storage</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/cloudstorage`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed Containers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/containers`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud Databases</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/databases`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SQS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/managedqueue`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marketplace</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/marketplace`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CDN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/cdn`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arenadata DB as a Service</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/dwh`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud Monitoring</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/monitoring`</p></td>
+</tr>
+</tbody>
+</table>
 
-|Cloud Servers
-|`mcs/vm`
 
-|Cloud Networks
-|`mcs/network`
-
-|{var(s3)}
-|`mcs/cloudstorage`
-
-|Managed Containers
-|`mcs/containers`
-
-|Cloud Databases
-|`mcs/databases`
-
-|SQS
-|`mcs/managedqueue`
-
-|Marketplace
-|`mcs/marketplace`
-
-|CDN
-|`mcs/cdn`
-
-|Arenadata DB as a Service
-|`mcs/dwh`
-
-|Cloud Monitoring
-|`mcs/monitoring`
-|===
-{/ifdef}
-
-{ifdef(private-pdf,private-pg-pdf)}
-{var(cloud)} жүйесінде пайдаланылатын атаулар кеңістіктерінің стандартты атаулары {linkto(#tab_comparison_operators)[text=%number кестесінде]} берілген.
-
-<!--- //todo Таблицу ниже необходимо актуализировать для релиза 4.3 -->
-
-{caption(Кесте {counter(table)[id=numb_tab_comparison_operators]} — Ресурстарға арналған атаулар кеңістіктері)[align=right;position=above;id=tab_comparison_operators;number={const(numb_tab_comparison_operators)}]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-[cols="1,1", options="header"]
-|===
-|Ресурс атауы
-|Атаулар кеңістігінің атауы
-
-|Виртуалды машиналар
-|`mcs/vm`
-
-|Дерекқорлар
-|`mcs/dbaas`
-
-|Kubernetes кластерлері
-|`mcs/kubernetes`
-
-|Резервтік көшірмелер
-|`mcs/backup`
-
-|Қолданбалар дүкені
-|`mcs/marketplace`
-|===
-{/ifdef}{ifdef(private-pdf,private-pg-pdf)}
-{/caption}{/ifdef}
-{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-Атаулар кеңістігі үшінші тарап жүйесін {var(cloud)} жүйесімен интеграциялау процесінде беріледі.
-
-{note:info}
-Егер жоқ атаулар кеңістігінің атауы көрсетілсе, ресурс үшін параметрлер болмағандықтан графикті құру мүмкін болмайды.
-{/note}
-
-{/ifdef}
-
-## {heading(Белгілер (label))[id=monitoring-label]}
+## Белгілер (label) {params[number=1.1;position=prefix;anchor=monitoring-label]}
 
 Белгілерде мақсатты ресурсты сәйкестендіре алатын қосымша метаақпарат беріледі, мысалы, ВМ үшін бұл ВМ атауы немесе идентификаторы болуы мүмкін.
 
@@ -106,13 +94,13 @@ SUM BY(host) (cpu:Minimum{instance="<"span >"server1", app!="<"span >"system"})
 SUM BY(job) (cpu:Average{host="<"span >"server1", job!="<"span >"system"}[12h] offset 24h)
 ```
 
-## {heading(PromQL сұрау тілі)[id=monitoring-mon-read-metrics]}
+## PromQL сұрау тілі {params[number=1.2;position=prefix;anchor=monitoring-mon-read-metrics]}
 
 Cloud Monitoring метрика мәндерін алу үшін PromQL сұрау тілінің ішкі жиынын қолдайтын API ұсынады.
 
 Сұрау синтаксисі, сүзгілеу операторлары және агрегаттау функциялары [Prometheus ресми құжаттамасында](https://prometheus.io/docs/prometheus/latest/querying/basics/) сипатталған.
 
-## {heading(Агрегаттау)[id=monitoring-aggregation]}
+## Агрегаттау {params[number=1.3;position=prefix;anchor=monitoring-aggregation]}
 
 Агрегаттау процесінің негізгі сипаттамалары:
 

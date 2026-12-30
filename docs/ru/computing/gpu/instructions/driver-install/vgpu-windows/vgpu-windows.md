@@ -1,32 +1,39 @@
-# {heading(Установка Windows-драйвера vGPU с настройкой токена лицензирования)[id=gpu-instructions-driver-install-vgpu-windows]}
+# Установка Windows-драйвера vGPU с настройкой токена лицензирования {params[number=1;position=prefix;anchor=gpu-instructions-driver-install-vgpu-windows]}
 
-{note:info}
-Для ВМ, {linkto(../../../../iaas/instructions/vm/vm-create#iaas-vm-create)[text=созданных]} из специального Windows-образа {var(cloud)} для vGPU, достаточно при первом запуске один раз {linkto(../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-win#iaas-vm-connect-win-vm)[text=подключиться]} к ВМ и перезагрузить ее, чтобы полностью инициализировать все драйверы и службы vGPU. Отдельно устанавливать драйвер vGPU и настраивать токен лицензирования не нужно.
-{/note}
+<info>
+
+
+Для ВМ, [созданных](../../../../iaas/instructions/vm/vm-create#iaas-vm-create) из специального Windows-образа VK Cloud для vGPU, достаточно при первом запуске один раз [подключиться](../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-win#iaas-vm-connect-win-vm) к ВМ и перезагрузить ее, чтобы полностью инициализировать все драйверы и службы vGPU. Отдельно устанавливать драйвер vGPU и настраивать токен лицензирования не нужно.
+
+</info>
 
 После выполнения инструкции драйвер vGPU будет установлен, а токен лицензирования — настроен.
 
-Драйвер vGPU не поддерживает обновление. Чтобы изменить его версию, сначала {linkto(../../driver-uninstall#gpu-instructions-driver-uninstall-vgpu-windows)[text=удалите]} его, а затем повторно установите, выполнив шаги этой инструкции заново.
+Драйвер vGPU не поддерживает обновление. Чтобы изменить его версию, сначала [удалите](../../driver-uninstall#gpu-instructions-driver-uninstall-vgpu-windows) его, а затем повторно установите, выполнив шаги этой инструкции заново.
 
-## {heading(Подготовительные шаги)[id=gpu-instructions-driver-install-vgpu-windows-preparation]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=gpu-instructions-driver-install-vgpu-windows-preparation]}
 
 1. Проверьте тип конфигурации вашей ВМ:
 
-   1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
-   1. В появившемся списке найдите ВМ, для которой необходимо установить драйвер vGPU. Убедитесь, что в столбце **Тип** указан {linkto(../../../concepts/about#gpu-about-vgpu-flavors)[text=шаблон конфигурации vGPU]}.
+   1. В появившемся списке найдите ВМ, для которой необходимо установить драйвер vGPU. Убедитесь, что в столбце **Тип** указан [шаблон конфигурации vGPU](../../../concepts/about#gpu-about-vgpu-flavors).
 
-1. {linkto(../../../../iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect)[text=Подключите]} ВМ к внешней сети, если этого не было сделано ранее.
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Подключитесь]} к ВМ с vGPU.
+1. [Подключите](../../../../iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect) ВМ к внешней сети, если этого не было сделано ранее.
+1. [Подключитесь](../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) к ВМ с vGPU.
 
-## {heading({counter(TOC)}. Установите драйвер vGPU)[id=gpu-instructions-vgpu-windows-install]}
+## 1. Установите драйвер vGPU {params[number=1.2;position=prefix;anchor=gpu-instructions-vgpu-windows-install]}
 
 1. [Скачайте](https://hub.mcs.mail.ru/repository/gpu-drivers-raw/bin/nvidia/guest-drivers/latest/vgpu_driver_windows.exe) драйвер NVIDIA® GRID.
 1. Запустите файл и следуйте инструкциям установщика.
 
-   {note:warn}
+   <warn>
+
+   
    После установки драйвера VNC-консоль будет недоступна для управления ВМ. Для дальнейшей работы используйте RDP-подключение либо установите альтернативное ПО для удаленного управления.
-   {/note}
+   
+
+   </warn>
 
 1. Перезапустите ВМ.
 1. (Опционально) Проверьте работоспособность драйвера:
@@ -43,7 +50,7 @@
 
       Если драйвер работает корректно, в выводе будет vGPU вашей конфигурации.
 
-## {heading({counter(TOC)}. Настройте токен лицензирования)[id=gpu-instructions-vgpu-windows-token]}
+## 2. Настройте токен лицензирования {params[number=1.3;position=prefix;anchor=gpu-instructions-vgpu-windows-token]}
 
 1. [Скачайте](https://hub.mcs.mail.ru/repository/gpu-drivers-raw/bin/nvidia/nvidia-token-fetcher/latest/nvidia_token_fetcher.exe) скрипт лицензирования и запустите его.
 
@@ -69,9 +76,14 @@
 
    Автоматизацию можно настроить с помощью [Cloudbase-Init](https://cloudbase.it/cloudbase-init/) или с помощью встроенного механизма автозагрузки ОС Windows.
 
-   {tabs}
-
-   {tab(Cloudbase-Init)}
+   <tabs>
+   <tablist>
+   <tab>Cloudbase-Init</tab>
+   <tab>Автозагрузка</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Скопируйте файл скрипта в специальную директорию:
 
@@ -100,9 +112,12 @@
       net start cloudbase-init
       ```
 
-   {/tab}
-
-   {tab(Автозагрузка)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Сохраните файл в доступном месте. Пример:
 
@@ -120,6 +135,7 @@
       C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

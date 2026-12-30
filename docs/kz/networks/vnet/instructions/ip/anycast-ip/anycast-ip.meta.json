@@ -1,14 +1,8 @@
 {
-  "title": "Anycast IP-адрестер",
-  "shortDescription": "Anycast IP-адрестерін қосу, жою, байланыстыру және басқа операциялар",
-  "metaDescription": "Cloud Networks сервисінде Anycast IP-адрестерін қалай баптауға болады. Anycast IP-адрестерін қосу, жою, байланыстыру және басқа операциялар",
-  "sectionTitle": "Anycast IP-адрестер",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "09805695-10a1-4397-8ff2-2a2aaa55bd48"
+    "title": "Anycast IP-адрестер",
+    "shortDescription": "Anycast IP-адрестерін қосу, жою, байланыстыру және басқа операциялар",
+    "metaDescription": "Cloud Networks сервисінде Anycast IP-адрестерін қалай баптауға болады. Anycast IP-адрестерін қосу, жою, байланыстыру және басқа операциялар",
+    "sectionTitle": "Anycast IP-адрестер",
+    "icon": "",
+    "weight": 2
 }

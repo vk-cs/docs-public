@@ -1,1 +1,1 @@
-# {heading(Пошаговые инструкции)[id=vk-cloud-account-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=vk-cloud-account-instructions]}

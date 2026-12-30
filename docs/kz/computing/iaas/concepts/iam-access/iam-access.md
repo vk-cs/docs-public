@@ -1,54 +1,278 @@
-# {heading(Қолжетімділікті басқару)[id=iaas-concepts-iam]}
+# Қолжетімділікті басқару {params[number=1;position=prefix;anchor=iaas-concepts-iam]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../../../../tools-for-using-services/account/instructions/project-invitation#tools-account-project-invitation)[text=Шақырылған]} {linkto(../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=жоба]} қатысушыларының немесе {linkto(../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts)[text=сервистік есептік жазбалардың]} құқықтарын шектеу үшін Cloud Servers сервисінде сәйкестендіру және қолжетімділікті басқарудың бірыңғай сервисі — {linkto(../../../../access/iam#iam)[text=IAM]} қолданылады. Қолжетімділіктерді {var(cloud)} жеке кабинетінен орталықтандырылған түрде басқаруға болады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Шақырылған](../../../../tools-for-using-services/account/instructions/project-invitation#tools-account-project-invitation) [жоба](../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) қатысушыларының немесе [сервистік есептік жазбалардың](../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts) құқықтарын шектеу үшін Cloud Servers сервисінде сәйкестендіру және қолжетімділікті басқарудың бірыңғай сервисі — [IAM](../../../../access/iam#iam) қолданылады. Қолжетімділіктерді VK Cloud жеке кабинетінен орталықтандырылған түрде басқаруға болады.
 
 Cloud Servers сервисінде жоба қатысушысына қолжетімді әрекеттер тізімін мыналар анықтайды:
 
-- {linkto(#iaas-concepts-iam-basic-roles)[text=Базалық рөл]} — {var(cloud)} барлық сервистері деңгейінде пайдаланушы құқықтарын анықтайды.
-- {linkto(#iaas-concepts-iam-special-roles)[text=Мамандандырылған рөл]} — {var(cloud)} жекелеген сервистері деңгейінде пайдаланушы құқықтарын анықтайды.
+- [Базалық рөл](#iaas-concepts-iam-basic-roles) — VK Cloud барлық сервистері деңгейінде пайдаланушы құқықтарын анықтайды.
+- [Мамандандырылған рөл](#iaas-concepts-iam-special-roles) — VK Cloud жекелеген сервистері деңгейінде пайдаланушы құқықтарын анықтайды.
 
-Cloud Servers үшін жеке {linkto(../../../../access/iam/concepts/permissions-reference#iam-permissions-reference)[text=рұқсаттарды]} баптауға қолдау көрсетілмейді.
+Cloud Servers үшін жеке [рұқсаттарды](../../../../access/iam/concepts/permissions-reference#iam-permissions-reference) баптауға қолдау көрсетілмейді.
 
-Рөлдерді тек `Жоба иесі`, `Суперадминистратор` және `Пайдаланушылар әкімшісі (IAM)` рөлдері бар жоба қатысушылары ғана {linkto(../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit)[text=тағайындай]} алады. Рөлдерді таңдау кезінде ең аз артықшылықтар қағидатын ұстаныңыз: пайдаланушы өз міндеттерін орындау үшін қажет құқықтарға ғана ие болуы тиіс.
+Рөлдерді тек `Жоба иесі`, `Суперадминистратор` және `Пайдаланушылар әкімшісі (IAM)` рөлдері бар жоба қатысушылары ғана [тағайындай](../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit) алады. Рөлдерді таңдау кезінде ең аз артықшылықтар қағидатын ұстаныңыз: пайдаланушы өз міндеттерін орындау үшін қажет құқықтарға ғана ие болуы тиіс.
 
-## {heading(Базалық рөлдер)[id=iaas-concepts-iam-basic-roles]}
+## Базалық рөлдер {params[number=1.1;position=prefix;anchor=iaas-concepts-iam-basic-roles]}
 
 `Жоба иесі`, `Суперадминистратор` және `Жоба әкімшісі` базалық рөлдері Cloud Servers сервисінің барлық операцияларына толық қолжетімділік алады, жекелеген рөлдерді баптаудың қажеті жоқ.
 
-### {heading(mcs_owner)[id=iaas-concepts-iam-basic-roles-mcs_owner]}
+### mcs_owner {params[number=1.1.1;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_owner]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_owner]}
 
-### {heading(mcs_co_owner)[id=iaas-concepts-iam-basic-roles-mcs_co_owner]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_co_owner]}
+Жеке кабинеттегі атауы: `Жоба иесі`.
 
-### {heading(mcs_admin)[id=iaas-concepts-iam-basic-roles-mcs_admin]}
+Жобадағы ең жоғары рұқсаттар жиынтығы бар рөл. Бұл рөл жобаны өзі құрған пайдаланушыға немесе аккаунтты тіркеу кезінде өзі үшін жоба автоматты түрде жасалған пайдаланушыға автоматты түрде тағайындалады.
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_admin]}
+Жобада тек бір ғана иесі болуы мүмкін. Бұл рөлді қолмен тағайындауға немесе оған шақыруға болмайды.
 
-### {heading(mcs_admin_security)[id=iaas-concepts-iam-basic-roles-mcs_admin_security]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_admin_security]}
 
-### {heading(mcs_viewer)[id=iaas-concepts-iam-basic-roles-mcs_viewer]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_viewer]}
 
-## {heading(Мамандандырылған рөлдер)[id=iaas-concepts-iam-special-roles]}
 
-Cloud Servers сервисі үшін {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic)[text=базалық рөлмен]} бірге немесе жеке пайдалануға болатын бірнеше {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-special)[text=мамандандырылған рөлдер]} қолжетімді.
 
-### {heading(mcs_admin_vm)[id=iaas-concepts-iam-special-roles-mcs_admin_vm]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_admin_vm]}
 
-### {heading(mcs_admin_vm_junior)[id=iaas-concepts-iam-special-roles-mcs_admin_vm_junior]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_admin_vm_junior]}
 
-### {heading(mcs_operator_vm)[id=iaas-concepts-iam-special-roles-mcs_operator_vm]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_operator_vm]}
+
+
+
+
+
+
+
+### mcs_co_owner {params[number=1.1.2;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_co_owner]}
+
+
+
+
+Жеке кабинеттегі атауы: `Суперадминистратор`.
+
+Жоба ресурстарының барлығын басқаруға рұқсаттар беретін рөл. Бұл рөлді пайдаланушыға тек жоба иесі ғана тағайындай алады.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_admin {params[number=1.1.3;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_admin]}
+
+
+
+
+
+Жеке кабинеттегі атауы: `Жоба әкімшісі`.
+
+Пайдаланушылар топтары мен баланстан басқа, жоба ресурстарының барлығын басқаруға рұқсаттар беретін рөл.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_admin_security {params[number=1.1.4;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_admin_security]}
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `Пайдаланушылар әкімшісі (IAM)`.
+
+Қолжетімділікті басқару бетінде жоба қатысушыларын басқаруға арналған рөл. Пайдаланушылар әкімшісі қатысушыларды жобаға шақыра алады және одан жоя алады, қатысушыларға тағайындалған рөлдерді өңдей алады. Бұл рөл үшін сервистер мен жоба балансы туралы ақпарат қолжетімсіз.
+
+Cloud Logging сервисінде рөл журналдарды қарауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға мүмкіндік береді.
+
+Cloud Audit сервисінде рөл IAM сервисінің оқиғаларын және пайдаланушының өз әрекеттерін қарауға мүмкіндік береді.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_viewer {params[number=1.1.5;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_viewer]}
+
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `Бақылаушы`.
+
+Жоба мен ресурстар туралы ақпараттың басым бөлігін қарауға рұқсаттар беретін, бірақ оларды жасауға және өзгертуге рұқсаттары жоқ рөл.
+
+Cloud Logging сервисінде рөл журналдарды қарауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға мүмкіндік береді.
+
+Cloud Audit сервисінде рөл жобаның барлық оқиғаларын қарауға және осы деректерді экспорттауға мүмкіндік береді.
+
+Managed Containers сервисінде рөл кластер және түйіндер топтары туралы ақпаратты қарауға, сондай-ақ Headlamp-қа қол жеткізу үшін құпияны алуға мүмкіндік береді.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Мамандандырылған рөлдер {params[number=1.2;position=prefix;anchor=iaas-concepts-iam-special-roles]}
+
+Cloud Servers сервисі үшін [базалық рөлмен](../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic) бірге немесе жеке пайдалануға болатын бірнеше [мамандандырылған рөлдер](../../../../access/iam/concepts/roles-reference#iam-roles-reference-special) қолжетімді.
+
+### mcs_admin_vm {params[number=1.2.1;position=prefix;anchor=iaas-concepts-iam-special-roles-mcs_admin_vm]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `Виртуалды машиналар әкімшісі`.
+
+Рөл Cloud Servers сервисіндегі виртуалды машиналарды басқаруға толық қолжетімділік береді, соның ішінде жасауға, өзгертуге және жоюға. Сондай-ақ Cloud Network сервисінде желілерді басқаруға толық қолжетімділік береді.
+
+Cloud Backup арқылы виртуалды машиналардың резервтік көшірмесін жасауды баптай алмайды.
+
+Cloud Logging сервисінде рөл журналдарды қарауға және есептік деректерді генерациялауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға, жасауға және өңдеуге, сондай-ақ мониторинг жүйесіне жазба жасауға мүмкіндік береді.
+
+Cloud Audit сервисінде рөл жобаның барлық оқиғаларын қарауға мүмкіндік береді.
+
+
+
+
+### mcs_admin_vm_junior {params[number=1.2.2;position=prefix;anchor=iaas-concepts-iam-special-roles-mcs_admin_vm_junior]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `Кіші ВМ әкімшісі`.
+
+`mcs_admin_vm` рөліндегідей артықшылықтары бар, бірақ Cloud Network сервисінде қауіпсіздік топтарын басқару мүмкіндігі жоқ рөл.
+
+Cloud Logging сервисінде рөл журналдарды қарауға және есептік деректерді генерациялауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға, жасауға және өңдеуге, сондай-ақ мониторинг жүйесіне жазба жасауға мүмкіндік береді.
+
+Cloud Audit сервисінде рөл жобаның барлық оқиғаларын қарауға мүмкіндік береді.
+
+
+
+### mcs_operator_vm {params[number=1.2.3;position=prefix;anchor=iaas-concepts-iam-special-roles-mcs_operator_vm]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `ВМ операторы`.
+
+Рөл тек бұрын жасалған Cloud Servers виртуалды машиналарымен және Cloud Networks желілерімен жұмыс істеу үшін қолданылады:
+
+- ВМ-ді іске қосу немесе тоқтату;
+- ВМ-мен VNC-консоль арқылы жұмыс істеу;
+- ВМ-ге SSH немесе RDP арқылы қосылу;
+- ВМ параметрлерін және желі баптауларын қарау.
+
+Cloud Logging сервисінде рөл журналдарды қарауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға және мониторинг жүйесіне жазба жасауға мүмкіндік береді.
+
+Рөл Cloud Audit сервисіне қолжетімділік бермейді.
+

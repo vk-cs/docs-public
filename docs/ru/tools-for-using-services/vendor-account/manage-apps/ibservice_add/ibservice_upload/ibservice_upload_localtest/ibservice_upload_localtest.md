@@ -1,20 +1,22 @@
-# {heading(Локальное тестирование манифеста Terraform)[id=ibservice_upload_localtest]}
+# Локальное тестирование манифеста Terraform {params[number=1;position=prefix;anchor=ibservice_upload_localtest]}
 
-Перед локальным тестированием убедитесь, что OpenStack PID внесен в список поставщиков (подробнее — в разделе {linkto(../ibservice_upload_prepare#ibservice_upload_prepare)[text=%text]}).
+Перед локальным тестированием убедитесь, что OpenStack PID внесен в список поставщиков (подробнее — в разделе [Подготовительные операции](../ibservice_upload_prepare#ibservice_upload_prepare)).
 
 При локальном тестировании используйте подсети существующих сетей или создайте новую сеть и используйте ее подсеть (подробнее — в разделе [Сети и подсети](/ru/networks/vnet/instructions/net)).
 
-{note:err}
+<err>
+
+
 
 Использовать внешние сети (например, `ext-net` или `internet`) и их подсети запрещено.
 
-{/note}
+</err>
 
 Чтобы локально протестировать манифест Terraform `plans/<PLAN_NAME>/deployment/deploy.tf`:
 
 1. Установите Terraform локально:
 
-   1. Скачайте Terraform с [официального зеркала {var(cloud)}](https://hashicorp-releases.mcs.mail.ru/terraform).
+   1. Скачайте Terraform с [официального зеркала VK Cloud](https://hashicorp-releases.mcs.mail.ru/terraform).
    1. Распакуйте архив и в переменной среды `Path` укажите путь к распакованному файлу.
    1. Выполните команду `terraform -help`, чтобы убедиться в успешной установке Terraform.
 
@@ -49,11 +51,15 @@
 1. Отправьте письмо на [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com), чтобы получить плагин провайдера iVK CS. В письме укажите ОС компьютера, на котором будете локально тестировать манифест, и ее архитектуру (например, Linux на архитектуре amd64).
 1. Если файла с конфигурацией CLI для Terraform нет на локальном компьютере или он был очищен, то скачайте плагин провайдера null c [официального сайта Terraform](https://hashicorp-releases.mcs.mail.ru/terraform-provider-null/).
 
-   {note:info}
+   <info>
+
+   
 
    Если в файле с конфигурацией CLI для Terraform настроена одновременная работа с зеркалами и локальными провайдерами, то Terraform скачает плагин провайдера null автоматически.
 
-   {/note}
+   
+
+   </info>
 1. В директории `terraform.d` создайте директорию `plugins`. Директория `terraform.d` создается на компьютере автоматически после установки Terraform, ее путь зависит от ОС (подробнее — [в официальной документации Terraform](https://developer.hashicorp.com/terraform/cli/config/config-file#implied-local-mirror-directories)).
 1. В директории `plugins` создайте следующую структуру директорий:
 
@@ -92,18 +98,26 @@
    * `<PROVIDER_VERSION>` — версия плагина провайдера. Значение определяется из имени файла плагина. Например, для плагина `terraform-provider-vkcs_0.4.2` версия равна `0.4.2`, для плагина `terraform-provider-null_v3.2.1_x5` — `3.2.1`.
    * `<OPERATING_SYSTEM>` — ОС компьютера. Чтобы определить значение, выполните команду `terraform --version`. В выводе команды отображается текущая версия Terraform и ОС с архитектурой.
 
-      {caption(Пример ответа)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Пример ответа</div>
+      <div class="pp-caption-block__content">
+
       ```console
       Terraform v1.5.4
       on linux_amd64
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       В приведенном выше примере значение `<OPERATING_SYSTEM>` равно `linux_amd64`.
 
 1. Поместите плагины скачанных провайдеров в соответствующие директории `<OPERATING_SYSTEM>`.
 
-   {caption(Пример структуры директории `/home/user_name/.terraform.d/plugins` для ОС Linux на архитектуре amd64)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример структуры директории `/home/user_name/.terraform.d/plugins` для ОС Linux на архитектуре amd64</div>
+   <div class="pp-caption-block__content">
+
    ```txt
    /home/user_name/.terraform.d
    │
@@ -127,7 +141,9 @@
                        └── linux_amd64
                            └── terraform-provider-vkcs_0.4.2
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Создайте рабочую директорию для тестирования манифеста.
 1. В рабочей директории создайте файл `auth.tf`.
 1. В файле `auth.tf` опишите используемые провайдеры.

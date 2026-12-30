@@ -1,4 +1,4 @@
-## {heading(1. Check the possibility of migration)[id=migration-migrate-hyperv-check]}
+## 1. Check the possibility of migration {params[anchor=migration-migrate-hyperv-check]}
 
 The Hyper-V virtual machine must meet the following requirements:
 
@@ -7,11 +7,16 @@ The Hyper-V virtual machine must meet the following requirements:
 - The current user has administrator rights.
 - At least one disk is connected to the VM.
 
-## {heading(2. Prepare the VM for migration)[id=migration-migrate-hyperv-vm-prepare]}
+## 2. Prepare the VM for migration {params[anchor=migration-migrate-hyperv-vm-prepare]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux)}
+
 
 1. [Check](../check-virtio) availability of VirtIO drivers in the system.
 2. Check availability QEMU Guest Agent:
@@ -22,9 +27,10 @@ The Hyper-V virtual machine must meet the following requirements:
 
    If necessary, [install](https://pve.proxmox.com/wiki/Qemu-guest-agent) QEMU Guest Agent.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 1. [Install](https://github.com/virtio-win/virtio-win-pkg-scripts/blob/master/README.md) VirtIO drivers.
 2. [Install](https://pve.proxmox.com/wiki/Qemu-guest-agent) QEMU Guest Agent.
@@ -33,24 +39,29 @@ The Hyper-V virtual machine must meet the following requirements:
    1. [Download](http://migration.platform9.com.s3-us-west-1.amazonaws.com/virtio.reg) Virtio Registry File.
    2. Run the file and allow changes to be made to the registry.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## 3. Export the virtual machine {params[anchor=migration-migrate-hyperv-export]}
 
-## {heading(3. Export the virtual machine)[id=migration-migrate-hyperv-export]}
+<tabs>
+<tablist>
+<tab>Hyper-V Manager</tab>
+<tab>PowerShell</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Hyper-V Manager)}
 
 1. Stop the VM.
 2. Start the Hyper-V Manager.
 3. Right-click on the required VM and select **Export**.
 4. Select where to place the VM files and click **Export**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(PowerShell)}
+
 
 1. Stop the VM.
 2. Run PowerShell as an administrator.
@@ -60,11 +71,10 @@ The Hyper-V virtual machine must meet the following requirements:
    Export-VM -Name <VM name> -Path <file export path>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(4. Import the VM image to VK Cloud)[id=migration-migrate-hyperv-image-import]}
+## 4. Import the VM image to VK Cloud {params[anchor=migration-migrate-hyperv-image-import]}
 
 To load a VM image, use the OpenStack CLI to avoid possible errors when processing large files by the web interface.
 
@@ -90,8 +100,10 @@ To load a VM image, use the OpenStack CLI to avoid possible errors when processi
 
    The image should appear in the list and have the status `ACTIVE`.
 
-{note:warn}
+<warn>
+
+
 
 When creating a VM from a downloaded image, choose a disk size that is 25% larger than the size of the image, since it is stored in compressed form.
 
-{/note}
+</warn>

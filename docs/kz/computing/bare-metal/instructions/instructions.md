@@ -1,1 +1,1 @@
-# {heading(Қадамдық нұсқаулықтар)[id=bare-metal-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=bare-metal-instructions]}

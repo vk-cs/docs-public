@@ -1,9 +1,8 @@
-# {heading(О сервисе)[id=dbaas-about]}
+# О сервисе {params[number=1;position=prefix;anchor=dbaas-about]}
 
-Сервис Cloud Databases позволяет быстро разворачивать в облаке СУБД нужных вам {linkto(../types#dbaas-types)[text=типов]} в различных {linkto(../work-configs#dbaas-work-configs)[text=конфигурациях]}.
+Сервис Cloud Databases позволяет быстро разворачивать в облаке СУБД нужных вам [типов](../types#dbaas-types) в различных [конфигурациях](../work-configs#dbaas-work-configs).
 
-{ifdef(public)}
-Управление облачными СУБД не требует глубоких познаний в администрировании. Инстанс БД создается в личном кабинете за пару кликов. {var(cloud)} берет на себя всю работу по развертыванию инстанса и его техническому сопровождению, в том числе в зависимости от конфигурации и выбранных опций будут настроены:
+Управление облачными СУБД не требует глубоких познаний в администрировании. Инстанс БД создается в личном кабинете за пару кликов. VK Cloud берет на себя всю работу по развертыванию инстанса и его техническому сопровождению, в том числе в зависимости от конфигурации и выбранных опций будут настроены:
 
 - репликация данных между хостами;
 - балансировка нагрузки;
@@ -11,13 +10,10 @@
 - резервное копирование;
 - масштабирование дисков по мере роста объемов данных.
 
-В {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва для {linkto(../types/postgresql#dbaas-concepts-postgresql)[text=PostgreSQL]} версий 16 и 18 вы можете создать геораспределенные конфигурации с хостами в разных {linkto(../../../../start/concepts/architecture#architecture-az)[text=зонах доступности]}, чтобы дополнительно повысить отказоустойчивость.
-{/ifdef}
+В [регионе](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва для [PostgreSQL](../types/postgresql#dbaas-concepts-postgresql) версий 16 и 18 вы можете создать геораспределенные конфигурации с хостами в разных [зонах доступности](../../../../start/concepts/architecture#architecture-az), чтобы дополнительно повысить отказоустойчивость.
 
 После развертывания инстанса БД останется создать на нем необходимые базы данных, наполнить их содержимым, подключить к ним свои приложения, настроить доступы.
 
-{ifdef(public)}
-Для PostgreSQL автоматически подключается встроенный {linkto(../../monitoring/postgresql#dbaas-monitoring-postgresql)[text=мониторинг]} {var(cloud)}.
+Для PostgreSQL автоматически подключается встроенный [мониторинг](../../monitoring/postgresql#dbaas-monitoring-postgresql) VK Cloud.
 
-Для некоторых типов СУБД доступны {linkto(../extensions#dbaas-concepts-extensions)[text=расширения]}, их можно установить через личный кабинет.
-{/ifdef}
+Для некоторых типов СУБД доступны [расширения](../extensions#dbaas-concepts-extensions), их можно установить через личный кабинет.

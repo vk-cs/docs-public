@@ -1,30 +1,36 @@
-# {heading(Managing webhooks)[id=s3-instructions-manage-webhook]}
+# Managing webhooks {params[number=1;position=prefix;anchor=s3-instructions-manage-webhook]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{var(s3)} allows you to configure notifications about adding or deleting an object from a bucket.
 
-{note:info}
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+VK Object Storage allows you to configure notifications about adding or deleting an object from a bucket.
+
+<info>
+
+
 Notifications are usually delivered within seconds, but sometimes it may take a minute or more.
-{/note}
 
-## {heading(Adding a webhook)[id=s3-instructions-manage-webhook-add]}
+</info>
 
-{tabs}
+## Adding a webhook {params[number=1.1;position=prefix;anchor=s3-instructions-manage-webhook-add]}
 
-{tab(Personal account{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
@@ -52,29 +58,24 @@ Notifications are usually delivered within seconds, but sometimes it may take a 
 
 1. Click the **Add hook** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+You can study the webhook exchange mechanism in VK Object Storage in detail using the [example of creating an event-driven application](https://habr.com/ru/companies/vk/articles/510110).
 
-You can study the webhook exchange mechanism in {var(s3)} in detail using the [example of creating an event-driven application](https://habr.com/ru/companies/vk/articles/510110).
+## Editing a webhook {params[number=1.2;position=prefix;anchor=s3-instructions-manage-webhook-edit]}
 
-## {heading(Editing a webhook)[id=s3-instructions-manage-webhook-edit]}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Personal account{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
@@ -85,32 +86,27 @@ You can study the webhook exchange mechanism in {var(s3)} in detail using the [e
 
 1. Go to the **Webhooks** tab.
 1. Click ![ ](../../../assets/more-icon.svg "inline") for the desired webhook and select ![pencil-icon](../../../assets/pencil-icon.svg "inline") **Edit hook**.
-1. Edit the webhook {linkto(#s3-instructions-manage-webhook-add)[text=parameters]}.
+1. Edit the webhook [parameters](#s3-instructions-manage-webhook-add).
 1. Click the **Save changes** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a webhook {params[number=1.3;position=prefix;anchor=s3-instructions-manage-webhook-delete]}
 
-## {heading(Deleting a webhook)[id=s3-instructions-manage-webhook-delete]}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Personal account{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
 This is a group operation: if necessary, you can delete multiple webhooks by selecting them using checkboxes.
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
@@ -127,6 +123,5 @@ This is a group operation: if necessary, you can delete multiple webhooks by sel
 
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

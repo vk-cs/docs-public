@@ -1,19 +1,13 @@
 {
-  "title": "VK Капча",
-  "shortDescription": "Сервис для верификации пользователей с помощью капчи",
-  "metaDescription": "VK Капча — как защитить приложение от ботов с помощью капчи. SDK для веба, iOS и Android, многоуровневая проверка, 12 языков.",
-  "sectionTitle": "VK Капча",
-  "icon": "",
-  "weight": 4,
-  "relativeSections": [
-    {
-      "partialPath": "/ru/tools-for-using-services/api/api-spec/captcha-api"
-    }
-  ],
-  "uuid": "8b991349-41d8-436c-a48a-6702d038e45f",
-  "build": {
-    "for": [
-      "public"
+    "title": "VK Капча",
+    "shortDescription": "Сервис для верификации пользователей с помощью капчи",
+    "metaDescription": "VK Капча — как защитить приложение от ботов с помощью капчи. SDK для веба, iOS и Android, многоуровневая проверка, 12 языков.",
+    "sectionTitle": "VK Капча",
+    "icon": "",
+    "weight": 5,
+    "relativeSections": [
+        {
+            "partialPath": "/ru/tools-for-using-services/api/api-spec/captcha-api"
+        }
     ]
-  }
 }

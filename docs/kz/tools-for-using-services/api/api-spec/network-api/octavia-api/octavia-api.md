@@ -1,20 +1,31 @@
-# {heading(Жүктеме балансирлеушілерін басқару)[id=api-spec-octavia]}
+# Жүктеме балансирлеушілерін басқару {params[number=1;position=prefix;anchor=api-spec-octavia]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{cut(Эндпоинт пен аутентификация токенін алу)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
-1. Егер бұрын жасалмаса, {linkto(../../../rest-api/enable-api#rest-api-enable-activate)[text=API арқылы қолжетімділікті қосыңыз]}.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<details>
+<summary>Эндпоинт пен аутентификация токенін алу</summary>
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. Егер бұрын жасалмаса, [API арқылы қолжетімділікті қосыңыз](../../../rest-api/enable-api#rest-api-enable-activate).
 1. Беттің жоғарғы жағындағы пайдаланушы атын басып, **Жоба баптаулары** тармағын таңдаңыз.
 1. **API Endpoints** қойындысына өтіңіз.
 1. **OpenStack сервисі** блогында **Octavia** эндпоинтын тауып алыңыз.
-1. `X-Auth-Token` қолжетімділік токенін {linkto(../../../rest-api/case-keystone-token#rest-api-keystone-token)[text=алыңыз]}.
+1. `X-Auth-Token` қолжетімділік токенін [алыңыз](../../../rest-api/case-keystone-token#rest-api-keystone-token).
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 Түпнұсқа JSON форматындағы спецификация [сілтеме](./assets/octavia-api.json "download") бойынша қолжетімді.
-{/note}
+
+</info>
 
 ![{swagger}](assets/octavia-api.json)

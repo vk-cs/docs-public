@@ -1,12 +1,22 @@
-# {heading({var(cloud)} жүйесіне Cloud Direct Connect арқылы VRRP бар ақауға төзімді конфигурацияда қосылу)[id=directconnect-dc-vrrp]}
+# VK Cloud жүйесіне Cloud Direct Connect арқылы VRRP бар ақауға төзімді конфигурацияда қосылу {params[number=1;position=prefix;anchor=directconnect-dc-vrrp]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:info}
-{var(cloud)} қашықтағы инфрақұрылымға әртүрлі {linkto(../../../vnet/concepts/onpremise-connect#vnet-onpremise-connect)[text=қосылу нұсқаларын]} баптауға мүмкіндік береді. Нұсқаны таңдау SDN жобасына, қашықтағы инфрақұрылымнан интернетке қолжетімділікке және қосылымның ақауға төзімділігіне қойылатын талаптарға байланысты.
-{/note}
 
-Cloud Direct Connect VRRP протоколына негізделген ақауға төзімді L3-қосылымды пайдаланып, {var(cloud)} виртуалды желілері мен сыртқы желілік инфрақұрылым (мысалы, сіздің жергілікті желілеріңіз) арасында қосылым ұйымдастыруға мүмкіндік береді. Ол үшін желілік шлюздің виртуалды IP-адресі (VRRP VIP) қолданылады. Белсенді маршрутизатор істен шыққан кезде VRRP VIP-ке бағытталған трафик резервтік маршрутизаторға ауыстырылады.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<info>
+
+
+VK Cloud қашықтағы инфрақұрылымға әртүрлі [қосылу нұсқаларын](../../../vnet/concepts/onpremise-connect#vnet-onpremise-connect) баптауға мүмкіндік береді. Нұсқаны таңдау SDN жобасына, қашықтағы инфрақұрылымнан интернетке қолжетімділікке және қосылымның ақауға төзімділігіне қойылатын талаптарға байланысты.
+
+</info>
+
+Cloud Direct Connect VRRP протоколына негізделген ақауға төзімді L3-қосылымды пайдаланып, VK Cloud виртуалды желілері мен сыртқы желілік инфрақұрылым (мысалы, сіздің жергілікті желілеріңіз) арасында қосылым ұйымдастыруға мүмкіндік береді. Ол үшін желілік шлюздің виртуалды IP-адресі (VRRP VIP) қолданылады. Белсенді маршрутизатор істен шыққан кезде VRRP VIP-ке бағытталған трафик резервтік маршрутизаторға ауыстырылады.
 
 L2-қосылымның ақауға төзімділігі екі тәуелсіз қатысу нүктесінде байланыс арнасын физикалық түрде қосарлау арқылы қамтамасыз етіледі.
 
@@ -32,13 +42,13 @@ Cloud Direct Connect пен VRRP арқылы қосылым ұйымдасты�
 
 Желілік байланыстылықты ұйымдастыру сызбасы төмендегідей:
 
-![Желілік байланыстылықты ұйымдастыру сызбасы](./assets/cdc-p4.png){params[noBorder=true]}
+<img src="./assets/cdc-p4.png" alt="Желілік байланыстылықты ұйымдастыру сызбасы" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(Дайындық қадамдары)[id=directconnect-dc-vrrp-prep]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=directconnect-dc-vrrp-prep]}
 
-1. Егер әлі жасалмаған болса, Cloud Direct Connect сервисіне {linkto(../../../../networks/directconnect/connect#directconnect-connect)[text=қосылыңыз]}.
-1. Егер әлі жасалмаған болса, {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=API арқылы қолжетімділікті белсендіріңіз]}.
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобаға {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+1. Егер әлі жасалмаған болса, Cloud Direct Connect сервисіне [қосылыңыз](../../../../networks/directconnect/connect#directconnect-connect).
+1. Егер әлі жасалмаған болса, [API арқылы қолжетімділікті белсендіріңіз](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate).
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобаға [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Компьютеріңізде [curl](https://curl.se/docs) және [jq](https://jqlang.org) пакеттері орнатылғанына көз жеткізіңіз.
 1. Қосылған Cloud Direct Connect желілік түйісу желілерінің UUID мәндерін біліңіз:
 
@@ -56,44 +66,60 @@ Cloud Direct Connect пен VRRP арқылы қосылым ұйымдасты�
 
 1. Желілер арасындағы байланысты тексеру үшін пайдаланылатын жергілікті инфрақұрылымдағы машинаның IP-адресін жазып алыңыз.
 
-1. {var(cloud)} жүйесіндегі жобаңызда виртуалды желіні таңдаңыз немесе {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=жасаңыз]}. Желі маршрутизаторға қосылмауы тиіс.
+1. VK Cloud жүйесіндегі жобаңызда виртуалды желіні таңдаңыз немесе [жасаңыз](../../../../networks/vnet/instructions/net#vnet-net-add). Желі маршрутизаторға қосылмауы тиіс.
 
     Келесі ақпаратты жазып алыңыз:
 
     - Ішкі желінің атауы және CIDR.
-    - Әдепкі шлюз ретінде анықталған IP-адрес, мысалы `172.17.0.1`. Бұл адрес {linkto(#directconnect-dc-vrrp-set-vrrp)[text=VRRP баптауы кезінде]} пайдаланылады.
+    - Әдепкі шлюз ретінде анықталған IP-адрес, мысалы `172.17.0.1`. Бұл адрес [VRRP баптауы кезінде](#directconnect-dc-vrrp-set-vrrp) пайдаланылады.
     - Ішкі желі орналасқан желінің атауы.
 
-1. Таңдалған желіде виртуалды машинаны {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасаңыз]}. Оған берілген IP-адресті жазып алыңыз.
+1. Таңдалған желіде виртуалды машинаны [жасаңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create). Оған берілген IP-адресті жазып алыңыз.
 1. Әрі қарай жұмыс істеуге қажетті барлық мәліметтер жиналғанына көз жеткізіңіз. Бұдан әрі мысал ретінде келесі деректер пайдаланылады:
 
-   [cols="1,1,1", options="header"]
-   |===
-   |Нысан
-   |Бұлт желісі
-   |Cloud Direct Connect желісі
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 33.3333%;">
+   <col style="width: 33.3333%;">
+   <col style="width: 33.3334%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Нысан</th>
+   <th class="tableblock halign-left valign-top">Бұлт желісі</th>
+   <th class="tableblock halign-left valign-top">Cloud Direct Connect желісі</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Желі</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-net`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">- `external-vni-10XX1`, `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`;
+- `external-vni-10XX2`, `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желі</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-subnet`, `172.17.0.0/24`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Виртуалды машина</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-vm`, `172.17.0.8`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   </tbody>
+   </table>
 
-   |Желі
-   |`vkcloud-net`
-   |- `external-vni-10XX1`, `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`;
-- `external-vni-10XX2`, `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`
+<info>
 
-   |Ішкі желі
-   |`vkcloud-subnet`, `172.17.0.0/24`
-   |![](../../../../assets/no.svg "inline")
 
-   |Виртуалды машина
-   |`vkcloud-vm`, `172.17.0.8`
-   |![](../../../../assets/no.svg "inline")
-   |===
+Бұдан әрі мысалда желілік түйісу үшін `/30` маскасы бар ішкі желілер пайдаланылатын нұсқа қарастырылады. Сондай-ақ `/24` маскасы бар стандартты ішкі желілерді [жасай аласыз](../../../vnet/instructions/net#vnet-net-subnet-add).
 
-{note:info}
-Бұдан әрі мысалда желілік түйісу үшін `/30` маскасы бар ішкі желілер пайдаланылатын нұсқа қарастырылады. Сондай-ақ `/24` маскасы бар стандартты ішкі желілерді {linkto(../../../vnet/instructions/net#vnet-net-subnet-add)[text=жасай аласыз]}.
-{/note}
+</info>
 
 Төменде сипатталған әрекеттер орындалғаннан кейін адрестеуді ескере отырып, желілік байланыстылықты ұйымдастырудың қорытынды сызбасы төмендегідей болуы тиіс:
 
-![Адрестеуі бар желілік байланыстылықты ұйымдастыру сызбасы](./assets/cdc-p4address.png){params[noBorder=true]}
+<img src="./assets/cdc-p4address.png" alt="Адрестеуі бар желілік байланыстылықты ұйымдастыру сызбасы" class="pp-img--align-left pp-img-noBorder" />
 
 Мұнда:
 
@@ -105,9 +131,9 @@ Cloud Direct Connect пен VRRP арқылы қосылым ұйымдасты�
 - `Adv.R2` (`AdvancedRouter2`) — бұлттағы екінші кеңейтілген маршрутизатор;
 - `172.17.0.0/24` — бұлттан жарияланатын CIDR.
 
-## {heading({counter(dc-vrrp)}. Cloud Direct Connect үшін ішкі желілерді қосыңыз)[id=directconnect-dc-vrrp-add-cdc-subnets]}
+## 1. Cloud Direct Connect үшін ішкі желілерді қосыңыз {params[number=1.2;position=prefix;anchor=directconnect-dc-vrrp-add-cdc-subnets]}
 
-1. Cloud Direct Connect желілік түйісу желісі `external-vni-10XX1` ішіне {linkto(../../../vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=`/30` маскасы бар ішкі желіні қосыңыз]}.
+1. Cloud Direct Connect желілік түйісу желісі `external-vni-10XX1` ішіне [`/30` маскасы бар ішкі желіні қосыңыз](../../../vnet/how-to-guides/custom-subnet#vnet-custom-subnet).
 Қоршаған орта айнымалыларын қосқанда параметрлерді көрсетіңіз:
 
     - `N_CIDR="192.168.0.0/30"`;
@@ -121,7 +147,7 @@ Cloud Direct Connect пен VRRP арқылы қосылым ұйымдасты�
     - CIDR: `192.168.0.0/30`;
     - UUID: `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`.
 
-1. Cloud Direct Connect желілік түйісу желісі `external-vni-10XX2` ішіне {linkto(../../../vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=`/30` маскасы бар ішкі желіні қосыңыз]}.
+1. Cloud Direct Connect желілік түйісу желісі `external-vni-10XX2` ішіне [`/30` маскасы бар ішкі желіні қосыңыз](../../../vnet/how-to-guides/custom-subnet#vnet-custom-subnet).
 Қоршаған орта айнымалыларын қосқанда параметрлерді көрсетіңіз:
 
     - `N_CIDR="192.168.1.0/30"`;
@@ -135,42 +161,42 @@ Cloud Direct Connect пен VRRP арқылы қосылым ұйымдасты�
     - CIDR: `192.168.1.0/30`;
     - UUID: `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`.
 
-## {heading({counter(dc-vrrp)}. Кеңейтілген маршрутизаторларды қосыңыз)[id=directconnect-dc-vrrp-add-routers]}
+## 2. Кеңейтілген маршрутизаторларды қосыңыз {params[number=1.3;position=prefix;anchor=directconnect-dc-vrrp-add-routers]}
 
-1. Келесі параметрлермен бірінші кеңейтілген маршрутизаторды {linkto(../../../vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=жасаңыз]}:
+1. Келесі параметрлермен бірінші кеңейтілген маршрутизаторды [жасаңыз](../../../vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add):
 
     - **Атауы**: бұл мысалда `AdvancedRouter1`;
     - **SNAT**: опция өшірулі.
-1. Келесі параметрлермен екінші кеңейтілген маршрутизаторды {linkto(../../../vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=жасаңыз]}:
+1. Келесі параметрлермен екінші кеңейтілген маршрутизаторды [жасаңыз](../../../vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add):
 
     - **Атауы**: бұл мысалда `AdvancedRouter2`;
     - **SNAT**: опция өшірулі.
 
-## {heading({counter(dc-vrrp)}. Кеңейтілген маршрутизаторлардың желілік интерфейстерін баптаңыз)[id=directconnect-dc-vrrp-set-advanced-routers]}
+## 3. Кеңейтілген маршрутизаторлардың желілік интерфейстерін баптаңыз {params[number=1.4;position=prefix;anchor=directconnect-dc-vrrp-set-advanced-routers]}
 
-1. Бұлт желісіне бағытталған бірінші кеңейтілген маршрутизатордың интерфейсін {linkto(../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=қосыңыз]}:
+1. Бұлт желісіне бағытталған бірінші кеңейтілген маршрутизатордың интерфейсін [қосыңыз](../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add):
 
     - **Атауы**: `vkcloud-net-iface1`;
     - **Ішкі желі**: `vkcloud-subnet`;
     - **Интерфейс IP-адресі**: `172.17.0.253`.
-1. Cloud Direct Connect `external-vni-10XX1` желісіне бағытталған бірінші кеңейтілген маршрутизатордың интерфейсін {linkto(../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=қосыңыз]}:
+1. Cloud Direct Connect `external-vni-10XX1` желісіне бағытталған бірінші кеңейтілген маршрутизатордың интерфейсін [қосыңыз](../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add):
 
     - **Атауы**: `dc-iface1`;
     - **Ішкі желі**: `dc-subnet1`;
     - **Интерфейс IP-адресі**: `192.168.0.1`.
-1. Бұлт желісіне бағытталған екінші кеңейтілген маршрутизатордың интерфейсін {linkto(../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=қосыңыз]}:
+1. Бұлт желісіне бағытталған екінші кеңейтілген маршрутизатордың интерфейсін [қосыңыз](../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add):
 
     - **Атауы**: `vkcloud-net-iface2`;
     - **Ішкі желі**: `vkcloud-subnet`;
     - **Интерфейс IP-адресі**: `172.17.0.254`.
 
-1. Cloud Direct Connect `external-vni-10XX2` желісіне бағытталған екінші кеңейтілген маршрутизатордың интерфейсін {linkto(../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=қосыңыз]}:
+1. Cloud Direct Connect `external-vni-10XX2` желісіне бағытталған екінші кеңейтілген маршрутизатордың интерфейсін [қосыңыз](../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add):
 
     - **Атауы**: `dc-iface2`;
     - **Ішкі желі**: `dc-subnet2`;
     - **Интерфейс IP-адресі**: `192.168.1.1`.
 
-## {heading({counter(dc-vrrp)}. Жергілікті желідегі BGP-маршрутизаторлардың желілік интерфейстерін баптаңыз)[id=directconnect-dc-vrrp-set-client-routers]}
+## 4. Жергілікті желідегі BGP-маршрутизаторлардың желілік интерфейстерін баптаңыз {params[number=1.5;position=prefix;anchor=directconnect-dc-vrrp-set-client-routers]}
 
 1. Cloud Direct Connect сервисіне қосылған жергілікті инфрақұрылым маршрутизаторларының (`ClientRouter1`, `ClientRouter2`) интерфейстері белсенді екеніне көз жеткізіңіз.
 1. Cloud Direct Connect желілерінің CIDR ішіндегі бос IP-адрестерді пайдаланып, маршрутизаторларда статикалық IP-адрестеуді баптаңыз.
@@ -182,13 +208,17 @@ Cloud Direct Connect пен VRRP арқылы қосылым ұйымдасты�
 
 1. (Қосымша) Егер маршрутизатор BFD қолдаса, BFD протоколын баптаңыз.
 
-   {note:info}
-   {var(cloud)} виртуалды маршрутизаторлары BFD протоколымен жұмысты қолдайды, оны жергілікті инфрақұрылымдағы маршрутизаторларда конвергенцияны жеделдету үшін пайдалануға болады.
-   {/note}
+   <info>
 
-## {heading({counter(dc-vrrp)}. Бірінші қосылу желісі арқылы бірінші дамыған маршрутизатор үшін eBGP-көршілікті баптау)[id=directconnect-dc-vrrp-set-first-bgp]}
+   
+   VK Cloud виртуалды маршрутизаторлары BFD протоколымен жұмысты қолдайды, оны жергілікті инфрақұрылымдағы маршрутизаторларда конвергенцияны жеделдету үшін пайдалануға болады.
+   
 
-BGP-хаттамасы бойынша байланысты баптау үшін динамикалық маршруттарды қосу және BGP-көршілерді көрсету қажет. Динамикалық маршрутизацияны баптау үшін `64512`–`65534` диапазонынан жеке автономды желілердің (ASN) нөмірлерін пайдаланыңыз. {var(cloud)} ішіндегі маршрутизаторлардағы және қашықтағы инфрақұрылым жағындағы ASN нөмірлері әр түрлі болуы тиіс. Мысалда келесі нөмірлер пайдаланылады:
+   </info>
+
+## 5. Бірінші қосылу желісі арқылы бірінші дамыған маршрутизатор үшін eBGP-көршілікті баптау {params[number=1.6;position=prefix;anchor=directconnect-dc-vrrp-set-first-bgp]}
+
+BGP-хаттамасы бойынша байланысты баптау үшін динамикалық маршруттарды қосу және BGP-көршілерді көрсету қажет. Динамикалық маршрутизацияны баптау үшін `64512`–`65534` диапазонынан жеке автономды желілердің (ASN) нөмірлерін пайдаланыңыз. VK Cloud ішіндегі маршрутизаторлардағы және қашықтағы инфрақұрылым жағындағы ASN нөмірлері әр түрлі болуы тиіс. Мысалда келесі нөмірлер пайдаланылады:
 
 - жергілікті инфрақұрылым желісі үшін `65512`;
 - `vkcloud-net` бұлт желісі үшін `64512`.
@@ -222,9 +252,9 @@ BGP-хаттамасы бойынша байланысты баптау үшін
 
     Барлық анонста жасыл маркерлер болуы тиіс.
 
-## {heading({counter(dc-vrrp)}. Екінші қосылу желісі арқылы екінші дамыған маршрутизатор үшін eBGP-көршілікті баптау)[id=directconnect-dc-vrrp-set-second-bgp]}
+## 6. Екінші қосылу желісі арқылы екінші дамыған маршрутизатор үшін eBGP-көршілікті баптау {params[number=1.7;position=prefix;anchor=directconnect-dc-vrrp-set-second-bgp]}
 
-BGP-хаттамасы бойынша байланысты баптау үшін динамикалық маршруттарды қосу және BGP-көршілерді көрсету қажет. Динамикалық маршрутизацияны баптау үшін `64512`–`65534` диапазонынан жеке автономды желілердің (ASN) нөмірлерін пайдаланыңыз. {var(cloud)} ішіндегі маршрутизаторлардағы және қашықтағы инфрақұрылым жағындағы ASN нөмірлері әр түрлі болуы тиіс. Мысалда келесі нөмірлер пайдаланылады:
+BGP-хаттамасы бойынша байланысты баптау үшін динамикалық маршруттарды қосу және BGP-көршілерді көрсету қажет. Динамикалық маршрутизацияны баптау үшін `64512`–`65534` диапазонынан жеке автономды желілердің (ASN) нөмірлерін пайдаланыңыз. VK Cloud ішіндегі маршрутизаторлардағы және қашықтағы инфрақұрылым жағындағы ASN нөмірлері әр түрлі болуы тиіс. Мысалда келесі нөмірлер пайдаланылады:
 
 - жергілікті желі үшін `65512`;
 - `vkcloud-net` бұлт желісі үшін `64512`.
@@ -258,7 +288,7 @@ BGP-хаттамасы бойынша байланысты баптау үшін
 
     Барлық анонста жасыл маркерлер болуы тиіс.
 
-## {heading({counter(dc-vrrp)}. Бірінші түйісу желісі арқылы жергілікті желідегі бірінші маршрутизатор үшін BGP көршілігін баптаңыз)[id=directconnect-dc-vrrp-set-third-bgp]}
+## 7. Бірінші түйісу желісі арқылы жергілікті желідегі бірінші маршрутизатор үшін BGP көршілігін баптаңыз {params[number=1.8;position=prefix;anchor=directconnect-dc-vrrp-set-third-bgp]}
 
 1. Жергілікті желіңіздегі маршрутизаторға қосылыңыз.
 1. `external-vni-10XX1` желісі арқылы BGP протоколы бойынша қосылу параметрлерін көрсетіңіз:
@@ -266,16 +296,20 @@ BGP-хаттамасы бойынша байланысты баптау үшін
     - Жергілікті желінің ASN: `65512`.
     - (Қосымша) Маршрутизатор ID: `192.168.0.2`.
 
-       {note:warn}
+       <warn>
+
+       
        ID тек бір рет тағайындалады.
-       {/note}
+       
+
+       </warn>
     - Сыртқы желінің ASN: `64512`.
     - BGP көршісінің ID: `192.168.0.1`.
     - BFD пайдалану — егер оны бұрын бұлт желісінің кеңейтілген маршрутизаторлары үшін қосқан болсаңыз, опцияны қосыңыз. BFD протоколы қолданылған жағдайда BFD байланысы орнатылғанына көз жеткізіңіз.
 1. BGP көршісімен байланыс орнатылғанын тексеріңіз. Егер BGP қосылымы орнатылса, жауапта нөлден өзгеше `keepalive-time` және `uptime` мәндері келуі тиіс.
 1. Қолжетімді барлық BGP маршруттарын қараңыз. Маршруттар тізімінде `172.17.0.0/24` және `192.168.0.0/30` желілері көрсетілуі тиіс.
 
-## {heading({counter(dc-vrrp)}. Екінші түйісу желісі арқылы жергілікті желідегі екінші маршрутизатор үшін BGP көршілігін баптаңыз)[id=directconnect-dc-vrrp-set-fourth-bgp]}
+## 8. Екінші түйісу желісі арқылы жергілікті желідегі екінші маршрутизатор үшін BGP көршілігін баптаңыз {params[number=1.9;position=prefix;anchor=directconnect-dc-vrrp-set-fourth-bgp]}
 
 1. Жергілікті желіңіздегі маршрутизаторға қосылыңыз.
 1. `external-vni-10XX2` желісі арқылы BGP протоколы бойынша қосылу параметрлерін көрсетіңіз:
@@ -283,38 +317,42 @@ BGP-хаттамасы бойынша байланысты баптау үшін
     - Жергілікті желінің ASN: `65512`.
     - (Қосымша) Маршрутизатор ID: `192.168.1.2`.
 
-       {note:warn}
+       <warn>
+
+       
        ID тек бір рет тағайындалады.
-       {/note}
+       
+
+       </warn>
     - Сыртқы желінің ASN: `64512`.
     - BGP көршісінің ID: `192.168.1.1`.
     - BFD пайдалану — егер оны бұрын бұлт желісінің кеңейтілген маршрутизаторлары үшін қосқан болсаңыз, опцияны қосыңыз. BFD протоколы қолданылған жағдайда BFD байланысы орнатылғанына көз жеткізіңіз.
 1. BGP көршісімен байланыс орнатылғанын тексеріңіз. Егер BGP қосылымы орнатылса, жауапта нөлден өзгеше `keepalive-time` және `uptime` мәндері келуі тиіс.
 1. Қолжетімді барлық BGP маршруттарын қараңыз. Маршруттар тізімінде `172.17.0.0/24` және `192.168.0.0/30` желілері көрсетілуі тиіс.
 
-## {heading({counter(dc-vrrp)}. Кеңейтілген маршрутизаторлар арасында iBGP көршілігін баптаңыз)[id=directconnect-dc-vrrp-set-bgp-advanced-routers]}
+## 9. Кеңейтілген маршрутизаторлар арасында iBGP көршілігін баптаңыз {params[number=1.10;position=prefix;anchor=directconnect-dc-vrrp-set-bgp-advanced-routers]}
 
 1. [Жеке кабинетте](https://kz.cloud.vk.kz/app/) **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. Бірінші кеңейтілген маршрутизатор үшін BGP көршілігін баптаңыз:
 
     1. `AdvancedRouter1` кеңейтілген маршрутизаторын ашып, **Динамикалық маршрутизация** қойындысына өтіңіз.
-    1. {linkto(#directconnect-dc-vrrp-set-first-bgp)[text=Бұрын қосылған]} BGP-маршрутизаторын ашып, **BGP көршілері** қойындысына өтіңіз.
+    1. [Бұрын қосылған](#directconnect-dc-vrrp-set-first-bgp) BGP-маршрутизаторын ашып, **BGP көршілері** қойындысына өтіңіз.
     1. Параметрлерді көрсетіңіз:
         - **Атауы**: BGP көршісін оңай сәйкестендіруге мүмкіндік беретін логикалық атау, бұл мысалда `to-AdvancedRouter2`;
-        - **Remote neighbor**: {var(cloud)} жүйесіндегі BGP көршісінің IP-адресі, бұл мысалда `172.17.0.254`;
-        - **Remote ASN**: {var(cloud)} жүйесіндегі маршрутизаторда пайдаланылған қашықтағы ASN нөмірі, бұл мысалда `64512`.
+        - **Remote neighbor**: VK Cloud жүйесіндегі BGP көршісінің IP-адресі, бұл мысалда `172.17.0.254`;
+        - **Remote ASN**: VK Cloud жүйесіндегі маршрутизаторда пайдаланылған қашықтағы ASN нөмірі, бұл мысалда `64512`.
     1. **Жасау** батырмасын басыңыз.
 1.	Екінші кеңейтілген маршрутизатор үшін BGP көршілігін баптаңыз:
 
     1. `AdvancedRouter2` кеңейтілген маршрутизаторын ашып, **Динамикалық маршрутизация** қойындысына өтіңіз.
-    1. {linkto(#directconnect-dc-vrrp-set-second-bgp)[text=Бұрын қосылған]} BGP-маршрутизаторын ашып, **BGP көршілері** қойындысына өтіңіз.
+    1. [Бұрын қосылған](#directconnect-dc-vrrp-set-second-bgp) BGP-маршрутизаторын ашып, **BGP көршілері** қойындысына өтіңіз.
     1. Параметрлерді көрсетіңіз:
         - **Атауы**: BGP көршісін оңай сәйкестендіруге мүмкіндік беретін логикалық атау, бұл мысалда `to-AdvancedRouter1`;
-        - **Remote neighbor**: {var(cloud)} жүйесіндегі BGP көршісінің IP-адресі, бұл мысалда `172.17.0.253`;
-        - **Remote ASN**: {var(cloud)} жүйесіндегі маршрутизаторда пайдаланылған қашықтағы ASN нөмірі, бұл мысалда `64512`.
+        - **Remote neighbor**: VK Cloud жүйесіндегі BGP көршісінің IP-адресі, бұл мысалда `172.17.0.253`;
+        - **Remote ASN**: VK Cloud жүйесіндегі маршрутизаторда пайдаланылған қашықтағы ASN нөмірі, бұл мысалда `64512`.
     1. **Жасау** батырмасын басыңыз.
 
-## {heading({counter(dc-vrrp)}. VRRP-адресті баптаңыз)[id=directconnect-dc-vrrp-set-vrrp]}
+## 10. VRRP-адресті баптаңыз {params[number=1.11;position=prefix;anchor=directconnect-dc-vrrp-set-vrrp]}
 
 1.	[Жеке кабинетте](https://kz.cloud.vk.kz/app/) **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1.	**VRRP** қойындысына өтіп, **VRRP тобын қосу** батырмасын басыңыз.
@@ -340,7 +378,7 @@ BGP-хаттамасы бойынша байланысты баптау үшін
 1.	(Қосымша) Виртуалды IP-адрестің атауын көрсетіңіз.
 1. VRRP тобының виртуалды IP-адресі ретінде пайдаланылатын IP-адресті көрсетіңіз. Ішкі желіні жасаған кезде әдепкі шлюз ретінде анықталған IP-адресті пайдаланыңыз. Бұл мысалда `172.17.0.1`.
 
-## {heading({counter(dc-vrrp)}. Жұмысқа қабілеттілігін тексеріңіз)[id=directconnect-dc-vrrp-check]}
+## 11. Жұмысқа қабілеттілігін тексеріңіз {params[number=1.12;position=prefix;anchor=directconnect-dc-vrrp-check]}
 
 Бір желіден қосылған желідегі машинаға дейін `ping` немесе `traceroute` жіберіңіз. Егер басқа желіден жауап келсе, онда желілердің байланыстылығын баптау дұрыс орындалған.
 
@@ -355,10 +393,10 @@ BGP-хаттамасы бойынша байланысты баптау үшін
 
 IP-адрес пингке жауап беруі тиіс.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=directconnect-dc-vrrp-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.13;position=prefix;anchor=directconnect-dc-vrrp-delete]}
 
 Егер жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 
-1. Виртуалды машинаны {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=жойыңыз]}.
-1. Маршрутизаторларды {linkto(../../../../networks/vnet/instructions/router#vnet-router-delete)[text=жойыңыз]}.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=ішкі желілерді]} және {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=желілерді]} жойыңыз: транзиттік және виртуалды машиналарды орналастыруға арналған.
+1. Виртуалды машинаны [жойыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
+1. Маршрутизаторларды [жойыңыз](../../../../networks/vnet/instructions/router#vnet-router-delete).
+1. [ішкі желілерді](../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) және [желілерді](../../../../networks/vnet/instructions/net#vnet-net-delete) жойыңыз: транзиттік және виртуалды машиналарды орналастыруға арналған.

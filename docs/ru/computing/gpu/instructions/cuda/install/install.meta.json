@@ -1,14 +1,8 @@
 {
-  "title": "Установка компонентов CUDA",
-  "sectionTitle": "Установка компонентов CUDA",
-  "shortDescription": "Как правильно установить компоненты CUDA в ОС Linux",
-  "metaDescription": "Пошаговая инструкция по установке компонентов CUDA на виртуальных машинах с GPU от VK Cloud на ОС Linux.",
-  "icon": "",
-  "weight": 0,
-  "uuid": "7ff5b2de-dde6-4003-9e23-a3d1a16b8b17",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Установка компонентов CUDA",
+    "sectionTitle": "Установка компонентов CUDA",
+    "shortDescription": "Как правильно установить компоненты CUDA в ОС Linux",
+    "metaDescription": "Пошаговая инструкция по установке компонентов CUDA на виртуальных машинах с GPU от VK Cloud на ОС Linux.",
+    "icon": "",
+    "weight": 0
 }

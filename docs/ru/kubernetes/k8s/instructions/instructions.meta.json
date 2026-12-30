@@ -1,18 +1,8 @@
 {
-  "title": "Пошаговые инструкции",
-  "shortDescription": "Доступные операции с кластером и его узлами",
-  "metaDescription": "Managed Containers: операции, которые можно выполнить с кластером Kubernetes и его узлами",
-  "sectionTitle": "Пошаговые инструкции",
-  "icon": "",
-  "weight": 4,
-  "uuid": "894f25df-89f5-47ac-84a2-519d541edc6b",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Пошаговые инструкции",
+    "shortDescription": "Доступные операции с кластером и его узлами",
+    "metaDescription": "Managed Containers: операции, которые можно выполнить с кластером Kubernetes и его узлами",
+    "sectionTitle": "Пошаговые инструкции",
+    "icon": "",
+    "weight": 4
 }

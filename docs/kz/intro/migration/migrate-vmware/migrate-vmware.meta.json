@@ -1,16 +1,8 @@
 {
-  "title": "VMware ВМ-ді {var(cloud)} ішіне көшіру",
-  "sectionTitle": "VMware ВМ-ді {var(cloud)} ішіне көшіру",
-  "shortDescription": "VMware виртуалды машинасының образын {var(cloud)} ішіне қалай импорттауға болады",
-  "metaDescription": "VMware виртуалды машинасын VK Cloud ішіне көшіру",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg"
-    ]
-  },
-  "uuid": "0562f393-6605-4d5c-8d55-d99475bc8f09"
+    "title": "VMware ВМ-ді VK Cloud ішіне көшіру",
+    "sectionTitle": "VMware ВМ-ді VK Cloud ішіне көшіру",
+    "shortDescription": "VMware виртуалды машинасының образын VK Cloud ішіне қалай импорттауға болады",
+    "metaDescription": "VMware виртуалды машинасын VK Cloud ішіне көшіру",
+    "icon": "",
+    "weight": 3
 }

@@ -1,9 +1,10 @@
-# {heading(DB instance management)[id=dbaas-manage-instance]}
+# DB instance management {params[number=1;position=prefix;anchor=dbaas-manage-instance]}
 
-{ifdef(public)}
 Basic operations with instances of various DBMS types.
 
-{note:warn}
-Support for the disk autoscaling feature depends on the {linkto(../../concepts/disks-autoscaling#dbaas-disks-autoscaling-autoscaling)[text=DBMS type and version]}.
-{/note}
-{/ifdef}
+<warn>
+
+
+Support for the disk autoscaling feature depends on the [DBMS type and version](../../concepts/disks-autoscaling#dbaas-disks-autoscaling-autoscaling).
+
+</warn>

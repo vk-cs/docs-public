@@ -1,17 +1,8 @@
 {
-  "title": "Grafana орнату",
-  "shortDescription": "Grafana 10 қызметін жобада орнату",
-  "metaDescription": "VK Cloud Marketplace: Grafana 10 қызметін мақсатты жобада орнату қадамдары",
-  "sectionTitle": "Grafana орнату",
-  "icon": "",
-  "weight": 6,
-  "additionalUuids": [
-    "2a9dd393-ad10-4606-ac2b-3fa5557844b3"
-  ],
-  "uuid": "52f065bf-ae76-401d-ab88-90d50c0684f7",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Grafana орнату",
+    "shortDescription": "Grafana 10 қызметін жобада орнату",
+    "metaDescription": "VK Cloud Marketplace: Grafana 10 қызметін мақсатты жобада орнату қадамдары",
+    "sectionTitle": "Grafana орнату",
+    "icon": "",
+    "weight": 6
 }

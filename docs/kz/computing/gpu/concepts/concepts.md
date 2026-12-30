@@ -1,1 +1,1 @@
-# {heading(Тұжырымдамалар)[id=gpu-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=gpu-concepts]}

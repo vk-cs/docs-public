@@ -1,6 +1,6 @@
-# {heading(Создание файлового сервиса с Foundation Models и MCP)[id=ai-file-service-mcp]}
+# Создание файлового сервиса с Foundation Models и MCP {params[number=1;position=prefix;anchor=ai-file-service-mcp]}
 
-С помощью {var(s3)} можно создать файловый сервис, где объектное хранилище выступает основной системой хранения данных, а Foundation Models и MCP (Model Context Protocol) ускоряют разработку и деплой приложения. {var(s3)} обеспечивает S3-совместимый API, что позволяет использовать стандартные SDK (например, Boto3 для Python) для загрузки, скачивания и управления файлами.
+С помощью VK Object Storage можно создать файловый сервис, где объектное хранилище выступает основной системой хранения данных, а Foundation Models и MCP (Model Context Protocol) ускоряют разработку и деплой приложения. VK Object Storage обеспечивает S3-совместимый API, что позволяет использовать стандартные SDK (например, Boto3 для Python) для загрузки, скачивания и управления файлами.
 
 Для примера далее используются следующие данные:
 
@@ -9,27 +9,34 @@
 - Endpoint URL: `https://hb.ru-msk.vkcloud-storage.ru`
 - S3-ключи: `<ACCESS_KEY>` и `<SECRET_KEY>`
 
-{note:warn}
-Значения `<ACCESS_KEY>` и `<SECRET_KEY>` — тестовые плейсхолдеры. Используйте реальные значения ключей, созданных в вашем проекте {var(cloud)}.
-{/note}
+<warn>
 
-## {heading(Подготовительные шаги)[id=ai-file-service-mcp-prepare]}
 
-1. Создайте аккаунт для сервиса {var(s3)}, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+Значения `<ACCESS_KEY>` и `<SECRET_KEY>` — тестовые плейсхолдеры. Используйте реальные значения ключей, созданных в вашем проекте VK Cloud.
+
+</warn>
+
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=ai-file-service-mcp-prepare]}
+
+1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
+   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
    1. Задайте имя аккаунта.
    1. Нажмите кнопку **Создать**.
    1. В открывшемся окне скопируйте и сохраните идентификатор ключа доступа (**Access Key ID**) и секретный ключ (**Secret Key**).
 
-      {note:warn}
-      После закрытия окна восстановить секретный ключ будет невозможно. Если ключ утерян, создайте новый.
-      {/note}
+      <warn>
 
-1. {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Создайте бакет]} `ai-file-service-bucket` в регионе Москва.
-1. Убедитесь, что [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) установлен и настроен для работы с созданным аккаунтом {var(s3)}.
+      
+      После закрытия окна восстановить секретный ключ будет невозможно. Если ключ утерян, создайте новый.
+      
+
+      </warn>
+
+1. [Создайте бакет](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) `ai-file-service-bucket` в регионе Москва.
+1. Убедитесь, что [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) установлен и настроен для работы с созданным аккаунтом VK Object Storage.
 1. Укажите в конфигурации данные для подключения к бакету:
 
    ```txt
@@ -47,9 +54,9 @@
    pip install boto3
    ```
 
-1. Убедитесь, что у вас есть доступ к Foundation Models и MCP-серверу {var(cloud)}.
+1. Убедитесь, что у вас есть доступ к Foundation Models и MCP-серверу VK Cloud.
 
-## {heading(1. Сгенерируйте приложение с помощью Foundation Models)[id=ai-file-service-mcp-step1]}
+## 1. Сгенерируйте приложение с помощью Foundation Models {params[number=1.2;position=prefix;anchor=ai-file-service-mcp-step1]}
 
 Используйте Foundation Models для генерации каркаса файлового сервиса. Сформулируйте промпт для модели, описывающий задачу: веб-приложение на Python (Flask/FastAPI) с функциями загрузки, скачивания и получения ссылок на файлы, хранящиеся в S3-совместимом хранилище.
 
@@ -66,9 +73,9 @@
 
 Сохраните сгенерированный код в директорию проекта, например `ai-file-service/`.
 
-## {heading(2. Настройте загрузку файлов в VK Object Storage)[id=ai-file-service-mcp-step2]}
+## 2. Настройте загрузку файлов в VK Object Storage {params[number=1.3;position=prefix;anchor=ai-file-service-mcp-step2]}
 
-Настройте приложение для работы с {var(s3)} через Boto3. Инициализируйте S3-клиент, явно указав `endpoint_url` и `region_name`, чтобы избежать попыток SDK подключиться к стандартным эндпоинтам AWS.
+Настройте приложение для работы с VK Object Storage через Boto3. Инициализируйте S3-клиент, явно указав `endpoint_url` и `region_name`, чтобы избежать попыток SDK подключиться к стандартным эндпоинтам AWS.
 
 Пример инициализации клиента Boto3:
 
@@ -142,9 +149,9 @@ export S3_REGION=ru-msk
 export S3_BUCKET_NAME=ai-file-service-bucket
 ```
 
-## {heading(3. Проверьте хранение файлов и получение ссылок)[id=ai-file-service-mcp-step3]}
+## 3. Проверьте хранение файлов и получение ссылок {params[number=1.4;position=prefix;anchor=ai-file-service-mcp-step3]}
 
-Запустите приложение локально и проверьте работу с {var(s3)}.
+Запустите приложение локально и проверьте работу с VK Object Storage.
 
 1. Запустите приложение:
 
@@ -160,7 +167,9 @@ export S3_BUCKET_NAME=ai-file-service-bucket
      -F "file=@test-document.txt"
    ```
 
-   {cut(Пример ответа)}
+   <details>
+   <summary>Пример ответа</summary>
+
 
    ```json
    {
@@ -169,7 +178,8 @@ export S3_BUCKET_NAME=ai-file-service-bucket
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Убедитесь, что файл появился в бакете, с помощью AWS CLI:
 
@@ -177,13 +187,16 @@ export S3_BUCKET_NAME=ai-file-service-bucket
    aws s3 ls s3://ai-file-service-bucket --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    ```console
    2025-01-15 12:00:00         42 test-document.txt
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Запросите presigned URL для скачивания файла:
 
@@ -191,7 +204,9 @@ export S3_BUCKET_NAME=ai-file-service-bucket
    curl http://localhost:8000/download-url/test-document.txt
    ```
 
-   {cut(Пример ответа)}
+   <details>
+   <summary>Пример ответа</summary>
+
 
    ```json
    {
@@ -199,19 +214,20 @@ export S3_BUCKET_NAME=ai-file-service-bucket
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Скачайте файл по полученной ссылке и убедитесь, что содержимое совпадает с оригиналом.
 
-## {heading(4. Подключите MCP-сервер)[id=ai-file-service-mcp-step4]}
+## 4. Подключите MCP-сервер {params[number=1.5;position=prefix;anchor=ai-file-service-mcp-step4]}
 
-MCP (Model Context Protocol) позволяет автоматизировать сборку и деплой приложения. Подключите MCP-сервер к вашему проекту, чтобы управлять инфраструктурой {var(cloud)} через единый интерфейс.
+MCP (Model Context Protocol) позволяет автоматизировать сборку и деплой приложения. Подключите MCP-сервер к вашему проекту, чтобы управлять инфраструктурой VK Cloud через единый интерфейс.
 
-1. Установите MCP-клиент и настройте подключение к MCP-серверу {var(cloud)}.
-1. Настройте MCP-сервер для работы с {var(s3)}: укажите endpoint URL, ключи доступа и имя бакета `ai-file-service-bucket` в конфигурации MCP.
-1. Убедитесь, что MCP-сервер имеет доступ к ресурсам {var(cloud)}: может создавать и управлять контейнерными приложениями, читать конфигурацию бакетов.
+1. Установите MCP-клиент и настройте подключение к MCP-серверу VK Cloud.
+1. Настройте MCP-сервер для работы с VK Object Storage: укажите endpoint URL, ключи доступа и имя бакета `ai-file-service-bucket` в конфигурации MCP.
+1. Убедитесь, что MCP-сервер имеет доступ к ресурсам VK Cloud: может создавать и управлять контейнерными приложениями, читать конфигурацию бакетов.
 
-## {heading(5. Выполните сборку и деплой приложения в Container Apps через MCP)[id=ai-file-service-mcp-step5]}
+## 5. Выполните сборку и деплой приложения в Container Apps через MCP {params[number=1.6;position=prefix;anchor=ai-file-service-mcp-step5]}
 
 Используйте MCP для автоматизации сборки Docker-образа и деплоя приложения в Container Apps.
 
@@ -248,11 +264,15 @@ MCP (Model Context Protocol) позволяет автоматизировать
    - `S3_REGION` — `ru-msk`
    - `S3_BUCKET_NAME` — `ai-file-service-bucket`
 
-   {note:warn}
-   Не храните ключи доступа в коде приложения или в публичных репозиториях. Используйте переменные окружения или секреты Container Apps.
-   {/note}
+   <warn>
 
-## {heading(6. Проверьте работу приложения и хранение данных в VK Object Storage)[id=ai-file-service-mcp-check]}
+   
+   Не храните ключи доступа в коде приложения или в публичных репозиториях. Используйте переменные окружения или секреты Container Apps.
+   
+
+   </warn>
+
+## 6. Проверьте работу приложения и хранение данных в VK Object Storage {params[number=1.7;position=prefix;anchor=ai-file-service-mcp-check]}
 
 1. Получите URL развернутого приложения из Container Apps.
 1. Загрузите тестовый файл через развернутое приложение:
@@ -274,7 +294,9 @@ MCP (Model Context Protocol) позволяет автоматизировать
    curl https://<URL_ПРИЛОЖЕНИЯ>/files
    ```
 
-   {cut(Пример ответа)}
+   <details>
+   <summary>Пример ответа</summary>
+
 
    ```json
    {
@@ -282,7 +304,8 @@ MCP (Model Context Protocol) позволяет автоматизировать
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Получите presigned URL и скачайте файл, чтобы убедиться в корректной работе хранилища:
 
@@ -292,9 +315,9 @@ MCP (Model Context Protocol) позволяет автоматизировать
 
 1. Скачайте файл по полученной ссылке и проверьте содержимое.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=ai-file-service-mcp-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=ai-file-service-mcp-delete]}
 
-Созданные ресурсы {linkto(../../tariffication#s3-tariffication)[text=тарифицируются]}. Если они вам больше не нужны:
+Созданные ресурсы [тарифицируются](../../tariffication#s3-tariffication). Если они вам больше не нужны:
 
 - Удалите контейнерное приложение в Container Apps.
-- {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Удалите бакет]} `ai-file-service-bucket`.
+- [Удалите бакет](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete) `ai-file-service-bucket`.

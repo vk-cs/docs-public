@@ -1,4 +1,4 @@
-# {heading(Описание выходных параметров)[id=tf_manifest_output]}
+# Описание выходных параметров {params[number=1;position=prefix;anchor=tf_manifest_output]}
 
 Опишите выходные параметры, чтобы передать их пользователю по email после выполнения манифеста и развертывания сервиса.
 
@@ -8,7 +8,10 @@
 
 * IP-адрес созданной ВМ инстанса сервиса.
 
-   {caption(Пример выходного параметра для IP-адреса ВМ)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример выходного параметра для IP-адреса ВМ</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    # Вывод IP-адреса ВМ
    output "address" {
@@ -16,10 +19,15 @@
      value = vkcs_compute_instance.compute.access_ip_v4
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 * Пароли для первичной настройки инстанса сервиса, сгенерированные скриптом.
 
-   {caption(Пример выходного параметра для результатов скрипта)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример выходного параметра для результатов скрипта</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    # Выполнение скрипта
    resource "ivkcs_agent_exec" "start" {
@@ -61,30 +69,46 @@
      sensitive = true
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 * Пароли для первичной настройки инстанса сервиса, сгенерированные с помощью ресурса `random_password`.
 
-   {caption(Пример выходного параметра для пароля, сгенерированного с помощью ресурса `random_password`)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример выходного параметра для пароля, сгенерированного с помощью ресурса `random_password`</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    output "default_password" {
      value     = random_password.user.result
      sensitive = true
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 * Закрытый SSH-ключ для доступа к ВМ инстанса сервиса.
 
-   {caption(Пример выходного параметра для закрытого SSH-ключа)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример выходного параметра для закрытого SSH-ключа</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    output "private_key" {
      value     = ivkcs_ssh_keypair.key.private_key
      sensitive = true
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
-   {note:err}
+   <err>
+
+   
 
    Выводить закрытый SSH-ключ в `output` без атрибута `sensitive` запрещено.
 
-   {/note}
+   
+
+   </err>

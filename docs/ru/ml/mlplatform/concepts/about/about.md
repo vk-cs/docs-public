@@ -1,6 +1,6 @@
-# {heading(О сервисе)[id=mlplatform-about]}
+# О сервисе {params[number=1;position=prefix;anchor=mlplatform-about]}
 
-## {heading(Концепция MLOps)[id=mlplatform-about-mlops]}
+## Концепция MLOps {params[number=1.1;position=prefix;anchor=mlplatform-about-mlops]}
 
 Стандартный процесс разработки в ML включает этапы:
 
@@ -28,23 +28,32 @@
 - Комплексные, которые закрывают сразу множество задач (Kubeflow, MLflow).
 - Инструменты для решения отдельных задач, интегрируемые между собой (например, Jupyter + lakeFS + Airflow + KServe).
 
-## {heading(Cloud ML Platform)[id=mlplatform-about-mlpatform]}
+## Cloud ML Platform {params[number=1.2;position=prefix;anchor=mlplatform-about-mlpatform]}
 
 Cloud ML Platform — MLOps-платформа, построенная на базе инструментов с открытым исходным кодом, которая позволяет выполнять задачи от экспериментов с данными до развертывания моделей в production-среде.
 
 Компоненты Cloud ML Platform:
 
-[cols="1,3"]
-|===
-|**JupyterHub**
-|Среда для проведения экспериментов с данными. Содержит набор популярных библиотек и преднастроенное окружение для GPU. Поддерживает одновременную работу множества пользователей
-
-|**MLflow**
-|Сервис для MLOps-задач. Позволяет организовать централизованный трекинг и хранение моделей, параметров экспериментов, артефактов работы дата-специалистов
-
-|**MLflow Deploy**
-|Интегрированный с MLflow и JupyterHub сервис, позволяющий упаковывать модели в docker-контейнеры и делать их доступными по REST API
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**JupyterHub**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Среда для проведения экспериментов с данными. Содержит набор популярных библиотек и преднастроенное окружение для GPU. Поддерживает одновременную работу множества пользователей</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**MLflow**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис для MLOps-задач. Позволяет организовать централизованный трекинг и хранение моделей, параметров экспериментов, артефактов работы дата-специалистов</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**MLflow Deploy**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Интегрированный с MLflow и JupyterHub сервис, позволяющий упаковывать модели в docker-контейнеры и делать их доступными по REST API</p></td>
+</tr>
+</tbody>
+</table>
 
 Преимущества Cloud ML Platform:
 
@@ -53,5 +62,5 @@ Cloud ML Platform — MLOps-платформа, построенная на ба
 - Cloud ML Platform построена на базе популярных инструментов с открытым исходным кодом, что позволяет избежать валютных рисков и привязки к иностранному вендору, а также позволяет выполнить требования импортозамещения.
 - Все инструменты работы с данными в Cloud ML Platform доступны в единой среде, интегрированы между собой и преднастроены для быстрого старта.
 - Cloud ML Platform позволяет стандартизировать решение дата-задач с распределением ролей и зон ответственности специалистов.
-- Обеспечена безопасность при работе с данными в соответствии с законодательством. Cloud ML Platform развернута в облаке {var(cloud)}, соответствующем требованиям 152-ФЗ, УЗ-1, сертификации PCI DSS.
+- Обеспечена безопасность при работе с данными в соответствии с законодательством. Cloud ML Platform развернута в облаке VK Cloud, соответствующем требованиям 152-ФЗ, УЗ-1, сертификации PCI DSS.
 - Оплата только нужных ресурсов по системе «pay as you go».

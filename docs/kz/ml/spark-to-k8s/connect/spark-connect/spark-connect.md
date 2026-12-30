@@ -1,23 +1,34 @@
-# {heading(Spark Connect арқылы Spark кластеріне қосылу)[id=mlspark-connect-spark-connect]}
+# Spark Connect арқылы Spark кластеріне қосылу {params[number=1;position=prefix;anchor=mlspark-connect-spark-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Spark Connect Spark кластеріне қашықтан қосылып, онымен IDE арқылы жұмыс істеуге мүмкіндік береді.
 
-## {heading(Дайындық қадамдары)[id=mlspark-connect-spark-connect-prerequirements]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mlspark-connect-spark-connect-prerequirements]}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
-1. Егер әлі жасалмаған болса, Spark кластерін {linkto(../../instructions/create#mlspark-instructions-create)[text=жасаңыз]}. **Виртуалды машина түрін** таңдаңыз, онда кемінде 6 CPU және 12 ГБ RAM болуы керек.
+1. Егер әлі жасалмаған болса, Spark кластерін [жасаңыз](../../instructions/create#mlspark-instructions-create). **Виртуалды машина түрін** таңдаңыз, онда кемінде 6 CPU және 12 ГБ RAM болуы керек.
 
-    {note:info}
+    <info>
+
+    
 
     Сондай-ақ [Terraform арқылы кластер жасай аласыз](/kz/tools-for-using-services/terraform/how-to-guides/mlplatform/spark-k8s).
 
-    {/note}
+    
+
+    </info>
 
 1. Кейін пайдалану үшін кластердің домендік атауын сақтап қойыңыз.
-1. Қажетті деректер жиынын кластерге байланыстырылған {var(s3)} бакетіне орналастырыңыз:
+1. Қажетті деректер жиынын кластерге байланыстырылған VK Object Storage бакетіне орналастырыңыз:
 
     1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
     1. Кластерге байланыстырылған бакетті таңдаңыз. Оның атауы `<ИМЯ_КЛАСТЕРА>-<ДОМЕННОЕ_ИМЯ>-bucket` маскасына сәйкес келеді.
@@ -27,13 +38,18 @@ Spark Connect Spark кластеріне қашықтан қосылып, оны
 
     Кейін пайдалану үшін токенді сақтап қойыңыз.
 
-## {heading(1. PySpark орнатыңыз)[id=mlspark-connect-spark-connect-install-pyspark]}
+## 1. PySpark орнатыңыз {params[number=1.2;position=prefix;anchor=mlspark-connect-spark-connect-install-pyspark]}
 
 Spark Connect-пен жұмыс істеу үшін PySpark және пакеттің барлық тәуелділіктерін келесі тәсілдердің бірімен орнатыңыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Python</tab>
+<tab>Jupyter Notebook</tab>
+</tablist>
+<tabpanel>
 
-{tab(Python)}
+
 
 ```console
 pip3 install pyspark
@@ -44,9 +60,10 @@ pip3 install protobuf
 pip3 install grpcio-status
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Jupyter Notebook)}
+
 
 ```console
 %pip install pyspark
@@ -57,11 +74,10 @@ pip3 install grpcio-status
 %pip install grpcio-status
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(2. Кластерге қосылыңыз)[id=mlspark-connect-spark-connect-connect-cluster]}
+## 2. Кластерге қосылыңыз {params[number=1.3;position=prefix;anchor=mlspark-connect-spark-connect-connect-cluster]}
 
 Кластерге қосылып, бакетке жүктелген деректерді көрсету үшін келесі әрекеттерді орындаңыз:
 
@@ -86,24 +102,28 @@ pip3 install grpcio-status
 
     - `<ТОКЕН_ДОСТУПА>` — бұрын жасалған ML Platform кітапханасына қолжетімділік токені;
 
-    {note:err}
+    <err>
 
-    Қарапайымдылық үшін қолжетімділік токенінің мәні Python скриптінің мысалында көрсетілген. Production-ортада токендермен ашық түрде жұмыс істемеңіз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, secrets қоймаларын немесе басқа құралдарды пайдаланыңыз.  {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Токендер туралы толығырақ]}.
+    
 
-    {/note}
+    Қарапайымдылық үшін қолжетімділік токенінің мәні Python скриптінің мысалында көрсетілген. Production-ортада токендермен ашық түрде жұмыс істемеңіз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, secrets қоймаларын немесе басқа құралдарды пайдаланыңыз.  [Токендер туралы толығырақ](../../ml-platform-library/authz#mlspark-library-authz).
+
+    
+
+    </err>
 
     - `<ДОМЕННОЕ_ИМЯ_КЛАСТЕРА>` — кластердің DNS атауы, мысалы: `k8s-3d3b7fddd30040.ml.bizmrg.com`;
     - `<ИМЯ_ПРИЛОЖЕНИЯ>` — кластер интерфейсінде көрсетілетін қолданба атауы;
-    - `<ИМЯ_БАКЕТА>` — Spark кластерімен байланыстырылған {var(s3)} бакетінің атауы;
-    - `<ИМЯ_НАБОРА_ДАННЫХ>` — бұрын {var(s3)} бакетіне жүктелген деректер жиынының атауы.
+    - `<ИМЯ_БАКЕТА>` — Spark кластерімен байланыстырылған VK Object Storage бакетінің атауы;
+    - `<ИМЯ_НАБОРА_ДАННЫХ>` — бұрын VK Object Storage бакетіне жүктелген деректер жиынының атауы.
 
 1. Скриптті IDE-ңызда ашып, оның орындалуын іске қосыңыз.
 
-Нәтижесінде бұрын {var(s3)} бакетіне жүктелген жиын деректері көрсетіледі.
+Нәтижесінде бұрын VK Object Storage бакетіне жүктелген жиын деректері көрсетіледі.
 
 Managed Spark кластерімен қашықтан жұмыс істеудің басқа мысалдарын [сілтеме](assets/connect_demo.ipynb "download") бойынша жүктеп ала аласыз.
 
-## {heading(3. (Опционалды түрде) Датафрейм жасаңыз)[id=mlspark-connect-spark-connect-create-dataframe]}
+## 3. (Опционалды түрде) Датафрейм жасаңыз {params[number=1.4;position=prefix;anchor=mlspark-connect-spark-connect-create-dataframe]}
 
 1. Келесі мазмұндағы Python скриптін немесе Jupyter ноутбук файлын жасаңыз:
 
@@ -132,11 +152,15 @@ Managed Spark кластерімен қашықтан жұмыс істеуді�
 
     - `<ТОКЕН_ДОСТУПА>` — бұрын жасалған ML Platform кітапханасына қолжетімділік токені;
 
-    {note:err}
+    <err>
 
-    Қарапайымдылық үшін қолжетімділік токенінің мәні Python скриптінің мысалында көрсетілген. Production-ортада токендермен ашық түрде жұмыс істемеңіз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, secrets қоймаларын немесе басқа құралдарды пайдаланыңыз. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Токендер туралы толығырақ]}.
+    
 
-    {/note}
+    Қарапайымдылық үшін қолжетімділік токенінің мәні Python скриптінің мысалында көрсетілген. Production-ортада токендермен ашық түрде жұмыс істемеңіз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, secrets қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../../ml-platform-library/authz#mlspark-library-authz).
+
+    
+
+    </err>
 
     - `<ДОМЕННОЕ_ИМЯ_КЛАСТЕРА>` — кластердің DNS атауы, мысалы: `k8s-3d3b7fddd30040.ml.bizmrg.com`;
     - `<ИМЯ_ПРИЛОЖЕНИЯ>` — кластер интерфейсінде көрсетілетін қолданба атауы.
@@ -155,7 +179,7 @@ Managed Spark кластерімен қашықтан жұмыс істеуді�
 +---+---+-------+----------+-------------------+
 ```
 
-## {heading(4. (Опционалды түрде) jar-тәуелділіктерді жүктеңіз)[id=mlspark-connect-spark-connect-upload-jar]}
+## 4. (Опционалды түрде) jar-тәуелділіктерді жүктеңіз {params[number=1.5;position=prefix;anchor=mlspark-connect-spark-connect-upload-jar]}
 
 1. Келесі мазмұндағы Python скриптін немесе Jupyter ноутбук файлын жасаңыз:
 
@@ -175,11 +199,15 @@ Managed Spark кластерімен қашықтан жұмыс істеуді�
 
     - `<ТОКЕН_ДОСТУПА>` — бұрын жасалған ML Platform кітапханасына қолжетімділік токені;
 
-    {note:err}
+    <err>
 
-    Қарапайымдылық үшін қолжетімділік токенінің мәні Python скриптінің мысалында көрсетілген. Production-ортада токендермен ашық түрде жұмыс істемеңіз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, secrets қоймаларын немесе басқа құралдарды пайдаланыңыз. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Токендер туралы толығырақ]}.
+    
 
-    {/note}
+    Қарапайымдылық үшін қолжетімділік токенінің мәні Python скриптінің мысалында көрсетілген. Production-ортада токендермен ашық түрде жұмыс істемеңіз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, secrets қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../../ml-platform-library/authz#mlspark-library-authz).
+
+    
+
+    </err>
 
     - `<ДОМЕННОЕ_ИМЯ_КЛАСТЕРА>` — кластердің DNS атауы, мысалы: `k8s-3d3b7fddd30040.ml.bizmrg.com`;
     - `<ИМЯ_ПРИЛОЖЕНИЯ>` — кластер интерфейсінде көрсетілетін қолданба атауы;

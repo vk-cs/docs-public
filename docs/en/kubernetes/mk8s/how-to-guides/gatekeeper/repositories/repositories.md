@@ -7,7 +7,8 @@ To demostrate how Gatekeeper works several objects will be created:
 
 ## Before you begin
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
    Choose the cluster parameters at your own discretion.
 
@@ -31,7 +32,9 @@ To demostrate how Gatekeeper works several objects will be created:
 
    1. Create a constraint manifest constraint based on the template you created earlier:
 
-      {cut(constraint.yaml)}
+      <details>
+      <summary>constraint.yaml</summary>
+
 
       ```yaml
       apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -50,7 +53,8 @@ To demostrate how Gatekeeper works several objects will be created:
             - "docker.io/"
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Create a constraint based on the constraint manifest:
 
@@ -76,13 +80,20 @@ To demostrate how Gatekeeper works several objects will be created:
 
 1. Test the restriction by trying to create several pods:
 
-   {tabs}
-
-   {tab(Pod that satisfies the constraint)}
+   <tabs>
+   <tablist>
+   <tab>Pod that satisfies the constraint</tab>
+   <tab>Pod that does not satisfy the constraint</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Create a manifest for the pod:
 
-      {cut(example-allowed.yaml)}
+      <details>
+      <summary>example-allowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -95,7 +106,8 @@ To demostrate how Gatekeeper works several objects will be created:
             image: docker.io/jitesoft/nginx:latest
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Try to create a pod based on the manifest:
 
@@ -118,13 +130,18 @@ To demostrate how Gatekeeper works several objects will be created:
       allowed-pod   1/1     Running   ...        ...
       ```
 
-   {/tab}
-
-   {tab(Pod that does not satisfy the constraint)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Create a manifest for the pod:
 
-      {cut(example-disallowed.yaml)}
+      <details>
+      <summary>example-disallowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -137,7 +154,8 @@ To demostrate how Gatekeeper works several objects will be created:
             image: quay.io/jitesoft/nginx:latest
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Try to create a pod based on the manifest:
 
@@ -163,19 +181,26 @@ To demostrate how Gatekeeper works several objects will be created:
       Error from server (NotFound): pods "disallowed-pod" not found
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 ## Delete unused resources
 
-{include(/en/_includes/_remove-k8s-resources.md)} constraints, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test constraints, delete them:
 
 1. Delete the created `allowed-pod` pod, the constraint template, and the constraint itself:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete pod allowed-pod
@@ -184,9 +209,12 @@ To demostrate how Gatekeeper works several objects will be created:
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete pod allowed-pod; `
@@ -194,8 +222,10 @@ To demostrate how Gatekeeper works several objects will be created:
    kubectl delete constrainttemplate.templates.gatekeeper.sh/k8sallowedrepos
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

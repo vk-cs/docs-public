@@ -1,0 +1,8 @@
+{
+    "title": "Concepts",
+    "shortDescription": "How the certificate manager works and what its features are",
+    "metaDescription": "How the VK Cloud certificate manager helps you centrally store TLS certificates of certificate authorities: limitations, access rights, and certificate statuses.",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 1
+}

@@ -1,6 +1,6 @@
 Velero is a client-server utility for backing up and restoring Kubernetes cluster resources.
 
-## {heading(Installation)[id=k8s-velero-install]}
+## Installation {params[anchor=k8s-velero-install]}
 
 1. Make sure that:
 
@@ -30,9 +30,14 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
 
 1. Install the server part of Velero in the Kubernetes cluster. In the command, specify the name of the bucket created for Velero and the path to the `s3_creds` file with the account data:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    velero install \
@@ -47,9 +52,12 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    velero install `
@@ -63,9 +71,10 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
      region=ru-msk,s3ForcePathStyle="true",checksumAlgorithm="",s3Url=<DOMAIN>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Here `<DOMAIN>` is the VK Object Storage service domain corresponding to the account region:
 
@@ -80,9 +89,14 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
 
 1. Create a Kubernetes secret so that the server part of Velero can authorize in the VK Cloud:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl -n velero create secret generic openstack-cloud-credentials \
@@ -99,9 +113,12 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl -n velero create secret generic openstack-cloud-credentials `
@@ -117,9 +134,10 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
      -o yaml
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The output should contain similar information:
 
@@ -147,7 +165,9 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
 
    1. Create a file with the patch:
 
-      {cut(velero-patch.yaml)}
+      <details>
+      <summary>velero-patch.yaml</summary>
+
 
       ```yaml
       spec:
@@ -177,7 +197,8 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
                     memory: 256Mi
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Apply the patch to the Velero deployment:
 
@@ -193,7 +214,7 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
    velero snapshot-location create default --provider openstack --config region=ru-msk
    ```
 
-## {heading(Checking Velero operation)[id=k8s-velero-check]}
+## Checking Velero operation {params[anchor=k8s-velero-check]}
 
 1. Run the command to check the configured plugins:
 
@@ -236,7 +257,7 @@ Velero is a client-server utility for backing up and restoring Kubernetes cluste
    default   openstack
    ```
 
-## {heading(Deletion)[id=k8s-velero-delete]}
+## Deletion {params[anchor=k8s-velero-delete]}
 
 Run the command:
 

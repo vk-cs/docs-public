@@ -5,9 +5,16 @@ There are two ways to use scripts:
 - via the [cloud-init package](https://cloudinit.readthedocs.io/en/latest);
 - via the [Marketplace agent](/en/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/ib_image_agent).
 
-## {heading(Executing scripts via Cloud-init)[id=tf_script_userdata]}
+## Executing scripts via Cloud-init {params[anchor=tf_script_userdata]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 ### Advantages of this method
 
@@ -26,7 +33,7 @@ Cloud-init allows configuring the order in which scripts are executed and specif
 
 The [VK CS Infra (iVK CS) provider reference](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#user_script) provides an example of describing scripts in the `ivkcs_user_data` resource of a Terraform manifest.
 
-## {heading(Executing scripts via the Marketplace agent)[id=tf_script_agentexec]}
+## Executing scripts via the Marketplace agent {params[anchor=tf_script_agentexec]}
 
 ### Advantages of this method
 
@@ -62,8 +69,10 @@ The script execution results can be transmitted to the configuration management 
 
 The section [Terraform manifest](../tf-manifest) provides an example of a manifest using scripts in the `ivkcs_agent_exec` resource.
 
-{note:info}
+<info>
+
+
 
 Resources and data sources are described in the [VK CS Infra (iVK CS) provider reference](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs).
 
-{/note}
+</info>

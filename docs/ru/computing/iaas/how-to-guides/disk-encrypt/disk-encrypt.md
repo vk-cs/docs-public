@@ -1,18 +1,21 @@
-# {heading(Шифрование диска при помощи cryptsetup)[id=iaas-disk-encrypt]}
+# Шифрование диска при помощи cryptsetup {params[number=1;position=prefix;anchor=iaas-disk-encrypt]}
 
-{note:warn}
-{linkto(../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Сделайте резервную копию ВМ]} перед шифрованием диска.
-{/note}
+<warn>
+
+
+[Сделайте резервную копию ВМ](../../../../storage/backups/instructions/create-backup-copy#backup-copy-create) перед шифрованием диска.
+
+</warn>
 
 Настройте шифрование диска виртуальной машины с помощью [cryptsetup](https://manpages.ubuntu.com/manpages/trusty/man8/cryptsetup.8.html) для Linux.
 
-## {heading(Подготовительные шаги)[id=iaas-disk-encrypt-preparatory-steps]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=iaas-disk-encrypt-preparatory-steps]}
 
 Выполните подготовительные шаги, чтобы создать тестовую виртуальную машину Linux под управлением CentOS 7.9, а также дополнительный диск, который будет зашифрован.
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте ВМ Linux]} из образа CentOS 7.9.
-1. {linkto(../../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create)[text=Создайте]} и {linkto(../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk)[text=подключите]} диск к ВМ.
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь к ВМ]}.
+1. [Создайте ВМ Linux](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) из образа CentOS 7.9.
+1. [Создайте](../../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create) и [подключите](../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk) диск к ВМ.
+1. [Подключитесь к ВМ](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix).
 1. Выведите список дисков и найдите имя нужного диска (например, `/dev/vdb`):
 
    ```console
@@ -72,7 +75,7 @@
    lsblk
    ```
 
-## {heading(1. Установите cryptsetup)[id=iaas-disk-encrypt_install]}
+## 1. Установите cryptsetup {params[number=1.2;position=prefix;anchor=iaas-disk-encrypt_install]}
 
 Выполните команду для установки:
 
@@ -80,13 +83,16 @@
 sudo yum install -y cryptsetup cryptsetup-reencrypt
 ```
 
-## {heading(2. Зашифруйте диск)[id=iaas-disk-encrypt_it]}
+## 2. Зашифруйте диск {params[number=1.3;position=prefix;anchor=iaas-disk-encrypt_it]}
 
-{note:err}
-Перезапуск виртуальной машины до завершения {linkto(#iaas-disk-encrypt-param-edit)[text=настройки загрузчика]} приведет к утрате доступа к ВМ.
-{/note}
+<err>
 
-1. Сделайте диск {linkto(../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-changing-bootable-attribute)[text=незагрузочным]}.
+
+Перезапуск виртуальной машины до завершения [настройки загрузчика](#iaas-disk-encrypt-param-edit) приведет к утрате доступа к ВМ.
+
+</err>
+
+1. Сделайте диск [незагрузочным](../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-changing-bootable-attribute).
 1. Остановите все процессы, использующие диск:
 
    ```console
@@ -139,9 +145,13 @@ sudo yum install -y cryptsetup cryptsetup-reencrypt
    Verify passphrase:
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Запомните ключевую фразу. Без нее невозможно дешифровать диск и использовать ВМ.
-   {/note}
+   
+
+   </warn>
 
 1. Дождитесь завершения процесса шифрования:
 
@@ -199,13 +209,16 @@ sudo yum install -y cryptsetup cryptsetup-reencrypt
       exit
       ```
 
-## {heading(3. Измените параметры загрузчика)[id=iaas-disk-encrypt-param-edit]}
+## 3. Измените параметры загрузчика {params[number=1.4;position=prefix;anchor=iaas-disk-encrypt-param-edit]}
 
-{note:err}
+<err>
+
+
 Перезапуск виртуальной машины до завершения настройки загрузчика приведет к утрате доступа к ВМ.
-{/note}
 
-Настройте загрузчик, чтобы ключевая фраза для расшифровки диска запрашивалась при загрузке системы. Для ввода ключевой фразы используйте {linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=VNC-консоль]} виртуальной машины.
+</err>
+
+Настройте загрузчик, чтобы ключевая фраза для расшифровки диска запрашивалась при загрузке системы. Для ввода ключевой фразы используйте [VNC-консоль](../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc) виртуальной машины.
 
 1. Измените настройки загрузчика `grub`. Удалите настройку `console=ttyS0,115200` в параметрах загрузчика:
 
@@ -227,9 +240,9 @@ sudo yum install -y cryptsetup cryptsetup-reencrypt
 
 1. Перезагрузите ВМ.
 
-## {heading(4. Получите доступ к ВМ)[id=iaas-disk-encrypt-access]}
+## 4. Получите доступ к ВМ {params[number=1.5;position=prefix;anchor=iaas-disk-encrypt-access]}
 
-1. Перейдите в {linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=VNC-консоль]} виртуальной машины. В выводе консоли при загрузке операционной системы появится приглашение ввести ключевую фразу:
+1. Перейдите в [VNC-консоль](../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc) виртуальной машины. В выводе консоли при загрузке операционной системы появится приглашение ввести ключевую фразу:
 
    ```console
    Please enter passphrase for disk vdb_crypt on /volumes/disk1:

@@ -1,10 +1,21 @@
-# {heading(Дискіні жобалар арасында жылжыту)[id=iaas-volumes-transfer]}
+# Дискіні жобалар арасында жылжыту {params[number=1;position=prefix;anchor=iaas-volumes-transfer]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{tabs}
 
-{tab(OpenStack CLI)}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобаға [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Дискіні жылжыту қажет жобада авторизациядан өтіңіз.
@@ -57,6 +68,5 @@
   openstack volume transfer request delete <ID_ЗАПРОСА>
   ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

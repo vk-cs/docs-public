@@ -1,6 +1,13 @@
-# {heading(ВМ құру)[id=terraform-iaas-create]}
+# ВМ құру {params[number=1;position=prefix;anchor=terraform-iaas-create]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Terraform көмегімен виртуалды машиналарды құруға болады. Мысал ретінде сыртқы желіден қолжетімді ВМ құрылады. ВМ-ге кіру үшін жобада бұрыннан бар SSH-кілттер жұбы қолданылады.
 
@@ -8,17 +15,17 @@ Terraform көмегімен виртуалды машиналарды құру�
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Дайындық қадамдары)[id=terraform-iaas-create-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=terraform-iaas-create-prepare]}
 
-1. {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірде]} ВМ құруға жеткілікті ресурс бар-жоғын тексеріңіз. Әртүрлі өңірлер үшін әртүрлі квоталар бапталуы мүмкін.
+1. [Квоталарды](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) тексеріңіз. Таңдалған [өңірде](../../../../account/concepts/regions#tools-account-concepts-regions) ВМ құруға жеткілікті ресурс бар-жоғын тексеріңіз. Әртүрлі өңірлер үшін әртүрлі квоталар бапталуы мүмкін.
 
-   Қажет болса, квоталарды {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болса, квоталарды [арттырыңыз](../../../../account/instructions/project-settings/quotas#project-increase-quota).
 
-1. Әлі жасалмаса, {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және провайдерді баптаңыз]}.
+1. Әлі жасалмаса, [Terraform орнатыңыз және провайдерді баптаңыз](../../../quick-start#terraform-quick-start).
 
    Провайдер баптауларын Terraform конфигурация файлы `provider.tf` ішіне орналастырыңыз.
 
-1. OpenStack клиенті {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=орнатылғанын]} тексеріңіз және жобада {linkto(../../../../cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+1. OpenStack клиенті [орнатылғанын](../../../../cli/openstack-cli#tools-cli-openstack) тексеріңіз және жобада [аутентификациядан өтіңіз](../../../../cli/openstack-cli#openstack-authorize).
 1. Айнымалылары бар Terraform конфигурация файлын `variables.tf` жасаңыз:
 
    ```hcl
@@ -46,24 +53,33 @@ Terraform көмегімен виртуалды машиналарды құру�
 
    Қажет болса, айнымалылардың мәндерін олардың рұқсат етілген мәндерін нақтылап түзетіңіз:
 
-   {tabs}
-
-   {tab(compute_flavor)}
+   <tabs>
+   <tablist>
+   <tab>compute_flavor</tab>
+   <tab>key_pair_name</tab>
+   <tab>availability_zone_name</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    OpenStack CLI көмегімен:
 
    ```console
    openstack flavor list
    ```
-   {/tab}
-
-   {tab(key_pair_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Мына тәсілдердің бірін пайдаланыңыз:
 
     - Жеке кабинет арқылы:
 
-      1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+      1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
       1. Беттің жоғарғы жағындағы пайдаланушы атын басыңыз.
       1. Ашылмалы тізімнен **Кілттер жұптарын** таңдаңыз.
 
@@ -81,19 +97,23 @@ Terraform көмегімен виртуалды машиналарды құру�
 
       1. Тізімнен қажетті кілттер жұбының атауын көшіріңіз.
 
-   {/tab}
-
-   {tab(availability_zone_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    [Қолжетімділік аймақтары](../../../../../start/concepts/architecture#architecture-az) туралы мақалада.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## 1. Базалық желілік инфрақұрылымның сипаттамасы бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-iaas-create-net-file]}
 
-## {heading({counter(tf-vm)}. Базалық желілік инфрақұрылымның сипаттамасы бар файлды жасаңыз)[id=terraform-iaas-create-net-file]}
-
-1. {linkto(../../vnet/network#terraform-network)[text=Файлды жасаңыз]} `network.tf`.
+1. [Файлды жасаңыз](../../vnet/network#terraform-network) `network.tf`.
 
    Файлда ВМ жұмыс істейтін виртуалды желінің ресурстары сипатталған.
 
@@ -104,21 +124,26 @@ Terraform көмегімен виртуалды машиналарды құру�
    - `vkcs_networking_router`,
    - `vkcs_networking_router_interface`.
 
-## {heading({counter(tf-vm)}. (Қалауыңыз бойынша) Қауіпсіздік топтарын жасаңыз)[id=terraform-iaas-create-secgroup-file]}
+## 2. (Қалауыңыз бойынша) Қауіпсіздік топтарын жасаңыз {params[number=1.3;position=prefix;anchor=terraform-iaas-create-secgroup-file]}
 
-ВМ-ге SSH арқылы қосылу үшін оған {linkto(../../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups)[text=алдын ала бапталған қауіпсіздік тобын]} `ssh` тағайындаңыз. Бұл топ жобада болады, егер бұрын SSH арқылы қолжетімді Linux ОС бар ВМ құрылған болса.
+ВМ-ге SSH арқылы қосылу үшін оған [алдын ала бапталған қауіпсіздік тобын](../../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups) `ssh` тағайындаңыз. Бұл топ жобада болады, егер бұрын SSH арқылы қолжетімді Linux ОС бар ВМ құрылған болса.
 
-Егер жобада `ssh` қауіпсіздік тобы болмаса, оны конфигурациялық файлда сипаттаңыз: {linkto(../../vnet/secgroups#terraform-secgroups)[text=файлды жасаңыз]} `secgroup.tf` және оған трафик өту ережелері бар `ssh` қауіпсіздік тобының сипаттамасын қосыңыз.
+Егер жобада `ssh` қауіпсіздік тобы болмаса, оны конфигурациялық файлда сипаттаңыз: [файлды жасаңыз](../../vnet/secgroups#terraform-secgroups) `secgroup.tf` және оған трафик өту ережелері бар `ssh` қауіпсіздік тобының сипаттамасын қосыңыз.
 
-## {heading({counter(tf-vm)}. ВМ сипаттамасы бар файлды жасаңыз)[id=terraform-iaas-create-vm-file]}
+## 3. ВМ сипаттамасы бар файлды жасаңыз {params[number=1.4;position=prefix;anchor=terraform-iaas-create-vm-file]}
 
 `main.tf` файлын жасаңыз.
 
 Қажетті конфигурация нұсқасына байланысты (қосымша баптауларсыз ВМ немесе қосымша дискі бар ВМ), файлға төмендегі қойындылардың бірінің мазмұнын орналастырыңыз.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Қосымша баптауларсыз ВМ</tab>
+<tab>Қосымша дискі бар ВМ</tab>
+</tablist>
+<tabpanel>
 
-{tab(Қосымша баптауларсыз ВМ)}
+
 
 Файлда сипатталған:
 
@@ -191,9 +216,11 @@ output "instance_fip" {
   value = vkcs_networking_floatingip.fip.address
 }
 ```
-{/tab}
 
-{tab(Қосымша дискі бар ВМ)}
+</tabpanel>
+<tabpanel>
+
+
 
 Файлда сипатталған:
 
@@ -282,17 +309,17 @@ output "instance_fip" {
   value = vkcs_networking_floatingip.fip.address
 }
 ```
-{/tab}
 
-{/tabs}
+</tabpanel>
+</tabs>
 
 Параметрлердің сипаттамасы [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources) келтірілген.
 
-## {heading({counter(tf-vm)}. (Қалауыңыз бойынша) Конфигурациялық дискті қосыңыз)[id=terraform-iaas-create-config-drive]}
+## 4. (Қалауыңыз бойынша) Конфигурациялық дискті қосыңыз {params[number=1.5;position=prefix;anchor=terraform-iaas-create-config-drive]}
 
 Желілік параметрлерді баптау, сонымен қатар метадеректер мен пайдаланушы скрипттерін ВМ-ге жеткізу үшін конфигурациялық дискті пайдалану қажет болса, `config_drive` опциясын қосыңыз.
 
-Бұл DHCP-сервері жоқ желілерде ВМ жұмысын баптауға немесе виртуалды машинаның {linkto(../../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net)[text=сыртқы желіге]} қосылған жағдайында баптауға мүмкіндік береді.
+Бұл DHCP-сервері жоқ желілерде ВМ жұмысын баптауға немесе виртуалды машинаның [сыртқы желіге](../../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net) қосылған жағдайында баптауға мүмкіндік береді.
 
 `main.tf` файлында `vkcs_compute_instance` ресурсының сипаттамасына `config_drive = true` параметрін қосыңыз. Мысал:
 
@@ -326,13 +353,16 @@ resource "vkcs_compute_instance" "compute" {
 }
 ```
 
-## {heading({counter(tf-vm)}. (Қалауыңыз бойынша) ВМ-де мониторингті баптаңыз)[id=terraform-iaas-create-monitoring]}
+## 5. (Қалауыңыз бойынша) ВМ-де мониторингті баптаңыз {params[number=1.6;position=prefix;anchor=terraform-iaas-create-monitoring]}
 
 Бұл ВМ құрылған кезде оның метрикаларын Cloud Monitoring сервисіне жеткізуді автоматты түрде қосуға мүмкіндік береді.
 
-{note:info}
+<info>
+
+
 Мониторингті сыртқы желіден қолжетімсіз ВМ үшін қосу мүмкін емес.
-{/note}
+
+</info>
 
 1. `provider.tf` файлында провайдердің 0.9.0 немесе одан жоғары нұсқасын көрсетіңіз. Мысал:
 
@@ -393,7 +423,7 @@ resource "vkcs_compute_instance" "compute" {
 
 Cloud Monitoring сервисіне қосылу параметрлерінің сипаттамасы [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/compute_instance.md) келтірілген.
 
-## {heading({counter(tf-vm)}. Terraform көмегімен ресурстарды жасаңыз)[id=terraform-iaas-create-resource]}
+## 6. Terraform көмегімен ресурстарды жасаңыз {params[number=1.7;position=prefix;anchor=terraform-iaas-create-resource]}
 
 1. Terraform конфигурациясының барлық файлдарын бір каталогқа орналастырыңыз:
 
@@ -423,9 +453,9 @@ Cloud Monitoring сервисіне қосылу параметрлерінің 
 
 Ресурстарды құру аяқталғаннан кейін Terraform шығысында `instance_fip` ВМ-ге тағайындалған Floating IP-адрес көрсетіледі.
 
-## {heading({counter(tf-vm)}. Мысалдың жұмыс істеуін тексеріңіз)[id=terraform-iaas-create-check]}
+## 7. Мысалдың жұмыс істеуін тексеріңіз {params[number=1.8;position=prefix;anchor=terraform-iaas-create-check]}
 
-`compute-instance` виртуалды машинасына {linkto(../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=SSH арқылы қосылыңыз]}.
+`compute-instance` виртуалды машинасына [SSH арқылы қосылыңыз](../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix).
 
 Қосылу үшін пайдаланыңыз:
 
@@ -450,7 +480,7 @@ Swap usage: 0%
 ...
 ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=terraform-iaas-create-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.9;position=prefix;anchor=terraform-iaas-create-delete]}
 
 Осы сценарийде жасалған кейбір нысандар ресурстарды тұтынады. Олар сізге қажет болмаса, жойыңыз:
 

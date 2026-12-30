@@ -1,8 +1,8 @@
-# {heading(Развертывание ML-моделей с помощью MLflow Client)[id=mlflowdeploy-htg-manage-ml]}
+# Развертывание ML-моделей с помощью MLflow Client {params[number=1;position=prefix;anchor=mlflowdeploy-htg-manage-ml]}
 
-Управляйте инстансами MLflow Deploy с помощью MLflow Deployment Client — предустановленной python-библиотеки в JupyterHub от {var(cloud)}.
+Управляйте инстансами MLflow Deploy с помощью MLflow Deployment Client — предустановленной python-библиотеки в JupyterHub от VK Cloud.
 
-## {heading(Перед началом работы)[id=mlflowdeploy-htg-manage-ml-before-work]}
+## Перед началом работы {params[number=1.1;position=prefix;anchor=mlflowdeploy-htg-manage-ml-before-work]}
 
 1. [Создайте](../../../jupyterhub/instructions/create) инстанс JupyterHub.
 2. [Создайте](../../../mlflow/instructions/create) инстанс MLflow.
@@ -10,25 +10,27 @@
    1. Перейдите в раздел **Облачные вычисления → Виртуальные машины**.
    1. В подразделе **Инстансы ML Platform** нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного инстанса JupyterHub и выберите пункт **Перезагрузить**.
 
-{note:info}
+<info>
+
+
 
 Инстансы JupyterHub, MLflow и MLflow Deploy должны быть созданы в одной сети.
 
-{/note}
+</info>
 
-## {heading(Подготовка ML-модели)[id=mlflowdeploy-htg-manage-ml-prepare-mlmodel]}
+## Подготовка ML-модели {params[number=1.2;position=prefix;anchor=mlflowdeploy-htg-manage-ml-prepare-mlmodel]}
 
 1. [Подключитесь](../../../jupyterhub/instructions/connect) к инстансу JupyterHub.
 2. Перейдите в директорию **tutorials**.
 
-   В состав JupyterHub от {var(cloud)} включены обучающие Jupyter-ноутбуки: `mlflow_demo.ipynb` и `mlflow_deploy_demo.ipynb`.
+   В состав JupyterHub от VK Cloud включены обучающие Jupyter-ноутбуки: `mlflow_demo.ipynb` и `mlflow_deploy_demo.ipynb`.
 
 3. Подготовьте тестовую ML-модель:
    1. Нажмите два раза на `mlflow_demo.ipynb`.
    2. В открывшемся окне нажмите на клетку с примером кода и выберите в меню **Run → Run Selected Cells**.
    3. Повторите операцию для всех клеток с кодом.
 
-## {heading(Управление инстансом)[id=mlflowdeploy-htg-manage-ml-instance-manage]}
+## Управление инстансом {params[number=1.3;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage]}
 
 Чтобы пройти весь сценарий обучающего Jupyter-ноутбука:
 
@@ -38,7 +40,7 @@
 
 Разберем подробнее проводимые операции с развертыванием сервера и docker-контейнера.
 
-### {heading(Создание MlflowClient)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-client]}
+### Создание MlflowClient {params[number=1.3.1;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-client]}
 
 Создайте MlflowClient из Tracking модуля MLflow для получения URI ML-модели. URI понадобится далее для развертывания ML-модели. В примере приведено обращение к ML-модели по URI.
 
@@ -62,9 +64,9 @@ from mlflow.deployments import get_deploy_client
 client = get_deploy_client('vk-cloud-mlplatform')
 ```
 
-### {heading(Создание endpoint)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-endpoint]}
+### Создание endpoint {params[number=1.3.2;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-endpoint]}
 
-`endpoint` в терминологии {var(cloud)} MLflow Deploy — это ВМ, сконфигурированная как сервер развертывания.
+`endpoint` в терминологии VK Cloud MLflow Deploy — это ВМ, сконфигурированная как сервер развертывания.
 
 ```python
 deploy_server_name = "deploy_server_one"
@@ -81,7 +83,7 @@ client.create_endpoint(name=deploy_server_name)
 - `mid — advanced 8-8` (8 ядер, 8 гигабайт RAM);
 - `high — advanced 16-16` (16 ядер, 16 гигабайт RAM).
 
-### {heading(Получение списка и статуса серверов)[id=mlflowdeploy-htg-manage-ml-instance-manage-get-server-info]}
+### Получение списка и статуса серверов {params[number=1.3.3;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-get-server-info]}
 
 Сервер развертывания готов для работы после смены статуса `CREATING` на `RUNNING`. Обычно подготовка сервера развертывания занимает около пяти-десяти минут.
 
@@ -95,9 +97,9 @@ client.list_endpoints()
 client.get_endpoint(deploy_server_name)
 ```
 
-### {heading(Создание deployment)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-deployment]}
+### Создание deployment {params[number=1.3.4;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-deployment]}
 
-`deployment` в терминологии {var(cloud)} MLflow Deploy — это запущенный docker-контейнер с ML-моделью на сервере развертывания.
+`deployment` в терминологии VK Cloud MLflow Deploy — это запущенный docker-контейнер с ML-моделью на сервере развертывания.
 
 ```python
 deployment_name="test_deployment"
@@ -106,7 +108,7 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
 
 `port_out` можно не указывать, будет выбран первый свободный в диапазоне от `62000` до `65000`. Запуск ML-модели обычно занимает менее минуты.
 
-### {heading(Получение списка и статуса deployment)[id=mlflowdeploy-htg-manage-ml-instance-manage-get-deployment-info]}
+### Получение списка и статуса deployment {params[number=1.3.5;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-get-deployment-info]}
 
 1. Выведите список запущенных ML-моделей на сервере развертывания:
 
@@ -127,15 +129,19 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
    client.predict(deploy_server_name, deployment_name, data)
    ```
 
-### {heading(Создание deployment, доступного по публичному DNS)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-dnsdeployment]}
+### Создание deployment, доступного по публичному DNS {params[number=1.3.6;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-dnsdeployment]}
 
 1. Задайте имя пользователя и пароль.
 
-   {note:info}
+   <info>
 
-   Рекомендуется задавать реквизиты, отличные от учетных данных личного кабинета {var(cloud)} или параметров авторизации на инстансе JupyterHub.
+   
 
-   {/note}
+   Рекомендуется задавать реквизиты, отличные от учетных данных личного кабинета VK Cloud или параметров авторизации на инстансе JupyterHub.
+
+   
+
+   </info>
 
    ```console
    auth_value = "user:PasswordDA@dvv//!123$"
@@ -171,7 +177,7 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
    client.predict(deploy_server_name, auth_deployment_name, data)
    ```
 
-### {heading(Удаление deployment)[id=mlflowdeploy-htg-manage-ml-instance-manage-delete-deployment]}
+### Удаление deployment {params[number=1.3.7;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-delete-deployment]}
 
 Удалите deployment с сервера развертывания, обращаясь по имени сервера и deployment:
 
@@ -179,13 +185,13 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
 client.delete_deployment(deploy_server_name, deployment_name)
 ```
 
-### {heading(Удаление deployment)[id=mlflowdeploy-htg-manage-ml-instance-manage-delete_deploy_server]}
+### Удаление deployment {params[number=1.3.8;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-delete_deploy_server]}
 
 ```python
 client.delete_endpoint(deploy_server_name)
 ```
 
-### {heading(Краткий список методов)[id=mlflowdeploy-htg-manage-ml-instance-manage-methods]}
+### Краткий список методов {params[number=1.3.9;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-methods]}
 
 ```python
 from mlflow.deployments import get_deploy_client

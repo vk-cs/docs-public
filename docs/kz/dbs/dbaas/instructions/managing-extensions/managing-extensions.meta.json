@@ -1,19 +1,8 @@
 {
-  "title": "Кеңейтімдерді басқару",
-  "shortDescription": "ДҚ инстанстарының кеңейтімдерін орнату және басқару",
-  "metaDescription": "VK Cloud дерекқорлары: ДҚ инстанстарының кеңейтімдерін қалай басқаруға болады.",
-  "sectionTitle": "Кеңейтімдерді басқару",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "5acc77fd-5e49-4184-a3a4-05bc99b5fbf6"
+    "title": "Кеңейтімдерді басқару",
+    "shortDescription": "ДҚ инстанстарының кеңейтімдерін орнату және басқару",
+    "metaDescription": "VK Cloud дерекқорлары: ДҚ инстанстарының кеңейтімдерін қалай басқаруға болады.",
+    "sectionTitle": "Кеңейтімдерді басқару",
+    "icon": "",
+    "weight": 4
 }

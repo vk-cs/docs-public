@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 Marketplace — клиенттерге әртүрлі үшінші тарап сервистеріне қолжетімділік беретін VK Cloud ішкі жүйесі:
 
 - вендор ұсынатын;
@@ -7,13 +14,15 @@ Marketplace — клиенттерге әртүрлі үшінші тарап с
 
 Инфрақұрылым мен БҚ-ны өрістету немесе тенантты (аккаунтты) жасау жөніндегі барлық егжей-тегжейлер VK Cloud жағында қалады. Пайдаланушы сервисінің дайындалған данасын (сервис инстансын) алады, оны қажет болған жағдайда өз қажеттіліктеріне қарай қосымша баптай алады. Өрістетілген барлық сервис инстанстары VK Cloud жобасы аясында [тарификацияланады](../../tariffication) және [басқарылады](../../instructions/pr-instance-manage). Қолданбалар дүкені сервистерді жылдамырақ іске қосуға көмектеседі және оларды қолдауды жеңілдетеді.
 
-{note:warn}
+<warn>
+
+
 
 Қолданбалар дүкеніндегі сервистерді пайдалана отырып, сіз [пайдаланушы келісімімен](/kz/start/legal/digital-cloud/marketplace) келісесіз.
 
-{/note}
+</warn>
 
-## {heading(Сервис түрлері)[id=marketplace-about-types]}
+## Сервис түрлері {params[anchor=marketplace-about-types]}
 
 VK Cloud сервистердің екі түрін қолдайды:
 
@@ -22,64 +31,86 @@ VK Cloud сервистердің екі түрін қолдайды:
 
 Әр сервис түрі VK Cloud-та әртүрлі жолмен инициализацияланады:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>SaaS</tab>
+<tab>Image-based</tab>
+</tablist>
+<tabpanel>
 
-{tab(SaaS)}
+
 
 1. Пайдаланушы сервисті жобаға [қосады](../../instructions/pr-instance-add).
 1. VK Cloud жеткізушіге оның өнімінде аккаунт-тенант жасауға сұрау жібереді.
 1. Жеткізуші жаңа аккаунтты тіркейді, реквизиттерді VK Cloud-қа жібереді.
 1. VK Cloud [басқару](../../instructions/pr-instance-manage) үшін сервис инстансын жасайды және қолжетімділік реквизиттерін пайдаланушыға жібереді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Image-based)}
+
 
 1. Пайдаланушы сервисті жобаға [қосады](../../instructions/pr-instance-add).
 1. VK Cloud пайдаланушы жобасында қажетті инфрақұрылымды жасайды.
 1. VK Cloud құрылған инфрақұрылымға сервисті орнатады.
 1. VK Cloud [басқару](../../instructions/pr-instance-manage) үшін сервис инстансын жасайды және қолжетімділік реквизиттерін пайдаланушыға жібереді.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 SaaS және image-based сервистері үшін негізгі айырмашылықтар:
 
-[cols="2,1,1", options="header"]
-|===
-| Ерекшелік / Түрі
-| SaaS
-| Image-based
-
-| Инфрақұрылымның орналасуы
-| Жеткізуші компания жағындағы жеке аккаунт (тенант)
-| VK Cloud-тағы жоба
-
-| Өрістетілген инфрақұрылымды VK Cloud ЖК арқылы басқару
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/check.svg "inline")
-
-| Сервис инстансының мониторингі
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/check.svg "inline")
-
-| VK Cloud сервистерімен интеграция
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/check.svg "inline")
-
-| [Тарификация](../../tariffication)
-| Өнімді пайдалану
-| Өнімді пайдалану + жобада өрістетілген инфрақұрылым
-
-| Тарифтік жоспарды өзгерту
-| ![](/kz/assets/check.svg "inline")
-| ![](/kz/assets/check.svg "inline")
-
-| Тарифтік жоспар опцияларын баптау
-| ![](/kz/assets/check.svg "inline")
-| ![](/kz/assets/check.svg "inline")
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Ерекшелік / Түрі</th>
+<th class="tableblock halign-left valign-top"> SaaS</th>
+<th class="tableblock halign-left valign-top"> Image-based</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Инфрақұрылымның орналасуы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Жеткізуші компания жағындағы жеке аккаунт (тенант)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VK Cloud-тағы жоба</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Өрістетілген инфрақұрылымды VK Cloud ЖК арқылы басқару</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Сервис инстансының мониторингі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VK Cloud сервистерімен интеграция</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> [Тарификация](../../tariffication)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Өнімді пайдалану</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Өнімді пайдалану + жобада өрістетілген инфрақұрылым</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тарифтік жоспарды өзгерту</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тарифтік жоспар опцияларын баптау</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
 ## Жеткізушілерге арналған ақпарат
 

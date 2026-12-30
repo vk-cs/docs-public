@@ -1,28 +1,38 @@
-# {heading({var(s3)} жүйесіне интернетсіз қосылу)[id=vnet-s3-service-net]}
+# VK Object Storage жүйесіне интернетсіз қосылу {params[number=1;position=prefix;anchor=vnet-s3-service-net]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../../../../networks/vnet/concepts/net-types#vnet-net-types-service-net)[text=Сервистік желі]} интернетке қолжетімділіксіз VK Object Storage объектілік қоймасымен жұмыс істеуге мүмкіндік береді. Сіз объектілік қоймаға приватты бұлттық желіде орналасқан немесе {var(cloud)} жүйесіне {linkto(../../../../networks/directconnect/connect#directconnect-connect)[text=Direct Connect]} арқылы қосылған серверлерді қоса аласыз.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Сервистік желі](../../../../networks/vnet/concepts/net-types#vnet-net-types-service-net) интернетке қолжетімділіксіз VK Object Storage объектілік қоймасымен жұмыс істеуге мүмкіндік береді. Сіз объектілік қоймаға приватты бұлттық желіде орналасқан немесе VK Cloud жүйесіне [Direct Connect](../../../../networks/directconnect/connect#directconnect-connect) арқылы қосылған серверлерді қоса аласыз.
 
 Мақалада ВМ-ден VK Object Storage жүйесіне қол жеткізу үшін сервистік желіні баптау мысалы көрсетілген.
 
 Баптауды жеңілдету үшін ВМ SSH арқылы қолжетімді болу үшін жария желіге қосылады. Сервистік желіге қосылуды SSH арқылы қолжетімділіксіз де баптауға болады. Бұл жағдайда барлық баптаулар VNC-консоль арқылы орындалады.
 
-{note:info}
-Егер сіз сервистік желіге қосылуды Direct Connect арқылы баптасаңыз, ВМ-ге SSH арқылы қолжетімділік жария желісіз де қолжетімді болады.
-{/note}
+<info>
 
-## {heading(Дайындық қадамдары)[id=vnet-s3-service-net-prep]}
+
+Егер сіз сервистік желіге қосылуды Direct Connect арқылы баптасаңыз, ВМ-ге SSH арқылы қолжетімділік жария желісіз де қолжетімді болады.
+
+</info>
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=vnet-s3-service-net-prep]}
 
 1. Сервистік желіні жобаңызға қосу үшін [техникалық қолдау қызметіне](/kz/contacts) хабарласыңыз.
 
    Желінің атауы мен IP-мекенжайын жазып алыңыз. Бұл мысалда — `s3-ephn` және `198.18.0.0/20`.
 
-1. {linkto(../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Бакет құрыңыз]} VK Object Storage сервисінде, егер бұл әлі жасалмаған болса.
-1. {linkto(../../../../storage/s3/instructions/access-management/access-keys#s3-instructions-access-keys)[text=Аккаунт құрыңыз]} VK Object Storage сервисінде, егер бұл әлі жасалмаған болса. Кілт идентификаторы мен құпия кілтті сақтап қойыңыз.
+1. [Бакет құрыңыз](../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket) VK Object Storage сервисінде, егер бұл әлі жасалмаған болса.
+1. [Аккаунт құрыңыз](../../../../storage/s3/instructions/access-management/access-keys#s3-instructions-access-keys) VK Object Storage сервисінде, егер бұл әлі жасалмаған болса. Кілт идентификаторы мен құпия кілтті сақтап қойыңыз.
 1. VK Object Storage жүйесіне қолжетімділікті қосу қажет ВМ-ді дайындаңыз:
 
-    1. {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=ВМ құрыңыз]} келесі параметрлермен:
+    1. [ВМ құрыңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) келесі параметрлермен:
 
         - **Операциялық жүйе**: бұл мысалда Ubuntu ОЖ пайдаланылады. Сіз басқа ОЖ пайдалана аласыз, бірақ ондағы желіні баптау өзгеше болады.
         - **Желі**: интернетке қолжетімді кез келген желі.
@@ -30,9 +40,9 @@
         - **Сыртқы IP тағайындау**: опцияны қосыңыз.
         - **Резервтік көшіруді пайдалану**: қаражатты үнемдеу үшін опцияны өшіріңіз.
         - Қалған баптауларды өз қалауыңыз бойынша таңдаңыз.
-    1. {linkto(../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect)[text=Сервистік желіні]} ВМ-ге қосыңыз. Жобаңызға қосылған сервистік желіні таңдаңыз. Бұл мысалда — `s3-ephn`. Қалған параметрлерді әдепкі мәндерде қалдырыңыз.
+    1. [Сервистік желіні](../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect) ВМ-ге қосыңыз. Жобаңызға қосылған сервистік желіні таңдаңыз. Бұл мысалда — `s3-ephn`. Қалған параметрлерді әдепкі мәндерде қалдырыңыз.
     1. **Желілер** қойындысында сервистік желінің ВМ-ге қосылуындағы IP-мекенжайы мен MAC-мекенжайын қараңыз. Оларды жазып алыңыз. Бұл мысалда — `198.18.14.1` және `fa:16:3e:d8:86:43`.
-    1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=ВМ-ге қосылыңыз]} SSH арқылы.
+    1. [ВМ-ге қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) SSH арқылы.
     1. Пакеттерді өзекті нұсқаға дейін жаңартып, командалар көмегімен ВМ-ді қайта жүктеңіз:
 
         ```console
@@ -41,9 +51,9 @@
         ```
 
     1. (Опционалды) Желілік баптаулармен жұмыс істеу үшін [Netplan](https://www.altlinux.org/Netplan) утилитасын орнатыңыз. Ubuntu 18 және одан жоғары ОЖ бар виртуалды машиналарда бұл утилита әдепкі бойынша орнатылған.
-    1. {linkto(../../../../storage/s3/connect/s3-cli#s3-connect-cli)[text=AWS CLI баптаңыз]} VK Object Storage жүйесімен жұмыс істеу үшін.
+    1. [AWS CLI баптаңыз](../../../../storage/s3/connect/s3-cli#s3-connect-cli) VK Object Storage жүйесімен жұмыс істеу үшін.
 
-## {heading(1. Сервистік желіге қосылуды баптаңыз)[id=vnet-s3-service-net-service-network-connection]}
+## 1. Сервистік желіге қосылуды баптаңыз {params[number=1.2;position=prefix;anchor=vnet-s3-service-net-service-network-connection]}
 
 Сервистік желіні ВМ-ге қосқаннан кейін онда жаңа желілік интерфейс пайда болады. Сервистік желіде DHCP жоқ, сондықтан интерфейсті қолмен баптау керек.
 
@@ -129,16 +139,16 @@
     Connected to hb.ru-msk.vkcloud-storage.ru (198.18.0.1) port 80 (#0)
     ```
 
-## {heading(2. (Опционалды) Жария желіні өшіріңіз)[id=vnet-s3-service-net-disconnect-public-network]}
+## 2. (Опционалды) Жария желіні өшіріңіз {params[number=1.3;position=prefix;anchor=vnet-s3-service-net-disconnect-public-network]}
 
-Егер сізге ВМ-ге SSH арқылы қолжетімділік енді қажет болмаса, ВМ-ді құру кезінде қосылған интернетке қолжетімді желіні {linkto(../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-delete)[text=өшіріңіз]}.
+Егер сізге ВМ-ге SSH арқылы қолжетімділік енді қажет болмаса, ВМ-ді құру кезінде қосылған интернетке қолжетімді желіні [өшіріңіз](../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-delete).
 
-## {heading(3. {var(s3)} сервисіне қосылысты тексеріңіз)[id=vnet-s3-service-net-check]}
+## 3. VK Object Storage сервисіне қосылысты тексеріңіз {params[number=1.4;position=prefix;anchor=vnet-s3-service-net-check]}
 
 1. ВМ-ге қосылыңыз:
 
-   - {linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console)[text=VNC-консоль арқылы]}, егер публичті желі өшірілген болса.
-   - {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=SSH арқылы]}, егер публичті желі өшірілмеген болса.
+   - [VNC-консоль арқылы](../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console), егер публичті желі өшірілген болса.
+   - [SSH арқылы](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix), егер публичті желі өшірілмеген болса.
 
 1. Команданы орындаңыз:
 
@@ -146,16 +156,16 @@
    aws s3 ls --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-   Мұнда `--endpoint-url` — {var(s3)} сервисінің домені, аккаунтыңыздың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс. Мүмкін мәндер:
+   Мұнда `--endpoint-url` — VK Object Storage сервисінің домені, аккаунтыңыздың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс. Мүмкін мәндер:
 
    - `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
    - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
 
-   Жауапта {var(s3)} бакеттерінің тізімі қайтарылуы тиіс.
+   Жауапта VK Object Storage бакеттерінің тізімі қайтарылуы тиіс.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=vnet-s3-service-net-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=vnet-s3-service-net-delete]}
 
 Егер құрылған ресурстар сізге енді қажет болмаса, оларды жойыңыз:
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Виртуалды машинаны жойыңыз]}.
-1. ВМ орналастырылған желілерді {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=жойыңыз]}.
+1. [Виртуалды машинаны жойыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
+1. ВМ орналастырылған желілерді [жойыңыз](../../../../networks/vnet/instructions/net#vnet-net-delete).

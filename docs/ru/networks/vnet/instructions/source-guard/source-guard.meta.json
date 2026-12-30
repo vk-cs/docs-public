@@ -1,14 +1,8 @@
 {
-  "title": "IP Source Guard",
-  "shortDescription": "Как настроить выход трафика с разрешенных IP-адресов с помощью IP Source Guard",
-  "metaDescription": "Как настроить выход трафика с разрешенных IP-адресов при помощи IP Source Guard",
-  "sectionTitle": "IP Source Guard",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "8d0e0b16-2ac6-44fd-8532-0059fc2efaeb"
+    "title": "IP Source Guard",
+    "shortDescription": "Как настроить выход трафика с разрешенных IP-адресов с помощью IP Source Guard",
+    "metaDescription": "Как настроить выход трафика с разрешенных IP-адресов при помощи IP Source Guard",
+    "sectionTitle": "IP Source Guard",
+    "icon": "",
+    "weight": 4
 }

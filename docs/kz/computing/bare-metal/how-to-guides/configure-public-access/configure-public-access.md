@@ -1,17 +1,24 @@
-# {heading(Жетілдірілген маршрутизатор арқылы жария қолжетімділікті баптау)[id=bare-metal-configure-public-access]}
+# Жетілдірілген маршрутизатор арқылы жария қолжетімділікті баптау {params[number=1;position=prefix;anchor=bare-metal-configure-public-access]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Bare Metal серверіне {linkto(../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net)[text=сыртқы желінің IP]} арқылы қолжетімділікті {linkto(../../../../networks/vnet/concepts/router#vnet-router-advanced)[text=жетілдірілген маршрутизаторлардың]} көмегімен баптауға болады.
 
-## {heading(Дайындық қадамдары)[id=bare-metal-router-preparatory-steps]}
+<info>
 
-1. Егер сізде Bare Metal сервері болмаса, оны {linkto(../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order)[text=тапсырыс беріңіз]}.
-1. Жетілдірілген маршрутизаторды {linkto(../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=жасаңыз]}.
 
-## {heading({counter(TOC)}. Сервер желісі туралы ақпарат алыңыз)[id=bare-metal-router-get-info]}
+Жасанды интеллект көмегімен аударылған мақала.
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+</info>
+
+Bare Metal серверіне [сыртқы желінің IP](../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net) арқылы қолжетімділікті [жетілдірілген маршрутизаторлардың](../../../../networks/vnet/concepts/router#vnet-router-advanced) көмегімен баптауға болады.
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=bare-metal-router-preparatory-steps]}
+
+1. Егер сізде Bare Metal сервері болмаса, оны [тапсырыс беріңіз](../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order).
+1. Жетілдірілген маршрутизаторды [жасаңыз](../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add).
+
+## 1. Сервер желісі туралы ақпарат алыңыз {params[number=1.2;position=prefix;anchor=bare-metal-router-get-info]}
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Бұлтты есептеулер** → **Bare Metal** бөліміне өтіңіз.
 1. Bare Metal серверлер тізімінен қажетті сервердің атауын басыңыз.
 1. **Желі** қойындысына өтіңіз.
@@ -23,9 +30,9 @@ Bare Metal серверіне {linkto(../../../../networks/vnet/concepts/net-typ
    - CIDR: `10.0.0.0/24`;
    - IP мекенжайы: `10.0.0.2`.
 
-## {heading({counter(TOC)}. Жетілдірілген маршрутизаторды баптаңыз)[id=bare-metal-router-settings]}
+## 2. Жетілдірілген маршрутизаторды баптаңыз {params[number=1.3;position=prefix;anchor=bare-metal-router-settings]}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. Қажетті маршрутизатордың атауын басыңыз.
 1. **Интерфейстер** қойындысына өтіңіз.
@@ -43,7 +50,7 @@ Bare Metal серверіне {linkto(../../../../networks/vnet/concepts/net-typ
 
    1. **Интерфейс қосу** түймесін басыңыз.
    1. Интерфейс атауын енгізіңіз.
-   1. `internet` {linkto(../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net)[text=сыртқы желісінен]} кез келген ішкі желіні таңдаңыз.
+   1. `internet` [сыртқы желісінен](../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net) кез келген ішкі желіні таңдаңыз.
    1. **Қосу** түймесін басыңыз.
    1. Қосылған интерфейстің сыртқы IP мекенжайын жазып алыңыз.
 
@@ -59,35 +66,44 @@ Bare Metal серверіне {linkto(../../../../networks/vnet/concepts/net-typ
    1. **Трансляциядан кейінгі IP** ретінде Bare Metal серверінің `10.0.0.2` ішкі IP мекенжайын көрсетіңіз.
    1. **Қосу** түймесін басыңыз.
 
-## {heading({counter(TOC)}. Құпиясөз арқылы қолжетімділікті баптаңыз)[id=bare-metal-router-assets]}
+## 3. Құпиясөз арқылы қолжетімділікті баптаңыз {params[number=1.4;position=prefix;anchor=bare-metal-router-assets]}
 
 Егер бұл әлі жасалмаса, құпиясөз арқылы қолжетімділікті баптаңыз:
 
-1. Bare Metal серверіне ішкі IP мекенжайы арқылы SSH көмегімен {linkto(../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix)[text=қосылыңыз]}.
+1. Bare Metal серверіне ішкі IP мекенжайы арқылы SSH көмегімен [қосылыңыз](../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix).
 
-   Бұл қадамды орындау үшін {linkto(../../../../computing/iaas/concepts/vm#iaas-concepts-vm)[text=виртуалды машина]} түріндегі аралық хостты {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP мекенжайымен]} жасау қажет болады.
+   Бұл қадамды орындау үшін [виртуалды машина](../../../../computing/iaas/concepts/vm#iaas-concepts-vm) түріндегі аралық хостты [Floating IP мекенжайымен](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip) жасау қажет болады.
 
 1. Егер сіз `root` есептік жазбасын пайдалансаңыз, `sudo` тобымен жеке пайдаланушы жасаңыз:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>CentOS/RHEL/AlmaLinux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```shell
    sudo useradd -m <ИМЯ_ПОЛЬЗОВАТЕЛЯ>    sudo usermod -aG sudo <ИМЯ_ПОЛЬЗОВАТЕЛЯ>
    ```
 
-   {/tab}
-
-   {tab(CentOS/RHEL/AlmaLinux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```shell
    sudo useradd -m <ИМЯ_ПОЛЬЗОВАТЕЛЯ>    sudo usermod -aG wheel <ИМЯ_ПОЛЬЗОВАТЕЛЯ>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Құпиясөз орнатыңыз:
 
@@ -95,13 +111,17 @@ Bare Metal серверіне {linkto(../../../../networks/vnet/concepts/net-typ
    sudo passwd <ИМЯ_ПОЛЬЗОВАТЕЛЯ>
    ```
 
-   Мұнда `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — есептік жазбаңыздың атауы. Егер ОЖ {var(cloud)} образдарынан орнатылған болса, {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=әдепкі есептік жазба атауын]} пайдалануға болады.
+   Мұнда `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — есептік жазбаңыздың атауы. Егер ОЖ VK Cloud образдарынан орнатылған болса, [әдепкі есептік жазба атауын](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account) пайдалануға болады.
 
-   {note:info}
+   <info>
+
+   
 
    Берілген құпиясөзді тек VNC консолі арқылы қолжетімділік үшін пайдалануға болады. SSH арқылы қосылу бұрынғыдай тек кілттер жұбы арқылы орындалады.
 
-   {/note}
+   
+
+   </info>
 
 1. SSH сессиясын аяқтаңыз:
 
@@ -109,9 +129,9 @@ Bare Metal серверіне {linkto(../../../../networks/vnet/concepts/net-typ
    quit
    ```
 
-## {heading({counter(TOC)}. ОЖ-де желіні баптаңыз)[id=bare-metal-router-settings-os]}
+## 4. ОЖ-де желіні баптаңыз {params[number=1.5;position=prefix;anchor=bare-metal-router-settings-os]}
 
-1. Серверге VNC консолі арқылы {linkto(../../../../computing/bare-metal/connect/console#bare-metal-console)[text=қосылыңыз]}.
+1. Серверге VNC консолі арқылы [қосылыңыз](../../../../computing/bare-metal/connect/console#bare-metal-console).
 1. Пайдаланушы атын енгізіп, ENTER пернесін басыңыз.
 1. Құпиясөзді енгізіңіз.
 
@@ -156,20 +176,24 @@ Bare Metal серверіне {linkto(../../../../networks/vnet/concepts/net-typ
       sudo ip route add default via 10.0.0.3 dev eth0
       ```
 
-   {note:info}
+   <info>
+
+   
 
    Өзгертілген маршрут сервер қайта жүктелгенге дейін сақталады. Қайта жүктегеннен кейін желі баптауын қайта орындау қажет болады.
 
-   Маршрут түсіп қалмауы үшін, бірінші қадамда алынған желі параметрлерін пайдаланып, ОЖ-дегі желі интерфейсінің конфигурациясын {linkto(../../../../computing/iaas/how-to-guides/interface-settings-check#iaas-interface-settings-check)[text=баптаңыз]}. Шлюз ретінде ішкі интерфейске тағайындалған IP мекенжайын көрсетіңіз.
+   Маршрут түсіп қалмауы үшін, бірінші қадамда алынған желі параметрлерін пайдаланып, ОЖ-дегі желі интерфейсінің конфигурациясын [баптаңыз](../../../../computing/iaas/how-to-guides/interface-settings-check#iaas-interface-settings-check). Шлюз ретінде ішкі интерфейске тағайындалған IP мекенжайын көрсетіңіз.
 
-   {/note}
+   
 
-1. Серверге сыртқы мекенжай бойынша SSH арқылы {linkto(../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix)[text=қосылыңыз]}.
+   </info>
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=bare-metal-router-clean-up]}
+1. Серверге сыртқы мекенжай бойынша SSH арқылы [қосылыңыз](../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix).
+
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.6;position=prefix;anchor=bare-metal-router-clean-up]}
 
 Жасалған ресурстар тарифке сәйкес есептеледі және есептеу ресурстарын тұтынады. Егер олар сізге енді қажет болмаса:
 
-- Кейінірек пайдалану үшін аралық хостты {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=тоқтатыңыз]} немесе оны біржола {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=жойыңыз]}.
-- Bare Metal серверін жалға алудан {linkto(../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete)[text=басы тартыңыз]}.
-- Аралық хостқа тағайындалған {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Floating IP мекенжайын жойыңыз]}. Жобада бар Floating IP мекенжайлары қандай да бір сервиске байланыстырылмаса да тарифтеледі.
+- Кейінірек пайдалану үшін аралық хостты [тоқтатыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) немесе оны біржола [жойыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
+- Bare Metal серверін жалға алудан [басы тартыңыз](../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete).
+- Аралық хостқа тағайындалған [Floating IP мекенжайын жойыңыз](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete). Жобада бар Floating IP мекенжайлары қандай да бір сервиске байланыстырылмаса да тарифтеледі.

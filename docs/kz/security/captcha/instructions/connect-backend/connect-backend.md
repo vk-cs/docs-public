@@ -1,8 +1,15 @@
-# {heading(Қолданба бэкендіне қосу)[id=captcha-connect-backend]}
+# Қолданба бэкендіне қосу {params[number=1;position=prefix;anchor=captcha-connect-backend]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-1. Сервисіңіздің бэкендінен капча-сессияны құруға арналған VK Капча API-сіне сұрау жіберіңіз. Ол үшін {linkto(../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісін пайдаланыңыз.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+1. Сервисіңіздің бэкендінен капча-сессияны құруға арналған VK Капча API-сіне сұрау жіберіңіз. Ол үшін [GET /captchaNotRobot.createSession](../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha) әдісін пайдаланыңыз.
 
    Әдіс жауапта қолданбаңыздың фронтендінде виджетті іске қосуға арналған сілтемені қайтарады (`link` параметрі).
 
@@ -10,7 +17,7 @@
 
 1. Сервисіңіздің фронтендінен капчаны сәтті өткендігінің `success_token` токенін алыңыз.
 
-1. Сервисіңіздің бэкендінен капчаны сәтті өткендігінің `success_token` токенін валидациялауға арналған VK Капча API-сіне сұрау жіберіңіз. Ол үшін {linkto(../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.validate]} әдісін пайдаланыңыз.
+1. Сервисіңіздің бэкендінен капчаны сәтті өткендігінің `success_token` токенін валидациялауға арналған VK Капча API-сіне сұрау жіберіңіз. Ол үшін [GET /captchaNotRobot.validate](../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha) әдісін пайдаланыңыз.
 
    Әдіс жауапта капчаны өткендігінің статусын қайтарады (`status` параметрі).
 

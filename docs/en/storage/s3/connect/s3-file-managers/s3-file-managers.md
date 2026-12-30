@@ -23,11 +23,13 @@ To connect, specify:
 - Access Key ID: Key identifier obtained when creating an VK Object Storage account
 - Secret access key: the secret key obtained when creating an VK Object Storage account
 
-{note:info}
+<info>
+
+
 
 CyberDuck works with VK Object Storage as a hierarchical file system. This means that the keys of objects uploaded via CyberDuck will look like a path to a file, for example: prefix / subprefix / image.png.
 
-{/note}
+</info>
 
 ## WinSCP
 
@@ -41,11 +43,13 @@ To configure, enter the following data:
 - Access Key ID: Key ID obtained when creating an VK Object Storage account
 - Secret Access Key: The secret key obtained when creating an VK Object Storage account
 
-{note:info}
+<info>
+
+
 
 CyberDuck works with VK Object Storage as a hierarchical file system. This means that the keys of objects uploaded via CyberDuck will look like a path to a file, for example: prefix / subprefix / image.png.
 
-{/note}
+</info>
 
 ## S3FS
 
@@ -143,8 +147,10 @@ Where:
 
 As a result, the bucket will be mounted as an additional disk in the operating system and will not use local space.
 
-{note:warn}
+<warn>
+
+
 
 Only one service is available in the free version of Disk-O: When connecting additional drives, you need to purchase the paid version.
 
-{/note}
+</warn>

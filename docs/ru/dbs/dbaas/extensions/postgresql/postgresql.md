@@ -1,57 +1,75 @@
-# {heading(Расширения PostgreSQL)[id=dbaas-extensions-postgresql]}
+# Расширения PostgreSQL {params[number=1;position=prefix;anchor=dbaas-extensions-postgresql]}
 
-Описаны расширения, специфичные для {linkto(../../concepts/types/postgresql#dbaas-concepts-postgresql)[text=PostgreSQL]}. О расширениях для мониторинга инстанса БД читайте в разделах {linkto(../node-exporter#dbaas-node-exporter)[text=node_exporter]} и {linkto(../zabbix#dbaas-zabbix)[text=zabbix]}.
+Описаны расширения, специфичные для [PostgreSQL](../../concepts/types/postgresql#dbaas-concepts-postgresql). О расширениях для мониторинга инстанса БД читайте в разделах [node_exporter](../node-exporter#dbaas-node-exporter) и [zabbix](../zabbix#dbaas-zabbix).
 
-{note:info}
+<info>
+
+
 Набор доступных для установки расширений зависит от выбранной версии PostgreSQL.
-{/note}
 
-{ifdef(public)}
-## {heading(JsQuery)[id=dbaas-extensions-postgresql-jsquery]}
+</info>
 
-{tabs}
+## JsQuery {params[number=1.1;position=prefix;anchor=dbaas-extensions-postgresql-jsquery]}
 
-{tab(Описание расширения)}
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
+
+
 
 Расширение предоставляет язык запросов [JsQuery](https://postgrespro.ru/products/extensions/jsquery), расширяющий возможности PostgreSQL по обработке типa данных [jsonb](https://www.postgresql.org/docs/current/datatype-json.html). Расширение облегчает поиск во вложенных объектах и массивах, позволяет использовать операторы сравнения с поддержкой индексов.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Параметры расширения)}
+
 
 `database`: список баз данных, в которых должно работать расширение.
 
-{note:info}
+<info>
+
+
 Если расширение установлено, то из параметра `database` нельзя удалить уже внесенные в него базы данных, только добавить новые.
-{/note}
 
-{/tab}
+</info>
 
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
-{ifdef(public)}
-## {heading(pgBadger)[id=dbaas-extensions-postgresql-pgbadger]}
+## pgBadger {params[number=1.2;position=prefix;anchor=dbaas-extensions-postgresql-pgbadger]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
 
-{tab(Описание расширения)}
+
 
 Расширение [pgBadger](https://pgbadger.darold.net/) позволяет анализировать логи PostgreSQL и затем строить отчеты, содержащие статистику по SQL-запросам, работе функции [Autovacuum](https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM) и другие данные. Подробнее о возможностях читайте в [документации расширения](https://pgbadger.darold.net/documentation.html#FEATURE).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Параметры расширения)}
+
 
 - `s3_bucket`: имя бакета [VK Object Storage](../../../../storage/s3), где будут храниться отчеты. Обязательный параметр.
 
   Если бакета с таким именем не существует — [создайте его](../../../../storage/s3/instructions/buckets/create-bucket).
 
-  {note:warn}
-  Бакет должен иметь настройки ACL по умолчанию `public-read-write`.
-  {/note}
+  <warn>
 
-  Отчеты по конкретному инстансу БД хранятся в директории с именем, совпадающим с идентификатором инстанса. Идентификатор можно получить, {linkto(../../instructions/manage-instance/postgresql#dbaas-postgresql-get-info)[text=посмотрев информацию об инстансе БД]}.
+  
+  Бакет должен иметь настройки ACL по умолчанию `public-read-write`.
+  
+
+  </warn>
+
+  Отчеты по конкретному инстансу БД хранятся в директории с именем, совпадающим с идентификатором инстанса. Идентификатор можно получить, [посмотрев информацию об инстансе БД](../../instructions/manage-instance/postgresql#dbaas-postgresql-get-info).
 
 - `period`: интервал между созданием отчетов (в часах).
 
@@ -67,25 +85,28 @@
 
   Значение по умолчанию: `0` (не удалять ничего).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## PgBouncer {params[number=1.3;position=prefix;anchor=dbaas-extensions-postgresql-pgbouncer]}
 
-{ifdef(public)}
-## {heading(PgBouncer)[id=dbaas-extensions-postgresql-pgbouncer]}
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание расширения)}
 
 Балансировщик [PgBouncer](https://www.pgbouncer.org) работает как прокси, управляя пулом клиентских подключений к серверу БД. Он переиспользует соединения, снижая нагрузку на сервер и повышая производительность. 
 Поддерживает три режима: сессионный (session), транзакционный (transaction), оперативный (statement).
-Подробнее о работе с расширением балансировщика в разделе {linkto(../../how-to-guides/tls-connect#dbaas-tls-connect)[text=Использование TLS-протокола для подключения к PostgreSQL]}.
+Подробнее о работе с расширением балансировщика в разделе [Использование TLS-протокола для подключения к PostgreSQL](../../how-to-guides/tls-connect#dbaas-tls-connect).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Параметры расширения)}
+
 
 - `pool_mode`: режим управления соединениями. 
   Возможные значения:
@@ -95,23 +116,26 @@
 - `max_client_conn`: ограничение числа клиентских подключений для предотвращения перегрузки балансировщика.
 - `listen_port`: порт для входящих подключений.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## pg_hint_plan {params[number=1.4;position=prefix;anchor=dbaas-extensions-postgresql-pghintplan]}
 
-## {heading(pg_hint_plan)[id=dbaas-extensions-postgresql-pghintplan]}
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Описание расширения)}
 
 При выполнении SQL-запроса планировщик PostgreSQL пытается выбрать наилучший план выполнения (execution plan). Выбранный план не всегда оптимален, так как планировщик не учитывает некоторые свойства данных, например корреляции между столбцами. Расширение [pg_hint_plan](https://github.com/ossc-db/pg_hint_plan) позволяет корректировать планы выполнения запроса с помощью указаний (hints) планировщику PostgreSQL. Указания передаются в виде комментариев особого вида к SQL-запросам или записей в специальной таблице `hint_plan.hints`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Параметры расширения)}
+
 
 - `enable_hint_table`: определяет, разрешено ли использовать указания из таблицы `hint_plan.hints`.
 
@@ -154,60 +178,20 @@
 
   Значение по умолчанию: `info`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
 
-{ifndef(public)}
-Название модуля в личном кабинете: `pg_hint_plan`.
+## pg_partman {params[number=1.5;position=prefix;anchor=dbaas-extensions-postgresql-pgpartman]}
 
-Hint plan — управление планом выполнения запроса с помощью указаний, записываемых в комментариях особого вида. На {var(cloud)} поддерживается для СУБД PostgreSQL.
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(private-pdf, private-pg-pdf)}
-Параметры расширения перечислены в {linkto(#tab_extension_hint_plan_params)[text=таблице %number]}.
 
-{caption(Таблица {counter(table)[id=numb_tab_extension_hint_plan_params]} — Параметры для расширения Hint plan)[align=right;position=above;id=tab_extension_hint_plan_params;number={const(numb_tab_extension_hint_plan_params)}]}
-{/ifdef}
-[cols="1,1,3", options="header"]
-|===
-|Параметр
-|Значение по умолчанию
-|Описание
-
-|`enable_hint_table`
-|`on`
-|Использование указаний из таблицы
-
-|`parse_messages`
-|`info`
-|Уровень сообщений, которые будут попадать в журнал
-
-|`debug_print`
-|`off`
-|Вывод и детализация отладочной информации
-
-|`message_level`
-|`info`
-|Уровень отладочных сообщений, которые будут попадать в журнал
-|===
-{ifdef(private-pdf, private-pg-pdf)}
-{/caption}
-{/ifdef}
-
-{note:warn}
-Если БД восстанавливается из резервной копии, установите повторно параметр базы данных `shared_preload_libraries` = `pg_hint_plan`.
-{/note}
-
-Подробная информация о расширении (его синтаксис, подзапросы, ошибки и прочее) приведена в [официальной документации](https://mcs.mail.ru/docs/ru/dbs/dbaas/db-extensions/hint-plan).
-{/ifndef}
-
-{ifdef(public)}
-## {heading(pg_partman)[id=dbaas-extensions-postgresql-pgpartman]}
-
-{tabs}
-
-{tab(Описание расширения)}
 
 Расширение pg_partman предназначено для расширенного управления партиционированием таблиц (partitioning). Поддерживается два вида партиционирования: на основе триггеров `pg_partman` и нативное (native) на основе функциональности, встроенной в PostgreSQL. Подробнее в [документации расширения](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md).
 
@@ -215,15 +199,20 @@ Hint plan — управление планом выполнения запро�
 
 Для нативного партицирования в PostgreSQL будет создан и настроен пользователь `partman`, для которого можно задать пароль. Для партицирования на основе триггеров `pg_partman` необходимо использовать пользователя `postgres`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Параметры расширения)}
+
 
 - `database`: список баз данных, в которых должно работать расширение.
 
-  {note:info}
+  <info>
+
+  
   Если расширение установлено, то из параметра `database` нельзя удалить уже внесенные в него базы данных, только добавить новые.
-  {/note}
+  
+
+  </info>
 
 - `interval`: интервал (в секундах) между запуском функции [run_maintenance()](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md#maintenance-functions) фоновым процессом ([background worker](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md#background-worker), BGW).
 
@@ -243,87 +232,83 @@ Hint plan — управление планом выполнения запро�
 
   Значение по умолчанию: `default`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## pg_stat_kcache {params[number=1.6;position=prefix;anchor=dbaas-extensions-postgresql-pgstatkcache]}
 
-## {heading(pg_stat_kcache)[id=dbaas-extensions-postgresql-pgstatkcache]}
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Описание расширения)}
 
 Расширение [pg_stat_kcache](https://github.com/powa-team/pg_stat_kcache) собирает статистику о реальных операциях чтения и записи, выполненных на уровне файловой системы.
 
-{note:info}
-Для работы этого расширения требуется расширение {linkto(#dbaas-extensions-postgresql-pgstatstatements)[text=pg_stat_statements]}. Если оно еще не установлено, то установка будет выполнена автоматически.
-{/note}
+<info>
 
-{/tab}
 
-{tab(Параметры расширения)}
+Для работы этого расширения требуется расширение [pg_stat_statements](#dbaas-extensions-postgresql-pgstatstatements). Если оно еще не установлено, то установка будет выполнена автоматически.
+
+</info>
+
+</tabpanel>
+<tabpanel>
+
+
 
 `database`: список баз данных, в которых должно работать расширение.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
 
-{ifndef(public)}
-Название модуля в личном кабинете: `pg_stat_kcache`.
+## pg_stat_statements {params[number=1.7;position=prefix;anchor=dbaas-extensions-postgresql-pgstatstatements]}
 
-`pg_stat_kcache` — расширение, предоставляющее статистику о реальных чтениях и записях на уровне файловой системы.
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
 
-Подробная информация о расширении приведена в [официальной документации](https://github.com/powa-team/pg_stat_kcache) на GitHub.
 
-При установке расширения возможно добавить параметр `database` — имя базы данных, для которой будет установлено расширение.
-{/ifndef}
-
-## {heading(pg_stat_statements)[id=dbaas-extensions-postgresql-pgstatstatements]}
-
-{ifdef(public)}
-{tabs}
-
-{tab(Описание расширения)}
 
 Расширение [pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html) позволяет отслеживать статистику по планированию и выполнению сервером PostgreSQL всех SQL-выражений (SQL statements).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Параметры расширения)}
+
 
 `database`: список баз данных, в которых должно работать расширение.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
 
-{ifndef(public)}
-Название модуля в личном кабинете: `pg_stat_statements`.
+## PostGIS {params[number=1.8;position=prefix;anchor=dbaas-extensions-postgresql-postgis]}
 
-Расширение [pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html) предоставляет возможность отслеживать статистику планирования и выполнения операторов SQL сервером PostgreSQL.
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
 
-При установке расширения возможно добавить параметр `database` — имя базы данных, для которой будет установлено расширение.
-{/ifndef}
 
-## {heading(PostGIS)[id=dbaas-extensions-postgresql-postgis]}
-
-{ifdef(public)}
-{tabs}
-
-{tab(Описание расширения)}
 
 Расширение [PostGIS](http://postgis.net/) добавляет в PostgreSQL возможности по работе с географическими объектами. Реализуется несколько типов пространственных данных, поддерживается хранение, индексирование и обработка геоданных.
 
-Подробнее о работе с расширением в разделе {linkto(../../how-to-guides/using-postgis#dbaas-using-postgis)[text=Использование расширения PostGIS в PostgreSQL]}.
+Подробнее о работе с расширением в разделе [Использование расширения PostGIS в PostgreSQL](../../how-to-guides/using-postgis#dbaas-using-postgis).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Параметры расширения)}
+
 
 - `database`: список баз данных, в которых должно работать расширение.
 
@@ -331,7 +316,9 @@ Hint plan — управление планом выполнения запро�
 
   Значение по умолчанию: не выбрано ни одно из доступных расширений.
 
-  {cut(Доступные для установки расширения)}
+  <details>
+  <summary>Доступные для установки расширения</summary>
+
 
   <!-- prettier-ignore -->
   | Название    |  Описание |
@@ -342,64 +329,30 @@ Hint plan — управление планом выполнения запро�
   | [postgis_topology](https://postgis.net/docs/Topology.html)                                  | Реализует типы данных и функции для управления топологическими объектами |
   | [pgrouting](http://pgrouting.org/)                                                          | Добавляет функциональность для геопространственной маршрутизации |
 
-  {/cut}
+  
+  </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
 
-{ifndef(public)}
-PostGIS — расширение PostgreSQL для работы с географическими объектами. Поддерживает несколько типов пространственных данных, обеспечивает хранение, индексирование и обработку геоданных.
+## postgres_extensions {params[number=1.9;position=prefix;anchor=dbaas-extensions-postgresql-postgresextensions]}
 
-Подробная информация о расширении приведена в [официальной документации](https://postgis.net).
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
 
-Параметры расширения:
 
-* `database` — список баз данных, в которых будет работать расширение.
-* `extension_list` — список дополнительных расширений, которые нужно установить вместе с PostGIS {ifdef(private-pdf, private-pg-pdf)}
-  (подробнее — в {linkto(#tab_extension_postgis)[text=таблице %number]}){/ifdef}.
-
-{ifdef(private-pdf, private-pg-pdf)}
-{caption(Таблица {counter(table)[id=numb_tab_extension_postgis]} — Доступные для установки расширения)[align=right;position=above;id=tab_extension_postgis;number={const(numb_tab_extension_postgis)}]}
-{/ifdef}
-[cols="2,3", options="header"]
-|===
-|Название
-|Описание
-
-|`address_standardizer_data_us`
-|Нормализация адресов для США
-
-|`address_standardizer`
-|Нормализация адресов
-
-|`postgis_tiger_geocoder`
-|Геокодирование в формате TIGER
-
-|`postgis_topology`
-|Типы данных и функции для управления топологическими объектами
-
-|`pgrouting`
-|Геопространственная маршрутизация
-|===
-{ifdef(private-pdf, private-pg-pdf)}
-{/caption}
-{/ifdef}
-{/ifndef}
-
-## {heading(postgres_extensions)[id=dbaas-extensions-postgresql-postgresextensions]}
-
-{ifdef(public)}
-{tabs}
-
-{tab(Описание расширения)}
 
 Набор популярных расширений PostgreSQL, не требующих дополнительной настройки. Вы можете выбрать для установки одно или несколько расширений, они перечислены на вкладке **Параметры расширения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Параметры расширения)}
+
 
 - `databases`: список баз данных, в которых должно работать расширение.
 
@@ -407,7 +360,9 @@ PostGIS — расширение PostgreSQL для работы с геогра�
 
   Значение по умолчанию: выбраны все доступные расширения из списка.
 
-  {cut(Доступные для установки расширения)}
+  <details>
+  <summary>Доступные для установки расширения</summary>
+
 
   <!-- prettier-ignore -->
   | Название    |  Описание |
@@ -422,7 +377,7 @@ PostGIS — расширение PostgreSQL для работы с геогра�
   | [dblink](https://www.postgresql.org/docs/current/contrib-dblink-function.html)          | Позволяет выполнить SQL-запрос к удаленной (remote) базе данных PostgreSQL из текущей сессии |
   | [dict_int](https://www.postgresql.org/docs/current/dict-int.html)                       | Предоставляет пример дополнительного шаблона словаря для полнотекстового поиска. Словарь позволяет индексировать целые числа (со знаком и без). Благодаря этому список уникальных слов не разрастается, а скорость поиска увеличивается |
   | [dict_xsyn](https://www.postgresql.org/docs/current/dict-xsyn.html)                     | Предоставляет пример дополнительного шаблона словаря для полнотекстового поиска. Словарь заменяет слова на группы синонимов, что позволяет искать слова по их синонимам |
-  | [earthdistance](https://www.postgresql.org/docs/current/earthdistance.html)             | Позволяет вычислять расстояния между точками на поверхности Земли двумя способами: [по кубам](https://postgrespro.ru/docs/postgresql/15/earthdistance#id-1.11.7.24.7) и [по точкам](https://postgrespro.ru/docs/postgresql/15/earthdistance#id-1.11.7.24.8).<br><br>При выполнении расчетов Земля считается идеальной сферой. Если это слишком грубое допущение, воспользуйтесь расширением {linkto(#dbaas-extensions-postgresql-postgis)[text=PostGIS]}.<br><br>**Зависимости:** расширение `cube`. Если оно не установлено, то установка будет выполнена автоматически |
+  | [earthdistance](https://www.postgresql.org/docs/current/earthdistance.html)             | Позволяет вычислять расстояния между точками на поверхности Земли двумя способами: [по кубам](https://postgrespro.ru/docs/postgresql/15/earthdistance#id-1.11.7.24.7) и [по точкам](https://postgrespro.ru/docs/postgresql/15/earthdistance#id-1.11.7.24.8).<br><br>При выполнении расчетов Земля считается идеальной сферой. Если это слишком грубое допущение, воспользуйтесь расширением [PostGIS](#dbaas-extensions-postgresql-postgis).<br><br>**Зависимости:** расширение `cube`. Если оно не установлено, то установка будет выполнена автоматически |
   | [fuzzystrmatch](https://www.postgresql.org/docs/current/fuzzystrmatch.html)             | Предоставляет функции для определения уровня сходства строк и расстояния между строками |
   | [hstore](https://www.postgresql.org/docs/current/hstore.html)                           | Реализует тип данных `hstore` для хранения пар строк ключ/значение внутри одного значения |
   | [intarray](https://www.postgresql.org/docs/current/intarray.html)                       | Предоставляет функции и операторы для работы с массивами целых чисел, не содержащих `NULL` |
@@ -441,66 +396,40 @@ PostGIS — расширение PostgreSQL для работы с геогра�
   | [uuid-ossp](https://www.postgresql.org/docs/current/uuid-ossp.html)                     | Предоставляет функции для генерации универсальных уникальных идентификаторов (UUIDs) с использованием стандартных алгоритмов |
   | [xml2](https://www.postgresql.org/docs/current/xml2.html)                               | Предоставляет функции для работы с XML. Можно выполнять запросы XPath и преобразования XSLT |
 
-  {/cut}
+  
+  </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
 
-{ifndef(public)}
-Название модуля в личном кабинете: `postgres_extensions`.
+## TimescaleDB {params[number=1.10;position=prefix;anchor=dbaas-extensions-postgresql-timescaledb]}
 
-Набор расширений для PostgreSQL может существенно расширить функциональность БД как сервиса. Примеры: мониторинг, криптография, дополнительные типы данных и многое другое.
+<tabs>
+<tablist>
+<tab>Описание расширения</tab>
+<tab>Параметры расширения</tab>
+</tablist>
+<tabpanel>
 
-Параметры расширения:
 
-* `database` — имя базы данных, для которой будет установлено расширение.
-* `extension_list` — список дополнений для установки. Выбранные дополнения перечисляются через запятую. Если оставить параметр пустым, будут установлены все доступные дополнения.
-
-Доступные для установки дополнения перечислены в [официальной документации](https://mcs.mail.ru/docs/dbs/dbaas/db-extensions/postgresql-optional-modules).
-{/ifndef}
-
-## {heading(TimescaleDB)[id=dbaas-extensions-postgresql-timescaledb]}
-
-{ifdef(public)}
-{tabs}
-
-{tab(Описание расширения)}
 
 Расширение [TimescaleDB](https://docs.timescale.com/) добавляет в PostgreSQL расширенные возможности по работе с временными рядами (time series). Обеспечена полная поддержка стандартного синтаксиса SQL PostgreSQL для работы с данными временных рядов, хранящихся в гипертаблицах (hypertables). Поддерживается автоматическое партиционирование гипертаблиц с данными временных рядов по времени и пространству.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Параметры расширения)}
+
 
 `database`: список баз данных, в которых должно работать расширение.
 
-{note:info}
+<info>
+
+
 Если расширение установлено, то из параметра `database` нельзя удалить уже внесенные в него базы данных, только добавить новые.
-{/note}
 
-{/tab}
+</info>
 
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
-{ifndef(public)}
-Название модуля в личном кабинете: `timescaledb`.
-
-TimescaleDB — расширение PostgreSQL для работы с временными рядами, реализованными в виде гипертаблиц (`create_hypertable`).
-
-Подробная информация о расширении приведена в [официальной документации](https://docs.timescale.com/api/latest/).
-
-При установке расширения возможно добавить параметр `database` — имя базы данных, для которой будет установлено расширение.
-{/ifndef}
-
-{ifndef(public)}
-## {heading(PostgreSQL Server Exporter)[id=dbaas-extensions-postgresql-exporter]}
-
-Название модуля в личном кабинете: `postgres_exporter`.
-
-PostgreSQL Server Exporter — утилита сбора метрик с экземпляров кластера СУБД PostgreSQL в формате, доступном Prometheus (подробнее — в [официальной документации](https://github.com/prometheus-community/postgres_exporter) на GitHub).
-
-Пример настройки мониторинга на основе Prometheus+Grafana+PostgreSQL Exporter приведен в [официальной документации](https://mcs.mail.ru/docs/ru/additionals/cases/cases-monitoring/case-psql-exporter) VK Cloud.
-{/ifndef}

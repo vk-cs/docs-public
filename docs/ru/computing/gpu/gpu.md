@@ -1,5 +1,3 @@
-# {heading(Cloud GPU)[id=gpu]}
+# Cloud GPU {params[number=1;position=prefix;anchor=gpu]}
 
-{ifdef(public)}
 Облачные вычисления на базе NVIDIA GPU позволяют в десять раз ускорить обработку петабайтов данных. Сервис Cloud GPU подходит для задач глубокого обучения, графической визуализации и высокопроизводительных вычислений.
-{/ifdef}

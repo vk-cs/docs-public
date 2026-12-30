@@ -1,11 +1,18 @@
-# {heading(Error when integrating with {var(s3)})[id=s3-error-tier-is-alredy-in-use]}
+# Error when integrating with VK Object Storage {params[number=1;position=prefix;anchor=s3-error-tier-is-alredy-in-use]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-When integrating with {var(s3)} storage, MinIO displays the message `Tier is already in use`.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+When integrating with VK Object Storage storage, MinIO displays the message `Tier is already in use`.
 
 This means that a configuration for the remote S3 storage (remote tier) already exists.
 
-### {heading(Solution)[id=s3-error-tier-is-alredy-in-use-resolve]}
+### Solution {params[anchor=s3-error-tier-is-alredy-in-use-resolve]}
 
 Delete the existing configuration in MinIO before creating a new one.

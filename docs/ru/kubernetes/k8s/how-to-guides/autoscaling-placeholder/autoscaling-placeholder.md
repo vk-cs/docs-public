@@ -1,18 +1,37 @@
-# {heading(Резервирование узлов в группе)[id=k8s-autoscaling-placeholder]}
+# Резервирование узлов в группе {params[number=1;position=prefix;anchor=k8s-autoscaling-placeholder]}
 
-{include(/ru/_includes/_placeholder.md)}
+
+Когда в кластере заканчиваются ресурсы, [агент автоматического масштабирования (Cluster Autoscaler)](/ru/kubernetes/mk8s/concepts/cluster-autoscaler) создает новый узел и добавляет его в кластер. Это занимает 4–7 минут, в течение которых ваше приложение может быть перегружено трафиком.
+
+Чтобы сократить время масштабирования, настройте предварительное выделение ресурсов (overprovisioning). Это позволит зарезервировать ресурсы на узлах в ожидании задач с высоким приоритетом.
+
+<details>
+<summary>Механизм предварительного выделения ресурсов</summary>
+
+
+1. Создается объект [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) с низким приоритетом.
+1. Автоматически запускаются резервные поды, используя ресурсы на узлах.
+1. Когда появляются поды с высоким приоритетом, они вымещают с узлов поды с низким приоритетом.
+1. Агент автоматического масштабирования запрашивает дополнительные узлы для обработки вытесненных подов с низким приоритетом.
+</details>
 
 Далее будет показано, как в конфигурацию кластера добавить настройку предварительного выделения ресурсов. В этом примере настройка будет описана в отдельном файле и применена с помощью `kubectl`. 
 
-{note:info}
+<info>
+
+
 Если вы используете Helm, Kustomize или другие конфигурационные менеджеры, то последовательность действий и команды для применения настроек будут отличаться.
-{/note}
 
-## {heading(Подготовительные шаги)[id=k8s-autoscaling-placeholder-prepare]}
+</info>
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=magnum]}
-1. {linkto(../../connect/kubectl#k8s-kubectl)[text=Установите и настройте]} `kubectl`, если это еще не сделано.
-1. {linkto(../../connect/kubectl#k8s-kubectl-check-connection)[text=Подключитесь]} к кластеру при помощи `kubectl`.
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=k8s-autoscaling-placeholder-prepare]}
+
+
+
+1. [Создайте](/ru/kubernetes/k8s/instructions/create-cluster/create-webui#k8s-create-webui) кластер Kubernetes актуальной версии, если это еще не сделано.
+
+1. [Установите и настройте](../../connect/kubectl#k8s-kubectl) `kubectl`, если это еще не сделано.
+1. [Подключитесь](../../connect/kubectl#k8s-kubectl-check-connection) к кластеру при помощи `kubectl`.
 1. Подготовьте данные о CPU и RAM масштабируемого узла:
    
    1. В терминале с сессией подключения к кластеру выполните команду:
@@ -31,7 +50,7 @@
       
       В ответе вернется подробное описание узла. В параметре `Allocatable` найдите значения `cpu` и `memory`. Сохраните эти значения. В этом примере используются значения `cpu: 940m` и `memory: 1454740Ki`.
 
-## {heading(1. Настройте добавление пустого пода в кластер)[id=k8s-autoscaling-placeholder-set]}
+## 1. Настройте добавление пустого пода в кластер {params[number=1.2;position=prefix;anchor=k8s-autoscaling-placeholder-set]}
 
 1. Создайте файл `placeholder.yaml` на вашем компьютере.
 1. Добавьте в него содержимое и сохраните:
@@ -92,15 +111,19 @@
 
    Если команда будет выполнена успешно, в ответе вернется подтверждение создания `PriorityClass` и `Deployment`.  
 
-## {heading(2. Проверьте применение настроек)[id=k8s-autoscaling-placeholder-check]}
+## 2. Проверьте применение настроек {params[number=1.3;position=prefix;anchor=k8s-autoscaling-placeholder-check]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Нажмите на название нужного кластера.
 1. Перейдите на вкладку **Ресурсы кластера**.
 1. Раскройте список **Поды** и убедитесь, что в списке добавлен под `overprovisioning` со статусом `Running`.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=k8s-autoscaling-placeholder-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.4;position=prefix;anchor=k8s-autoscaling-placeholder-delete]}
 
-{include(/ru/_includes/_delete-test-cluster.md)}
+
+Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если вы создали кластер в тестовых целях и он вам больше не нужен:
+
+- [остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) его, чтобы воспользоваться им позже;
+- [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

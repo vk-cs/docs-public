@@ -1,25 +1,10 @@
 {
-  "title": "«Бұлтта архитекторлардың қолдауымен VK Data Lakehouse-ты тестілеуге арналған 150 000 бонустық рубль» акциясының қағидалары",
-  "shortDescription": "",
-  "metaDescription": "«Бұлтта архитекторлардың қолдауымен VK Data Lakehouse-ты тестілеуге арналған 150 000 бонустық рубль» акциясының қағидалары",
-  "sectionTitle": "«Бұлтта архитекторлардың қолдауымен VK Data Lakehouse-ты тестілеуге арналған 150 000 бонустық рубль» акциясының қағидалары",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 21,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "9b1aa8c5-c314-4006-b8ff-e48d87cdf87d"
+    "title": "«Бұлтта архитекторлардың қолдауымен VK Data Lakehouse-ты тестілеуге арналған 150 000 бонустық рубль» акциясының қағидалары",
+    "shortDescription": "",
+    "metaDescription": "«Бұлтта архитекторлардың қолдауымен VK Data Lakehouse-ты тестілеуге арналған 150 000 бонустық рубль» акциясының қағидалары",
+    "sectionTitle": "«Бұлтта архитекторлардың қолдауымен VK Data Lakehouse-ты тестілеуге арналған 150 000 бонустық рубль» акциясының қағидалары",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 21
 }

@@ -1,14 +1,8 @@
 {
-  "title": "События компонентов Neutron и Sprut",
-  "shortDescription": "События, которые сервис виртуальных сетей передает в Cloud Audit",
-  "metaDescription": "События, которые сервис виртуальных сетей передает в Cloud Audit",
-  "sectionTitle": "События компонентов Neutron и Sprut",
-  "icon": "",
-  "weight": 3,
-  "uuid": "842a898d-d8f7-4a75-8ffd-2f0d924bf3ea",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "События компонентов Neutron и Sprut",
+    "shortDescription": "События, которые сервис виртуальных сетей передает в Cloud Audit",
+    "metaDescription": "События, которые сервис виртуальных сетей передает в Cloud Audit",
+    "sectionTitle": "События компонентов Neutron и Sprut",
+    "icon": "",
+    "weight": 3
 }

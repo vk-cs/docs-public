@@ -1,24 +1,18 @@
 {
-  "title": "MLflow Deploy",
-  "shortDescription": "Инструмент для упаковки ML-моделей в Docker-контейнеры и предоставления доступа к ним по REST API",
-  "metaDescription": "Инструмент для упаковки ML-моделей в Docker-контейнеры и предоставления доступа к ним по REST API",
-  "sectionTitle": "MLflow Deploy",
-  "icon": "",
-  "weight": 5,
-  "relativeSections": [
-    {
-      "partialPath": "/ru/tools-for-using-services/terraform/how-to-guides/mlplatform/deploymlflow",
-      "title": "Создание инстанса MLflow Deploy с помощью Terraform"
-    },
-    {
-      "partialPath": "/ru/ml/mlplatform/mlplatform-lib",
-      "title": "Работа с библиотекой Cloud ML Platform"
-    }
-  ],
-  "uuid": "77116544-82da-41b3-a40a-863f8cd124f9",
-  "build": {
-    "for": [
-      "public"
+    "title": "MLflow Deploy",
+    "shortDescription": "Инструмент для упаковки ML-моделей в Docker-контейнеры и предоставления доступа к ним по REST API",
+    "metaDescription": "Инструмент для упаковки ML-моделей в Docker-контейнеры и предоставления доступа к ним по REST API",
+    "sectionTitle": "MLflow Deploy",
+    "icon": "",
+    "weight": 5,
+    "relativeSections": [
+        {
+            "partialPath": "/ru/tools-for-using-services/terraform/how-to-guides/mlplatform/deploymlflow",
+            "title": "Создание инстанса MLflow Deploy с помощью Terraform"
+        },
+        {
+            "partialPath": "/ru/ml/mlplatform/mlplatform-lib",
+            "title": "Работа с библиотекой Cloud ML Platform"
+        }
     ]
-  }
 }

@@ -1,14 +1,21 @@
-# {heading(Getting started)[id=api-spec-s3-intro]}
+# Getting started {params[number=1;position=prefix;anchor=api-spec-s3-intro]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Getting the endpoint)[id=api-spec-s3-intro-endpoint]}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Getting the endpoint {params[number=1.1;position=prefix;anchor=api-spec-s3-intro-endpoint]}
 
 In the [management console](https://msk.cloud.vk.ru/app/project/endpoints), find the required endpoint in the **S3 Object Storage** block.
 
-## {heading(Authorization and authentication)[id=api-spec-s3-intro-auth]}
+## Authorization and authentication {params[number=1.2;position=prefix;anchor=api-spec-s3-intro-auth]}
 
-Most requests to {var(s3)} require authentication.
+Most requests to VK Object Storage require authentication.
 
 Authentication data is specified in the `Authorization` header of the request:
 
@@ -19,7 +26,7 @@ Here:
 
 - `<ТИП_ПОДПИСИ>` — **AWS4**.
 - `<АЛГОРИТМ_ПОДПИСИ>` — **HMAC-SHA256**.
-- `<КЛЮЧ_ДОСТУПА>` — the [key identifier](../../../../../storage/s3/instructions/access-management) for accessing {var(s3)}.
+- `<КЛЮЧ_ДОСТУПА>` — the [key identifier](../../../../../storage/s3/instructions/access-management) for accessing VK Object Storage.
 - `<ДАТА>` — the date in YYYYMMDD format.
 - `<РЕГИОН>` — the account [region](../../../../account/concepts/regions). Available values:
 

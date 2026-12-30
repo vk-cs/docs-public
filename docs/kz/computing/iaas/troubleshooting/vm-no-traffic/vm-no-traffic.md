@@ -1,12 +1,19 @@
-# {heading(ВМ трафикті қайта бағыттамайды)[id=iaas-vm-no-traffic]}
+# ВМ трафикті қайта бағыттамайды {params[number=1;position=prefix;anchor=iaas-vm-no-traffic]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Виртуалды машина желінің аралық торабы (маршрутизатор немесе VPN-шлюз) болып табылады, бірақ трафикті қайта бағыттамайды.
 
 Мәселе трафикті өткізуге рұқсат етілген IP мекенжайлары бапталмаған болса туындауы мүмкін ([IP Source Guard](/kz/networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard)).
 
-### {heading(Шешімі)[id=iaas-vm-no-traffic-decision]}
+### Шешімі {params[anchor=iaas-vm-no-traffic-decision]}
 
 1. ВМ порттарының және осы порттар үшін рұқсат етілген IP мекенжайларының тізімін алыңыз:
 

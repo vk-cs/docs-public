@@ -1,5 +1,12 @@
-# {heading(Қосымша ақпарат)[id=mk8s-helpers]}
+# Қосымша ақпарат {params[number=1;position=prefix;anchor=mk8s-helpers]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Managed Containers сервисімен негізгі операцияларды орындауға арналған қосымша мәліметтер.

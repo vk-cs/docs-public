@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is an offer within the meaning of Article 435 of the Civil Code of the Russian Federation (hereinafter referred to as the "Offer") for the conclusion between Digital Cloud LLC and you (hereinafter referred to as the "Customer") of a user agreement on the terms of this Offer (hereinafter referred to as the "Agreement"), the subject of which is the provision of services for granting access to the "CDN" Service within the "VK Cloud" Platform (hereinafter referred to as the "Platform").
 

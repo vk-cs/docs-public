@@ -1,6 +1,10 @@
-{cut(Where are the CDN points of presence?)}
+<details>
+<summary>Where are the CDN points of presence?</summary>
 
-{cut(The CDN points of presence in Russia)}
+
+<details>
+<summary>The CDN points of presence in Russia</summary>
+
 
 - Aksai
 - Angarsk
@@ -18,10 +22,11 @@
 - Samara
 - Khabarovsk
 - Chelyabinsk
+</details>
 
-{/cut}
+<details>
+<summary>The CDN points of presence outside Russia</summary>
 
-{cut(The CDN points of presence outside Russia)}
 
 - Almaty
 - Amsterdam
@@ -36,69 +41,77 @@
 - Sukhum
 - Tashkent
 - Frankfurt
+</details>
+</details>
 
-{/cut}
+<details>
+<summary>Is it possible to enable WAF and DDoS protection?</summary>
 
-{/cut}
-
-{cut(Is it possible to enable WAF and DDoS protection?)}
 
 Yes, it is. Contact [technical support](mailto:support@mcs.mail.ru) to make an application for connection.
+</details>
 
-{/cut}
+<details>
+<summary>Is it possible to protect content using Secure token?</summary>
 
-{cut(Is it possible to protect content using Secure token?)}
 
 Yes, it is. Contact [technical support](mailto:support@mcs.mail.ru) to make an application for enabling and setting up Secure token.
+</details>
 
-{/cut}
+<details>
+<summary>Can I use HTTP/2 protocol?</summary>
 
-{cut(Can I use HTTP/2 protocol?)}
 
 CDN servers have HTTP/2 enabled by default. If the origin servers do not support HTTP/2, they will deliver the content using a supported protocol (for example, HTTP/1.1). In this case, the browser combines all received content into a single page, even if it is received via different protocols. Read more about [HTTP/2 support](../concepts/http2-support).
+</details>
 
-{/cut}
+<details>
+<summary>Can I deal with CDN via API?</summary>
 
-{cut(Can I deal with CDN via API?)}
 
 You can find endpoints for managing and monitoring CDN resources in the [API help](/en/tools-for-using-services/api/api-spec/api-cdn) section.
+</details>
 
-{/cut}
+<details>
+<summary>Is it possible to add rewrite rules and provide access to raw logs?</summary>
 
-{cut(Is it possible to add rewrite rules and provide access to raw logs?)}
 
 Unfortunately, this option is not provided.
+</details>
 
-{/cut}
+<details>
+<summary>Can I get CDN statistics?</summary>
 
-{cut(Can I get CDN statistics?)}
 
 Read about getting statistics in the [Statistics] section(/en/networks/cdn/monitoring).
+</details>
 
-{/cut}
+<details>
+<summary>Why do I not have access to the CDN service?</summary>
 
-{cut(Why do I not have access to the CDN service?)}
 
 Not all user roles have access to the CDN service. If you were invited to a project, check the access for your [role](/en/access/iam/concepts/rolesandpermissions).
 
 If your role has permissions to work in the CDN service, but the service is unavailable, contact [technical support](mailto:support@mcs.mail.ru).
+</details>
 
-{/cut}
+<details>
+<summary>CDN resource is paused. How do I resume content delivery?</summary>
 
-{cut(CDN resource is paused. How do I resume content delivery?)}
 
-Enable the {linkto(../instructions/manage-cdn/enable-cdn#cdn-enable-cdn)[text=Content delivery to end users]} option in the CDN resource settings. Once enabled, the resource switches to the `Active` state, and content is delivered to consumers.
+Enable the [Content delivery to end users](../instructions/manage-cdn/enable-cdn#cdn-enable-cdn) option in the CDN resource settings. Once enabled, the resource switches to the `Active` state, and content is delivered to consumers.
+</details>
 
-{/cut}
+<details>
+<summary>How to get the list of CDN IP addresses?</summary>
 
-{cut(How to get the list of CDN IP addresses?)}
 
 You can get the current list of CDN IP addresses using the [CDN PoP servers API](https://api.lk.cdn.megafon.ru/cdn/public_ips_list).
+</details>
 
-{/cut}
+<details>
+<summary>Why are the OPTIONS, DELETE, POST, PUT, or PATCH methods unavailable in the CDN settings?</summary>
 
-{cut(Why are the OPTIONS, DELETE, POST, PUT, or PATCH methods unavailable in the CDN settings?)}
 
-By default, only the `GET` and `HEAD` methods can be {linkto(../instructions/manage-cdn/http-headers#cdn-security-allowed-http)[text=configured]} for a CDN resource. To unlock the `OPTIONS`, `DELETE`, `POST`, `PUT`, or `PATCH` methods, contact [technical support](mailto:support@mcs.mail.ru).
-
-{/cut}
+By default, only the `GET` and `HEAD` methods can be [configured](../instructions/manage-cdn/http-headers#cdn-security-allowed-http) for a CDN resource. To unlock the `OPTIONS`, `DELETE`, `POST`, `PUT`, or `PATCH` methods, contact [technical support](mailto:support@mcs.mail.ru).
+</details>

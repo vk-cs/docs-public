@@ -1,113 +1,133 @@
-# {heading(Управление группой worker-узлов)[id=mk8s-manage-node-group]}
+# Управление группой worker-узлов {params[number=1;position=prefix;anchor=mk8s-manage-node-group]}
 
-<!-- удалено предупреждение с текстом "Перед выполнением любой операции с кластером из Terraform ознакомьтесь с информацией в разделе {linkto(../helpers/terraform-howto#mk8s-terraform-howto-features)[text=Использование Terraform]}". Вернуть, когда Terraform будет добавлен во второе поколение. -->
+<!-- удалено предупреждение с текстом "Перед выполнением любой операции с кластером из Terraform ознакомьтесь с информацией в разделе [Использование Terraform](../helpers/terraform-howto#mk8s-terraform-howto-features)". Вернуть, когда Terraform будет добавлен во второе поколение. -->
 
-## {heading(Добавить группу узлов с развертыванием на ВМ)[id=mk8s-manage-node-group-add-group]}
+## Добавить группу узлов с развертыванием на ВМ {params[number=1.1;position=prefix;anchor=mk8s-manage-node-group-add-group]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Добавить группу узлов**.
-1. Выберите для группы worker-узлов {linkto(../../concepts/architecture#mk8s-architecture-deployment-types)[text=тип развертывания]} `Виртуальная машина` и укажите ее настройки:
+1. Выберите для группы worker-узлов [тип развертывания](../../concepts/architecture#mk8s-architecture-deployment-types) `Виртуальная машина` и укажите ее настройки:
 
     - **Название группы:** должно начинаться с буквы. Может состоять только из латинских строчных букв, цифр и дефисов `-` в качестве разделителя.
     - Настройки worker-узлов:
-        - **Категория виртуальной машины**: выберите {linkto({@root}/computing/iaas/concepts/vm/flavor#iaas-flavor)[text=категорию]} предустановленных конфигураций ВМ.
+        - **Категория виртуальной машины**: выберите [категорию](/ru/computing/iaas/concepts/vm/flavor#iaas-flavor) предустановленных конфигураций ВМ.
 
-        - **Тип Node-узлов:** {linkto(../../concepts/flavors#mk8s-flavors-vm-flavor)[text=шаблон виртуальной машины]} для worker-узлов.
+        - **Тип Node-узлов:** [шаблон виртуальной машины](../../concepts/flavors#mk8s-flavors-vm-flavor) для worker-узлов.
 
           Шаблоны с высокопроизводительными CPU доступны по запросу в службу поддержки. Чтобы воспользоваться этими шаблонами, выберите опцию **Высокопроизводительные CPU**.
 
-          Подробнее в разделе {linkto(../../concepts/flavors#mk8s-flavors-vm-flavor)[text=Доступные вычислительные ресурсы]}.
+          Подробнее в разделе [Доступные вычислительные ресурсы](../../concepts/flavors#mk8s-flavors-vm-flavor).
 
-        - **Зона доступности:** {linkto({@root}/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=зона доступности]} для узлов.
+        - **Зона доступности:** [зона доступности](/ru/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) для узлов.
 
           Для отказоустойчивости рекомендуется создать несколько групп узлов в разных зонах доступности и размещать реплики приложения на этих узлах так, чтобы реплики тоже были в разных зонах доступности.
 
     - Настройки хранилища:
 
-        - **Тип диска:** {linkto(../../concepts/storage#mk8s-storage-supported-storage-types)[text=тип хранилища]}, который будет использоваться узлами.
+        - **Тип диска:** [тип хранилища](../../concepts/storage#mk8s-storage-supported-storage-types), который будет использоваться узлами.
 
-          {note:warn}
+          <warn>
+
+          
           Выбранный тип диска влияет на производительность кластера. Рекомендуется использовать тип диска `SSD` или `High-IOPS` для кластеров, которые работают в production-среде или в условиях высокой нагрузки.
-          {/note}
+          
+
+          </warn>
 
         - **Размер диска:** чем больше размер диска, тем выше его производительность в некоторых дисковых операциях.
 
     - **Количество узлов Node:** минимум один узел. Один узел не обеспечивает отказоустойчивости на уровне отдельно взятой группы узлов, два узла и более — обеспечивают.
 
-    - **Включить автомасштабирование:** включите эту опцию, чтобы разрешить {linkto(../../concepts/architecture#mk8s-architecture-scaling-features)[text=автоматическое масштабирование]} количества узлов в группе. Затем задайте минимальное и максимальное количество узлов. В этих пределах будет осуществляться масштабирование.
+    - **Включить автомасштабирование:** включите эту опцию, чтобы разрешить [автоматическое масштабирование](../../concepts/architecture#mk8s-architecture-scaling-features) количества узлов в группе. Затем задайте минимальное и максимальное количество узлов. В этих пределах будет осуществляться масштабирование.
 
-    - **Процент недоступных нод при обновлении кластера:** процентное количество узлов, которые можно вывести из группы узлов при {linkto(../../concepts/update#mk8s-update)[text=обновлении кластера]}.
+    - **Процент недоступных нод при обновлении кластера:** процентное количество узлов, которые можно вывести из группы узлов при [обновлении кластера](../../concepts/update#mk8s-update).
 
-      Вы можете установить это значение в момент создания группы узлов или перед началом {linkto(#mk8s-manage-node-group-configure-node-update)[text=обновления]} кластера. Во время обновления узлы становятся недоступными, поэтому рекомендуется обеспечить {linkto(../../concepts/update#mk8s-update-unavailable-nodes)[text=запас узлов]}, на которые Managed Containers сможет перераспределить нагрузку на время обновления. Иначе для приложений, расположенных на обновляемых узлах, не будет доступных ресурсов.
+      Вы можете установить это значение в момент создания группы узлов или перед началом [обновления](#mk8s-manage-node-group-configure-node-update) кластера. Во время обновления узлы становятся недоступными, поэтому рекомендуется обеспечить [запас узлов](../../concepts/update#mk8s-update-unavailable-nodes), на которые Managed Containers сможет перераспределить нагрузку на время обновления. Иначе для приложений, расположенных на обновляемых узлах, не будет доступных ресурсов.
 
-    - Параметры Kubernetes: укажите {linkto(../../reference/labels-and-taints#mk8s-labels-and-taints)[text=метки (labels), ограничения (taints) и исключения (tolerations)]}.
+    - Параметры Kubernetes: укажите [метки (labels), ограничения (taints) и исключения (tolerations)](../../reference/labels-and-taints#mk8s-labels-and-taints).
 1. Нажмите кнопку **Добавить группу узлов**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+## Добавить группу узлов с развертыванием на сервере Bare Metal {params[number=1.2;position=prefix;anchor=mk8s-manage-node-group-add-group-bm]}
 
-{/tabs}
+<warn>
 
-## {heading(Добавить группу узлов с развертыванием на сервере Bare Metal)[id=mk8s-manage-node-group-add-group-bm]}
 
-{note:warn}
-Добавить группу узлов с типом развертывания `Bare Metal` можно только в уже существующий кластер с {linkto(../../concepts/versions/version-support#mk8s-version-support)[text=версией]} не ниже 1.34. Если на существующем кластере этой версии не удается создать группу worker-узлов с этим типом развертывания, {linkto(../update#mk8s-update)[text=обновите]} его до версии 1.35 или выше.
-{/note}
+Добавить группу узлов с типом развертывания `Bare Metal` можно только в уже существующий кластер с [версией](../../concepts/versions/version-support#mk8s-version-support) не ниже 1.34. Если на существующем кластере этой версии не удается создать группу worker-узлов с этим типом развертывания, [обновите](../update#mk8s-update) его до версии 1.35 или выше.
 
-{tabs}
-{tab(Личный кабинет)}
+</warn>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Добавить группу узлов**.
-1. Выберите для группы worker-узлов {linkto(../../concepts/architecture#mk8s-architecture-deployment-types)[text=тип развертывания]} `Bare Metal` и укажите ее настройки:
+1. Выберите для группы worker-узлов [тип развертывания](../../concepts/architecture#mk8s-architecture-deployment-types) `Bare Metal` и укажите ее настройки:
 
     - **Название группы**: должно начинаться с буквы. Может состоять только из латинских строчных букв, цифр и дефисов `-` в качестве разделителя.
-    - **Выделенные серверы**: выберите арендованный ранее сервер Bare Metal или {linkto({@root}/computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order)[text=закажите]} новый.
+    - **Выделенные серверы**: выберите арендованный ранее сервер Bare Metal или [закажите](/ru/computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order) новый.
 
-        Для добавления в группу узлов доступны только серверы с тегом `ManagedContainers`. Тег можно задать в поле **Теги** при {linkto({@root}/computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order)[text=заказе сервера]} или {linkto({@root}/computing/bare-metal/instructions/manage-server#bare-metal-server-tag-create)[text=создать]} позже для уже заказанного сервера.
+        Для добавления в группу узлов доступны только серверы с тегом `ManagedContainers`. Тег можно задать в поле **Теги** при [заказе сервера](/ru/computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order) или [создать](/ru/computing/bare-metal/instructions/manage-server#bare-metal-server-tag-create) позже для уже заказанного сервера.
     - **Ключ подключения к серверу**: выберите уже существующий ключ для подключения к worker-узлам по SSH или создайте новый.
-    - Параметры Kubernetes:  укажите {linkto(../../reference/labels-and-taints#mk8s-labels-and-taints)[text=метки (labels) и ограничения (taints)]}.
+    - Параметры Kubernetes:  укажите [метки (labels) и ограничения (taints)](../../reference/labels-and-taints#mk8s-labels-and-taints).
     - **Подтверждаю добавление**: установите флажок, чтобы подтвердить добавление группы worker-узлов типа Bare Metal. Если на сервере Bare Metal, который вы добавляете в группу узлов, есть данные, они будут безвозвратно удалены.
 1. Нажмите кнопку **Добавить группу узлов**.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-После создания первой группы этого типа информация об узлах {linkto({@root}/computing/bare-metal/concepts/about#bare-metal-about)[text=Bare Metal]} станет доступна в разделе **Облачные вычисления** → **Bare Metal** личного кабинета {var(cloud)} на вкладке **Инстансы Kubernetes**.
+После создания первой группы этого типа информация об узлах [Bare Metal](/ru/computing/bare-metal/concepts/about#bare-metal-about) станет доступна в разделе **Облачные вычисления** → **Bare Metal** личного кабинета VK Cloud на вкладке **Инстансы Kubernetes**.
 
-## {heading(Настроить параметры масштабирования)[id=mk8s-manage-node-group-scaling-options]}
+## Настроить параметры масштабирования {params[number=1.3;position=prefix;anchor=mk8s-manage-node-group-scaling-options]}
 
 Вы можете вручную изменить размер группы worker-узлов или настроить автомасштабирование. Вы также можете изменить шаблон ВМ для уже существующей группы worker-узлов. 
 
-Эти операции подробно описаны в разделе {linkto(../scale#mk8s-instructions-scale)[text=Масштабирование узлов кластера]}.
+Эти операции подробно описаны в разделе [Масштабирование узлов кластера](../scale#mk8s-instructions-scale).
 
-## {heading(Настроить метки и ограничения)[id=mk8s-manage-node-group-labels-taints]}
+## Настроить метки и ограничения {params[number=1.4;position=prefix;anchor=mk8s-manage-node-group-labels-taints]}
 
-{note:warn}
+<warn>
+
+
 Настраивайте ограничения (taints) с осторожностью, если на узле уже размещена рабочая нагрузка.
 
 Перенастройка ограничений может привести к расселению (eviction) подов на другие узлы. Если на них не хватит ресурсов для размещения этих подов, это приведет к частичной или полной недоступности приложений, которые используют эти поды.
-{/note}
 
-<!-- после появления Terraform заменить на: Метки и ограничения можно задать как с помощью интерфейсов, поддерживаемых платформой {var(cloud)} (личный кабинет и Terraform) -->
+</warn>
+
+<!-- после появления Terraform заменить на: Метки и ограничения можно задать как с помощью интерфейсов, поддерживаемых платформой VK Cloud (личный кабинет и Terraform) -->
 
 Метки и ограничения можно задать как с помощью личного кабинета, так и с помощью `kubectl`. При назначении меток и ограничений учитывайте, что метки и ограничения, заданные с помощью интерфейсов платформы, периодически синхронизируются с кластером Kubernetes (только в одном направлении). При синхронизации метки, заданные с помощью платформы, перезапишут метки и ограничения, которые были заданы с помощью `kubectl`, если их ключи совпадают. Другие метки и ограничения, которые были заданы с помощью `kubectl` и не были перезаписаны значениями от платформы, действуют в кластере, но не отображаются в личном кабинете.
 
 <!-- после появления Terraform заменить на: ... но не отображаются, например, в личном кабинете или состоянии (state) Terraform. -->
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Найдите нужный кластер и группу узлов в нем.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Labels и Taints**.
@@ -122,39 +142,108 @@
      - Изменить существующее ограничение.
      - Удалить существующее ограничение.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+Подробнее в разделе [Метки и ограничения](../../reference/labels-and-taints#mk8s-labels-and-taints).
 
-{/tabs}
+## Настроить группы безопасности {params[number=1.5;position=prefix;anchor=mk8s-manage-node-group-security-groups]}
 
-Подробнее в разделе {linkto(../../reference/labels-and-taints#mk8s-labels-and-taints)[text=Метки и ограничения]}.
+Для группы worker-узлов на виртуальных машинах вы можете назначить пользовательские [группы безопасности](../../../../networks/vnet/instructions/secgroups#vnet-secgroups) из своего проекта. Подробнее в разделе [Сеть в кластере](../../concepts/network#mk8s-network-sg-node-groups).
 
-## {heading(Настроить параметры обновления)[id=mk8s-manage-node-group-configure-node-update]}
+### Назначить группу безопасности группе узлов {params[number=1.5.1;position=prefix;anchor=mk8s-manage-node-group-security-groups-assign]}
 
-Для повышения скорости сервис Managed Containers обновляет сразу несколько worker-узлов в группе. Чтобы максимально сохранить доступность ваших приложений и сервисов во время обновления, укажите максимальный процент недоступных узлов для группы узлов перед {linkto(../update#mk8s-update)[text=обновлением кластера]}.
+<warn>
 
-{tabs}
 
-{tab(Личный кабинет)}
+После назначения группе узлов первой пользовательской группы безопасности группа `<ИМЯ_КЛАСТЕРА>-minion` будет заменена на служебную группу. Трафик, который разрешала группа `<ИМЯ_КЛАСТЕРА>-minion`, может оказаться заблокированным. Перед назначением убедитесь, что в пользовательские группы безопасности добавлены [правила доступа](../../concepts/network#mk8s-network-sg-recommended-rules) для вашего трафика.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+Подробнее в разделе [Сеть в кластере](../../concepts/network#mk8s-network-sg-node-groups).
+
+</warn>
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
+1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
+1. Найдите нужный кластер и группу узлов в нем.
+1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Настройки firewall**.
+
+   Откроется страница со списком групп безопасности проекта. Если нужной группы безопасности нет в списке:
+
+   1. [Cоздайте ее](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add) и [добавьте правила](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) в разделе **Виртуальные сети** → **Настройки firewall**.
+   1. Вернитесь на страницу **Настройка Firewall** для группы узлов.
+
+1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы безопасности и выберите пункт **Применить**.
+1. Подтвердите действие.
+
+</tabpanel>
+</tabs>
+
+### Отвязать группу безопасности от группы узлов {params[number=1.5.2;position=prefix;anchor=mk8s-manage-node-group-security-groups-unassign]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
+1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
+1. Найдите нужный кластер и группу узлов в нем.
+1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Настройки firewall**.
+
+   Откроется страница со списком групп безопасности проекта.
+1. Нажмите ![](../../../../assets/more-icon.svg "inline") для назначенной группы безопасности и выберите пункт **Отключить для инстанса**.
+1. Подтвердите действие.
+
+   <info>
+
+   
+   Если вы отвяжете последнюю пользовательскую группу безопасности, служебная группа автоматически заменится на группу `<ИМЯ_КЛАСТЕРА>-minion`, которая разрешает весь трафик, то есть будет восстановлено состояние по умолчанию.
+   
+
+   </info>
+
+</tabpanel>
+</tabs>
+
+## Настроить параметры обновления {params[number=1.6;position=prefix;anchor=mk8s-manage-node-group-configure-node-update]}
+
+Для повышения скорости сервис Managed Containers обновляет сразу несколько worker-узлов в группе. Чтобы максимально сохранить доступность ваших приложений и сервисов во время обновления, укажите максимальный процент недоступных узлов для группы узлов перед [обновлением кластера](../update#mk8s-update).
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Найдите нужный кластер и группу узлов в нем.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Настройки обновления нод**.
 1. В появившемся окне задайте нужный процент.
 1. Нажмите кнопку **Сохранить настройки**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+Подробнее об особенностях обновления в разделе [Обновление версии кластера](../../concepts/update#mk8s-update).
 
-{/tabs}
-
-Подробнее об особенностях обновления в разделе {linkto(../../concepts/update#mk8s-update)[text=Обновление версии кластера]}.
-
-## {heading(Удалить группу узлов)[id=mk8s-manage-node-group-delete-node-group]}
+## Удалить группу узлов {params[number=1.7;position=prefix;anchor=mk8s-manage-node-group-delete-node-group]}
 
 Эту операцию можно выполнить только когда кластер запущен.
 
@@ -162,19 +251,20 @@
 
 <!-- Однако это можно сделать с помощью Terraform. -->
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Найдите нужный кластер и группу узлов в нем.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Удалить**.
 1. Нажмите кнопку **Подтвердить**.
 
-{/tab}
-
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
-
-{/tabs}
+</tabpanel>
+</tabs>

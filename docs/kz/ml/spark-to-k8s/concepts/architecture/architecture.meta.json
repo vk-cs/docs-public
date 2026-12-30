@@ -1,14 +1,8 @@
 {
-  "title": "Сервис архитектурасы",
-  "shortDescription": "Сервис жұмысының қағидаты және ML Platform-пен интеграция ерекшеліктері",
-  "metaDescription": "Сервис жұмысының қағидаты және ML Platform-пен интеграция ерекшеліктері",
-  "sectionTitle": "Сервис архитектурасы",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "08d8dd66-2cda-4137-964d-ff0f8e2829cd"
+    "title": "Сервис архитектурасы",
+    "shortDescription": "Сервис жұмысының қағидаты және ML Platform-пен интеграция ерекшеліктері",
+    "metaDescription": "Сервис жұмысының қағидаты және ML Platform-пен интеграция ерекшеліктері",
+    "sectionTitle": "Сервис архитектурасы",
+    "icon": "",
+    "weight": 2
 }

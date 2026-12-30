@@ -1,14 +1,8 @@
 {
-  "title": "MLflow Deploy-ке қосылу",
-  "shortDescription": "MLflow Deploy инстансының веб-интерфейсіне қалай қосылуға болады",
-  "metaDescription": "MLflow Deploy инстансының веб-интерфейсіне қалай қосылуға болады",
-  "sectionTitle": "MLflow Deploy-ке қосылу",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "3fda63c1-2fa7-49d0-b72f-ee46920dd110"
+    "title": "MLflow Deploy-ке қосылу",
+    "shortDescription": "MLflow Deploy инстансының веб-интерфейсіне қалай қосылуға болады",
+    "metaDescription": "MLflow Deploy инстансының веб-интерфейсіне қалай қосылуға болады",
+    "sectionTitle": "MLflow Deploy-ке қосылу",
+    "icon": "",
+    "weight": 2
 }

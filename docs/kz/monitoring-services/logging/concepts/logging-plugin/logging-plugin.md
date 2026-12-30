@@ -1,154 +1,202 @@
-# {heading(Логтау плагині)[id=logging-logging-plugin]}
+# Логтау плагині {params[number=1;position=prefix;anchor=logging-logging-plugin]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Пайдаланушы қолданбаларының логтарын Cloud Logging сервисіне жіберу `vkcloudlogs-fluent-bit-plugin` логтау плагині арқылы қосылып, бапталады. Ол [Fluent Bit](https://docs.fluentbit.io/manual) сервисі ұсынатын [Golang-плагиндеріне](https://docs.fluentbit.io/manual/development/golang-output-plugins) арналған интерфейспен жұмыс істейді.
 
-## {heading(Плагиннің авторизация параметрлері)[id=logging-auth-parameters]}
+## Плагиннің авторизация параметрлері {params[number=1.1;position=prefix;anchor=logging-auth-parameters]}
 
-[cols="1,1,2,2", options="header"]
-|===
-| Параметр
-| Міндетті
-| Сипаттама
-| Қайдан табуға болады
-
-| `auth_url`
-| ![](../../../../assets/check.svg "inline")
-| Keystone сервисінің эндпоинті
-| {var(cloud)} [жеке кабинетінде](https://kz.cloud.vk.kz/app/any/project/keys) орналасқан Auth URL параметрі
-
-| `project_id`
-| ![](../../../../assets/check.svg "inline")
-| Логтар жазылатын {var(cloud)} жобасының идентификаторы
-| {var(cloud)} [жеке кабинетінде](https://kz.cloud.vk.kz/app/any/project/keys) орналасқан Project ID параметрі.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3335%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Параметр</th>
+<th class="tableblock halign-left valign-top"> Міндетті</th>
+<th class="tableblock halign-left valign-top"> Сипаттама</th>
+<th class="tableblock halign-left valign-top"> Қайдан табуға болады</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `auth_url`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Keystone сервисінің эндпоинті</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VK Cloud [жеке кабинетінде](https://kz.cloud.vk.kz/app/any/project/keys) орналасқан Auth URL параметрі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `project_id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтар жазылатын VK Cloud жобасының идентификаторы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VK Cloud [жеке кабинетінде](https://kz.cloud.vk.kz/app/any/project/keys) орналасқан Project ID параметрі.
 
 Мысал: `a1b2c3d4e5f6g7h8i9a1b2c3d4e5f6g7`
 
-`mcs1234567890` түріндегі Project Name-пен шатастырмаңыз
+`mcs1234567890` түріндегі Project Name-пен шатастырмаңыз</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `user_id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтар кімнің атынан жазылатын болса, сол пайдаланушының ID-і</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VK Cloud жеке кабинетінде [Есептік деректерді генерациялау](https://kz.cloud.vk.kz/app/services/monitoring/logging/settings) қойындысында жасалады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `user_name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтар кімнің атынан жазылатын болса, сол пайдаланушының логині</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VK Cloud [жеке кабинетінде](https://kz.cloud.vk.kz/app/any/project/keys) орналасқан Username параметрі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `password`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтар кімнің атынан жазылатын болса, сол пайдаланушының құпиясөзі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `user_id` үшін құпиясөз VK Cloud жеке кабинетінде [Есептік деректерді генерациялау](https://kz.cloud.vk.kz/app/services/monitoring/logging/settings) қойындысында жасалады.
 
-| `user_id`
-| ![](../../../../assets/no.svg "inline")
-| Логтар кімнің атынан жазылатын болса, сол пайдаланушының ID-і
-| {var(cloud)} жеке кабинетінде [Есептік деректерді генерациялау](https://kz.cloud.vk.kz/app/services/monitoring/logging/settings) қойындысында жасалады
-
-| `user_name`
-| ![](../../../../assets/no.svg "inline")
-| Логтар кімнің атынан жазылатын болса, сол пайдаланушының логині
-| {var(cloud)} [жеке кабинетінде](https://kz.cloud.vk.kz/app/any/project/keys) орналасқан Username параметрі
-
-| `password`
-| ![](../../../../assets/no.svg "inline")
-| Логтар кімнің атынан жазылатын болса, сол пайдаланушының құпиясөзі
-| `user_id` үшін құпиясөз {var(cloud)} жеке кабинетінде [Есептік деректерді генерациялау](https://kz.cloud.vk.kz/app/services/monitoring/logging/settings) қойындысында жасалады.
-
-`user_name` үшін {var(cloud)} жеке кабинетіне кіруге арналған құпиясөз қолданылады
-
-| `key_file`
-| ![](../../../../assets/no.svg "inline")
-| Құрамында `user_id` және `password` мәндері бар JSON файлы
-| <!--- no ---!>
-
-| `internal`
-| ![](../../../../assets/no.svg "inline")
-| Сервистердің техникалық логтарын жазу қосыла ма, соны көрсететін параметр:
+`user_name` үшін VK Cloud жеке кабинетіне кіруге арналған құпиясөз қолданылады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `key_file`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Құрамында `user_id` және `password` мәндері бар JSON файлы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> <!--- no ---!></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `internal`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Сервистердің техникалық логтарын жазу қосыла ма, соны көрсететін параметр:
 
 * `true` — қосылған;
 * `false` — өшірілген.
 
-Әдепкі бойынша: `true`
-| <!--- no ---!>
-
-|===
+Әдепкі бойынша: `true`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> <!--- no ---!></p></td>
+</tr>
+</tbody>
+</table>
 
 Пайдаланушының есептік деректерін көрсетудің рұқсат етілген нұсқалары:
 
 - `user_id` және `password`;
 - `key_file`;
-- `user_name` және `password` (мысалы, {var(cloud)} жеке кабинетіне кіруге арналған логиніңіз бен құпиясөзіңіз).
+- `user_name` және `password` (мысалы, VK Cloud жеке кабинетіне кіруге арналған логиніңіз бен құпиясөзіңіз).
 
-{note:warn}
+<warn>
+
+
 
 Cloud Logging сервисі үшін генерацияланған аккаунттарда тек логтарды жазу құқығы бар. Сондықтан оларды пайдаланып авторизациялау қауіпсіздеу нұсқа ретінде ұсынылады.
 
-{/note}
+</warn>
 
-## {heading(Плагин конфигурациясының параметрлері)[id=logging-conf-parameters]}
+## Плагин конфигурациясының параметрлері {params[number=1.2;position=prefix;anchor=logging-conf-parameters]}
 
-[cols="1,1,3", options="header"]
-|===
-| Параметр
-| Міндетті
-| Сипаттама
-
-| `server_host_port`
-| ![](../../../../assets/check.svg "inline")
-| Cloud Logging сервисінің адресі (`cloudlogs.mcs.mail.ru:443`)
-
-| `service_id`
-| ![](../../../../assets/no.svg "inline")
-| Логтау жүйесіндегі сервис идентификаторы:
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Параметр</th>
+<th class="tableblock halign-left valign-top"> Міндетті</th>
+<th class="tableblock halign-left valign-top"> Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `server_host_port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Cloud Logging сервисінің адресі (`cloudlogs.mcs.mail.ru:443`)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `service_id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтау жүйесіндегі сервис идентификаторы:
 
 * `databases` — Cloud Databases сервисі.
 * `containers` — Managed Containers сервисі.
 
 Көрсетілмесе, `default` мәні беріледі.
 
-Қажет болса, жеке идентификаторларыңызды [техникалық қолдау](/kz/contacts) арқылы немесе бөлімнің **Мониторинг → Логтау** баптауларындағы **Өзге ресурстар** [қойындысында](https://kz.cloud.vk.kz/app/services/monitoring/logging/settings) өзіңіз жасай аласыз
-
-| `group_id`
-| ![](../../../../assets/no.svg "inline")
-| Логтар тобының идентификаторы. Әдепкі бойынша: Fluent Bit жүйесінде оқиғаға тағайындалған [Tag](https://docs.fluentbit.io/manual/concepts/key-concepts#tag) параметрінің мәні
-
-| `group_id_key`
-| ![](../../../../assets/no.svg "inline")
-| Логтар тобының идентификаторы бар параметрдің атауы. `group_id` параметрі көрсетілмесе қолданылады
-
-| `stream_id`
-| ![](../../../../assets/no.svg "inline")
-| Логтар көзінің идентификаторы, мысалы, инстанс идентификаторы (`instance_id`) немесе ВМ (`vm_id`). Әдепкі бойынша: бос мән
-
-| `stream_id_key`
-| ![](../../../../assets/no.svg "inline")
-| Логтар көзінің идентификаторы бар параметрдің атауы. `stream_id` параметрі көрсетілмесе қолданылады
-
-| `message_key`
-| ![](../../../../assets/no.svg "inline")
-| Әрбір лог жазбасына қосылатын хабарлама бар параметрдің атауы. Әдепкі бойынша: `message`
-
-| `level_key`
-| ![](../../../../assets/no.svg "inline")
-| Логтау деңгейінің мәні бар параметрдің атауы. Әдепкі бойынша: `level`
-
-| `default_level`
-| ![](../../../../assets/no.svg "inline")
-| Логтау деңгейінің мәні. `level_key` ішінде берілген атауы бар параметр көрсетілмесе қолданылады. Әдепкі бойынша: `debug`
-
-| `default_payload`
-| ![](../../../../assets/no.svg "inline")
-| Әрбір лог жазбасының `payload` өрісіне қосылатын кілт/мән жұптары бар JSON форматындағы жол.
+Қажет болса, жеке идентификаторларыңызды [техникалық қолдау](/kz/contacts) арқылы немесе бөлімнің **Мониторинг → Логтау** баптауларындағы **Өзге ресурстар** [қойындысында](https://kz.cloud.vk.kz/app/services/monitoring/logging/settings) өзіңіз жасай аласыз</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `group_id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтар тобының идентификаторы. Әдепкі бойынша: Fluent Bit жүйесінде оқиғаға тағайындалған [Tag](https://docs.fluentbit.io/manual/concepts/key-concepts#tag) параметрінің мәні</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `group_id_key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтар тобының идентификаторы бар параметрдің атауы. `group_id` параметрі көрсетілмесе қолданылады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `stream_id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтар көзінің идентификаторы, мысалы, инстанс идентификаторы (`instance_id`) немесе ВМ (`vm_id`). Әдепкі бойынша: бос мән</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `stream_id_key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтар көзінің идентификаторы бар параметрдің атауы. `stream_id` параметрі көрсетілмесе қолданылады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `message_key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Әрбір лог жазбасына қосылатын хабарлама бар параметрдің атауы. Әдепкі бойынша: `message`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `level_key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтау деңгейінің мәні бар параметрдің атауы. Әдепкі бойынша: `level`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `default_level`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Логтау деңгейінің мәні. `level_key` ішінде берілген атауы бар параметр көрсетілмесе қолданылады. Әдепкі бойынша: `debug`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `default_payload`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Әрбір лог жазбасының `payload` өрісіне қосылатын кілт/мән жұптары бар JSON форматындағы жол.
 
 Мысал: `{"tag": "example", "case": 3}`
 
-Әдепкі бойынша: бос жол
-
-| `tls_on`
-| ![](../../../../assets/no.svg "inline")
-| `server_host_port` адресі үшін TLS протоколы қосылған-қосылмағанын көрсететін параметр:
-
-* `true` — қосылған;
-* `false` — өшірілген.
-
-Әдепкі бойынша: `true`
-
-| `tls_verify`
-| ![](../../../../assets/no.svg "inline")
-| `server_host_port` адресі үшін TLS сертификатын тексеру қосылған-қосылмағанын көрсететін параметр:
+Әдепкі бойынша: бос жол</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `tls_on`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `server_host_port` адресі үшін TLS протоколы қосылған-қосылмағанын көрсететін параметр:
 
 * `true` — қосылған;
 * `false` — өшірілген.
 
-Әдепкі бойынша: `true`
-|===
+Әдепкі бойынша: `true`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `tls_verify`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `server_host_port` адресі үшін TLS сертификатын тексеру қосылған-қосылмағанын көрсететін параметр:
 
-Авторизация және конфигурация параметрлері арқылы плагинді баптау мысалдары {linkto(../../instructions/connect-plugin#logging-connect-plugin)[text=%text]} және {linkto(../../instructions/manage-vkcloudlogs-plugin#logging-manage-plugin)[text=%text]} бөлімдерінде келтірілген.
+* `true` — қосылған;
+* `false` — өшірілген.
+
+Әдепкі бойынша: `true`</p></td>
+</tr>
+</tbody>
+</table>
+
+Авторизация және конфигурация параметрлері арқылы плагинді баптау мысалдары [Плагинді орнату](../../instructions/connect-plugin#logging-connect-plugin) және [Логтау агентін басқару](../../instructions/manage-vkcloudlogs-plugin#logging-manage-plugin) бөлімдерінде келтірілген.

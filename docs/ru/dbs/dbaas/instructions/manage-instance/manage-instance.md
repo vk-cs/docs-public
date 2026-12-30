@@ -1,9 +1,10 @@
-# {heading(Управление инстансом БД)[id=dbaas-manage-instance]}
+# Управление инстансом БД {params[number=1;position=prefix;anchor=dbaas-manage-instance]}
 
-{ifdef(public)}
 Основные операции с инстансами различных типов СУБД.
 
-{note:warn}
-Поддержка функциональности автомасштабирования дисков зависит от {linkto(../../concepts/disks-autoscaling#dbaas-disks-autoscaling-autoscaling)[text=типа и версии СУБД]}.
-{/note}
-{/ifdef}
+<warn>
+
+
+Поддержка функциональности автомасштабирования дисков зависит от [типа и версии СУБД](../../concepts/disks-autoscaling#dbaas-disks-autoscaling-autoscaling).
+
+</warn>

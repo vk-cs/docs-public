@@ -1,25 +1,10 @@
 {
-  "title": "Пайдалану шарттары",
-  "shortDescription": "",
-  "metaDescription": "«VK Cloud» платформасын пайдалану шарттары 01.02.2025 бастап",
-  "sectionTitle": "Пайдалану шарттары",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 0,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "846564bf-5470-4c53-8f3b-897edc556300"
+    "title": "Пайдалану шарттары",
+    "shortDescription": "",
+    "metaDescription": "«VK Cloud» платформасын пайдалану шарттары 01.02.2025 бастап",
+    "sectionTitle": "Пайдалану шарттары",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 0
 }

@@ -1,10 +1,17 @@
-# {heading(Connecting to Linux VM)[id=iaas-vm-connect-nix]}
+# Connecting to Linux VM {params[number=1;position=prefix;anchor=iaas-vm-connect-nix]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The recommended way to connect to a Linux VM is via SSH using a key pair.
 
-## {heading(1. Check ability to connect via SSH)[id=iaas-vm-connect-nix-ssh]}
+## 1. Check ability to connect via SSH {params[number=1.1;position=prefix;anchor=iaas-vm-connect-nix-ssh]}
 
 To connect via SSH, an SSH server must be running on the virtual machine. On Linux virtual machines created in VK Cloud, the OpenSSH server is installed and started by default.
 
@@ -14,29 +21,35 @@ Before connecting, make sure that the following conditions are met:
 - remote access via SSH protocol (TCP port `22`) is allowed in the VM network settings — [add](/en/networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg) `ssh` security group;
 - the VM has an external (“floating”) IP address available for connection.
 
-   {note:info}
+   <info>
+
+   
 
    The external IP address of the VM can be viewed in [management console](https://msk.cloud.vk.com/app/en/) VK Cloud in the section **Cloud Servers → Virtual machines**.
 
-   {/note}
+   
+
+   </info>
 
 Instead of an external IP address, you can use the fully qualified domain name of the virtual machine (FQDN). Properly configured DNS records are required to connect using a fully qualified domain name.
 
-{note:info}
+<info>
+
+
 
 VK Cloud provides [DNS servers](/en/networks/dns/publicdns) to which you can delegate your domain.
 
-{/note}
+</info>
 
 The virtual machines that were created from the FreeBSD and Bitrix images offered by the VK Cloud platform do not support working with an external `ext-net` network. To connect via SSH to such a VM, it is necessary that it is on a private network with DHCP enabled.
 
 If SSH connection to the VM is not possible or unavailable, use the [VNC console](../../vm-console#the_vnc_console).
 
-## {heading(2. Prepare credentials)[id=iaas-vm-connect-nix-credentials]}
+## 2. Prepare credentials {params[number=1.2;position=prefix;anchor=iaas-vm-connect-nix-credentials]}
 
 To connect to the VM via SSH, [find out](../../../../concepts/about#default_account) the name of the default OS user. Write it down.
 
-## {heading(3. Check for key pair)[id=iaas-vm-connect-nix-key-pared]}
+## 3. Check for key pair {params[number=1.3;position=prefix;anchor=iaas-vm-connect-nix-key-pared]}
 
 To connect to a VM over SSH using a key pair, it is necessary that the public key is stored on the virtual machine in the file `~/.ssh/authorized_keys`, and the file with the private key is located on the computer from which the connection is being made.
 
@@ -47,11 +60,17 @@ If the VM was created on the VK Cloud platform:
 
 If one or both of the keys from the pair are lost, follow the [recovery instructions](../../vm-manage#iaas-vm-manage-recovery-access-key).
 
-## {heading(4. Connect to VM)[id=iaas-vm-connect-nix-os]}
+## 4. Connect to VM {params[number=1.4;position=prefix;anchor=iaas-vm-connect-nix-os]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux/macOS</tab>
+<tab>Windows 10/11</tab>
+<tab>Windows 7/8</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux/macOS)}
+
 
 1. (Optional) Configure access rights to the key file:
 
@@ -73,17 +92,32 @@ If one or both of the keys from the pair are lost, follow the [recovery instruct
       ssh -i <KEY_PATH> <USERNAME>@<FQDN_OF_VM>
       ```
 
-   {include(/en/_includes/_ssh-warning.md)[tags=new-host]}
+   
+   If this is the first connection, a confirmation request will appear:
+   
+   ```txt
+   The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+   ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+   Are you sure you want to continue connecting (yes/no)?
+   ```
+   
+   Type `yes` in the command prompt and press ENTER.
+   
 
-   {note:info}
+   <info>
+
+   
 
    The first time you connect to a VM created from a Bitrix VK Cloud image, a request to change the password for the `root` user will appear in the console. Enter the current `bitrix` password and enter the new password twice.
 
-   {/note}
+   
 
-{/tab}
+   </info>
 
-{tab(Windows 10/11)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. (Optional) Configure access rights to the private key file:
 
@@ -108,17 +142,32 @@ If one or both of the keys from the pair are lost, follow the [recovery instruct
       ssh -i <KEY_PATH> <USERNAME>@<FQDN_OF_VM>
       ```
 
-   {include(/en/_includes/_ssh-warning.md)[tags=new-host]}
+   
+   If this is the first connection, a confirmation request will appear:
+   
+   ```txt
+   The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+   ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+   Are you sure you want to continue connecting (yes/no)?
+   ```
+   
+   Type `yes` in the command prompt and press ENTER.
+   
 
-   {note:info}
+   <info>
+
+   
 
    The first time you connect to a VM created from a Bitrix VK Cloud image, a request to change the password for the `root` user will appear in the console. Enter the current `bitrix` password and enter the new password twice.
 
-   {/note}
+   
 
-{/tab}
+   </info>
 
-{tab(Windows 7/8)}
+</tabpanel>
+<tabpanel>
+
+
 
 In Windows 7/8, use the PuTTY application to connect via SSH.
 
@@ -148,18 +197,23 @@ In Windows 7/8, use the PuTTY application to connect via SSH.
    7. In the terminal window that opens, you will be prompted to enter the OS user name.
    8. Enter the VM operating system user name. As a result, a connection to the server should be established.
 
-      {note:info}
+      <info>
+
+      
 
       The first time you connect to a VM created from a Bitrix VK Cloud image, a request to change the password for the `root` user will appear in the console. Enter the current `bitrix` password and enter the new password twice.
 
-      {/note}
+      
 
-{/tab}
+      </info>
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-{note:warn}
+<warn>
+
+
 
 If you could not connect to the VM via SSH, use the instructions from the article [Network in a Linux VM](../../../../troubleshooting/linux-vm-network).
 
-{/note}
+</warn>

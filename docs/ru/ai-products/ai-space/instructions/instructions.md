@@ -1,3 +1,3 @@
-# {heading(Пошаговые инструкции)[id=ai-space-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=ai-space-instructions]}
 
 В VK AI Space вы можете работать с организацией, проектами, моделями, API-ключами и лицевым счетом. Здесь описаны операции, которые можно выполнить в сервисе.

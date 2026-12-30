@@ -1,25 +1,10 @@
 {
-  "title": "Іс-шараларға қатысуды ұйымдастыру бойынша қызметтер көрсету туралы келісім",
-  "shortDescription": "",
-  "metaDescription": "01.02.2025 бастап іс-шараларға қатысуды ұйымдастыру бойынша қызметтер көрсету туралы келісім",
-  "sectionTitle": "Іс-шараларға қатысуды ұйымдастыру бойынша қызметтер көрсету туралы келісім",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 24,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "61109c24-7248-4c86-9466-785f9d9ede0c"
+    "title": "Іс-шараларға қатысуды ұйымдастыру бойынша қызметтер көрсету туралы келісім",
+    "shortDescription": "",
+    "metaDescription": "01.02.2025 бастап іс-шараларға қатысуды ұйымдастыру бойынша қызметтер көрсету туралы келісім",
+    "sectionTitle": "Іс-шараларға қатысуды ұйымдастыру бойынша қызметтер көрсету туралы келісім",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 24
 }

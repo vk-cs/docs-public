@@ -2,7 +2,7 @@ An AI consultant for VK Cloud is a Telegram bot based on artificial intelligence
 
 The AI consultant works only with public documentation and does not have access to internal systems of VK Cloud. For example, it will not be able to answer questions about the status of your technical support request.
 
-## {heading(How to use AI consultant)[id=using_ai_bot]}
+## How to use AI consultant {params[anchor=using_ai_bot]}
 
 1.	Go to the AI consultant via [direct link](https://t.me/vk_cloud_support_bot) or find it in Telegram by searching `@vk_cloud_support_bot` or `AI consultant VK Cloud`.
 
@@ -18,20 +18,29 @@ The AI consultant works only with public documentation and does not have access 
 
     * Avoid slang and abbreviations, as the bot may not understand them.
 
-    {note:warn}
+    <warn>
+
+    
 
     To protect confidential information, do not use personal data, logins and passwords in your questions. Such information is not required for the AI ​consultant to work.
 
-    {/note}
+    
 
-    {cut(Examples of questions the bot handles well)}
+    </warn>
+
+    <details>
+    <summary>Examples of questions the bot handles well</summary>
+
 
     * How to create a virtual machine using terraform?
     * How to set up security groups?
 
-    {/cut}
+    
+    </details>
 
-    {cut(An example of a question that the bot will answer inaccurately)}
+    <details>
+    <summary>An example of a question that the bot will answer inaccurately</summary>
+
 
     Consider the question: "scaling a cluster". What difficulties will the bot face when answering?
 
@@ -47,15 +56,19 @@ The AI consultant works only with public documentation and does not have access 
         * How to set up automatic scaling of a Kubernetes cluster?
         * For which databases is cluster scaling supported?
 
-    {/cut}
+    
+    </details>
 
 1. To make sure the answer is correct, check the documentation links attached to it. If all links are irrelevant, the answer will not be complete and accurate enough. In this case, try to clarify the question: describe the problem in more detail, specify the subject area, and use more precise terms.
 
-    {cut(Example of an irrelevant answer)}
+    <details>
+    <summary>Example of an irrelevant answer</summary>
+
 
     You asked about a VM or a database, and the links show that the AI ​consultant only used documentation for the 1C GRM service or Marketplace. Most likely, these are not the sections that are needed to answer your question. Try to clarify the question.
 
-    {/cut}
+    
+    </details>
 
 1. Rate the usefulness of the answer by clicking one of the buttons provided. Your feedback will help improve the AI consultant.
 
@@ -69,7 +82,7 @@ If the AI consultant was unable to help you, please contact technical support us
 * Explain how to build and implement solutions based on the VK Cloud platform. For example, the bot can tell you how to build a Lakehouse solution or how to make your application fault-tolerant.
 * Provide instructions on how to publish your applications in the VK Cloud marketplace.
 
-## {heading(How AI consultant works)[id=how_bot_works]}
+## How AI consultant works {params[anchor=how_bot_works]}
 
 The AI consultant uses an [LLM](https://en.wikipedia.org/wiki/Large_language_model) (Large Language Model) — a neural linguistic network trained on a large amount of data to understand and process texts in natural languages. To interact with the LLM, the AI ​​consultant uses the [RAG](https://en.wikipedia.org/wiki/Retrieval-augmented_generation) method (Retrieval Augmented Generation), i.e. supplements the user's question with *context* — a set of texts obtained as a result of searching for relevant information in the VK Cloud public documentation.
 

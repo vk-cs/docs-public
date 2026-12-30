@@ -1,8 +1,15 @@
-# {heading(Connecting to MLflow Deploy)[id=mlflowdeploy-instructions-connect]}
+# Connecting to MLflow Deploy {params[number=1;position=prefix;anchor=mlflowdeploy-instructions-connect]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **ML Platform** → **Instances** section.
 1. Click the link in the **DNS name** column for the desired MLflow Deploy instance.
 1. Log in to the instance:

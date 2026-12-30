@@ -1,19 +1,8 @@
 {
-  "title": "Установка и настройка аддонов",
-  "shortDescription": "Установка и настройка, включающая редактирование кода аддонов",
-  "metaDescription": "Установка и настройка аддонов, включая редактирование их кода, для кластеров Kubernetes в сервисе Managed Containers на платформе VK Cloud",
-  "sectionTitle": "Установка и настройка аддонов",
-  "icon": "",
-  "weight": 2,
-  "additionalUuids": ["d26578b5-6854-49c6-8d36-ad8402bfe188"],
-  "uuid": "372e7a27-7565-48c6-98b0-79d3459602a9",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Установка и настройка аддонов",
+    "shortDescription": "Установка и настройка, включающая редактирование кода аддонов",
+    "metaDescription": "Установка и настройка аддонов, включая редактирование их кода, для кластеров Kubernetes в сервисе Managed Containers на платформе VK Cloud",
+    "sectionTitle": "Установка и настройка аддонов",
+    "icon": "",
+    "weight": 2
 }

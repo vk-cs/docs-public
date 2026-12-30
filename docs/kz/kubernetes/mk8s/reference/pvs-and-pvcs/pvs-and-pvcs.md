@@ -1,6 +1,13 @@
-# {heading(Тұрақты томдар және PVC)[id=mk8s-pvs-and-pvcs]}
+# Тұрақты томдар және PVC {params[number=1;position=prefix;anchor=mk8s-pvs-and-pvcs]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Тұрақты том ([Persistent Volume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), PV) Kubernetes кластерлерінде деректерді ұзақ мерзімді сақтауға мүмкіндік береді. PV-де сақталатын деректер жеке контейнер немесе тұтас под істен шыққан кезде жоғалмайды.
 
@@ -21,13 +28,15 @@
   - не осы PV-ді кластердің бір түйіні арқылы RWO режимінде монтирлеу;
   - не осы PV-ді кластердің бірнеше түйіні арқылы RWX режимінде монтирлеу.
 
-{note:info}
+<info>
 
-Managed Containers ішінде RWX режиміндегі PVC-ге қол жеткізу іске асырылмаған. Әртүрлі түйіндердегі бірнеше подтан деректерге ортақ қолжеткізуді ұйымдастыру үшін бөлек виртуалды машинада {linkto(../../../../computing/iaas/instructions/fs-manage#iaas-fs-manage)[text=NFS-серверді]} өрістетіңіз.
 
-{/note}
 
-## {heading(PV және PVC өмірлік циклі)[id=mk8s-pvs-and-pvcs-life-cycle]}
+Managed Containers ішінде RWX режиміндегі PVC-ге қол жеткізу іске асырылмаған. Әртүрлі түйіндердегі бірнеше подтан деректерге ортақ қолжеткізуді ұйымдастыру үшін бөлек виртуалды машинада [NFS-серверді](../../../../computing/iaas/instructions/fs-manage#iaas-fs-manage) өрістетіңіз.
+
+</info>
+
+## PV және PVC өмірлік циклі {params[number=1.1;position=prefix;anchor=mk8s-pvs-and-pvcs-life-cycle]}
 
 PV және PVC өмірлік циклі подтардың өмірлік цикліне тәуелді емес және [төрт дәйекті кезеңнен](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#lifecycle-of-a-volume-and-claim) тұрады:
 
@@ -36,7 +45,7 @@ PV және PVC өмірлік циклі подтардың өмірлік ци
 1. Пайдалану (using).
 1. Босату (reclaiming).
 
-### {heading(1. Дайындау)[id=mk8s-pvs-and-pvcs-prepare]}
+### 1. Дайындау {params[number=1.1.1;position=prefix;anchor=mk8s-pvs-and-pvcs-prepare]}
 
 PV-ді PVC арқылы сұрауға болу үшін, оны мына тәсілдердің бірімен алдын ала дайындау керек:
 
@@ -45,7 +54,7 @@ PV-ді PVC арқылы сұрауға болу үшін, оны мына тә�
 
 Динамикалық дайындау үшін екі шарттың орындалуы қажет:
 
-- Kubernetes кластерінде storage classes бапталған болуы тиіс. Managed Containers кластерлерінде {linkto(../../concepts/storage#mk8s-storage-storage-classes)[text=алдын ала бапталған storage classes]} бар.
+- Kubernetes кластерінде storage classes бапталған болуы тиіс. Managed Containers кластерлерінде [алдын ала бапталған storage classes](../../concepts/storage#mk8s-storage-storage-classes) бар.
 
 - PVC үшін бұрыннан бар әрі сәйкес келетін PV табылмауы керек.
 
@@ -54,9 +63,9 @@ PV-ді PVC арқылы сұрауға болу үшін, оны мына тә�
 - PVC ішінде анық көрсетілген storage class;
 - егер storage class PVC ішінде анық көрсетілмесе, әдепкі бойынша storage class.
 
-Managed Containers кластерлерінде әдепкі бойынша storage class {linkto(../../concepts/storage#mk8s-storage-storage-classes)[text=бапталмаған]}. Егер PVC ішінде storage class-ты анық көрсетуді жоспарламасаңыз, онда PVC жасамас бұрын [әдепкі бойынша storage class-ты қолмен таңдаңыз](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/).
+Managed Containers кластерлерінде әдепкі бойынша storage class [бапталмаған](../../concepts/storage#mk8s-storage-storage-classes). Егер PVC ішінде storage class-ты анық көрсетуді жоспарламасаңыз, онда PVC жасамас бұрын [әдепкі бойынша storage class-ты қолмен таңдаңыз](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/).
 
-### {heading(2. Байланыстыру)[id=mk8s-pvs-and-pvcs-bound]}
+### 2. Байланыстыру {params[number=1.1.2;position=prefix;anchor=mk8s-pvs-and-pvcs-bound]}
 
 Жұмыс жүктемелерінде пайдалану үшін PV және PVC «бірге бір» қағидаты бойынша байланысады. Байланыстырылған PV-ді басқа PVC-лермен пайдалану мүмкін емес.
 
@@ -66,7 +75,9 @@ Kubernetes кластерінде жаңа PVC пайда болған кезд�
 
    Егер PVC ішінде берілген параметрлерге дәл сәйкес келетін қолжетімді PV болмаса, артық сипаттамалары бар PV таңдалуы мүмкін. Қолжетімді PV-лер мен жасалып жатқан PVC-лерді қадағалаңыз, сонда үлкен көлемдегі барлық PV-лер шағын сақтау көлемін сұрайтын PVC-лермен байланыстырылатын жағдайға жол бермейсіз. Мұндай PV-лердегі орын тиімсіз жұмсалады және кластерде үлкен сақтау көлемін қажет ететін PVC-лер пайда болған кезде олар байланыстыру үшін қолжетімсіз болады.
 
-   {cut(PV таңдау мысалы)}
+   <details>
+   <summary>PV таңдау мысалы</summary>
+
 
    Мысалы, кластерде мыналар бар болсын:
 
@@ -80,7 +91,8 @@ Kubernetes кластерінде жаңа PVC пайда болған кезд�
    - PV көлемі сұралған көлемнен артық және PV PVC-де көрсетілгеннен көбірек режимдерді қолдайды;
    - көлемі бірінші PV сияқты, бірақ қол жеткізу режимдерінің жиынтығы кеңірек болатын үшінші PV бар.
 
-   {/cut}
+   
+   </details>
 
 1. Kubernetes келесі әрекеттердің бірін орындайды:
 
@@ -89,11 +101,11 @@ Kubernetes кластерінде жаңа PVC пайда болған кезд�
 
 1. Ешбір PV-мен байланыстыру мүмкін болмаған PVC `Unbound` күйінде болады. Жұмыс жүктемелері мұндай PVC-ні том ретінде пайдалана алмайды. Егер кластерде жаңа PV-лер пайда болса, Kubernetes мұндай PVC-ні олармен мерзімді түрде байланыстыруға тырысады.
 
-### {heading(3. Пайдалану)[id=mk8s-pvs-and-pvcs-using]}
+### 3. Пайдалану {params[number=1.1.3;position=prefix;anchor=mk8s-pvs-and-pvcs-using]}
 
 Kubernetes PVC-ні PV-мен байланыстырғаннан кейін, бұл PVC жұмыс жүктемесі тарапынан кәдімгі том ретінде пайдаланыла алады.
 
-### {heading(4. Босату)[id=mk8s-pvs-and-pvcs-release]}
+### 4. Босату {params[number=1.1.4;position=prefix;anchor=mk8s-pvs-and-pvcs-release]}
 
 PVC енді қажет болмай, жойылған кезде, осы PVC-мен байланыстырылған PV-ге берілген босату саясаты (reclaim policy) қолданылады.
 
@@ -112,18 +124,21 @@ PVC енді қажет болмай, жойылған кезде, осы PVC-м
 
   Таңдалған PV түріне байланысты PV-мен байланысқан төменгі деңгейдегі сақтау орны да жойылуы мүмкін.
 
-  {note:warn}
+  <warn>
+
+  
 
   Бұл саясатты және оны іске асыратын storage classes-ті сақтықпен пайдаланыңыз: деректер жоғалуы мүмкін.
-  VK Cloud-та, {linkto(../../concepts/storage#mk8s-storage-csi)[text=Cinder CSI-пен интеграцияның]} арқасында PV жойылған кезде соған байланыстырылған VK Cloud бұлттық дискісі де жойылады.
+  VK Cloud-та, [Cinder CSI-пен интеграцияның](../../concepts/storage#mk8s-storage-csi) арқасында PV жойылған кезде соған байланыстырылған VK Cloud бұлттық дискісі де жойылады.
 
-  {/note}
+  
 
-Managed Containers кластерлерінде таңдалған сақтау түрі {linkto(../../concepts/storage#mk8s-storage-reclaim-policies)[text=қолжетімді босату саясаттарына]} әсер етеді.
+  </warn>
 
-## {heading(Сондай-ақ қараңыз)[id=mk8s-pvs-and-pvcs-see-also]}
+Managed Containers кластерлерінде таңдалған сақтау түрі [қолжетімді босату саясаттарына](../../concepts/storage#mk8s-storage-reclaim-policies) әсер етеді.
 
-- {linkto(../../concepts/storage#mk8s-storage)[text=Managed Containers ішіндегі сақтау қалай ұйымдастырылған]}.
-- {linkto(../../concepts/storage#mk8s-storage-storage-classes)[text=Алдын ала бапталған storage classes тізімі]}.
-- Әртүрлі PVC пайдаланылуын көрсететін {linkto(../../how-to-guides/storage#mk8s-storage)[text=пайдалану сценарийі]}.
+## Сондай-ақ қараңыз {params[number=1.2;position=prefix;anchor=mk8s-pvs-and-pvcs-see-also]}
+
+- [Managed Containers ішіндегі сақтау қалай ұйымдастырылған](../../concepts/storage#mk8s-storage).
+- [Алдын ала бапталған storage classes тізімі](../../concepts/storage#mk8s-storage-storage-classes).
 - PVC және PV туралы толығырақ ақпараты бар [Kubernetes ресми құжаттамасы](https://kubernetes.io/docs/concepts/storage/persistent-volumes).

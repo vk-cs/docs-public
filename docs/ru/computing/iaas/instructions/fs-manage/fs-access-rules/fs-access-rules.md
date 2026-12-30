@@ -1,13 +1,18 @@
-# {heading(Управление правилами доступа)[id=iaas-fs-access-rules]}
+# Управление правилами доступа {params[number=1;position=prefix;anchor=iaas-fs-access-rules]}
 
-## {heading(Добавление правила доступа)[id=iaas-fs-access-rules-adding]}
+## Добавление правила доступа {params[number=1.1;position=prefix;anchor=iaas-fs-access-rules-adding]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужное файловое хранилище.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**.
 1. Нажмите на имя нужного файлового хранилища.
 1. Перейдите на вкладку **Правила доступа**.
@@ -15,12 +20,13 @@
 1. Укажите IP или адрес подсети источника и режим доступа.
 1. Нажмите **Добавить правило**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Добавьте правило доступа с помощью команды:
 
    ```console
@@ -41,30 +47,35 @@
 
    Здесь `<ХРАНИЛИЩЕ>` — имя или идентификатор файлового хранилища.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление правила доступа {params[number=1.2;position=prefix;anchor=iaas-fs-access-rules-deleting]}
 
-## {heading(Удаление правила доступа)[id=iaas-fs-access-rules-deleting]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужное файловое хранилище.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**.
 1. Нажмите на имя нужного файлового хранилища.
 1. Перейдите на вкладку **Правила доступа**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного правила и выберите пункт **Удалить**.
 1. Нажмите **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Получите идентификатор нужного правила, запросив список правил доступа:
 
    ```console
@@ -84,6 +95,5 @@
    - `<ХРАНИЛИЩЕ>` — имя или идентификатор файлового хранилища.
    - `<ID_ПРАВИЛА>` — идентификатор правила доступа, которое нужно удалить.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

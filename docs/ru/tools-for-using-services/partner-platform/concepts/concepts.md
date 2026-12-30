@@ -1,3 +1,3 @@
-# {heading(Концепции)[id=partner-platform-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=partner-platform-concepts]}
 
-Основные понятия платформы партнера {var(cloud)}.
+Основные понятия платформы партнера VK Cloud.

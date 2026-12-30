@@ -1,14 +1,8 @@
 {
-  "title": "Создание сервера Bare Metal",
-  "shortDescription": "",
-  "metaDescription": "Использование Terraform-провайдера VK Cloud для управления платформой. Как использовать Terraform для управления объектами сервиса Bare Metal. Создание сервера.",
-  "sectionTitle": "Создание сервера Bare Metal",
-  "icon": "",
-  "weight": 1,
-  "uuid": "b32744e6-a5cf-4028-8330-5f1b3b7923e0",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Создание сервера Bare Metal",
+    "shortDescription": "",
+    "metaDescription": "Использование Terraform-провайдера VK Cloud для управления платформой. Как использовать Terraform для управления объектами сервиса Bare Metal. Создание сервера.",
+    "sectionTitle": "Создание сервера Bare Metal",
+    "icon": "",
+    "weight": 1
 }

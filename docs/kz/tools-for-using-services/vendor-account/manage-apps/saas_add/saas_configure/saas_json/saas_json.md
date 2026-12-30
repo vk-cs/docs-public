@@ -1,6 +1,13 @@
-# {heading(JSON-файлының құрылымы)[id=saas_json]}
+# JSON-файлының құрылымы {params[number=1;position=prefix;anchor=saas_json]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 SaaS-қосымшасының конфигурациясын брокер үшін сипаттаңыз. Егер SaaS-брокер шаблон бойынша жасалған болса, келесі әрекеттерді орындаңыз:
 
@@ -25,11 +32,11 @@ SaaS-қосымшасының конфигурациясын брокер үші
 
 Мұнда:
 
-* `<SERVICE_PARAMETERS>` — сервис параметрлері (көбірек білу — {linkto(../saas_param#saas_param)[text=%text]} бөлімінде).
-* `preview` секциясы — тарифтік жоспарлар матрицасы үшін тарифтік опцияларды сипаттайды (көбірек білу — {linkto(../saas_preview#saas_preview)[text=%text]} бөлімінде).
+* `<SERVICE_PARAMETERS>` — сервис параметрлері (көбірек білу — [Сервистің параметрлері](../saas_param#saas_param) бөлімінде).
+* `preview` секциясы — тарифтік жоспарлар матрицасы үшін тарифтік опцияларды сипаттайды (көбірек білу — [Preview бөлімі](../saas_preview#saas_preview) бөлімінде).
 * `plans` секциясы — тарифтік жоспарларды және олардың опцияларын сипаттайды (көбірек білу — [plans секциясы](../saas_plan) бөлімінде).
 
-## {heading(SaaS-қосымшасы үшін JSON-файлының мысалы)[id=saas_example]}
+## SaaS-қосымшасы үшін JSON-файлының мысалы {params[number=1.1;position=prefix;anchor=saas_example]}
 
 ```json
 {

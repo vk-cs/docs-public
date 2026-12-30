@@ -1,25 +1,10 @@
 {
-  "title": "«Сенімді миграция» акциясының қағидалары",
-  "shortDescription": "",
-  "metaDescription": "«Сенімді миграция» акциясы (бұдан әрі — «Акция») VK Cloud платформасының Сервистеріне әлеуетті клиенттердің назарын аудару мақсатында өткізілетін іс-шараны немесе іс-шаралар кешенін білдіреді",
-  "sectionTitle": "«Сенімді миграция» акциясының қағидалары",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 26,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "4e6e3944-ab5a-4e52-8376-fc5823b2afe3"
+    "title": "«Сенімді миграция» акциясының қағидалары",
+    "shortDescription": "",
+    "metaDescription": "«Сенімді миграция» акциясы (бұдан әрі — «Акция») VK Cloud платформасының Сервистеріне әлеуетті клиенттердің назарын аудару мақсатында өткізілетін іс-шараны немесе іс-шаралар кешенін білдіреді",
+    "sectionTitle": "«Сенімді миграция» акциясының қағидалары",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 26
 }

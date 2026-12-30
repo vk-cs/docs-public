@@ -1,78 +1,112 @@
-# {heading(Setting up notifications about PostgreSQL database metric changes)[id=alerting-alerting-db]}
+# Setting up notifications about PostgreSQL database metric changes {params[number=1;position=prefix;anchor=alerting-alerting-db]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Set up monitoring of PostgreSQL database metrics and notifications about their changes to maintain stable operation of cloud applications.
 
-## {heading(Preparation steps)[id=alerting-db-prepare]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=alerting-db-prepare]}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Select a project.
-1. {linkto(../../../../dbs/dbaas/instructions/create/create-single-replica#dbaas-create-single-replica)[text=Create]} a PostgreSQL DB instance, if this has not been done yet.
+1. [Create](../../../../dbs/dbaas/instructions/create/create-single-replica#dbaas-create-single-replica) a PostgreSQL DB instance, if this has not been done yet.
 
-## {heading({counter(alerting-db)}. View monitoring data on the DB page)[id=alerting-db-view]}
+## 1. View monitoring data on the DB page {params[number=1.2;position=prefix;anchor=alerting-db-view]}
 
-1. {linkto(../../../../dbs/dbaas/monitoring/postgresql#dbaas-monitoring-postgresql-monitoring-data)[text=View]} the monitoring data on the DB instance page. Pay attention to the following metrics:
+1. [View](../../../../dbs/dbaas/monitoring/postgresql#dbaas-monitoring-postgresql-monitoring-data) the monitoring data on the DB instance page. Pay attention to the following metrics:
 
-   [cols="1,3"]
-   |===
-   |**RAM Used**
-   |Percentage of used memory relative to the total memory on the node
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+   </colgroup>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**RAM Used**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Percentage of used memory relative to the total memory on the node</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**Current CPU**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Percentage of time during which the node's processor ensures the operation of the DB instance and its related infrastructure</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**Current IOWait**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Percentage of the node's total CPU resources spent waiting for I/O operations to complete</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**Free connections**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Percentage of available connections out of the total number</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**Disk used**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Percentage of used disk space relative to the total volume on the node</p></td>
+   </tr>
+   </tbody>
+   </table>
 
-   |**Current CPU**
-   |Percentage of time during which the node's processor ensures the operation of the DB instance and its related infrastructure
+1. [Add](../../../../dbs/dbaas/monitoring/postgresql#dbaas-monitoring-postgresql-add-monitoring-data) the monitoring data to your dashboards for quick access to them.
 
-   |**Current IOWait**
-   |Percentage of the node's total CPU resources spent waiting for I/O operations to complete
+## 2. Configure alerts {params[number=1.3;position=prefix;anchor=alerting-db-notifications]}
 
-   |**Free connections**
-   |Percentage of available connections out of the total number
+1. [Create](../../instructions/notification#alerting-notification-add) one or more notification channels.
+1. [Create](../../instructions/triggers#alerting-triggers-add) triggers with the following parameters:
 
-   |**Disk used**
-   |Percentage of used disk space relative to the total volume on the node
-   |===
-
-1. {linkto(../../../../dbs/dbaas/monitoring/postgresql#dbaas-monitoring-postgresql-add-monitoring-data)[text=Add]} the monitoring data to your dashboards for quick access to them.
-
-## {heading({counter(alerting-db)}. Configure alerts)[id=alerting-db-notifications]}
-
-1. {linkto(../../instructions/notification#alerting-notification-add)[text=Create]} one or more notification channels.
-1. {linkto(../../instructions/triggers#alerting-triggers-add)[text=Create]} triggers with the following parameters:
-
-   [cols="1,1,1", options="header"]
-   |===
-   |Metric name
-   |Threshold value
-   |Description
-
-   |`mem_used_percent`
-   |`> 85-90%`
-   |High memory load
-
-   |`cpu_usage_user`
-   |`> 90%`
-   |The application is overloaded
-
-   |`cpu_usage_system`
-   |`> 30%`
-   |Possible issues with system calls
-
-   |`cpu_usage_iowait`
-   |`> 80%`
-   |High percentage of waiting for disk operations
-
-   |`postgresql_free_connections_percent`
-   |`< 10-20%`
-   |Few free DB connections remain
-
-   |`disk_used_percent`
-   |`> 85-90%`
-   |Little space remains on the disk
-   |===
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 33.3333%;">
+   <col style="width: 33.3333%;">
+   <col style="width: 33.3334%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Metric name</th>
+   <th class="tableblock halign-left valign-top">Threshold value</th>
+   <th class="tableblock halign-left valign-top">Description</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`mem_used_percent`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 85-90%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">High memory load</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`cpu_usage_user`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 90%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">The application is overloaded</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`cpu_usage_system`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 30%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Possible issues with system calls</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`cpu_usage_iowait`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 80%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">High percentage of waiting for disk operations</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`postgresql_free_connections_percent`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`< 10-20%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Few free DB connections remain</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`disk_used_percent`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 85-90%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Little space remains on the disk</p></td>
+   </tr>
+   </tbody>
+   </table>
 
 When the threshold value is reached, an incident will be created and a message will be sent to the specified notification channel.
 
-## {heading({counter(alerting-db)}. Use the monitoring data)[id=alerting-db-use]}
+## 3. Use the monitoring data {params[number=1.4;position=prefix;anchor=alerting-db-use]}
 
 High CPU utilization (**Current CPU**) and RAM usage (**RAM Used**) values, disk subsystem load (**Disk used**), as well as intensive or uneven load on the database (**Current IOWait**) indicate a high load on the nodes or suboptimal indexes and queries.
 
@@ -90,10 +124,10 @@ A low percentage of free connections (**Free connections**) may indicate either 
 
 Optimize resource usage:
 
-- {linkto(../../../../dbs/dbaas/instructions/db-config#dbaas-db-config)[text=Increase the value of the]} `max_connections` parameter.
+- [Increase the value of the](../../../../dbs/dbaas/instructions/db-config#dbaas-db-config) `max_connections` parameter.
 - Optimize queries so that there are no long transactions.
 - Use [PgBouncer](https://www.pgbouncer.org/) to reduce the load on the server and optimize resource usage.
 
-## {heading(Delete unused resources)[id=alerting-db-delete]}
+## Delete unused resources {params[number=1.5;position=prefix;anchor=alerting-db-delete]}
 
-The deployed DB instance {ifdef(public)}{linkto(../../../../dbs/dbaas/tariffication#dbaas-tariffication)[text=is billed]} and {/ifdef}consumes computing resources. If you no longer need it, {linkto(../../../../dbs/dbaas/instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete)[text=delete]} it.
+The deployed DB instance [is billed](../../../../dbs/dbaas/tariffication#dbaas-tariffication) and consumes computing resources. If you no longer need it, [delete](../../../../dbs/dbaas/instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete) it.

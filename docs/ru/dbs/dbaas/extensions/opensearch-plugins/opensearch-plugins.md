@@ -1,6 +1,6 @@
-# {heading(Плагины OpenSearch)[id=dbaas-opensearch-plugins]}
+# Плагины OpenSearch {params[number=1;position=prefix;anchor=dbaas-opensearch-plugins]}
 
-{var(cloud)} поддерживает установку плагинов OpenSearch на уже развернутые инстансы БД:
+VK Cloud поддерживает установку плагинов OpenSearch на уже развернутые инстансы БД:
 
 - `analysis-icu`
 
@@ -82,4 +82,4 @@
 
     Реализует транспортный слой с использованием NIO (асинхронного неблокирующего ввода-вывода), что повышает производительность и масштабируемость системы.
 
-Подробнее о работе с расширениями и плагинами в {var(cloud)} в статье {linkto(../../instructions/managing-extensions#dbaas-managing-extensions)[text=Управление расширениями]}.
+Подробнее о работе с расширениями и плагинами в VK Cloud в статье [Управление расширениями](../../instructions/managing-extensions#dbaas-managing-extensions).

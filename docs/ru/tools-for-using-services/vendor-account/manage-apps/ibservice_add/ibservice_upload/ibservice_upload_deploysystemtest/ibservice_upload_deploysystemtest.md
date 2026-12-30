@@ -1,12 +1,14 @@
-# {heading(Тестирование манифестов с системой развертывания)[id=ibservice_upload_deploysystemtest]}
+# Тестирование манифестов с системой развертывания {params[number=1;position=prefix;anchor=ibservice_upload_deploysystemtest]}
 
 После локального тестирования манифестов Terraform и перед загрузкой сервисного пакета в магазин рекомендуется протестировать манифесты `plans/<PLAN_NAME>/deployment/deploy.tf` с системой развертывания. Это позволит убедиться в том, что все описанные ресурсы могут быть созданы системой развертывания.
 
-{note:warn}
+<warn>
 
-Перед тестированием с системой развертывания убедитесь, что OpenStack PID внесен в список поставщиков (подробнее — в разделе {linkto(../ibservice_upload_prepare#ibservice_upload_prepare)[text=%text]}).
 
-{/note}
+
+Перед тестированием с системой развертывания убедитесь, что OpenStack PID внесен в список поставщиков (подробнее — в разделе [Подготовительные операции](../ibservice_upload_prepare#ibservice_upload_prepare)).
+
+</warn>
 
 В процессе тестирования потребуются:
 
@@ -25,56 +27,85 @@
 
    Параметры API-запросов описаны в следующих разделах.
 
-{note:info}
+<info>
 
-В процессе создания, после создания и после удаления инстанса сервиса проверьте его состояние. Если статус инстанса сервиса `failed`, посмотрите лог ошибки (подробнее — в разделе {linkto(#deploysystemtest_log)[text=%text]}).
 
-{/note}
 
-## {heading(Загрузка манифеста Terraform в систему развертывания)[id=upload_terraform_manifest]}
+В процессе создания, после создания и после удаления инстанса сервиса проверьте его состояние. Если статус инстанса сервиса `failed`, посмотрите лог ошибки (подробнее — в разделе [Просмотр логов инстанса сервиса](#deploysystemtest_log)).
 
-Чтобы загрузить манифест `plans/<PLAN_NAME>/deployment/deploy.tf` в систему развертывания, выполните запрос с параметрами, приведенными в {linkto(#tab_request_params)[text=таблице %number]}.
+</info>
 
-{caption(Таблица {counter(table)[id=numb_tab_request_params]} — Параметры запроса на загрузку манифеста)[align=right;position=above;id=tab_request_params;number={const(numb_tab_request_params)}]}
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
+## Загрузка манифеста Terraform в систему развертывания {params[number=1.1;position=prefix;anchor=upload_terraform_manifest]}
 
-|
-Метод запроса
-|
-`POST`
+Чтобы загрузить манифест `plans/<PLAN_NAME>/deployment/deploy.tf` в систему развертывания, выполните запрос с параметрами, приведенными в [таблице 1](#tab_request_params).
 
-|
-Путь запроса
-|
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_request_params" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 1 — Параметры запроса на загрузку манифеста</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/hoe/config/<MANIFEST_NAME>`
 
 Здесь:
 
 * `<CLOUD_HOST>` — доменное имя облачной платформы.
-* `<MANIFEST_NAME>` — имя манифеста
-
-|
-Тело запроса (`--data-binary`)
-|
+* `<MANIFEST_NAME>` — имя манифеста</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Тело запроса (`--data-binary`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Содержимое манифеста `plans/<PLAN_NAME>/deployment/deploy.tf`.
 
-Если для тестирования требуются дополнительные ресурсы провайдеров, то добавьте их в тело запроса
+Если для тестирования требуются дополнительные ресурсы провайдеров, то добавьте их в тело запроса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`<AUTH_TOKEN>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`x-auth-token`
-|
-`<AUTH_TOKEN>` — ключ для доступа к API
-|===
-{/caption}
+</div>
+</div>
 
-{caption(Пример запроса на загрузку манифеста)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример запроса на загрузку манифеста</div>
+<div class="pp-caption-block__content">
 
-{tabs}
 
-{tab(Linux (bash))}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
+
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 \
@@ -82,9 +113,10 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 --data-binary "@deploy.tf"
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 ^
@@ -92,171 +124,265 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 --data-binary "@deploy.tf"
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{/caption}
+</div>
+</div>
 
-HTTP-коды ответа приведены в {linkto(#tab_http_codes)[text=таблице %number]}.
+HTTP-коды ответа приведены в [таблице 2](#tab_http_codes).
 
-{caption(Таблица {counter(table)[id=numb_tab_http_codes]} — HTTP-коды ответа)[align=right;position=above;id=tab_http_codes;number={const(numb_tab_http_codes)}]}
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_http_codes" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 2 — HTTP-коды ответа</div>
+<div class="pp-caption-block__content">
 
-|201
-|Манифест загружен или обновлен
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Манифест загружен или обновлен</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+</tbody>
+</table>
 
-|400, 500
-|Ошибка выполнения запроса
-
-|401
-|Ошибка авторизации
-|===
-{/caption}
+</div>
+</div>
 
 При отправке запроса с именем манифеста, уже существующим в системе развертывания, конфигурация этого манифеста будет обновлена.
 
 Манифесты загружаются в рамках одного аккаунта пользователя.
 
-Все ранее загруженные конфигурации манифеста сохраняются в системе развертывания, чтобы обеспечить корректную работу Terraform. Инстанс сервиса развертывается с текущей конфигурацией манифеста, которую можно просмотреть с помощью GET-запроса `/hoe/config/<MANIFEST_NAME>` (подробнее — в разделе {linkto(#check_terraform_configuration)[text=%text]}).
+Все ранее загруженные конфигурации манифеста сохраняются в системе развертывания, чтобы обеспечить корректную работу Terraform. Инстанс сервиса развертывается с текущей конфигурацией манифеста, которую можно просмотреть с помощью GET-запроса `/hoe/config/<MANIFEST_NAME>` (подробнее — в разделе [Проверка текущей конфигурации манифеста Terraform](#check_terraform_configuration)).
 
-## {heading(Проверка текущей конфигурации манифеста Terraform)[id=check_terraform_configuration]}
+## Проверка текущей конфигурации манифеста Terraform {params[number=1.2;position=prefix;anchor=check_terraform_configuration]}
 
-Чтобы проверить текущую конфигурацию манифеста Terraform, находящуюся в системе развертывания, выполните запрос с параметрами, приведенными в {linkto(#tab_check_terraform_configuration)[text=таблице %number]}.
+Чтобы проверить текущую конфигурацию манифеста Terraform, находящуюся в системе развертывания, выполните запрос с параметрами, приведенными в [таблице 3](#tab_check_terraform_configuration).
 
-{caption(Таблица {counter(table)[id=numb_tab_check_terraform_configuration]} — Параметры запроса на проверку текущей конфигурации манифеста)[align=right;position=above;id=tab_check_terraform_configuration;number={const(numb_tab_check_terraform_configuration)}]}
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_check_terraform_configuration" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 3 — Параметры запроса на проверку текущей конфигурации манифеста</div>
+<div class="pp-caption-block__content">
 
-|
-Метод запроса
-|
-`GET`
-
-|
-Путь запроса
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`GET`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/hoe/config/<MANIFEST_NAME>`
 
 Здесь:
 
 * `<CLOUD_HOST>` — доменное имя облачной платформы.
-* `<MANIFEST_NAME>` — имя манифеста
+* `<MANIFEST_NAME>` — имя манифеста</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`<AUTH_TOKEN>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`x-auth-token`
-|
-`<AUTH_TOKEN>` — ключ для доступа к API
-|===
-{/caption}
+</div>
+</div>
 
-{caption(Пример запроса на проверку текущей конфигурации манифеста)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример запроса на проверку текущей конфигурации манифеста</div>
+<div class="pp-caption-block__content">
 
-{tabs}
 
-{tab(Linux (bash))}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
+
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 \
 -H 'x-auth-token: <AUTH_TOKEN>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 ^
 -H "x-auth-token: <AUTH_TOKEN>"
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{/caption}
+</div>
+</div>
 
-HTTP-коды ответа приведены в {linkto(#tab_http_codes_after_check)[text=таблице %number]}.
+HTTP-коды ответа приведены в [таблице 4](#tab_http_codes_after_check).
 
-{caption(Таблица {counter(table)[id=numb_tab_http_codes_after_check]} — HTTP-коды ответа)[align=right;position=above;id=tab_http_codes_after_check;number={const(numb_tab_http_codes_after_check)}]}
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_http_codes_after_check" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 4 — HTTP-коды ответа</div>
+<div class="pp-caption-block__content">
 
-|200
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Запрос выполнен.
 
-Ответ на запрос содержит текущую конфигурацию указанного манифеста Terraform
+Ответ на запрос содержит текущую конфигурацию указанного манифеста Terraform</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ошибка авторизации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Манифест не найден</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ошибка выполнения запроса</p></td>
+</tr>
+</tbody>
+</table>
 
-|401
-|
-Ошибка авторизации
+</div>
+</div>
 
-|404
-|
-Манифест не найден
+## Создание инстанса сервиса {params[number=1.3;position=prefix;anchor=create_service_instance]}
 
-|500
-|
-Ошибка выполнения запроса
-|===
-{/caption}
+Чтобы создать инстанс сервиса, выполните запрос с параметрами, приведенными в [таблице 5](#tab_create_service_instance). Будут созданы ресурсы текущей конфигурации манифеста Terraform.
 
-## {heading(Создание инстанса сервиса)[id=create_service_instance]}
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_create_service_instance" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 5 — Параметры запроса на создание инстанса сервиса</div>
+<div class="pp-caption-block__content">
 
-Чтобы создать инстанс сервиса, выполните запрос с параметрами, приведенными в {linkto(#tab_create_service_instance)[text=таблице %number]}. Будут созданы ресурсы текущей конфигурации манифеста Terraform.
-
-{caption(Таблица {counter(table)[id=numb_tab_create_service_instance]} — Параметры запроса на создание инстанса сервиса)[align=right;position=above;id=tab_create_service_instance;number={const(numb_tab_create_service_instance)}]}
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
-
-|
-Метод запроса
-|
-`POST`
-
-|
-Путь запроса
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/hoe/object`
 
-Здесь `<CLOUD_HOST>` — доменное имя облачной платформы
-
-|
-`Content-Type`
-|
-`application/json`
-
-|
-Тело запроса (`--data`)
-|
+Здесь `<CLOUD_HOST>` — доменное имя облачной платформы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`Content-Type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`application/json`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Тело запроса (`--data`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Укажите следующие параметры:
 
 * `uuid` — идентификатор инстанса сервиса, сформированный с помощью генератора UUID4.
 * `config` — имя манифеста.
-* `vars` — внешние входные переменные манифеста. Задание значений для таких переменных в теле запроса имитирует действия пользователя в мастере конфигурации тарифного плана.
+* `vars` — внешние входные переменные манифеста. Задание значений для таких переменных в теле запроса имитирует действия пользователя в мастере конфигурации тарифного плана.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`<AUTH_TOKEN>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`x-auth-token`
-|
-`<AUTH_TOKEN>` — ключ для доступа к API
-|===
-{/caption}
+</div>
+</div>
 
-{caption(Пример запроса на создание инстанса сервиса)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример запроса на создание инстанса сервиса</div>
+<div class="pp-caption-block__content">
 
-{tabs}
 
-{tab(Linux (bash))}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
+
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object \
@@ -274,9 +400,10 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
   }'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object ^
@@ -285,9 +412,8 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 --data "{\"uuid\": \"675f6f08-XXXX-f02311f795d7\", \"config\": \"test_1.0\", \"vars\": {\"sub_network\": \"a793470c-XXXX-67af6c178c8e\", \"image_uuid\": \"163ff752-XXXX-b0001e3e65d3\", \"volume_type\": \"ceph-ssd\", \"flavor_uuid\": \"6e61564f-XXXX-08df5fd84514\"}}"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Здесь:
 
@@ -296,175 +422,282 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 * `volume_type` — тип диска.
 * `flavor_uuid` — ID шаблона конфигурации ВМ.
 
-{/caption}
 
-HTTP-коды ответа приведены в {linkto(#tab_http_codes_after_create)[text=таблице %number]}.
+</div>
+</div>
 
-{caption(Таблица {counter(table)[id=numb_tab_http_codes_after_create]} — HTTP-коды ответа)[align=right;position=above;id=tab_http_codes_after_create;number={const(numb_tab_http_codes_after_create)}]}
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+HTTP-коды ответа приведены в [таблице 6](#tab_http_codes_after_create).
 
-|201
-|Инстанс сервиса создан
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_http_codes_after_create" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 6 — HTTP-коды ответа</div>
+<div class="pp-caption-block__content">
 
-|400, 500
-|Ошибка выполнения запроса
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс сервиса создан</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+</tbody>
+</table>
 
-|401
-|Ошибка авторизации
-|===
-{/caption}
+</div>
+</div>
 
-## {heading(Удаление инстанса сервиса)[id=delete_service_instance]}
+## Удаление инстанса сервиса {params[number=1.4;position=prefix;anchor=delete_service_instance]}
 
-Чтобы удалить инстанс сервиса, созданный в результате выполнения манифеста Terraform, выполните запрос с параметрами, приведенными в {linkto(#tab_delete_service_instance)[text=таблице %number]}.
+Чтобы удалить инстанс сервиса, созданный в результате выполнения манифеста Terraform, выполните запрос с параметрами, приведенными в [таблице 7](#tab_delete_service_instance).
 
-{caption(Таблица {counter(table)[id=numb_tab_delete_service_instance]} — Параметры запроса на удаление инстанса сервиса)[align=right;position=above;id=tab_delete_service_instance;number={const(numb_tab_delete_service_instance)}]}
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_delete_service_instance" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 7 — Параметры запроса на удаление инстанса сервиса</div>
+<div class="pp-caption-block__content">
 
-|
-Метод запроса
-|
-`DELETE`
-
-|
-Путь запроса
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`DELETE`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/hoe/object/<OBJECT_UUID>`
 
 Здесь:
 
 * `<CLOUD_HOST>` — доменное имя облачной платформы.
-* `<OBJECT_UUID>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на развертывание инстанса сервиса
+* `<OBJECT_UUID>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на развертывание инстанса сервиса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`<AUTH_TOKEN>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`x-auth-token`
-|
-`<AUTH_TOKEN>` — ключ для доступа к API
-|===
-{/caption}
+</div>
+</div>
 
-{caption(Пример запроса на удаление инстанса сервиса)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример запроса на удаление инстанса сервиса</div>
+<div class="pp-caption-block__content">
 
-{tabs}
 
-{tab(Linux (bash))}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
+
+
 
 ```console
 curl -v -X DELETE https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 \
 -H 'x-auth-token: <AUTH_TOKEN>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl -v -X DELETE https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 ^
 -H "x-auth-token: <AUTH_TOKEN>"
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{/caption}
+</div>
+</div>
 
-HTTP-коды ответа приведены в {linkto(#tab_http_codes_after_delete)[text=таблице %number]}.
+HTTP-коды ответа приведены в [таблице 8](#tab_http_codes_after_delete).
 
-{caption(Таблица {counter(table)[id=numb_tab_http_codes_after_delete]} — HTTP-коды ответа)[align=right;position=above;id=tab_http_codes_after_delete;number={const(numb_tab_http_codes_after_delete)}]}
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_http_codes_after_delete" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 8 — HTTP-коды ответа</div>
+<div class="pp-caption-block__content">
 
-|201
-|Инстанс сервиса удален
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс сервиса удален</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Манифест не найден</p></td>
+</tr>
+</tbody>
+</table>
 
-|400, 500
-|Ошибка выполнения запроса
+</div>
+</div>
 
-|401
-|Ошибка авторизации
+## Проверка состояния инстанса сервиса {params[number=1.5;position=prefix;anchor=check_instance_status]}
 
-|404
-|Манифест не найден
-|===
-{/caption}
+Чтобы проверить состояние инстанса сервиса, выполните запрос с параметрами, приведенными в [таблице 9](#tab_check_instance_status).
 
-## {heading(Проверка состояния инстанса сервиса)[id=check_instance_status]}
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_check_instance_status" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 9 — Параметры запроса на проверку состояния инстанса сервиса</div>
+<div class="pp-caption-block__content">
 
-Чтобы проверить состояние инстанса сервиса, выполните запрос с параметрами, приведенными в {linkto(#tab_check_instance_status)[text=таблице %number]}.
-
-{caption(Таблица {counter(table)[id=numb_tab_check_instance_status]} — Параметры запроса на проверку состояния инстанса сервиса)[align=right;position=above;id=tab_check_instance_status;number={const(numb_tab_check_instance_status)}]}
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
-
-|
-Метод запроса
-|
-`GET`
-
-|
-Путь запроса
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`GET`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/hoe/object/<OBJECT_UUID>`
 
 Здесь:
 
 * `<CLOUD_HOST>` — доменное имя облачной платформы.
-* `<OBJECT_UUID>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на развертывание инстанса сервиса
+* `<OBJECT_UUID>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на развертывание инстанса сервиса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`<AUTH_TOKEN>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`x-auth-token`
-|
-`<AUTH_TOKEN>` — ключ для доступа к API
-|===
-{/caption}
+</div>
+</div>
 
-{caption(Пример запроса на проверку состояния инстанса сервиса)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример запроса на проверку состояния инстанса сервиса</div>
+<div class="pp-caption-block__content">
 
-{tabs}
 
-{tab(Linux (bash))}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
+
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 \
 -H 'x-auth-token: <AUTH_TOKEN>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 ^
 -H "x-auth-token: <AUTH_TOKEN>"
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{/caption}
+</div>
+</div>
 
-HTTP-коды ответа  приведены в {linkto(#tab_http_codes_status)[text=таблице %number]}.
+HTTP-коды ответа  приведены в [таблице 10](#tab_http_codes_status).
 
-{caption(Таблица {counter(table)[id=numb_tab_http_codes_status]} — HTTP-коды ответа)[align=right;position=above;id=tab_http_codes_status;number={const(numb_tab_http_codes_status)}]}
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_http_codes_status" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 10 — HTTP-коды ответа</div>
+<div class="pp-caption-block__content">
 
-|200
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Запрос выполнен.
 
 Ответ на запрос содержит статус инстанса сервиса (`status`). Возможные статусы:
@@ -472,23 +705,33 @@ HTTP-коды ответа  приведены в {linkto(#tab_http_codes_status
 * `applying` — манифест выполняется, ресурсы в процессе создания.
 * `running` — манифест выполнен, инстанс сервиса создан.
 * `failed` — манифест завершен с ошибкой, инстанс сервиса не создан.
-* `deleted` — инстанс сервиса удален
+* `deleted` — инстанс сервиса удален</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ошибка авторизации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Идентификатор инстанса сервиса не найден</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ошибка выполнения запроса</p></td>
+</tr>
+</tbody>
+</table>
 
-|401
-|
-Ошибка авторизации
+</div>
+</div>
 
-|404
-|
-Идентификатор инстанса сервиса не найден
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример ответа на запрос, выполненный после удаления инстанса сервиса</div>
+<div class="pp-caption-block__content">
 
-|500
-|
-Ошибка выполнения запроса
-|===
-{/caption}
-
-{caption(Пример ответа на запрос, выполненный после удаления инстанса сервиса)[align=left;position=above]}
 ```yaml
 {
     "uuid": "675f6f08-XXXX-f02311f795d7",
@@ -506,7 +749,9 @@ HTTP-коды ответа  приведены в {linkto(#tab_http_codes_status
     "max_attempts": 15
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 Здесь:
 
@@ -524,93 +769,143 @@ HTTP-коды ответа  приведены в {linkto(#tab_http_codes_status
 * `attempts` — количество выполненных повторных попыток при развертывании инстанса сервиса.
 * `max_attempts` — максимальное количество повторных попыток.
 
-## {heading(Просмотр логов инстанса сервиса)[id=deploysystemtest_log]}
+## Просмотр логов инстанса сервиса {params[number=1.6;position=prefix;anchor=deploysystemtest_log]}
 
-Чтобы просмотреть лог инстанса сервиса, выполните запрос с параметрами, приведенными в {linkto(#tab_log_request)[text=таблице %number]}.
+Чтобы просмотреть лог инстанса сервиса, выполните запрос с параметрами, приведенными в [таблице 11](#tab_log_request).
 
-{caption(Таблица {counter(table)[id=numb_tab_log_request]} — Параметры запроса на вывод лога инстанса сервиса)[align=right;position=above;id=tab_log_request;number={const(numb_tab_log_request)}]}
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_log_request" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 11 — Параметры запроса на вывод лога инстанса сервиса</div>
+<div class="pp-caption-block__content">
 
-|
-Метод запроса
-|
-`GET`
-
-|
-Путь запроса
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`GET`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/logs/instance/<OBJECT_UUID>`
 
 Здесь:
 
 * `<CLOUD_HOST>` — доменное имя облачной платформы.
-* `<OBJECT_UUID>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на развертывание инстанса сервиса
+* `<OBJECT_UUID>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на развертывание инстанса сервиса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`<AUTH_TOKEN>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`x-auth-token`
-|
-`<AUTH_TOKEN>` — ключ для доступа к API
-|===
-{/caption}
+</div>
+</div>
 
-{caption(Пример запроса на вывод лога инстанса сервиса)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример запроса на вывод лога инстанса сервиса</div>
+<div class="pp-caption-block__content">
 
-{tabs}
 
-{tab(Linux (bash))}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
+
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/logs/instance/675f6f08-XXXX-f02311f795d7 \
 -H 'x-auth-token: <AUTH_TOKEN>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/logs/instance/675f6f08-XXXX-f02311f795d7 ^
 -H "x-auth-token: <AUTH_TOKEN>"
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{/caption}
+</div>
+</div>
 
-HTTP-коды ответа приведены в {linkto(#tab_http_codes_log)[text=таблице %number]}.
+HTTP-коды ответа приведены в [таблице 12](#tab_http_codes_log).
 
-{caption(Таблица {counter(table)[id=numb_tab_http_codes_log]} — HTTP-коды ответа)[align=right;position=above;id=tab_http_codes_log;number={const(numb_tab_http_codes_log)}]}
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_http_codes_log" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 12 — HTTP-коды ответа</div>
+<div class="pp-caption-block__content">
 
-|200
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Запрос выполнен.
 
-В ответе на запрос в параметре `message` отображаются логи инстанса сервиса
+В ответе на запрос в параметре `message` отображаются логи инстанса сервиса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ошибка авторизации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Идентификатор инстанса сервиса не найден</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ошибка выполнения запроса</p></td>
+</tr>
+</tbody>
+</table>
 
-|401
-|
-Ошибка авторизации
+</div>
+</div>
 
-|404
-|
-Идентификатор инстанса сервиса не найден
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример ответа на запрос</div>
+<div class="pp-caption-block__content">
 
-|500
-|
-Ошибка выполнения запроса
-|===
-{/caption}
-
-{caption(Пример ответа на запрос)[align=left;position=above]}
 ```yaml
 [
   {
@@ -623,18 +918,24 @@ HTTP-коды ответа приведены в {linkto(#tab_http_codes_log)[te
   }
 ]
 ```
-{/caption}
 
-## {heading(Просмотр логов и результатов работы агента)[id=agent_log]}
+</div>
+</div>
+
+## Просмотр логов и результатов работы агента {params[number=1.7;position=prefix;anchor=agent_log]}
 
 Чтобы посмотреть логи и результаты работы агента:
 
 1. Подключитесь к ВМ, на которой установлен агент, по протоколу удаленного доступа (подробнее — в разделе [Подключение к ВМ](/ru/computing/iaas/instructions/vm/vm-connect)) или с помощью VNC-консоли в ЛК облачной платформы.
 
-   {note:info}
+   <info>
+
+   
 
    Имя ВМ, на которой был установлен агент, задано в ресурсе `ivkcs_agent_init` или `ivkcs_user_data` в манифесте `plans/<PLAN_NAME>/deployment/deploy.tf`.
 
-   {/note}
+   
+
+   </info>
 1. Чтобы просмотреть логи, выполните команду `journalctl -u sower`.
 1. Чтобы просмотреть результаты, перейдите в директорию `/etc/sower/result`.

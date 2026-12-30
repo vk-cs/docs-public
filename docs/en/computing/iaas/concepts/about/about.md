@@ -12,11 +12,13 @@ When creating a virtual machine, its configuration is set:
 - availability zone;
 - operating system.
 
-{note:info}
+<info>
+
+
 
 Virtual machines created on the VK Cloud platform use BIOS emulation. UEFI emulation is not supported.
 
-{/note}
+</info>
 
 ## Server Group
 
@@ -40,44 +42,61 @@ Example of using a server group: deploy multiple application VMs on only one nod
 
 On the VK Cloud platform, the number of processors and the amount of RAM of the VM are set using flavors.
 
-### {heading(Virtual machine categories)[id=vm_categories]}
+### Virtual machine categories {params[anchor=vm_categories]}
 
 VMs are grouped into categories in a management console:
 
-[cols="1,2,2", options="header"]
-|===
-| Category
-| Description
-| Display condition
-
-| Intel Cascade Lake (Intel Xeon Gen 2)
-| VMs located on servers with Intel Cascade Lake CPU
-| Available by default
-
-| Intel Ice Lake (Intel Xeon Gen 3)
-| VMs located on servers with Intel Ice Lake CPU
-| Available by default
-
-| Archived VM types (legacy)
-| Old VM configuration templates
-| Not displayed by default filtration
-
-| High-performance CPU
-| VMs located on [servers](#cpu_generations) with increased CPU clock speed
-| Displayed when ordering the types of VM through [technical support](mailto:support@mcs.mail.ru)
-
-| Virtual machines with GPU
-| VMs with connected [graphics card](../../../gpu/concepts/about)
-| Displayed when ordering the types of VM through [cloud.vk.com](https://cloud.vk.com/en/)
-
-| VMs with local disks
-| VMs with the ability to use local hypervisor disks
-| Displayed when ordering the types of VM through [technical support](mailto:support@mcs.mail.ru)
-
-| VMs located on dedicated servers
-| VMs located on hypervisors dedicated to the needs of one client
-| Displayed when ordering the types of VM through your manager
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Category</th>
+<th class="tableblock halign-left valign-top"> Description</th>
+<th class="tableblock halign-left valign-top"> Display condition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Intel Cascade Lake (Intel Xeon Gen 2)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VMs located on servers with Intel Cascade Lake CPU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Available by default</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Intel Ice Lake (Intel Xeon Gen 3)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VMs located on servers with Intel Ice Lake CPU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Available by default</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Archived VM types (legacy)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Old VM configuration templates</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Not displayed by default filtration</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> High-performance CPU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VMs located on [servers](#cpu_generations) with increased CPU clock speed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Displayed when ordering the types of VM through [technical support](mailto:support@mcs.mail.ru)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Virtual machines with GPU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VMs with connected [graphics card](../../../gpu/concepts/about)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Displayed when ordering the types of VM through [cloud.vk.com](https://cloud.vk.com/en/)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VMs with local disks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VMs with the ability to use local hypervisor disks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Displayed when ordering the types of VM through [technical support](mailto:support@mcs.mail.ru)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VMs located on dedicated servers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VMs located on hypervisors dedicated to the needs of one client</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Displayed when ordering the types of VM through your manager</p></td>
+</tr>
+</tbody>
+</table>
 
 By default, only actual configuration templates are displayed: on servers with Intel Cascade Lake and Intel Ice Lake CPUs, as well as VMs with a connected graphics card, on high-performance or dedicated servers, if they were added to the project.
 
@@ -85,7 +104,9 @@ To add custom VM configurations to the list, including VMs with more than 16 vCP
 
 Select the **Archive VM types** category to find the old VM configuration templates. The server for VMs of the old configuration is selected randomly: Intel Cascade Lake or Intel Ice Lake, but [charged](../../tariffication) at the price of Intel Ice Lake. If the server is unavailable (for example, during maintenance work), these VMs can move to a server of a different generation.
 
-{cut( Archived VM types)}
+<details>
+<summary> Archived VM types</summary>
+
 
 | Flavor's name | Configuration Parameters | Description |
 | --- | --- | --- |
@@ -94,16 +115,17 @@ Select the **Archive VM types** category to find the old VM configuration templa
 | Advanced | From 8 to 16 vCPU <br/> From 16 Gb to 64 Gb RAM | Configurations for creating high-performance VMs |
 | Heavy | Up to 16 vCPU <br/> Up to 64 Gb RAM | Customized configurations for creating high-performance VMs |
 | Custom | Unlimited | Individual configurations |
-
-{/cut}
+</details>
 
 To create additional VM templates (for example, with a large amount of resources) [contact technical support](mailto:support@mcs.mail.ru). The cost of a VM in this case is calculated individually for each request.
 
-{note:info}
+<info>
+
+
 
 The number and type of CPU, as well as the amount of RAM of an already created virtual machine, can be changed by changing the VM template. This process will require a VM reboot.
 
-{/note}
+</info>
 
 ### Name of VM configuration templates
 
@@ -121,7 +143,7 @@ Examples:
 | STD3-4-8 | VM with Intel Ice Lake processor, 4 vCPU and 8 GB RAM |
 | GPU1A-32-96-A100-1 | VM with AMD EPYC 7662 processor and one connected Nvidia Tesla A10040GB graphics card |
 
-### {heading(CPU generations)[id=cpu_generations]}
+### CPU generations {params[anchor=cpu_generations]}
 
 The performance of a VM depends on the resources of the host on which it is hosted. The VK Cloud platform provides server hardware that allows you to configure VMs of different performance levels.
 
@@ -142,7 +164,13 @@ A disk on the VK Cloud platform is a network block storage device that connects 
 
 The VK Cloud disk subsystem uses network drives. Disk fault tolerance, continuous access to data and their safety are ensured by replication. The fault tolerance level depends on the disk type: copies can be located on different DSS servers or on the same server.
 
-{include(../../../../_includes/_high-iops-availability-warn.md)}
+
+<warn>
+
+
+High-IOPS SSD disks do not provide fault tolerance: both replicas are located on the same DSS server. If the server fails, the expected recovery time is up to 10 h 57 min, and disk availability is not guaranteed. For workloads that require high availability, use High-IOPS HA SSD or network SSDs.
+
+</warn>
 
 Network drives can be partitioned and formatted in the same way as regular locally connected drives. The advantage of network drives: they can be “moved” between VMs located in the same data center.
 
@@ -154,48 +182,69 @@ Multiple disks can be attached to a VM, but at least one of them must be bootabl
 
 ### Disks types
 
-{note:warn}
+<warn>
+
+
 Availability Zone `GZ1` is being decommissioned. Create new resources in other availability zones.
-{/note}
+
+</warn>
 
 The VK Cloud platform supports various types of disks:
 
-[cols="1,1,1,3", options="header"]
-|===
-| Disk Type
-| Name in the API
-| Availability zones
-| Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0002%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Disk Type</th>
+<th class="tableblock halign-left valign-top"> Name in the API</th>
+<th class="tableblock halign-left valign-top"> Availability zones</th>
+<th class="tableblock halign-left valign-top"> Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Network HDD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ceph-hdd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MS1, GZ1, ME1, PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> An ordinary magnetic hard drive. Suitable for storing large amounts of information. Triple replication to different servers of DSS (data storage system)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Network SSD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ceph-ssd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MS1, GZ1, ME1, PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Solid-state drive. High speed of reading and writing information. The performance is higher than that of HDD. Triple replication to different servers of DSS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Network<br/>High-IOPS SSD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> high-iops</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MS1, GZ1, ME1, PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> SSD with increased speed of operation. Double replication: both copies are on the same server of DSS. In case of a failure of the DSS, it will be necessary to prepare a new server and transfer physical disks with user data to the new server. Expected recovery time is up to 10 hours 57 minutes. No availability guarantees are provided for this disk type</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Local <br/>Low Latency NVMe</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ef-nvme</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MS1, GZ1, ME1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> SSD, which is located on the same hypervisor as the VM. High speed and fast response. Dual replication: both copies are on the same hypervisor</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Network<br/>High-IOPS HA SSD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> high-iops-ha</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MS1, ME1, PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> SSD with increased speed of operation. Double replication to different storage servers. Switchover time in case of storage server failure is from 30 sec to 5 min.
 
-| Network HDD
-| ceph-hdd
-| MS1, GZ1, ME1, PA2
-| An ordinary magnetic hard drive. Suitable for storing large amounts of information. Triple replication to different servers of DSS (data storage system)
+According to the ISCSI protocol, the disk wait time in case of loss of availability is 300 sec. During this time, the VM operating system will switch to the backup storage server. However, conduct additional testing with disk failure emulation if you will use the disk to host highly loaded DBMS</p></td>
+</tr>
+</tbody>
+</table>
 
-| Network SSD
-| ceph-ssd
-| MS1, GZ1, ME1, PA2
-| Solid-state drive. High speed of reading and writing information. The performance is higher than that of HDD. Triple replication to different servers of DSS
+<details>
+<summary>Information about outdated resource names</summary>
 
-| Network<br/>High-IOPS SSD
-| high-iops
-| MS1, GZ1, ME1, PA2
-| SSD with increased speed of operation. Double replication: both copies are on the same server of DSS. In case of a failure of the DSS, it will be necessary to prepare a new server and transfer physical disks with user data to the new server. Expected recovery time is up to 10 hours 57 minutes. No availability guarantees are provided for this disk type
-
-| Local <br/>Low Latency NVMe
-| ef-nvme
-| MS1, GZ1, ME1
-| SSD, which is located on the same hypervisor as the VM. High speed and fast response. Dual replication: both copies are on the same hypervisor
-
-| Network<br/>High-IOPS HA SSD
-| high-iops-ha
-| MS1, ME1, PA2
-| SSD with increased speed of operation. Double replication to different storage servers. Switchover time in case of storage server failure is from 30 sec to 5 min.
-
-According to the ISCSI protocol, the disk wait time in case of loss of availability is 300 sec. During this time, the VM operating system will switch to the backup storage server. However, conduct additional testing with disk failure emulation if you will use the disk to host highly loaded DBMS
-|===
-
-{cut(Information about outdated resource names)}
 
 Some names of disk types and availability zones are outdated, but are displayed in the output of commands.
 
@@ -216,8 +265,7 @@ Unavailable disk types:
 |---------|--------------------|------------------|
 | Network HDD with geo-replication | ceph   | nova    |
 | Network SSD with geo-replication | ssd    | nova    |
-
-{/cut}
+</details>
 
 ## Availability zone
 
@@ -233,11 +281,13 @@ VK Cloud allocates the following virtual resources to [supported availability zo
 
 There are resources for which there are no availability zones, such as VK Object Storage bucket or virtual network. For projects in the Moscow region, these resources are global (not tied to a zone).
 
-{note:info}
+<info>
+
+
 
 A network established in a QAZ and KTP availability zone cannot be interconnected by standard methods with networks from other availability zones because they are in a different [region](../../../../tools-for-using-services/account/concepts/regions). In this case, network connectivity can be provided by [VPN](/en/networks/vnet/how-to-guides/vpn-tunnel) means.
 
-{/note}
+</info>
 
 ## Operating system
 
@@ -251,19 +301,23 @@ VK Cloud supports migration of Windows server versions:
 - Windows Server 2019;
 - Windows Server 2022.
 
-{note:warn}
+<warn>
+
+
 
 It is not possible to use Windows 7 / 8 / 8.1 / 10 / 11 operating systems in VK Cloud. This restriction is set for all projects and cannot be lifted.
 
-{/note}
+</warn>
 
-### {heading(Default account)[id=default_account]}
+### Default account {params[anchor=default_account]}
 
 In operating systems of all VK Cloud images (except OS Bitrix), the `root` account is blocked for security purposes and an account has been added for use by default.
 
 You can see the default account name in the list below or in the [password setup](../../instructions/vm/vm-manage#iaas-vm-manage-password) window.
 
-{cut(List of default accounts for different OS)}
+<details>
+<summary>List of default accounts for different OS</summary>
+
 
 | Operating system | Username |
 | --- | --- |
@@ -279,8 +333,7 @@ You can see the default account name in the list below or in the [password setup
 | Ubuntu | ubuntu |
 | RED OS | redos |
 | Windows | Admin |
-
-{/cut}
+</details>
 
 ## Image
 
@@ -292,21 +345,25 @@ An image, the source of which is a disk, allows you to create a copy of a virtua
 
 The image downloaded from the file can be used for VM migration or to create a virtual machine with your operating system.
 
-{note:info}
+<info>
+
+
 
 Cloud Servers supports images in the `raw` format.
 
-{/note}
+</info>
 
 ## File storage
 
 File storage is a virtual file system that can be connected to multiple virtual machines and used to share data. When creating a file storage, the network access protocol to it (NFS or CIFS) is specified.
 
-{note:info}
+<info>
+
+
 
 File storage is accessed only from virtual machines inside the VK Cloud project.
 
-{/note}
+</info>
 
 The size of the file storage is set at the creation stage. If necessary, the size of the file storage can be increased, but the file storage cannot be reduced.
 

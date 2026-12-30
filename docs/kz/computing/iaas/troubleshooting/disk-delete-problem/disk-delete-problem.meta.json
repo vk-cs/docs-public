@@ -1,16 +1,8 @@
 {
-  "title": "Дискіні жою мүмкін емес",
-  "shortDescription": "Жеке кабинетте немесе OpenStack CLI көмегімен дискіні неге жою мүмкін емес",
-  "metaDescription": "Жеке кабинетте немесе OpenStack CLI көмегімен дискіні неге жою мүмкін емес",
-  "sectionTitle": "Дискіні жою мүмкін емес",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg"
-    ]
-  },
-  "uuid": "c4a2d980-6a16-48de-8592-dd2e98c718f9"
+    "title": "Дискіні жою мүмкін емес",
+    "shortDescription": "Жеке кабинетте немесе OpenStack CLI көмегімен дискіні неге жою мүмкін емес",
+    "metaDescription": "Жеке кабинетте немесе OpenStack CLI көмегімен дискіні неге жою мүмкін емес",
+    "sectionTitle": "Дискіні жою мүмкін емес",
+    "icon": "",
+    "weight": 5
 }

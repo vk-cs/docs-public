@@ -1,6 +1,6 @@
-# {heading(Установка NVIDIA Container Toolkit)[id=gpu-instructions-container-toolkit]}
+# Установка NVIDIA Container Toolkit {params[number=1;position=prefix;anchor=gpu-instructions-container-toolkit]}
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Подключитесь]} к ВМ с GPU, или {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создайте]} новую, если этого не было сделано ранее.
+1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) к ВМ с GPU, или [создайте](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) новую, если этого не было сделано ранее.
 1. Установите Docker:
 
    ```console
@@ -10,9 +10,14 @@
 
 1. Установите NVIDIA Container Toolkit:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Установите необходимые зависимости:
 
@@ -40,9 +45,12 @@
       sudo apt install -y nvidia-container-toolkit
       ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Установите необходимые зависимости:
 
@@ -65,9 +73,10 @@
       sudo dnf install -y nvidia-container-toolkit
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Настройте Docker для использования с NVIDIA Container Toolkit:
 

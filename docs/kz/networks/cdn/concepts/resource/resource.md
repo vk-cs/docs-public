@@ -1,10 +1,17 @@
-# {heading(CDN-ресурс)[id=cdn-resource]}
+# CDN-ресурс {params[number=1;position=prefix;anchor=cdn-resource]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-CDN-ресурс — бұл VK Cloud ұсынатын {linkto(../../../../networks/cdn/concepts/about#cdn-about)[text=CDN сервисінің]} логикалық мәні, ол {linkto(../../../../networks/cdn/concepts/origin-groups#cdn-about)[text=бастапқы көздерден]} контентті CDN арқылы тарату баптауларын қамтиды және осы баптауларды өзгертуге мүмкіндік береді.
 
-Пайдаланушыларға контентті CDN арқылы жеткізуді бастау үшін {linkto(../../../../networks/cdn/instructions/create-resource#cdn-create-resource)[text=ресурс құру]} қажет. Құру кезінде мыналарды баптауға болады:
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+CDN-ресурс — бұл VK Cloud ұсынатын [CDN сервисінің](../../../../networks/cdn/concepts/about#cdn-about) логикалық мәні, ол [бастапқы көздерден](../../../../networks/cdn/concepts/origin-groups#cdn-about) контентті CDN арқылы тарату баптауларын қамтиды және осы баптауларды өзгертуге мүмкіндік береді.
+
+Пайдаланушыларға контентті CDN арқылы жеткізуді бастау үшін [ресурс құру](../../../../networks/cdn/instructions/create-resource#cdn-create-resource) қажет. Құру кезінде мыналарды баптауға болады:
 
 - Пайдаланушылар үшін контенттің қолжетімділігін және ресурстың бастапқы көзбен өзара әрекеттесу протоколын;
 - Бастапқы көздер мен домендер конфигурациясын;
@@ -12,25 +19,25 @@ CDN-ресурс — бұл VK Cloud ұсынатын {linkto(../../../../networ
 
 Ресурс құрылғаннан кейін, сіз сондай-ақ мыналарды баптай аласыз:
 
-- {linkto(../../../../networks/cdn/instructions/manage-cdn/origin-settings#cdn-origin-settings)[text=бастапқы көзбен өзара әрекеттесуді]} — өзара әрекеттесу протоколын, контент бастапқы көздерін қосу мен өзгертуді, Host тақырыптарын баптауды және shielding-ті қосуды;
-- {linkto(../../../../networks/cdn/instructions/manage-cdn/caching#cdn-caching)[text=кэштеуді]};
-- {linkto(../../../../networks/cdn/instructions/manage-cdn/http-headers#cdn-http-headers)[text=HTTP тақырыптарын, HTTP сұрау әдістерін және CORS-ты]};
-- {linkto(../../../../networks/cdn/instructions/manage-cdn/content-settings#cdn-content-settings)[text=контентті басқаруды]} — ресурс кэшін тазарту және толтыру, HTTP жауап кодтары, контентті сығу және үлкен файлдарды жеткізуді оңтайландыру;
-- {linkto(../../../../networks/cdn/instructions/manage-cdn/security#cdn-security)[text=қауіпсіздік параметрлерін]} — елдер, домендер және IP мекенжайлар бойынша қол жеткізу саясаттарын, сондай-ақ қолданылатын TLS протоколы нұсқаларын;
-- Secure token технологиясының көмегімен {linkto(../../../../networks/cdn/instructions/manage-cdn/secure-token#cdn-secure-token)[text=контентке қол жеткізуді шектеуді]}.
+- [бастапқы көзбен өзара әрекеттесуді](../../../../networks/cdn/instructions/manage-cdn/origin-settings#cdn-origin-settings) — өзара әрекеттесу протоколын, контент бастапқы көздерін қосу мен өзгертуді, Host тақырыптарын баптауды және shielding-ті қосуды;
+- [кэштеуді](../../../../networks/cdn/instructions/manage-cdn/caching#cdn-caching);
+- [HTTP тақырыптарын, HTTP сұрау әдістерін және CORS-ты](../../../../networks/cdn/instructions/manage-cdn/http-headers#cdn-http-headers);
+- [контентті басқаруды](../../../../networks/cdn/instructions/manage-cdn/content-settings#cdn-content-settings) — ресурс кэшін тазарту және толтыру, HTTP жауап кодтары, контентті сығу және үлкен файлдарды жеткізуді оңтайландыру;
+- [қауіпсіздік параметрлерін](../../../../networks/cdn/instructions/manage-cdn/security#cdn-security) — елдер, домендер және IP мекенжайлар бойынша қол жеткізу саясаттарын, сондай-ақ қолданылатын TLS протоколы нұсқаларын;
+- Secure token технологиясының көмегімен [контентке қол жеткізуді шектеуді](../../../../networks/cdn/instructions/manage-cdn/secure-token#cdn-secure-token).
 
-## {heading(Ресурс күйлері)[id=cdn-resource-statuses]}
+## Ресурс күйлері {params[number=1.1;position=prefix;anchor=cdn-resource-statuses]}
 
 CDN-ресурс келесі күйлердің бірінде болуы мүмкін:
 
 - `Белсенді` — контент соңғы пайдаланушыларға жеткізіледі;
 - `Тоқтатылған` — контент соңғы пайдаланушыларға қолжетімсіз.
 
-Ресурстың күйі [жеке кабинеттегі](https://kz.cloud.vk.kz/app/) CDN ресурстары тізімінде белгіше түрінде көрсетіледі, оның көмегімен сіз CDN-ресурсты өзіңіз {linkto(../../../../networks/cdn/instructions/manage-cdn/enable-cdn#cdn-enable-cdn)[text=қосып немесе өшіре]} аласыз.
+Ресурстың күйі [жеке кабинеттегі](https://kz.cloud.vk.kz/app/) CDN ресурстары тізімінде белгіше түрінде көрсетіледі, оның көмегімен сіз CDN-ресурсты өзіңіз [қосып немесе өшіре](../../../../networks/cdn/instructions/manage-cdn/enable-cdn#cdn-enable-cdn) аласыз.
 
 Егер белгілі бір уақыт ішінде ресурс арқылы елеулі трафик өтпесе, CDN-ресурстар автоматты түрде тоқтатылады:
 
 - Егер ресурс 30 күннен аз уақыт бұрын жасалған болса, құрылған сәттен бастап 1 МБ-тан аз трафик;
 - Егер ресурс 30 күннен астам уақыт бұрын жасалған болса, соңғы 14 күнде 1 МБ-тан аз трафик.
 
-Тоқтатылған CDN-ресурс өзінің баптауларын сақтайды және оны қайтадан {linkto(../../../../networks/cdn/instructions/manage-cdn/enable-cdn#cdn-enable-cdn)[text=қосуға]} болады.
+Тоқтатылған CDN-ресурс өзінің баптауларын сақтайды және оны қайтадан [қосуға](../../../../networks/cdn/instructions/manage-cdn/enable-cdn#cdn-enable-cdn) болады.

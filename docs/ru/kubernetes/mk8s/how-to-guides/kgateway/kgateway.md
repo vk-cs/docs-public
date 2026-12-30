@@ -1,15 +1,18 @@
-# {heading(Использование Kgateway)[id=mk8s-kgateway]}
+# Использование Kgateway {params[number=1;position=prefix;anchor=mk8s-kgateway]}
 
-Используйте аддон {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-kgateway)[text=Kgateway]}, чтобы настроить маршрутизацию трафика в кластере Kubernetes через [Gateway API](https://gateway-api.sigs.k8s.io/) и направить запросы к тестовому приложению.
+Используйте аддон [Kgateway](../../concepts/addons-and-settings/addons#mk8s-addons-kgateway), чтобы настроить маршрутизацию трафика в кластере Kubernetes через [Gateway API](https://gateway-api.sigs.k8s.io/) и направить запросы к тестовому приложению.
 
-## {heading(Подготовительные шаги)[id=mk8s-kgateway-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-kgateway-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=managed]}
-1. {linkto(../../connect/kubectl#mk8s-kubectl)[text=Установите и настройте]} `kubectl`, если это еще не сделано.
-1. {linkto(../../connect/kubectl#mk8s-kubectl-check-connection)[text=Подключитесь]} к кластеру при помощи `kubectl`.
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-kgateway#mk8s-install-advanced-kgateway)[text=Установите аддон Kgateway]}, если это еще не сделано.
 
-## {heading({counter(kgateway)}. Создайте тестовое приложение)[id=mk8s-kgateway-app]}
+
+
+1. [Создайте](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер актуальной версии, если это еще не сделано.
+1. [Установите и настройте](../../connect/kubectl#mk8s-kubectl) `kubectl`, если это еще не сделано.
+1. [Подключитесь](../../connect/kubectl#mk8s-kubectl-check-connection) к кластеру при помощи `kubectl`.
+1. [Установите аддон Kgateway](../../instructions/addons/advanced-installation/install-advanced-kgateway#mk8s-install-advanced-kgateway), если это еще не сделано.
+
+## 1. Создайте тестовое приложение {params[number=1.2;position=prefix;anchor=mk8s-kgateway-app]}
    
 1. Создайте файл манифеста `httpbin.yaml` для тестового приложения `httpbin`:
 
@@ -61,11 +64,14 @@
    
 В результате применения манифеста будет запущено тестовое приложение `httpbin` в виде `Deployment`, а также будет создан сервис для внутреннего доступа к этому приложению. Kgateway в дальнейшем будет принимать внешний HTTP-трафик, маршрутизировать его и перенаправлять в этот сервис.  
 
-## {heading({counter(kgateway)}. Создайте объект Gateway)[id=mk8s-kgateway-gateway]}
+## 2. Создайте объект Gateway {params[number=1.3;position=prefix;anchor=mk8s-kgateway-gateway]}
 
-{note:warn}
-Для объекта Gateway будут созданы {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартный балансировщик нагрузки]} и {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адрес]}. Их использование {linkto(../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифицируется]}.
-{/note}
+<warn>
+
+
+Для объекта Gateway будут созданы [стандартный балансировщик нагрузки](../../../../networks/balancing/concepts/about#balancing-load-balancer-types) и [Floating IP-адрес](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip). Их использование [тарифицируется](../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
 
 1. Создайте файл манифеста `my-gateway.yaml` для ресурса Gateway API [типа](https://gateway-api.sigs.k8s.io/reference/api-types/gateway/) `Gateway`:
 
@@ -89,9 +95,9 @@
    kubectl apply -f my-gateway.yaml
    ```
 
-В результате применения манифеста Kgateway создаст сервис типа `LoadBalancer`. {var(cloud)} автоматически создаст стандартный балансировщик нагрузки и назначит ему публичный Floating IP-адрес для приема трафика.
+В результате применения манифеста Kgateway создаст сервис типа `LoadBalancer`. VK Cloud автоматически создаст стандартный балансировщик нагрузки и назначит ему публичный Floating IP-адрес для приема трафика.
 
-## {heading({counter(kgateway)}. Создайте объект HTTPRoute)[id=mk8s-kgateway-route]}
+## 3. Создайте объект HTTPRoute {params[number=1.4;position=prefix;anchor=mk8s-kgateway-route]}
 
 1. Создайте файл манифеста `my-route.yaml` для ресурса Gateway API [типа](https://gateway-api.sigs.k8s.io/reference/api-types/httproute/) `HTTPRoute`, который описывает правило маршрутизации HTTP-трафика для Kgateway:
 
@@ -118,7 +124,7 @@
 
 В результате применения манифеста HTTP-запросы будут отправляться в сервис `httpbin`. 
 
-## {heading({counter(kgateway)}. Проверьте работу Kgateway)[id=mk8s-kgateway-check]}
+## 4. Проверьте работу Kgateway {params[number=1.5;position=prefix;anchor=mk8s-kgateway-check]}
 
 1. Подождите несколько минут, пока балансировщик нагрузки получит внешний IP-адрес, и выполните команду, чтобы его узнать:
 
@@ -141,7 +147,9 @@
 
    Успешный ответ на запрос означает, что Kgateway корректно обрабатывает ресурсы Gateway API и маршрутизирует трафик к сервису `httpbin`.
 
-   {cut(Пример успешного ответа)}
+   <details>
+   <summary>Пример успешного ответа</summary>
+
 
    ```console
    {
@@ -160,9 +168,10 @@
     "url": "http://100.70.151.108:8080/get"
    }
    ```
-   {/cut}
+   
+   </details>
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-kgateway-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=mk8s-kgateway-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы аддона Kgateway, вам больше не нужны, удалите их:
 
@@ -172,4 +181,5 @@
    kubectl delete namespace httpbin
    ```
 
-{include(/ru/_includes/_delete-test-cluster-short.md)}
+
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

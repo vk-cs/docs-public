@@ -1,9 +1,18 @@
-# {heading(Тарификация)[id=balancing-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=balancing-tariffication]}
 
-{include(/ru/_includes/_tariffication.md)[tags=pay]}
 
-{include(/ru/_includes/_tariffication.md)[tags=prices]}
+Тарификация производится по принципу «pay as you go»: плата взимается только за потребляемые ресурсы с точностью до минуты.
 
-{include(/ru/_includes/_tariffication.md)[tags=calculator]}
 
-Стоимость использования может отличаться для {linkto(../concepts/about#balancing-load-balancer-types)[text=стандартных и сервисных балансировщиков]}. Для получения точной информации о стоимости использования сервисных балансировщиков, ознакомьтесь с разделом **Тарификация** соответствующего сервиса.
+
+
+
+Цены представлены в [настройках проекта](https://msk.cloud.vk.ru/app/project/prices) в соответствии с [прайс-листом](https://cloud.vk.ru/pricelist) или актуальными условиями договора. О том, как работают инструменты, связанные с оплатой сервисов VK Cloud, читайте в разделе [Биллинг](/ru/intro/billing#billing).
+
+
+
+
+
+Для расчета стоимости выбранной конфигурации сервисов воспользуйтесь [калькулятором](https://cloud.vk.ru/pricing/).
+
+Стоимость использования может отличаться для [стандартных и сервисных балансировщиков](../concepts/about#balancing-load-balancer-types). Для получения точной информации о стоимости использования сервисных балансировщиков, ознакомьтесь с разделом **Тарификация** соответствующего сервиса.

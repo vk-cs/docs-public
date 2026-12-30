@@ -1,12 +1,14 @@
 Integration with the [VK Cloud monitoring service](/en/monitoring-services/monitoring) is enabled for these clusters, and you cannot disable it.
 
-{note:warn}
+<warn>
+
+
 
 When installing a cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types). Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 
-{/note}
+</warn>
 
-## {heading(Before you create a cluster)[id=mk8s-create-webui-gen-2-prepare]}
+## Before you create a cluster {params[anchor=mk8s-create-webui-gen-2-prepare]}
 
 1. Review the available resources and [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits#k8s) for the [region](/en/tools-for-using-services/account/concepts/regions) where you want to create the cluster. Different quotas may be configured for different regions.
 
@@ -22,7 +24,7 @@ When installing a cluster, VK Cloud creates a [service load balancer](/en/networ
    1. Click the **Add** button or **Create cluster** button, if there are no clusters in the selected project.
    1. Select the **New generation** option and click the **Continue** button.
 
-## {heading(Configure the cluster)[id=mk8s-create-webui-gen-2-config]}
+## Configure the cluster {params[anchor=mk8s-create-webui-gen-2-config]}
 
 1. In the **Configuration** block, select one of the [supported Kubernetes versions](/en/kubernetes/mk8s/concepts/versions/version-support).
 
@@ -67,9 +69,13 @@ When installing a cluster, VK Cloud creates a [service load balancer](/en/networ
 
      The address you add is set for all nodes of the cluster, including those that you add after it is created. For more details on disabling the validation, refer to the [official Docker documentation](http://docs.docker.com/reference/cli/dockerd/#insecure-registries).
 
-     {note:warn}
+     <warn>
+
+     
      Do not add addresses of the registries that you are unsure of, as it can reduce the security of your connection.
-     {/note}
+     
+
+     </warn>
 
    - **Assign external IP**: enable this option so that external IP addresses are assigned to the cluster API endpoint. Otherwise, IP addresses are assigned from the cluster subnet.
 
@@ -87,7 +93,7 @@ When installing a cluster, VK Cloud creates a [service load balancer](/en/networ
 
    Once the cluster is created, its [configuration file](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) (kubeconfig) is automatically downloaded to your machine with the name in the following format: `<CLUSTER NAME>_kubeconfig.yaml`. You need this file to [connect](/en/kubernetes/mk8s/connect) to the cluster.
 
-## {heading(What's next?)[id=mk8s-create-webui-gen-2-what-next]}
+## What's next? {params[anchor=mk8s-create-webui-gen-2-what-next]}
 
 - [Set up the environment](/en/kubernetes/mk8s/connect) on the host from which you plan to connect to the cluster.
 - [Familiarize yourself with the usage scenarios](/en/kubernetes/mk8s/how-to-guides) of the cluster.

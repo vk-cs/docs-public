@@ -1,49 +1,54 @@
-# {heading(Развертывание сервиса Кибер Бэкап Облачный)[id=marketplace-cyber-backup-quick-start]}
+# Развертывание сервиса Кибер Бэкап Облачный {params[number=1;position=prefix;anchor=marketplace-cyber-backup-quick-start]}
 
 Вы можете настроить резервное копирование и восстановление ваших виртуальных машин с помощью сервиса [Кибер Бэкап Облачный](https://msk.cloud.vk.ru/app/services/marketplace/v2/apps/service/630008e7-a649-4111-a21f-6d8461cd5f7a/latest/info).
 
-{cut(Принцип работы сервиса)}
+<details>
+<summary>Принцип работы сервиса</summary>
+
 
 1. На целевые ВМ устанавливаются агенты сервиса.
 1. Для целевых ВМ настраиваются планы резервного копирования в облако сервиса.
 1. При необходимости состояние целевой ВМ восстанавливается из резервной копии, которая хранится на стороне сервиса.
-
-{/cut}
+</details>
 
 Пройдя все шаги этой инструкции, вы:
 
-1. Подключите в личном кабинете {var(cloud)} сервис Кибер Бэкап Облачный и создадите аккаунт в сервисе.
-1. Зарегистрируете в сервисе ВМ, созданную в {var(cloud)}.
+1. Подключите в личном кабинете VK Cloud сервис Кибер Бэкап Облачный и создадите аккаунт в сервисе.
+1. Зарегистрируете в сервисе ВМ, созданную в VK Cloud.
 1. Создадите в сервисе резервную копию этой ВМ.
-1. Восстановите ВМ в {var(cloud)} из резервной копии, которая хранилась в сервисе.
+1. Восстановите ВМ в VK Cloud из резервной копии, которая хранилась в сервисе.
 
 Используя сервис, вы соглашаетесь с [лицензионным соглашением](../../../../start/legal/offer/private-special-conditions/policy-marketplace) сервиса Marketplace и с [пользовательским соглашением](https://cyberprotect.ru/static/pdf/Cyberprotect_EULA_RUS.pdf) вендора ООО «Киберпротект».
 
-## {heading(Подготовительные шаги)[id=marketplace-cyber-backup-quick-start-prepare-step]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=marketplace-cyber-backup-quick-start-prepare-step]}
 
 Предполагается, что в проекте уже существует виртуальная машина (ВМ), данные которой вы планируете защитить при помощи сервиса Кибер Бэкап Облачный.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on)[text=Настройте]} двухфакторную аутентификацию (2FA) для учетной записи, если она еще не настроена.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Настройте](../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on) двухфакторную аутентификацию (2FA) для учетной записи, если она еще не настроена.
 1. Убедитесь, что ВМ, которая будет зарегистрирована в сервисе:
 
    - Отвечает его [системным требованиям](https://docs.cyberprotect.ru/ru-RU/CyberBackupCloud/21.06/user/#supported-operating-systems-and-environments.html).
    - Доступна для подключения по SSH:
 
      - Имеет внешний IP-адрес.
-     - Ей назначена {linkto(../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups)[text=группа безопасности]} `ssh`.
+     - Ей назначена [группа безопасности](../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups) `ssh`.
 
-       Если группа не назначена, {linkto(../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg)[text=назначьте]} ее.
+       Если группа не назначена, [назначьте](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg) ее.
 
-     - У вас есть приватный SSH-ключ из {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-key-pared)[text=ключевой пары]}, которая используется для доступа к ВМ. Имя ключевой пары отображается на странице ВМ в разделе **Облачные вычисления**.
+     - У вас есть приватный SSH-ключ из [ключевой пары](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-key-pared), которая используется для доступа к ВМ. Имя ключевой пары отображается на странице ВМ в разделе **Облачные вычисления**.
 
    В примере в этой статье подключение описано для ВМ с Ubuntu 22.04 и именем `Ubuntu-CBC`.
 
-   {note:info}
-   Если вы увеличиваете размер загрузочного диска ВМ или добавляете новые диски, эти изменения автоматически отражаются в консоли сервиса.
-   {/note}
+   <info>
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь]} к ВМ.
+   
+   Если вы увеличиваете размер загрузочного диска ВМ или добавляете новые диски, эти изменения автоматически отражаются в консоли сервиса.
+   
+
+   </info>
+
+1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к ВМ.
 1. В вашей домашней директории разместите произвольный непустой файл. Например, выполните в консоли:
 
    ```console
@@ -52,9 +57,9 @@
 
    В домашней директории будет создан файл `cp_help.txt`.
 
-## {heading(1. Подключите сервис Кибер Бэкап Облачный)[id=marketplace-cyber-backup-quick-start-connect-service]}
+## 1. Подключите сервис Кибер Бэкап Облачный {params[number=1.2;position=prefix;anchor=marketplace-cyber-backup-quick-start-connect-service]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Магазин приложений**.
 1. На карточке сервиса **Кибер Бэкап Облачный** нажмите кнопку **Подробнее**.
 1. На странице сервиса нажмите кнопку **Подключить**.
@@ -65,17 +70,17 @@
 1. На открывшейся странице тарифа нажмите **Подключить тариф**.
 1. Дождитесь завершения установки.
 
-   На почту, привязанную к аккаунту {var(cloud)}, придет письмо для активации аккаунта в сервисе Кибер Бэкап Облачный.
+   На почту, привязанную к аккаунту VK Cloud, придет письмо для активации аккаунта в сервисе Кибер Бэкап Облачный.
 
 1. Перейдите по ссылке из письма. В окне регистрации задайте пароль для вашего аккаунта.
 
-   Ваш логин будет совпадать с {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=идентификатором (PID)]} проекта в {var(cloud)}, в котором вы подключили сервис.
+   Ваш логин будет совпадать с [идентификатором (PID)](../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) проекта в VK Cloud, в котором вы подключили сервис.
 
 1. Подтвердите согласие с юридическими условиями использования сервиса: выберите все соглашения в списке и нажмите кнопку **Принять**.
 
 Откроется консоль сервиса Кибер Бэкап Облачный — личный кабинет, доступный по адресу https://ru01-cloud.cyberprotect.ru.
 
-## {heading(2. Установите на ВМ агент сервиса Кибер Бэкап Облачный)[id=marketplace-cyber-backup-quick-start-install-agent]}
+## 2. Установите на ВМ агент сервиса Кибер Бэкап Облачный {params[number=1.3;position=prefix;anchor=marketplace-cyber-backup-quick-start-install-agent]}
 
 Установка агента необходима:
 
@@ -99,7 +104,7 @@
 
          После того, как окно будет закрыто, посмотреть значение маркера будет невозможно.
 
-   1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь]} к ВМ, загрузите на нее дистрибутив агента сервиса для Linux.
+   1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к ВМ, загрузите на нее дистрибутив агента сервиса для Linux.
    1. Установите на ВМ пакет `rpm`:
 
       ```console
@@ -117,9 +122,13 @@
       - `<ПУТЬ_К_ДИСТРИБУТИВУ_LINUX>` — полный путь к дистрибутиву, включая имя файла и расширение, например: `ubuntu/Backup_AgentForLinux_x86_64.bin`.
       - `<МАРКЕР_РЕГИСТРАЦИИ>` — маркер, который вы сгенерировали в консоли Кибер Бэкап Облачный.
 
-      {note:info}
+      <info>
+
+      
       В ряде случаев на Linux может потребоваться установка дополнительных пакетов, подробнее в [официальной документации сервиса](https://docs.cyberprotect.ru/ru-RU/CyberBackupCloud/21.06/user/#linux-packages.html).
-      {/note}
+      
+
+      </info>
 
    1. В открывшемся окне установщика выберите опцию **Agent for Linux** и следуйте шагам мастера установки.
 
@@ -127,7 +136,7 @@
 
 После успешной установки агента ВМ `Ubuntu-CBC` будет зарегистрирована в сервисе Кибер Бэкап Облачный и появится в консоли в разделе **Устройства** → **Все устройства**. ВМ отобразится в консоли с именем `ubuntu-cbc` и с состоянием **Без защиты**.
 
-## {heading(3. Создайте план защиты для ВМ и первую резервную копию)[id=marketplace-cyber-backup-quick-start-create-plan]}
+## 3. Создайте план защиты для ВМ и первую резервную копию {params[number=1.4;position=prefix;anchor=marketplace-cyber-backup-quick-start-create-plan]}
 
 План защиты позволяет настроить график резервного копирования для ВМ. Вы можете указать:
 
@@ -158,11 +167,11 @@
 
 Запустится резервное копирование, его прогресс будет показан на карточке ВМ. После завершения копирования будет показано состояние **ОК**.
 
-## {heading(4. Удалите данные с ВМ)[id=marketplace-cyber-backup-quick-start-delete-data]}
+## 4. Удалите данные с ВМ {params[number=1.5;position=prefix;anchor=marketplace-cyber-backup-quick-start-delete-data]}
 
-{linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь]} к ВМ `Ubuntu-CBC` и удалите из вашей домашней директории файл `cp_help.txt`.
+[Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к ВМ `Ubuntu-CBC` и удалите из вашей домашней директории файл `cp_help.txt`.
 
-## {heading(5. Восстановите ВМ из резервной копии)[id=marketplace-cyber-backup-quick-start-restore-vm]}
+## 5. Восстановите ВМ из резервной копии {params[number=1.6;position=prefix;anchor=marketplace-cyber-backup-quick-start-restore-vm]}
 
 1. [Авторизуйтесь](https://cloud.acronis-infoprotect.ru/login) в консоли сервиса.
 1. В разделе **Устройства** → **Все устройства** нажмите кнопку **Восстановить** в карточке вашей ВМ.
@@ -184,10 +193,10 @@
 
    В открывшемся окне будет показан прогресс операции в процентах.
 
-Данные на исходной ВМ в облаке {var(cloud)} будут восстановлены, ВМ будет перезагружена. Все изменения, которые происходили на ВМ с момента последнего применения плана защиты, будут потеряны. Имя ВМ в {var(cloud)} после восстановления не изменится.
+Данные на исходной ВМ в облаке VK Cloud будут восстановлены, ВМ будет перезагружена. Все изменения, которые происходили на ВМ с момента последнего применения плана защиты, будут потеряны. Имя ВМ в VK Cloud после восстановления не изменится.
 
-## {heading(6. Проверьте работоспособность восстановленной ВМ)[id=marketplace-cyber-backup-quick-start-check-vm]}
+## 6. Проверьте работоспособность восстановленной ВМ {params[number=1.7;position=prefix;anchor=marketplace-cyber-backup-quick-start-check-vm]}
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь]} к ВМ `Ubuntu-CBC`.
+1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к ВМ `Ubuntu-CBC`.
 1. Проверьте наличие файла `cp_help.txt` в домашней директории.
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage)[text=Выполните]} произвольные операции с ВМ.
+1. [Выполните](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage) произвольные операции с ВМ.

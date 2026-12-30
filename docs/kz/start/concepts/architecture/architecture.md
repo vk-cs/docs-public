@@ -1,6 +1,13 @@
-# {heading(Платформаның архитектурасы)[id=architecture]}
+# Платформаның архитектурасы {params[number=1;position=prefix;anchor=architecture]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Cloud — бұл «pay as you go» қағидаты бойынша есептеу ресурстарына (виртуалды машиналарға, дерекқорларға, сақтау жүйелеріне және басқа сервистерге) желілік қолжетімділікті ұсынатын бұлттық платформа: ақы тек тұтынылған ресурстар үшін алынады.
 
@@ -18,48 +25,67 @@ VK Cloud келесі орналастыру модельдерін ұсынад
 
    Артықшылықтары: толық оқшаулау және деректерді бақылау, жоғары қауіпсіздік. VK ұсынатын Private Cloud туралы толығырақ [Жеке инсталляциялар](/kz/on-premises) порталынан қараңыз.
 
-[cols="1,1,1", options="header"]
-|===
-| Сипаттама
-| Public Cloud
-| Private Cloud
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Сипаттама</th>
+<th class="tableblock halign-left valign-top"> Public Cloud</th>
+<th class="tableblock halign-left valign-top"> Private Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Орналастыру</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Автоматты</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Нақты қажеттіліктеріңізге сай қолмен баптау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Инфрақұрылымға қызмет көрсету</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> VK Cloud</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Сіз</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Ресурстар</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Ауқымдалатын</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Шектеулі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Құны</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Нақты пайдалану бойынша</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Абоненттік төлем</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Инвестициялар</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Ең аз</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Жоғары</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Деректерге қол жеткізу</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Сізде және VK Cloud-та</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тек сізде</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Қауіпсіздік</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> [Қамтамасыз етіледі](https://cloud.vk.kz/certificates/) VK Cloud</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Сертификатталған VK Cloud өнімдерінің негізінде қажетті қауіпсіздік деңгейін өзіңіз баптайсыз</p></td>
+</tr>
+</tbody>
+</table>
 
-| Орналастыру
-| Автоматты
-| Нақты қажеттіліктеріңізге сай қолмен баптау
-
-| Инфрақұрылымға қызмет көрсету
-| VK Cloud
-| Сіз
-
-| Ресурстар
-| Ауқымдалатын
-| Шектеулі
-
-| Құны
-| Нақты пайдалану бойынша
-| Абоненттік төлем
-
-| Инвестициялар
-| Ең аз
-| Жоғары
-
-| Деректерге қол жеткізу
-| Сізде және VK Cloud-та
-| Тек сізде
-
-| Қауіпсіздік
-| [Қамтамасыз етіледі](https://cloud.vk.kz/certificates/) VK Cloud
-| Сертификатталған VK Cloud өнімдерінің негізінде қажетті қауіпсіздік деңгейін өзіңіз баптайсыз
-|===
-
-## {heading(Бұлттық қызметтерді ұсыну модельдері)[id=architecture-delivery-models]}
+## Бұлттық қызметтерді ұсыну модельдері {params[number=1.1;position=prefix;anchor=architecture-delivery-models]}
 
 VK Cloud-та виртуализация, мониторинг, контейнерлер және деректерді сақтау сервистері орналастырылуы мүмкін. архитектура сервистердің төрт тобына негізделген:
 
 - **Infrastructure as a Service (IaaS)**. IaaS-сервистері [OpenStack](https://www.openstack.org/software) және меншікті әзірлеме компоненттері негізінде құрылған. Ресурстарды динамикалық бөлуді, ауқымдауды және істен шығуға төзімділікті басқарады. PaaS-сервистерімен бір бұлттық деректер орталығында орналастырылған. IaaS базалық компоненттерді ұсынады: виртуалды серверлер, желі, деректерді сақтау жүйелері, бөлінген жабдыққа қол жеткізу.
 
-   {cut(IaaS-сервистер тізімі)}
+   <details>
+   <summary>IaaS-сервистер тізімі</summary>
+
 
   - [Cloud Servers](/kz/computing/iaas) — жария IP-адрестерді пайдалану мүмкіндігі бар виртуалды машиналарды және шектеусіз трафикпен 1 Гбит/с байланыс арнасын ұсынады (NVIDIA GPU бар виртуалды машиналар да қолжетімді). Ресурстарды виртуализациялау мен интеграциялау үшін жауап береді, KVM гипервизорын пайдаланады.
   - [VK Object Storage](/kz/storage/s3) — S3-пен үйлесімді объектілік сақтау жүйесін ұсынады. Сақтау жүйесіне түсетін жұмыс жүктемесі барлық сақтау түйіндері арасында бөлінеді. Бапталатын архитектурасы бар сақтау жүйесін орналастыруға болады.
@@ -71,11 +97,14 @@ VK Cloud-та виртуализация, мониторинг, контейне
     - [AntiDDoS](/kz/security/firewall-and-protection-ddos#firewall-and-protection-ddos-antiddos) — DDoS-шабуылдарды бұғаттау үшін жобада орналастырылған VK Cloud ресурстарына келетін трафикті сүзгіден өткізеді.
     - [WAF](/kz/security/firewall-and-protection-ddos#firewall-and-protection-ddos-waf) (Web Application Firewall) — желілік шабуылдарды анықтау және бұғаттау үшін кіріс және шығыс трафикті сүзгілеу ережелерін баптайды.
 
-  {/cut}
+  
+   </details>
 
 - **Platform as a Service (PaaS)**. Ашық бастапқы коды бар шешімдерді (Kubernetes) және технологиялық серіктестердің шешімдерін қамтиды. VK Cloud сервистері мен жекелеген мәндері үшін кірістірілген мониторинг қолдау табады. PaaS моделі IaaS үстінен құрылады. Ол жабдық пен операциялық жүйелерді қамтитын базалық инфрақұрылымды басқаруды талап етпейді және барлық күш-жігерді қолданбаларды әзірлеуге және басқаруға жұмылдыруға мүмкіндік береді.
 
-  {cut(PaaS-сервистер тізімі)}
+  <details>
+  <summary>PaaS-сервистер тізімі</summary>
+
 
   - [Managed Containers](/kz/kubernetes/mk8s) — сервистер мен қолданбаларды іске қосуға болатын Kubernetes кластерлерін құруға және басқаруға мүмкіндік береді.
   - [Cloud Databases](/kz/dbs/dbaas) — ауқымдалатын СУБД ұсынады: MySQL, PostgreSQL, ClickHouse, MongoDB, Redis, Tarantool, OpenSearch, Greenplum негізіндегі Arenadata DB.
@@ -90,13 +119,16 @@ VK Cloud-та виртуализация, мониторинг, контейне
   - [Managed Trino](/kz/data-platform/trino/concepts/about) — қашықтағы көздерден үлкен деректерді өңдеуге арналған SQL-қозғалтқышы.
   - [Marketplace](/kz/applications-and-services/marketplace) — виртуалды машиналар негізінде веб-әзірлеу және әкімшілендіру орталарын жылдам орналастыруға мүмкіндік береді. OpenVPN, VK Testers, Redash, Grafana, Milvus, Nexus, Joomla, WordPress және басқа да қолданбаларды қамтиды.
 
-  {/cut}
+  
+  </details>
 
 - **Software as a Service (SaaS)**. Интернет арқылы жазылым бойынша қолжетімді дайын БҚ. Инфрақұрылымды немесе платформаны басқаруды талап етпейді. VK Cloud-тағы SaaS-сервисінің мысалы — [1С:Готовое рабочее место](/kz/applications-and-services/1cgrm). Сервис [1С сервистерін](/kz/applications-and-services/1cgrm/about#1cgrm-description) орналастыру үшін ресурстар мен БҚ ұсынады.
 
 - **Common&Security-сервистері** пайдаланушылардың қауіпсіз жұмысын қамтамасыз етеді және VK Cloud ресурстарын пайдалану кезінде рөлдік модельді қолдайды.
 
-  {cut(Common&Security-сервистер тізімі)}
+  <details>
+  <summary>Common&Security-сервистер тізімі</summary>
+
 
   - [Billing](/kz/intro/billing) — ресурстарды пайдалану есебін және шығындарды бақылауды жүргізеді, қаржылық есептерді қалыптастырады, сервистердің ақысын төлеу кезінде төлем жүйелерімен өзара әрекеттесуді қамтамасыз етеді.
   - [Cloud Audit](/kz/monitoring-services/event-log) — VK Cloud-тағы пайдаланушылар әрекеттерінің аудит журналын қалыптастырады.
@@ -104,11 +136,12 @@ VK Cloud-та виртуализация, мониторинг, контейне
   - Monitoring — бұлттық сервистер мен пайдаланушы қолданбаларының мониторингін қамтамасыз етеді.
   - Keystone — API арқылы клиенттің аутентификациясын, қызметтерді анықтауды және үлестірілген мультитенантты авторизацияны қамтамасыз етеді.
 
-  {/cut}
+  
+  </details>
 
 VK Cloud компоненттері мен сервистерінің жалпы схемасы төменде көрсетілген.
 
-![VK Cloud архитектурасы](assets/vkcloud_architecture.png){params[noBorder=true]}
+<img src="assets/vkcloud_architecture.png" alt="VK Cloud архитектурасы" class="pp-img--align-left pp-img-noBorder" />
 
 ## VK Cloud сервистерін басқару тәсілдері
 
@@ -120,44 +153,60 @@ VK Cloud компоненттері мен сервистерінің жалпы
 
 VK Cloud өз сервистері үшін [техникалық қолдау](/kz/start/support/support-info) ұсынады. Серіктестік шешімдерге (мысалы, AntiDDoS, WAF) қолдау серіктеспен бірлесіп көрсетіледі.
 
-## {heading(Ақауға төзімділік)[id=architecture-fault-tolerance]}
+## Ақауға төзімділік {params[number=1.2;position=prefix;anchor=architecture-fault-tolerance]}
 
-Физикалық ақауға төзімділік {var(cloud)} Ресейдегі Tier III сенімділік деңгейіндегі үш дата-орталықта орналастыру арқылы жүзеге асырылады. Қолжетімділік шарттары {linkto(../../legal/offer/service-level-agreement#start-legal-service-level-agreement)[text=Қызмет көрсету деңгейі туралы келісімде]} сипатталған.
+Физикалық ақауға төзімділік VK Cloud Ресейдегі Tier III сенімділік деңгейіндегі үш дата-орталықта орналастыру арқылы жүзеге асырылады. Қолжетімділік шарттары [Қызмет көрсету деңгейі туралы келісімде](../../legal/offer/service-level-agreement#start-legal-service-level-agreement) сипатталған.
 
 Желілік ақауға төзімділік дата-орталықтарды 200 ГБ/с өткізу қабілеттілігі бар бағыттар арқылы байланыстырумен қамтамасыз етіледі. Әр сервердің магистральдық провайдерлермен байланысы еу тәуелсіз арна арқылы, еу маршрутизатор арқылы жүзеге асады.
 
-Логикалық ақауға төзімділік қолжетімділік аймақтарын (availability zone) көмегімен жүзеге асырылады, олар {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймақтарға]} біріктіріледі.
+Логикалық ақауға төзімділік қолжетімділік аймақтарын (availability zone) көмегімен жүзеге асырылады, олар [аймақтарға](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) біріктіріледі.
 
-{note:info}
+<info>
 
-{var(cloud)} қолжетімділік аймақтарының, қызметтердің және инфрақұрылымның статусын [Қызметтердің жұмыс статусы](https://status.msk.cloud.vk.ru) бетінде тексеруге болады.
 
-{/note}
 
-### {heading(Қолжетімділік аймақтары)[id=architecture-az]}
+VK Cloud қолжетімділік аймақтарының, қызметтердің және инфрақұрылымның статусын [Қызметтердің жұмыс статусы](https://status.msk.cloud.vk.ru) бетінде тексеруге болады.
 
-Әр қолжетімділік аймағында бір немесе бірнеше деректерді өңдеу орталығы (ДӨО) орналасқан, онда бұлтты инфрақұрылым нысандары физикалық түрде орналастырылған. {var(cloud)} жүйесінде қолжетімділік аймағы Tier III деңгейіндегі жеке ДӨО-ға сәйкес келеді. {var(cloud)} қолжетімділік аймақтарын ұсынады:
+</info>
 
-[cols="1,1", options="header"]
-|===
-| Аймақ
-| Қолжетімділік аймағы
+### Қолжетімділік аймақтары {params[number=1.2.1;position=prefix;anchor=architecture-az]}
 
-.4+|Мәскеу
-|`GZ1`
+Әр қолжетімділік аймағында бір немесе бірнеше деректерді өңдеу орталығы (ДӨО) орналасқан, онда бұлтты инфрақұрылым нысандары физикалық түрде орналастырылған. VK Cloud жүйесінде қолжетімділік аймағы Tier III деңгейіндегі жеке ДӨО-ға сәйкес келеді. VK Cloud қолжетімділік аймақтарын ұсынады:
 
-|`MS1`
-
-|`ME1`
-
-|`PA2`
-
-.2+|Қазақстан
-|`QAZ`
-
-|`KTP`
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Аймақ</th>
+<th class="tableblock halign-left valign-top"> Қолжетімділік аймағы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock">Мәскеу</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GZ1`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`MS1`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ME1`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PA2`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">Қазақстан</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`QAZ`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`KTP`</p></td>
+</tr>
+</tbody>
+</table>
 
 Әр дата-орталық тәуелсіз электрмен жабдықтау және салқындату жүйелерімен жабдықталған.
 

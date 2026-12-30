@@ -1,17 +1,22 @@
-# {heading(Управление образами)[id=iaas-images-manage]}
+# Управление образами {params[number=1;position=prefix;anchor=iaas-images-manage]}
 
 Образ — это файл, который содержит виртуальный диск с установленной операционной системой или другими данными. Образы используются для создания виртуальных машин в облаке.
 
-## {heading(Создание образа)[id=iaas-images-manage-create]}
+## Создание образа {params[number=1.1;position=prefix;anchor=iaas-images-manage-create]}
 
-{var(cloud)} позволяет создать образ из диска существующей виртуальной машины.
+VK Cloud позволяет создать образ из диска существующей виртуальной машины.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Остановите ВМ]}, образ которой нужно создать.  
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Остановите ВМ](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart), образ которой нужно создать.  
 1. Перейдите в раздел **Облачные вычисления** → **Образы**.
 1. Нажмите кнопку **Создать**.
 1. Задайте настройки образа:
@@ -22,13 +27,17 @@
 
 1. Нажмите кнопку **Создать образ**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:warn}
+
+<warn>
+
+
 Диск для создания образа должен быть отсоединен от виртуальной машины и иметь статус `available`.
-{/note}
+
+</warn>
 
 1. Получите `ID` диска:
 
@@ -50,33 +59,35 @@
 
    Успешно созданный образ должен иметь статус `active`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Импорт образа {params[number=1.2;position=prefix;anchor=iaas-images-manage-import]}
 
-## {heading(Импорт образа)[id=iaas-images-manage-import]}
+VK Cloud поддерживает загрузку собственных образов виртуальных машин с [некоторыми ограничениями](../../../../../computing/iaas/concepts/oper-system#iaas-oper-system) по операционным системам.
 
-{var(cloud)} поддерживает загрузку собственных образов виртуальных машин с {linkto(../../../../../computing/iaas/concepts/oper-system#iaas-oper-system)[text=некоторыми ограничениями]} по операционным системам.
+<warn>
 
-{note:warn}
-Поддерживаются только образы в формате RAW. Если ваш образ в другом формате, {linkto(../../../../../computing/iaas/how-to-guides/packer#iaas-packer-convert-image)[text=выполните его конвертацию]}.
-{/note}
 
-{ifdef(public)}
+Поддерживаются только образы в формате RAW. Если ваш образ в другом формате, [выполните его конвертацию](../../../../../computing/iaas/how-to-guides/packer#iaas-packer-convert-image).
+
+</warn>
+
 Рекомендованный способ импорта образа — с использованием CLI.
 
-Размер загружаемого файла {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-images-volumes)[text=ограничен]}.
-{/ifdef}
+Размер загружаемого файла [ограничен](../../../../../tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-images-volumes).
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-Для загрузки образа размером более 20 ГБ рекомендуется использовать OpenStack CLI.
-{/ifdef}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Образы**.
 1. Нажмите кнопку **Создать**.
 1. Задайте настройки импорта:
@@ -84,17 +95,15 @@
    - **Источник**: выберите **Файл**.
    - **Выберите файл**: загрузите файл образа в формате RAW.
 
-     {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-     Используйте образы для облака. Пример списка образов доступен на странице [Ubuntu Cloud Images](https://cloud-images.ubuntu.com/).
-     {/ifdef}
 
    - **Название образа**: укажите имя образа.
 
 1. Нажмите кнопку **Создать образ**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 Параметры команды импорта образа зависят от необходимости поддержки резервного копирования:
 
@@ -111,15 +120,19 @@
   --property os_require_quiesce=yes
   ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Экспорт образа {params[number=1.3;position=prefix;anchor=iaas-images-manage-export]}
 
-## {heading(Экспорт образа)[id=iaas-images-manage-export]}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+<tab>cURL</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(OpenStack CLI)}
 
 1. Получите `ID` образа и формат диска `Disk Format` из списка:
 
@@ -133,14 +146,14 @@
    openstack image save --file <ИМЯ_ФАЙЛА>.<ФОРМАТ_ОБРАЗА> <ID_ОБРАЗА>
    ```
 
-Если экспортированный образ не в формате RAW и вы планируете использовать его для создания ВМ в {var(cloud)}, {linkto(../../../../../computing/iaas/how-to-guides/packer#iaas-packer-convert-image)[text=выполните конвертацию образа]}.
+Если экспортированный образ не в формате RAW и вы планируете использовать его для создания ВМ в VK Cloud, [выполните конвертацию образа](../../../../../computing/iaas/how-to-guides/packer#iaas-packer-convert-image).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{ifdef(public)}
-{tab(cURL)}
 
-1. {linkto(../../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token)[text=Получите]} токен доступа `X-Auth-Token`.
+
+1. [Получите](../../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token) токен доступа `X-Auth-Token`.
 1. Получите `id` и `disk_format` нужного образа:
 
    ```console
@@ -153,67 +166,71 @@
    curl -H "X-Auth-Token:<ТОКЕН>" "https://infra.mail.ru:9292/v2/images/<ID_ОБРАЗА>/file" --output <ИМЯ_ФАЙЛА>.<ФОРМАТ_ОБРАЗА>
    ```
 
-Если экспортированный образ не в формате RAW и вы планируете использовать его для создания ВМ в {var(cloud)}, {linkto(../../../../../computing/iaas/how-to-guides/packer#iaas-packer-convert-image)[text=выполните конвертацию образа]}.
+Если экспортированный образ не в формате RAW и вы планируете использовать его для создания ВМ в VK Cloud, [выполните конвертацию образа](../../../../../computing/iaas/how-to-guides/packer#iaas-packer-convert-image).
 
-{/tab}
-{/ifdef}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Изменение статуса видимости образа)[id=iaas-images-manage-status-edit]}
+## Изменение статуса видимости образа {params[number=1.4;position=prefix;anchor=iaas-images-manage-status-edit]}
 
 Изменение статуса видимости образа позволяет получить доступ к образу из нескольких проектов. Совместный доступ к образу в нескольких проектах позволяет ускорить разворачивание виртуальных машин.
 
-В сервисе {var(cloud)} пользователям доступны статусы видимости образов, приведенные {ifdef(public,private,private-pg)}ниже. {/ifdef}{ifdef(private-pdf,private-pg-pdf,private-cert)}в {linkto(#tab_images_status)[text=таблице %number]}.{/ifdef}
+В сервисе VK Cloud пользователям доступны статусы видимости образов, приведенные ниже. 
 
-{ifdef(private-pdf,private-pg-pdf,private-cert)}
-{caption(Таблица {counter(table)[id=numb_tab_images_status]} — Статусы видимости образа)[align=right;position=above;id=tab_images_status;number={const(numb_tab_images_status)}]}
-{/ifdef}
-[cols="1,3", options="header"]
-|===
-| Статус
-| Описание
-
-| `private`
-| Образ только для личного доступа
-
-| `shared`
-| Образ может быть использован в нескольких проектах 
-
-|===
-{ifdef(private-pdf,private-pg-pdf,private-cert)}
-{/caption}{/ifdef}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Статус</th>
+<th class="tableblock halign-left valign-top"> Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `private`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Образ только для личного доступа</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `shared`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Образ может быть использован в нескольких проектах</p></td>
+</tr>
+</tbody>
+</table>
 
 По умолчанию все образы имеют статус `private`. Чтобы поделиться образом с другими проектами:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Образы**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного образа и выберите пункт **Поделиться образом**.
-   {ifdef(public)}
 1. В открывшемся окне выберите тип проекта, с которым нужно поделиться образом:
 
    - **Мои проекты**: позволяет делиться образом с проектами, в которых вы владелец.
 
-     Если выбран этот тип, в поле **ID проекта** выберите в списке {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=уникальный идентификатор проекта (PID)]} вида `mcsNNNNNNNNNN`. Доступно добавление нескольких проектов.
+     Если выбран этот тип, в поле **ID проекта** выберите в списке [уникальный идентификатор проекта (PID)](../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) вида `mcsNNNNNNNNNN`. Доступно добавление нескольких проектов.
 
    - **Другие проекты**: позволяет делиться образом со всеми остальными проектами.
    
      Если выбран этот тип, в поле **ID проекта в OpenStack** укажите [Project ID](https://cloud.vk.ru/docs/tools-for-using-services/api/rest-api/endpoints#poluchenie_project_id) вида `exampled4ef0547e5b222f445`, не совпадает с уникальным идентификатором проекта. Доступно добавление нескольких проектов.
    
-   {/ifdef}
-   {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-1. Выберите один из вариантов **Мои проекты** или **Другие проекты**.
-1. Укажите необходимые проекты, которым нужно выдать доступ к образу.
-   {/ifdef}
+   
 1. Нажмите кнопку **Разрешить доступ**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Получите `ID` образа из списка:
 
@@ -253,17 +270,21 @@
 openstack image member list <ID_ОБРАЗА>
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление образа {params[number=1.5;position=prefix;anchor=iaas-images-manage-delete]}
 
-## {heading(Удаление образа)[id=iaas-images-manage-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Образы**.
 1. Выполните одно из действий для нужного образа:
 
@@ -272,9 +293,10 @@ openstack image member list <ID_ОБРАЗА>
 
 1. Нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 Чтобы удалить образ, не прикрепленный к проектам:
 
@@ -288,6 +310,5 @@ openstack image delete <ID_ОБРАЗА>
 openstack image remove project <ID_ОБРАЗА> <ID_ПРОЕКТА>
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

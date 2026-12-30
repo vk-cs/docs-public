@@ -1,8 +1,15 @@
-# {heading(Версиялау арқылы жойылған нысандарды қалпына келтіру)[id=versioning-restore]}
+# Версиялау арқылы жойылған нысандарды қалпына келтіру {params[number=1;position=prefix;anchor=versioning-restore]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} қызметінің көмегімен бакеттегі деректерді кездейсоқ жою мен рұқсат етілмеген өзгертулерден қорғауға болады. Ол үшін {linkto(../../concepts/versioning#s3-concepts-versioning)[text=версиялау]} қолданылады — бұл нысан қайта жазылғанда немесе жойылғанда оның барлық нұсқаларын сақтайтын механизм. Нысан қате жойылған жағдайда оны алдыңғы нұсқасынан қалпына келтіруге болады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage қызметінің көмегімен бакеттегі деректерді кездейсоқ жою мен рұқсат етілмеген өзгертулерден қорғауға болады. Ол үшін [версиялау](../../concepts/versioning#s3-concepts-versioning) қолданылады — бұл нысан қайта жазылғанда немесе жойылғанда оның барлық нұсқаларын сақтайтын механизм. Нысан қате жойылған жағдайда оны алдыңғы нұсқасынан қалпына келтіруге болады.
 
 Версиялау ransomware-шабуылдарынан қорғануға да көмектеседі: тіпті шабуылдаушы деректерді шифрласа немесе жойса да, түпнұсқа нұсқалары бакетте қолжетімді болып қалады.
 
@@ -12,10 +19,10 @@
 - Нысан кілті — `report.txt`.
 - Қосылуға арналған хост атауы — `https://hb.ru-msk.vkcloud-storage.ru` (Мәскеу өңірі үшін).
 
-## {heading(Дайындық қадамдар)[id=versioning-restore-prepare]}
+## Дайындық қадамдар {params[number=1.1;position=prefix;anchor=versioning-restore-prepare]}
 
-1. {var(s3)} қызметі үшін аккаунт жасаңыз, егер бұрын жасалмаса:
-   1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Object Storage қызметі үшін аккаунт жасаңыз, егер бұрын жасалмаса:
+   1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
    1. Жобаны таңдаңыз.
    1. **Object Storage** → **Аккаунтар** бөліміне өтіңіз.
    1. **Аккаунт қосу** немесе **Қосу** түймесін басыңыз.
@@ -23,14 +30,18 @@
    1. **Жасау** түймесін басыңыз.
    1. Ашылған терезеде қолжетімділік кілтінің идентификаторын (**Access Key ID**) және құпия кілтті (**Secret Key**) көшіріп сақтаңыз.
 
-      {note:warn}
+      <warn>
+
+      
       Терезе жабылғаннан кейін құпия кілтті қалпына келтіру мүмкін болмайды. Егер кілт жоғалса, жаңасын жасаңыз.
-      {/note}
+      
 
-1. [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) орнатылып, жасалған {var(s3)} аккаунтымен жұмыс істеуге бапталғанына көз жеткізіңіз.
-1. `versioning-test-bucket` атауымен бакет {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=жасаңыз]}.
+      </warn>
 
-## {heading(1. Бакеттің версиялауын қосыңыз)[id=versioning-restore-step1]}
+1. [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) орнатылып, жасалған VK Object Storage аккаунтымен жұмыс істеуге бапталғанына көз жеткізіңіз.
+1. `versioning-test-bucket` атауымен бакет [жасаңыз](../../instructions/buckets/create-bucket#s3-instructions-create-bucket).
+
+## 1. Бакеттің версиялауын қосыңыз {params[number=1.2;position=prefix;anchor=versioning-restore-step1]}
 
 `versioning-test-bucket` бакеті үшін версиялауды қосыңыз, команданы орындау арқылы:
 
@@ -43,11 +54,14 @@ aws s3api put-bucket-versioning \
 
 Версиялау қосылғаннан кейін бакеттегі нысандарды жүктеу, қайта жазу және жою операцияларының барлығы алдыңғы нұсқаларды сақтайтын болады. Әрбір нұсқаға бірегей идентификатор (`VersionId`) тағайындалады.
 
-{note:info}
-Версиялау бакеттегі барлық нысандарға қолданылады. Нысандардың барлық нұсқалары тарифтеленеді және қоймада орын алады. Сақталатын деректердің көлемін бақылау үшін өмірлік цикл ережелерін баптаңыз.
-{/note}
+<info>
 
-## {heading(2. Бакетке тесттік нысанды жүктеңіз)[id=versioning-restore-step2]}
+
+Версиялау бакеттегі барлық нысандарға қолданылады. Нысандардың барлық нұсқалары тарифтеленеді және қоймада орын алады. Сақталатын деректердің көлемін бақылау үшін өмірлік цикл ережелерін баптаңыз.
+
+</info>
+
+## 2. Бакетке тесттік нысанды жүктеңіз {params[number=1.3;position=prefix;anchor=versioning-restore-step2]}
 
 1. `report.txt` мәтіндік файлын жасап, оны бакетке жүктеңіз:
 
@@ -72,7 +86,9 @@ aws s3api put-bucket-versioning \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-    {cut(Команда шығысының мысалы)}
+    <details>
+    <summary>Команда шығысының мысалы</summary>
+
 
     ```json
     {
@@ -95,11 +111,12 @@ aws s3api put-bucket-versioning \
     }
     ```
 
-    {/cut}
+    
+    </details>
 
 Қалпына келтіру үшін қажетті нұсқаның идентификаторын (`VersionId`) сақтаңыз — ол қалпына келтіру кезінде керек болады.
 
-## {heading(3. Нысанды жойып, жою маркерін жасалғанын тексеріңіз)[id=versioning-restore-step3]}
+## 3. Нысанды жойып, жою маркерін жасалғанын тексеріңіз {params[number=1.4;position=prefix;anchor=versioning-restore-step3]}
 
 1. Нысанды бакеттен жойыңыз:
 
@@ -107,7 +124,7 @@ aws s3api put-bucket-versioning \
     aws s3 rm s3://versioning-test-bucket/report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-    Версиялау қосылған кезде нысанды қарапайым жою оны физикалық түрде жоймайды. Оның орнына нысанды жойылған деп белгілейтін {linkto(../../concepts/versioning#s3-concepts-versioning-delete-marker)[text=жою маркері]} жасалады.
+    Версиялау қосылған кезде нысанды қарапайым жою оны физикалық түрде жоймайды. Оның орнына нысанды жойылған деп белгілейтін [жою маркері](../../concepts/versioning#s3-concepts-versioning-delete-marker) жасалады.
 
 1. Жою маркері жасалғанын тексеріңіз:
 
@@ -118,7 +135,9 @@ aws s3api put-bucket-versioning \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-    {cut(Команда шығысының мысалы)}
+    <details>
+    <summary>Команда шығысының мысалы</summary>
+
 
     ```json
     {
@@ -149,7 +168,8 @@ aws s3api put-bucket-versioning \
     }
     ```
 
-    {/cut}
+    
+    </details>
 
 1. Нысан қарапайым сұрау кезінде қолжетімсіз екеніне көз жеткізіңіз:
 
@@ -157,7 +177,7 @@ aws s3api put-bucket-versioning \
     aws s3 ls s3://versioning-test-bucket/report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-## {heading(4. Жойылған нысанды қалпына келтіріңіз)[id=versioning-restore-step4]}
+## 4. Жойылған нысанды қалпына келтіріңіз {params[number=1.5;position=prefix;anchor=versioning-restore-step4]}
 
 1. Нысанды қалпына келтіру үшін бакеттен қажетті нұсқаны көшіріңіз, оның идентификаторын `--version-id` параметрі арқылы көрсете отырып:
 
@@ -183,9 +203,9 @@ aws s3api put-bucket-versioning \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-## {heading(5. Ескі нұсқаларды автоматты тазалауды баптаңыз)[id=versioning-restore-step5]}
+## 5. Ескі нұсқаларды автоматты тазалауды баптаңыз {params[number=1.6;position=prefix;anchor=versioning-restore-step5]}
 
-Версиялауды ұзақ уақыт пайдаланған кезде нысандардың нұсқаларының саны өседі, бұл сақтау шығындарын арттырады. Ескірген нысандарды автоматты жою үшін бакет үшін {linkto(../../concepts/lifecycleg#s3-concepts-lifecycle-config)[text=өмірлік цикл ережелерін]} баптаңыз.
+Версиялауды ұзақ уақыт пайдаланған кезде нысандардың нұсқаларының саны өседі, бұл сақтау шығындарын арттырады. Ескірген нысандарды автоматты жою үшін бакет үшін [өмірлік цикл ережелерін](../../concepts/lifecycleg#s3-concepts-lifecycle-config) баптаңыз.
 
 1. Өмірлік цикл конфигурациясы бар `lifecycle.json` файлын жасаңыз:
 
@@ -229,7 +249,7 @@ aws s3api put-bucket-versioning \
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-## {heading(Жұмыс істеуін тексеріңіз)[id=versioning-restore-check]}
+## Жұмыс істеуін тексеріңіз {params[number=1.7;position=prefix;anchor=versioning-restore-check]}
 
 1. Қалпына келтірілген нысан бакетте қолжетімді екеніне көз жеткізіңіз:
 
@@ -254,9 +274,9 @@ aws s3api put-bucket-versioning \
      --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=versioning-restore-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=versioning-restore-delete]}
 
-Жасалған ресурстар {linkto(../../tariffication#s3-tariffication)[text=тарифтеледі]}. Егер олар сізге енді қажет болмаса:
+Жасалған ресурстар [тарифтеледі](../../tariffication#s3-tariffication). Егер олар сізге енді қажет болмаса:
 
-1. Бакеттен нысандардың барлық нұсқалары мен Delete Markers-ды қоса {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=нысандарды жойыңыз]}.
-1. Бакетті {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=жойыңыз]}.
+1. Бакеттен нысандардың барлық нұсқалары мен Delete Markers-ды қоса [нысандарды жойыңыз](../../instructions/objects/manage-object#s3-instructions-manage-object-delete).
+1. Бакетті [жойыңыз](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).

@@ -1,7 +1,7 @@
-# {heading(Обновление компонентов CUDA)[id=gpu-instructions-cuda-update]}
+# Обновление компонентов CUDA {params[number=1;position=prefix;anchor=gpu-instructions-cuda-update]}
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Подключитесь]} к ВМ с GPU.
-1. {linkto(../../driver-update-linux#gpu-instructions-driver-update-linux)[text=Обновите]} драйвер GPU, если это необходимо для его [совместимости с CUDA](https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html) после обновления.
+1. [Подключитесь](../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) к ВМ с GPU.
+1. [Обновите](../../driver-update-linux#gpu-instructions-driver-update-linux) драйвер GPU, если это необходимо для его [совместимости с CUDA](https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html) после обновления.
 1. Проверьте версию компонентов CUDA.
 
    1. Определите версию CUDA Toolkit:
@@ -20,47 +20,61 @@
 
       - `libcudart.so` — CUDA Runtime.
       - `libcublas.so` — CUDA Libraries.
-      - `libcuda.so` — драйверная библиотека. Должна отображаться при условии, что драйвер установлен корректно. При необходимости, проверить наличие драйвера или выполнить его переустановку можно в разделе {linkto(../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux)[text=%text]}.
+      - `libcuda.so` — драйверная библиотека. Должна отображаться при условии, что драйвер установлен корректно. При необходимости, проверить наличие драйвера или выполнить его переустановку можно в разделе [Установка Linux-драйвера GPU](../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux).
       - `libcudnn.so` — cuDNN.
 
       Отсутствие библиотеки как правило означает, что компонент не установлен в системе.
 
    Если какой-то из компонентов отсутствует, веберите один из сценариев.
    
-   - {linkto(../install#gpu-instructions-cuda-install)[text=Установите]} недостающие компоненты нужной версии, после чего вернитесь к обновлению. Используйте этот способ если нет необходимости в чистуой установке с нуля.
-   - Полностью переустановите все компоненты. Для этого {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=удалите]} полностью все компоненты, а затем вернитесь к {linkto(../install#gpu-instructions-cuda-install)[text=установке]}. Используйте этот способ если необходимо понизить версию или выполнить чистую установку с нуля.
+   - [Установите](../install#gpu-instructions-cuda-install) недостающие компоненты нужной версии, после чего вернитесь к обновлению. Используйте этот способ если нет необходимости в чистуой установке с нуля.
+   - Полностью переустановите все компоненты. Для этого [удалите](../uninstall#gpu-instructions-cuda-uninstall) полностью все компоненты, а затем вернитесь к [установке](../install#gpu-instructions-cuda-install). Используйте этот способ если необходимо понизить версию или выполнить чистую установку с нуля.
 
 1. Узнайте способ установки компонентов CUDA:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    dpkg -l | grep -E 'cuda-|nvidia-cuda-toolkit'
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    rpm -qa | grep -E 'cuda-toolkit|cuda-runtime|cuda-libraries|cudnn9-cuda'
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Компоненты CUDA, которые установлены, но которых нет в списке, указывает на отсутствие связи этого компонента с вашим пакетным менеджером. Как правило, это означает, что компонент CUDA был установлен без пакетного менеджера с помощью готового установочного пакета `*.run` с сайта производителя.
 
-   Для обновления версии таких компонентов необходимо выполнить их переустановку. Для этого выполните сначала {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=удаление]}, затем {linkto(../install#gpu-instructions-cuda-install)[text=установку]} компонентов CUDA.
+   Для обновления версии таких компонентов необходимо выполнить их переустановку. Для этого выполните сначала [удаление](../uninstall#gpu-instructions-cuda-uninstall), затем [установку](../install#gpu-instructions-cuda-install) компонентов CUDA.
 
 1. Определите источник обновления и доступные для обновления версии:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    apt-cache policy cuda-toolkit-<МАЖОРНАЯ_ВЕРСИЯ>-<МИНОРНАЯ_ВЕРСИЯ> \
@@ -72,11 +86,14 @@
 
    Здесь `<МАЖОРНАЯ_ВЕРСИЯ>` и `<МИНОРНАЯ_ВЕРСИЯ>` — номера мажорной и минорной версии компонентов CUDA. Например, для CUDA Toolkit 12.4 название пакета будет `cuda-toolkit-12-4`.
 
-   Если в ответе ошибка `Unable to locate package` или в поле `Candidate` или `Installed` указана версия из репозиториев Ubuntu (`archive.ubuntu.com`) или Debian (`deb.debian.org` и `security.debian.org`), вместо обновления рекомендуется выполнить переустановку компонентов CUDA с переходом на репозиторий NVIDIA CUDA (`developer.download.nvidia.com`). Для этого выполните сначала {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=удаление]}, затем {linkto(../install#gpu-instructions-cuda-install)[text=установку]} CUDA Toolkit.
+   Если в ответе ошибка `Unable to locate package` или в поле `Candidate` или `Installed` указана версия из репозиториев Ubuntu (`archive.ubuntu.com`) или Debian (`deb.debian.org` и `security.debian.org`), вместо обновления рекомендуется выполнить переустановку компонентов CUDA с переходом на репозиторий NVIDIA CUDA (`developer.download.nvidia.com`). Для этого выполните сначала [удаление](../uninstall#gpu-instructions-cuda-uninstall), затем [установку](../install#gpu-instructions-cuda-install) CUDA Toolkit.
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Узнайте какие пакеты сейчас установлены:
 
@@ -100,17 +117,23 @@
          cudnn9-cuda-<МАЖОРНАЯ_ВЕРСИЯ>-<МИНОРНАЯ_ВЕРСИЯ>
       ```
 
-      Убедитесь, что в столбце `Repository` для ваших компонентов указан репозиторий `cuda-rhel<ВЕРСИЯ>-x86_64`. Если указан другой, рекомендуется вместо обновления выполнить переустановку компонентов CUDA с переходом на репозиторий NVIDIA CUDA. Для этого выполните сначала {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=удаление]}, затем {linkto(../install#gpu-instructions-cuda-install)[text=установку]} компонентов CUDA.
+      Убедитесь, что в столбце `Repository` для ваших компонентов указан репозиторий `cuda-rhel<ВЕРСИЯ>-x86_64`. Если указан другой, рекомендуется вместо обновления выполнить переустановку компонентов CUDA с переходом на репозиторий NVIDIA CUDA. Для этого выполните сначала [удаление](../uninstall#gpu-instructions-cuda-uninstall), затем [установку](../install#gpu-instructions-cuda-install) компонентов CUDA.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Обновите компоненты CUDA:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt install --only-upgrade -y \
@@ -122,9 +145,12 @@
 
    Здесь `<МАЖОРНАЯ_ВЕРСИЯ>` и `<МИНОРНАЯ_ВЕРСИЯ>` — номера мажорной и минорной версии компонентов CUDA. Например, для CUDA Toolkit 12.4 название пакета будет `cuda-toolkit-12-4`.
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf upgrade -y \
@@ -136,6 +162,7 @@
 
    Здесь `<МАЖОРНАЯ_ВЕРСИЯ>` и `<МИНОРНАЯ_ВЕРСИЯ>` — номера мажорной и минорной версии компонентов CUDA. Например, для CUDA Toolkit 12.4 название пакета будет `cuda-toolkit-12-4`.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

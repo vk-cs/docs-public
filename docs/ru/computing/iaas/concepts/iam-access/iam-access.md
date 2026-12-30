@@ -1,52 +1,253 @@
-# {heading(Управление доступом)[id=iaas-concepts-iam]}
+# Управление доступом {params[number=1;position=prefix;anchor=iaas-concepts-iam]}
 
-Чтобы разграничить права для {linkto(../../../../tools-for-using-services/account/instructions/project-invitation#tools-account-project-invitation)[text=приглашенных]} участников {linkto(../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=проекта]} или {linkto(../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts)[text=сервисных учетных записей]}, в Cloud Servers используется единый сервис управления идентификацией и доступом — {linkto(../../../../access/iam#iam)[text=IAM]}. Управлять доступами можно централизованно из личного кабинета {var(cloud)}.
+Чтобы разграничить права для [приглашенных](../../../../tools-for-using-services/account/instructions/project-invitation#tools-account-project-invitation) участников [проекта](../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) или [сервисных учетных записей](../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts), в Cloud Servers используется единый сервис управления идентификацией и доступом — [IAM](../../../../access/iam#iam). Управлять доступами можно централизованно из личного кабинета VK Cloud.
 
 Список доступных участнику проекта действий в сервисе Cloud Servers определяет:
 
-- {linkto(#iaas-concepts-iam-basic-roles)[text=Базовая роль]} — определяет права пользователя на уровне всех сервисов {var(cloud)}.
-- {linkto(#iaas-concepts-iam-special-roles)[text=Специализированная роль]} — определяет права пользователя на уровне отдельных сервисов {var(cloud)}.
+- [Базовая роль](#iaas-concepts-iam-basic-roles) — определяет права пользователя на уровне всех сервисов VK Cloud.
+- [Специализированная роль](#iaas-concepts-iam-special-roles) — определяет права пользователя на уровне отдельных сервисов VK Cloud.
 
-Настройка отдельных {linkto(../../../../access/iam/concepts/permissions-reference#iam-permissions-reference)[text=разрешений]} для Cloud Servers не поддерживается.
+Настройка отдельных [разрешений](../../../../access/iam/concepts/permissions-reference#iam-permissions-reference) для Cloud Servers не поддерживается.
 
-Роли могут {linkto(../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit)[text=назначать]} только участники проекта с ролями `Владелец проекта`, `Суперадминистратор` и `Администратор пользователей (IAM)`. Выбирая роли, придерживайтесь принципа минимальных привилегий: пользователь должен иметь только те права, без которых невозможно выполнить его задачи.
+Роли могут [назначать](../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit) только участники проекта с ролями `Владелец проекта`, `Суперадминистратор` и `Администратор пользователей (IAM)`. Выбирая роли, придерживайтесь принципа минимальных привилегий: пользователь должен иметь только те права, без которых невозможно выполнить его задачи.
 
-## {heading(Базовые роли)[id=iaas-concepts-iam-basic-roles]}
+## Базовые роли {params[number=1.1;position=prefix;anchor=iaas-concepts-iam-basic-roles]}
 
 Базовые роли `Владелец проекта`, `Суперадминистратор` и `Администратор проекта` получают полный доступ ко всем операциям Cloud Servers, настраивать отдельные роли не нужно.
 
-### {heading(mcs_owner)[id=iaas-concepts-iam-basic-roles-mcs_owner]}
+### mcs_owner {params[number=1.1.1;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_owner]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_owner]}
 
-### {heading(mcs_co_owner)[id=iaas-concepts-iam-basic-roles-mcs_co_owner]}
+Название в личном кабинете: `Владелец проекта`.
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_co_owner]}
+Роль с максимальным набором прав на проекте. Роль автоматически назначается пользователю, который сам создал проект, либо для которого проект был автоматически создан при регистрации аккаунта.
 
-### {heading(mcs_admin)[id=iaas-concepts-iam-basic-roles-mcs_admin]}
+В проекте может быть только один владелец. Эту роль нельзя назначить вручную или пригласить на нее.
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_admin]}
 
-### {heading(mcs_admin_security)[id=iaas-concepts-iam-basic-roles-mcs_admin_security]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_admin_security]}
 
-### {heading(mcs_viewer)[id=iaas-concepts-iam-basic-roles-mcs_viewer]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_viewer]}
 
-## {heading(Специализированные роли)[id=iaas-concepts-iam-special-roles]}
 
-Для сервиса Cloud Servers доступно несколько {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-special)[text=специализированных ролей]}, которые можно использовать вместе с {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic)[text=базовой ролью]} или самостоятельно.
 
-### {heading(mcs_admin_vm)[id=iaas-concepts-iam-special-roles-mcs_admin_vm]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_admin_vm]}
 
-### {heading(mcs_admin_vm_junior)[id=iaas-concepts-iam-special-roles-mcs_admin_vm_junior]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_admin_vm_junior]}
 
-### {heading(mcs_operator_vm)[id=iaas-concepts-iam-special-roles-mcs_operator_vm]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_operator_vm]}
+
+
+
+
+
+### mcs_co_owner {params[number=1.1.2;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_co_owner]}
+
+
+
+Название в личном кабинете: `Суперадминистратор`.
+
+Роль, которая предоставляет разрешения на управление всеми ресурсами проекта. Эта роль может быть назначена пользователю только владельцем проекта.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_admin {params[number=1.1.3;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_admin]}
+
+
+
+
+Название в личном кабинете: `Администратор проекта`.
+
+Роль, которая предоставляет разрешения на управление всеми ресурсами проекта, кроме групп пользователей и баланса.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_admin_security {params[number=1.1.4;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_admin_security]}
+
+
+
+
+
+Название в личном кабинете: `Администратор пользователей (IAM)`.
+
+Роль, предназначенная для управления участниками проекта на странице управления доступами. Администратор пользователей может приглашать участников в проект и удалять их из него, редактировать назначенные участникам роли. Сервисы и информация о балансе проекта для этой роли недоступны.
+
+В сервисе Cloud Logging роль позволяет просматривать логи.
+
+В сервисе Cloud Monitoring роль позволяет просматривать дашборды.
+
+В сервисе Cloud Audit роль позволяет просматривать события сервиса IAM и собственные действия пользователя.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_viewer {params[number=1.1.5;position=prefix;anchor=iaas-concepts-iam-basic-roles-mcs_viewer]}
+
+
+
+
+
+
+Название в личном кабинете: `Наблюдатель`.  
+
+Роль, которая предоставляет разрешения на просмотр большей части информации о проекте и ресурсах, но не имеет разрешений для их создания и изменения.
+
+В сервисе Cloud Logging роль позволяет просматривать логи.
+
+В сервисе Cloud Monitoring роль позволяет просматривать дашборды.
+
+В сервисе Cloud Audit роль позволяет просматривать все события проекта и выгружать эти данные.
+
+В сервисе Managed Containers роль позволяет просматривать информацию о кластере и группах узлов и получать секрет для доступа в Headlamp.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Специализированные роли {params[number=1.2;position=prefix;anchor=iaas-concepts-iam-special-roles]}
+
+Для сервиса Cloud Servers доступно несколько [специализированных ролей](../../../../access/iam/concepts/roles-reference#iam-roles-reference-special), которые можно использовать вместе с [базовой ролью](../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic) или самостоятельно.
+
+### mcs_admin_vm {params[number=1.2.1;position=prefix;anchor=iaas-concepts-iam-special-roles-mcs_admin_vm]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Название в личном кабинете: `Администратор виртуальных машин`.
+
+Роль предоставляет полный доступ к управлению виртуальными машинами в Cloud Servers, включая создание, изменение и удаление. Также предоставляется полный доступ к управлению сетями в Cloud Network.
+
+Не может настраивать резервное копирование виртуальных машин с помощью Cloud Backup.
+
+В сервисе Cloud Logging роль позволяет просматривать логи и генерировать учетные данные.
+
+В сервисе Cloud Monitoring роль позволяет просматривать, создавать и редактировать дашборды, а также делать запись в систему мониторинга.
+
+В сервисе Cloud Audit роль позволяет просматривать все события проекта.
+
+
+
+### mcs_admin_vm_junior {params[number=1.2.2;position=prefix;anchor=iaas-concepts-iam-special-roles-mcs_admin_vm_junior]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Название в личном кабинете: `Младший администратор ВМ`.
+
+Роль с теми же привилегиями, что и у роли `mcs_admin_vm`, но без возможности управлять группами безопасности в Cloud Network.
+
+В сервисе Cloud Logging роль позволяет просматривать логи и генерировать учетные данные.
+
+В сервисе Cloud Monitoring роль позволяет просматривать, создавать и редактировать дашборды, а также делать запись в систему мониторинга.
+
+В сервисе Cloud Audit роль позволяет просматривать все события проекта.
+
+
+### mcs_operator_vm {params[number=1.2.3;position=prefix;anchor=iaas-concepts-iam-special-roles-mcs_operator_vm]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Название в личном кабинете: `Оператор ВМ`.
+
+Роль используется только для работы с уже созданными виртуальными машинами Cloud Servers и сетями Cloud Networks:
+
+- запуск или остановка ВМ;
+- работа с ВМ через VNC-консоль;
+- подключение к ВМ через SSH или RDP;
+- просмотр параметров ВМ и сетевых настроек.
+
+В сервисе Cloud Logging роль позволяет просматривать логи.
+
+В сервисе Cloud Monitoring роль позволяет просматривать дашборды и делать запись в систему мониторинга.
+
+Роль не предоставляет доступ к сервису Cloud Audit.

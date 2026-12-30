@@ -1,16 +1,8 @@
 {
-  "title": "Объектілер",
-  "shortDescription": "VK Cloud объектілік қоймасындағы объектілермен операциялар",
-  "metaDescription": "VK Cloud объектілік қоймасындағы объектілермен операциялар.",
-  "sectionTitle": "Объектілер",
-  "icon": "",
-  "weight": 3,
-  "uuid": "be7ac214-48cf-402d-b42a-a8cfc8ab93ed",
-  "build": {
-    "for": [
-      "public",
-      "s3",
-      "s3-pdf"
-    ]
-  }
+    "title": "Объектілер",
+    "shortDescription": "VK Cloud объектілік қоймасындағы объектілермен операциялар",
+    "metaDescription": "VK Cloud объектілік қоймасындағы объектілермен операциялар.",
+    "sectionTitle": "Объектілер",
+    "icon": "",
+    "weight": 3
 }

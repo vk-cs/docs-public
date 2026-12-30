@@ -1,9 +1,16 @@
-# {heading(Lost private key)[id=iaas-vm-ssh-key]}
+# Lost private key {params[number=1;position=prefix;anchor=iaas-vm-ssh-key]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The private key used for SSH access to the VM has been lost.
 
-### {heading(Solution)[id=iaas-vm-ssh-key-decision]}
+### Solution {params[anchor=iaas-vm-ssh-key-decision]}
 
-Create a new key pair and manually add the public key to the VM. To do this, use the {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-recovery-access-key)[text=instructions for restoring VM access]}.
+Create a new key pair and manually add the public key to the VM. To do this, use the [instructions for restoring VM access](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-recovery-access-key).

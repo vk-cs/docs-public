@@ -1,5 +1,12 @@
-# {heading(Ақауларды жою)[id=k8s-troubleshooting]}
+# Ақауларды жою {params[number=1;position=prefix;anchor=k8s-troubleshooting]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Managed Containers үшін типтік мәселелерді диагностикалау және шешу тәсілдері.

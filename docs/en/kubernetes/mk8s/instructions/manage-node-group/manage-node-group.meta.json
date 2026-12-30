@@ -1,14 +1,8 @@
 {
-  "title": "Managing worker node group",
-  "shortDescription": "How to manage Kubernetes worker node groups using management console or Terraform",
-  "metaDescription": "",
-  "sectionTitle": "Managing worker node group",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "33ea92b3-8c37-4d1d-9220-17e9fe2fb11a"
+    "title": "Managing worker node group",
+    "shortDescription": "How to manage Kubernetes worker node groups using management console or Terraform",
+    "metaDescription": "",
+    "sectionTitle": "Managing worker node group",
+    "icon": "",
+    "weight": 3
 }

@@ -1,31 +1,52 @@
-# {heading(ivkcs_agent_check resource)[id=ivkcs_agent_check]}
+# ivkcs_agent_check resource {params[number=1;position=prefix;anchor=ivkcs_agent_check]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 ## Resource arguments
 
-[cols="2,5,2,2,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
-|Resource recreation on value change
-
-|
-`uuid`
-|Service instance identifier
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`hosts`
-|List of host names
-|list, list elements — string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+<th class="tableblock halign-left valign-top">Resource recreation on value change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`uuid`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service instance identifier</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`hosts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">List of host names</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, list elements — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
 The resource specifies one or more methods for monitoring the state of service instances. The following monitoring methods are supported:
 
@@ -33,206 +54,256 @@ The resource specifies one or more methods for monitoring the state of service i
 * Address availability check — described in the [http_health block](#http_health).
 * Service instance availability check using scripts — described in the [script_health block](#script_health).
 
-### {heading(port_health block)[id=port_health]}
+### port_health block {params[anchor=port_health]}
 
 Each port is described by a separate `port_health` block.
 
-{cut(Arguments for the port_health block)}
+<details>
+<summary>Arguments for the port_health block</summary>
 
-[cols="2,5,2,2,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
-|Resource recreation on value change
 
-|
-`host`
-|
-Host IP address or DNS name
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`period`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+<th class="tableblock halign-left valign-top">Resource recreation on value change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`host`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Host IP address or DNS name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`period`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Port availability check frequency. Example values:
 
 * `1m`.
 * `15s`.
-* `1h`
+* `1h`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Port to check</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`port`
-|
-Port to check
-|integer
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-|===
-
-{/cut}
-
-### {heading(http_health block)[id=http_health]}
+### http_health block {params[anchor=http_health]}
 
 Each address check is described by a separate `http_health` block.
 
-{cut(Arguments for the http_health block)}
+<details>
+<summary>Arguments for the http_health block</summary>
 
-[cols="2,5,2,2,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
-|Resource recreation on value change
 
-|
-`protocol`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+<th class="tableblock halign-left valign-top">Resource recreation on value change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`protocol`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Request protocol. Possible values:
 
 * `http`.
-* `https`
-
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`method`
-|
+* `https`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`method`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Request method. Possible values:
 
 * `GET`.
 * `POST`.
 * `PUT`.
 * `DELETE`.
-* `OPTIONS`
-
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`host`
-|
-Host IP address or DNS name
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`path`
-|
-Request path (endpoint of the method)
-|string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`period`
-|
+* `OPTIONS`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`host`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Host IP address or DNS name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`path`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Request path (endpoint of the method)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`period`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Address availability check frequency. Example values:
 
 * `1m`.
 * `15s`.
-* `1h`
-
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`port`
-|
-Port to check
-|integer
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`http_codes`
-|
-Expected response codes
-|list, list elements — integer
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`url`
-|
+* `1h`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Port to check</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`http_codes`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Expected response codes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, list elements — integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`url`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Full address including:
 
 * Host IP address or DNS name.
 * Port.
-* Request path (endpoint of the method)
+* Request path (endpoint of the method)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-|===
+<warn>
 
-{note:warn}
+
 
 If the `url` argument is specified, its value will take precedence over the values in the `host`, `path`, and `port` arguments.
 
-{/note}
+</warn>
+</details>
 
-{/cut}
-
-### {heading(script_health block)[id=script_health]}
+### script_health block {params[anchor=script_health]}
 
 Each script is described by a separate `script_health` block.
 
-{cut(Arguments for the script_health block)}
+<details>
+<summary>Arguments for the script_health block</summary>
 
-[cols="2,5,2,2,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
-|Resource recreation on value change
 
-|
-`type`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+<th class="tableblock halign-left valign-top">Resource recreation on value change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Script language. Possible values:
 
 * `bash`.
-* `python`
-
-|
-string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`options`
-|
-Script execution parameters
-|
-set, list arguments — in the table {linkto(../ivkcs_agent_exec/#tab_script_options)[text=Script options]}
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`script`
-|
-Script body
-|
-string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-|===
-{/cut}
+* `python`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`options`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Script execution parameters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+set, list arguments — in the table [Script options](../ivkcs_agent_exec/#tab_script_options)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`script`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Script body</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
 ## Returned parameters
 
@@ -262,4 +333,44 @@ Here:
 * `<UUID>` — service instance identifier.
 * `<СПИСОК_ИМЕН_ХОСТОВ>` — list of host names on which monitoring will be performed. Host names must exactly match the VM names defined in your Terraform configuration (usually in the `vkcs_compute_instance` resource).
 
-{include(../../../../../../_includes/_tf_hosts.md)}
+
+### Examples of specifying host names {params[anchor=if-hosts-names-examples]}
+
+- Using a local variable (recommended approach):
+
+    ```hcl
+    locals {
+    hosts_name = "${substr(var.instance_uuid, 0, 8)}-myapp"
+    }
+
+    resource "ivkcs_agent_check" "health" {
+    hosts = [local.hosts_name]  # Use the value from locals
+    uuid  = var.instance_uuid
+    # ...
+    }
+    ```
+
+- Specifying the host name directly:
+
+    ```hcl
+    resource "ivkcs_agent_check" "health" {
+    hosts = ["myapp-production-server"]  # Specify a fixed host name
+    uuid  = var.instance_uuid
+    # ...
+    }
+    ```
+
+- Specifying the host name via a variable in the `vkcs_compute_instance` resource:
+
+    ```hcl
+    resource "vkcs_compute_instance" "app_server" {
+    name = "app-production-vm"  # Define a variable containing the host name
+    # ...
+    }
+
+    resource "ivkcs_agent_check" "health" {
+    hosts = [vkcs_compute_instance.app_server.name]  # Use the value of the host name variable
+    uuid  = var.instance_uuid
+    # ...
+    }
+    ```

@@ -1,13 +1,15 @@
-# {heading(Installing CUDA components)[id=gpu-instructions-cuda-install]}
+# Installing CUDA components {params[number=1;position=prefix;anchor=gpu-instructions-cuda-install]}
 
-{note:info}
+<info>
+
+
 
 This section only covers installing and updating CUDA Toolkit, CUDA Runtime, CUDA Libraries, and cuDNN from the [NVIDIA CUDA repository](https://developer.download.nvidia.com/compute/cuda/repos/). You can also add [other required components](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/#meta-packages).
 
-{/note}
+</info>
 
 1. [Connect](../../../../../computing/iaas/instructions/vm/vm-connect) to a VM with a GPU, or [create](../../../../../computing/iaas/instructions/vm/vm-create) a new one if you haven't done so already.
-1. {linkto(../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux)[text=Install]} the GPU driver if you haven't done so already.
+1. [Install](../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux) the GPU driver if you haven't done so already.
 1. Check whether CUDA Toolkit, CUDA Runtime, CUDA Libraries, and cuDNN are installed:
 
    - CUDA Toolkit:
@@ -26,23 +28,28 @@ This section only covers installing and updating CUDA Toolkit, CUDA Runtime, CUD
 
       - `libcudart.so` — CUDA Runtime.
       - `libcublas.so` — CUDA Libraries.
-      - `libcuda.so` — the driver library. It should be listed if the driver is installed correctly. You can check whether the driver is installed or reinstall it in {linkto(../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux)[text=%text]}.
+      - `libcuda.so` — the driver library. It should be listed if the driver is installed correctly. You can check whether the driver is installed or reinstall it in [Installing the Linux GPU driver](../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux).
       - `libcudnn.so` — cuDNN.
 
       If a library is not listed, the corresponding component is not installed on the system.
 
-   If all required components are installed but their version is lower than required, go to {linkto(../update#gpu-instructions-cuda-update)[text=%text]}.
+   If all required components are installed but their version is lower than required, go to [Updating CUDA components](../update#gpu-instructions-cuda-update).
 
    If a component is not installed, choose one of the following scenarios.
    
-   - Install only the missing components, using the same version as the components already installed. Use this method if the installed versions suit your needs. You can {linkto(../update#gpu-instructions-cuda-update)[text=update]} them later if needed.
-   - Reinstall all components from scratch. To do this, {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=remove]} all components completely, and then return to the installation. Use this method if you need to downgrade the version or perform a clean install from scratch.
+   - Install only the missing components, using the same version as the components already installed. Use this method if the installed versions suit your needs. You can [update](../update#gpu-instructions-cuda-update) them later if needed.
+   - Reinstall all components from scratch. To do this, [remove](../uninstall#gpu-instructions-cuda-uninstall) all components completely, and then return to the installation. Use this method if you need to downgrade the version or perform a clean install from scratch.
 
 1. Install CUDA Toolkit, CUDA Runtime, CUDA Libraries, and cuDNN from the [NVIDIA CUDA repository](https://developer.download.nvidia.com/compute/cuda/repos/):
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Determine your distribution version:
 
@@ -93,9 +100,12 @@ This section only covers installing and updating CUDA Toolkit, CUDA Runtime, CUD
          cudnn9-cuda-<MAJOR_VERSION>-<MINOR_VERSION>
       ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Determine the Red Hat Enterprise Linux version your distribution is based on:
 
@@ -144,9 +154,10 @@ This section only covers installing and updating CUDA Toolkit, CUDA Runtime, CUD
          cudnn9-cuda-<MAJOR_VERSION>-<MINOR_VERSION>
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Check that CUDA Toolkit works:
 

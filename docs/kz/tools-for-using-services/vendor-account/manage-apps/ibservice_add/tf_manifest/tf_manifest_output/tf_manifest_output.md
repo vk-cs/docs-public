@@ -1,6 +1,13 @@
-# {heading(Шығыс параметрлерінің сипаттамасы)[id=tf_manifest_output]}
+# Шығыс параметрлерінің сипаттамасы {params[number=1;position=prefix;anchor=tf_manifest_output]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Шығыс параметрлерін сипаттаңыз, оларды манифест орындалып, сервис орналастырылғаннан кейін пайдаланушыға email арқылы жіберу үшін.
 
@@ -10,7 +17,10 @@
 
 * Сервис инстансының жасалған ВМ IP-адресі.
 
-   {caption(ВМ IP-адресі үшін шығыс параметрінің мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">ВМ IP-адресі үшін шығыс параметрінің мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    # ВМ IP-адресін шығару
    output "address" {
@@ -18,10 +28,15 @@
      value = vkcs_compute_instance.compute.access_ip_v4
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 * Скриптпен генерацияланған сервис инстансының бастапқы баптауына арналған құпиясөздер.
 
-   {caption(Скрипт нәтижелері үшін шығыс параметрінің мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Скрипт нәтижелері үшін шығыс параметрінің мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    # Скриптті орындау
    resource "ivkcs_agent_exec" "start" {
@@ -63,30 +78,46 @@
      sensitive = true
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 * `random_password` ресурсы көмегімен генерацияланған сервис инстансының бастапқы баптауына арналған құпиясөздер.
 
-   {caption(`random_password` ресурсы көмегімен генерацияланған құпиясөз үшін шығыс параметрінің мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">`random_password` ресурсы көмегімен генерацияланған құпиясөз үшін шығыс параметрінің мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    output "default_password" {
      value     = random_password.user.result
      sensitive = true
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 * Сервис инстансының ВМ-не кіру үшін жабық SSH-кілті.
 
-   {caption(Жабық SSH-кілт үшін шығыс параметрінің мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Жабық SSH-кілт үшін шығыс параметрінің мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    output "private_key" {
      value     = ivkcs_ssh_keypair.key.private_key
      sensitive = true
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
-   {note:err}
+   <err>
+
+   
 
    `sensitive` атрибутысыз жабық SSH-кілтті `output` арқылы шығаруға болмайды.
 
-   {/note}
+   
+
+   </err>

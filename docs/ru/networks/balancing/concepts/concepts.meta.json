@@ -1,19 +1,8 @@
 {
-  "title": "Концепции",
-  "shortDescription": "Как устроен сервис Load Balancing",
-  "metaDescription": "Сервис балансировщиков нагрузки Load Balancing VK Cloud. Принципы работы, типы и основные возможности сервиса Load Balancing",
-  "sectionTitle": "Концепции",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "fa9230c2-cd83-42ca-aa3e-f46cc7763e75"
+    "title": "Концепции",
+    "shortDescription": "Как устроен сервис Load Balancing",
+    "metaDescription": "Сервис балансировщиков нагрузки Load Balancing VK Cloud. Принципы работы, типы и основные возможности сервиса Load Balancing",
+    "sectionTitle": "Концепции",
+    "icon": "",
+    "weight": 1
 }

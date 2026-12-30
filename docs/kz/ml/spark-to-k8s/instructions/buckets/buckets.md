@@ -1,14 +1,21 @@
-# {heading(Бакеттерге қолжетімділіктерді алу)[id=mlspark-instructions-buckets]}
+# Бакеттерге қолжетімділіктерді алу {params[number=1;position=prefix;anchor=mlspark-instructions-buckets]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Әдепкі бойынша Spark кластерінде кластермен бірге автоматты түрде жасалатын [VK Object Storage](/kz/storage/s3) бакетіне қолжетімділік бар.
 
 Кластерге басқа бакеттерге қолжетімділік беру үшін:
 
-1. Жеке кабинетте {var(cloud)} [аккаунт](/kz/storage/s3/instructions/access-management/access-keys) немесе {var(s3)} үшін [префикстік қолжетімділік кілттерін](/kz/storage/s3/instructions/access-management/bucket-keys) жасаңыз. Кілт идентификаторын (**Access Key**) және құпия кілтті (**Secret Key**) көшіріп, сақтап қойыңыз.
-1. Егер бұл әлі жасалмаса, `Администратор` рөлімен қолжетімділік токенін {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=жасаңыз]}.
-1. `s3_secret.yaml` файлын жасаңыз. Файлға алынған {var(s3)} қолжетімділік кілттерін көрсете отырып, келесі кодты қойыңыз:
+1. Жеке кабинетте VK Cloud [аккаунт](/kz/storage/s3/instructions/access-management/access-keys) немесе VK Object Storage үшін [префикстік қолжетімділік кілттерін](/kz/storage/s3/instructions/access-management/bucket-keys) жасаңыз. Кілт идентификаторын (**Access Key**) және құпия кілтті (**Secret Key**) көшіріп, сақтап қойыңыз.
+1. Егер бұл әлі жасалмаса, `Администратор` рөлімен қолжетімділік токенін [жасаңыз](../../ml-platform-library/authz#mlspark-library-authz).
+1. `s3_secret.yaml` файлын жасаңыз. Файлға алынған VK Object Storage қолжетімділік кілттерін көрсете отырып, келесі кодты қойыңыз:
 
      ```yaml
      apiVersion: v1
@@ -38,6 +45,6 @@
      Мұнда:
 
      - `REFRESH_TOKEN`: бұрын жасалған `Администратор` рөлі бар қолжетімділік токені.
-     - `CLUSTER_ID`: {var(s3)} бакетіне қолжетімділік беру қажет кластердің идентификаторы.
+     - `CLUSTER_ID`: VK Object Storage бакетіне қолжетімділік беру қажет кластердің идентификаторы.
 
-Скрипт орындалғаннан кейін Spark кластері {var(s3)} кілттері бойынша қолжетімді бакеттерге қолжетімді болады.
+Скрипт орындалғаннан кейін Spark кластері VK Object Storage кілттері бойынша қолжетімді бакеттерге қолжетімді болады.

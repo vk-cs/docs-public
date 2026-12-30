@@ -5,15 +5,17 @@
 - Docker на ОС Ubuntu 18.04 LTS x86_64.
 - Elasticsearch и Kibana на ОС Ubuntu 18.04 LTS x86_64.
 
-{note:warn}
+<warn>
+
+
 
 При использовании других серверов и оборудования некоторые шаги сценария могут отличаться от описанных ниже.
 
-{/note}
+</warn>
 
 ## Схема работы
 
-![Scheme of work](assets/1575015458286-1575015458286.png){params[width=74%; height=74%; noBorder=true]}
+<img src="assets/1575015458286-1575015458286.png" alt="Scheme of work" class="pp-img--align-left pp-img-noBorder" width="74%" height="74%" />
 
 **Docker Swarm** - это Docker в кластерном режиме. Кластер может состоять из одной ноды или нескольких нод. Для данного сценария достаточно одной ноды.
 
@@ -134,11 +136,13 @@ services:
 
 ```
 
-{note:warn}
+<warn>
+
+
 
 `wordpressPASS` смените на случайный пароль.
 
-{/note}
+</warn>
 
 Для каждого контейнера описан лог-драйвер Fluentd, указано подключение в фоне к коллектору Fluentd, и проставлены дополнительные теги для дальнейшей обработки (если она необходима).
 
@@ -197,11 +201,13 @@ oejvg6xgzcwj        blog_wordpress      replicated          1/1   �
 
 ## Установка Fluentd
 
-{note:info}
+<info>
+
+
 
 Используемая версия Fluentd — td-agent 3.5.1-0.
 
-{/note}
+</info>
 
 1.  Установите fluentd:
 

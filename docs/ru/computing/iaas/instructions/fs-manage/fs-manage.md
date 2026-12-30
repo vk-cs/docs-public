@@ -1,1 +1,1 @@
-# {heading(Файловые хранилища)[id=iaas-fs-manage]}
+# Файловые хранилища {params[number=1;position=prefix;anchor=iaas-fs-manage]}

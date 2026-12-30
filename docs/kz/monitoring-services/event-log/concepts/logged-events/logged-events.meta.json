@@ -1,14 +1,8 @@
 {
-  "title": "Тіркелетін оқиғалар",
-  "shortDescription": "{var(cloud)} сервистері Cloud Audit-ке жіберетін оқиғалар",
-  "metaDescription": "VK Cloud сервистері Cloud Audit-ке жіберетін оқиғалар: платформаның басқа сервистерінен VK Cloud аудит сервисіне қандай тіркелетін оқиғалар жіберілетіні.",
-  "sectionTitle": "Тіркелетін оқиғалар",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "3755b43b-e293-4678-8ab5-9d421010f74b"
+    "title": "Тіркелетін оқиғалар",
+    "shortDescription": "VK Cloud сервистері Cloud Audit-ке жіберетін оқиғалар",
+    "metaDescription": "VK Cloud сервистері Cloud Audit-ке жіберетін оқиғалар: платформаның басқа сервистерінен VK Cloud аудит сервисіне қандай тіркелетін оқиғалар жіберілетіні.",
+    "sectionTitle": "Тіркелетін оқиғалар",
+    "icon": "",
+    "weight": 3
 }

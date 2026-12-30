@@ -1,12 +1,23 @@
-# {heading(Downloading closing documents)[id=billing-closing-docs]}
+# Downloading closing documents {params[number=1;position=prefix;anchor=billing-closing-docs]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-If you work on a {linkto(/en/intro/billing/concepts/physical-corporate#billing-physical-corporate-postpay)[text=post-payment]} basis, you can download closing documents — invoices and universal transfer documents (UTD) — in the {var(cloud)} management console.
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+<info>
 
-{include(/en/_includes/_balance_page.md)}
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+If you work on a [post-payment](/en/intro/billing/concepts/physical-corporate#billing-physical-corporate-postpay) basis, you can download closing documents — invoices and universal transfer documents (UTD) — in the VK Cloud management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+
+
+1. Open the balance page using one of the options:
+
+    - Click the username in the page header and select the **Balance and payments** option.
+    - Go to the **Balance** page by clicking ![balance](/en/intro/billing/assets/balance.svg "inline") in the page header.
 
 1. Go to the **Closing documents** tab.
 1. (Optional) Set filters for the displayed records.

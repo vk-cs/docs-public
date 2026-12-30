@@ -2,7 +2,7 @@
 
 ### Решение
 
-1. Проверьте версию {linkto(../../concepts/storage#mk8s-storage-csi)[text=Cinder CSI]} и обновите ее при необходимости.
+1. Проверьте версию [Cinder CSI](../../concepts/storage#mk8s-storage-csi) и обновите ее при необходимости.
 1. Если постоянный том завис надолго, вручную отсоедините его через OpenStack CLI, чтобы разблокировать статус:
    ```console
    openstack server remove volume

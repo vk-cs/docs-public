@@ -1,14 +1,8 @@
 {
-  "title": "Жылдам бастау",
-  "shortDescription": "Сервисті пайдалануды қалай бастау керек",
-  "metaDescription": "VK Cloud-тағы Cloud Databases: сервисті пайдалануды қалай бастау керек.",
-  "sectionTitle": "Жылдам бастау",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "141647b0-17e1-4609-83fa-3754b499e871"
+    "title": "Жылдам бастау",
+    "shortDescription": "Сервисті пайдалануды қалай бастау керек",
+    "metaDescription": "VK Cloud-тағы Cloud Databases: сервисті пайдалануды қалай бастау керек.",
+    "sectionTitle": "Жылдам бастау",
+    "icon": "",
+    "weight": 1
 }

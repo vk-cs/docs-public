@@ -1,14 +1,30 @@
-# {heading(DB-ге қосылу)[id=dbaas-connect]}
+# DB-ге қосылу {params[number=1;position=prefix;anchor=dbaas-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Cloud-та өрістетілген инстанстардың БД-леріне SDK көмегімен қосылуға болады.
 
-## {heading(PostgreSQL)[id=dbaas-connect-postgresql]}
+## PostgreSQL {params[number=1.1;position=prefix;anchor=dbaas-connect-postgresql]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+<tab>ODBC</tab>
+</tablist>
+<tabpanel>
 
-{tab(PHP)}
+
 
 1. [PHP](https://www.php.net/manual/ru/install.php) және [composer](https://getcomposer.org/doc/)
    орнатылғанына көз жеткізіңіз.
@@ -26,13 +42,14 @@ VK Cloud-та өрістетілген инстанстардың БД-лері�
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
     - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` - БД-ге қосылу режимін анықтайтын параметр. Трафикті шифрлау арқылы қосылу үшін
-      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=PostgreSQL-ге қосылу үшін TLS протоколын пайдалану]} мақаласында.
+      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ [PostgreSQL-ге қосылу үшін TLS протоколын пайдалану](../how-to-guides/tls-connect#dbaas-tls-connect) мақаласында.
 
 PHP тілінде PostgreSQL-ге қосылу туралы толығырақ [құжаттамадан](https://www.php.net/manual/ru/book.pgsql.php) оқыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Python [орнатылғанына](https://wiki.python.org/moin/BeginnersGuide/Download) көз жеткізіңіз.
 1. `psycopg` модулін [орнатыңыз](https://www.psycopg.org/docs/install.html#quick-install).
@@ -51,11 +68,12 @@ PHP тілінде PostgreSQL-ге қосылу туралы толығырақ 
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
     - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` - БД-ге қосылу режимін анықтайтын параметр. Трафикті шифрлау арқылы қосылу үшін
-      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=PostgreSQL-ге қосылу үшін TLS протоколын пайдалану]} мақаласында.
+      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ [PostgreSQL-ге қосылу үшін TLS протоколын пайдалану](../how-to-guides/tls-connect#dbaas-tls-connect) мақаласында.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Ruby [орнатылғанына](https://www.ruby-lang.org/ru/documentation/installation/) көз жеткізіңіз.
 1. `pg` кітапханасын [орнатыңыз](https://www.rubydoc.info/gems/pg#how-to-install).
@@ -74,11 +92,12 @@ PHP тілінде PostgreSQL-ге қосылу туралы толығырақ 
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
     - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` - БД-ге қосылу режимін анықтайтын параметр. Трафикті шифрлау арқылы қосылу үшін
-      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=PostgreSQL-ге қосылу үшін TLS протоколын пайдалану]} мақаласында.
+      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ [PostgreSQL-ге қосылу үшін TLS протоколын пайдалану](../how-to-guides/tls-connect#dbaas-tls-connect) мақаласында.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. [Oracle Java](http://www.java.com/en/download/manual.jsp) немесе [OpenJDK](http://openjdk.java.net)
    орнатылғанына көз жеткізіңіз.
@@ -98,11 +117,12 @@ PHP тілінде PostgreSQL-ге қосылу туралы толығырақ 
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
     - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` - БД-ге қосылу режимін анықтайтын параметр. Трафикті шифрлау арқылы қосылу үшін
-      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=PostgreSQL-ге қосылу үшін TLS протоколын пайдалану]} мақаласында.
+      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ [PostgreSQL-ге қосылу үшін TLS протоколын пайдалану](../how-to-guides/tls-connect#dbaas-tls-connect) мақаласында.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. Node.js [орнатылғанына](https://nodejs.org/ru/download) көз жеткізіңіз.
 1. `node-postgres` модульдерін [орнатыңыз](https://node-postgres.com/).
@@ -120,11 +140,12 @@ PHP тілінде PostgreSQL-ге қосылу туралы толығырақ 
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
     - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` - БД-ге қосылу режимін анықтайтын параметр. Трафикті шифрлау арқылы қосылу үшін
-      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=PostgreSQL-ге қосылу үшін TLS протоколын пайдалану]} мақаласында.
+      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ [PostgreSQL-ге қосылу үшін TLS протоколын пайдалану](../how-to-guides/tls-connect#dbaas-tls-connect) мақаласында.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ODBC)}
+
 
 1. ODBC драйверін [орнатыңыз](https://www.postgresql.org/ftp/odbc/versions/).
 1. Дерекқорға қосылыңыз:
@@ -140,17 +161,25 @@ PHP тілінде PostgreSQL-ге қосылу туралы толығырақ 
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
     - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` - БД-ге қосылу режимін анықтайтын параметр. Трафикті шифрлау арқылы қосылу үшін
-      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=PostgreSQL-ге қосылу үшін TLS протоколын пайдалану]} мақаласында.
+      `require` мәнін, шифрлаусыз қосылу үшін — `disable` мәнін көрсетіңіз. Толығырақ [PostgreSQL-ге қосылу үшін TLS протоколын пайдалану](../how-to-guides/tls-connect#dbaas-tls-connect) мақаласында.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## MySQL {params[number=1.2;position=prefix;anchor=dbaas-connect-mysql]}
 
-## {heading(MySQL)[id=dbaas-connect-mysql]}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+<tab>ODBC</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(PHP)}
 
 1. [PHP](https://www.php.net/manual/ru/install.php) және [composer](https://getcomposer.org/doc/)
    орнатылғанына көз жеткізіңіз.
@@ -173,9 +202,10 @@ PHP тілінде PostgreSQL-ге қосылу туралы толығырақ 
 
 PHP тілінде MySQL-ге қосылу туралы толығырақ [құжаттамадан](https://www.php.net/manual/ru/set.mysqlinfo.php) оқыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Python [орнатылғанына](https://wiki.python.org/moin/BeginnersGuide/Download) көз жеткізіңіз.
 1. `mysql.connector` модулін [орнатыңыз](https://dev.mysql.com/doc/connector-python/en/).
@@ -195,9 +225,10 @@ PHP тілінде MySQL-ге қосылу туралы толығырақ [құ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Ruby [орнатылғанына](https://www.ruby-lang.org/ru/documentation/installation/) көз жеткізіңіз.
 1. `mysql2` модулін [орнатыңыз](https://rubygems.org/gems/mysql2/versions/0.5.2).
@@ -217,9 +248,10 @@ PHP тілінде MySQL-ге қосылу туралы толығырақ [құ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. [Oracle Java](http://www.java.com/en/download/manual.jsp) немесе [OpenJDK](http://openjdk.java.net) орнатыңыз.
 1. MySQL үшін JDBC драйверін [орнатыңыз](http://dev.mysql.com/downloads/connector/j/).
@@ -239,9 +271,10 @@ PHP тілінде MySQL-ге қосылу туралы толығырақ [құ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. [Node.js](https://nodejs.org/ru/download) орнатыңыз.
 1. `mysql` модулін [орнатыңыз](https://github.com/mysqljs/mysql).
@@ -266,9 +299,10 @@ PHP тілінде MySQL-ге қосылу туралы толығырақ [құ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ODBC)}
+
 
 1. ODBC драйверін [орнатыңыз](https://dev.mysql.com/downloads/connector/odbc/).
 1. Дерекқорға қосылыңыз:
@@ -285,21 +319,30 @@ PHP тілінде MySQL-ге қосылу туралы толығырақ [құ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Tarantool {params[number=1.3;position=prefix;anchor=dbaas-connect-tarantool]}
 
-## {heading(Tarantool)[id=dbaas-connect-tarantool]}
+<info>
 
-{note:info}
+
 
 Tarantool БД-не қонақ пайдаланушы ретінде қосылуға болады.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Java</tab>
+<tab>Shell</tab>
+<tab>Go</tab>
+</tablist>
+<tabpanel>
 
-{tab(PHP)}
+
 
 1. [PHP](https://www.php.net/manual/ru/install.php) және [composer](https://getcomposer.org/doc/)
    орнатылғанына көз жеткізіңіз.
@@ -322,9 +365,10 @@ Tarantool БД-не қонақ пайдаланушы ретінде қосыл�
 PHP тілінде Tarantool-ға қосылу туралы толығырақ
 [құжаттамадан](https://www.tarantool.io/ru/doc/latest/how-to/getting_started_php/) оқыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Python-ды [орнатыңыз](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. `tarantool` модулін [орнатыңыз](https://github.com/tarantool/tarantool-python#download-and-install).
@@ -346,9 +390,10 @@ PHP тілінде Tarantool-ға қосылу туралы толығырақ
 Python тілінде Tarantool-ға қосылу туралы толығырақ
 [құжаттамадан](https://www.tarantool.io/ru/doc/latest/how-to/getting_started_python/) оқыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Java)}
+
 
 1. [Oracle Java](http://www.java.com/en/download/manual.jsp) немесе [OpenJDK](http://openjdk.java.net) орнатыңыз.
 1. `cartridge-java` Java-коннекторын [орнатыңыз](https://github.com/tarantool/cartridge-java/).
@@ -367,9 +412,10 @@ Python тілінде Tarantool-ға қосылу туралы толығыра�
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Shell)}
+
 
 1. Tarantool-ды [орнатыңыз](https://www.tarantool.io/ru/download/os-installation/).
 1. Дерекқорға қосылыңыз:
@@ -384,9 +430,10 @@ Python тілінде Tarantool-ға қосылу туралы толығыра�
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Go)}
+
 
 1. Go [орнатылғанына](https://go.dev/doc/install) көз жеткізіңіз.
 1. `go-tarantool` кітапханасын [орнатыңыз](https://github.com/tarantool/go-tarantool#installation).
@@ -413,15 +460,23 @@ Python тілінде Tarantool-ға қосылу туралы толығыра�
 Go тілінде Tarantool-ға қосылу туралы толығырақ
 [құжаттамадан](https://www.tarantool.io/ru/doc/latest/how-to/getting_started_go/) оқыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## ClickHouse {params[number=1.4;position=prefix;anchor=dbaas-connect-clickhouse]}
 
-## {heading(ClickHouse)[id=dbaas-connect-clickhouse]}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+<tab>ODBC</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(PHP)}
 
 1. [PHP](https://www.php.net/manual/ru/install.php) және [composer](https://getcomposer.org/doc/)
    орнатылғанына көз жеткізіңіз.
@@ -450,9 +505,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Python [орнатылғанына](https://wiki.python.org/moin/BeginnersGuide/Download) көз жеткізіңіз.
 1. `clickhouse-driver` драйверін [орнатыңыз](https://clickhouse-driver.readthedocs.io/en/latest/api.html).
@@ -471,9 +527,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Ruby [орнатылғанына](https://www.ruby-lang.org/ru/documentation/installation/) көз жеткізіңіз.
 1. `ClickHouse` драйверін [орнатыңыз](https://github.com/shlima/click_house).
@@ -492,9 +549,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. [Oracle Java](http://www.java.com/en/download/manual.jsp) немесе [OpenJDK](http://openjdk.java.net)
    орнатылғанына көз жеткізіңіз.
@@ -517,9 +575,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. Node.js [орнатыңыз](https://nodejs.org/ru/download).
 1. `ClickHouse JS` модулін [орнатыңыз](https://clickhouse.com/docs/en/integrations/language-clients/nodejs).
@@ -547,9 +606,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ODBC)}
+
 
 1. ClickHouse үшін ODBC драйверін [орнатыңыз](https://github.com/ClickHouse/clickhouse-odbc).
 1. Дерекқорға қосылыңыз:
@@ -566,15 +626,21 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## MongoDB {params[number=1.5;position=prefix;anchor=dbaas-connect-mongodb]}
 
-## {heading(MongoDB)[id=dbaas-connect-mongodb]}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(PHP)}
 
 1. [PHP](https://www.php.net/manual/ru/install.php) және [composer](https://getcomposer.org/doc/)
    орнатылғанына көз жеткізіңіз.
@@ -592,9 +658,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Python [орнатылғанына](https://wiki.python.org/moin/BeginnersGuide/Download) көз жеткізіңіз.
 1. `PyMongo` драйверін [орнатыңыз](https://www.mongodb.com/docs/drivers/pymongo/).
@@ -614,9 +681,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. [Oracle Java](http://www.java.com/en/download/manual.jsp) немесе [OpenJDK](http://openjdk.java.net)
    орнатылғанына көз жеткізіңіз.
@@ -639,9 +707,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. Node.js [орнатыңыз](https://nodejs.org/ru/download).
 1. MongoDB үшін драйверді [орнатыңыз](https://www.mongodb.com/docs/drivers/node/current/).
@@ -665,15 +734,22 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Redis {params[number=1.6;position=prefix;anchor=dbaas-connect-redis]}
 
-## {heading(Redis)[id=dbaas-connect-redis]}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>Java</tab>
+<tab>Node.js</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(PHP)}
 
 1. [PHP](https://www.php.net/manual/ru/install.php) және [composer](https://getcomposer.org/doc/)
    орнатылғанына көз жеткізіңіз.
@@ -695,9 +771,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
     - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — БД пайдаланушысының аты;
     - `<ПАРОЛЬ>` — БД пайдаланушысының құпиясөзі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Python [орнатылғанына](https://wiki.python.org/moin/BeginnersGuide/Download) көз жеткізіңіз.
 1. `redis-py` клиентін [орнатыңыз](https://github.com/redis/redis-py).
@@ -718,9 +795,10 @@ Go тілінде Tarantool-ға қосылу туралы толығырақ
 
 Python тілінде Redis-ке қосылу туралы толығырақ [құжаттамадан](https://redis.io/docs/clients/python/) оқыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Ruby [орнатылғанына](https://www.ruby-lang.org/ru/documentation/installation/) көз жеткізіңіз.
 1. `redis-rb` драйверін [орнатыңыз](https://www.rubydoc.info/gems/redis).
@@ -737,9 +815,10 @@ Python тілінде Redis-ке қосылу туралы толығырақ [�
     - `<IP-АДРЕС>` — БД инстансының сыртқы IP мекенжайы;
     - `<ПОРТ>` — қосылу порты, стандарттысы — `6379`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Java)}
+
 
 1. [Oracle Java](http://www.java.com/en/download/manual.jsp) немесе [OpenJDK](http://openjdk.java.net)
    орнатылғанына көз жеткізіңіз.
@@ -754,9 +833,10 @@ Python тілінде Redis-ке қосылу туралы толығырақ [�
 
    Мұнда `<IP-АДРЕС>` — БД инстансының сыртқы IP мекенжайы.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. Node.js [орнатылғанына](https://nodejs.org/ru/download) көз жеткізіңіз.
 1. `node-redis` клиентін [орнатыңыз](https://github.com/redis/node-redis).
@@ -774,6 +854,5 @@ Python тілінде Redis-ке қосылу туралы толығырақ [�
 
 Node.js тілінде Redis-ке қосылу туралы толығырақ [құжаттамадан](https://redis.io/docs/clients/nodejs/) оқыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

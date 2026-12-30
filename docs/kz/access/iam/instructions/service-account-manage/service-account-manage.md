@@ -1,15 +1,27 @@
-# {heading(Сервистік есептік жазбаларды басқару)[id=tools-account-service-account-manage]}
+# Сервистік есептік жазбаларды басқару {params[number=1;position=prefix;anchor=tools-account-service-account-manage]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Сервистік есептік жазбаны жасау)[id=service-account-create]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Сервистік есептік жазбаны жасау {params[number=1.1;position=prefix;anchor=service-account-create]}
 
 Жобада 300-ге дейін сервистік есептік жазба (СТЖ) жасауға болады.
 
-{tabs}
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Жобадағы сіздің [рөліңіз](/kz/access/iam/concepts/roles-reference) [СТЖ басқару құқықтарына](/kz/access/iam/concepts/service-accounts) ие екеніне көз жеткізіңіз. СТЖ жасау мына рөлдер үшін қолжетімді:
 
     - жоба иесі,
@@ -27,47 +39,68 @@
 1. (Опционалды) Сипаттама қосыңыз (256 таңбаға дейін).
 1. СТЖ параметрлерінің дұрыс көрсетілгеніне көз жеткізіп, **Жасау** түймесін басыңыз.
 
-   {note:warn}
+   <warn>
+
+   
    СТЖ параметрлерін жасалғаннан кейін өзгерту мүмкін емес.
-   {/note}
+   
+
+   </warn>
 
 1. Ашылған терезеде СТЖ-ке қол жеткізу үшін логин мен парольді көшіріп алыңыз.
 
-   {note:warn}
+   <warn>
+
+   
    СТЖ логині мен паролін жоғалтқан жағдайда оларды қалпына келтіру қарастырылмаған.
-   {/note}
+   
+
+   </warn>
 
    Жаңа СТЖ **Сервистік пайдаланушылар** қойындысындағы тізімде көрсетіледі.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Жобаның сервистік есептік жазбалары тізімін қарау)[id=service-account-view-list]}
+## Жобаның сервистік есептік жазбалары тізімін қарау {params[number=1.2;position=prefix;anchor=service-account-view-list]}
 
-{tabs}
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
-1. Жобадағы сіздің [рөліңіз](/kz/access/iam/concepts/roles-reference) {linkto(/kz/access/iam/concepts/service-accounts#tools-account-concepts-service-accounts)[text=СТЖ басқару құқықтарына]} ие екеніне көз жеткізіңіз.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. Жобадағы сіздің [рөліңіз](/kz/access/iam/concepts/roles-reference) [СТЖ басқару құқықтарына](/kz/access/iam/concepts/service-accounts#tools-account-concepts-service-accounts) ие екеніне көз жеткізіңіз.
 1. **Қолжетімділікті басқару** бөліміне өтіп, **Сервистік пайдаланушылар** қойындысын ашыңыз.
 
    Жобадағы барлық СТЖ тізімі атауы бойынша сұрыпталып көрсетіледі.
 
 1. (Опционалды) Қажетті СТЖ табу үшін іздеу жолағын пайдаланыңыз.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Сервистік есептік жазба карточкасын қарау)[id=service-account-view-card]}
+## Сервистік есептік жазба карточкасын қарау {params[number=1.3;position=prefix;anchor=service-account-view-card]}
 
-{note:warn}
+<warn>
+
+
 Карточкадағы деректерді редакциялау қолжетімсіз.
-{/note}
 
-{tabs}
-{tab(Жеке кабинет)}
+</warn>
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Жобадағы сіздің [рөліңіз](/kz/access/iam/concepts/roles-reference) [СТЖ басқару құқықтарына](/kz/access/iam/concepts/service-accounts) ие екеніне көз жеткізіңіз.
 1. **Қолжетімділікті басқару** бөліміне өтіп, **Сервистік пайдаланушылар** қойындысын ашыңыз.
 
@@ -86,15 +119,20 @@
    - СТЖ жасаушысы туралы деректер: пайдаланушының поштасы немесе СТЖ атауы;
    - сипаттама.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(API-мен жұмыс істеу үшін OpenStack RC-файлын жүктеп алу)[id=service-account-download-rc-file]}
+## API-мен жұмыс істеу үшін OpenStack RC-файлын жүктеп алу {params[number=1.4;position=prefix;anchor=service-account-download-rc-file]}
 
-{tabs}
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Жобадағы сіздің [рөліңіз](/kz/access/iam/concepts/roles-reference) [СТЖ басқару құқықтарына](/kz/access/iam/concepts/service-accounts) ие екеніне көз жеткізіңіз.
 1. **Қолжетімділікті басқару** бөліміне өтіп, **Сервистік пайдаланушылар** қойындысын ашыңыз.
 
@@ -104,13 +142,18 @@
 
    Құрылғыңызға `<СТЖ_АТАУЫ>-openrc.sh` түріндегі атауы бар OpenStack RC-файлы жүктеледі. Бұл API-мен жұмыс істеуге қажетті орта айнымалыларының мәндерін орнататын скрипт.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Сервистік есептік жазба көмегімен OpenStack CLI-де авторизациялау)[id=service-account-authorize]}
+## Сервистік есептік жазба көмегімен OpenStack CLI-де авторизациялау {params[number=1.5;position=prefix;anchor=service-account-authorize]}
 
-{tabs}
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз.
 1. Бұрын [жүктеп алынған OpenStack RC-файлы](#service-account-download-rc-file) бар <ФАЙЛ_ЖОЛЫ> директориясына өтіңіз:
@@ -129,9 +172,13 @@
 
 1. [СТЖ жасау](#service-account-create) кезінде алынған парольді енгізіңіз.
 
-   {note:warn}
+   <warn>
+
+   
    Парольді тексеру нәтижесі туралы хабарлама шығарылмайды.
-   {/note}
+   
+
+   </warn>
 
 1. Авторизацияның сәтті өткенін тексеріңіз. Ол үшін OpenStack CLI-де өзіңізге қажетті әрекетті орындаңыз, мысалы желі немесе диск жасау командасын.
 
@@ -139,17 +186,22 @@
 
    Егер пароль қате енгізілсе, `401` авторизация қатесі шығарылады. Егер сұралған әрекет СТЖ жасау кезінде тағайындалған рөл үшін рұқсат етілмесе, `403` әрекетті тексеру қатесі шығарылады.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Сервистік есептік жазбаны жою)[id=service-account-delete]}
+## Сервистік есептік жазбаны жою {params[number=1.6;position=prefix;anchor=service-account-delete]}
 
 Бұл топтық операция: қажет болса, бірнеше СТЖ-ді бірден белгілер арқылы таңдап, жоюға болады.
 
-{tabs}
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Жобадағы сіздің [рөліңіз](/kz/access/iam/concepts/roles-reference) [СТЖ басқару құқықтарына](/kz/access/iam/concepts/service-accounts) ие екеніне көз жеткізіңіз. СТЖ жою мына рөлдер үшін қолжетімді:
 
     - жоба иесі,
@@ -168,9 +220,13 @@
 
 1. Жоюды растаңыз.
 
-   {note:warn}
-   СТЖ жойылған сәттен бастап бір сағат бойы оған жасалған кезде тағайындалған қол жеткізу құқықтарын сақтайды.
-   {/note}
+   <warn>
 
-{/tab}
-{/tabs}
+   
+   СТЖ жойылған сәттен бастап бір сағат бойы оған жасалған кезде тағайындалған қол жеткізу құқықтарын сақтайды.
+   
+
+   </warn>
+
+</tabpanel>
+</tabs>

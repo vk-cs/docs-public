@@ -1,23 +1,8 @@
 {
-  "title": "Установка CMS на Linux",
-  "shortDescription": "Как установить и настроить различные CMS на операционные системы семейства Linux",
-  "metaDescription": "Сценарии использования: как установить Joomla, OpenCart, WordPress, 1С-Битрикс на базе ресурсов VK Cloud.",
-  "sectionTitle": "Установка CMS на Linux",
-  "icon": "",
-  "weight": 2,
-  "uuid": "bf523a1c-a6cf-4197-90b4-c7b966445081",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "Установка CMS на Linux",
+    "shortDescription": "Как установить и настроить различные CMS на операционные системы семейства Linux",
+    "metaDescription": "Сценарии использования: как установить Joomla, OpenCart, WordPress, 1С-Битрикс на базе ресурсов VK Cloud.",
+    "sectionTitle": "Установка CMS на Linux",
+    "icon": "",
+    "weight": 2
 }

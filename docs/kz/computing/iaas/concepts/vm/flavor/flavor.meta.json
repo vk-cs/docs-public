@@ -1,18 +1,7 @@
 {
-  "title": "ВМ конфигурация қалыптары",
-  "shortDescription": "VK Cloud-тағы виртуалды машиналар конфигурациясының қалыптары",
-  "metaDescription": "VK Cloud-тағы виртуалды машиналар конфигурациясының қалыптары",
-  "sectionTitle": "ВМ конфигурация қалыптары",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "24ef7551-9fd5-4cf7-b495-7500355f22af"
+    "title": "ВМ конфигурация қалыптары",
+    "shortDescription": "VK Cloud-тағы виртуалды машиналар конфигурациясының қалыптары",
+    "metaDescription": "VK Cloud-тағы виртуалды машиналар конфигурациясының қалыптары",
+    "sectionTitle": "ВМ конфигурация қалыптары",
+    "weight": 0
 }

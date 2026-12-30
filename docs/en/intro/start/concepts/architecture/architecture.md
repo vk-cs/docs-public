@@ -14,40 +14,57 @@ VK Cloud offers the following deployment models:
 
    Advantages: data isolation and control, enhanced security. For more details on Private Cloud, refer to [Private installations](/en/on-premises).
 
-[cols="1,1,1", options="header"]
-|===
-| Feature
-| Public Cloud
-| Private Cloud
-
-| Deployment
-| Automatic
-| Manual adjustment based on your specific requirements
-
-| Infrastructure maintenance
-| By VK Cloud
-| By you
-
-| Resources
-| Scalable
-| Limited
-
-| Cost
-| Pay-as-you-go
-| Subscription fee
-
-| Investments
-| Minimal
-| High
-
-| Data access
-| By you and VK Cloud
-| By you only
-
-| Security
-| [Maintained](https://cloud.vk.com/en/cloud-platform/certificates/) by VK Cloud
-| You configure your desired security level using certified VK Cloud products
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Feature</th>
+<th class="tableblock halign-left valign-top"> Public Cloud</th>
+<th class="tableblock halign-left valign-top"> Private Cloud</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Deployment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Automatic</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Manual adjustment based on your specific requirements</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Infrastructure maintenance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> By VK Cloud</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> By you</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Resources</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Scalable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Limited</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Cost</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Pay-as-you-go</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Subscription fee</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Investments</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Minimal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> High</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Data access</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> By you and VK Cloud</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> By you only</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Security</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> [Maintained](https://cloud.vk.com/en/cloud-platform/certificates/) by VK Cloud</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> You configure your desired security level using certified VK Cloud products</p></td>
+</tr>
+</tbody>
+</table>
 
 ## Cloud service delivery models
 
@@ -55,7 +72,9 @@ You can use VK Cloud to deploy virtualization, monitoring, container, and data s
 
 - **Infrastructure as a Service (IaaS)**. IaaS services are based on [OpenStack](https://www.openstack.org/software) and proprietary components. They manage dynamic resource allocation, scaling, fault tolerance, and are hosted in the same cloud data centre as PaaS services. IaaS provides basic components: virtual servers, network, data storage, access to dedicated hardware.
 
-   {cut(List of IaaS services)}
+   <details>
+   <summary>List of IaaS services</summary>
+
 
   - [Cloud Servers](/en/computing/iaas) — provides virtual machines with the ability to allocate public IPs and a 1 GBit/s connection with unlimited traffic (NVIDIA GPU virtual machines are also available). It is responsible for virtualization and resource integration, and uses KVM hypervisor.
   - [VK Object Storage](/en/storage/s3) — provides S3-compatible object storage. The storage workload is shared across all storage nodes. You can deploy storage with a customizable architecture.
@@ -67,11 +86,14 @@ You can use VK Cloud to deploy virtualization, monitoring, container, and data s
     - [AntiDDoS](/ru/security/firewall-and-protection-ddos#antiddos "change-lang") — filters traffic coming to VK Cloud resources deployed in the project to block DDoS attacks.
     - [WAF](/ru/security/firewall-and-protection-ddos#waf "change-lang") (Web Application Firewall) — configures rules for filtering incoming and outgoing traffic to detect and block network attacks.
 
-  {/cut}
+  
+   </details>
 
 - **Platform as a Service (PaaS)**. Includes open source solutions (Kubernetes) and solutions of technology partners. Built-in monitoring of VK Cloud services and individual entities is supported. The PaaS model is built on top of IaaS. It does not require management of the underlying infrastructure, including hardware and operating systems, and allows you to devote all your efforts to application development and management.  
 
-  {cut(List of PaaS services)}
+  <details>
+  <summary>List of PaaS services</summary>
+
 
   - [Managed Containers](/en/kubernetes/mk8s) — allows you to create and manage Kubernetes clusters where you can run services and applications. 
   - [Cloud Databases](/en/dbs/dbaas) — provides scalable DBMSs: MySQL, PostgreSQL, ClickHouse, MongoDB, Redis, Tarantool, OpenSearch, Arenadata DB powered by Greenplum.
@@ -86,13 +108,16 @@ You can use VK Cloud to deploy virtualization, monitoring, container, and data s
   - [Managed Trino](/en/data-platform/trino/concepts/about) — SQL engine for processing big data from remote sources.
   - [Marketplace](/en/applications-and-services/marketplace) — allows rapid deployment of web development and administration environments based on virtual machines. Includes such applications as OpenVPN, VK Testers, Redash, Grafana, Milvus, Nexus, Joomla, WordPress, and others.
 
-  {/cut}
+  
+  </details>
 
 - **Software as a Service (SaaS)**. Ready-made software available by subscription over the internet. Does not require infrastructure or platform management. An example of a SaaS service in VK Cloud is [1C:Ready Workplace](/en/applications-and-services/1cgrm). The service provides resources and software to deploy the following 1C services: Accounting, Salary and Human Resources Management, Company Management.
 
 - **Common&Security services** provide a secure user experience and support a role model when using VK Cloud resources.
 
-  {cut(List of Common&Security services)}
+  <details>
+  <summary>List of Common&Security services</summary>
+
 
   - [Billing](/en/intro/billing) — keeps records of resource usage and cost control, generates financial reports, provides interaction with payment systems when paying for services.
   - [Cloud Audit](/en/monitoring-services/event-log) — generates an audit log of user actions in VK Cloud.
@@ -100,11 +125,12 @@ You can use VK Cloud to deploy virtualization, monitoring, container, and data s
   - Monitoring — provides monitoring of cloud services and user applications.
   - Keystone — provides API-based client authentication, service discovery, and distributed multitenant authorization.
 
-  {/cut}
+  
+  </details>
 
 The general scheme of VK Cloud components and services is shown below.
 
-![VK Cloud architecture](assets/vkcloud_architecture.png){params[noBorder=true]}
+<img src="assets/vkcloud_architecture.png" alt="VK Cloud architecture" class="pp-img--align-left pp-img-noBorder" />
 
 ## Ways to manage VK Cloud services
 
@@ -116,7 +142,7 @@ Cloud services are managed using an API. Users interact with the API through one
 
 VK Cloud provides [technical support](/en/intro/start/support/support-info) for it's services. Partner solutions (e.g. AntiDDoS, WAF) are supported together with the partner.
 
-## {heading(Fault tolerance)[id=fault_tolerance]}
+## Fault tolerance {params[anchor=fault_tolerance]}
 
 Physical fault tolerance is implemented by placing VK Cloud in three Tier III reliability level data centers in the Russian Federation. Availability conditions are described at [https://cloud.vk.ru/docs/start/legal/offer/service-level-agreement](/ru/start/legal/offer/service-level-agreement "change-lang").
 
@@ -124,38 +150,54 @@ Network fault tolerance is provided by communication of data centers with routes
 
 Logical fault tolerance is implemented using availability zones, which are combined into [regions](/en/tools-for-using-services/account/concepts/regions).
 
-{note:info}
+<info>
+
+
 
 The status of the availability zones, services and infrastructure of VK Cloud can be checked on the [service operation status page](https://status.msk.cloud.vk.com).
 
-{/note}
+</info>
 
-### {heading(Availability zones)[id=architecture-az]}
+### Availability zones {params[anchor=architecture-az]}
 
 
 
 Each availability zone has one or more data processing centers (data centers) where cloud infrastructure objects are physically located. In VK Cloud, the availability zone corresponds to a separate Tier III data center. VK Cloud provides availability zones:
 
-[cols="1,1", options="header"]
-|===
-| Region
-| Accessibility zone
-
-.4+|Moscow
-|`GZ1`
-
-|`MS1`
-
-|`ME1`
-
-|`PA2`
-
-.2+|Kazakhstan
-|`QAZ`
-
-|`KTP`
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Region</th>
+<th class="tableblock halign-left valign-top"> Accessibility zone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock">Moscow</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GZ1`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`MS1`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ME1`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PA2`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">Kazakhstan</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`QAZ`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`KTP`</p></td>
+</tr>
+</tbody>
+</table>
 
 Each data center is equipped with independent power supply and cooling systems.
 

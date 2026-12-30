@@ -1,26 +1,46 @@
-# {heading(Argo CD)[id=mk8s-install-advanced-argo-cd]}
+# Argo CD {params[number=1;position=prefix;anchor=mk8s-install-advanced-argo-cd]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дайындық қадамдары)[id=mk8s-install-advanced-argo-cd-prep]}
 
-{include(/kz/_includes/_addon-prep.md)}
+<info>
 
-## {heading(Аддонды орнату)[id=mk8s-install-advanced-argo-cd-install]}
 
-Аддон үшін {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=орнатудың бірнеше нұсқасы]} қолжетімді.
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tabs}
+</info>
 
-{tab(Стандартты орнату)}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-argo-cd-prep]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-argo-cd-install]}
+
+Аддон үшін [орнатудың бірнеше нұсқасы](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features) қолжетімді.
+
+<tabs>
+<tablist>
+<tab>Стандартты орнату</tab>
+<tab>Бөлінген worker-түйіндерге орнату</tab>
+<tab>Жылдам орнату</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атауын басыңыз.
@@ -31,57 +51,78 @@
         - таңдалған нұсқаны;
         - қолданба атауын;
         - аддон орнатылатын атаулар кеңістігінің атауын;
-        - {linkto(#mk8s-install-advanced-argo-cd-edit-code)[text=аддонды баптау кодын]}.
+        - [аддонды баптау кодын](#mk8s-install-advanced-argo-cd-edit-code).
 
-          {note:warn}
+          <warn>
+
+          
           Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-          {/note}
+          
+
+          </warn>
 
     1. **Аддонды орнату** батырмасын басыңыз.
 
        Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/kz/_includes/_argo-cd-install.md)}
+1. Аддонды баптау және онымен жұмыс істеу кезінде қателерді болдырмау үшін [Argo CD ресми құжаттамасын](https://argo-cd.readthedocs.io/en/stable/) зерттеңіз. Атап айтқанда, аддонмен жұмыс істеу кезінде сізге келесілер қажет болады:
 
-{/tab}
+   - Argo CD веб-интерфейсіне қол жеткізу;
+   - кластер конфигурациясы бар Git-репозиторийді қосу;
+   - кластер күйін Git-репозиториймен қолмен немесе автоматты түрде синхрондауды іске қосу.
+1. (Опционалды) [Argo CD-мен жұмыс істеу бойынша практикалық нұсқаулықпен танысыңыз](../../../../how-to-guides/argo-cd#mk8s-argo-cd).
 
-{tab(Бөлінген worker-түйіндерге орнату)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Егер әлі жасалмаған болса, аддонды орнату үшін бөлінген worker-түйіндер тобын дайындаңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Тізімнен қажетті кластерді табыңыз.
 
     1. Кластерде аддондар орналастырылатын бөлінген worker-түйіндер тобы бар екеніне көз жеткізіңіз.
 
-       Егер мұндай топ болмаса, {linkto(../../../manage-node-group#mk8s-manage-node-group-add-group)[text=оны қосыңыз]}.
+       Егер мұндай топ болмаса, [оны қосыңыз](../../../manage-node-group#mk8s-manage-node-group-add-group).
 
-    1. Егер әлі жасалмаған болса, осы түйіндер тобы үшін {linkto(../../../manage-node-group#mk8s-manage-node-group-labels-taints)[text=орнатыңыз]}:
+    1. Егер әлі жасалмаған болса, осы түйіндер тобы үшін [орнатыңыз](../../../manage-node-group#mk8s-manage-node-group-labels-taints):
 
         - Белгі (label): `addonNodes` кілті, `dedicated` мәні.
         - Шектеу (taint): `NoSchedule` әсері, `addonNodes` кілті, `dedicated` мәні.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атауын басыңыз.
@@ -92,13 +133,18 @@
         - таңдалған нұсқаны;
         - қолданба атауын;
         - аддон орнатылатын атаулар кеңістігінің атауын;
-        - {linkto(#mk8s-install-advanced-argo-cd-edit-code)[text=аддонды баптау кодын]}.
+        - [аддонды баптау кодын](#mk8s-install-advanced-argo-cd-edit-code).
 
     1. Аддонды баптау кодында қажетті tolerations ерекшеліктері мен nodeSelector түйін селекторларын орнатыңыз:
 
-       {tabs}
-
-       {tab(Ерекшеліктер)}
+       <tabs>
+       <tablist>
+       <tab>Ерекшеліктер</tab>
+       <tab>Түйін селекторлары</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```yaml
        tolerations:
@@ -110,9 +156,12 @@
 
        Бұл ерекшелікті `tolerations` өрісі үшін орнатыңыз.
 
-       {/tab}
-
-       {tab(Түйін селекторлары)}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```yaml
        nodeSelector:
@@ -121,41 +170,61 @@
 
        Бұл селекторды `nodeSelector` өрісі үшін орнатыңыз.
 
-       {/tab}
+       
+       
+       </tabpanel>
+       </tabs>
 
-       {/tabs}
+       <warn>
 
-       {note:warn}
+       
        Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-       {/note}
+       
+
+       </warn>
 
     1. **Аддонды орнату** батырмасын басыңыз.
 
        Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/kz/_includes/_argo-cd-install.md)}
+1. Аддонды баптау және онымен жұмыс істеу кезінде қателерді болдырмау үшін [Argo CD ресми құжаттамасын](https://argo-cd.readthedocs.io/en/stable/) зерттеңіз. Атап айтқанда, аддонмен жұмыс істеу кезінде сізге келесілер қажет болады:
 
-{/tab}
+   - Argo CD веб-интерфейсіне қол жеткізу;
+   - кластер конфигурациясы бар Git-репозиторийді қосу;
+   - кластер күйін Git-репозиториймен қолмен немесе автоматты түрде синхрондауды іске қосу.
+1. (Опционалды) [Argo CD-мен жұмыс істеу бойынша практикалық нұсқаулықпен танысыңыз](../../../../how-to-guides/argo-cd#mk8s-argo-cd).
 
-{tab(Жылдам орнату)}
+</tabpanel>
+<tabpanel>
 
-{note:info}
+
+
+<info>
+
+
 Жылдам орнату кезінде аддонды баптау коды өңделмейді.
 
 Егер бұл сізге сәйкес келмесе, **стандартты орнатуды** немесе **бөлінген worker-түйіндерге орнатуды** орындаңыз.
-{/note}
+
+</info>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атауын басыңыз.
@@ -171,17 +240,23 @@
 
        Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/kz/_includes/_argo-cd-install.md)}
+1. Аддонды баптау және онымен жұмыс істеу кезінде қателерді болдырмау үшін [Argo CD ресми құжаттамасын](https://argo-cd.readthedocs.io/en/stable/) зерттеңіз. Атап айтқанда, аддонмен жұмыс істеу кезінде сізге келесілер қажет болады:
 
-{/tab}
+   - Argo CD веб-интерфейсіне қол жеткізу;
+   - кластер конфигурациясы бар Git-репозиторийді қосу;
+   - кластер күйін Git-репозиториймен қолмен немесе автоматты түрде синхрондауды іске қосу.
+1. (Опционалды) [Argo CD-мен жұмыс істеу бойынша практикалық нұсқаулықпен танысыңыз](../../../../how-to-guides/argo-cd#mk8s-argo-cd).
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=mk8s-install-advanced-argo-cd-edit-code]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-argo-cd-edit-code]}
 
 Аддон кодын өңдеу стандартты орнату және бөлінген worker-түйіндерге орнату үшін қолданылады.
 

@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Зерттеуге (тестілеуге) қатысу туралы осы Келісім (әрі қарай — Келісім) интернет желісінде мына мекенжайда орналастырылады: [https://cloud.vk.ru/docs/ru/start/legal/archive/vk/research-agreement](/kz/start/legal/archive/vk/research-agreement) (әрі қарай — сілтеме) және «ВК» ЖШС атынан алдын ала көрсетілген сілтеме берілген тұлғалармен ғана жасалады.
 

@@ -4,13 +4,15 @@ The article shows an example of setting up a service network to access VK Object
 
 To simplify the setup, the VM will be connected to a public network to have access via SSH. Connection to the service network can be configured without SSH access. In this case, all settings are made via the VNC console.
 
-{note:info}
+<info>
+
+
 
 If you configure a connection to the service network via Direct Connect, access to the VM via SSH is available without a public network.
 
-{/note}
+</info>
 
-## {heading(Before you start)[id=vnet-s3-service-net-prep]}
+## Before you start {params[anchor=vnet-s3-service-net-prep]}
 
 1. Contact [technical support](mailto:support@mcs.mail.ru) to add the service network to your project.
 
@@ -41,7 +43,7 @@ If you configure a connection to the service network via Direct Connect, access 
    1. (Optional) Install the [Netplan](https://www.altlinux.org/Netplan) utility to work with network settings. In virtual machines with Ubuntu 18 and above, this utility is installed by default.
    1. [Configure AWS CLI](/en/storage/s3/connect/s3-cli) to work with VK Object Storage.
 
-## {heading(1. Configure connection to service network)[id=vnet-s3-service-net-service-network-connection]}
+## 1. Configure connection to service network {params[anchor=vnet-s3-service-net-service-network-connection]}
 
 After connecting the service network to the VM, it will have a new network interface. There is no DHCP in the service network, so the interface must be configured manually.
 
@@ -131,7 +133,7 @@ To configure the VM network interface directed to the service network:
 
 If you no longer need access to the VM via SSH, [disable](/en/computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect) the network with Internet access that was added when creating the VM.
 
-## {heading(3. Check connection to VK Object Storage)[id=vnet-s3-service-net-check]}
+## 3. Check connection to VK Object Storage {params[anchor=vnet-s3-service-net-check]}
 
 1. Connect to the VM:
 
@@ -151,7 +153,7 @@ If you no longer need access to the VM via SSH, [disable](/en/computing/iaas/ins
 
 The response should return a list of the VK Object Storage buckets.
 
-## {heading(Delete unused resources)[id=vnet-s3-service-net-delete]}
+## Delete unused resources {params[anchor=vnet-s3-service-net-delete]}
 
 If you no longer need the created resources, delete them:
 

@@ -1,19 +1,26 @@
-# {heading(Kubernetes кластері желісіндегі DNS серверлерінің мекенжайларын өзгерту)[id=k8s-change-dns]}
+# Kubernetes кластері желісіндегі DNS серверлерінің мекенжайларын өзгерту {params[number=1;position=prefix;anchor=k8s-change-dns]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мақалада кластердегі хосттардың домендік атауларын шешу үшін пайдаланылатын DNS серверлерінің IP мекенжайларын өзгерту мысалы көрсетілген.
 
-## {heading(Дайындық қадамдары)[id=k8s-change-dns-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-change-dns-prepare]}
 
-1. {linkto(/kz/tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI орнатыңыз және аутентификациядан өтіңіз]}, егер бұл әлі жасалмаған болса.
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. [OpenStack CLI орнатыңыз және аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#tools-cli-openstack), егер бұл әлі жасалмаған болса.
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Kubernetes кластерлері** → **Kubernetes кластерлері** бөліміне өтіңіз.
 1. DNS баптауларын өзгерту қажет кластердің атауын басыңыз.
 1. **Жалпы деректер** қойындысында кластер орналасқан желі мен ішкі желінің атауын біліңіз.
 1. Кластерге тағайындалғандарының орнына пайдаланылатын DNS серверлерінің IP мекенжайларын DNS провайдеріңізден біліңіз.
 
-## {heading(1. Желі баптауларында DNS серверлерінің мекенжайларын өзгертіңіз)[id=k8s-change-dns-network-settings]}
+## 1. Желі баптауларында DNS серверлерінің мекенжайларын өзгертіңіз {params[number=1.2;position=prefix;anchor=k8s-change-dns-network-settings]}
 
 1. Өңдеу қажет ішкі желінің ID идентификаторын алыңыз:
 
@@ -41,15 +48,18 @@
    openstack subnet set --dns-nameserver <МЕКЕНЖАЙ_DNS_1> --dns-nameserver <МЕКЕНЖАЙ_DNS_2> --dns-nameserver <МЕКЕНЖАЙ_DNS_3> <ID_ІШКІ_ЖЕЛІЛЕР>
    ```
 
-## {heading(2. Кластерді қайта іске қосыңыз)[id=k8s-change-dns-restart-cluster]}
+## 2. Кластерді қайта іске қосыңыз {params[number=1.3;position=prefix;anchor=k8s-change-dns-restart-cluster]}
 
 Өзгерістер күшіне енуі үшін:
 
-1. {linkto(../../../instructions/manage-cluster#k8s-manage-cluster-stop)[text=Тоқтатыңыз]} кластеріңізді және барлық тораптардың толық тоқтауын күтіңіз.
-1. {linkto(../../../instructions/manage-cluster#k8s-manage-cluster-start)[text=Қайта іске қосыңыз]} кластерді және барлық тораптардың инициализациялануын күтіңіз.
+1. [Тоқтатыңыз](../../../instructions/manage-cluster#k8s-manage-cluster-stop) кластеріңізді және барлық тораптардың толық тоқтауын күтіңіз.
+1. [Қайта іске қосыңыз](../../../instructions/manage-cluster#k8s-manage-cluster-start) кластерді және барлық тораптардың инициализациялануын күтіңіз.
 
-{note:warn}
+<warn>
+
+
 Қайта іске қосу кластердегі сервистердің уақытша қолжетімсіз болуына әкеледі. Кластерді қолданбаның белсенділігі ең төмен уақытта тоқтатып, іске қосыңыз.
-{/note}
+
+</warn>
 
 Кластер іске қосылған кезде оның барлық тораптары жаңартылған DNS баптауларын алады.

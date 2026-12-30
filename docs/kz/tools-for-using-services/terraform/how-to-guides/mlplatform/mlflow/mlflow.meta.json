@@ -1,14 +1,8 @@
 {
-  "title": "MLflow инстансін жасау",
-  "shortDescription": "",
-  "metaDescription": "Terraform көмегімен MLflow инстансін жасау мысалы",
-  "sectionTitle": "MLflow инстансін жасау",
-  "icon": "",
-  "weight": 2,
-  "uuid": "42a38910-568b-4db3-9420-5aea83a2765a",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "MLflow инстансін жасау",
+    "shortDescription": "",
+    "metaDescription": "Terraform көмегімен MLflow инстансін жасау мысалы",
+    "sectionTitle": "MLflow инстансін жасау",
+    "icon": "",
+    "weight": 2
 }

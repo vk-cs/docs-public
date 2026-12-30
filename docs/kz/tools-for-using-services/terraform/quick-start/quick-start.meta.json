@@ -1,17 +1,8 @@
 {
-  "title": "Жылдам бастау",
-  "shortDescription": "Terraform-мен жұмысты бастау",
-  "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін қалай пайдалану. Terraform-мен жұмысты бастау: орнату, инициализациялау, Terraform-ты жаңарту",
-  "sectionTitle": "Жылдам бастау",
-  "icon": "",
-  "weight": 0,
-  "additionalUuids": [
-    "9e9a50c6-5e61-4071-a20d-617f5fefb33b"
-  ],
-  "uuid": "5464e06e-5062-43bf-bb20-f3de8b6a1a5d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Жылдам бастау",
+    "shortDescription": "Terraform-мен жұмысты бастау",
+    "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін қалай пайдалану. Terraform-мен жұмысты бастау: орнату, инициализациялау, Terraform-ты жаңарту",
+    "sectionTitle": "Жылдам бастау",
+    "icon": "",
+    "weight": 0
 }

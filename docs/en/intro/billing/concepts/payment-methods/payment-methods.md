@@ -2,15 +2,24 @@ There are several ways to [top up](../../instructions/payment) the balance of [t
 
 The list of available payment methods is displayed on the **Balance** page of the management console when you click on the button **Make a payment**. The available methods depend on [region](/en/tools-for-using-services/account/concepts/regions).
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Moscow</tab>
+<tab>Kazakhstan</tab>
+</tablist>
+<tabpanel>
 
-{tab(Moscow)}
+
 
 - Bank card
 
-   {note:warn}
+   <warn>
+
+   
    It is recommended to use physical bank cards. Payments from virtual cards can be rejected by the security system.
-   {/note}
+   
+
+   </warn>
 
    Russian-issued cards with the ruble currency are supported.  
    
@@ -22,13 +31,18 @@ The list of available payment methods is displayed on the **Balance** page of th
 - Mobile payments from the phones of the main mobile operators
 - Bank transfer
 
-   {note:warn}
+   <warn>
+
+   
    In [accounting documents](../report) for legal entities, only payments made by bank transfer are taken into account.
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{tab(Kazakhstan)}
+</tabpanel>
+<tabpanel>
+
+
 
 - Bank card.
 
@@ -40,6 +54,5 @@ The list of available payment methods is displayed on the **Balance** page of th
 
     This option is not available in your management console. To pay using this method, contact [technical support](mailto:support@mcs.mail.ru) and request an invoice, providing the details of the organization, [project ID (PID)](/en/tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) and the amount in tenge.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

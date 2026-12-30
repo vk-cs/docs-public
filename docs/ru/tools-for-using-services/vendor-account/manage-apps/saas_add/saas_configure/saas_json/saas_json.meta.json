@@ -1,12 +1,6 @@
 {
-  "title": "Структура JSON-файла",
-  "shortDescription": "",
-  "metaDescription": "Структура JSON-файла",
-  "sectionTitle": "Структура JSON-файла",
-  "uuid": "d7a5064e-d7df-435b-ab5f-7f955e0223eb",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Структура JSON-файла",
+    "shortDescription": "",
+    "metaDescription": "Структура JSON-файла",
+    "sectionTitle": "Структура JSON-файла"
 }

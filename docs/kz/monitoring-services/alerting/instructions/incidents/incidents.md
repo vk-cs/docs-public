@@ -1,12 +1,19 @@
-# {heading(Инциденттер)[id=alerting-incidents]}
+# Инциденттер {params[number=1;position=prefix;anchor=alerting-incidents]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Инцидент — триггерде берілген шартқа сәйкес келетін оқиғаны тіркеу. Инцидентте триггер туралы ақпарат, оқиға уақыты, метрика мәні және оның барлық белгілері болады.
 
-## {heading(Инцидент мәртебесін өзгерту)[id=alerting-incidents-edit]}
+## Инцидент мәртебесін өзгерту {params[number=1.1;position=prefix;anchor=alerting-incidents-edit]}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Мониторинг → Алертинг** бөліміне өтіңіз.
 1. **Инциденттер** қойындысына өтіңіз.
 1. Инциденттер кестесінде мәртебесін өзгерту қажет инцидентті таңдаңыз.
@@ -16,7 +23,7 @@
    - `Ашық` → `Жабық`;
    - `Жұмыста` → `Жабық`.
 
-## {heading(Инциденттерді қайта құру)[id=alerting-incidents-create]}
+## Инциденттерді қайта құру {params[number=1.2;position=prefix;anchor=alerting-incidents-create]}
 
 Егер инцидент жасалса, бірақ метрика мәні триггерде берілген шартқа сәйкес келуін жалғастырса, инцидент белсенді болып саналады және жаңа инциденттер жасалмайды.
 

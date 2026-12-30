@@ -1,5 +1,12 @@
-# {heading(Аддондарды орнату және баптау)[id=mk8s-advanced-installation]}
+# Аддондарды орнату және баптау {params[number=1;position=prefix;anchor=mk8s-advanced-installation]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мұнда аддондардың кодын өңдеуді қамтитын аддондарды орнату және баптау сипатталған.

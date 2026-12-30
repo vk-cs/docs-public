@@ -5,13 +5,13 @@ The MLflow instance can operate in two modes:
 - in connection with JupyterHub
 - separately, in Standalone mode
 
-## {heading(Connection with JupyterHub)[id=with_jh]}
+## Connection with JupyterHub {params[anchor=with_jh]}
 
 In this mode, when creating an MLflow client server, you have to select the already created JupyterHub server for the bundle. Only one MLflow instance can be associated with one JupyterHub instance.
 
 If MLflow works in connection with the JupyterHub instance, [users creating](../../jupyterhub/instructions) and authentication is performed via JupyterHub.
 
-## {heading(Standalone mode)[id=standalone]}
+## Standalone mode {params[anchor=standalone]}
 
 MLflow Standalone is a separate instance with MLflow installed on it and basic authentication without binding to JupyterHub.
 
@@ -34,33 +34,3 @@ A model deployment process:
 1. The client library generates and adds a header for `http basic auth` to the request. The user name and password for the header are taken from the environment variables used for MLflow authentication.
 1. The deployment server sends a request to MLflow and receives the model to be deployed.
 1. The model is lifted in the docker container and the [Traefik](https://traefik.io/traefik/) proxy is configured to open the model access to the external network.
-
-{cut( Sample code for working with the deployment server from the client library )}
-
-```python
-# Add environment variables to work with MLflow Standalone
-export MLFLOW_TRACKING_URI=https://mlflow/
-export MLFLOW_TRACKING_USERNAME=admin
-export MLFLOW_TRACKING_PASSWORD=password
- 
- 
-# Deployment server code
-from mlplatform_client import MLPlatform
-from mlflow.tracking import MlflowClient
- 
- 
-tracking_cli = MlflowClient()
-mlp_client = MLPlatform(refresh_token=os.getenv("REFRESH_TOKEN"))
- 
-deploy_server_name = "deploy_server"
- 
-# Each method will automatically add a header to work with MLflow Standalone
-# Authorization: Basic username:password
-mlp_client.create_endpoint_standalone(name=deploy_server_name)
- 
-model_source_uri = tracking_cli.search_registered_models()[0].latest_versions[0].source
- 
-auth_value = "user:Password123!"
-auth_deployment_name = "test_deploy_auth"
-mlp_client.create_deployment_standalone(deploy_server_name, auth_deployment_name, model_source_uri, auth=auth_value)
-```

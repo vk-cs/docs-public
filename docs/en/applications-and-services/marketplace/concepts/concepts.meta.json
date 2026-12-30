@@ -1,17 +1,8 @@
 {
-  "title": "Concepts",
-  "shortDescription": "Features of the Marketplace",
-  "metaDescription": "Marketplace: types of services, details on individual services.",
-  "sectionTitle": "Concepts",
-  "icon": "",
-  "weight": 1,
-  "uuid": "05d2ee2e-76e5-43be-8bbc-9afd7c89a1e8",
-  "additionalUuids": [
-    "93ae1c57-74fc-4f72-82be-76cb437740f5"
-  ],
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Concepts",
+    "shortDescription": "Features of the Marketplace",
+    "metaDescription": "Marketplace: types of services, details on individual services.",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 1
 }

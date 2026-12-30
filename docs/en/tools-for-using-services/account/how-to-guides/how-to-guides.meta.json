@@ -1,14 +1,8 @@
 {
-  "title": "How-to guides",
-  "shortDescription": "Scenarios for using the VK Cloud management console service",
-  "metaDescription": "Scenarios for using the VK Cloud management console service.",
-  "sectionTitle": "How-to guides",
-  "icon": "",
-  "weight": 3,
-  "uuid": "35aaac18-c69e-4a09-b800-bb885c277409",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "How-to guides",
+    "shortDescription": "Scenarios for using the VK Cloud management console service",
+    "metaDescription": "Scenarios for using the VK Cloud management console service.",
+    "sectionTitle": "How-to guides",
+    "icon": "",
+    "weight": 3
 }

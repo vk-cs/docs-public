@@ -1,12 +1,17 @@
-# {heading(Managing balancer rules)[id=balancing-manage-rules]}
+# Managing balancer rules {params[number=1;position=prefix;anchor=balancing-manage-rules]}
 
 You can manage the load balancing rules of the selected load balancer: view, add, edit, and delete them.
 
-## {heading(Adding a rule)[id=balancing-manage-rules-add]}
+## Adding a rule {params[number=1.1;position=prefix;anchor=balancing-manage-rules-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.ru/app/) your VK Cloud management console.
 1. Select a project.
@@ -54,16 +59,26 @@ You can manage the load balancing rules of the selected load balancer: view, add
 
    - **Apply to the following instances**: tools for selecting VM instances that will act as backends for the load balancer. You can add an instance either by selecting it from the list or by selecting a tag assigned to the instance.
 
-     {note:info}
+     <info>
+
+     
      Security groups for the selected virtual machines must be configured to allow traffic to the destination port and protocol.
-     {/note}
+     
+
+     </info>
 
    - **Certificate** (only for the TERMINATED_HTTPS protocol): the certificate that will be used by the load balancer to terminate the SSL connection.
 
      You can upload a new SSL certificate or select one that was uploaded earlier.
 
-     {tabs}
-     {tab(Upload a new certificate)}
+     <tabs>
+     <tablist>
+     <tab>Upload a new certificate</tab>
+     <tab>Select from existing</tab>
+     </tablist>
+     <tabpanel>
+     
+     
 
      1. Select **Upload a new certificate** from the drop-down list.
      1. Fill in the fields:
@@ -73,13 +88,19 @@ You can manage the load balancing rules of the selected load balancer: view, add
         - **Private key**: upload the private key file.
         - **Password**: upload the private key password file if it is encrypted.
          
-     {/tab}
-     {tab(Select from existing)}
+     
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
 
      If the certificate was uploaded earlier, select it from the drop-down list.
 
-     {/tab}
-     {/tabs}
+     
+     
+     </tabpanel>
+     </tabs>
 
 1. Click **Next step**.
 1. Fill in the backend health check parameters (healthcheck):
@@ -97,18 +118,22 @@ You can manage the load balancing rules of the selected load balancer: view, add
 
 1. Click **Add**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:info}
+
+<info>
+
+
 Only the main command arguments are provided here. For more details about commands and their arguments, see the OpenStack CLI help:
 
 ```console
 openstack loadbalancer --help
 openstack loadbalancer <COMMAND> --help
 ```
-{/note}
+
+</info>
 
 1. Make sure that:
 
@@ -120,8 +145,14 @@ openstack loadbalancer <COMMAND> --help
    1. [Get ID](../manage-lb) of the load balancer for which you want to create a rule.
    1. Create a pool that will host traffic consumers:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool create \
@@ -131,8 +162,12 @@ openstack loadbalancer <COMMAND> --help
           --lb-algorithm <LOAD_BALANCING_ALGORITHM>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool create `
@@ -142,8 +177,10 @@ openstack loadbalancer <COMMAND> --help
           --lb-algorithm <LOAD_BALANCING_ALGORITHM>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Record the ID of the created pool (`id`).
 
@@ -153,8 +190,14 @@ openstack loadbalancer <COMMAND> --help
 
    1. For each such virtual machine, create a pool member:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member create \
@@ -165,8 +208,12 @@ openstack loadbalancer <COMMAND> --help
           <POOL_ID>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member create `
@@ -177,17 +224,29 @@ openstack loadbalancer <COMMAND> --help
           <POOL_ID> 
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
       All members within a pool must use the same port.
-      {/note}
+      
+
+      </warn>
 
    1. Create a healthmonitor for the pool. It will check the state and availability of the pool members:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor create \
@@ -200,8 +259,12 @@ openstack loadbalancer <COMMAND> --help
           <POOL_ID>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor create `
@@ -214,14 +277,21 @@ openstack loadbalancer <COMMAND> --help
           <POOL_ID>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Create a listener that will handle incoming connections:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux/macOS (bash, zsh))}
+      
 
       ```console
       openstack loadbalancer listener create \
@@ -236,8 +306,12 @@ openstack loadbalancer <COMMAND> --help
           <LOAD_BALANCER_ID>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer listener create `
@@ -251,8 +325,10 @@ openstack loadbalancer <COMMAND> --help
           --timeout-tcp-inspect <TIMEOUT_4> `
           <LOAD_BALANCER_ID>
       ```
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Here:
 
@@ -268,14 +344,19 @@ openstack loadbalancer <COMMAND> --help
 
 1. To apply (`set`) the required settings to the objects included in the load balancing rule, or to cancel the settings (`unset`), use the corresponding commands (for example, `openstack loadbalancer pool set`).
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Editing a rule)[id=balancing-manage-rules-edit]}
+## Editing a rule {params[number=1.2;position=prefix;anchor=balancing-manage-rules-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.ru/app/) your VK Cloud management console.
 1. Select a project.
@@ -284,18 +365,22 @@ openstack loadbalancer <COMMAND> --help
 1. In the **Balancer rules** section, in the row with the required rule, click the pencil icon.
 1. Make changes and click **Edit**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:info}
+
+<info>
+
+
 Only the main command arguments are provided here. For more details about commands and their arguments, see the OpenStack CLI help:
 
 ```console
 openstack loadbalancer --help
 openstack loadbalancer <COMMAND> --help
 ```
-{/note}
+
+</info>
 
 1. Make sure that:
 
@@ -315,9 +400,14 @@ openstack loadbalancer <COMMAND> --help
    Record the IDs of the pools and listeners associated with the load balancer.
 1. Change the parameters of the listener that handles incoming connections:
 
-      {tabs}
-
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer listener set \
@@ -329,8 +419,12 @@ openstack loadbalancer <COMMAND> --help
           <LISTENER_NAME_OR_ID>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer listener set `
@@ -342,8 +436,10 @@ openstack loadbalancer <COMMAND> --help
           <LISTENER_NAME_OR_ID>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Here:
 
@@ -362,8 +458,14 @@ openstack loadbalancer <COMMAND> --help
    Record the healthmonitor ID.
 1. Change the parameters of the pool that will host traffic consumers:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool set \
@@ -375,8 +477,12 @@ openstack loadbalancer <COMMAND> --help
 
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool set `
@@ -387,8 +493,10 @@ openstack loadbalancer <COMMAND> --help
           <POOL_ID>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 1. Get the IDs of the pool members:
 
    ```console
@@ -397,8 +505,14 @@ openstack loadbalancer <COMMAND> --help
 
 1. Change the parameters of the pool members:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member set \
@@ -410,8 +524,12 @@ openstack loadbalancer <COMMAND> --help
           <MEMBER_ID>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member set `
@@ -423,17 +541,29 @@ openstack loadbalancer <COMMAND> --help
           <MEMBER_ID>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
       All members within a single pool must use the same port.
-      {/note}
+      
+
+      </warn>
 
 1. Change the availability check parameters:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor set \
@@ -446,8 +576,12 @@ openstack loadbalancer <COMMAND> --help
           <HEALTHMONITOR_ID> 
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor set `
@@ -460,17 +594,24 @@ openstack loadbalancer <COMMAND> --help
           <HEALTHMONITOR_ID> 
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Deleting a rule)[id=balancing-manage-rules-delete]}
+## Deleting a rule {params[number=1.3;position=prefix;anchor=balancing-manage-rules-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.ru/app/) your VK Cloud management console.
 1. Select a project.
@@ -478,18 +619,22 @@ openstack loadbalancer <COMMAND> --help
 1. Click the load balancer name.
 1. In the **Balancer rules** section, in the row with the required rule, click the trash can icon and confirm deletion.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:info}
+
+<info>
+
+
 Only the main command arguments are provided here. For more details about commands and their arguments, see the OpenStack CLI help:
 
 ```console
 openstack loadbalancer --help
 openstack loadbalancer <COMMAND> --help
 ```
-{/note}
+
+</info>
 
 1. Make sure that:
 
@@ -528,5 +673,5 @@ openstack loadbalancer <COMMAND> --help
    openstack loadbalancer pool delete <POOL_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

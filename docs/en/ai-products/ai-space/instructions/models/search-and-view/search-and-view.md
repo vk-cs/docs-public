@@ -1,10 +1,41 @@
-# {heading(Viewing model information)[id=ai-space-instructions-models-view]}
+# Viewing model information {params[number=1;position=prefix;anchor=ai-space-instructions-models-view]}
 
-In VK AI Space, you can find a {linkto(../../../concepts/models#ai-space-concepts-models)[text=model]} in the model catalog and view its {linkto(../../../concepts/models#ai-space-concepts-models-card)[text=characteristics]}: price, context size, and benchmark results.
+In VK AI Space, you can find a [model](../../../concepts/models#ai-space-concepts-models) in the model catalog and view its [characteristics](../../../concepts/models#ai-space-concepts-models-card): price, context size, and benchmark results.
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Click the project name in the page header and select the project you need in the **Projects** list.
 1. In the **Models** section, go to the **Model fleet** tab.

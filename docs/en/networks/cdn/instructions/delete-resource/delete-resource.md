@@ -4,17 +4,27 @@ You can delete a CDN resource in two ways:
 
 - [Through the bucket interface](#cdn-delete-resource-cdn-interface) in the [VK Object Storage](/en/storage/s3) service. Use this if the CDN resource [was created trough the bucket interface](../create-resource#cdn-create-resource-bucket-ui).
 
-## {heading(Deleting resource via CDN service interface)[id=cdn-delete-resource-cdn-interface]}
+## Deleting resource via CDN service interface {params[anchor=cdn-delete-resource-cdn-interface]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: you can delete several CDN resources at once by setting the checkboxes.
 
 To delete a CDN resource:
 
-{include(/en/_includes/_open-cdn.md)[tags=resources]}
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
 
 1. Delete the resource in one of the following ways:
 
@@ -23,15 +33,18 @@ To delete a CDN resource:
 
 1. Confirm the deletion.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting resource via bucket interface {params[anchor=cdn-delete-resource-bucket-interface]}
 
-## {heading(Deleting resource via bucket interface)[id=cdn-delete-resource-bucket-interface]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the bucket you need.
@@ -40,6 +53,5 @@ To delete a CDN resource:
 1. Go to the **CDN** tab.
 1. Disable the **Use CDN for this bucket** option.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

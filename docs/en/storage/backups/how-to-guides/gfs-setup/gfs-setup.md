@@ -1,8 +1,15 @@
-# {heading(Setting up a GFS strategy for automating data retention compliance)[id=gfs-setup]}
+# Setting up a GFS strategy for automating data retention compliance {params[number=1;position=prefix;anchor=gfs-setup]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Using the Cloud Backup service, you can configure a {linkto(../../concepts/gfs-backup#backup-gfs)[text=GFS strategy]} (Grandfather-Father-Son) to automatically comply with backup retention periods. The strategy creates full and incremental backups on a schedule and automatically deletes outdated copies according to the specified retention periods, ensuring compliance with regulatory and audit requirements without manual intervention.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Using the Cloud Backup service, you can configure a [GFS strategy](../../concepts/gfs-backup#backup-gfs) (Grandfather-Father-Son) to automatically comply with backup retention periods. The strategy creates full and incremental backups on a schedule and automatically deletes outdated copies according to the specified retention periods, ensuring compliance with regulatory and audit requirements without manual intervention.
 
 The following data is used as an example:
 
@@ -12,51 +19,64 @@ The following data is used as an example:
 - Retain monthly full copies: `12` months.
 - Retain yearly full copies: `5` years.
 
-The retention settings specified in this example correspond to the best practices of {var(cloud)}.
+The retention settings specified in this example correspond to the best practices of VK Cloud.
 
-## {heading(Preparation steps)[id=gfs-setup-prepare]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=gfs-setup-prepare]}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console and make sure the Cloud Backup service is available in the project.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console and make sure the Cloud Backup service is available in the project.
 1. Make sure the project contains a virtual machine for which you need to configure backups. The VM `audit-vm` is used as an example.
 
-## {heading(1. Create a backup plan with a GFS strategy)[id=gfs-setup-step1]}
+## 1. Create a backup plan with a GFS strategy {params[number=1.2;position=prefix;anchor=gfs-setup-step1]}
 
-1. Go to the **Cloud Backup** section.
-1. Click **Create schedule**.
+1. Go to **Cloud Backup → Backup**.
+1. Go to the **Automatic** tab.
+1. Click **Add**.
 1. Enter the plan name: `gfs-compliance-plan`.
 1. Select the resource type: `Virtual machine`.
-1. Add the VM `audit-vm` using the **Add** button.
-1. Enable the **Enable incremental backups** option and configure the schedule:
+1. In the **Backup** field, select **Choose**, click **Select from the list**, and select the VM `audit-vm`.
+1. Select the **Incremental** backup type and configure the schedule:
 
-   - In the **Days of full backup creation** field, select a day of the week (for example, Sunday) and specify a time (for example, `02:00`).
+   - Select the day for creating a full backup (for example, Sunday) and specify the time (for example, `02:00`).
    - Incremental backups will be created on the other days of the week.
 
-   {note:info}
+   <info>
+
+   
    Incremental backups contain only the data changed since the last backup. This speeds up backup creation, reduces their size, and lowers storage costs, but restoring a VM from such a backup takes longer.
-   {/note}
+   
 
-1. Enable the **Enable full copy retention strategy (GFS)** option and configure the retention periods for backups according to your compliance requirements, for example:
+   </info>
 
-   1. In the **Retain weekly full copies** field, specify `4` weeks.
-   1. Enable the **Retain monthly full copies** option and specify `12` months.
-   1. Enable the **Retain yearly full copies** option and specify `5` years.
+1. Make sure that **Full backup retention strategy (GFS)** is enabled and configure the retention periods for backups according to your compliance requirements, for example:
 
-   {note:info}
+   1. In the **Keep weekly backups** field, specify `4` weeks.
+   1. Enable the **Keep monthly backups** option and specify `12` months.
+   1. Enable the **Keep yearly backups** option and specify `5` years.
+
+   <info>
+
+   
    The retention period for yearly backups includes the current year. For example, with a retention period of five years, yearly copies for the previous four years and the current year will be retained.
-   {/note}
+   
 
-1. (Optional) Click the **Configure disks for selected virtual machines** button and specify which disks to include in the backup. By default, all disks are backed up.
+   </info>
 
-   {note:warn}
+1. (Optional) Enable **Configure disks for selected virtual machines** and specify which disks to include in the backup. By default, all disks are backed up.
+
+   <warn>
+
+   
    If the boot disk is not included in the backup, restoring a VM from that backup will not be possible.
-   {/note}
+   
 
-1. Click **Create plan**. The created plan will appear in the list.
+   </warn>
 
-## {heading(2. Verify backup creation)[id=gfs-setup-step2]}
+1. Click **Create a plan**. The created plan will appear in the list.
+
+## 2. Verify backup creation {params[number=1.3;position=prefix;anchor=gfs-setup-step2]}
 
 1. Wait for the first scheduled backup run.
-1. {linkto(../../instructions/manage-backup-plan#backup-plan-view)[text=Open]} the `gfs-compliance-plan` backup plan for review.
+1. [Open](../../instructions/manage-backup-plan#backup-plan-view) the `gfs-compliance-plan` backup plan for review.
 1. In the plan parameters, check:
 
    - **Plan status**: `Enabled`.
@@ -75,9 +95,9 @@ The retention settings specified in this example correspond to the best practice
 
    For each copy in the list, the name, size, type (full or incremental), and start and end date and time are displayed.
 
-## {heading(3. Verify operability)[id=gfs-setup-check]}
+## 3. Verify operability {params[number=1.4;position=prefix;anchor=gfs-setup-check]}
 
-1. {linkto(../../instructions/restore-from-backup#backup-restore-vm)[text=Restore]} the `audit-vm` VM from a backup:
+1. [Restore](../../instructions/restore-from-backup#backup-restore-instance) the `audit-vm` VM from a backup:
 
    - In the **Recovery type** field, select `To a new instance` for a test recovery.
    - Wait for the recovery to complete.
@@ -87,15 +107,19 @@ The retention settings specified in this example correspond to the best practice
    - Make sure the VM is created and running.
    - Verify the integrity of the data on the restored VM.
 
-## {heading(Delete unused resources)[id=gfs-setup-delete]}
+## Delete unused resources {params[number=1.5;position=prefix;anchor=gfs-setup-delete]}
 
-The created resources are {linkto(../../tariffication#backup-tariffication)[text=billed]}. If you no longer need them:
+The created resources are [billed](../../tariffication#backup-tariffication). If you no longer need them:
 
-1. {linkto(../../instructions/manage-backup-plan#backup-plan-activate-stop-delete)[text=Delete the backup plan]}.
+1. [Delete the backup plan](../../instructions/manage-backup-plan#backup-plan-activate-stop-delete).
 
-   {note:err}
+   <err>
+
+   
    Deleting a backup plan will delete all backups created under that plan.
-   {/note}
+   
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Delete]} the VM restored from the backup if it is no longer needed.
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Delete]} the `audit-vm` virtual machine if it is no longer needed.
+   </err>
+
+1. [Delete](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) the VM restored from the backup if it is no longer needed.
+1. [Delete](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) the `audit-vm` virtual machine if it is no longer needed.

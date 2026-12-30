@@ -1,14 +1,8 @@
 {
-  "title": "Nova компонентінің оқиғалары",
-  "shortDescription": "Есептеу ресурстарын басқару сервисі Cloud Audit-ке жіберетін оқиғалар",
-  "metaDescription": "Есептеу ресурстарын басқару сервисі Cloud Audit-ке жіберетін оқиғалар",
-  "sectionTitle": "Nova компонентінің оқиғалары",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "4e607484-fb6c-4a9e-88c6-e1a2d5084613"
+    "title": "Nova компонентінің оқиғалары",
+    "shortDescription": "Есептеу ресурстарын басқару сервисі Cloud Audit-ке жіберетін оқиғалар",
+    "metaDescription": "Есептеу ресурстарын басқару сервисі Cloud Audit-ке жіберетін оқиғалар",
+    "sectionTitle": "Nova компонентінің оқиғалары",
+    "icon": "",
+    "weight": 5
 }

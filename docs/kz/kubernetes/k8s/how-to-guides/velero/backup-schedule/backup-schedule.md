@@ -1,16 +1,24 @@
-# {heading(Кесте бойынша резервтік көшіру)[id=k8s-backup-schedule]}
+# Кесте бойынша резервтік көшіру {params[number=1;position=prefix;anchor=k8s-backup-schedule]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Velero](https://velero.io/docs/main/) құралын кластерлердің резервтік көшірмесін [cron](https://crontab.guru/every-1-minute) форматындағы берілген кесте бойынша баптау және кластерді осы кесте негізінде қалпына келтіру үшін пайдаланыңыз.
 
-## {heading(Дайындық қадамдары)[id=k8s-backup-schedule-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-backup-schedule-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
-1. {linkto(../../../connect/kubectl#k8s-kubectl)[text=Көз жеткізіңіз]}, `kubectl` көмегімен кластерге қосыла алатыныңызға.
-1. {linkto(../../../install-tools/velero#k8s-velero)[text=Орнатып, баптаңыз]} Velero, егер бұл әлі жасалмаса.
 
-## {heading(1. Резервтік көшіру кестесін жасаңыз)[id=k8s-backup-schedule-create-schedule]}
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
+1. [Көз жеткізіңіз](../../../connect/kubectl#k8s-kubectl), `kubectl` көмегімен кластерге қосыла алатыныңызға.
+1. [Орнатып, баптаңыз](../../../install-tools/velero#k8s-velero) Velero, егер бұл әлі жасалмаса.
+
+## 1. Резервтік көшіру кестесін жасаңыз {params[number=1.2;position=prefix;anchor=k8s-backup-schedule-create-schedule]}
 
 Қажетті аттар кеңістігі үшін резервтік көшіру кестесін жасаңыз:
 
@@ -37,7 +45,9 @@ velero schedule create <НАЗВАНИЕ_РАСПИСАНИЯ> --schedule="0 7 *
    Толығырақ [Velero ресми құжаттамасында](https://velero.io/docs/main/resource-filtering/).
 - `--schedule` — резервтік көшірмелерді жасау уақытын [cron](https://crontab.guru/every-1-minute) форматында, мысалы `0 7 * * *`, беретін параметр. Әрбір таңба уақыттың нақты бір мәніне сәйкес келеді.
 
-   {cut(Резервтік көшірмелерді жасау уақытын қалай көрсету керек)}  
+   <details>
+   <summary>Резервтік көшірмелерді жасау уақытын қалай көрсету керек</summary>
+  
 
    ```txt
    ┌───────────── минуты (0 - 59)
@@ -50,15 +60,19 @@ velero schedule create <НАЗВАНИЕ_РАСПИСАНИЯ> --schedule="0 7 *
    │ │ │ │ │
    * * * * *
    ```
-   {/cut} 
+   
+   </details> 
 
 Осындай кесте жұмыс істегенде резервтік көшірмелер күн сайын 07:00-де жасалады. Әр резервтік көшірменің атауы `<НАЗВАНИЕ_РАСПИСАНИЯ>-<TIMESTAMP>` форматында болады, мұндағы `<TIMESTAMP>` — оның жасалған уақыты. Атау мысалы: `daily-backup-20260318070000`.
 
-{note:warn}
-Әдепкі бойынша резервтік көшірменің өмір сүру уақыты — 720 сағат. Осы уақыт өткеннен кейін резервтік көшірме жойылады.
-{/note}
+<warn>
 
-## {heading(2. Жасалған кестені қараңыз)[id=k8s-backup-schedule-view-schedule]}
+
+Әдепкі бойынша резервтік көшірменің өмір сүру уақыты — 720 сағат. Осы уақыт өткеннен кейін резервтік көшірме жойылады.
+
+</warn>
+
+## 2. Жасалған кестені қараңыз {params[number=1.3;position=prefix;anchor=k8s-backup-schedule-view-schedule]}
 
 1. Жасалған кестенің таңдалған аттар кеңістігі үшін қолжетімді резервтік көшіру кестелерінің тізімінде пайда болғанына көз жеткізіңіз:
 
@@ -97,7 +111,7 @@ velero schedule create <НАЗВАНИЕ_РАСПИСАНИЯ> --schedule="0 7 *
    Paused:  false
    ```
 
-## {heading(3. Деректерді қалпына келтіруді орындаңыз)[id=k8s-backup-schedule-perform-backup]}
+## 3. Деректерді қалпына келтіруді орындаңыз {params[number=1.4;position=prefix;anchor=k8s-backup-schedule-perform-backup]}
 
 Көрсетілген кесте бойынша жасалған резервтік көшірмеден қалпына келтіруді орындаңыз.
 
@@ -105,7 +119,7 @@ velero schedule create <НАЗВАНИЕ_РАСПИСАНИЯ> --schedule="0 7 *
 velero restore create --namespace <ПРОСТРАНСТВО_ИМЕН> --from-schedule <НАЗВАНИЕ_РАСПИСАНИЯ>
 ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-backup-schedule-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=k8s-backup-schedule-delete]}
 
 Жұмыс істеп тұрған кластер тарифтеледі және есептеу ресурстарын тұтынады. Егер Velero құралы мен оның көмегімен резервтік көшіруді тексеру үшін жасалған Kubernetes ресурстары енді қажет болмаса, оларды жойыңыз:
 
@@ -122,8 +136,10 @@ velero restore create --namespace <ПРОСТРАНСТВО_ИМЕН> --from-sch
    velero uninstall
    ```
 
-1. {linkto(/kz/storage/s3/instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=Жойыңыз]} Velero пайдаланған бакеттен резервтік көшірмелерді.
+1. [Жойыңыз](/kz/storage/s3/instructions/objects/manage-object#s3-instructions-manage-object-delete) Velero пайдаланған бакеттен резервтік көшірмелерді.
 
-   Қажет болса, сондай-ақ {linkto(/kz/storage/s3/instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=бакеттің өзін де жойыңыз]}.
+   Қажет болса, сондай-ақ [бакеттің өзін де жойыңыз](/kz/storage/s3/instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

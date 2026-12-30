@@ -1,23 +1,13 @@
 {
-  "title": "Cloud Monitoring",
-  "shortDescription": "Метрикалардың кең ауқымы арқылы ресурстарды тиімді бақылау",
-  "metaDescription": "Cloud Monitoring — бұл бірыңғай мониторинг сервисі, оның көмегімен сіз бұлттық қолданбаларыңыздың күйін, өнімділігін бақылайсыз, оңтайландыр",
-  "sectionTitle": "Cloud Monitoring",
-  "icon": "",
-  "weight": 3,
-  "relativeSections": [
-    {
-      "partialPath": "/kz/tools-for-using-services/api/api-spec/monitoring-api"
-    }
-  ],
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
+    "title": "Cloud Monitoring",
+    "shortDescription": "Метрикалардың кең ауқымы арқылы ресурстарды тиімді бақылау",
+    "metaDescription": "Cloud Monitoring — бұл бірыңғай мониторинг сервисі, оның көмегімен сіз бұлттық қолданбаларыңыздың күйін, өнімділігін бақылайсыз, оңтайландыр",
+    "sectionTitle": "Cloud Monitoring",
+    "icon": "",
+    "weight": 3,
+    "relativeSections": [
+        {
+            "partialPath": "/kz/tools-for-using-services/api/api-spec/monitoring-api"
+        }
     ]
-  },
-  "uuid": "70b3eaeb-36ed-4338-a0ea-6579c3a6fb28"
 }

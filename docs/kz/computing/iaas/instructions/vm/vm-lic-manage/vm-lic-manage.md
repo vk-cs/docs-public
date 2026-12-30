@@ -1,10 +1,17 @@
-# {heading(ВМ іздеу және сүзгілеу)[id=iaas-vm-filter]}
+# ВМ іздеу және сүзгілеу {params[number=1;position=prefix;anchor=iaas-vm-filter]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Әдепкі бойынша Windows Server ОС орнатылғаннан кейін виртуалды машинаға тек екі бір мезгілдегі қосылу қолжетімді (консоль немесе RDP). Қосылымдардың көбірек санына рұқсат беру үшін [Remote Desktop Services](/kz/computing/vm-licenses/ms-lic#vm-licenses-microsoft-rds) пайдаланыңыз.
 
-## {heading(Клиенттік қол жеткізу лицензияларын белсендіру)[id=iaas-vm-filter-activation]}
+## Клиенттік қол жеткізу лицензияларын белсендіру {params[number=1.1;position=prefix;anchor=iaas-vm-filter-activation]}
 
 [Техникалық қолдау қызметіне](/kz/contacts) жүгініңіз және келесі мәліметтерді көрсетіңіз:
 
@@ -13,7 +20,7 @@
 - қажетті лицензиялар саны;
 - қашықтағы жұмыс үстеліне қосылу параметрлері.
 
-## {heading(Клиенттік қол жеткізу лицензияларының санын өзгерту)[id=iaas-vm-filter-edit-licenses]}
+## Клиенттік қол жеткізу лицензияларының санын өзгерту {params[number=1.2;position=prefix;anchor=iaas-vm-filter-edit-licenses]}
 
 [Техникалық қолдау қызметіне](/kz/contacts) жүгініңіз және келесі мәліметтерді көрсетіңіз:
 
@@ -22,13 +29,29 @@
 - лицензиялардың жаңа саны;
 - қашықтағы жұмыс үстеліне қосылу параметрлері.
 
-## {heading(Клиенттік қол жеткізу лицензиясының түрін өзгерту)[id=iaas-vm-filter-edit-type]}
+## Клиенттік қол жеткізу лицензиясының түрін өзгерту {params[number=1.3;position=prefix;anchor=iaas-vm-filter-edit-type]}
 
-{note:warn}
+<warn>
+
+
 [Пайдаланушыға арналған лицензиялар](/kz/computing/vm-licenses/ms-lic#vm-licenses-microsoft-rds) RDS-сервер Active Directory доменіне кірген жағдайда ғана қолжетімді.
-{/note}
 
-{include(/kz/_includes/_vm-lic-manage.md)}
+</warn>
+
+
+1. Қашықтағы жұмыс үстелдерін лицензиялау түрін конфигурациялайтын топтық саясатты өңдеңіз:
+
+   1. RDS-серверге қосылыңыз.
+   1. Топтық саясаттар редакторын ашыңыз:
+
+      1. **Start** түймесін тінтуірдің оң жақ түймесімен басып, **Run** таңдаңыз.
+      1. `gpedit.msc` енгізіп, **ОК** басыңыз.
+
+   1. **Computer Configuration** → **Administrative Templates** → **Windows Components** → **Remote Desktop Services** → **Remote Desktop Session Host** → **Licensing** тармағына өтіңіз.
+   1. **Set the Remote Desktop licensing mode** саясатын тінтуірдің оң жақ түймесімен басып, **Properties** таңдаңыз.
+   1. Саясат түрін қажетті түрге өзгертіңіз: **Per Device** (құрылғыға) немесе **Per User** (пайдаланушыға).
+   1. Өзгерістерді қолданыңыз.
+
 
 1. Лицензия түрін өзгерту үшін [техникалық қолдау қызметіне](/kz/contacts) келесі деректерді көрсетіп жүгініңіз:
 

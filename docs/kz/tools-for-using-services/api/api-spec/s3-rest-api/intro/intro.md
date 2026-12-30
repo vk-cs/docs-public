@@ -1,14 +1,21 @@
-# {heading(Жұмысты бастау)[id=api-spec-s3-intro]}
+# Жұмысты бастау {params[number=1;position=prefix;anchor=api-spec-s3-intro]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Эндпоинтті алу)[id=api-spec-s3-intro-endpoint]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Эндпоинтті алу {params[number=1.1;position=prefix;anchor=api-spec-s3-intro-endpoint]}
 
 [Жеке кабинетте](https://kz.cloud.vk.kz/app/project/endpoints) қажетті эндпоинтті **S3 объектілік қоймасы** блогында нақтылаңыз.
 
-## {heading(Авторизация және аутентификация)[id=api-spec-s3-intro-auth]}
+## Авторизация және аутентификация {params[number=1.2;position=prefix;anchor=api-spec-s3-intro-auth]}
 
-{var(s3)} қызметіне жасалатын сұраулардың көпшілігі аутентификацияны талап етеді.
+VK Object Storage қызметіне жасалатын сұраулардың көпшілігі аутентификацияны талап етеді.
 
 Аутентификация деректері сұраудың `Authorization` тақырыбында көрсетіледі:
 
@@ -19,7 +26,7 @@ Authorization: <ҚОЛТАҢБА_ТҮРІ>-<ҚОЛТАҢБА_АЛГОРИТМІ>
 
 - `<ҚОЛТАҢБА_ТҮРІ>` — **AWS4**.
 - `<ҚОЛТАҢБА_АЛГОРИТМІ>` — **HMAC-SHA256**.
-- `<ҚАТЫНАУ_КІЛТІ>` — {var(s3)} қатынау кілтінің [идентификаторы](../../../../../storage/s3/instructions/access-management).
+- `<ҚАТЫНАУ_КІЛТІ>` — VK Object Storage қатынау кілтінің [идентификаторы](../../../../../storage/s3/instructions/access-management).
 - `<КҮНІ>` — ЖЖЖЖААКК пішіміндегі күні.
 - `<ӨНІР>` — аккаунттың [өнірі](../../../../account/concepts/regions). Қолжетімді мәндер:
 

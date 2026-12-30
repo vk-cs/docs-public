@@ -1,20 +1,33 @@
-# {heading(Құпиясөз нұсқаларын басқару)[id=sm-versions]}
+# Құпиясөз нұсқаларын басқару {params[number=1;position=prefix;anchor=sm-versions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:info}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<info>
+
+
 
 Сервиске қол жеткізу үшін [техникалық қолдауға](/kz/contacts) хабарласыңыз.
 
-{/note}
+</info>
 
-## {heading(Құпиясөздің жаңа нұсқасын жасау)[id=sm-versions-create]}
+## Құпиясөздің жаңа нұсқасын жасау {params[number=1.1;position=prefix;anchor=sm-versions-create]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік сервистері → Құпиясөздер менеджері** бөліміне өтіңіз.
 1. Құпиясөздер тізімінде қажетті құпиясөздің атауын басыңыз.
 1. **Нұсқалар тарихы** қойындысына өтіңіз.
@@ -39,17 +52,20 @@
 1. (Міндетті емес) **Сипаттама** өрісін толтырыңыз.
 1. **Жасау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Құпиясөз нұсқаларын қарау {params[number=1.2;position=prefix;anchor=sm-versions-view]}
 
-## {heading(Құпиясөз нұсқаларын қарау)[id=sm-versions-view]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік сервистері → Құпиясөздер менеджері** бөліміне өтіңіз.
 1. Құпиясөздер тізімінде қажетті құпиясөздің атауын басыңыз.
 1. **Нұсқалар тарихы** қойындысына өтіңіз.
@@ -60,6 +76,5 @@
 
         Мәнді ашу үшін ![ ](../../../assets/eye-icon.svg "inline") белгішесін басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

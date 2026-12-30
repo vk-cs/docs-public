@@ -1,14 +1,8 @@
 {
-  "title": "Reviewing Cluster Autoscaler logs",
-  "shortDescription": "How to review Cluster Autoscaler logs",
-  "metaDescription": "How to review Cluster Autoscaler logs",
-  "sectionTitle": "Reviewing Cluster Autoscaler logs",
-  "icon": "",
-  "weight": 30,
-  "uuid": "34fd0368-d33f-46d0-b2ac-5c754f958e49",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Reviewing Cluster Autoscaler logs",
+    "shortDescription": "How to review Cluster Autoscaler logs",
+    "metaDescription": "How to review Cluster Autoscaler logs",
+    "sectionTitle": "Reviewing Cluster Autoscaler logs",
+    "icon": "",
+    "weight": 30
 }

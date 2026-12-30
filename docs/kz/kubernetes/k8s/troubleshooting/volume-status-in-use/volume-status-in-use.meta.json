@@ -1,14 +1,8 @@
 {
-  "title": "Под қайта жасалған кезде Volume status is in-use қатесі",
-  "shortDescription": "PVC қайта Cinder CSI арқылы монталған кезде Volume status is in-use қатесі пайда болса, не істеу керек",
-  "metaDescription": "PVC қайта Cinder CSI арқылы монталған кезде Volume status is in-use қатесі пайда болса, не істеу керек",
-  "sectionTitle": "Под қайта жасалған кезде Volume status is in-use қатесі",
-  "icon": "",
-  "weight": 9,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "fe8388cc-5a98-40ef-8796-b04427a6e14e"
+    "title": "Под қайта жасалған кезде Volume status is in-use қатесі",
+    "shortDescription": "PVC қайта Cinder CSI арқылы монталған кезде Volume status is in-use қатесі пайда болса, не істеу керек",
+    "metaDescription": "PVC қайта Cinder CSI арқылы монталған кезде Volume status is in-use қатесі пайда болса, не істеу керек",
+    "sectionTitle": "Под қайта жасалған кезде Volume status is in-use қатесі",
+    "icon": "",
+    "weight": 9
 }

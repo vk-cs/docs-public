@@ -1,5 +1,12 @@
-# {heading(Managed Spark-пен жұмыс істеу әдістері)[id=mlspark-library-reference]}
+# Managed Spark-пен жұмыс істеу әдістері {params[number=1;position=prefix;anchor=mlspark-library-reference]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Әдістер туралы толық сипаттамалары мен пайдалану мысалдары бар анықтамалық.

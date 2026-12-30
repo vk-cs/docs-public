@@ -2,39 +2,51 @@ You can install extensions for DB instances and change extension parameters. Dep
 
 ## Viewing installed extensions
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenSearch</tab>
+<tab>Other DBMS</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenSearch)}
+
 
 1. Go to VK Cloud [management console](https://msk.cloud.vk.com/app/en).
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required DB instance is located.
 1. Go to **Databases → Database instances**.
 1. Click on the instance name and go to the **Plugins** tab.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Other DBMS)}
+
 
 1. Go to VK Cloud [management console](https://msk.cloud.vk.com/app/en).
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required DB instance is located.
 1. Go to **Databases → Database instances**.
 1. Click on the instance name and go to the **Extensions** tab.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Installing the extension
 
-{note:warn}
+<warn>
+
+
 
 Deleting extensions is not available in the VK Cloud platform. Deleting them using alternative methods does not guarantee database instance stability.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenSearch</tab>
+<tab>Other DBMS</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenSearch)}
+
 
 1. Go to VK Cloud [management console](https://msk.cloud.vk.com/app/en).
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required DB instance is located.
@@ -47,9 +59,10 @@ Deleting extensions is not available in the VK Cloud platform. Deleting them usi
 
    The installation of the extension will begin. After the process is completed, the extension will appear in the general list.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Other DBMS)}
+
 
 1. Go to VK Cloud [management console](https://msk.cloud.vk.com/app/en).
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required DB instance is located.
@@ -64,27 +77,32 @@ Deleting extensions is not available in the VK Cloud platform. Deleting them usi
    1. Click the link **Add parameter**.
    1. Select the required parameter from the drop-down list and specify its value. If necessary, add more parameters.
 
-      {note:info}
+      <info>
+
+      
 
       To delete a parameter, click on the icon ![Trash](./assets/trash-icon.svg "inline").
 
-      {/note}
+      
+
+      </info>
 
 1. Click the **Add** button.
 
    The installation of the extension will begin. After the process is completed, the extension will appear in the general list.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Changing extension parameters
 
-{note:warn}
+<warn>
+
+
 
 Changing extension parameters is not available for OpenSearch.
 
-{/note}
+</warn>
 
 To change the extension settings:
 
@@ -101,8 +119,10 @@ To change the extension settings:
 
 Deleting extensions is not available in the VK Cloud platform.
 
-{note:warn}
+<warn>
+
+
 
 Deleting extensions using alternative methods does not guarantee database instance stability.
 
-{/note}
+</warn>

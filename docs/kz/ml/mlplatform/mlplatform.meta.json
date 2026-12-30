@@ -1,14 +1,8 @@
 {
-  "title": "Cloud ML Platform",
-  "shortDescription": "ML әзірлеудің толық циклі мен Data-командалардың бірлескен жұмысына арналған платформа",
-  "metaDescription": "Cloud ML Platform — JupyterHub, MLflow және MLflow Deploy инстанстарын жасау және олармен жұмыс істеу сервисі",
-  "sectionTitle": "Cloud ML Platform",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2edca015-74ef-44f2-8c00-2f3a92c1dd27"
+    "title": "Cloud ML Platform",
+    "shortDescription": "ML әзірлеудің толық циклі мен Data-командалардың бірлескен жұмысына арналған платформа",
+    "metaDescription": "Cloud ML Platform — JupyterHub, MLflow және MLflow Deploy инстанстарын жасау және олармен жұмыс істеу сервисі",
+    "sectionTitle": "Cloud ML Platform",
+    "icon": "",
+    "weight": 1
 }

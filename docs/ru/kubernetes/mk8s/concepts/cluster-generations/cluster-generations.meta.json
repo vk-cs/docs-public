@@ -1,14 +1,8 @@
 {
-  "title": "Поколения кластеров",
-  "shortDescription": "В чем разница между первым и вторым поколением кластеров Kubernetes в сервисе Managed Containers",
-  "metaDescription": "Узнайте о различиях между кластерами первого и второго поколения в сервисе Managed Containers на платформе VK Cloud: преимущества Managed Kubernetes, автоматизация, управление через сервисные проекты",
-  "sectionTitle": "Поколения кластеров",
-  "icon": "",
-  "weight": 4,
-  "uuid": "0acd37a5-0543-448a-af3c-10218d6b73f5",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Поколения кластеров",
+    "shortDescription": "В чем разница между первым и вторым поколением кластеров Kubernetes в сервисе Managed Containers",
+    "metaDescription": "Узнайте о различиях между кластерами первого и второго поколения в сервисе Managed Containers на платформе VK Cloud: преимущества Managed Kubernetes, автоматизация, управление через сервисные проекты",
+    "sectionTitle": "Поколения кластеров",
+    "icon": "",
+    "weight": 4
 }

@@ -1,5 +1,12 @@
-# {heading(Қадамдық нұсқаулықтар)[id=adb-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=adb-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Аналитикалық дерекқорлармен жұмыс істеу кезіндегі базалық операциялар.

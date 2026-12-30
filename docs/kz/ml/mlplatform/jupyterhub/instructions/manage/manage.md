@@ -1,12 +1,19 @@
-# {heading(JupyterHub инстансын басқару)[id=mlplatform-jupyterhub-instructions-manage]}
+# JupyterHub инстансын басқару {params[number=1;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-JupyterHub инстансын басқару {var(cloud)} жеке кабинеті, инстанстың веб-интерфейсі және [Cloud ML Platform кітапханасы](../../../mlplatform-lib/lib-reference) арқылы қолжетімді.
 
-## {heading(Жаңа пайдаланушыларды жасау)[id=mlplatform-jupyterhub-instructions-manage-create-users]}
+<info>
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+JupyterHub инстансын басқару VK Cloud жеке кабинеті, инстанстың веб-интерфейсі және [Cloud ML Platform кітапханасы](../../../mlplatform-lib/lib-reference) арқылы қолжетімді.
+
+## Жаңа пайдаланушыларды жасау {params[number=1.1;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-create-users]}
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Қажетті инстанс үшін **DNS-атауы** бағанындағы сілтемені басыңыз.
 1. **Sign up to create a new user** сілтемесін басыңыз.
@@ -17,48 +24,50 @@ JupyterHub инстансын басқару {var(cloud)} жеке кабине�
 
 Нәтижесінде пайдаланушы бұрын көрсетілген аты мен құпиясөзін пайдаланып, [JupyterHub инстансына кіре алады](../connect).
 
-## {heading(Виртуалды машина түрін өзгерту)[id=mlplatform-jupyterhub-instructions-manage-change-vm-type]}
+## Виртуалды машина түрін өзгерту {params[number=1.2;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-change-vm-type]}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Қажетті инстанс үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Виртуалды машина түрін өзгерту** тармағын таңдаңыз.
 1. Ашылған терезеде ВМ конфигурациялары тізімін сүзгілеу үшін виртуалды машиналардың [санатын](/kz/computing/iaas/concepts/vm/flavor) таңдаңыз.
 1. **Виртуалды машина түрі** өрісінде ВМ-нің алдын ала орнатылған конфигурациясын (CPU және RAM) таңдаңыз.
 1. **Сақтау** түймесін басыңыз.
 
-## {heading(Диск өлшемін өзгерту)[id=mlplatform-jupyterhub-instructions-manage-change-disk-size]}
+## Диск өлшемін өзгерту {params[number=1.3;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-change-disk-size]}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Қажетті инстанс үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Диск өлшемін өзгерту** тармағын таңдаңыз.
 1. Ашылған терезеде диск өлшемін өзгертіңіз. Ең төменгі мәні — 50 ГБ.
 1. **Сақтау** түймесін басыңыз.
 
-## {heading(VK Object Storage бакетін қосу)[id=mlplatform-jupyterhub-instructions-manage-add-s3]}
+## VK Object Storage бакетін қосу {params[number=1.4;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-add-s3]}
 
-Бұл опция инстансқа деректерді сақтау үшін {var(s3)} бакетін қосуға мүмкіндік береді. Бакет инстанс ішінде директория ретінде қолжетімді болады, ал онда сақталатын деректер инстанс жойылғаннан кейін де [VK Object Storage](/kz/storage/s3) ішінде қолжетімді болады.
+Бұл опция инстансқа деректерді сақтау үшін VK Object Storage бакетін қосуға мүмкіндік береді. Бакет инстанс ішінде директория ретінде қолжетімді болады, ал онда сақталатын деректер инстанс жойылғаннан кейін де [VK Object Storage](/kz/storage/s3) ішінде қолжетімді болады.
 
-{var(s3)} бакетін инстансқа қосу үшін:
+VK Object Storage бакетін инстансқа қосу үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Қажетті инстанс үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **S3 бакетін диск ретінде қосу** тармағын таңдаңыз.
-1. Ашылған терезеде инстансқа қосу қажет бакетті таңдаңыз. Егер қолайлы бакеттер болмаса, **Жаңа бакет жасау** тармағын таңдаңыз — жаңа {var(s3)} бакеті жасалып, инстансқа қосылады.  
+1. Ашылған терезеде инстансқа қосу қажет бакетті таңдаңыз. Егер қолайлы бакеттер болмаса, **Жаңа бакет жасау** тармағын таңдаңыз — жаңа VK Object Storage бакеті жасалып, инстансқа қосылады.  
 1. **Сақтау** түймесін басыңыз.
 
-{note:info}
+<info>
+
+
 
 JupyterHub инстансына бакетті Cloud ML Platform кітапханасының [attach_s3_bucket_to_jh](../../../mlplatform-lib/lib-reference#mllib-lib-reference-attach_s3_bucket_to_jh) әдісі арқылы да қосуға болады.
 
-{/note}
+</info>
 
-## {heading(Инстансты тоқтату және іске қосу)[id=mlplatform-jupyterhub-instructions-manage-pause]}
+## Инстансты тоқтату және іске қосу {params[number=1.5;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-pause]}
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы таңдап, бірден бірнеше инстансты тоқтатуға немесе іске қосуға болады.
 
 Инстансты тоқтату үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Инстансты келесі тәсілдердің бірімен тоқтатыңыз:
 
@@ -68,7 +77,7 @@ JupyterHub инстансына бакетті Cloud ML Platform кітапха�
 
 Инстансты іске қосу үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Инстансты келесі тәсілдердің бірімен іске қосыңыз:
 
@@ -76,19 +85,21 @@ JupyterHub инстансына бакетті Cloud ML Platform кітапха�
     - Инстансты жалауша арқылы таңдап, содан кейін **Іске қосу** түймесін басыңыз.
 1. Әрекетті растаңыз.
 
-## {heading(Инстансты қайта жүктеу)[id=mlplatform-jupyterhub-instructions-manage-reload]}
+## Инстансты қайта жүктеу {params[number=1.6;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-reload]}
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы таңдап, бірден бірнеше инстансты қайта жүктеуге болады.
 
-{note:info}
+<info>
+
+
 
 Қайта жүктеу инстанс ВМ операциялық жүйесінің жұмысын дұрыс аяқтауды (graceful shutdown) көздейді.
 
-{/note}
+</info>
 
 Инстансты қайта жүктеу үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Инстансты келесі тәсілдердің бірімен қайта жүктеңіз:
 
@@ -96,62 +107,71 @@ JupyterHub инстансына бакетті Cloud ML Platform кітапха�
     - Инстансты жалауша арқылы таңдап, содан кейін **Қайта жүктеу** түймесін басыңыз.
 1. Әрекетті растаңыз.
 
-## {heading(Инстансты мәжбүрлі қайта іске қосу)[id=mlplatform-jupyterhub-instructions-manage-force-reload]}
+## Инстансты мәжбүрлі қайта іске қосу {params[number=1.7;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-force-reload]}
 
 Егер инстанс жауап бермесе, мәжбүрлі қайта іске қосуды пайдаланыңыз.
 
-{note:warn}
+<warn>
+
+
 
 Инстансты мәжбүрлі қайта іске қосу қоректі өшіру және қайта қосуға (power cycling) сәйкес келеді. Сақталмаған деректер жоғалуы мүмкін.
 
-{/note}
+</warn>
 
 Инстансты қайта іске қосу үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Қажетті инстанс үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Мәжбүрлі түрде қайта іске қосу** тармағын таңдаңыз.
 1. Әрекетті растаңыз.
 
-## {heading(Инстансқа сілтемені көшіру)[id=mlplatform-jupyterhub-instructions-manage-copy-jh-link]}
+## Инстансқа сілтемені көшіру {params[number=1.8;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-copy-jh-link]}
 
 Инстансқа сілтемені басқа пайдаланушылармен бөлісе аласыз. Осы сілтеме арқылы пайдаланушылар инстанс консолін ашып, онымен жұмыс істей алады.
 
 Инстансқа сілтемемен бөлісу үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Қажетті инстанс үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **JH сілтемесін көшіру** тармағын таңдаңыз.
 
 Сілтеме алмасу буферіне көшіріледі, ол инстанстың DNS-атауына сәйкес келеді.
 
-## {heading(Ортақ бумаларды пайдалану)[id=mlplatform-jupyterhub-instructions-manage-shared]}
+## Ортақ бумаларды пайдалану {params[number=1.9;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-shared]}
 
 Ортақ бумалар басқа пайдаланушылармен файлдарды жылдам алмасуға мүмкіндік береді. Файлды ортақ бумаға жүктеген пайдаланушы оған толық қол жеткізе алады, ал қалған пайдаланушыларда тек оқу құқығы болады.
 
 Файлмен инстанстың басқа пайдаланушыларымен бөлісу үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Қажетті инстанс үшін **DNS-атауы** бағанындағы сілтемені басыңыз.
 1. Инстанста авторизациядан өтіңіз.
 1. Сол жақ панельде бөліскіңіз келетін файлды таңдап, оны `shared` директориясына жылжытыңыз.
 
-## {heading(Инстансты жою)[id=mlplatform-jupyterhub-instructions-manage-delete]}
+## Инстансты жою {params[number=1.10;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-delete]}
 
-{note:info}
+<info>
+
+
 
 Егер JupyterHub инстансы MLflow-пен байланыстырылған болса, алдымен [MLflow инстансын жойыңыз](../../../mlflow/instructions/manage#mlplatform-jupyterhub-instructions-manage-delete).
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>Cloud ML Platform кітапханасы</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы таңдап, бірден бірнеше инстансты жоюға болады.
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз.
 1. Инстансты келесі тәсілдердің бірімен жойыңыз:
 
@@ -159,12 +179,12 @@ JupyterHub инстансына бакетті Cloud ML Platform кітапха�
     - Инстансты жалауша арқылы таңдап, содан кейін **Жою** түймесін басыңыз.
 1. Әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Cloud ML Platform кітапханасы)}
+
 
 [delete_instance](../../../mlplatform-lib/lib-reference#mllib-lib-reference-delete_instance) әдісін пайдаланыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

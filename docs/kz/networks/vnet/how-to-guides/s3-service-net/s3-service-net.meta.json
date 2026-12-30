@@ -1,14 +1,8 @@
 {
-  "title": "VK Object Storage жүйесіне интернетсіз қосылу",
-  "shortDescription": "{var(cloud)} жүйесіне Direct Connect арқылы қосылған немесе приватты бұлттық желіде орналасқан ВМ-ді объектілік қоймаға қалай қосуға болады",
-  "metaDescription": "VK Cloud жүйесіне Direct Connect арқылы қосылған немесе приватты бұлттық желіде орналасқан ВМ-ді объектілік қоймаға қалай қосуға болады",
-  "sectionTitle": "VK Object Storage жүйесіне интернетсіз қосылу",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "c0a48987-136f-4ffa-bed7-5df2ee445223"
+    "title": "VK Object Storage жүйесіне интернетсіз қосылу",
+    "shortDescription": "VK Cloud жүйесіне Direct Connect арқылы қосылған немесе приватты бұлттық желіде орналасқан ВМ-ді объектілік қоймаға қалай қосуға болады",
+    "metaDescription": "VK Cloud жүйесіне Direct Connect арқылы қосылған немесе приватты бұлттық желіде орналасқан ВМ-ді объектілік қоймаға қалай қосуға болады",
+    "sectionTitle": "VK Object Storage жүйесіне интернетсіз қосылу",
+    "icon": "",
+    "weight": 4
 }

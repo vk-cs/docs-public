@@ -1,24 +1,9 @@
 {
-  "title": "Партнерлік бағдарлама туралы",
-  "shortDescription": "{var(cloud)} партнерлік бағдарламасының мүмкіндіктері мен артықшылықтары",
-  "metaDescription": "Бизнесіңізді дамытып, бізбен бірге табыс табыңыз!",
-  "sectionTitle": "Партнерлік бағдарлама туралы",
-  "icon": "",
-  "disableGithub": true,
-  "weight": 0,
-  "uuid": "a9693534-6fa4-48a1-a93f-4c9cec91e61b",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "Партнерлік бағдарлама туралы",
+    "shortDescription": "VK Cloud партнерлік бағдарламасының мүмкіндіктері мен артықшылықтары",
+    "metaDescription": "Бизнесіңізді дамытып, бізбен бірге табыс табыңыз!",
+    "sectionTitle": "Партнерлік бағдарлама туралы",
+    "icon": "",
+    "disableGithub": true,
+    "weight": 0
 }

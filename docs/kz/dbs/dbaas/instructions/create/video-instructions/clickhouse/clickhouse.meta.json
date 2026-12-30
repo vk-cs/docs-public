@@ -1,14 +1,8 @@
 {
-  "title": "ClickHouse",
-  "shortDescription": "",
-  "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған ClickHouse инстансын жайылту бойынша бейне-нұсқаулық",
-  "sectionTitle": "ClickHouse",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "791a71b0-cf9b-4907-9a17-b2eaf8da2221"
+    "title": "ClickHouse",
+    "shortDescription": "",
+    "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған ClickHouse инстансын жайылту бойынша бейне-нұсқаулық",
+    "sectionTitle": "ClickHouse",
+    "icon": "",
+    "weight": 2
 }

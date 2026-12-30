@@ -1,6 +1,6 @@
 ADFS certificates have an expiration date, once it expires, users will not be able to sign in. To ensure authentication works correctly, update the federation certificate. You can do this [manually](#manual-update) or configure [automatic](#auto-update) updating.
 
-## {heading(Manual certificate update)[id=manual-update]}
+## Manual certificate update {params[anchor=manual-update]}
 
 1. [Go](https://cloud.vk.com/account) to your VK Cloud account.
 1. Go to the **Identity Federation** section.
@@ -21,7 +21,7 @@ ADFS certificates have an expiration date, once it expires, users will not be ab
 1. On your computer, open **ADFS** — **Relying Party Trust** and go to the **Encryption** tab. Check that the certificate is updated.
 1. Check that federated access is working. To do this, sign in to the system under the account of any active user.
 
-## {heading(Automatic certificate update)[id=auto-update]}
+## Automatic certificate update {params[anchor=auto-update]}
 
 1. Get your identity federation ID:
 

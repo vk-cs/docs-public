@@ -1,14 +1,19 @@
-# {heading(Управление сервисными учетными записями)[id=tools-account-service-account-manage]}
+# Управление сервисными учетными записями {params[number=1;position=prefix;anchor=tools-account-service-account-manage]}
 
-## {heading(Создание сервисной учетной записи)[id=service-account-create]}
+## Создание сервисной учетной записи {params[number=1.1;position=prefix;anchor=service-account-create]}
 
 В проекте можно создать до 300 сервисных учетных записей (СУЗ).
 
-{tabs}
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. Убедитесь, что ваша {linkto(../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=роль в проекте]} имеет {linkto(../../concepts/service-accounts#iam-concepts-service-accounts)[text=права на управление СУЗ]}. Создание СУЗ доступно для ролей:
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Убедитесь, что ваша [роль в проекте](../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions) имеет [права на управление СУЗ](../../concepts/service-accounts#iam-concepts-service-accounts). Создание СУЗ доступно для ролей:
 
     - владелец проекта,
     - суперадминистратор,
@@ -25,48 +30,69 @@
 1. (Опционально) Добавьте описание (до 256 символов).
 1. Убедитесь, что параметры СУЗ указаны правильно, и нажмите кнопку **Создать**.
 
-   {note:warn}
+   <warn>
+
+   
    Изменить параметры СУЗ после ее создания невозможно.
-   {/note}
+   
+
+   </warn>
 
 1. В открывшемся окне скопируйте логин и пароль для доступа к СУЗ.
 
-   {note:warn}
+   <warn>
+
+   
    Восстановление логина и пароля СУЗ в случае их утраты не предусмотрено.
-   {/note}
+   
+
+   </warn>
 
    Новая СУЗ отобразится в списке на вкладке **Сервисные пользователи**.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Просмотр списка сервисных учетных записей проекта)[id=service-account-view-list]}
+## Просмотр списка сервисных учетных записей проекта {params[number=1.2;position=prefix;anchor=service-account-view-list]}
 
-{tabs}
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. Убедитесь, что ваша {linkto(../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=роль в проекте]} имеет {linkto(../../concepts/service-accounts#iam-concepts-service-accounts)[text=права на управление СУЗ]}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Убедитесь, что ваша [роль в проекте](../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions) имеет [права на управление СУЗ](../../concepts/service-accounts#iam-concepts-service-accounts).
 1. Перейдите в раздел **Управление доступами** на вкладку **Сервисные пользователи**.
 
    Отобразится список всех СУЗ в проекте, упорядоченный по названию.
 
 1. (Опционально) Воспользуйтесь строкой поиска, чтобы найти нужную СУЗ.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Просмотр карточки сервисной учетной записи)[id=service-account-view-card]}
+## Просмотр карточки сервисной учетной записи {params[number=1.3;position=prefix;anchor=service-account-view-card]}
 
-{note:warn}
+<warn>
+
+
 Данные в карточке недоступны для редактирования.
-{/note}
 
-{tabs}
-{tab(Личный кабинет)}
+</warn>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. Убедитесь, что ваша {linkto(../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=роль в проекте]} имеет {linkto(../../concepts/service-accounts#iam-concepts-service-accounts)[text=права на управление СУЗ]}.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Убедитесь, что ваша [роль в проекте](../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions) имеет [права на управление СУЗ](../../concepts/service-accounts#iam-concepts-service-accounts).
 1. Перейдите в раздел **Управление доступами** на вкладку **Сервисные пользователи**.
 
    Отобразится список всех СУЗ в проекте.
@@ -84,16 +110,21 @@
    - данные о создателе СУЗ: почта пользователя или название СУЗ;
    - описание.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Скачивание OpenStack RC-файла для работы с API)[id=service-account-download-rc-file]}
+## Скачивание OpenStack RC-файла для работы с API {params[number=1.4;position=prefix;anchor=service-account-download-rc-file]}
 
-{tabs}
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. Убедитесь, что ваша {linkto(../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=роль в проекте]} имеет {linkto(../../concepts/service-accounts#iam-concepts-service-accounts)[text=права на управление СУЗ]}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Убедитесь, что ваша [роль в проекте](../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions) имеет [права на управление СУЗ](../../concepts/service-accounts#iam-concepts-service-accounts).
 1. Перейдите в раздел **Управление доступами** на вкладку **Сервисные пользователи**.
 
    Отобразится список всех СУЗ в проекте.
@@ -102,16 +133,21 @@
 
    На ваше устройство будет скачан OpenStack RC-файл с именем вида `<НАЗВАНИЕ_СУЗ>-openrc.sh`. Это скрипт, который устанавливает значения для переменных окружения, необходимых для работы с API.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Авторизация в OpenStack CLI с помощью сервисной учетной записи)[id=service-account-authorize]}
+## Авторизация в OpenStack CLI с помощью сервисной учетной записи {params[number=1.5;position=prefix;anchor=service-account-authorize]}
 
-{tabs}
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-1. Перейдите в директорию `<ПУТЬ_К_ФАЙЛУ>` с ранее {linkto(#service-account-download-rc-file)[text=скачанным OpenStack RC-файлом]}:
+
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+1. Перейдите в директорию `<ПУТЬ_К_ФАЙЛУ>` с ранее [скачанным OpenStack RC-файлом](#service-account-download-rc-file):
 
    ```console
    cd <ПУТЬ_К_ФАЙЛУ>
@@ -125,11 +161,15 @@
 
    Здесь <ИМЯ_ФАЙЛА> — имя OpenStack RC-файла.
 
-1. Введите пароль, полученный при {linkto(#service-account-create)[text=создании СУЗ]}.
+1. Введите пароль, полученный при [создании СУЗ](#service-account-create).
 
-   {note:warn}
+   <warn>
+
+   
    Уведомление о результате проверки пароля не выводится.
-   {/note}
+   
+
+   </warn>
 
 1. Проверьте успешность авторизации. Для этого выполните нужное вам действие в OpenStack CLI, например команду создания сети или диска.
 
@@ -137,18 +177,23 @@
 
    Если пароль был введен неверно, будет выдана ошибка авторизации `401`. Если затребованное действие не разрешено для роли, назначенной СУЗ при создании, будет выдана ошибка проверки действия `403`.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Удаление сервисной учетной записи)[id=service-account-delete]}
+## Удаление сервисной учетной записи {params[number=1.6;position=prefix;anchor=service-account-delete]}
 
 Это групповая операция: при необходимости можно удалить сразу несколько СУЗ, выбрав их с помощью флажков.
 
-{tabs}
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. Убедитесь, что ваша {linkto(../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=роль в проекте]} имеет {linkto(../../concepts/service-accounts#iam-concepts-service-accounts)[text=права на управление СУЗ]}. Удаление СУЗ доступно для ролей:
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Убедитесь, что ваша [роль в проекте](../../concepts/rolesandpermissions#iam-concepts-rolesandpermissions) имеет [права на управление СУЗ](../../concepts/service-accounts#iam-concepts-service-accounts). Удаление СУЗ доступно для ролей:
 
     - владелец проекта,
     - суперадминистратор,
@@ -166,9 +211,13 @@
 
 1. Подтвердите удаление.
 
-   {note:warn}
-   СУЗ сохраняет права доступа, назначенные при ее создании, в течение часа с момента удаления.
-   {/note}
+   <warn>
 
-{/tab}
-{/tabs}
+   
+   СУЗ сохраняет права доступа, назначенные при ее создании, в течение часа с момента удаления.
+   
+
+   </warn>
+
+</tabpanel>
+</tabs>

@@ -1,14 +1,26 @@
-# {heading(Attaching and detaching a disk)[id=iaas-volumes-connect]}
+# Attaching and detaching a disk {params[number=1;position=prefix;anchor=iaas-volumes-connect]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Attaching a disk to a VM)[id=iaas-volumes-connect-mount-disk]}
 
-{tabs}
+<info>
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Attaching a disk to a VM {params[number=1.1;position=prefix;anchor=iaas-volumes-connect-mount-disk]}
+
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Cloud Computing** → **Disks** section.
 1. Find a disk that is not attached to a VM in the list: the icon to the left of the disk name is gray, and when you hover over it, the label **Not attached to an instance** appears.
 1. Use one of the following methods to open the virtual machine selection window for attaching the disk.
@@ -27,11 +39,12 @@
 1. In the window that opens, specify the virtual machine in the **Select an instance** field.
 1. Click the **Attach disk** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
+
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 1. Display the list of disks and copy the disk ID:
 
    ```console
@@ -64,23 +77,29 @@
    openstack volume show <DISK_ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Detaching a disk from a VM {params[number=1.2;position=prefix;anchor=iaas-volumes-connect-dismount-disk]}
 
-## {heading(Detaching a disk from a VM)[id=iaas-volumes-connect-dismount-disk]}
+<warn>
 
-{note:warn}
 
-To detach a VM root disk, use the {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=relevant instruction]}.
 
-{/note}
+To detach a VM root disk, use the [relevant instruction](../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace).
 
-{tabs}
+</warn>
 
-{tab(Personal account)}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Open the page with the desired list of disks.
 
    - All disks: go to the **Cloud Computing** → **Disks** section.
@@ -105,11 +124,12 @@ To detach a VM root disk, use the {linkto(../../../../../computing/iaas/instruct
 
 1. In the window that opens, verify the disk name and click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
+
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 1. Display the list of disks and copy the disk ID:
 
    ```console
@@ -134,6 +154,5 @@ To detach a VM root disk, use the {linkto(../../../../../computing/iaas/instruct
    openstack volume show <DISK_ID>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,23 +1,8 @@
 {
-  "title": "Миграция балансировщиков",
-  "shortDescription": "Как перенести балансировщики в SDN Sprut",
-  "metaDescription": "Как перенести балансировщики в SDN Sprut",
-  "sectionTitle": "Миграция балансировщиков",
-  "icon": "",
-  "weight": 2,
-  "uuid": "411336c3-5c8b-42c9-b90a-4d609ba9fe65",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "Миграция балансировщиков",
+    "shortDescription": "Как перенести балансировщики в SDN Sprut",
+    "metaDescription": "Как перенести балансировщики в SDN Sprut",
+    "sectionTitle": "Миграция балансировщиков",
+    "icon": "",
+    "weight": 2
 }

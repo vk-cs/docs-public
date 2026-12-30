@@ -1,83 +1,98 @@
-# {heading(Управление кластером)[id=mk8s-manage-cluster]}
+# Управление кластером {params[number=1;position=prefix;anchor=mk8s-manage-cluster]}
 
-{note:warn}
-Через сервис Managed Containers нельзя управлять кластерами {linkto(../../../../data-platform#data-platform-main)[text={var(data-p)}]}. Для этого используйте раздел {var(data-p)} личного кабинета {var(cloud)}.
-{/note}
+<warn>
 
-## {heading(Запустить или остановить кластер)[id=mk8s-manage-cluster-start-stop]}
 
-### {heading(Запустить кластер)[id=mk8s-manage-cluster-start]}
+Через сервис Managed Containers нельзя управлять кластерами [VK Data Platform](../../../../data-platform#data-platform-main). Для этого используйте раздел VK Data Platform личного кабинета VK Cloud.
 
-{tabs}
+</warn>
 
-{tab(Личный кабинет)}
+## Запустить или остановить кластер {params[number=1.1;position=prefix;anchor=mk8s-manage-cluster-start-stop]}
+
+### Запустить кластер {params[number=1.1.1;position=prefix;anchor=mk8s-manage-cluster-start]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
 
 Это групповая операция: при необходимости можно запустить сразу несколько остановленных кластеров, выбрав их с помощью флажков.
 
 Для запуска кластера:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Выберите с помощью флажка нужный кластер.
 1. Нажмите кнопку **Запустить**.
 1. Подтвердите выполнение операции.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Остановить кластер {params[number=1.1.2;position=prefix;anchor=mk8s-manage-cluster-stop]}
 
-### {heading(Остановить кластер)[id=mk8s-manage-cluster-stop]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
 Это групповая операция: при необходимости можно остановить сразу несколько активных кластеров, выбрав их с помощью флажков.
 
 Для остановки кластера:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Выберите с помощью флажка нужный кластер.
 1. Нажмите кнопку **Остановить**.
 1. Подтвердите выполнение операции.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Получить информацию о кластере)[id=mk8s-manage-cluster-get-info]}
+## Получить информацию о кластере {params[number=1.2;position=prefix;anchor=mk8s-manage-cluster-get-info]}
 
 Для запущенного и остановленного кластеров доступна разная информация.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера. Откроется страница с информацией.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+## Просмотреть дашборд состояния кластера {params[number=1.3;position=prefix;anchor=mk8s-manage-cluster-view-state]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Просмотреть дашборд состояния кластера)[id=mk8s-manage-cluster-view-state]}
 
-{tabs}
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера и перейдите на вкладку **Мониторинг**.
 
-   Отобразится {linkto(../../monitoring#mk8s-monitoring-dashboard)[text=дашборд]} с данными о состоянии кластера:
+   Отобразится [дашборд](../../monitoring#mk8s-monitoring-dashboard) с данными о состоянии кластера:
 
    - ключевые индикаторы использования CPU, памяти, дисков и постоянных томов;
    - динамика потребления CPU и памяти, утилизация узлов и сетевой трафик;
@@ -88,60 +103,77 @@
 
 Подробнее о работе с графиками и оповещениями в Cloud Monitoring в разделах:
 
-- {linkto(../../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-manage-dashboards)[text=%text]};
-- {linkto(../../../../monitoring-services/alerting/instructions/triggers#alerting-triggers-add)[text=%text]}.
+- [Управление дашбордами](../../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-manage-dashboards);
+- [Создание триггера](../../../../monitoring-services/alerting/instructions/triggers#alerting-triggers-add).
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Получить реквизиты для подключения к кластеру)[id=mk8s-manage-cluster-get-requisites]}
+## Получить реквизиты для подключения к кластеру {params[number=1.4;position=prefix;anchor=mk8s-manage-cluster-get-requisites]}
 
 Доступные реквизиты:
 
 - файл конфигурации `kubectl`, чтобы иметь возможность управлять кластером Kubernetes из командной строки. 
 - секрет для Headlamp (его можно получить только когда кластер запущен).
 
-Эти процессы подробно описаны в разделе {linkto(../../connect#mk8s-connect)[text=Подключение к кластеру]}.
+Эти процессы подробно описаны в разделе [Подключение к кластеру](../../connect#mk8s-connect).
 
-## {heading(Изменить тип виртуальной машины для master-узлов)[id=mk8s-manage-cluster-change-master-type]}
+## Изменить тип виртуальной машины для master-узлов {params[number=1.5;position=prefix;anchor=mk8s-manage-cluster-change-master-type]}
 
-Эта операция подробно описана в разделе {linkto(../scale#mk8s-instructions-scale)[text=Масштабирование узлов кластера]}. Ее можно выполнить, только когда кластер запущен.
+Эта операция подробно описана в разделе [Масштабирование узлов кластера](../scale#mk8s-instructions-scale). Ее можно выполнить, только когда кластер запущен.
 
-{ifdef(public)}
-## {heading(Установить метки для биллинга)[id=mk8s-manage-cluster-labels]}
+## Установить метки для биллинга {params[number=1.6;position=prefix;anchor=mk8s-manage-cluster-labels]}
 
-{include(/ru/_includes/_billing-labels.md)[tags=description]}
 
-{tabs}
-{tab(Личный кабинет)}
+[Метки для биллинга](/ru/intro/billing/concepts/balance#billing-details-labels) — это пары ключ/значение, которые помогают анализировать расходы по ресурсам VK Cloud и разделять их на логические группы. Ключ отвечает за категорию, по которой вы группируете расходы (например, проект или среда), а значение — за показатель внутри этой категории. Метки отображаются в [гранулярном отчете](/ru/intro/billing/concepts/balance#billing-details) о потреблении ресурсов.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+Метки можно установить только для уже существующих ресурсов. У ресурса может быть более одной метки.
+
+
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Выберите проект, где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Добавить метки биллинга**.
 1. Назначьте кластеру метку для биллинга одним из способов:
 
-   {include(/ru/_includes/_billing-labels.md)[tags=steps]}
+   
+   
+   - Добавьте новую метку: укажите ключ и значение метки и нажмите на значок ![ ](/ru/assets/plus-icon.svg "inline").
+   - Используйте существующую метку: включите опцию **Показать созданные метки** и отметьте нужные метки.
+   
+   
 
 1. Включите опцию **Добавить метки на все связанные сервисы ресурса**, чтобы эта метка наследовалась на все связанные с этим кластером ресурсы (например, ВМ и диски узлов). Так эта метка будет отображаться в гранулярном отчете не только в строке с этим кластером, но и в строках со всеми ресурсами, связанными с ним.
 1. Нажмите кнопку **Добавить**.
 
-{/tab}
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
-## {heading(Удалить кластер)[id=mk8s-manage-cluster-delete]}
+## Удалить кластер {params[number=1.7;position=prefix;anchor=mk8s-manage-cluster-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
+
 
 Это групповая операция: при необходимости можно удалить сразу несколько кластеров, выбрав их с помощью флажков.
 
 Для удаления кластера:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Выполните одно из действий для нужного кластера:
    - Выберите с помощью флажка кластер, затем нажмите кнопку **Удалить**.
@@ -150,6 +182,5 @@
    1. Выберите соответствующую опцию, если необходимо удалить кластер вместе с его дисками.
    1. Нажмите кнопку **Удалить кластер**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

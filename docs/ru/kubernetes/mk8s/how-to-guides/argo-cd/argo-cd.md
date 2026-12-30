@@ -1,22 +1,22 @@
-# {heading(Использование Argo CD)[id=mk8s-argo-cd]}
+# Использование Argo CD {params[number=1;position=prefix;anchor=mk8s-argo-cd]}
 
-Используйте аддон {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-argo-cd)[text=Argo CD]}, чтобы разворачивать приложения в кластере из Git-репозитория по подходу GitOps: Argo CD отслеживает репозиторий и автоматически приводит кластер в состояние, описанное в манифестах.
+Используйте аддон [Argo CD](../../concepts/addons-and-settings/addons#mk8s-addons-argo-cd), чтобы разворачивать приложения в кластере из Git-репозитория по подходу GitOps: Argo CD отслеживает репозиторий и автоматически приводит кластер в состояние, описанное в манифестах.
 
-Далее показано, как развернуть GitLab CE из {linkto(../../../../applications-and-services/marketplace/concepts/about#marketplace-about)[text=Магазина приложений]} {var(cloud)}, подключить репозиторий к Argo CD, создать демоприложение и проверить, что изменения в Git применяются в кластере автоматически. Дополнительно можно открыть приложение по публичному адресу с помощью Kgateway.
+Далее показано, как развернуть GitLab CE из [Магазина приложений](../../../../applications-and-services/marketplace/concepts/about#marketplace-about) VK Cloud, подключить репозиторий к Argo CD, создать демоприложение и проверить, что изменения в Git применяются в кластере автоматически. Дополнительно можно открыть приложение по публичному адресу с помощью Kgateway.
 
-## {heading(Подготовительные шаги)[id=mk8s-argo-cd-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-argo-cd-prepare]}
 
-1. {linkto(../../connect/kubectl#mk8s-kubectl)[text=Установите и настройте]} `kubectl`, если это еще не сделано.
-1. Убедитесь, что в проекте достаточно {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квот]} для одного узла кластера и ВМ с GitLab CE.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Создайте]} сеть с доступом в интернет. В ней будут размещены кластер и GitLab CE. Для примера используется сеть `argocd-net`.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=Отредактируйте]} созданную для этой сети подсеть, указав необходимые параметры. В этом примере:
+1. [Установите и настройте](../../connect/kubectl#mk8s-kubectl) `kubectl`, если это еще не сделано.
+1. Убедитесь, что в проекте достаточно [квот](../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) для одного узла кластера и ВМ с GitLab CE.
+1. [Создайте](../../../../networks/vnet/instructions/net#vnet-net-add) сеть с доступом в интернет. В ней будут размещены кластер и GitLab CE. Для примера используется сеть `argocd-net`.
+1. [Отредактируйте](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit) созданную для этой сети подсеть, указав необходимые параметры. В этом примере:
 
    - имя подсети: `argocd-subnet`;
    - приватный DNS: отключен.
 
-## {heading({counter(argo-cd)}. Создайте кластер и установите аддон Argo CD)[id=mk8s-argo-cd-cluster]}
+## 1. Создайте кластер и установите аддон Argo CD {params[number=1.2;position=prefix;anchor=mk8s-argo-cd-cluster]}
 
-1. {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=Создайте]} кластер со следующими параметрами:
+1. [Создайте](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер со следующими параметрами:
 
    - **Версия Kubernetes**: актуальная из списка.
    - **Сеть**: сеть `argocd-net` и подсеть `argocd-subnet`, созданные ранее.
@@ -28,16 +28,16 @@
      - Остальные параметры оставьте по умолчанию.
 
 1. Дождитесь окончания создания кластера.
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-argo-cd#mk8s-install-advanced-argo-cd)[text=Установите аддон Argo CD]} с параметрами по умолчанию:
+1. [Установите аддон Argo CD](../../instructions/addons/advanced-installation/install-advanced-argo-cd#mk8s-install-advanced-argo-cd) с параметрами по умолчанию:
 
    - пространство имен: `argocd`;
    - название сервиса веб-интерфейса: `argocd-server`.
 
-1. {linkto(../../connect/kubectl#mk8s-kubectl-check-connection)[text=Подключитесь]} к кластеру при помощи `kubectl`.
+1. [Подключитесь](../../connect/kubectl#mk8s-kubectl-check-connection) к кластеру при помощи `kubectl`.
 
-## {heading({counter(argo-cd)}. Разверните GitLab CE)[id=mk8s-argo-cd-gitlab]}
+## 2. Разверните GitLab CE {params[number=1.3;position=prefix;anchor=mk8s-argo-cd-gitlab]}
 
-1. {linkto(../../../../applications-and-services/marketplace/initial-configuration/gitlab-start#gitlab-start)[text=Разверните сервис GitLab CE]} из Магазина приложений со следующими параметрами сервера и доступа:
+1. [Разверните сервис GitLab CE](../../../../applications-and-services/marketplace/initial-configuration/gitlab-start#gitlab-start) из Магазина приложений со следующими параметрами сервера и доступа:
 
    1. На шаге **Параметры сервера** укажите:
 
@@ -53,20 +53,24 @@
 
 1. Дождитесь, пока статус сервиса в разделе **Магазин приложений → Мои сервисы** сменится на **Активный**. После этого на почту придет письмо с одноразовой ссылкой на данные для доступа.
 
-   {note:info}
+   <info>
+
+   
    GitLab CE запускается дольше, чем ВМ: первые несколько минут после активации сервиса веб-интерфейс может отвечать ошибкой `502`.
-   {/note}
+   
+
+   </info>
 
 1. Перейдите по ссылке из письма. На открывшейся странице отображаются данные для доступа:
 
    - `productURL` — адрес веб-интерфейса GitLab CE;
    - `gitlabUser` и `gitlabPassword` — логин и пароль администратора GitLab CE.
 
-   Сохраните эти данные: они понадобятся для входа в GitLab CE и для подключения репозитория к Argo CD. Если данные для доступа утрачены, {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=сгенерируйте]} новые.
+   Сохраните эти данные: они понадобятся для входа в GitLab CE и для подключения репозитория к Argo CD. Если данные для доступа утрачены, [сгенерируйте](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) новые.
 
 1. Откройте `productURL` в браузере и войдите в GitLab CE с логином `gitlabUser` и паролем `gitlabPassword`.
 
-## {heading({counter(argo-cd)}. Создайте репозиторий с манифестами)[id=mk8s-argo-cd-repo]}
+## 3. Создайте репозиторий с манифестами {params[number=1.4;position=prefix;anchor=mk8s-argo-cd-repo]}
 
 1. В GitLab CE создайте приватный проект `infra`.
 1. В ветке `main` добавьте в проект демоприложение со следующей структурой:
@@ -168,7 +172,7 @@
 
 В результате в репозитории будет описано демоприложение: `Deployment` с двумя репликами, сервис для доступа к нему и `ConfigMap` со страницей, которую приложение будет отдавать.
 
-## {heading({counter(argo-cd)}. Создайте deploy-токен)[id=mk8s-argo-cd-token]}
+## 4. Создайте deploy-токен {params[number=1.5;position=prefix;anchor=mk8s-argo-cd-token]}
 
 Чтобы Argo CD мог читать приватный репозиторий, создайте для него токен только на чтение:
 
@@ -182,11 +186,15 @@
 
 1. Нажмите кнопку **Create deploy token** и скопируйте токен.
 
-   {note:warn}
-   Токен отображается только один раз. Сохраните его, чтобы использовать на следующих шагах.
-   {/note}
+   <warn>
 
-## {heading({counter(argo-cd)}. Откройте веб-интерфейс Argo CD)[id=mk8s-argo-cd-ui]}
+   
+   Токен отображается только один раз. Сохраните его, чтобы использовать на следующих шагах.
+   
+
+   </warn>
+
+## 5. Откройте веб-интерфейс Argo CD {params[number=1.6;position=prefix;anchor=mk8s-argo-cd-ui]}
 
 Команды ниже используют пространство имен `argocd` и сервис `argocd-server`. Если при установке аддона эти значения были изменены, скорректируйте команды.
 
@@ -198,9 +206,13 @@
    kubectl -n argocd port-forward svc/argocd-server 8080:443
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Не закрывайте эту сессию, иначе доступ к веб-интерфейсу Argo CD пропадет.
-   {/note}
+   
+
+   </warn>
 
 1. В отдельной сессии терминала получите пароль администратора:
 
@@ -217,12 +229,18 @@
 
 1. Смените пароль администратора. Для этого в веб-интерфейсе Argo CD перейдите в раздел **User Info** и нажмите кнопку **Update Password**.
 
-## {heading({counter(argo-cd)}. Подключите репозиторий к Argo CD)[id=mk8s-argo-cd-connect-repo]}
+## 6. Подключите репозиторий к Argo CD {params[number=1.7;position=prefix;anchor=mk8s-argo-cd-connect-repo]}
 
 1. Подключите репозиторий одним из способов:
 
-   {tabs}
-   {tab(Веб-интерфейс Argo CD)}
+   <tabs>
+   <tablist>
+   <tab>Веб-интерфейс Argo CD</tab>
+   <tab>kubectl</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. В веб-интерфейсе Argo CD перейдите в раздел **Settings → Repositories** и нажмите кнопку **Connect Repo**.
    1. В поле **Choose your connection method** выберите `VIA HTTPS`.
@@ -232,12 +250,16 @@
       - **Project**: `default`.
       - **Repository URL**: `<АДРЕС_GITLAB>/<ЛОГИН_GITLAB>/infra.git`, где `<АДРЕС_GITLAB>` и `<ЛОГИН_GITLAB>` — значения `productURL` и `gitlabUser`, сохраненные ранее.
       - **Username**: `argocd`.
-      - **Password**: {linkto(#mk8s-argo-cd-token)[text=deploy-токен, созданный ранее]}.
+      - **Password**: [deploy-токен, созданный ранее](#mk8s-argo-cd-token).
 
    1. Нажмите кнопку **Connect**.
 
-   {/tab}
-   {tab(kubectl)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Создайте секрет с параметрами подключения к репозиторию:
 
@@ -252,7 +274,7 @@
       Здесь:
 
       - `<АДРЕС_GITLAB>` и `<ЛОГИН_GITLAB>` — значения `productURL` и `gitlabUser`, сохраненные ранее;
-      - `<DEPLOY-ТОКЕН>` — {linkto(#mk8s-argo-cd-token)[text=deploy-токен, созданный ранее]}.
+      - `<DEPLOY-ТОКЕН>` — [deploy-токен, созданный ранее](#mk8s-argo-cd-token).
 
    1. Добавьте секрету метку, по которой Argo CD определяет, что секрет содержит данные репозитория:
 
@@ -261,12 +283,14 @@
         argocd.argoproj.io/secret-type=repository
       ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Убедитесь, что в веб-интерфейсе Argo CD в разделе **Settings → Repositories** у репозитория отображается статус `Successful`.
 
-## {heading({counter(argo-cd)}. Создайте приложение в Argo CD)[id=mk8s-argo-cd-app]}
+## 7. Создайте приложение в Argo CD {params[number=1.8;position=prefix;anchor=mk8s-argo-cd-app]}
 
 1. Создайте файл манифеста `application.yaml` для объекта `Application`, который связывает репозиторий и кластер:
 
@@ -309,7 +333,7 @@
 
 В результате Argo CD начнет следить за каталогом `apps/demo` репозитория и в течение нескольких минут создаст в кластере описанные в нем объекты.
 
-## {heading({counter(argo-cd)}. Проверьте работу приложения)[id=mk8s-argo-cd-check]}
+## 8. Проверьте работу приложения {params[number=1.9;position=prefix;anchor=mk8s-argo-cd-check]}
 
 1. Проверьте состояние приложения:
 
@@ -339,13 +363,17 @@
    kubectl -n demo port-forward deploy/demo 8081:8080
    ```
 
-   {note:info}
+   <info>
+
+   
    При дальнейшей проверке функции `prune` сервис `demo` будет удален из кластера. Поэтому чтобы соединение не оборвалось вместе с сервисом, `port-forward` выполняется на `Deployment`, а не на сервис.
-   {/note}
+   
+
+   </info>
 
 1. Откройте в браузере `http://localhost:8081`. Должна отобразиться страница `demo v1`.
 
-## {heading({counter(argo-cd)}. Проверьте автоматическую синхронизацию с Git)[id=mk8s-argo-cd-gitops]}
+## 9. Проверьте автоматическую синхронизацию с Git {params[number=1.10;position=prefix;anchor=mk8s-argo-cd-gitops]}
 
 1. В GitLab CE отредактируйте файл `apps/demo/configmap.yaml`: 
 
@@ -363,9 +391,13 @@
 
    Команда выведет полный идентификатор нового коммита. Он должен начинаться с короткого идентификатора коммита в GitLab CE. Если выводится прежняя ревизия, повторите команду позже.
 
-   {note:info}
+   <info>
+
+   
    По умолчанию Argo CD опрашивает репозиторий раз в три минуты. Чтобы синхронизация запускалась сразу после коммита, настройте вебхук из GitLab CE в Argo CD. Подробнее в [официальной документации Argo CD](https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/).
-   {/note}
+   
+
+   </info>
 
 1. Оставьте открытым `port-forward`, запущенный ранее, и запросите страницу приложения:
 
@@ -389,15 +421,18 @@
       В течение нескольких минут Argo CD удалит сервис `demo` из кластера.
    1. Верните файл и строку в репозиторий и сделайте коммит изменений. В течение нескольких минут Argo CD сам создаст сервис `demo` заново.
 
-## {heading({counter(argo-cd)}. (Опционально) Откройте приложение по публичному адресу с помощью Kgateway)[id=mk8s-argo-cd-kgateway]}
+## 10. (Опционально) Откройте приложение по публичному адресу с помощью Kgateway {params[number=1.11;position=prefix;anchor=mk8s-argo-cd-kgateway]}
 
-Чтобы открыть приложение по постоянному адресу, установите аддон {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-kgateway)[text=Kgateway]}. Маршрутизацию описывают объекты `Gateway` и `HTTPRoute`. Вы добавите их в репозиторий с демоприложением, и Argo CD применит их так же, как остальные манифесты.
+Чтобы открыть приложение по постоянному адресу, установите аддон [Kgateway](../../concepts/addons-and-settings/addons#mk8s-addons-kgateway). Маршрутизацию описывают объекты `Gateway` и `HTTPRoute`. Вы добавите их в репозиторий с демоприложением, и Argo CD применит их так же, как остальные манифесты.
 
-{note:warn}
-Для объекта `Gateway` будут созданы {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартный балансировщик нагрузки]} и {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адрес]}. Их использование {linkto(../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифицируется]}.
-{/note}
+<warn>
 
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-kgateway#mk8s-install-advanced-kgateway)[text=Установите аддон Kgateway]}, если это еще не сделано.
+
+Для объекта `Gateway` будут созданы [стандартный балансировщик нагрузки](../../../../networks/balancing/concepts/about#balancing-load-balancer-types) и [Floating IP-адрес](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip). Их использование [тарифицируется](../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
+
+1. [Установите аддон Kgateway](../../instructions/addons/advanced-installation/install-advanced-kgateway#mk8s-install-advanced-kgateway), если это еще не сделано.
 1. Создайте в репозитории файл `apps/demo/gateway.yaml`. Он описывает точку входа для трафика: объект `Gateway` принимает HTTP-запросы на порт `80` и допускает к себе только маршруты из того же пространства имен:
 
    ```yaml
@@ -471,7 +506,7 @@
 
    Успешный ответ означает, что приложение доступно по публичному адресу, а все объекты, включая `Gateway` и `HTTPRoute`, доставлены в кластер из Git.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-argo-cd-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.12;position=prefix;anchor=mk8s-argo-cd-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы, созданные для проверки работы аддона Argo CD, вам больше не нужны, удалите их:
 
@@ -487,7 +522,8 @@
    kubectl delete namespace demo
    ```
 
-1. {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete)[text=Удалите]} сервис GitLab CE, если он больше не нужен.
+1. [Удалите](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete) сервис GitLab CE, если он больше не нужен.
 
-{include(/ru/_includes/_delete-test-cluster-short.md)}
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=Удалите]} сеть `argocd-net`, если она больше не нужна.
+
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.
+1. [Удалите](../../../../networks/vnet/instructions/net#vnet-net-delete) сеть `argocd-net`, если она больше не нужна.

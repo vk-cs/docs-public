@@ -1,19 +1,8 @@
 {
-  "title": "Конфигурация файлдары",
-  "shortDescription": "",
-  "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін қалай пайдалану керек. Terraform конфигурация файлдарының сипаттамасы: провайдер конфигурация файлы, ресурс конфигурация файлдары",
-  "sectionTitle": "Конфигурация файлдары",
-  "icon": "",
-  "weight": 2,
-  "uuid": "fb725bb9-141d-45db-b926-03c141d11354",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Конфигурация файлдары",
+    "shortDescription": "",
+    "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін қалай пайдалану керек. Terraform конфигурация файлдарының сипаттамасы: провайдер конфигурация файлы, ресурс конфигурация файлдары",
+    "sectionTitle": "Конфигурация файлдары",
+    "icon": "",
+    "weight": 2
 }

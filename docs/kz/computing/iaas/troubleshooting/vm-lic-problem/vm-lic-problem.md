@@ -1,16 +1,36 @@
-# {heading(RDS лицензияларымен мәселе)[id=iaas-vm-lic-problem]}
+# RDS лицензияларымен мәселе {params[number=1;position=prefix;anchor=iaas-vm-lic-problem]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ВМ-ге [RDS](/kz/computing/vm-licenses/ms-lic#vm-licenses-microsoft-rds) арқылы қосылған кезде лицензиялауға қатысты мәселе және сеанстың 60 минуттан кейін тоқтатылатыны туралы ақпараттық терезе пайда болады.
 
 Мәселе топтық саясаттарда клиенттік қолжеткізуге арналған [лицензия түрі](/kz/computing/vm-licenses/ms-lic#vm-licenses-microsoft-rds) қате орнатылған болса туындауы мүмкін.
 
-### {heading(Шешімі)[id=iaas-vm-lic-problem-decision]}
+### Шешімі {params[anchor=iaas-vm-lic-problem-decision]}
 
 Топтық саясаттарда клиенттік қолжеткізу лицензиясының түрін өзгертіңіз:
 
-{include(/kz/_includes/_vm-lic-manage.md)}
+
+1. Қашықтағы жұмыс үстелдерін лицензиялау түрін конфигурациялайтын топтық саясатты өңдеңіз:
+
+   1. RDS-серверге қосылыңыз.
+   1. Топтық саясаттар редакторын ашыңыз:
+
+      1. **Start** түймесін тінтуірдің оң жақ түймесімен басып, **Run** таңдаңыз.
+      1. `gpedit.msc` енгізіп, **ОК** басыңыз.
+
+   1. **Computer Configuration** → **Administrative Templates** → **Windows Components** → **Remote Desktop Services** → **Remote Desktop Session Host** → **Licensing** тармағына өтіңіз.
+   1. **Set the Remote Desktop licensing mode** саясатын тінтуірдің оң жақ түймесімен басып, **Properties** таңдаңыз.
+   1. Саясат түрін қажетті түрге өзгертіңіз: **Per Device** (құрылғыға) немесе **Per User** (пайдаланушыға).
+   1. Өзгерістерді қолданыңыз.
+
 
 1. RDS серверін қайта жүктеңіз.
 1. Егер мәселе сақталса, [техникалық қолдау қызметіне хабарласыңыз](/kz/contacts).

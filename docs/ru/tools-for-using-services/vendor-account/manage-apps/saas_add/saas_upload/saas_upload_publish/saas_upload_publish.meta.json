@@ -1,12 +1,6 @@
 {
-  "title": "Публикация сервиса",
-  "shortDescription": "",
-  "metaDescription": "Публикация сервиса",
-  "sectionTitle": "Публикация сервиса",
-  "uuid": "fe9c622f-9e0d-4e2e-88d4-fcb68eb31dcb",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Публикация сервиса",
+    "shortDescription": "",
+    "metaDescription": "Публикация сервиса",
+    "sectionTitle": "Публикация сервиса"
 }

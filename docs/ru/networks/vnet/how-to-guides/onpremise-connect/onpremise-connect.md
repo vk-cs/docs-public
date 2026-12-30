@@ -1,1 +1,1 @@
-# {heading(Подключение к удаленной инфраструктуре)[id=vnet-onpremise-connect]}
+# Подключение к удаленной инфраструктуре {params[number=1;position=prefix;anchor=vnet-onpremise-connect]}

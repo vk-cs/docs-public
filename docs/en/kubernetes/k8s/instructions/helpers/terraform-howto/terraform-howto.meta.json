@@ -1,14 +1,8 @@
 {
-  "title": "Using Terraform",
-  "shortDescription": "How to use Terraform when performing basic operations",
-  "metaDescription": "",
-  "sectionTitle": "Using Terraform",
-  "icon": "",
-  "weight": 1,
-  "uuid": "85f4300c-63a8-4e52-8dc6-58f02a0c0e83",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Using Terraform",
+    "shortDescription": "How to use Terraform when performing basic operations",
+    "metaDescription": "",
+    "sectionTitle": "Using Terraform",
+    "icon": "",
+    "weight": 1
 }

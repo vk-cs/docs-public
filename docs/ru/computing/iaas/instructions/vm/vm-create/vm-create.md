@@ -1,57 +1,171 @@
-# {heading(Создание ВМ)[id=iaas-vm-create]}
+# Создание ВМ {params[number=1;position=prefix;anchor=iaas-vm-create]}
 
-В Cloud Servers можно создавать виртуальные машины через личный кабинет, OpenStack CLI или Terraform. Для создания виртуальной машины с помощью Terraform воспользуйтесь {ifdef(public)}{linkto(../../../../../tools-for-using-services/terraform/how-to-guides/iaas/create#terraform-iaas-create)[text=инструкцией в разделе Terraform]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/terraform/how-to-guides/iaas/create-private#terraform-iaas-create-private)[text=инструкцией в разделе Terraform]}{/ifdef}.
+В Cloud Servers можно создавать виртуальные машины через личный кабинет, OpenStack CLI или Terraform. Для создания виртуальной машины с помощью Terraform воспользуйтесь [инструкцией в разделе Terraform](../../../../../tools-for-using-services/terraform/how-to-guides/iaas/create#terraform-iaas-create).
 
-Командой {var(cloud)} подготовлены образы некоторых ОС. Список готовых образов доступен в личном кабинете в {ifdef(public)}[окне создания новой виртуальной машины](https://msk.cloud.vk.ru/app/services/infra/servers/add){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}окне создания новой виртуальной машины{/ifdef}. Также вы можете {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import)[text=импортировать образ]} ОС самостоятельно.
+Командой VK Cloud подготовлены образы некоторых ОС. Список готовых образов доступен в личном кабинете в [окне создания новой виртуальной машины](https://msk.cloud.vk.ru/app/services/infra/servers/add). Также вы можете [импортировать образ](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import) ОС самостоятельно.
 
-{note:info}
+<info>
+
+
 Доступные для настройки параметры ВМ могут отличаться для разных операционных систем.
-{/note}
+
+</info>
 
 Чтобы создать ВМ:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. Проверьте, что баланс счета положителен и {ifdef(public)}{linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квот]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=квот]}{/ifdef} достаточно для создания желаемой конфигурации виртуальной машины.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Проверьте, что баланс счета положителен и [квот](../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) достаточно для создания желаемой конфигурации виртуальной машины.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Нажмите кнопку **Создать инстанс** или **Добавить**.
 
-{include(../../../../../_includes/_vm-create-lk.md)[tags=create]}
 
-{ifdef(private-cert)}
-Для корректного создания ВМ рекомендуется не выходить из личного кабинета.
-{/ifdef}
+1. Задайте параметры ВМ в блоке **Конфигурация**:
+   
+   - **Операционная система**: выберите [версию операционной системы](../../../../../computing/iaas/concepts/oper-system#iaas-oper-system) или образ, который вы ранее [создали](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create) или [импортировали](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import) в VK Cloud.
+   - **Категория виртуальной машины**: выберите [категорию](/ru/computing/iaas/concepts/vm/flavor#iaas-flavor-vm-categories) предустановленных конфигураций ВМ.
+     
+   - **Тип виртуальной машины**: выберите предустановленную конфигурацию ВМ.
+     
+     Для создания ВМ с графическим ускорителем нужен [шаблон конфигурации Cloud GPU](../../../../../computing/gpu/concepts/about#gpu-about). Если в списке нет необходимого шаблона, [запросите](../../../../../computing/gpu/connect#gpu-connect) его.
+   - **Прерываемая ВМ**: включите опцию, чтобы создать [прерываемую ВМ](/ru/computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) с меньшей стоимостью, такие ВМ могут быть остановлены со стороны VK Cloud в любой момент без уведомления.
+     
+   
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-При создании ВМ в правом нижнем углу страницы отобразится значок прогресса создания. Нажмите на значок и на название процесса, чтобы посмотреть процент и стадию выполнения (подготовка, создание, настройка).
 
-После завершения процесса значок будет отображаться в одном из статусов:
+   - **Зона доступности**: выберите [зону доступности](../../../../../computing/iaas/concepts/avail-zone#iaas-avail-zone), где будет запущена ВМ.
+   - **Количество машин в конфигурации**: укажите нужное число ВМ.
+   
+1. Заполните блок **Общая информация**:
 
-- `Все процессы завершены` (зеленый значок) — инстанс создан и готов к работе.
-- `Все процессы завершены` (желтый значок) — инстанс создан, но на одной из стадий возникла ошибка. Приведено описание ошибки и код, с которым можно обратиться к администратору {var(cloud)} для выяснения причины ее появления.
-- `Возникла ошибка` (красный значок) — инстанс не создан, возникла ошибка. Приведено описание ошибки и код, с которым можно обратиться к администратору {var(cloud)} для выяснения причины ее появления.
+   - **Имя виртуальной машины**: используйте только латинские буквы, цифры или спецсимволы `-`, `_` и `.`.
+     
+     
+   - **Теги**: при необходимости [укажите тег](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-tags) для ВМ или создайте новый.
+     
+   - **Настроить скрипты при запуске ВМ**: включите опцию, чтобы добавить bash-скрипт или [cloud-config](https://cloudinit.readthedocs.io/en/latest/reference/examples.html) сценарий, который будет выполнен при первом запуске ВМ. 
+   
+1. Укажите параметры диска в блоке **Размер и скорость диска**.
+   
+    - **Размер диска**: укажите нужный размер диска ВМ в гигабайтах.
+      Максимальный размер диска [ограничен](../../../../../tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-vm-no-quotas-limits). Для создания ВМ с диском большего объема используйте [OpenStack CLI](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack).
+      
+    - **Тип диска**: выберите [тип диска](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types).
 
-Процесс создания инстанса не блокирует параллельные действия в {var(cloud)}.
-{/ifdef}
+   
+1. Задайте настройки сети в блоке **Сеть и настройки firewall**.
+   
+   - **Сеть**: выберите существующую сеть или создайте новую. При создании новой сети появятся дополнительные поля:
 
-{/tab}
+     - **SDN**: выберите [систему управления виртуальными сетями](../../../../../networks/vnet/concepts/sdn#vnet-sdn). Для новых аккаунтов опция недоступна и по умолчанию используется [Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut).
 
-{tab(OpenStack CLI)}
+       <info>
 
-   {ifdef(public)}
+       
+       Сети, созданные в разных SDN, недоступны друг другу, но вы можете их связать с помощью [Floating IP-адресов](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip).
+       
+
+       </info>
+       
+          
+     - **Адрес подсети**: укажите CIDR в формате `XXX.XXX.XXX.XXX/XX`, например, `10.0.0.0/24`.
+     
+   - **Использовать конфигурационный диск**: включите опцию, если нужно настроить сеть на виртуальной машине при отсутствии в сети DHCP-сервера. Опция включается автоматически, если выбрана [внешняя сеть](../../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net) или сеть с выключенным [DHCP](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-network-addressing).
+   - **DNS-имя**: укажите доменное имя для [приватного DNS](../../../../../networks/dns/instructions/private-dns#dns-private-dns). По нему во внутренней сети можно будет обращаться к инстансам.
+     
+   - **Ключ виртуальной машины**: выберите ключ для подключения по SSH или создайте новый.
+
+     При выборе `Создать новый ключ` после создания ВМ автоматически скачается файл приватного ключа `*.pem`. Сохраните его, позже он потребуется для подключения к серверу по SSH.
+
+     Открытая часть ключа будет автоматически добавлена на сервер.
+
+   - **Настройки Firewall**: выберите нужные группы безопасности.
+     
+     Чтобы подключиться по SSH, добавьте группу `ssh` или `ssh+www`. Подробнее про настройку правил сетевого доступа в разделе [Группы безопасности](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups).
+
+   - (Опционально) **Назначить внешний IP**: включите опцию, чтобы назначить для ВМ новый или имеющийся [Floating IP-адрес](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip). Опция доступна, если для [сети](../../../../../networks/vnet/concepts/net-types#vnet-net-types-standard-net) включен доступ в интернет.
+
+     Опция всегда включена, если ранее для ВМ была выбрана [внешняя сеть](../../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net).
+
+      <info>
+
+      
+      ВМ с [шаблоном конфигурации vGPU](../../../../../computing/gpu/concepts/about#gpu-about-vgpu-flavors) должны иметь подключение к интернету для проверки [лицензирования](../../../../../computing/gpu/concepts/vgpu#gpu-vgpu-licensing).
+      
+
+      </info>
+     
+   - (Опционально) **Привязать домен к внешнему IP**: включите опцию и укажите домен для привязки FQDN к внешнему IP-адресу. В DNS-зону будет добавлена [A-запись](../../../../../networks/dns/instructions/publicdns/records#dns-records) для выбранного IP-адреса. Опция доступна, если включена опция **Назначить внешний IP**.
+
+     <warn>
+
+     
+     Нельзя привязать внешний IP-адрес к домену, совпадающему с CNAME-записью DNS-зоны. ВМ в этом случае будет создана, но A-запись не будет добавлена.
+     
+
+     </warn>
+     
+
+   - **Включить мониторинг**: включите, чтобы установить агент для отправки метрик в [сервис мониторинга](../../../../../monitoring-services/monitoring/concepts#monitoring-concepts).
+     
+   - **Включить логирование**: включите, чтобы установить агент для отправки записей в [сервис логирования](/ru/monitoring-services/logging/concepts#logging-concepts).
+     
+     
+1. Укажите нужные параметры в блоке **Резервное копирование**.
+
+   По умолчанию резервное копирование включено и для него указаны рекомендуемые настройки, но вы можете их изменить:
+
+    - **Название плана**: укажите произвольное название для плана резервного копирования.
+    - **Включить стратегию хранения полных бэкапов (GFS)**: включите, чтобы резервные копии автоматически удалялись по истечении срока хранения.
+
+        - **Хранить недельные полные бэкапы**: укажите сколько недель нужно хранить резервную копию.
+        - **Хранить месячные полные бэкапы**: укажите сколько месяцев нужно хранить резервную копию.
+        - **Хранить годовые полные бэкапы**: укажите сколько лет нужно хранить резервную копию.
+
+      <info>
+
+      
+      Если опция **Включить стратегию хранения полных бэкапов (GFS)** отключена, будут храниться только самые последние резервные копии, их количество указывается в поле **Макс. количество полных бэкапов**. При достижении указанного лимита, старые резервные копии будут удаляться автоматически.
+      
+
+      </info>
+
+    - **Включить инкрементальные бэкапы**: включите опцию, чтобы полная резервная копия создавалась раз в неделю. Во все остальные дни недели будут создаваться инкрементальные резервные копии.
+    - **Расписание резервного копирования**: выберите дни недели и время запуска резервного копирования. Время указывается во временной зоне GMT+03:00.
+      
+    - **Включить неудаляемые бэкапы**: включите опцию, чтобы защитить резервные копии от удаления с помощью [блокировки объектов](../../../../../storage/s3/concepts/objects-lock#s3-concepts-object-lock). Доступно два типа блокировки:
+      
+      - `Временная защита`: защищает копии от удаления и перезаписи на заданное количество дней. Имеет два режима:
+
+        - `Compliance`: строгая блокировка. Не может быть снята или изменена в течение указанного периода хранения.
+        - `Governance`: гибкая блокировка с возможностью снятия администратором проекта.
+
+      - `Бессрочная защита`: защищает копию от удаления, пока блокировка не будет снята.
+      
+
+1. Нажмите кнопку **Создать**.
+1. Дождитесь создания ВМ. Этот процесс может занять некоторое время. Когда создание будет завершено, откроется страница с характеристиками ВМ и инструкцией по подключению.
+
+</tabpanel>
+<tabpanel>
+
+
+
 1. Подготовьтесь к работе с OpenStack CLI:
 
-   1. {linkto(../../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable)[text=Активируйте]} доступ по API для текущего пользователя.
-   1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+   1. [Активируйте](../../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable) доступ по API для текущего пользователя.
+   1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 
-   {/ifdef}
+   
 
-   {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-   {/ifdef}
 1. Соберите данные:
 
    1. Получите список доступных типов ВМ и сохраните нужный идентификатор:
@@ -87,7 +201,7 @@
       - Для создания ВМ Linux и подключения к ней по SSH сохраните идентификатор группы `ssh` или `ssh+www`.
       - Для создания ВМ Windows и подключения к ней по RDP сохраните идентификатор группы `rdp` или `rdp+www`.
 
-      Подробнее про настройку правил сетевого доступа в разделе {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups)[text=Группы безопасности]}.
+      Подробнее про настройку правил сетевого доступа в разделе [Группы безопасности](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups).
 
    1. Получите список доступных сетей и сохраните нужный идентификатор:
 
@@ -96,7 +210,7 @@
       ```
 
       - Если выбрана сеть `ext-net`, то виртуальной машине будет автоматически назначен внешний IP-адрес.
-      - Если выбрана приватная сеть, то виртуальной машине после создания можно {linkto(../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip)[text=назначить Floating IP-адрес]}.
+      - Если выбрана приватная сеть, то виртуальной машине после создания можно [назначить Floating IP-адрес](../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip).
 
    1. Получите список доступных ключевых пар и сохраните имя нужной ключевой пары:
 
@@ -128,9 +242,8 @@
    
    - `<ОБЪЕМ_ДИСКА>` — размер диска в ГБ.
 
-     {ifdef(public)}
-     Максимальный размер ограничен. Подробнее — в разделе {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-images-volumes-size)[text=Квоты и лимиты]}.
-     {/ifdef}
+     Максимальный размер ограничен. Подробнее — в разделе [Квоты и лимиты](../../../../../tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-images-volumes-size).
+     
    
    - `<ID_ОБРАЗА>` — идентификатор образа, полученный ранее.
 
@@ -146,9 +259,13 @@
                            --availability-zone <ЗОНА_ДОСТУПНОСТИ>
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Если в опции `--network` указана внешняя сеть (`ext-net`), добавьте опцию `--use-config-drive` в команду создания ВМ.
-   {/note}
+   
+
+   </warn>
 
    После создания виртуальной машины отобразится информация о ней. Найдите поле `adminPass` и сохраните его значение. Оно понадобится для входа на сервер через консоль VNC.
 
@@ -160,13 +277,15 @@
 
    Созданная машина должна появиться в списке доступных ВМ и иметь статус `ACTIVE`.
 
-{note:info}
+<info>
+
+
 Некоторые особенности создания ВМ через CLI:
 
 - Если не указать зону доступности, будет выбрана случайная.
 - Если не указать диск, будет создан «эфемерный диск» (с ограничениями).
-{/note}
 
-{/tab}
+</info>
 
-{/tabs}
+</tabpanel>
+</tabs>

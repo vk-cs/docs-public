@@ -1,64 +1,130 @@
-# {heading(Project management)[id=tools-account-project-manage]}
+# Project management {params[number=1;position=prefix;anchor=tools-account-project-manage]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Selecting a project)[id=tools-account-project-select]}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Selecting a project {params[number=1.1;position=prefix;anchor=tools-account-project-select]}
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. In the page header, click the [project](../../../concepts/projects) name.
 
    A list of projects where you are a member will open.
 
-1. Select a project. If there are more than five projects in {var(cloud)}, use:
+1. Select a project. If there are more than five projects in VK Cloud, use:
 
    * search by project ID or name;
    * filter by user roles.
 
-## {heading(Getting project ID)[id=project-pid-view]}
+## Getting project ID {params[number=1.2;position=prefix;anchor=project-pid-view]}
 
-{include(/en/_includes/_project_pid_common.md)}
+
+Each project has a unique identifier (PID) of the form `mcsNNNNNNNNNN`, for example, **mcs0123456789**. It is assigned automatically and is used when contacting technical support.
+
 
 To get the PID:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Management Console</tab>
+<tab>VK Cloud Account</tab>
+</tablist>
+<tabpanel>
 
-{tab(VK Cloud Management Console)}
 
-{include(/en/_includes/_project_pid_tab_lk.md)}
 
-{/tab}
 
-{tab(VK Cloud Account)}
+1. [Go to](https://msk.cloud.vk.com/app/en) VK Cloud Management Console.
+1. In the header of your management console, click on the name of the project.
 
-{include(/en/_includes/_project_pid_tab_account.md)}
+    A list of projects in which you are a member will open.
 
-{/tab}
+1. To copy the PID of the required project, hover over the project name and click on the icon ![Copy](assets/copy-icon.svg "inline") which will appear on the right.
 
-{/tabs}
+</tabpanel>
+<tabpanel>
 
-## {heading(Changing project name)[id=project-name-edit]}
+
+
+
+1. [Go to](https://cloud.vk.com/account) VK Cloud Account.
+1. Copy the PID of the required project.
+
+</tabpanel>
+</tabs>
+
+## Changing project name {params[number=1.3;position=prefix;anchor=project-name-edit]}
 
 The project name can be changed at any stage of the project life.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Management Console</tab>
+<tab>VK Cloud Account</tab>
+</tablist>
+<tabpanel>
 
-{tab(VK Cloud Management Console)}
 
-{include(/en/_includes/_project_rename_tab_lk.md)}
 
-{/tab}
 
-{tab(VK Cloud Account)}
+1. [Go to](https://msk.cloud.vk.com/app/en) VK Cloud Management Console.
+1. In the header of your management console, click on the name of the project.
 
-{include(/en/_includes/_project_rename_tab_account.md)}
+    A list of projects in which you are a member will open.
 
-{/tab}
+1. Click ![](/ru/assets/more-icon.svg "inline") for the required project and select **Change name**.
 
-{/tabs}
+1. Enter a new name.
 
-{include(/en/_includes/_project_rename_common.md)}
+    Name requirements:
 
-## {heading(Changing project owner)[id=project-owner-edit]}
+   - length from 4 to 63 characters;
+   - only lowercase Latin letters, numbers and special characters are allowed:
+      - `_`, `-` – except for the last character;
+      - `.`, `+`, `@`, `#` — except for the first and last characters.
+
+1. Click the **Save** button.
+
+</tabpanel>
+<tabpanel>
+
+
+
+
+1. [Go to](https://cloud.vk.com/account) VK Cloud Account.
+1. Click ![](/ru/assets/more-icon.svg "inline") for the required project and select **Rename**.
+1. Enter a new name.
+
+    Name requirements:
+
+   - length from 4 to 63 characters;
+   - only lowercase Latin letters, numbers and special characters are allowed:
+      - `_`, `-` – except for the last character;
+      - `.`, `+`, `@`, `#` — except for the first and last characters.
+
+1. Click the **Save** button.
+
+</tabpanel>
+</tabs>
+
+
+For projects created automatically — for example, when registering an account — the project name by default matches its identifier.
+
+<info>
+
+
+
+Only users with the [role](/en/access/iam/concepts/rolesandpermissions) of the project owner or superadministrator can change the project name.
+
+</info>
+
+
+## Changing project owner {params[number=1.4;position=prefix;anchor=project-owner-edit]}
 
 A project can have only one owner. After appointing another user as the owner, you will switch with him [roles](/en/access/iam/concepts/rolesandpermissions).
 
@@ -66,19 +132,25 @@ Before changing the owner, make sure the new owner is [added to the list of proj
 
 If necessary, [untie the payment card](/en/contacts) from the project by contacting [technical support](/en/contacts).
 
-{note:info}
+<info>
+
+
 
 A change of ownership is possible in any state of the project balance.
 
-{/note}
+</info>
 
 To change the project owner:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Management Console</tab>
+</tablist>
+<tabpanel>
 
-{tab(VK Cloud Management Console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 
 1. Contact [technical support](/en/contacts) on behalf of the current project owner and provide:
 
@@ -87,13 +159,12 @@ To change the project owner:
 
 1. Make sure that the project ownership has changed. For that, [open](/en/access/iam/instructions/access-manage#iam-access-manage-view-user) the list of project members and verify that the **Project Owner** role is assigned to the new owner. If the new owner has the role of superadministrator, project administrator, or user administrator (IAM), they can check their and your roles in the same way.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 The new owner may need to [link a payment card](/en/intro/billing/instructions/add-card#link_card), if the project does not have a linked card, and [confirm the phone number](/en/intro/start/account-registration).
 
-## {heading(Project conservation)[id=project-freeze]}
+## Project conservation {params[number=1.5;position=prefix;anchor=project-freeze]}
 
 If you want to suspend work on a project, mothball the project to stop debiting funds. If the project goes into negative territory, it will be [frozen](../../../concepts/projects#projects-auto-freeze) with subsequent deletion of objects and data.
 
@@ -132,11 +203,37 @@ By contacting [technical support](mailto:support@mcs.mail.ru), it is possible to
 - floating IP addresses;
 - addresses of the [external networks](/en/networks/vnet/concepts/net-types#external_net).
 
-## {heading(Viewing project service prices)[id=project-prices-view]}
+## Viewing project service prices {params[number=1.6;position=prefix;anchor=project-prices-view]}
 
-{include(/en/_includes/_project_prices.md)}
 
-## {heading(Viewing project SDN)[id=project-sdn-view]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+
+
+1. Open the project settings in one of the following ways:
+
+    - In the header of the management console, click the project name. Click ![more-icon](/en/assets/more-icon.svg "inline") for the desired project and select **Project settings**.
+    - In the header of the management console, click the username and select **Project settings**.
+
+
+1. Go to the **Prices** tab.
+
+   The tab provides prices for all services of the project. Services are charged in accordance with the [price list](https://cloud.vk.ru/pricelist) or the current terms of the contract.
+
+1. (Optional) Use the search bar to find the price for the service you need.
+
+</tabpanel>
+</tabs>
+
+
+## Viewing project SDN {params[number=1.7;position=prefix;anchor=project-sdn-view]}
 
 1. [Go to](https://cloud.vk.com/app/en) your personal VK Cloud account.
 1. Open the project settings with one of the following ways:
@@ -149,7 +246,7 @@ By contacting [technical support](mailto:support@mcs.mail.ru), it is possible to
 
 There are the default and additional [SDN](/en/networks/vnet/concepts/architecture#sdns_used) of the project, if it is connected. To change the SDN type, contact [technical support](mailto:support@mcs.mail.ru).
 
-## {heading(Deleting a project)[id=project-delete]}
+## Deleting a project {params[number=1.8;position=prefix;anchor=project-delete]}
 
 Deleting a project is also possible with a negative balance.
 
@@ -162,8 +259,10 @@ To delete a project:
 
     You will be contacted to confirm the deletion.
 
-{note:err}
+<err>
+
+
 
 After confirmation, the project and its data are permanently deleted.
 
-{/note}
+</err>

@@ -1,33 +1,49 @@
-# {heading(Құпиясөзді басқару)[id=sm-manage-secret]}
+# Құпиясөзді басқару {params[number=1;position=prefix;anchor=sm-manage-secret]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:info}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<info>
+
+
 
 Сервиске қол жеткізу үшін [техникалық қолдауға](/kz/contacts) хабарласыңыз.
 
-{/note}
+</info>
 
-## {heading(Құпиясөздер тізімін қарау)[id=sm-manage-list]}
+## Құпиясөздер тізімін қарау {params[number=1.1;position=prefix;anchor=sm-manage-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік сервистері** → **Құпиясөздер менеджері** бөліміне өтіңіз. Жобада жасалған барлық құпиясөздердің тізімі бар бет ашылады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Құпиясөз жасау {params[number=1.2;position=prefix;anchor=sm-manage-create]}
 
-## {heading(Құпиясөз жасау)[id=sm-manage-create]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік сервистері** → **Құпиясөздер менеджері** бөліміне өтіңіз.
 1. **Жасау** түймесін басыңыз.
 1. **Атауы** өрісін толтырыңыз.
@@ -59,33 +75,39 @@
 1. Қажет болса, **Жоюдан қорғау** опциясын өшіріңіз. Әдепкі бойынша ол қосулы.
 1. **Жасау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Құпиясөз туралы ақпаратты қарау {params[number=1.3;position=prefix;anchor=sm-manage-view]}
 
-## {heading(Құпиясөз туралы ақпаратты қарау)[id=sm-manage-view]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік сервистері** → **Құпиясөздер менеджері** бөліміне өтіңіз.
 1. Құпиясөздер тізімінде қажетті құпиясөздің атауын басыңыз. **Жалпы ақпарат** қойындысында құпиясөз карточкасы ашылады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Құпиясөз параметрлерін өңдеу {params[number=1.4;position=prefix;anchor=sm-manage-edit]}
 
-## {heading(Құпиясөз параметрлерін өңдеу)[id=sm-manage-edit]}
+Тек құпиясөз параметрлерін ғана өңдеуге болады. Құпиясөздің мазмұнын жаңарту үшін [жаңа нұсқа](../versions#sm-versions-create) жасаңыз.
 
-Тек құпиясөз параметрлерін ғана өңдеуге болады. Құпиясөздің мазмұнын жаңарту үшін {linkto(../versions#sm-versions-create)[text=жаңа нұсқа]} жасаңыз.
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік сервистері** → **Құпиясөздер менеджері** бөліміне өтіңіз.
 1. Өңдеу терезесін тәсілдердің бірімен ашыңыз.
 
@@ -102,21 +124,27 @@
 1. Қажетті өзгерістерді енгізіңіз.
 1. **Сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Құпиясөзді жою {params[number=1.5;position=prefix;anchor=sm-manage-delete]}
 
-## {heading(Құпиясөзді жою)[id=sm-manage-delete]}
+<warn>
 
-{note:warn}
-Құпиясөзді жоймас бұрын жоюдан қорғауды {linkto(#sm-manage-edit)[text=алып тастаңыз]}.
-{/note}
 
-{tabs}
+Құпиясөзді жоймас бұрын жоюдан қорғауды [алып тастаңыз](#sm-manage-edit).
 
-{tab(Жеке кабинет)}
+</warn>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік сервистері** → **Құпиясөздер менеджері** бөліміне өтіңіз.
 1. Құпиясөзді тәсілдердің бірімен жойыңыз.
 
@@ -131,6 +159,5 @@
         1. Құпиясөз бетінде ![ ](../../../assets/more-icon.svg "inline") белгішесін басыңыз.
         1. **Жою** тармағын таңдаңыз және әрекетті растаңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

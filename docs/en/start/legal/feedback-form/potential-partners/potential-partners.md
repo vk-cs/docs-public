@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This agreement, available on the Internet at: [https://cloud.vk.ru/docs/ru/start/legal/feedback-form/potential-partners](/en/start/legal/feedback-form/potential-partners) (hereinafter — the "Website"), (hereinafter — the "Agreement"), is concluded between Digital Cloud LLC (PSRN 1197746546568, Russia, 125167, Moscow, vn.tn.g. Khoroshyovsky municipal district, Leningradsky Prospekt, bldg. 39, bldg./str. 80, prem. 1/9) (hereinafter — the Company) and a potential partner (hereinafter — the Applicant) who has expressed interest in potentially concluding a contract with the Company.
 

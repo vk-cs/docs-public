@@ -1,33 +1,49 @@
-# {heading(Secret management)[id=sm-manage-secret]}
+# Secret management {params[number=1;position=prefix;anchor=sm-manage-secret]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:info}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<info>
+
+
 
 To gain access to the service, contact [technical support](/en/contacts).
 
-{/note}
+</info>
 
-## {heading(Viewing the list of secrets)[id=sm-manage-list]}
+## Viewing the list of secrets {params[number=1.1;position=prefix;anchor=sm-manage-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Security services** → **Secret Manager** section. A page will open with the list of all secrets created in the project.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating a secret {params[number=1.2;position=prefix;anchor=sm-manage-create]}
 
-## {heading(Creating a secret)[id=sm-manage-create]}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Security services** → **Secret Manager** section.
 1. Click **Create**.
 1. Fill in the **Name** field.
@@ -59,33 +75,39 @@ To gain access to the service, contact [technical support](/en/contacts).
 1. If necessary, disable the **Deletion protection** option. It is enabled by default.
 1. Click **Create**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Viewing secret information {params[number=1.3;position=prefix;anchor=sm-manage-view]}
 
-## {heading(Viewing secret information)[id=sm-manage-view]}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Security services** → **Secret Manager** section.
 1. In the list of secrets, click the name of the desired secret. The secret card will open on the **General information** tab.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing secret parameters {params[number=1.4;position=prefix;anchor=sm-manage-edit]}
 
-## {heading(Editing secret parameters)[id=sm-manage-edit]}
+Only the secret parameters can be edited. To update the secret content, [create](../versions#sm-versions-create) a new version.
 
-Only the secret parameters can be edited. To update the secret content, {linkto(../versions#sm-versions-create)[text=create]} a new version.
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Security services** → **Secret Manager** section.
 1. Open the editing window in one of the following ways.
 
@@ -102,21 +124,27 @@ Only the secret parameters can be edited. To update the secret content, {linkto(
 1. Make the necessary changes.
 1. Click **Save**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a secret {params[number=1.5;position=prefix;anchor=sm-manage-delete]}
 
-## {heading(Deleting a secret)[id=sm-manage-delete]}
+<warn>
 
-{note:warn}
-Before deleting a secret, {linkto(#sm-manage-edit)[text=remove]} the deletion protection.
-{/note}
 
-{tabs}
+Before deleting a secret, [remove](#sm-manage-edit) the deletion protection.
 
-{tab(Personal account)}
+</warn>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Security services** → **Secret Manager** section.
 1. Delete the secret in one of the following ways.
 
@@ -131,6 +159,5 @@ Before deleting a secret, {linkto(#sm-manage-edit)[text=remove]} the deletion pr
         1. On the secret page, click ![ ](../../../../assets/more-icon.svg "inline").
         1. Select **Delete** and confirm the action.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

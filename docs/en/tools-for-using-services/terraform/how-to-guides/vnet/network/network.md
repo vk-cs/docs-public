@@ -22,7 +22,7 @@ When creating the net the following is used:
   - [vkcs_networking_router](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_router.md)
   - [vkcs_networking_port](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_port.md)
 
-## {heading(Preperation steps)[id=terraform-network-prepare]}
+## Preperation steps {params[anchor=terraform-network-prepare]}
 
 1. Review the available resources and [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits) for the [region](/en/tools-for-using-services/account/concepts/regions) where you want to create the network. Different regions may have different quotas configured.
 
@@ -30,13 +30,19 @@ When creating the net the following is used:
 
 1. [Install Terraform and configure the environment](/en/tools-for-using-services/terraform/quick-start) if it is not already done.
 
-## {heading(1. Create a net manifest file)[id=terraform-network-net-file]}
+## 1. Create a net manifest file {params[anchor=terraform-network-net-file]}
 
 Create a Terraform configuration file named `network.tf`. The content depends on the net type you need.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Private net</tab>
+<tab>Net with Internet access</tab>
+<tab>Net with port allocated to floating IP</tab>
+</tablist>
+<tabpanel>
 
-{tab(Private net)}
+
 
 In the file, the following configuration is described:
 
@@ -45,11 +51,45 @@ In the file, the following configuration is described:
   1. Create the `example-tf-router` router in the `Sprut` SDN, without [external network](/en/networks/vnet/concepts/net-types#external_net) connection.
   1. Connect the `example-tf-subnet` subnet and the `example-tf-router` router.
 
-{include(/en/_includes/_create_network_tf.md)[tags=net,router,shift=2]}
 
-{/tab}
+<err>
 
-{tab(Net with Internet access)}
+
+
+Create resources in the same SDN, otherwise they will not be created.
+
+</err>
+
+```hcl
+
+# Create a network
+resource "vkcs_networking_network" "example" {
+   name       = "example-tf-net"
+   sdn        = "sprut"
+}
+# Create a subnet
+resource "vkcs_networking_subnet" "example" {
+   name       = "example-tf-subnet"
+   network_id = vkcs_networking_network.example.id
+   cidr       = "192.168.199.0/24"
+}
+# Create a router
+resource "vkcs_networking_router" "example" {
+   name       = "example-tf-router"
+   sdn        = "sprut"
+}
+# Connect the network to the router
+resource "vkcs_networking_router_interface" "example" {
+   router_id  = vkcs_networking_router.example.id
+   subnet_id  = vkcs_networking_subnet.example.id
+}
+
+```
+
+</tabpanel>
+<tabpanel>
+
+
 
 In the file, the following configuration is described:
 
@@ -58,11 +98,51 @@ In the file, the following configuration is described:
   1. Create the `example-tf-router` router in the `Sprut` SDN, with [external network](/en/networks/vnet/concepts/net-types#external_net) connection.
   1. Connect the `example-tf-subnet` subnet and the `example-tf-router` router.
 
-{include(/en/_includes/_create_network_tf.md)[tags=extnet,net,extrouter,shift=2]}
 
-{/tab}
+<err>
 
-{tab(Net with port allocated to floating IP)}
+
+
+Create resources in the same SDN, otherwise they will not be created.
+
+</err>
+
+```hcl
+
+# Get external network with Internet access
+data "vkcs_networking_network" "extnet" {
+   sdn        = "sprut"
+   external   = true
+}
+# Create a network
+resource "vkcs_networking_network" "example" {
+   name       = "example-tf-net"
+   sdn        = "sprut"
+}
+# Create a subnet
+resource "vkcs_networking_subnet" "example" {
+   name       = "example-tf-subnet"
+   network_id = vkcs_networking_network.example.id
+   cidr       = "192.168.199.0/24"
+}
+# Create a router
+resource "vkcs_networking_router" "example" {
+   name       = "example-tf-router"
+   sdn        = "sprut"
+   external_network_id = data.vkcs_networking_network.extnet.id
+}
+# Connect the network to the router
+resource "vkcs_networking_router_interface" "example" {
+   router_id  = vkcs_networking_router.example.id
+   subnet_id  = vkcs_networking_subnet.example.id
+}
+
+```
+
+</tabpanel>
+<tabpanel>
+
+
 
 In the file, the following configuration is described:
 
@@ -73,11 +153,71 @@ In the file, the following configuration is described:
   1. Create the port with the `192.168.199.23` IP address.
   1. Allocate the port and the floating IP.
 
-  {include(/en/_includes/_create_network_tf.md)[tags=extnet,net,extrouter,port]}
+  
+  <err>
 
-{/tab}
+  
+  
+  Create resources in the same SDN, otherwise they will not be created.
+  
+  
 
-{/tabs}
+  </err>
+  
+  ```hcl
+  
+  # Get external network with Internet access
+  data "vkcs_networking_network" "extnet" {
+     sdn        = "sprut"
+     external   = true
+  }
+  
+  # Create a network
+  resource "vkcs_networking_network" "example" {
+     name       = "example-tf-net"
+     sdn        = "sprut"
+  }
+  # Create a subnet
+  resource "vkcs_networking_subnet" "example" {
+     name       = "example-tf-subnet"
+     network_id = vkcs_networking_network.example.id
+     cidr       = "192.168.199.0/24"
+  }
+  
+  # Create a router
+  resource "vkcs_networking_router" "example" {
+     name       = "example-tf-router"
+     sdn        = "sprut"
+     external_network_id = data.vkcs_networking_network.extnet.id
+  }
+  # Connect the network to the router
+  resource "vkcs_networking_router_interface" "example" {
+     router_id  = vkcs_networking_router.example.id
+     subnet_id  = vkcs_networking_subnet.example.id
+  }
+  
+  # Create a port
+  resource "vkcs_networking_port" "example" {
+     name = "example_port"
+     admin_state_up = "true"
+     network_id = vkcs_networking_network.example.id
+     fixed_ip {
+        subnet_id =  vkcs_networking_subnet.example.id
+        ip_address = "192.168.199.23"
+        }
+  }
+  # Allocate a floating IP with a port
+  resource "vkcs_networking_floatingip" "associated_fip" {
+    pool    = "internet"
+    port_id = vkcs_networking_port.example.id
+  }
+  
+  
+  ```
+  
+
+</tabpanel>
+</tabs>
 
 Here:
 
@@ -87,12 +227,15 @@ Here:
 
 - `external_network_id` — the ID of an external network for the Internet access. You can specify ID in the manifest or get it from the data source.
 
-  {cut(Examples)}
+  <details>
+  <summary>Examples</summary>
+
 
   - `external_network_id = data.vkcs_networking_network.extnet.id`: the ID is taken from the `vkcs_networking_network` data source.
   - `external_network_id = "bb76507d-dddd-dddd-dddd-2bca1a4c4cfc"`: the ID is taken from the [network list](/en/networks/vnet/instructions/net#vnet-net-view) in the VK Cloud account or via the Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
 - `fixed_ip` — the fixed IP address for the port. Specify the arguments:
 
@@ -101,49 +244,61 @@ Here:
 
 - `network_id` — the ID of the network. In the examples the subnet is hosted on the new network. You can host the subnet on the existed network, and specify the ID in the manifest or or get it from the data source.
 
-  {cut(Examples)}
+  <details>
+  <summary>Examples</summary>
+
 
   - `network_id = vkcs_networking_network.example.id`: the subnet will be hosted on a new network, which will be created by the `vkcs_networking_network` resource.
   - `network_id = data.vkcs_networking_network.example.id`: the subnet will be hosted on the existed network, the ID is taken from the `vkcs_networking_network` data source.
   - `network_id = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: the subnet will be hosted on the existed network. The ID is taken from the [network list](/en/networks/vnet/instructions/net#vnet-net-view) in the VK Cloud account or via the Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
 - `pool` — the pool of floating IP adresses : `internet` for [SDN](/en/networks/vnet/concepts/architecture#sdns_used) Sprut, `ext-net` for SDN Neutron.
 
 - `port_id` — the ID of the port, that will be allocated with a floating IP address. You can specify ID in the manifest or get it from the data source or resource.
 
-  {cut(Examples)}
+  <details>
+  <summary>Examples</summary>
+
 
   - `port_id = vkcs_networking_port.example.id`: the port ID will be taken after creating the `vkcs_networking_port` resource.
   - `port_id = data.vkcs_networking_port.example.id`: the port ID is taken from the `vkcs_networking_port` data source.
   - `port_id = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: the port ID is taken from the [list of ports](/en/networks/vnet/instructions/ports#vnet-ports-view) in the VK Cloud account or via the Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
 - `router_id` — the ID of the router, connected to the subnet. In the example the subnet is connected with a new router. You can connect the subnet with an existing router, and specify the ID in the manifest or or get it from the data source.
 
-  {cut(Examples)}
+  <details>
+  <summary>Examples</summary>
+
 
   - `router_id = vkcs_networking_subnet.example.id`: the subnet will be connected to the router that will be created with the `vkcs_networking_router` resource.
   - `router_id = data.vkcs_networking_subnet.example.id`: the subnet will be connected to the existing router. The router ID is taken from the `vkcs_networking_router` data source.
   - `router_id = "bb76507d-cccc-cccc-cccc-2bca1a4c4cfc"`: the subnet will be connected to the existing router. The router ID is taken from the [list of routers](/en/networks/vnet/instructions/router#vnet-router-view) in the VK Cloud account or via the Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
 - `sdn` — [SDN](/en/networks/vnet/concepts/architecture#sdns_used), where the resource will be created (nets, subnets, routers, etc.). Possible values: `neutron`, `sprut`. If SDN is not specified, the default SDN is used. You can find out SDNs available to your project in the [project settings](/en/tools-for-using-services/account/instructions/project-settings/manage#project-sdn-view).
 
 - `subnet_id` — the ID of the subnet. You can specify ID in the manifest or get it from the data source or resource.
 
-  {cut(Examples)}
+  <details>
+  <summary>Examples</summary>
+
 
   - `subnet_id = vkcs_networking_subnet.example.id`: the subnet ID will be taken after creating the `vkcs_networking_subnet` resource.
   - `subnet_id = data.vkcs_networking_subnet.example.id`: the subnet ID is taken from the `vkcs_networking_subnet` data source.
   - `subnet_id = "bb76507d-bbbb-bbbb-bbbb-2bca1a4c4cfc"`: the port ID is taken from the [network list](/en/networks/vnet/instructions/net#vnet-net-view) in the VK Cloud account or via the Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
-## {heading(2. Create the necessary resources using Terraform)[id=terraform-network-create]}
+## 2. Create the necessary resources using Terraform {params[anchor=terraform-network-create]}
 
 1. Put the Terraform configuration files in one directory:
 
@@ -167,14 +322,14 @@ Here:
 
 1. Wait for the operation to complete.
 
-## {heading(3. Check configuration application)[id=terraform-network-check]}
+## 3. Check configuration application {params[anchor=terraform-network-check]}
 
 Verify that the net and infrastructure were successfully created:
 
 1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Virtual networks** → **Networks**. Make sure the net is created and has all subnets, routers and ports added in the example.
 
-## {heading(Delete unused resources)[id=terraform-network-delete]}
+## Delete unused resources {params[anchor=terraform-network-delete]}
 
 If you no longer need the Terraform resources, delete them:
 

@@ -19,7 +19,7 @@ Installed add-ons do not get updated with cluster updates. If necessary, you can
 
 The update process is different for clusters of versions 1.16 and lower. You can only update them by transferring a backup of data to a new cluster of the required version, for example, using [Velero](https://velero.io/docs).
 
-## {heading(How master and worker nodes are updated)[id=update-process]}
+## How master and worker nodes are updated {params[anchor=update-process]}
 
 The cluster is updated as follows:
 
@@ -34,7 +34,7 @@ The cluster is updated as follows:
 
    This process is also performed using the rolling update principle. However, not one node is updated at a time, but the maximum number of nodes possible. This number is calculated based on the following [setting of the node group](/en/kubernetes/k8s/instructions/helpers/node-group-settings): **Percentage of unavailable nodes when updating the cluster version**. You can set the value of this setting both when [creating](/en/kubernetes/k8s/instructions/manage-node-group#add_group) the node group and before starting the cluster [update](/en/kubernetes/k8s/instructions/manage-node-group#configure_node_update). The calculations are rounded up to an integer.
 
-## {heading(How to calculate the percentage of unavailable nodes when updating clusters)[id=unavailable-nodes]}
+## How to calculate the percentage of unavailable nodes when updating clusters {params[anchor=unavailable-nodes]}
 
 During the update process, the nodes become unavailable, and Managed Containers automatically redistributes the load from them to the free nodes. During the update process, the auto-scaling functions do not work, so you need to have a sufficient number of spare master and worker nodes in your cluster, where the workload from the nodes undergoing updates can be redirected.
 

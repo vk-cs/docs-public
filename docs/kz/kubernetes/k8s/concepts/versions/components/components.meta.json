@@ -1,14 +1,8 @@
 {
-  "title": "Kubernetes компоненттерінің нұсқалары",
-  "shortDescription": "VK Cloud кластерлерінде компоненттер мен аддондардың қандай нұсқалары қолдау көрсетіледі",
-  "metaDescription": "Managed Containers сервисі: VK Cloud кластерлерінде компоненттер мен аддондардың қандай нұсқалары қолдау көрсетіледі",
-  "sectionTitle": "Kubernetes компоненттерінің нұсқалары",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "d4df1ae0-13f4-4fdd-8c42-0ffd83ac2564"
+    "title": "Kubernetes компоненттерінің нұсқалары",
+    "shortDescription": "VK Cloud кластерлерінде компоненттер мен аддондардың қандай нұсқалары қолдау көрсетіледі",
+    "metaDescription": "Managed Containers сервисі: VK Cloud кластерлерінде компоненттер мен аддондардың қандай нұсқалары қолдау көрсетіледі",
+    "sectionTitle": "Kubernetes компоненттерінің нұсқалары",
+    "icon": "",
+    "weight": 3
 }

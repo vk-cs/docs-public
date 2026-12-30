@@ -1,5 +1,18 @@
-# {heading(API арқылы қосу)[id=tools-rest-api]}
+# API арқылы қосу {params[number=1;position=prefix;anchor=tools-rest-api]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{include(../../../_includes/_prerequisites-api.md)[tags=api-intro]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+
+
+VK Cloud API-мен өзара әрекеттесу эндпоинттер арқылы орындалады. Кейбір жағдайларда аутентификация үшін токен қажет болады.
+
+
+
+

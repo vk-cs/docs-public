@@ -1,14 +1,8 @@
 {
-  "title": "Qdrant орнату",
-  "shortDescription": "Жоғары өлшемді векторлармен жұмыс істеу үшін Qdrant орнату",
-  "metaDescription": "Marketplace VK Cloud: жоғары өлшемді векторлармен жұмыс істеуге арналған Qdrant қызметін орнату қадамдары.",
-  "sectionTitle": "Qdrant орнату",
-  "icon": "",
-  "weight": 16,
-  "uuid": "29b1eacd-1629-4b14-8750-416818a76195",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Qdrant орнату",
+    "shortDescription": "Жоғары өлшемді векторлармен жұмыс істеу үшін Qdrant орнату",
+    "metaDescription": "Marketplace VK Cloud: жоғары өлшемді векторлармен жұмыс істеуге арналған Qdrant қызметін орнату қадамдары.",
+    "sectionTitle": "Qdrant орнату",
+    "icon": "",
+    "weight": 16
 }

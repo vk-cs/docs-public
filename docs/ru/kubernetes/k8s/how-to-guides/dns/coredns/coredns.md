@@ -1,18 +1,21 @@
-# {heading(Добавление статических DNS-записей)[id=k8s-coredns]}
+# Добавление статических DNS-записей {params[number=1;position=prefix;anchor=k8s-coredns]}
 
 Чтобы доменное имя постоянно разрешалось в заданный IP-адрес, необходимо добавить статическую DNS-запись в DNS-сервис кластера.
 
 В статье показан пример, как добавить домен и IP-адрес в DNS-сервис кластера, используя ресурс [СoreDNS](https://coredns.io/manual/toc/). 
 
-## {heading(Подготовительные шаги)[id=k8s-coredns-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=k8s-coredns-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=magnum]}
+
+
+1. [Создайте](/ru/kubernetes/k8s/instructions/create-cluster/create-webui#k8s-create-webui) кластер Kubernetes актуальной версии, если это еще не сделано.
+
 
    Параметры кластера выберите на свое усмотрение.
 
-1. {linkto(../../../connect/kubectl#k8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
+1. [Убедитесь](../../../connect/kubectl#k8s-kubectl), что вы можете подключиться к кластеру с помощью `kubectl`.
 
-## {heading(1. Добавьте адрес хоста в ConfigMap ресурса CoreDNS)[id=k8s-coredns-add-address]}
+## 1. Добавьте адрес хоста в ConfigMap ресурса CoreDNS {params[number=1.2;position=prefix;anchor=k8s-coredns-add-address]}
 
 1. Выполните команду:
 
@@ -54,7 +57,7 @@
 
    CoreDNS перезагрузит конфигурацию автоматически в течение 1-2 минут. Дождитесь применения изменений.
 
-## {heading(2. Проверьте применение конфигурации)[id=k8s-coredns-config-check]}
+## 2. Проверьте применение конфигурации {params[number=1.3;position=prefix;anchor=k8s-coredns-config-check]}
 
 1. Создайте временный под:
 
@@ -88,8 +91,10 @@
       kubectl run -it --rm dns-test --image=busybox:1.28 --restart=Never -- nslookup myhost.com
       ```
 
-{ifdef(public)}
-## {heading(Удалите неиспользуемые ресурсы)[id=k8s-coredns-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.4;position=prefix;anchor=k8s-coredns-delete]}
 
-{include(/ru/_includes/_delete-test-cluster.md)}
-{/ifdef}
+
+Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если вы создали кластер в тестовых целях и он вам больше не нужен:
+
+- [остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) его, чтобы воспользоваться им позже;
+- [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

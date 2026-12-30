@@ -1,14 +1,8 @@
 {
-  "title": "События компонента Karboii",
-  "shortDescription": "События, которые сервис резервного копирования передает в Cloud Audit",
-  "metaDescription": "Узнайте, какие события компонента резервного копирования Karboii фиксируются в Cloud Audit: изменения состояния ресурсов и запросы к API.",
-  "sectionTitle": "События компонента Karboii",
-  "icon": "",
-  "weight": 7,
-  "uuid": "ba50f952-4ef5-402f-8fe8-2fe409b7588e",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "События компонента Karboii",
+    "shortDescription": "События, которые сервис резервного копирования передает в Cloud Audit",
+    "metaDescription": "Узнайте, какие события компонента резервного копирования Karboii фиксируются в Cloud Audit: изменения состояния ресурсов и запросы к API.",
+    "sectionTitle": "События компонента Karboii",
+    "icon": "",
+    "weight": 7
 }

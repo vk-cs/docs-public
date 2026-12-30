@@ -1,4 +1,4 @@
-# {heading(Ошибка 403 при удалении образа)[id=iaas-error-image-deleting]}
+# Ошибка 403 при удалении образа {params[number=1;position=prefix;anchor=iaas-error-image-deleting]}
 
 При попытке удалить образ возникает ошибка `403 Forbidden`.
 
@@ -7,7 +7,7 @@
 - Образ используется. От него зависят диски или виртуальные машины, созданные из этого образа.
 - Образ является общим (`shared`) и принадлежит другому проекту. Удалить его может только проект-владелец.
 
-### {heading(Решение)[id=iaas-error-image-deleting-solution]}
+### Решение {params[anchor=iaas-error-image-deleting-solution]}
 
 1. Убедитесь, что вы удаляете образ в том проекте, где он был создан. 
 

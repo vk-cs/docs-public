@@ -1,25 +1,40 @@
-# {heading(Инфрақұрылымды сипаттау)[id=tf_manifest_image]}
+# Инфрақұрылымды сипаттау {params[number=1;position=prefix;anchor=tf_manifest_image]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Қызметтің жүктеу бейнесінен ВМ жасау үшін:
 
 1. ВМ виртуалды желісінің деректерін алыңыз. `vkcs_networking_subnet` деректер көзін пайдаланыңыз.
 
-   {caption(Виртуалды желі деректерін алу мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Виртуалды желі деректерін алу мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    data "vkcs_networking_subnet" subnet {
      # Поджеліудің идентификаторы
      id = var.ds-subnet
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Қажет болса, қауіпсіздік тобын жасаңыз. Келесі ресурстарды пайдаланыңыз:
 
    * `vkcs_networking_secgroup` — қатынау ережелері қосылатын қауіпсіздік тобы.
    * `vkcs_networking_secgroup_rule` — қауіпсіздік тобына арналған қатынау ережелері.
 
-      {caption(Қауіпсіздік тобын жасау мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Қауіпсіздік тобын жасау мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```hcl
       resource "vkcs_networking_secgroup" "secgroup" {
         name = "security_group"
@@ -41,9 +56,11 @@
         description = "secgroup_rule"
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-   SDN туралы толығырақ — {linkto(#tf_manifest_image_sdn)[text=%text]} бөлімінде.
+   SDN туралы толығырақ — [Terraform ресурстарында SDN түрін пайдалану](#tf_manifest_image_sdn) бөлімінде.
 1. Root-дискті жасаңыз. `vkcs_blockstorage_volume` ресурсын пайдаланыңыз.
 
    Қызмет бейнесінің идентификаторы ретінде бұрыннан жасалған бейненің идентификаторын көрсетіңіз (толығырақ — [Қызмет бейнесін жасау](../../ib_image_create) бөлімінде), ол бұлттық платформаның ЛК-да көрсетіледі.
@@ -56,7 +73,10 @@
 
    Мұнда `<SERVICE_NAME>` — қызметтің атауы.
 
-   {caption(Root-дискті жасау мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Root-дискті жасау мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "vkcs_blockstorage_volume" "boot" {
      name              = "root"
@@ -69,16 +89,25 @@
      availability_zone = "ME1"
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Қызмет деректерін сақтауға арналған бөлек том жасаңыз. `vkcs_blockstorage_volume` ресурсын пайдаланыңыз. Онда дисктің метадеректерін root-дисктегідей көрсетіңіз.
 
-   {note:info}
+   <info>
+
+   
 
    Деректерді жоғалтпау үшін қызметті қайта орнатқанда сақтауға арналған бөлек том жасаңыз.
 
-   {/note}
+   
 
-   {caption(Диск томын бөлек жасау мысалы)[align=left;position=above]}
+   </info>
+
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Диск томын бөлек жасау мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "vkcs_blockstorage_volume" "data" {
      name = "volume"
@@ -92,20 +121,30 @@
      volume_type = "ceph-ssd"
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. ВМ кілт жұбын жасаңыз. `ivkcs_ssh_keypair` ресурсын пайдаланыңыз.
 
-   {caption(Кілт жұбын жасау мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Кілт жұбын жасау мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "ivkcs_ssh_keypair" "keypair" {}
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Қызметтің жүктеу бейнесінен ВМ жасаңыз және агентті орнатыңыз. Келесі ресурстарды пайдаланыңыз:
 
    * `vkcs_compute_instance`. ВМ метадеректерін root-дисктегідей көрсетіңіз. Бұл бұлттық платформаның ЛК-дағы **Виртуалды машиналар** бетінде қызмет инстансының ВМ дүкеннің ВМ-ға арналған бөлек блокта көрсетілуіне мүмкіндік береді.
    * `ivkcs_user_data`.
 
-      {caption(Қызметтің жүктеу бейнесінен ВМ жасау мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Қызметтің жүктеу бейнесінен ВМ жасау мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```hcl
       # Қызметті орналастыру идентификаторы
       variable "instance_uuid" {
@@ -161,17 +200,26 @@
         }
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-      {note:info}
+      <info>
 
-      Қызметті жариялағанға дейін қызмет бейнесінің ID-ы жариялы (публикалық) ID-ға ауыстырылады (толығырақ — {linkto(../../ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image)[text=%text]} бөлімінде).
+      
 
-      {/note}
+      Қызметті жариялағанға дейін қызмет бейнесінің ID-ы жариялы (публикалық) ID-ға ауыстырылады (толығырақ — [Сервистің бейнесін жариялау](../../ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image) бөлімінде).
+
+      
+
+      </info>
 
 1. Бөлек деректер томын ВМ-ге қосыңыз. `vkcs_compute_volume_attach` ресурсын пайдаланыңыз.
 
-   {caption(Диск томын ВМ-ге қосу мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Диск томын ВМ-ге қосу мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "vkcs_compute_volume_attach" "attached" {
      # Жасалған ВМ-ның идентификаторы
@@ -185,16 +233,20 @@
      ]
    }
    ```
-   {/caption}
-1. ВМ деректерін (мысалы, жабық SSH-кілтті) шығыс параметрлерде беріңіз (толығырақ — {linkto(../tf_manifest_output/#tf_manifest_output)[text=%text]} бөлімінде).
+   
+   </div>
+   </div>
+1. ВМ деректерін (мысалы, жабық SSH-кілтті) шығыс параметрлерде беріңіз (толығырақ — [Шығыс параметрлерінің сипаттамасы](../tf_manifest_output/#tf_manifest_output) бөлімінде).
 
-{note:info}
+<info>
+
+
 
 ВМ баптаулары нақты қызметке байланысты әр түрлі болуы мүмкін.
 
-{/note}
+</info>
 
-## {heading(Terraform ресурстарында SDN түрін пайдалану)[id=tf_manifest_image_sdn]}
+## Terraform ресурстарында SDN түрін пайдалану {params[number=1.1;position=prefix;anchor=tf_manifest_image_sdn]}
 
 SDN түрі `vkcs_networking_subnet` ресурсындағы `sdn` параметрінде анықталады, ол келесі мәндердің бірін қабылдауы мүмкін:
 
@@ -205,7 +257,10 @@ SDN түрі `vkcs_networking_subnet` ресурсындағы `sdn` парам�
 
 Манифесттің басқа ресурстарында SDN түрін қоса, поджеліудің деректерін пайдалану үшін оларды VK CS провайдерінің `vkcs_networking_subnet` деректер көзі арқылы алыңыз.
 
-{caption(Поджеліу деректерін алу мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Поджеліу деректерін алу мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 data "vkcs_networking_subnet" "subnet" {
 
@@ -213,9 +268,14 @@ data "vkcs_networking_subnet" "subnet" {
   id = var.ds-subnet
 }
 ```
-{/caption}
 
-{caption(`vkcs_networking_secgroup` ресурсында SDN түрін пайдалану мысалы)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`vkcs_networking_secgroup` ресурсында SDN түрін пайдалану мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "vkcs_networking_secgroup" "secgroup" {
   name = "security_group"
@@ -223,40 +283,54 @@ resource "vkcs_networking_secgroup" "secgroup" {
   sdn = data.vkcs_networking_subnet.subnet.sdn
 }
 ```
-{/caption}
 
-{note:warn}
+</div>
+</div>
+
+<warn>
+
+
 
 Сыртқы IP-адрестер пулын алғанда желі атауын дұрыс көрсету үшін `vkcs_networking_subnet` деректер көзіндегі SDN түрін пайдаланыңыз.
 
-{/note}
+</warn>
 
 Сыртқы IP-адрестер пулын алу үшін VK CS провайдерінің `vkcs_networking_floatingip` ресурсын пайдаланыңыз. `pool` параметрінде сыртқы желінің атауын SDN түріне байланысты автоматты түрде анықталатындай етіп беріңіз:
 
 * Егер SDN OpenStack Neutron негізінде болса — `ext-net`.
 * Егер SDN Sprut негізінде болса — `internet`.
 
-{caption(`vkcs_networking_floatingip` ресурсында SDN түрін пайдалану мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`vkcs_networking_floatingip` ресурсында SDN түрін пайдалану мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "vkcs_networking_floatingip" "base_fip" {
   pool  = data.vkcs_networking_subnet.subnet.sdn == "neutron" ? "ext-net" : "internet"
 }
 ```
-{/caption}
 
-{note:err}
+</div>
+</div>
+
+<err>
+
+
 
 Егер `pool` параметрінде нақты мән көрсетілсе, бұл басқа SDN түрі бар жобаларда қызмет инстансын орналастыру кезінде қатеге әкеледі.
 
-{/note}
+</err>
 
-## {heading(Фиксирленген IP-адресті тағайындау)[id=tf_manifest_ip]}
+## Фиксирленген IP-адресті тағайындау {params[number=1.2;position=prefix;anchor=tf_manifest_ip]}
 
 Қызметті қайта орнатқанда ВМ-ның IP-адресі өзгермеуі үшін ВМ-ға фиксирленген IP-адресті тағайындаңыз:
 
 1. IP-адресті ВМ поджеліуінің портына бекітіңіз. `vkcs_networking_port` ресурсын пайдаланыңыз.
 
-   {caption(IP-адресті портқа байланыстыру мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">IP-адресті портқа байланыстыру мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "vkcs_networking_port" "port" {
      name               = "port name"
@@ -273,9 +347,11 @@ resource "vkcs_networking_floatingip" "base_fip" {
      }
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
-   SDN туралы толығырақ — {linkto(#tf_manifest_image_sdn)[text=%text]} бөлімінде.
+   SDN туралы толығырақ — [Terraform ресурстарында SDN түрін пайдалану](#tf_manifest_image_sdn) бөлімінде.
 1. `vkcs_compute_instance` ресурсында порттың идентификаторын көрсетіңіз:
 
     ```hcl
@@ -287,11 +363,14 @@ resource "vkcs_networking_floatingip" "base_fip" {
     }
     ```
 
-## {heading(Парольдерді генерациялау)[id=tf_manifest_password]}
+## Парольдерді генерациялау {params[number=1.3;position=prefix;anchor=tf_manifest_password]}
 
 Қызмет инстансына қатынау паролін генерациялау үшін `random_password` ресурсын пайдаланыңыз.
 
-{caption(`random_password` ресурсын пайдалану мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`random_password` ресурсын пайдалану мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "random_password" "user" {
 
@@ -302,6 +381,8 @@ special = false
 length  = 50
 }
 ```
-{/caption}
 
-Генерацияланған парольді пайдаланушыға беру үшін шығыс параметрді пайдаланыңыз (толығырақ — {linkto(../tf_manifest_output/#tf_manifest_output)[text=%text]} бөлімінде).
+</div>
+</div>
+
+Генерацияланған парольді пайдаланушыға беру үшін шығыс параметрді пайдаланыңыз (толығырақ — [Шығыс параметрлерінің сипаттамасы](../tf_manifest_output/#tf_manifest_output) бөлімінде).

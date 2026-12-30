@@ -1,14 +1,21 @@
-You can automatically install SSL certificates on the instances of your image-based applications when deploying them on the {var(cloud)} platform, as well as timely update the installed SSL certificates. This will allow your applications to use the secure HTTPS protocol for exchanging data with users.
+You can automatically install SSL certificates on the instances of your image-based applications when deploying them on the VK Cloud platform, as well as timely update the installed SSL certificates. This will allow your applications to use the secure HTTPS protocol for exchanging data with users.
 
 The example below shows how to integrate the [SSL certificate management system](/en/tools-for-using-services/vendor-account/concepts/ssl-cert-concept) into an image-based application.
 
-## {heading(Preparatory steps)[id=preparatory_steps]}
+## Preparatory steps {params[anchor=preparatory_steps]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Register a domain where the instances of the image-based application will reside, if this has not been done yet.
 
-## {heading(1. Prepare the VM image of the application instance)[id=adjust_vm_image]}
+## 1. Prepare the VM image of the application instance {params[anchor=adjust_vm_image]}
 
 When [preparing the image](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ib_image_create) of the VM where the image-based application is installed:
 
@@ -33,11 +40,13 @@ When [preparing the image](/en/tools-for-using-services/vendor-account/manage-ap
    1. If an owner user of the SSL certificate has been created, grant them access permission to the directory where the script is located and the permission to execute the script.
    1. Verify that the script runs correctly.
 
-## {heading(2. Prepare the application Terraform manifest)[id=adjust_manifest]}
+## 2. Prepare the application Terraform manifest {params[anchor=adjust_manifest]}
 
 Add the [ivkcs_cert resource](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_cert) to the [Terraform manifest](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/tf_manifest/tf_manifest_steps) with the description of the infrastructure for deploying the application instance.
 
-{cut(Example of a resource with basic settings)}
+<details>
+<summary>Example of a resource with basic settings</summary>
+
 
 The resource configuration shown in the example:
 
@@ -60,10 +69,11 @@ Here:
 - `domain` — the FQDN of the domain where the instances of your image-based application will reside and for which the SSL certificate will be issued.
 - `path_cert` — the path to the directory where the SSL certificate file and the file with its private key will be stored.
 - `renewal_hook_path` — the path to the directory with the script that will be run after the SSL certificate is updated.
+</details>
 
-{/cut}
+<details>
+<summary>Example of a resource with advanced settings</summary>
 
-{cut(Example of a resource with advanced settings)}
 
 The resource configuration shown in the example:
 
@@ -102,5 +112,4 @@ Here:
 - `timeouts.create` — the timeout for creating the SSL certificate.
 - `timeouts.update` — the timeout for updating the SSL certificate.
 - `timeouts.delete` — the timeout for deleting the SSL certificate.
-
-{/cut}
+</details>

@@ -1,65 +1,88 @@
-# {heading(Tarantool)[id=dbaas-tarantool]}
+# Tarantool {params[number=1;position=prefix;anchor=dbaas-tarantool]}
 
-## {heading(Запуск, перезапуск и остановка инстанса БД)[id=dbaas-tarantool-start-restart]}
+## Запуск, перезапуск и остановка инстанса БД {params[number=1.1;position=prefix;anchor=dbaas-tarantool-start-restart]}
 
-{note:info}
+<info>
+
+
 Инстанс БД в конфигурации **Кластер** нельзя запустить, перезапустить или остановить.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Выполните нужную операцию:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Запустить инстанс</tab>
+   <tab>Перезапустить инстанс</tab>
+   <tab>Остановить инстанс</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Запустить инстанс)}
+   
       
    Выполните одно из действий:
 
    - Выберите с помощью флажков один или несколько инстансов БД, затем нажмите кнопку **Запустить**.
    - Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД и выберите пункт **Запустить**.
 
-   {/tab}
    
-   {tab(Перезапустить инстанс)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Выполните одно из действий:
 
    - Выберите с помощью флажков один или несколько инстансов БД, затем нажмите кнопку **Перезапустить**.
    - Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД и выберите пункт **Перезапустить**.
 
-   {/tab}
    
-   {tab(Остановить инстанс)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Выполните одно из действий:
 
    - Выберите с помощью флажков один или несколько инстансов БД, затем нажмите кнопку **Остановить**.
    - Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД и выберите пункт **Остановить**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
-
-{/tabs}
-
-## {heading(Получение информации об инстансе БД и его хостах)[id=dbaas-tarantool-get-info]}
+## Получение информации об инстансе БД и его хостах {params[number=1.2;position=prefix;anchor=dbaas-tarantool-get-info]}
 
 Для активного и остановленного инстансов БД доступна разная информация.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Выполните нужную операцию:
 
@@ -69,79 +92,102 @@
 
    Откроется страница с информацией.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Управление внешним IP-адресом)[id=dbaas-tarantool-ip-management]}
+## Управление внешним IP-адресом {params[number=1.3;position=prefix;anchor=dbaas-tarantool-ip-management]}
 
 Вы можете назначить внешний IP-адрес или отвязать его на уровне отдельного хоста, входящего в состав инстанса БД:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Выполните нужную операцию:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Назначить внешний IP-адрес хосту</tab>
+   <tab>Отвязать внешний IP-адрес от хоста</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Назначить внешний IP-адрес хосту)}
+   
       
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного хоста и выберите пункт **Назначить внешний IP**.
    1. Выберите существующий IP-адрес или пункт **Добавить новый IP** из выпадающего списка.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {tab(Отвязать внешний IP-адрес от хоста)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного хоста и выберите пункт **Отвязать внешний IP**.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
-
-{/tabs}
-
-## {heading(Вертикальное масштабирование)[id=dbaas-tarantool-vertical-scaling]}
+## Вертикальное масштабирование {params[number=1.4;position=prefix;anchor=dbaas-tarantool-vertical-scaling]}
 
 В конфигурации **Single** вы можете изменять тип виртуальной машины, который используется хостом инстанса БД:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД и выберите пункт **Вертикальное масштабирование**.
 1. Выберите нужную категорию и тип виртуальной машины.
 1. Нажмите кнопку **Сохранить размер**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Настройка автомасштабирования размера диска {params[number=1.5;position=prefix;anchor=dbaas-tarantool-disk-autoscaling]}
 
-## {heading(Настройка автомасштабирования размера диска)[id=dbaas-tarantool-disk-autoscaling]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Настройте автомасштабирование размера диска, на котором хранятся данные:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   <tab>Конфигурация Кластер</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Конфигурация Single)}
+   
       
    1. Выполните одно из действий:
 
@@ -152,56 +198,75 @@
    1. Если опция автомасштабирования включена, задайте максимальный размер диска.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {tab(Конфигурация Кластер)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    В этой конфигурации настройки автомасштабирования диска изменяются для всех хостов, входящих в инстанс БД.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Изменить автомасштабирование дисков**.
    1. Включите или выключите опцию автомасштабирования дисков.
    1. Если опция автомасштабирования включена, задайте максимальный размер диска.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Удаление инстанса БД {params[number=1.6;position=prefix;anchor=dbaas-tarantool-delete-disk]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Удаление инстанса БД)[id=dbaas-tarantool-delete-disk]}
 
-{tabs}
 
-{tab(Личный кабинет)}
-
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Чтобы удалить инстанс БД:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   <tab>Конфигурация Кластер</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Конфигурация Single)}
+   
       
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Удалить**.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {tab(Конфигурация Кластер)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Удалить кластер**.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

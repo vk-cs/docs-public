@@ -14,11 +14,13 @@ After going through all the steps of the quick start, you will:
 
 1. Familiarize yourself with the monitoing data collected during the operation of the DB instance.
 
-{note:warn}
+<warn>
+
+
 
 The DB instance is charged and consumes computational resources. After completing the quick start [delete both the instance and the floating IP address assigned to it](#delete_unused_resources) if you no longer need them.
 
-{/note}
+</warn>
 
 ## Preparatory steps
 
@@ -38,9 +40,16 @@ The DB instance is charged and consumes computational resources. After completin
 
 1. If the `psql` utility is not installed, then install it:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux (APT)</tab>
+   <tab>Linux (RPM)</tab>
+   <tab>macOS (Homebrew)</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux (APT))}
+   
       
    1. Connect the PostgreSQL repository:
 
@@ -58,9 +67,12 @@ The DB instance is charged and consumes computational resources. After completin
       sudo apt install -y postgresql-client
       ```
 
-   {/tab}
-
-   {tab(Linux (RPM))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Connect the PostgreSQL repository:
 
@@ -76,25 +88,34 @@ The DB instance is charged and consumes computational resources. After completin
 
          Its appearance depends on the selected platform:
 
-         {tabs}
+         <tabs>
+         <tablist>
+         <tab>yum</tab>
+         <tab>dnf</tab>
+         </tablist>
+         <tabpanel>
          
-         {tab(yum)}
+         
                   
          ```console
          sudo yum install -y https://download.postgresql.org/pub/repos/yum/...
          ```
 
-         {/tab}
          
-         {tab(dnf)}
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
          
          ```console
          sudo dnf install -y https://download.postgresql.org/pub/repos/yum/...
          ```
 
-         {/tab}
          
-         {/tabs}
+         
+         </tabpanel>
+         </tabs>
 
       1. Execute the copied command.
 
@@ -106,29 +127,41 @@ The DB instance is charged and consumes computational resources. After completin
 
    1. Install the `psql` utility:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>yum</tab>
+      <tab>dnf</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(yum)}
+      
             
       ```console
       sudo yum install -y postgresql
       ```
 
-      {/tab}
       
-      {tab(dnf)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```console
       sudo dnf install -y postgresql
       ```
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
-   {/tab}
-
-   {tab(macOS (Homebrew))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Install the `psql` utility:
 
@@ -144,9 +177,12 @@ The DB instance is charged and consumes computational resources. After completin
 
       This step is necessary if you want to run the `psql` utility without specifying the full path to its executable file.
 
-   {/tab}
    
-   {tab(Windows)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. [Download the EDB installer](https://www.enterprisedb.com/downloads/postgres-postgresql-downloads) for the most current PostgreSQL version.
 
@@ -168,11 +204,12 @@ The DB instance is charged and consumes computational resources. After completin
          C:\Program Files\PostgreSQL\15\bin\
          ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(1. Create PostgreSQL DB instance)[id=1_create_postgresql_db_instance]}
+## 1. Create PostgreSQL DB instance {params[anchor=1_create_postgresql_db_instance]}
 
 1. Go to [VK Cloud management console](https://msk.cloud.vk.com/app/en/).
 1. Select the [project](/en/tools-for-using-services/account/concepts/projects) where the instance will be placed.
@@ -212,13 +249,17 @@ The DB instance is charged and consumes computational resources. After completin
    - **Username:** `tsuser1`.
    - **User password:** provide a password or generate it.
 
-     {note:info}
+     <info>
+
+     
 
      It is recommended either to use strong and lenghty password, that comprises several types of characters, or to generate password.
 
      The strong password is crucial, because this DB instance will be exposed to the internet.
 
-     {/note}
+     
+
+     </info>
 
 1. Click the **Create database** button.
 
@@ -247,7 +288,7 @@ The DB instance is charged and consumes computational resources. After completin
 
     Wait until the installation of the extension is completed: its status should change from `Creating` to `Active`.
 
-## {heading(4. Connect to the database)[id=4_connect_to_the_database]}
+## 4. Connect to the database {params[anchor=4_connect_to_the_database]}
 
 Connect to the `tsdb1` database via the `psql` utility:
 
@@ -265,11 +306,13 @@ If the connection is successful, the following prompt will be displayed:
 tsdb1=>
 ```
 
-{note:warn}
+<warn>
+
+
 
 All further steps must be performed from the `psql` command line.
 
-{/note}
+</warn>
 
 ## 5. Create necessary tables
 
@@ -311,7 +354,9 @@ All further steps must be performed from the `psql` command line.
    WHERE tablename LIKE 'sensor%';
    ```
 
-   {cut(Query result)}
+   <details>
+   <summary>Query result</summary>
+
 
    ```text
      tablename
@@ -321,7 +366,8 @@ All further steps must be performed from the `psql` command line.
    (2 rows)
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Convert the PostgreSQL `sensor_data` table into the TimescaleDB [hypertable](https://docs.timescale.com/use-timescale/latest/hypertables/):
 
@@ -336,7 +382,9 @@ All further steps must be performed from the `psql` command line.
    FROM timescaledb_information.hypertables;
    ```
 
-   {cut(Query result)}
+   <details>
+   <summary>Query result</summary>
+
 
    ```text
     hypertable_name
@@ -345,15 +393,18 @@ All further steps must be performed from the `psql` command line.
    (1 row)
    ```
 
-   {/cut}
+   
+   </details>
 
 ## 6. Fill in the tables with the data
 
-{note:info}
+<info>
+
+
 
 The `sensor_data` table will be filled in with the randomly generated dataset. The data in your table will differ from the shown examples.
 
-{/note}
+</info>
 
 1. Fill in the `sensors` table with data:
 
@@ -371,7 +422,9 @@ The `sensor_data` table will be filled in with the randomly generated dataset. T
    SELECT * FROM sensors;
    ```
 
-   {cut(Query result)}
+   <details>
+   <summary>Query result</summary>
+
 
    ```text
     id | type | location
@@ -383,7 +436,8 @@ The `sensor_data` table will be filled in with the randomly generated dataset. T
    (4 rows)
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Fill in the `sensor_data` table with randomly generated data:
 
@@ -403,7 +457,9 @@ The `sensor_data` table will be filled in with the randomly generated dataset. T
    SELECT * FROM sensor_data ORDER BY time LIMIT 8;
    ```
 
-   {cut(Example query result)}
+   <details>
+   <summary>Example query result</summary>
+
 
    ```text
                 time              | sensor_id |    temperature     |         cpu
@@ -419,15 +475,18 @@ The `sensor_data` table will be filled in with the randomly generated dataset. T
    (8 rows)
    ```
 
-   {/cut}
+   
+   </details>
 
 ## 7. Execute test queries
 
-{note:info}
+<info>
+
+
 
 Earlier the `sensor_data` table was filled in with the randomly generated dataset. Your query results will differ from the shown examples.
 
-{/note}
+</info>
 
 1. Output the average temperature and CPU utilization values over thirty-minute intervals:
 
@@ -441,7 +500,9 @@ Earlier the `sensor_data` table was filled in with the randomly generated datase
    ORDER BY period;
    ```
 
-   {cut(Example query result fragment)}
+   <details>
+   <summary>Example query result fragment</summary>
+
 
    ```text
             period         |      avg_temp      |       avg_cpu
@@ -459,7 +520,8 @@ Earlier the `sensor_data` table was filled in with the randomly generated datase
 
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Output the average temperature and CPU utilization values over thirty-minute intervals, along with the last temperature value recorded during the interval:
 
@@ -474,7 +536,9 @@ Earlier the `sensor_data` table was filled in with the randomly generated datase
    ORDER BY period;
    ```
 
-   {cut(Example query result fragment)}
+   <details>
+   <summary>Example query result fragment</summary>
+
 
    ```text
             period         |      avg_temp      |     last_temp      |       avg_cpu
@@ -491,7 +555,8 @@ Earlier the `sensor_data` table was filled in with the randomly generated datase
    ...
    ```
 
-   {/cut}
+   
+   </details>
 
 Output of query results similar to the above ones indicates that PostgreSQL and TimescaleDB extension are working correctly.
 
@@ -506,7 +571,7 @@ The monitoring service is enabled for PostgreSQL. Look through the gathered moni
 1. Navigate to the **Monitoring** tab.
 1. Select the required time interval and look at the collected data.
 
-## {heading(Delete unused resources)[id=delete_unused_resources]}
+## Delete unused resources {params[anchor=delete_unused_resources]}
 
 The DB instance [is charged](../tariffication) and consumes computational resources. If you no longer need it, then:
 

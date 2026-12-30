@@ -1,1 +1,0 @@
-1. {linkto(/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop)[text=Тоқтатыңыз]} жасалған кластерді, оны кейінірек пайдалану үшін, немесе {linkto(/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete)[text=жойыңыз]} оны біржола.

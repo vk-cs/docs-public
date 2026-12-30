@@ -1,5 +1,12 @@
-# {heading(Практикалық нұсқаулықтар)[id=directconnect-how-to-guides]}
+# Практикалық нұсқаулықтар {params[number=1;position=prefix;anchor=directconnect-how-to-guides]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мұнда Cloud Direct Connect сервисін пайдаланудың ең танымал сценарийлері келтірілген.

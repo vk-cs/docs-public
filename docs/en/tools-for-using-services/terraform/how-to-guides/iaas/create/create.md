@@ -2,7 +2,7 @@ Using Terraform you can create virtual machines. As an example, a VM will be cre
 
 Two options for VM configuration will be considered: without additional settings and with an additional disk connected.
 
-## {heading(Before you start)[id=terraform-iaas-create-prepare]}
+## Before you start {params[anchor=terraform-iaas-create-prepare]}
 
 1. Review the available resources and [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits) for the [region](/en/tools-for-using-services/account/concepts/regions) where you plan to create a VM. Different regions may have different quotas configured.
 
@@ -41,18 +41,27 @@ Two options for VM configuration will be considered: without additional settings
 
    If necessary, adjust the values of the variables. First find out their acceptable values:
 
-   {tabs}
-
-   {tab(compute_flavor)}
+   <tabs>
+   <tablist>
+   <tab>compute_flavor</tab>
+   <tab>key_pair_name</tab>
+   <tab>availability_zone_name</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Using OpenStack CLI:
 
    ```console
    openstack flavor list
    ```
-   {/tab}
-
-   {tab(key_pair_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Use one of the methods:
 
@@ -78,17 +87,21 @@ Two options for VM configuration will be considered: without additional settings
 
       2. Copy the required key pair name from the list.
 
-   {/tab}
-
-   {tab(availability_zone_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    In the section about [availability zones](/en/intro/start/concepts/architecture#architecture-az).
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(1. Create file describing basic network infrastructure)[id=terraform-iaas-create-net-file]}
+## 1. Create file describing basic network infrastructure {params[anchor=terraform-iaas-create-net-file]}
 
 1. [Create a `network.tf` file](../../vnet/network).
 
@@ -111,15 +124,20 @@ To connect to the VM via SSH, assign the `ssh` [preset security group](/ru/netwo
 
 If the project does not have the `ssh` security group, describe it in the configuration file: [create](../../vnet/secgroups) the `secgroup.tf` file and add the description of the `ssh` security group with rules to it.
 
-## {heading(3. Create file with VM description)[id=terraform-iaas-create-vm-file]}
+## 3. Create file with VM description {params[anchor=terraform-iaas-create-vm-file]}
 
 Create a `main.tf` file.
 
 Depending on the required configuration option (a VM without additional settings or a VM with an additional disk), place the contents of one of the tabs below into the file.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VM without additional settings</tab>
+<tab>VM with additional disk</tab>
+</tablist>
+<tabpanel>
 
-{tab(VM without additional settings)}
+
 
 The file describes:
 
@@ -191,9 +209,11 @@ output "instance_fip" {
   value = vkcs_networking_floatingip.fip.address
 }
 ```
-{/tab}
 
-{tab(VM with additional disk)}
+</tabpanel>
+<tabpanel>
+
+
 
 The file describes:
 
@@ -280,9 +300,10 @@ output "instance_fip" {
   value = vkcs_networking_floatingip.fip.address
 }
 ```
-  {/tab}
+  
 
-  {/tabs}
+</tabpanel>
+</tabs>
 
 The resources arguments are described in the [Terraform provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources).
 
@@ -328,11 +349,13 @@ resource "vkcs_compute_instance" "compute" {
 
 This will allow you to automatically enable the transfer of metrics to the Cloud Monitoring service when creating a VM.
 
-{note:info}
+<info>
+
+
 
 Monitoring cannot be enabled for VMs that are not accessible from the external network.
 
-{/note}
+</info>
 
 1. Specify the provider version 0.9.0 or higher in the `provider.tf` file. Example:
 
@@ -393,7 +416,7 @@ Monitoring cannot be enabled for VMs that are not accessible from the external n
 
 The parameters for connecting to the Cloud Monitoring service are described in the [Terraform provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/compute_instance.md).
 
-## {heading(6. Create resources using Terraform)[id=terraform-iaas-create-resource]}
+## 6. Create resources using Terraform {params[anchor=terraform-iaas-create-resource]}
 
 1. Place all Terraform configuration files in the same directory:
 
@@ -424,7 +447,7 @@ The parameters for connecting to the Cloud Monitoring service are described in t
 
 Once resource creation is complete, the Terraform `instance_fip` output will show the floating IP address assigned to the VM.
 
-## {heading(7. Check if example works)[id=terraform-iaas-create-check]}
+## 7. Check if example works {params[anchor=terraform-iaas-create-check]}
 
 [Connect via SSH](/en/computing/iaas/instructions/vm/vm-connect/vm-connect-nix) to the `compute-instance` virtual machine.
 
@@ -451,7 +474,7 @@ Swap usage: 0%
 ...
 ```
 
-## {heading(Delete unused resources)[id=terraform-iaas-create-delete]}
+## Delete unused resources {params[anchor=terraform-iaas-create-delete]}
 
 Some of the objects created in this scenario consume resources. If you no longer need them, delete them:
 

@@ -1,8 +1,15 @@
-# {heading(Creating a file service with Foundation Models and MCP)[id=ai-file-service-mcp]}
+# Creating a file service with Foundation Models and MCP {params[number=1;position=prefix;anchor=ai-file-service-mcp]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-With {var(s3)}, you can create a file service where object storage serves as the primary data storage system, while Foundation Models and MCP (Model Context Protocol) speed up application development and deployment. {var(s3)} provides an S3-compatible API, allowing you to use standard SDKs (such as Boto3 for Python) to upload, download, and manage files.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+With VK Object Storage, you can create a file service where object storage serves as the primary data storage system, while Foundation Models and MCP (Model Context Protocol) speed up application development and deployment. VK Object Storage provides an S3-compatible API, allowing you to use standard SDKs (such as Boto3 for Python) to upload, download, and manage files.
 
 The following data is used as an example:
 
@@ -11,14 +18,17 @@ The following data is used as an example:
 - Endpoint URL: `https://hb.ru-msk.vkcloud-storage.ru`
 - S3 keys: `<ACCESS_KEY>` and `<SECRET_KEY>`
 
-{note:warn}
-The `<ACCESS_KEY>` and `<SECRET_KEY>` values are test placeholders. Use the real values of the keys created in your {var(cloud)} project.
-{/note}
+<warn>
 
-## {heading(Preparation steps)[id=ai-file-service-mcp-prepare]}
 
-1. Create an account for the {var(s3)} service, if you have not done so yet:
-   1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+The `<ACCESS_KEY>` and `<SECRET_KEY>` values are test placeholders. Use the real values of the keys created in your VK Cloud project.
+
+</warn>
+
+## Preparation steps {params[number=1.1;position=prefix;anchor=ai-file-service-mcp-prepare]}
+
+1. Create an account for the VK Object Storage service, if you have not done so yet:
+   1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
    1. Select a project.
    1. Go to the **Object Storage** → **Аккаунты** section.
    1. Click the **Добавить аккаунт** or **Добавить** button.
@@ -26,12 +36,16 @@ The `<ACCESS_KEY>` and `<SECRET_KEY>` values are test placeholders. Use the real
    1. Click the **Создать** button.
    1. In the window that opens, copy and save the access key identifier (**Access Key ID**) and the secret key (**Secret Key**).
 
-      {note:warn}
-      After the window is closed, the secret key cannot be recovered. If the key is lost, create a new one.
-      {/note}
+      <warn>
 
-1. {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Create a bucket]} `ai-file-service-bucket` in the Moscow region.
-1. Make sure that [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) is installed and configured to work with the created {var(s3)} account.
+      
+      After the window is closed, the secret key cannot be recovered. If the key is lost, create a new one.
+      
+
+      </warn>
+
+1. [Create a bucket](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) `ai-file-service-bucket` in the Moscow region.
+1. Make sure that [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) is installed and configured to work with the created VK Object Storage account.
 1. Specify the connection details for the bucket in the configuration:
 
    ```txt
@@ -49,9 +63,9 @@ The `<ACCESS_KEY>` and `<SECRET_KEY>` values are test placeholders. Use the real
    pip install boto3
    ```
 
-1. Make sure that you have access to Foundation Models and the {var(cloud)} MCP server.
+1. Make sure that you have access to Foundation Models and the VK Cloud MCP server.
 
-## {heading(1. Generate the application using Foundation Models)[id=ai-file-service-mcp-step1]}
+## 1. Generate the application using Foundation Models {params[number=1.2;position=prefix;anchor=ai-file-service-mcp-step1]}
 
 Use Foundation Models to generate the file service skeleton. Formulate a prompt for the model describing the task: a Python web application (Flask/FastAPI) with functions for uploading, downloading, and getting links to files stored in S3-compatible storage.
 
@@ -68,9 +82,9 @@ The application should:
 
 Save the generated code to the project directory, for example `ai-file-service/`.
 
-## {heading(2. Configure file uploads to VK Object Storage)[id=ai-file-service-mcp-step2]}
+## 2. Configure file uploads to VK Object Storage {params[number=1.3;position=prefix;anchor=ai-file-service-mcp-step2]}
 
-Configure the application to work with {var(s3)} via Boto3. Initialize the S3 client by explicitly specifying `endpoint_url` and `region_name` to prevent the SDK from attempting to connect to the standard AWS endpoints.
+Configure the application to work with VK Object Storage via Boto3. Initialize the S3 client by explicitly specifying `endpoint_url` and `region_name` to prevent the SDK from attempting to connect to the standard AWS endpoints.
 
 Example of Boto3 client initialization:
 
@@ -144,9 +158,9 @@ export S3_REGION=ru-msk
 export S3_BUCKET_NAME=ai-file-service-bucket
 ```
 
-## {heading(3. Verify file storage and link generation)[id=ai-file-service-mcp-step3]}
+## 3. Verify file storage and link generation {params[number=1.4;position=prefix;anchor=ai-file-service-mcp-step3]}
 
-Run the application locally and verify its operation with {var(s3)}.
+Run the application locally and verify its operation with VK Object Storage.
 
 1. Run the application:
 
@@ -162,7 +176,9 @@ Run the application locally and verify its operation with {var(s3)}.
      -F "file=@test-document.txt"
    ```
 
-   {cut(Response example)}
+   <details>
+   <summary>Response example</summary>
+
 
    ```json
    {
@@ -171,7 +187,8 @@ Run the application locally and verify its operation with {var(s3)}.
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Verify that the file has appeared in the bucket using AWS CLI:
 
@@ -179,13 +196,16 @@ Run the application locally and verify its operation with {var(s3)}.
    aws s3 ls s3://ai-file-service-bucket --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-   {cut(Command output example)}
+   <details>
+   <summary>Command output example</summary>
+
 
    ```console
    2025-01-15 12:00:00         42 test-document.txt
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Request a presigned URL for downloading the file:
 
@@ -193,7 +213,9 @@ Run the application locally and verify its operation with {var(s3)}.
    curl http://localhost:8000/download-url/test-document.txt
    ```
 
-   {cut(Response example)}
+   <details>
+   <summary>Response example</summary>
+
 
    ```json
    {
@@ -201,19 +223,20 @@ Run the application locally and verify its operation with {var(s3)}.
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Download the file using the received link and verify that the contents match the original.
 
-## {heading(4. Connect the MCP server)[id=ai-file-service-mcp-step4]}
+## 4. Connect the MCP server {params[number=1.5;position=prefix;anchor=ai-file-service-mcp-step4]}
 
-MCP (Model Context Protocol) allows you to automate the assembly and deployment of the application. Connect the MCP server to your project to manage {var(cloud)} infrastructure through a single interface.
+MCP (Model Context Protocol) allows you to automate the assembly and deployment of the application. Connect the MCP server to your project to manage VK Cloud infrastructure through a single interface.
 
-1. Install the MCP client and configure the connection to the {var(cloud)} MCP server.
-1. Configure the MCP server to work with {var(s3)}: specify the endpoint URL, access keys, and the `ai-file-service-bucket` bucket name in the MCP configuration.
-1. Make sure that the MCP server has access to {var(cloud)} resources: it can create and manage containerized applications and read bucket configurations.
+1. Install the MCP client and configure the connection to the VK Cloud MCP server.
+1. Configure the MCP server to work with VK Object Storage: specify the endpoint URL, access keys, and the `ai-file-service-bucket` bucket name in the MCP configuration.
+1. Make sure that the MCP server has access to VK Cloud resources: it can create and manage containerized applications and read bucket configurations.
 
-## {heading(5. Build and deploy the application to Container Apps via MCP)[id=ai-file-service-mcp-step5]}
+## 5. Build and deploy the application to Container Apps via MCP {params[number=1.6;position=prefix;anchor=ai-file-service-mcp-step5]}
 
 Use MCP to automate the Docker image build and the application deployment to Container Apps.
 
@@ -250,11 +273,15 @@ Use MCP to automate the Docker image build and the application deployment to Con
    - `S3_REGION` — `ru-msk`
    - `S3_BUCKET_NAME` — `ai-file-service-bucket`
 
-   {note:warn}
-   Do not store access keys in the application code or in public repositories. Use environment variables or Container Apps secrets.
-   {/note}
+   <warn>
 
-## {heading(6. Verify application operation and data storage in VK Object Storage)[id=ai-file-service-mcp-check]}
+   
+   Do not store access keys in the application code or in public repositories. Use environment variables or Container Apps secrets.
+   
+
+   </warn>
+
+## 6. Verify application operation and data storage in VK Object Storage {params[number=1.7;position=prefix;anchor=ai-file-service-mcp-check]}
 
 1. Get the URL of the deployed application from Container Apps.
 1. Upload a test file through the deployed application:
@@ -276,7 +303,9 @@ Use MCP to automate the Docker image build and the application deployment to Con
    curl https://<APP_URL>/files
    ```
 
-   {cut(Response example)}
+   <details>
+   <summary>Response example</summary>
+
 
    ```json
    {
@@ -284,7 +313,8 @@ Use MCP to automate the Docker image build and the application deployment to Con
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Get a presigned URL and download the file to verify that the storage works correctly:
 
@@ -294,9 +324,9 @@ Use MCP to automate the Docker image build and the application deployment to Con
 
 1. Download the file using the received link and check its contents.
 
-## {heading(Delete unused resources)[id=ai-file-service-mcp-delete]}
+## Delete unused resources {params[number=1.8;position=prefix;anchor=ai-file-service-mcp-delete]}
 
-The created resources are {linkto(../../tariffication#s3-tariffication)[text=charged]}. If you no longer need them:
+The created resources are [charged](../../tariffication#s3-tariffication). If you no longer need them:
 
 - Delete the containerized application in Container Apps.
-- {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Delete the bucket]} `ai-file-service-bucket`.
+- [Delete the bucket](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete) `ai-file-service-bucket`.

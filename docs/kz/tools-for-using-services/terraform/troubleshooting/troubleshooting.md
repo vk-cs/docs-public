@@ -1,5 +1,12 @@
-# {heading(Ақауларды жою)[id=terraform-troubleshooting]}
+# Ақауларды жою {params[number=1;position=prefix;anchor=terraform-troubleshooting]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Terraform-мен жұмыс кезінде туындайтын әртүрлі мәселелерді шешу жолдары.

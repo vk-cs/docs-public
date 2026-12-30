@@ -1,14 +1,8 @@
 {
-  "title": "VictoriaMetrics орнату",
-  "shortDescription": "Деректерді мониторингтеу міндеттері үшін 1.93.8 нұсқасын мысал ретінде пайдаланып, жобада VictoriaMetrics қызметін орнату",
-  "metaDescription": "VictoriaMetrics VK Cloud: жобада қызметті орнату",
-  "sectionTitle": "VictoriaMetrics орнату",
-  "icon": "",
-  "weight": 20,
-  "uuid": "d5e790d0-921a-48fc-a665-7ac2d1d78ebf",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "VictoriaMetrics орнату",
+    "shortDescription": "Деректерді мониторингтеу міндеттері үшін 1.93.8 нұсқасын мысал ретінде пайдаланып, жобада VictoriaMetrics қызметін орнату",
+    "metaDescription": "VictoriaMetrics VK Cloud: жобада қызметті орнату",
+    "sectionTitle": "VictoriaMetrics орнату",
+    "icon": "",
+    "weight": 20
 }

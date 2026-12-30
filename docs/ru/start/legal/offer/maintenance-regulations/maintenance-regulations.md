@@ -1,4 +1,4 @@
-# {heading(Регламент технического обслуживания)[id=maintenance-regulations]}
+# Регламент технического обслуживания {params[number=1;position=prefix;anchor=maintenance-regulations]}
 
 ## 1. Общие положения
 
@@ -38,26 +38,36 @@
 
 Таблца 1.  «Признаки для определения Приоритета»
 
-[cols="1,3", options="header"]
-|===
-
-| Приоритет 
-| Описание (определение) 
-
-| Критический
-| Полностью отсутствует возможность использовать **основную**\* функциональность Услуги. 
-
-
-| Высокий
-| Использование **основной** функциональности Услуги вызывает затруднения. Полностью отсутствует возможность использовать **дополнительную*** функциональность Услуги.
-
-| Средний
-| Использование **дополнительной** функциональности Услуги вызывает затруднения. Полностью отсутствует возможность использовать вспомогательную функциональность Услуг.
-
-| Низкий
-| Обращение не связано с отклонениями в работе Услуги. 
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Приоритет</th>
+<th class="tableblock halign-left valign-top"> Описание (определение)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Критический</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Полностью отсутствует возможность использовать **основную**\* функциональность Услуги.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Высокий</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Использование **основной** функциональности Услуги вызывает затруднения. Полностью отсутствует возможность использовать **дополнительную*** функциональность Услуги.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Средний</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Использование **дополнительной** функциональности Услуги вызывает затруднения. Полностью отсутствует возможность использовать вспомогательную функциональность Услуг.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Низкий</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение не связано с отклонениями в работе Услуги.</p></td>
+</tr>
+</tbody>
+</table>
 
 \* Перечень функциональности для отдельных Услуг приведен в документации по Услуге.
 
@@ -77,71 +87,90 @@
 
 Таблица 2. «Порядок обработки Обращения»
 
-[cols="1,1,1,1,1", options="header"]
-|===
-
-| **Шаг**
-| **Вход**
-| **Описание**
-| **Выход**
-| **Ответственный** 
-
-|1\. Классификация Обращения 
-| Поступила информация от Инициатора по официальному каналу связи
-| Обращение фиксируется в СРО с присвоением уникального идентификатора, Инициатору направляется уведомление о регистрации. По результатам первичного анализа определяются атрибуты Обращения, такие как:
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> **Шаг**</th>
+<th class="tableblock halign-left valign-top"> **Вход**</th>
+<th class="tableblock halign-left valign-top"> **Описание**</th>
+<th class="tableblock halign-left valign-top"> **Выход**</th>
+<th class="tableblock halign-left valign-top"> **Ответственный**</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1\. Классификация Обращения</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Поступила информация от Инициатора по официальному каналу связи</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение фиксируется в СРО с присвоением уникального идентификатора, Инициатору направляется уведомление о регистрации. По результатам первичного анализа определяются атрибуты Обращения, такие как:
 
 -   Тип Обращения;
 -   Продукт;
 -   Услуга;
 -   Приоритет;
--   Контрольный срок.
-
-| Обращение зарегистрировано в СРО и классифицировано
-| Специалист Технической поддержки 
-
-.2+|2\. Поиск решения
-.2+| Обращение зарегистрировано в СРО и классифицировано; Дополнительная информация по запросу предоставлена
-.2+| Выполняется анализ информации и планирование необходимых работ по Обращению
-| Требуется дополнительная информация, запрос направлен Инициатору
-.2+| Специалист Технической поддержки 
-
-| Необходимые работы по Обращению определены 
-
-.2+|3\.  Предоставление информации
-.2+| Требуется дополнительная информация, запрос направлен Инициатору
-.2+| В случае необходимости Инициатору направляется запрос дополнительной информации. После получения информации обработка Обращения возобновляется
-| Дополнительная информация по запросу предоставлена
-.2+| Инициатор 
-
-| Информация по запросу не предоставлена* 
-
-|4\. Выполнение работ
-| Необходимые работы по Обращению определены
-| Специалист Технической поддержки выполняет необходимые работы по Обращению или предоставляет Инициатору консультацию в пределах пользовательской документации
-| Работы по Обращению завершены
-| Специалист Технической поддержки 
-
-|5\. Сообщение о выполненных работах
-| Работы по Обращению завершены
-| Инициатору направляется сообщение о завершении работ по Обращению и запрос обратной связи
-| Обращение выполнено, сообщение направлено Инициатору
-| Специалист Технической поддержки 
-
-.2+|6\.  Обратная связь по Обращению
-.2+| Обращение выполнено, сообщение направлено Инициатору
-.2+| Инициатор подтверждает получение решения по Обращению или возвращает Обращение на доработку в пределах установленного срока
-| Обращение направлено на доработку
-.2+| Инициатор 
-
-| Решение подтверждено\* 
-
-|7\.  Закрытие Обращения
-| Решение подтверждено*; Информация по запросу не предоставлена\*
-| Обращение переводится в статус «Закрыта». Обработка Обращения завершена
-| **Процесс завершен**
-| Специалист Технической поддержки
-
-|===
+-   Контрольный срок.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение зарегистрировано в СРО и классифицировано</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Специалист Технической поддержки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">2\. Поиск решения</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Обращение зарегистрировано в СРО и классифицировано; Дополнительная информация по запросу предоставлена</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Выполняется анализ информации и планирование необходимых работ по Обращению</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Требуется дополнительная информация, запрос направлен Инициатору</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Специалист Технической поддержки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Необходимые работы по Обращению определены</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">3\.  Предоставление информации</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Требуется дополнительная информация, запрос направлен Инициатору</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> В случае необходимости Инициатору направляется запрос дополнительной информации. После получения информации обработка Обращения возобновляется</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Дополнительная информация по запросу предоставлена</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Инициатор</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Информация по запросу не предоставлена*</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4\. Выполнение работ</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Необходимые работы по Обращению определены</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Специалист Технической поддержки выполняет необходимые работы по Обращению или предоставляет Инициатору консультацию в пределах пользовательской документации</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Работы по Обращению завершены</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Специалист Технической поддержки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5\. Сообщение о выполненных работах</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Работы по Обращению завершены</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Инициатору направляется сообщение о завершении работ по Обращению и запрос обратной связи</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение выполнено, сообщение направлено Инициатору</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Специалист Технической поддержки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">6\.  Обратная связь по Обращению</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Обращение выполнено, сообщение направлено Инициатору</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Инициатор подтверждает получение решения по Обращению или возвращает Обращение на доработку в пределах установленного срока</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение направлено на доработку</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Инициатор</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Решение подтверждено\*</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7\.  Закрытие Обращения</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Решение подтверждено*; Информация по запросу не предоставлена\*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение переводится в статус «Закрыта». Обработка Обращения завершена</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Процесс завершен**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Специалист Технической поддержки</p></td>
+</tr>
+</tbody>
+</table>
 
 \* При отправке Инициатору запроса на предоставление уточняющей информации, отсчет контрольного срока по Обращению приостанавливается. В случае, если ответ Инициатора не поступил в течение 4 рабочих дней, Обращение переводится в статус «Выполнена». Инициатору направляется уведомление о завершении работ по Обращению с запросом обратной связи и возможностью вернуть Обращение на доработку. Если обратная связь от Инициатора не поступила в течение 5 рабочих дней, Обращение переходит в статус «Закрыто», обработка Обращения в этом случае завершается. В этом случае для возобновления работ Инициатору необходимо зарегистрировать новое Обращение.
 
@@ -153,65 +182,86 @@
 
 Таблица 3. «Статусы жизненного цикла Обращения и переходы между ними»
 
-[cols="1,2,1,2", options="header"]
-|===
-
-|**Статус**
-| **Описание статуса**
-| **Следующий статус**
-| **Условие перехода** 
-
-.2+| **Зарегистрирована** **(Начальный статус)**
-.2+| Присваивается Обращению при регистрации в СРО.
-| **В работе**
-| Обращение взято в работу Специалистом Технической поддержки 
-
-| **Объединены**
-| Обращение дублирует существующее. Информация из нового Обращения добавлена в существующее. Жизненный цикл Обращения завершен 
-
-.3+| **В работе**
-.3+| Специалист Технической поддержки начал работу по Обращению
-| **Ожидание Клиента**
-| Ожидается дополнительная информация от Инициатора 
-
-| **Запланирована**
-| Работа по обращению отложена на согласованный с Заказчиком срок
-
-| **Выполнена**
-| Работы по Обращению завершены 
-
-| **Запланирована**
-| Назначена дата и время проведения работ по Обращению
-| **В работе**
-| Обращение взято в работу Специалистом Технической поддержки
-
-.2+| **Ожидание Клиента**
-.2+| Ожидается обратная связь от Инициатора, заданы уточняющие вопросы и ожидаются ответы или любые другие действия
-| **В работе**
-| Обращение взято в работу Специалистом Технической поддержки
-
-| **Выполнена**
-| Через 4 рабочих дня, если Инициатор не ответил на запрос информации 
-
-.2+| **Выполнена**
-.2+| Все работы по Обращению завершены, Инициатору направлено уведомление с возможностью возврата Обращения на доработку
-| **Возврат в работу**
-| Инициатор вернул Обращение на доработку.
-
-| **Закрыта**
-| Получена обратная связь от Инициатора Истек нормативный срок ожидания обратной связи от Инициатора 
-
-| **Возврат в работу**
-| Обращение требует дополнительной обработки
-| **В работе**
-| Обработка Обращения должна быть возвращена в работу Специалисту Технической поддержки 
-
-| **Закрыта**
-| Обращение закрыто. Выполнение работ по Обращению завершено
-| 
-| Жизненный цикл Обращения завершен 
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3335%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">**Статус**</th>
+<th class="tableblock halign-left valign-top"> **Описание статуса**</th>
+<th class="tableblock halign-left valign-top"> **Следующий статус**</th>
+<th class="tableblock halign-left valign-top"> **Условие перехода**</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> **Зарегистрирована** **(Начальный статус)**</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Присваивается Обращению при регистрации в СРО.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **В работе**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение взято в работу Специалистом Технической поддержки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Объединены**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение дублирует существующее. Информация из нового Обращения добавлена в существующее. Жизненный цикл Обращения завершен</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="3"><p class="tableblock"> **В работе**</p></td>
+<td class="tableblock halign-left valign-top" rowspan="3"><p class="tableblock"> Специалист Технической поддержки начал работу по Обращению</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Ожидание Клиента**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Ожидается дополнительная информация от Инициатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Запланирована**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Работа по обращению отложена на согласованный с Заказчиком срок</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Выполнена**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Работы по Обращению завершены</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Запланирована**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Назначена дата и время проведения работ по Обращению</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **В работе**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение взято в работу Специалистом Технической поддержки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> **Ожидание Клиента**</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Ожидается обратная связь от Инициатора, заданы уточняющие вопросы и ожидаются ответы или любые другие действия</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **В работе**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение взято в работу Специалистом Технической поддержки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Выполнена**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Через 4 рабочих дня, если Инициатор не ответил на запрос информации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> **Выполнена**</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Все работы по Обращению завершены, Инициатору направлено уведомление с возможностью возврата Обращения на доработку</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Возврат в работу**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Инициатор вернул Обращение на доработку.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Закрыта**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Получена обратная связь от Инициатора Истек нормативный срок ожидания обратной связи от Инициатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Возврат в работу**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение требует дополнительной обработки</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **В работе**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обработка Обращения должна быть возвращена в работу Специалисту Технической поддержки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Закрыта**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обращение закрыто. Выполнение работ по Обращению завершено</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Жизненный цикл Обращения завершен</p></td>
+</tr>
+</tbody>
+</table>
 
 ## 7. Требования в рамках обработки Обращения
 

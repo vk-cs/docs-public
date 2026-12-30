@@ -1,16 +1,26 @@
-# {heading(Управление контентом)[id=cdn-content-settings]}
+# Управление контентом {params[number=1;position=prefix;anchor=cdn-content-settings]}
 
-## {heading(Очистка кеша)[id=cdn-content-settings-cache-clearing]}
+## Очистка кеша {params[number=1.1;position=prefix;anchor=cdn-content-settings-cache-clearing]}
 
 При некорректной работе CDN-ресурса или в случае обновления данных на источнике может потребоваться частичная или полная очистка кеша.
 
 Чтобы очистить кеш CDN-ресурса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Контент**.
 1. В блоке **Очистка кеша** выберите тип очистки:
@@ -23,11 +33,12 @@
 
 1. Нажмите кнопку **Очистить кеш**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn)[text=методом]} `POST /projects/{project_id}/resources/{resources_id}/purge`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/{resources_id}/purge`.
 
 В теле запроса пропишите:
 
@@ -55,35 +66,48 @@ curl --location --request POST 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Наполнение кеша)[id=cdn-content-settings-cache-filling]}
+## Наполнение кеша {params[number=1.2;position=prefix;anchor=cdn-content-settings-cache-filling]}
 
 Наполнение (предзагрузка) кеша позволяет поместить контент в кеш CDN-ресурса до получения запроса пользователя. Так можно сократить время на передачу контента по первому запросу к CDN-ресурсу. Наполнение актуально для файлов больше 200 МБ.
 
-{note:warn}
-Чтобы обновить файлы на CDN, сначала выполните {linkto(#cdn-content-settings-cache-clearing)[text=очистку]} кеша CDN-ресурса, а затем наполнение.
-{/note}
+<warn>
+
+
+Чтобы обновить файлы на CDN, сначала выполните [очистку](#cdn-content-settings-cache-clearing) кеша CDN-ресурса, а затем наполнение.
+
+</warn>
 
 Чтобы наполнить кеш CDN-ресурса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Контент**.
 1. В блоке **Наполнение кеша** укажите путь к файлам на источнике без указания домена и по одному на строку.
 1. Нажмите кнопку **Наполнить кеш**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn)[text=методом]} `POST /projects/{project_id}/resources/{resources_id}/prefetch`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/{resources_id}/prefetch`.
 
 В теле запроса пропишите пути к файлам, которые нужно загрузить, без указания домена.
 
@@ -101,21 +125,30 @@ curl --location --request POST 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/
     }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Настройка кода ответа HTTP)[id=cdn-content-settings-http-response]}
+## Настройка кода ответа HTTP {params[number=1.3;position=prefix;anchor=cdn-content-settings-http-response]}
 
 Опция **Включить возврат кода ответа HTTP** позволяет задать HTTP-код ответа для контента, размещенного на CDN-ресурсе. Например, можно настроить перенаправление на другой URL или отправить конечным пользователям код 403 при запросе определенных файлов.
 
 Чтобы настроить код ответа HTTP:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Контент**.
 1. Включите опцию **Включить возврат кода ответа HTTP**.
@@ -123,11 +156,16 @@ curl --location --request POST 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/
 1. Введите URL для перенаправления или текст для кода ответа.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В блоке `options` пропишите параметры `force_return`:
 
@@ -156,33 +194,47 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Сжатие GZip)[id=cdn-content-settings-gzip-compression]}
+## Сжатие GZip {params[number=1.4;position=prefix;anchor=cdn-content-settings-gzip-compression]}
 
 Поступающие на CDN-ресурс файлы можно сжимать методом GZip. Средняя степень сжатия этим методом составляет 70%, иногда достигает 90%. Минимальный размер файла для сжатия — 128 байт.
 
-При использовании метода сжатия GZip с источника запрашиваются несжатые файлы, поэтому опция не работает совместно со {linkto(#cdn-content-settings-source-compression)[text=сжатием на источнике]} и {linkto(#cdn-content-settings-large-files-optimizing)[text=оптимизацией доставки больших файлов]}.
+При использовании метода сжатия GZip с источника запрашиваются несжатые файлы, поэтому опция не работает совместно со [сжатием на источнике](#cdn-content-settings-source-compression) и [оптимизацией доставки больших файлов](#cdn-content-settings-large-files-optimizing).
 
 Чтобы подключить сжатие GZip:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Контент**.
 1. Включите опцию **Включить сжатие GZip**.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `gzipOn`.
 
@@ -206,36 +258,50 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Сжатие Brotli)[id=cdn-content-settings-brotli-compression]}
+## Сжатие Brotli {params[number=1.5;position=prefix;anchor=cdn-content-settings-brotli-compression]}
 
 Поступающие на CDN-ресурс файлы можно сжимать методом Brotli. Этот метод позволяет сжимать файлы сильнее, чем GZip. Например, для текстовых файлов степень сжатия Brotli превышает GZip в среднем на 20%. Минимальный размер файла для сжатия — 128 байт.
 
 При использовании метода сжатия Brotli с источника запрашиваются несжатые файлы, а сжатие происходит на специальном прекеш-сервере. Прекеш-сервер встает между сервером-источником и CDN-серверами и защищает сервер-источник от высокой нагрузки. Защита сервера-источника с помощью прекеш-сервера (shielding) — платная опция, для ее подключения обратитесь в [техническую поддержку](/ru/contacts).
 
-Опция не работает совместно со {linkto(#cdn-content-settings-source-compression)[text=сжатием на источнике]} и {linkto(#cdn-content-settings-large-files-optimizing)[text=оптимизацией доставки больших файлов]}.
+Опция не работает совместно со [сжатием на источнике](#cdn-content-settings-source-compression) и [оптимизацией доставки больших файлов](#cdn-content-settings-large-files-optimizing).
 
 Чтобы подключить сжатие Brotli:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Контент**.
 1. Включите опцию **Включить сжатие Brotli**.
 1. Выберите в списке типы сжимаемого контента. Тип `text/html` выбран по умолчанию, его нельзя удалить из списка.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `brotli_compression`.
 
@@ -263,33 +329,47 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Сжатие на источнике)[id=cdn-content-settings-source-compression]}
+## Сжатие на источнике {params[number=1.6;position=prefix;anchor=cdn-content-settings-source-compression]}
 
 Сжатие контента на источнике ускоряет доставку контента: контент передается на CDN-сервер уже в сжатом виде, что сокращает время передачи данных. Для корректной работы опции источник должен поддерживать сжатие.
 
-Опция не работает совместно со {linkto(#cdn-content-settings-gzip-compression)[text=сжатием GZip]}, {linkto(#cdn-content-settings-brotli-compression)[text=Brotli]} и {linkto(#cdn-content-settings-large-files-optimizing)[text=оптимизацией доставки больших файлов]}.
+Опция не работает совместно со [сжатием GZip](#cdn-content-settings-gzip-compression), [Brotli](#cdn-content-settings-brotli-compression) и [оптимизацией доставки больших файлов](#cdn-content-settings-large-files-optimizing).
 
 Чтобы CDN-ресурс запрашивал сжатый контент с источника:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Контент**.
 1. Включите опцию **Запрашивать сжатие на источнике**.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `fetch_compressed`.
 
@@ -313,11 +393,10 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Оптимизация доставки больших файлов)[id=cdn-content-settings-large-files-optimizing]}
+## Оптимизация доставки больших файлов {params[number=1.7;position=prefix;anchor=cdn-content-settings-large-files-optimizing]}
 
 Для оптимизации доставки большие файлы передаются с источника на CDN-ресурс и хранятся в кеше не целиком, а частями по 10 МБ. CDN-ресурс раньше начнет передавать файл пользователю, а также сможет передавать файл частями одновременно нескольким пользователям.
 
@@ -325,29 +404,47 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 После включения или выключения опции изменятся ключи кеширования, контент будет заново запрошен с источника.
 
-{note:warn}
-Чтобы снизить нагрузку на источник, управляйте опцией в часы наименьшей нагрузки и обратитесь в [техническую поддержку](/ru/contacts) для защиты источника с помощью прекеш-сервера.
-{/note}
+<warn>
 
-Опция не работает совместно со {linkto(#cdn-content-settings-gzip-compression)[text=сжатием GZip]}, {linkto(#cdn-content-settings-brotli-compression)[text=Brotli]} и {linkto(#cdn-content-settings-source-compression)[text=сжатием на источнике]}.
+
+Чтобы снизить нагрузку на источник, управляйте опцией в часы наименьшей нагрузки и обратитесь в [техническую поддержку](/ru/contacts) для защиты источника с помощью прекеш-сервера.
+
+</warn>
+
+Опция не работает совместно со [сжатием GZip](#cdn-content-settings-gzip-compression), [Brotli](#cdn-content-settings-brotli-compression) и [сжатием на источнике](#cdn-content-settings-source-compression).
 
 Чтобы подключить оптимизацию доставки больших файлов:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Контент**.
 1. Включите опцию **Включить оптимизацию доставки больших файлов**.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `slice`.
 
@@ -371,6 +468,5 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -17,13 +17,15 @@ In Managed Containers, Kubernetes clusters version 1.23 and higher are tightly i
 
   There is no need to configure user rights separately for management consoles and for Kubernetes clusters. For example, disabling a user account or revoking a role in a management console results in revoking the access rights to Kubernetes clusters.
 
-{note:info}
+<info>
+
+
 
 To get the same capabilities for older clusters, [upgrade](/en/kubernetes/k8s/instructions/update) to version 1.23 or higher.
 
-{/note}
+</info>
 
-## {heading(How does the authentication process work)[id=how_does_the_authentication_process_work]}
+## How does the authentication process work {params[anchor=how_does_the_authentication_process_work]}
 
 When using [kubectl](/en/kubernetes/k8s/connect/kubectl), the `keystone-auth` utility is responsible for authentication.
 
@@ -37,11 +39,17 @@ After successful authentication, a token with a short lifetime is issued, which 
 
 This authentication process is inconvenient when working with automated tools that need access to the cluster. To provide access to the cluster for such tools, [create a kubeconfig file for the service account](/en/kubernetes/k8s/how-to-guides/sa-kubeconfig). This kubeconfig contains the details of the service account and the corresponding token with an infinite lifetime, which allows you to authenticate without entering a password.
 
-## {heading(Relationship between the roles of management console and Kubernetes)[id=kubernetes-roles-relation]}
+## Relationship between the roles of management console and Kubernetes {params[anchor=kubernetes-roles-relation]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Kubernetes Auditor</tab>
+<tab>Kubernetes Operator </tab>
+<tab>Project Owner<br>Project Administrator<br>Super Administrator<br>Kubernetes Administrator</tab>
+</tablist>
+<tabpanel>
 
-{tab(Kubernetes Auditor)}
+
 
 **Kubernetes role:** `view`.
 
@@ -54,9 +62,10 @@ The role does not provide:
 
   A user with access to secrets can access the credentials of any service account in the namespace. This will allow access to the API on behalf of any service account in the namespace. For the read-only role, this will be considered as privilege escalation.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Kubernetes Operator )}
+
 
 **Kubernetes role:** `edit`.
 
@@ -71,9 +80,10 @@ The role does not provide:
 - Ability to view or change roles and role bindings.
 - Write access to cluster [endpoints](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#write-access-for-endpoints) version 1.22 and higher.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Project Owner<br>Project Administrator<br>Super Administrator<br>Kubernetes Administrator)}
+
 
 **Kubernetes role:** `admin`.
 
@@ -89,9 +99,8 @@ The role does not provide:
 - Write access to the resource quota or to the namespace itself.
 - Write access to cluster [endpoints](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#write-access-for-endpoints) version 1.22 and higher.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 To view a list of available resources for a role, connect to the cluster and run the command:
 

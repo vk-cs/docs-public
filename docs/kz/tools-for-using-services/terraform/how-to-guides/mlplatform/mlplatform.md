@@ -1,5 +1,12 @@
-# {heading(Cloud ML Platform)[id=terraform-mlplatform]}
+# Cloud ML Platform {params[number=1;position=prefix;anchor=terraform-mlplatform]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../../../../ml/mlplatform#mlplatform)[text=Cloud ML Platform қызметі]}мен Terraform қолдану арқылы жұмыс істеу.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Cloud ML Platform қызметі](../../../../ml/mlplatform#mlplatform)мен Terraform қолдану арқылы жұмыс істеу.

@@ -1,14 +1,8 @@
 {
-  "title": "Cannot delete namespace",
-  "shortDescription": "What to do if a namespace is stuck in the terminating status and cannot be deleted",
-  "metaDescription": "What to do if a namespace is stuck in the terminating status and cannot be deleted",
-  "sectionTitle": "Cannot delete namespace",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "80ccaf02-5eda-4416-93e2-0977ce52dc71"
+    "title": "Cannot delete namespace",
+    "shortDescription": "What to do if a namespace is stuck in the terminating status and cannot be deleted",
+    "metaDescription": "What to do if a namespace is stuck in the terminating status and cannot be deleted",
+    "sectionTitle": "Cannot delete namespace",
+    "icon": "",
+    "weight": 1
 }

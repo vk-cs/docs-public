@@ -1,10 +1,17 @@
-# {heading(Error when adding a route)[id=vnet-route-add-error]}
+# Error when adding a route {params[number=1;position=prefix;anchor=vnet-route-add-error]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The error when adding a route may be related to the overlap of address ranges with the platform's service networks.
 
-### {heading(Solution)[id=vnet-route-add-error-resolve]}
+### Solution {params[anchor=vnet-route-add-error-resolve]}
 
 Check whether the `150.0.0.0/8` subnet overlaps with existing routes or external networks.
 

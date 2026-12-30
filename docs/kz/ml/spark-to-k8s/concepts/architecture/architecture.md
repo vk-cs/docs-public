@@ -1,6 +1,13 @@
-# {heading(Сервис архитектурасы)[id=mlspark-concepts-architecture]}
+# Сервис архитектурасы {params[number=1;position=prefix;anchor=mlspark-concepts-architecture]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ![Сервис архитектурасы](./assets/components_scheme.png)
 
@@ -11,7 +18,7 @@ Managed Spark сервисі келесі компоненттерді қамт�
 - [VK Object Storage](#mlspark-concepts-architecture-object_storage);
 - [Cloud ML Platform сервисі](#mlspark-concepts-architecture-service_ml_platform).
 
-## {heading(Managed Spark кластері)[id=mlspark-concepts-architecture-cluster_spark]}
+## Managed Spark кластері {params[number=1.1;position=prefix;anchor=mlspark-concepts-architecture-cluster_spark]}
 
 Managed Spark кластері — Managed Containers сервисі негізінде өрістетілген K8s кластері. Кластер құрамына мыналар кіреді:
 
@@ -22,19 +29,19 @@ Managed Spark кластері — Managed Containers сервисі негіз�
 - Authorization — Spark History Server үшін авторизация сервисі.
 - API server — Spark компоненттерімен өзара әрекеттесуге арналған API қамтитын сервер.
 
-## {heading(Docker Registry бар ВМ)[id=mlspark-concepts-architecture-vm_docker_registry]}
+## Docker Registry бар ВМ {params[number=1.2;position=prefix;anchor=mlspark-concepts-architecture-vm_docker_registry]}
 
 [Docker Registry](/kz/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-registry) ішінде әдепкі бойынша пайдаланылатын контейнердің Docker-бейнесі сақталады, оған Managed Spark кластерін өрістетуге және онда пайдаланушы қолданбаларын іске қосуға арналған кітапханалар, тәуелділіктер және баптаулар кіреді.
 
 Қажет болған жағдайда пайдаланушы Docker Registry-ге өз Docker-бейнелерін жүктеп, кейін оларды сервисте пайдалана алады.
 
-## {heading(VK Object Storage)[id=mlspark-concepts-architecture-object_storage]}
+## VK Object Storage {params[number=1.3;position=prefix;anchor=mlspark-concepts-architecture-object_storage]}
 
-[VK Object Storage](/kz/storage/s3) — S3 қолдауы бар {var(cloud)} платформасының объектілік қоймасы. Managed Spark сервисін өрістету кезінде сервиспен біріктірілген [бакет](/kz/storage/s3/concepts/about#s3-concepts-about-bucket) автоматты түрде жасалады. Ол әдепкі бойынша Spark History Server үшін логтарды сақтау, тәуелділіктерді, пайдаланушы қолданбаларының коды бар файлдарды және пайдаланушы тапсырмаларын орындауға қажетті басқа артефактілерді жүктеу үшін пайдаланылады.
+[VK Object Storage](/kz/storage/s3) — S3 қолдауы бар VK Cloud платформасының объектілік қоймасы. Managed Spark сервисін өрістету кезінде сервиспен біріктірілген [бакет](/kz/storage/s3/concepts/about#s3-concepts-about-bucket) автоматты түрде жасалады. Ол әдепкі бойынша Spark History Server үшін логтарды сақтау, тәуелділіктерді, пайдаланушы қолданбаларының коды бар файлдарды және пайдаланушы тапсырмаларын орындауға қажетті басқа артефактілерді жүктеу үшін пайдаланылады.
 
 Managed Spark сервисіне қосымша бакеттерді де қосуға болады.
 
-## {heading(Cloud ML Platform сервисі)[id=mlspark-concepts-architecture-service_ml_platform]}
+## Cloud ML Platform сервисі {params[number=1.4;position=prefix;anchor=mlspark-concepts-architecture-service_ml_platform]}
 
 Cloud ML Platform сервисі Managed Spark кластерімен жұмыс істеу әдістерін ұсынатын [кіріктірілген Python-кітапхананы](../../ml-platform-library) қамтиды. Кітапхананы пайдалану мыналарға мүмкіндік береді:
 

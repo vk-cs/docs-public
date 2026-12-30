@@ -1,8 +1,15 @@
-# {heading(Connecting to the application backend)[id=captcha-connect-backend]}
+# Connecting to the application backend {params[number=1;position=prefix;anchor=captcha-connect-backend]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-1. Send a request from your service backend to the VK Капча API to create a captcha session. Use the {linkto(../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} method.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+1. Send a request from your service backend to the VK Капча API to create a captcha session. Use the [GET /captchaNotRobot.createSession](../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha) method.
 
    The method will return a link in the response for launching the widget in your application frontend (the `link` parameter).
 
@@ -10,7 +17,7 @@
 
 1. Get the successful captcha completion token `success_token` from the service frontend.
 
-1. Send a request from your service backend to the VK Капча API to validate the successful captcha completion token `success_token`. Use the {linkto(../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.validate]} method.
+1. Send a request from your service backend to the VK Капча API to validate the successful captcha completion token `success_token`. Use the [GET /captchaNotRobot.validate](../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha) method.
 
    The method will return the captcha completion status in the response (the `status` parameter).
 

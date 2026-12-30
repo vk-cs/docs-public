@@ -2,7 +2,8 @@ This article will help you deploy a Kubernetes cluster and configure [Canary Dep
 
 ## Before you begin
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 1. [Connect](/en/kubernetes/k8s/connect/kubectl) to the cluster using `kubectl`.
 1. Create a test application:
 
@@ -18,11 +19,13 @@ This article will help you deploy a Kubernetes cluster and configure [Canary Dep
    kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/docs/examples/http-svc.yaml -n echo-production
    ```
 
-## {counter(canary)}. Create an Ingress resource
+## 1. Create an Ingress resource
 
 1. Create a manifest file `http-svc.ingress` with the following contents:
 
-   {cut(http-svc.ingress)}
+   <details>
+   <summary>http-svc.ingress</summary>
+
 
    ```yaml
     apiVersion: extensions/v1beta1
@@ -41,7 +44,8 @@ This article will help you deploy a Kubernetes cluster and configure [Canary Dep
               servicePort: 80
     ```
 
-   {/cut}
+   
+   </details>
 
 1. Apply the manifest in the cluster:
 
@@ -51,7 +55,7 @@ This article will help you deploy a Kubernetes cluster and configure [Canary Dep
 
    As a result, an application will be created and the server will respond to all requests from `echo.com`.
 
-## {counter(canary)}. Create a copy of the deployed application
+## 2. Create a copy of the deployed application
 
 1. Create a Canary version of the namespace for the application:
 
@@ -67,7 +71,9 @@ This article will help you deploy a Kubernetes cluster and configure [Canary Dep
 
 1. Create a Canary version of the Ingress configuration file:
 
-   {cut(http-svc.ingress.canary)}
+   <details>
+   <summary>http-svc.ingress.canary</summary>
+
 
    ```yaml
    apiVersion: extensions/v1beta1
@@ -93,7 +99,8 @@ This article will help you deploy a Kubernetes cluster and configure [Canary Dep
    - `nginx.ingress.kubernetes.io/canary: "true"` — Kubernetes will not consider this Ingress as independent and will mark it as Canary, associating it with the main Ingress.
    - `nginx.ingress.kubernetes.io/canary-weight: "10"` — Canary will account for approximately 10% of all requests.
 
-   {/cut}
+   
+   </details>
 
 1. Apply the manifest in the cluster:
 
@@ -101,7 +108,7 @@ This article will help you deploy a Kubernetes cluster and configure [Canary Dep
    kubectl apply -f http-svc.ingress.canary -n echo-canary
    ```
 
-## {counter(canary)}. Check the performance of traffic distribution
+## 3. Check the performance of traffic distribution
 
 1. [Connect](/en/kubernetes/k8s/connect/k8s-dashboard) to the cluster using Kubernetes Dashboard.
 1. Go to **Namespaces**.
@@ -113,7 +120,9 @@ This article will help you deploy a Kubernetes cluster and configure [Canary Dep
 1. Make sure that `http-svc` has one IP address specified in the **Endpoints** column.
 1. Check the distribution of requests according to the installed configuration by executing the script `count.rb`:
 
-   {cut(count.rb)}
+   <details>
+   <summary>count.rb</summary>
+
 
    ```ruby
    counts = Hash.new(0)
@@ -124,7 +133,8 @@ This article will help you deploy a Kubernetes cluster and configure [Canary Dep
    puts counts
    ```
 
-   {/cut}
+   
+   </details>
 
    ```console
    ruby count.rb
@@ -138,4 +148,8 @@ Example of a successful result:
 
 ## Delete unused resources
 
-{include(/en/_includes/_delete-test-cluster.md)}
+
+A running cluster consumes computing resources and is charged accordingly. If you created it for testing purposes and no longer need it:
+
+- [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) it to use it later.
+- [Delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

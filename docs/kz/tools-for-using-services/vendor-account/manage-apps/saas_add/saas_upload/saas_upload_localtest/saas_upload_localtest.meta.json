@@ -1,12 +1,6 @@
 {
-  "title": "Брокерді локальді тестілеу",
-  "shortDescription": "",
-  "metaDescription": "Брокерді локальді тестілеу",
-  "sectionTitle": "Брокерді локальді тестілеу",
-  "uuid": "0bb7e012-6206-473b-a3ec-c8faba18c34a",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Брокерді локальді тестілеу",
+    "shortDescription": "",
+    "metaDescription": "Брокерді локальді тестілеу",
+    "sectionTitle": "Брокерді локальді тестілеу"
 }

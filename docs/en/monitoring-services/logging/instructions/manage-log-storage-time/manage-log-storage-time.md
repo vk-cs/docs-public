@@ -1,12 +1,23 @@
-# {heading(Setting log storage time)[id=logging-manage-log-storage-time]}
+# Setting log storage time {params[number=1;position=prefix;anchor=logging-manage-log-storage-time]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{tabs}
 
-{tab(Management console)}
+<info>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to **Monitoring** → **Logging**.
 1. Click the **Settings** button.
 1. On the **Log storage time** tab, set the parameters:
@@ -16,6 +27,5 @@
 
 1. Click the **Save** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

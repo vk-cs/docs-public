@@ -1,6 +1,13 @@
-# {heading(Prometheus, Node exporter және Grafana көмегімен Redis мониторингі)[id=dbaas-case-node-exporter]}
+# Prometheus, Node exporter және Grafana көмегімен Redis мониторингі {params[number=1;position=prefix;anchor=dbaas-case-node-exporter]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Prometheus](https://prometheus.io/) — процестерден (exporters) алынатын метрикаларды жинауға және сақтауға арналған сервер. Жиналған деректерді Prometheus веб-интерфейсі арқылы да, жеке визуализация құралдары арқылы да, мысалы, [Grafana](https://grafana.com/docs/grafana/latest/) арқылы қарауға болады.
 
@@ -12,11 +19,11 @@
 
 Prometheus сервері, ДҚБЖ және Grafana бөлек ВМ-дерде өрістетіледі.
 
-## {heading(Дайындық қадамдары)[id=dbaas-case-node-exporter-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=dbaas-case-node-exporter-prepare]}
 
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Виртуалды желі жасаңыз]}, мысалы,
+1. [Виртуалды желі жасаңыз](../../../../networks/vnet/instructions/net#vnet-net-add), мысалы,
    `monitoring-net`.
-1. Prometheus сервері үшін {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=ВМ жасаңыз]}:
+1. Prometheus сервері үшін [ВМ жасаңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create):
 
     - атауы: `Centos_8_5_Prometheus`;
     - операциялық жүйе: CentOS 8.4;
@@ -26,7 +33,7 @@ Prometheus сервері, ДҚБЖ және Grafana бөлек ВМ-дерде 
 
    Жасалған инстанстың ішкі IP мекенжайы: `10.0.3.7`.
 
-1. {linkto(../../instructions/create/create-single-replica#dbaas-create-single-replica)[text=ДҚ инстансын жасаңыз]}:
+1. [ДҚ инстансын жасаңыз](../../instructions/create/create-single-replica#dbaas-create-single-replica):
 
     - атауы: `Redis-5`;
     - ДҚБЖ: Redis 5;
@@ -37,11 +44,11 @@ Prometheus сервері, ДҚБЖ және Grafana бөлек ВМ-дерде 
 
 1. `monitoring-net` желісінде [Grafana 10 өрістетіңіз](../../../../applications-and-services/marketplace/initial-configuration/grafana-start).
 
-## {heading(2. Prometheus орнатыңыз және баптаңыз)[id=dbaas-case-node-exporter-install-prometheus]}
+## 2. Prometheus орнатыңыз және баптаңыз {params[number=1.2;position=prefix;anchor=dbaas-case-node-exporter-install-prometheus]}
 
 1. `Redis-5` ДҚ инстансы үшін **Node
-   exporter** кеңейтімін {linkto(../../instructions/managing-extensions#dbaas-managing-extensions-install)[text=орнатыңыз]}. Орнату кезінде `listen_port` = `9100` параметрін көрсетіңіз.
-1. `Centos_8_5_Prometheus` ВМ-не {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=қосылыңыз]}.
+   exporter** кеңейтімін [орнатыңыз](../../instructions/managing-extensions#dbaas-managing-extensions-install). Орнату кезінде `listen_port` = `9100` параметрін көрсетіңіз.
+1. `Centos_8_5_Prometheus` ВМ-не [қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix).
 1. Prometheus-ті жүктеп алып, жүктелген архивті ашыңыз:
 
    ```console
@@ -123,7 +130,9 @@ Prometheus сервері, ДҚБЖ және Grafana бөлек ВМ-дерде 
 
    Команда шығысында `active` күйі болуы керек.
 
-   {cut(Күтілетін шығыс мысалы)}
+   <details>
+   <summary>Күтілетін шығыс мысалы</summary>
+
 
     ```console
     prometheus.service - Prometheus
@@ -147,7 +156,8 @@ Prometheus сервері, ДҚБЖ және Grafana бөлек ВМ-дерде 
     Nov 20 16:11:25 centos-8-5-prometheus.novalocal prometheus[1065]: ts=2023-11-20T16:11:25.327Z caller=manager.go:995 level=info component="rule manager" msg="Starting rule manager..."
     ```
 
-   {/cut}
+   
+   </details>
 
 1. Деректер жиналуы үшін бірнеше минут күтіңіз.
 1. `http://87.239.239.239:9090` мекенжайына өтіңіз.
@@ -160,20 +170,22 @@ Prometheus сервері, ДҚБЖ және Grafana бөлек ВМ-дерде 
     - `http://87.239.239.239:9090/consoles/index.html.example` мекенжайы бойынша [үлгі графиктер жиындарын](https://prometheus.io/docs/visualization/consoles/) ашыңыз.
 
 1. (Опционалды) `Centos_8_5_Prometheus` ВМ-нен Floating
-   IP-мекенжайын {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate)[text=ажыратыңыз]}.
+   IP-мекенжайын [ажыратыңыз](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate).
 
-## {heading(3. Grafana жүйесінде деректерді визуализациялауды баптаңыз)[id=dbaas-case-node-exporter-grafana]}
+## 3. Grafana жүйесінде деректерді визуализациялауды баптаңыз {params[number=1.3;position=prefix;anchor=dbaas-case-node-exporter-grafana]}
 
 1. Grafana веб-интерфейсіне өтіңіз.
 1. Жаңа деректер көзін (data
    source) [қосыңыз](https://grafana.com/docs/grafana/v10.0/administration/data-source-management/): **Prometheus server URL** өрісінде `http://10.0.3.7:9090` көрсетіңіз.
 1. Алынатын деректерді визуализациялау үшін графиктер жиындарын [орнатыңыз](https://grafana.com/docs/grafana/v10.0/dashboards/build-dashboards/create-dashboard/), мысалы, дайын нұсқаны — [Node Exporter Full](https://grafana.com/grafana/dashboards/1860-node-exporter-full/) импорттау арқылы.
 
-## {heading(4. (Опционалды) Сынақ жүктемесінен кейін мониторинг деректерін тексеріңіз)[id=dbaas-case-node-exporter-check-data]}
+## 4. (Опционалды) Сынақ жүктемесінен кейін мониторинг деректерін тексеріңіз {params[number=1.4;position=prefix;anchor=dbaas-case-node-exporter-check-data]}
 
 1. `Redis-5` ВМ-не өзіңізге ыңғайлы тәсілмен сынақ жүктемесін жасаңыз.
 
-   {cut(sysbench утилитасымен мысал)}
+   <details>
+   <summary>sysbench утилитасымен мысал</summary>
+
 
    ```console
    sysbench cpu  --cpu-max-prime=2000000 --time=60 run
@@ -183,23 +195,28 @@ Prometheus сервері, ДҚБЖ және Grafana бөлек ВМ-дерде 
    sysbench mutex --time=60 run
    ```
 
-   {/cut}
+   
+   </details>
 
-   {note:warn}
+   <warn>
+
+   
 
    Cloud Databases сервисінің виртуалды машиналарына қосымша БҚ орнату тек [техникалық қолдау](/kz/contacts) арқылы сұрау жіберу жолымен ғана мүмкін.
 
-   {/note}
+   
+
+   </warn>
 
 1. Grafana графиктеріндегі көрсеткіштердің өзгергеніне көз жеткізіңіз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=dbaas-case-node-exporter-delete-resources]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=dbaas-case-node-exporter-delete-resources]}
 
 Құрылған ресурстар тарификацияланады және квоталарды жұмсайды. Егер олар енді қажет болмаса:
 
-1. Өрістетілген виртуалды машиналарды {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=жойыңыз]}.
+1. Өрістетілген виртуалды машиналарды [жойыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
 1. Grafana бар виртуалды машинаны [жойыңыз](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete).
 1. `Centos_8_5_Prometheus` виртуалды машинасына тағайындалған Floating
-   IP-мекенжайын {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=жойыңыз]}.
-1. Виртуалды IP мекенжайы тағайындалған портты {linkto(../../../../networks/vnet/instructions/ports#vnet-ports-delete)[text=жойыңыз]}.
-1. `monitoring-net` желісін {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=жойыңыз]}.
+   IP-мекенжайын [жойыңыз](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete).
+1. Виртуалды IP мекенжайы тағайындалған портты [жойыңыз](../../../../networks/vnet/instructions/ports#vnet-ports-delete).
+1. `monitoring-net` желісін [жойыңыз](../../../../networks/vnet/instructions/net#vnet-net-delete).

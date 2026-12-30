@@ -1,5 +1,12 @@
-# {heading(VK Капча)[id=captcha]}
+# VK Капча {params[number=1;position=prefix;anchor=captcha]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Капча — цифрлық өзара әрекеттесулерді верификациялау қызметі, ол нақты уақыт режимінде пайдаланушының кім екенін — адам ба, әлде бот па — анықтайды.

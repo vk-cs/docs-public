@@ -1,17 +1,30 @@
-# {heading(Сервисті жүктеу кезеңдері)[id=saas_upload_phases]}
+# Сервисті жүктеу кезеңдері {params[number=1;position=prefix;anchor=saas_upload_phases]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Сервисті дүкенге жүктеп отырған пайдаланушының бұлтты платформада есептік жазбасы (жеке кабинеті) болуы тиіс. Тіркелу нұсқаулығы [Регистрация в {var(cloud)}](/kz/intro/onboarding/account) бөлімінде берілген.
 
-SaaS-қосымшасын дүкенге жүктеу кезеңдері ({linkto(#pic_saas_upload)[text=%number сурет]}):
+<info>
 
-1. {linkto(../saas_upload_localtest#saas_upload_localtest)[text=%text]}.
-1. {linkto(../saas_upload_env#saas_upload_env)[text=%text]}.
-1. {linkto(../saas_upload_registration#saas_upload_registration)[text=%text]}.
-1. {linkto(../saas_upload_testmarketplace#saas_upload_testmarketplace)[text=%text]}.
-1. {linkto(../saas_upload_publish#saas_upload_publish)[text=%text]}.
 
-{caption(Сурет {counter(pic)[id=numb_pic_saas_upload]} — SaaS-қосымшасын жүктеу)[align=center;position=under;id=pic_saas_upload;number={const(numb_pic_saas_upload)} ]}
-![pic1](../../../assets/SaaS_upload.png){params[noBorder=true]}
-{/caption}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Сервисті дүкенге жүктеп отырған пайдаланушының бұлтты платформада есептік жазбасы (жеке кабинеті) болуы тиіс. Тіркелу нұсқаулығы [Регистрация в VK Cloud](/kz/intro/onboarding/account) бөлімінде берілген.
+
+SaaS-қосымшасын дүкенге жүктеу кезеңдері ([1 сурет](#pic_saas_upload)):
+
+1. [Брокерді жергілікті тестілеу](../saas_upload_localtest#saas_upload_localtest).
+1. [Брокерді ортада орнату](../saas_upload_env#saas_upload_env).
+1. [Брокерді тіркеу](../saas_upload_registration#saas_upload_registration).
+1. [Дүкендегі қызметті тестілеу](../saas_upload_testmarketplace#saas_upload_testmarketplace).
+1. [Сервисті жариялау](../saas_upload_publish#saas_upload_publish).
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_saas_upload" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/SaaS_upload.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 1 — SaaS-қосымшасын жүктеу</div>
+</div>

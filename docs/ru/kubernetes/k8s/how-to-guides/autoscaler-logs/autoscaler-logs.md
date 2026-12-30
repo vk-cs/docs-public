@@ -1,28 +1,37 @@
-# {heading(Просмотр логов агента автоматического масштабирования)[id=k8s-autoscaler-logs]}
+# Просмотр логов агента автоматического масштабирования {params[number=1;position=prefix;anchor=k8s-autoscaler-logs]}
 
-{linkto(../../concepts/cluster-autoscaler#k8s-cluster-autoscaler)[text=Агент автоматического масштабирования]} кластера Kubernetes (Cluster Autoscaler) отслеживает нагрузку на worker-узлы кластера, при необходимости уменьшая или увеличивая их количество. Вы можете просматривать логи {linkto(../../concepts/scale#k8s-scale-autoscaling)[text=автоматического масштабирования]} для диагностики проблем.
+[Агент автоматического масштабирования](../../concepts/cluster-autoscaler#k8s-cluster-autoscaler) кластера Kubernetes (Cluster Autoscaler) отслеживает нагрузку на worker-узлы кластера, при необходимости уменьшая или увеличивая их количество. Вы можете просматривать логи [автоматического масштабирования](../../concepts/scale#k8s-scale-autoscaling) для диагностики проблем.
 
 Подробнее об агенте автоматического масштабирования и работе с ним в [официальной документации](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md) Cluster Autoscaler. 
 
-## {heading(Подготовительные шаги)[id=k8s-autoscaler-logs-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=k8s-autoscaler-logs-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=magnum]}
-1. {linkto(../../connect/kubectl#k8s-kubectl)[text=Установите и настройте]} `kubectl`, если это еще не сделано.
-1. {linkto(../../connect/kubectl#k8s-kubectl-check-connection)[text=Подключитесь]} к кластеру при помощи `kubectl`.
 
-## {heading(1. Определите имя пода агента автоматического масштабирования)[id=k8s-autoscaler-logs-review]}
+
+1. [Создайте](/ru/kubernetes/k8s/instructions/create-cluster/create-webui#k8s-create-webui) кластер Kubernetes актуальной версии, если это еще не сделано.
+
+1. [Установите и настройте](../../connect/kubectl#k8s-kubectl) `kubectl`, если это еще не сделано.
+1. [Подключитесь](../../connect/kubectl#k8s-kubectl-check-connection) к кластеру при помощи `kubectl`.
+
+## 1. Определите имя пода агента автоматического масштабирования {params[number=1.2;position=prefix;anchor=k8s-autoscaler-logs-review]}
 
 Имя пода агента автоматического масштабирования, как правило, начинается с `cluster-autoscaler`. Чтобы определить его, воспользуйтесь одним из способов:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>kubectl</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{linkto(../../instructions/manage-resources#k8s-manage-resources-view-resources)[text=Просмотрите]} список подов кластера в личном кабинете {var(cloud)}.
 
-{/tab}
+[Просмотрите](../../instructions/manage-resources#k8s-manage-resources-view-resources) список подов кластера в личном кабинете VK Cloud.
 
-{tab(kubectl)}
+</tabpanel>
+<tabpanel>
+
+
 
 Просмотрите список подов в пространстве `kube-system` с помощью команды:
 
@@ -30,11 +39,10 @@
 kubectl get pods -n kube-system | grep cluster-autoscaler
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(2. Просмотрите логи пода агента автоматического масштабирования)[id=k8s-autoscaler-logs-autoscaling-agent]}
+## 2. Просмотрите логи пода агента автоматического масштабирования {params[number=1.3;position=prefix;anchor=k8s-autoscaler-logs-autoscaling-agent]}
 
 Выполните команду: 
 
@@ -48,7 +56,7 @@ kubectl logs <ИМЯ_ПОДА> -n kube-system
 kubectl logs -f <ИМЯ_ПОДА> -n kube-system
 ```
 
-## {heading(3. Просмотрите события кластера)[id=k8s-autoscaler-logs-cluster-events]}
+## 3. Просмотрите события кластера {params[number=1.4;position=prefix;anchor=k8s-autoscaler-logs-cluster-events]}
 
 1. Получите информацию о событиях, происходящих в кластере:
 
@@ -64,6 +72,10 @@ kubectl logs -f <ИМЯ_ПОДА> -n kube-system
 
 Подробнее о работе с событиями в [официальной документации Kubernetes](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_events/).
 
-## {heading(Удалите неиспользуемые ресурсы)[id=k8s-autoscaler-logs-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=k8s-autoscaler-logs-delete]}
 
-{include(/ru/_includes/_delete-test-cluster.md)}
+
+Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если вы создали кластер в тестовых целях и он вам больше не нужен:
+
+- [остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) его, чтобы воспользоваться им позже;
+- [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

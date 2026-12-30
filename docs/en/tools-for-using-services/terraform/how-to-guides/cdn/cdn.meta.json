@@ -1,14 +1,8 @@
 {
-  "title": "CDN",
-  "shortDescription": "How to use Terraform to manage the CDN service objects",
-  "metaDescription": "How to use Terraform to manage the CDN service objects",
-  "sectionTitle": "CDN",
-  "icon": "",
-  "weight": 30,
-  "uuid": "83049232-592e-4050-9f49-f071b2c6e2d1",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "CDN",
+    "shortDescription": "How to use Terraform to manage the CDN service objects",
+    "metaDescription": "How to use Terraform to manage the CDN service objects",
+    "sectionTitle": "CDN",
+    "icon": "",
+    "weight": 30
 }

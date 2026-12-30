@@ -1,23 +1,8 @@
 {
-  "title": "Тұжырымдамалар",
-  "shortDescription": "Қолданбалар дүкенінің жұмыс істеу ерекшеліктері",
-  "metaDescription": "Marketplace: сервис түрлері, жекелеген сервистер туралы мәліметтер.",
-  "sectionTitle": "Тұжырымдамалар",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "3d1a2fac-48f0-435a-a8bc-7852ec149a5b"
+    "title": "Тұжырымдамалар",
+    "shortDescription": "Қолданбалар дүкенінің жұмыс істеу ерекшеліктері",
+    "metaDescription": "Marketplace: сервис түрлері, жекелеген сервистер туралы мәліметтер.",
+    "sectionTitle": "Тұжырымдамалар",
+    "icon": "",
+    "weight": 1
 }

@@ -2,17 +2,19 @@
 
 Чтобы выполнить данный сценарий, требуется установленный и настроенный сервер для ELK на ОС Ubuntu 18.04 LTS x86_64.
 
-{note:warn}
+<warn>
+
+
 
 **Внимание!**
 
 При использовании других серверов и оборудования некоторые шаги сценария могут отличаться от описанных ниже.
 
-{/note}
+</warn>
 
 ## Схема работы
 
-![Scheme of work](assets/1575925083095-1575925083095.png){params[width=68%; height=68%;noBorder=true]}
+<img src="assets/1575925083095-1575925083095.png" alt="Scheme of work" class="pp-img--align-left pp-img-noBorder" width="68%" height="68%" />
 
 Стек ELK состоит из трех компонентов:
 
@@ -345,11 +347,13 @@ setup.kibana:
   password: "пароль"
 ```
 
-{note:info}
+<info>
+
+
 
 Логин и пароль требуются для доступа Filebeat в Kibana с целью загрузки типовых dashboard под известные наборы данных.
 
-{/note}
+</info>
 
 5.  Логи будут пересылаться в Logstash, поэтому закомментируйте секцию output.elasticsearch и укажите IP-адрес сервера, на котором расположен Logstash, в секции output.logstash:
 

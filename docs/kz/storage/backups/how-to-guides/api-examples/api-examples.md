@@ -1,14 +1,21 @@
-# {heading(API қолдану мысалдары)[id=backup-api-examples]}
+# API қолдану мысалдары {params[number=1;position=prefix;anchor=backup-api-examples]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Төменде {var(cloud)} қызметінің {linkto(../../../../tools-for-using-services/api/api-spec/backup-api#api-spec-karboii)[text=API Karboii]} қолдану мысалдары келтірілген.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Төменде VK Cloud қызметінің [API Karboii](../../../../tools-for-using-services/api/api-spec/backup-api#api-spec-karboii) қолдану мысалдары келтірілген.
 
 Келтірілген мысалдарды орындау үшін:
 
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable)[text=Белсендірілгеніне]} API арқылы қолжетімділік көз жеткізіңіз.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token)[text=Рұқсат токенін алыңыз]} `X-Subject-Token`.
-1. Karboii қызметі үшін {linkto(../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints)[text=эндпоинтті анықтаңыз]}.
+1. [Белсендірілгеніне](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable) API арқылы қолжетімділік көз жеткізіңіз.
+1. [Рұқсат токенін алыңыз](../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token) `X-Subject-Token`.
+1. Karboii қызметі үшін [эндпоинтті анықтаңыз](../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints).
 
 Сұрау мысалдарында мыналар қолданылады:
 
@@ -36,7 +43,7 @@
   +-----------------------------+-----------------------------------------------------------+
   ```
 
-## {heading(Жасалған сақтық көшірме жоспарларының тізімін алу)[id=backup-api-examples-get-plan]}
+## Жасалған сақтық көшірме жоспарларының тізімін алу {params[number=1.1;position=prefix;anchor=backup-api-examples-get-plan]}
 
 Сұрау мысалы:
 
@@ -47,7 +54,9 @@ curl -X GET \
 https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans
 ```
 
-{cut(Жауап мысалы)}
+<details>
+<summary>Жауап мысалы</summary>
+
 
 ```json
 {
@@ -69,18 +78,17 @@ https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans
     ]
 }
 ```
+</details>
 
-{/cut}
-
-## {heading(ВМ үшін жаңа сақтық көшірме жоспарын жасау)[id=backup-api-examples-create-plan]}
+## ВМ үшін жаңа сақтық көшірме жоспарын жасау {params[number=1.2;position=prefix;anchor=backup-api-examples-create-plan]}
 
 Сақтық көшірме жоспарын жасау үшін:
 
-1. Сақтық көшірме жасауды қамтамасыз ететін қызметтің {linkto(#backup-api-examples-get-provider-id)[text=идентификаторын алыңыз]} (`provider_id`).
-1. Сақтық көшірме жоспарының негізгі баптауларын белгілейтін `plan` нысанын {linkto(#backup-api-examples-post-plan)[text=жасаңыз]}.
-1. Сақтық көшірмелерді іске қосу кестесін белгілейтін {linkto(#backup-api-examples-post-trigger)[text=триггер жасаңыз]}.
+1. Сақтық көшірме жасауды қамтамасыз ететін қызметтің [идентификаторын алыңыз](#backup-api-examples-get-provider-id) (`provider_id`).
+1. Сақтық көшірме жоспарының негізгі баптауларын белгілейтін `plan` нысанын [жасаңыз](#backup-api-examples-post-plan).
+1. Сақтық көшірмелерді іске қосу кестесін белгілейтін [триггер жасаңыз](#backup-api-examples-post-trigger).
 
-### {heading({counter(backup-api)}. Провайдер идентификаторын алу)[id=backup-api-examples-get-provider-id]}
+### 1. Провайдер идентификаторын алу {params[number=1.2.1;position=prefix;anchor=backup-api-examples-get-provider-id]}
 
 Сұрау мысалы:
 
@@ -91,7 +99,9 @@ curl -X GET \
     https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/providers
 ```
 
-{cut(Жауап мысалы)}
+<details>
+<summary>Жауап мысалы</summary>
+
 
 ```json
 {
@@ -105,10 +115,9 @@ curl -X GET \
     ]
 }
 ```
+</details>
 
-{/cut}
-
-### {heading({counter(backup-api)}. Сақтық көшірме жоспарын жасау)[id=backup-api-examples-post-plan]}
+### 2. Сақтық көшірме жоспарын жасау {params[number=1.2.2;position=prefix;anchor=backup-api-examples-post-plan]}
 
 `provider_id` = `37997f75-0637-XXXX-bf7e-49ff2ff11fa5` қолданылады, өйткені жоспар дерекқор инстансы үшін емес, виртуалды машина үшін жасалады.
 
@@ -137,7 +146,9 @@ curl -X POST \
         https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans
 ```
 
-{cut(Жауап мысалы)}
+<details>
+<summary>Жауап мысалы</summary>
+
 
 ```json
 {
@@ -158,10 +169,9 @@ curl -X POST \
     }
 }
 ```
+</details>
 
-{/cut}
-
-### {heading({counter(backup-api)}. Триггер жасау)[id=backup-api-examples-post-trigger]}
+### 3. Триггер жасау {params[number=1.2.3;position=prefix;anchor=backup-api-examples-post-trigger]}
 
 Сұрау мысалы:
 
@@ -184,7 +194,9 @@ curl -s -X POST \
     https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/triggers
 ```
 
-{cut(Жауап мысалы)}
+<details>
+<summary>Жауап мысалы</summary>
+
 
 ```json
 {
@@ -201,5 +213,4 @@ curl -s -X POST \
     }
 }
 ```
-
-{/cut}
+</details>

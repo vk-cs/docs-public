@@ -1,12 +1,6 @@
 {
-  "title": "Дүкендегі қызметті тестілеу",
-  "shortDescription": "",
-  "metaDescription": "Дүкендегі қызметті тестілеу",
-  "sectionTitle": "Дүкендегі қызметті тестілеу",
-  "uuid": "2ffb94d4-62d9-4bbf-8a11-a6e76ab813ea",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Дүкендегі қызметті тестілеу",
+    "shortDescription": "",
+    "metaDescription": "Дүкендегі қызметті тестілеу",
+    "sectionTitle": "Дүкендегі қызметті тестілеу"
 }

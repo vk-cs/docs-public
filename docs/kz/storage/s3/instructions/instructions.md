@@ -1,7 +1,12 @@
-# {heading(Пошаговые нұсқаулар)[id=s3-instructions]}
+# Пошаговые нұсқаулар {params[number=1;position=prefix;anchor=s3-instructions]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
-{var(s3)} объектілік қоймасын және оның ресурстарын басқарудың стандартты операциялары.
-{/ifdef}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage объектілік қоймасын және оның ресурстарын басқарудың стандартты операциялары.

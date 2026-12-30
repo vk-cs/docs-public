@@ -1,18 +1,33 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To upload your image-based application to the Marketplace of the cloud platform, you first need to prepare an image of the VM where an instance of your application will be installed, and upload it to the VK Cloud platform. Below is how to do this using Packer or the capabilities of the VK Cloud personal dashboard.
 
 The recommended way to create an image is with Packer.
 
-{note:warn}
+<warn>
+
+
 
 Before your service is published on Marketplace, the image of your image-based application will be [published](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_upload/ibservice_upload_publish_image) in VK Cloud. Instances of your application for users who connected it via Marketplace will be deployed from this public image. The image data will be publicly accessible.
 
-{/note}
+</warn>
 
-{tabs}
-{tab(Creation with Packer)}
+<tabs>
+<tablist>
+<tab>Creation with Packer</tab>
+<tab>Creation via the personal dashboard</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Install Packer:
 
@@ -29,33 +44,48 @@ Before your service is published on Marketplace, the image of your image-based a
 
    The [official OpenStack website](https://docs.openstack.org/image-guide/obtain-images.html) provides links to images of some OSs that support operation with cloud platforms.
 
-   {note:info}
+   <info>
+
+   
 
    To avoid uploading a base image to the cloud platform yourself, use the images already uploaded to VK Cloud. The list of available OS images is provided in the table in the [target_os argument](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os) section. In this case, proceed directly to creating the Packer file.
 
-   {/note}
+   
+
+   </info>
 
 1. Convert the base image to the `RAW` format:
 
    1. Install the [qemu-img](https://www.qemu.org/docs/master/tools/qemu-img.html) utility on your local computer:
 
-      {tabs}
-      {tab(For RHEL-based images (CentOS, AlmaLinux, Rocky Linux))}
+      <tabs>
+      <tablist>
+      <tab>For RHEL-based images (CentOS, AlmaLinux, Rocky Linux)</tab>
+      <tab>For Debian-based images (Ubuntu)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       sudo yum install qemu-img
       ```
 
-      {/tab}
-
-      {tab(For Debian-based images (Ubuntu))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       sudo apt install qemu-utils
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Start the file conversion with the command:
 
@@ -98,7 +128,9 @@ Before your service is published on Marketplace, the image of your image-based a
    1. Create a Packer file named `<OS_NAME>.pkr.hcl`. For example, `altlinux.pkr.hcl`.
    1. In the file, describe the configuration of the VM on which the image will be based. The configuration file syntax description is available on the [official Packer website](https://developer.hashicorp.com/packer/docs/templates/hcl_templates).
 
-      {cut(Example of a VM configuration with Alt Linux P9 OS and deployment of an image-based application from an Ansible playbook)}
+      <details>
+      <summary>Example of a VM configuration with Alt Linux P9 OS and deployment of an image-based application from an Ansible playbook</summary>
+
       ```console
 
 # Network ID
@@ -157,13 +189,18 @@ Before your service is published on Marketplace, the image of your image-based a
         }
       }
       ```
-      {/cut}
+      
+      </details>
 
-      {note:info}
+      <info>
+
+      
 
       If you need to send metrics to the Cloud Monitoring service, describe the [monitoring agent installation](/en/tools-for-using-services/vendor-account/manage-apps/ib_cloud_monitoring) in the VM configuration.
 
-      {/note}
+      
+
+      </info>
 
       The OS username specified in the `ssh_username` and `user` arguments of the configuration depends on the operating system. The list of names is provided in the [Connecting to a Linux VM](/en/computing/iaas/instructions/vm/vm-connect/vm-connect-nix) section.
 
@@ -207,9 +244,10 @@ Before your service is published on Marketplace, the image of your image-based a
 
    1. In the VK Cloud personal dashboard, go to the **Cloud computing** → **Images** tab and make sure that the service VM image appears in the list of images.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Creation via the personal dashboard)}
+
 
 1. [Go](https://msk.cloud.vk.ru/app) to the VK Cloud personal dashboard.
 1. Create a VM:
@@ -218,11 +256,15 @@ Before your service is published on Marketplace, the image of your image-based a
    1. Click the **Add** button.
    1. In the VM creation form, set the parameters of the virtual machine.
 
-      {note:warn}
+      <warn>
+
+      
 
       The OS must meet the [service VM image requirements](/en/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/image_based#image_based_req_image).
 
-      {/note}
+      
+
+      </warn>
 
    1. Confirm the VM creation.
 
@@ -255,8 +297,14 @@ Before your service is published on Marketplace, the image of your image-based a
 
 1. Clean the VM of sensitive data using the commands:
 
-   {tabs}
-   {tab(For RHEL OS (CentOS, AlmaLinux, Rocky Linux))}
+   <tabs>
+   <tablist>
+   <tab>For RHEL OS (CentOS, AlmaLinux, Rocky Linux)</tab>
+   <tab>For Debian OS (Ubuntu)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
       ```console
 
@@ -291,8 +339,12 @@ Before your service is published on Marketplace, the image of your image-based a
       $ sudo sync
       ```
 
-   {/tab}
-   {tab(For Debian OS (Ubuntu))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
       ```console
 
@@ -326,8 +378,10 @@ Before your service is published on Marketplace, the image of your image-based a
       $ sudo sync
       ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Stop the VM:
 
@@ -347,5 +401,5 @@ Before your service is published on Marketplace, the image of your image-based a
    1. Specify a name for the image.
    1. Confirm the image creation. The ID of the created service VM image will be displayed in the row of this image.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,26 +1,44 @@
-# {heading(Cert-operator)[id=mk8s-install-advanced-cert-operator]}
+# Cert-operator {params[number=1;position=prefix;anchor=mk8s-install-advanced-cert-operator]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Before you start)[id=mk8s-install-advanced-cert-operator-prep]}
 
-{include(/en/_includes/_addon-prep.md)}
+<info>
 
-## {heading(Installing the add-on)[id=mk8s-install-advanced-cert-operator-install]}
 
-The {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator)[text=cert-operator]} add-on runs one pod on each worker node of the cluster. The pods synchronize CA certificates on the nodes. {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=Standard and quick installation]} are available.
+This article was translated with the help of artificial intelligence.
 
-{tabs}
+</info>
 
-{tab(Standard installation)}
+## Before you start {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-cert-operator-prep]}
+
+
+1. Review the [system requirements](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) of the add-on to make sure you have enough resources to install it.
+1. (Optional) Perform [manual scaling](/en/kubernetes/mk8s/instructions/scale#scale_worker_nodes) of worker node groups or set up [automatic scaling](/en/kubernetes/mk8s/instructions/scale#autoscale_worker_nodes).
+
+## Installing the add-on {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-cert-operator-install]}
+
+The [cert-operator](../../../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator) add-on runs one pod on each worker node of the cluster. The pods synchronize CA certificates on the nodes. [Standard and quick installation](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features) are available.
+
+<tabs>
+<tablist>
+<tab>Standard installation</tab>
+<tab>Quick installation</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Management console)}
-
-    1. [Navigate](https://msk.cloud.vk.ru/app/) to the {var(cloud)} management console.
+    1. [Navigate](https://msk.cloud.vk.ru/app/) to the VK Cloud management console.
     1. Select the project where the required cluster is located.
     1. Go to **Kubernetes Clusters → Kubernetes Clusters**.
     1. Click the name of the required cluster.
@@ -31,37 +49,50 @@ The {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-cert-ope
         - the selected version
         - the application name
         - the name of the namespace where the add-on will be installed (`cert-operator` by default)
-        - the {linkto(#mk8s-install-advanced-cert-operator-edit-code)[text=add-on configuration code]}
+        - the [add-on configuration code](#mk8s-install-advanced-cert-operator-edit-code)
 
-          {note:warn}
+          <warn>
+
+          
           An incorrectly specified configuration code may cause errors during installation or make the add-on inoperable.
-          {/note}
+          
+
+          </warn>
 
     1. Click the **Install add-on** button.
 
        The add-on installation in the cluster will start. This process may take a long time.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. (Optional) [Review the how-to guide on using cert-operator](../../../../how-to-guides/cert-operator#mk8s-cert-operator).
 
-1. (Optional) {linkto(../../../../how-to-guides/cert-operator#mk8s-cert-operator)[text=Review the how-to guide on using cert-operator]}.
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Quick installation)}
 
-{note:info}
+<info>
+
+
 The add-on configuration code cannot be edited during quick installation.
-{/note}
+
+</info>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Management console)}
-
-    1. [Navigate](https://msk.cloud.vk.ru/app/) to the {var(cloud)} management console.
+    1. [Navigate](https://msk.cloud.vk.ru/app/) to the VK Cloud management console.
     1. Select the project where the required cluster is located.
     1. Go to **Kubernetes Clusters → Kubernetes Clusters**.
     1. Click the name of the required cluster.
@@ -77,17 +108,17 @@ The add-on configuration code cannot be edited during quick installation.
 
        The add-on installation in the cluster will start. This process may take a long time.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. (Optional) [Review the how-to guide on using cert-operator](../../../../how-to-guides/cert-operator#mk8s-cert-operator).
 
-1. (Optional) {linkto(../../../../how-to-guides/cert-operator#mk8s-cert-operator)[text=Review the how-to guide on using cert-operator]}.
+</tabpanel>
+</tabs>
 
-{/tab}
-
-{/tabs}
-
-## {heading(Editing the add-on configuration code during installation)[id=mk8s-install-advanced-cert-operator-edit-code]}
+## Editing the add-on configuration code during installation {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-cert-operator-edit-code]}
 
 You can edit the add-on code only during standard installation.
 

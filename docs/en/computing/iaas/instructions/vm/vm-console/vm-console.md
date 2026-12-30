@@ -1,10 +1,12 @@
 In emergency situations and when there is no [connection to the VM](../vm-connect/vm-connect-nix#iaas-vm-connect-nix-os) over the network, use [VNC console](#the-vnc-console) or view [VM message logs](#vm_message_logs).
 
-{note:info}
+<info>
+
+
 
 Information about the user's actions with the VM and about changes in its state is contained in the [event log](../vm-manage#iaas-vm-manage-view-logs) OpenStack.
 
-{/note}
+</info>
 
 ## The VNC console
 
@@ -24,18 +26,26 @@ To connect VM via VNC console:
 
 1. Open the console:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Management console</tab>
+    <tab>OpenStack CLI</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Management console)}
+    
     
     1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
     1. Go to the **Cloud Servers → Virtual machines** section.
     1. In the list of virtual machines, click on the name of the VM you need.
     1. Go to the **Console** tab.
 
-    {/tab}
-
-    {tab(OpenStack CLI)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -58,15 +68,20 @@ To connect VM via VNC console:
 
     1. Use the link to open the VNC console page in the browser.
 
-       {note:info}
+       <info>
+
+       
 
        If the link has expired, run the command again to get a new link.
 
-      {/note}
+      
 
-    {/tab}
+       </info>
 
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
 1. If the virtual machine is not running, click the start button on the tab.
 1. [Set a password](../vm-manage#iaas-vm-manage-password) to log into the OS if you haven't done it already. Write down the account name and password.
@@ -78,7 +93,7 @@ VNC console control buttons are available in the VK Cloud management console int
 - **Send CtrAltDel** — the action of the button depends on the VM's operating system (reboot, opening the lock window, etc.).
 - **Update Session** — use it to reconnect to the VNC console.
 
-## {heading(VM message logs)[id=vm_message_logs]}
+## VM message logs {params[anchor=vm_message_logs]}
 
 OpenStack provides support for a console running through a VM serial port. This allows you to view the boot logs and other diagnostic information, regardless of the state of the operating system and access to the VM over the network.
 
@@ -88,9 +103,13 @@ If the VM was created from a custom image, configure the console. To do this, ad
 console=tty0 console=ttyS0,115200n8
 ```
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -106,6 +125,5 @@ Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/
    openstack console log show --lines <number of entries> <virtual machine ID>
   ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

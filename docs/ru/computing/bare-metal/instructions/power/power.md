@@ -1,12 +1,16 @@
-# {heading(Управление питанием)[id=bare-metal-power]}
+# Управление питанием {params[number=1;position=prefix;anchor=bare-metal-power]}
 
-## {heading(Включение)[id=bare-metal-power-turn-on]}
+## Включение {params[number=1.1;position=prefix;anchor=bare-metal-power-turn-on]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **Серверы**.
 1. Убедитесь, что сервер в состоянии `Выключен`.
 1. Включите сервер одним из способов:
@@ -21,21 +25,27 @@
      1. В списке серверов Bare Metal нажмите на имя нужного сервера.
      1. На странице сервера нажмите **Включить** и подтвердите действие.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Выключение {params[number=1.2;position=prefix;anchor=bare-metal-power-turn-off]}
 
-## {heading(Выключение)[id=bare-metal-power-turn-off]}
+<info>
 
-{note:info}
+
 При выключении сервера через личный кабинет выполняется попытка завершения работы операционной системы (graceful shutdown). Если попытка неуспешна, сервер выключается по питанию (power cycling).
-{/note}
 
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **Серверы**.
 1. Убедитесь, что сервер в состоянии `Включен`.
 1. Выключите сервер одним из способов:
@@ -50,21 +60,27 @@
      1. В списке серверов Bare Metal нажмите на имя нужного сервера.
      1. На странице сервера нажмите **Выключить** и подтвердите действие.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Перезагрузка {params[number=1.3;position=prefix;anchor=bare-metal-power-reboot]}
 
-## {heading(Перезагрузка)[id=bare-metal-power-reboot]}
+<info>
 
-{note:info}
+
 При перезагрузке сервера через личный кабинет выполняется попытка завершения работы операционной системы (graceful shutdown). Если попытка неуспешна, то происходит принудительный перезапуск, что соответствует выключению и включению питания (power cycling).
-{/note}
 
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **Серверы**.
 1. Убедитесь, что сервер в состоянии `Включен`.
 1. Перезагрузите сервер одним из способов:
@@ -79,6 +95,5 @@
      1. В списке серверов Bare Metal нажмите на имя нужного сервера.
      1. На странице сервера нажмите **Перезагрузить** и подтвердите действие.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

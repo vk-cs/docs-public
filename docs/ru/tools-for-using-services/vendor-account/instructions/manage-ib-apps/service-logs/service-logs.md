@@ -8,27 +8,36 @@
 1. Найдите в списке и сохраните значение файла cookie `sid`.
 1. Получите JWT-токен авторизации в Marketplace, выполнив команду:
 
-    {tabs}
-
-    {tab(Linux (bash))}
+    <tabs>
+    <tablist>
+    <tab>Linux (bash)</tab>
+    <tab>Windows (cmd)</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```console
     curl -X POST https://cloud.vk.ru/marketplace/api/um/v1/tokens/sid \
     --cookie 'sid=<SID>'
     ```
 
-    {/tab}
-
-    {tab(Windows (cmd))}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```console
     curl -X POST https://cloud.vk.ru/marketplace/api/um/v1/tokens/sid ^
     --cookie "sid=<SID>"
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
     Здесь `<SID>` — значение файла cookie `sid`.
 
@@ -36,27 +45,36 @@
 
 1. Получите лог инстанса сервиса:
 
-    {tabs}
-
-    {tab(Linux (bash))}
+    <tabs>
+    <tablist>
+    <tab>Linux (bash)</tab>
+    <tab>Windows (cmd)</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```console
     curl -v https://cloud.vk.ru/marketplace/api/notifications/api/v1/instance?uuid=<UUID> \
     -H 'Authorization: Bearer <JWT_TOKEN>'
     ```
 
-    {/tab}
-
-    {tab(Windows (cmd))}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```console
     curl -v https://cloud.vk.ru/marketplace/api/notifications/api/v1/instance?uuid=<UUID> ^
     -H "Authorization: Bearer <JWT_TOKEN>"
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
     Здесь:
 

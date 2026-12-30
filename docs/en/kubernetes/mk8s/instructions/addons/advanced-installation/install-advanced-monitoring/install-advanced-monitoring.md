@@ -1,20 +1,32 @@
-## {heading(Before you begin)[id=prep]}
+## Before you begin {params[anchor=prep]}
 
-{include(/en/_includes/_addon-prep.md)}
 
-## {heading(Installing add-on)[id=installing_addon]}
+1. Review the [system requirements](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) of the add-on to make sure you have enough resources to install it.
+1. (Optional) Perform [manual scaling](/en/kubernetes/mk8s/instructions/scale#scale_worker_nodes) of worker node groups or set up [automatic scaling](/en/kubernetes/mk8s/instructions/scale#autoscale_worker_nodes).
+
+## Installing add-on {params[anchor=installing_addon]}
 
 [Several installation options](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-install-features) are available for the add-on.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Standard installation</tab>
+<tab>Installation on dedicated worker nodes</tab>
+<tab>Quick installation</tab>
+</tablist>
+<tabpanel>
 
-{tab(Standard installation)}
+
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -28,33 +40,44 @@
       - the namespace where to install the add-on
       - the [add-on settings code](#editing_addon_settings_code_during_installation) (for example, to set a temporary password for the Grafana web interface)
 
-        {note:warn}
+        <warn>
+
+        
 
         Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-        {/note}
+        
+
+        </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   <!-- Terraform tab removed; when working on the TF task, take it from k8s and substitute the required values -->
    
-   {/tabs}
+   </tabpanel>
+   </tabs>
 
-{include(/en/_includes/_mk8s_kube_prometheus_stack_optional.md)}
 
-{/tab}
+1. (Optional) [Change the Prometheus disk size](#mk8s-install-advanced-monitoring-disk-change).
+1. (Optional) [Retrieve the Grafana password from a Kubernetes secret](#mk8s-install-advanced-monitoring-get-password).
+1. (Optional) [Connect to the Grafana web interface](../../../../connect/addons-ui#web-ui) included in the Kube Prometheus Stack addon.
 
-{tab(Installation on dedicated worker nodes)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Prepare a dedicated group of worker nodes to install the add-on, if it has not already been done:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -70,15 +93,20 @@
       - **Kubernetes labels**: key `addonNodes`, value `dedicated`.
       - **Node taints**: effect `NoSchedule`, key `addonNodes`, value `dedicated`.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -94,9 +122,14 @@
 
    1. Set the necessary tolerations and nodeSelector in the add-on settings code:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Ttolerations</tab>
+      <tab>nodeSelector</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Ttolerations)}
+      
             
       ```yaml
       tolerations:
@@ -115,9 +148,12 @@
       - `prometheus.prometheusSpec.tolerations`;
       - `kube-state-metrics.tolerations`.
 
-      {/tab}
       
-      {tab(nodeSelector)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```yaml
       nodeSelector:
@@ -133,45 +169,59 @@
       - `prometheus.prometheusSpec.nodeSelector`;
       - `kube-state-metrics.nodeSelector`.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
 
       Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-      {/note}
+      
+
+      </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   <!-- Terraform tab removed; when working on the TF task, take it from k8s and substitute the required values -->
    
-   {/tabs}
+   </tabpanel>
+   </tabs>
 
-{include(/en/_includes/_mk8s_kube_prometheus_stack_optional.md)}
 
-{/tab}
+1. (Optional) [Change the Prometheus disk size](#mk8s-install-advanced-monitoring-disk-change).
+1. (Optional) [Retrieve the Grafana password from a Kubernetes secret](#mk8s-install-advanced-monitoring-get-password).
+1. (Optional) [Connect to the Grafana web interface](../../../../connect/addons-ui#web-ui) included in the Kube Prometheus Stack addon.
 
-{tab(Quick installation)}
+</tabpanel>
+<tabpanel>
 
-{note:info}
+
+
+<info>
+
+
 
 During quick installation, the add-on settings code is not edited. A Kubernetes secret is created, containing a permanent password to sign in to the Grafana web interface.
 
 If this does not suit you, perform a **standard installation** or **installation on dedicated worker nodes**.
 
-{/note}
+</info>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -188,23 +238,24 @@ If this does not suit you, perform a **standard installation** or **installation
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   <!-- Terraform tab removed; when working on the TF task, take it from k8s and substitute the required values -->
    
-   {/tabs}
+   </tabpanel>
+   </tabs>
 
-{include(/en/_includes/_mk8s_kube_prometheus_stack_optional.md)}
 
-{/tab}
+1. (Optional) [Change the Prometheus disk size](#mk8s-install-advanced-monitoring-disk-change).
+1. (Optional) [Retrieve the Grafana password from a Kubernetes secret](#mk8s-install-advanced-monitoring-get-password).
+1. (Optional) [Connect to the Grafana web interface](../../../../connect/addons-ui#web-ui) included in the Kube Prometheus Stack addon.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Editing add-on settings code during installation)[id=editing_addon_settings_code_during_installation]}
+## Editing add-on settings code during installation {params[anchor=editing_addon_settings_code_during_installation]}
 
 Editing the addon configuration applies to both standard installation and installation on dedicated worker nodes. The full addon configuration along with field descriptions is available on [GitHub](https://github.com/prometheus-community/helm-charts/blob/main/charts/kube-prometheus-stack/values.yaml).
 
-### {heading(Setting temporary password for Grafana web interface)[id=mk8s-install-advanced-monitoring-temp-password]}
+### Setting temporary password for Grafana web interface {params[anchor=mk8s-install-advanced-monitoring-temp-password]}
 
 When installing an add-on with default parameters, a Kubernetes secret is created containing a permanent password to sign in to the Grafana web interface.
 
@@ -217,19 +268,23 @@ grafana:
 
 This field's value takes effect only during addon installation. If you change it for an already installed addon, the Kubernetes secret is updated, but the Grafana login password does not change: the `admin` user is stored in Grafana's database on PVC and isn't overwritten during updates. In this case, the password from the secret might not work for login.
 
-To change the password on an already installed addon, {linkto(#mk8s-install-advanced-monitoring-reset-password)[text=set]} a new password using the reset command or {linkto(#mk8s-install-advanced-monitoring-reinstall)[text=reinstall]} the addon after deleting the Grafana PVC.
+To change the password on an already installed addon, [set](#mk8s-install-advanced-monitoring-reset-password) a new password using the reset command or [reinstall](#mk8s-install-advanced-monitoring-reinstall) the addon after deleting the Grafana PVC.
 
 Once done with editing the add-on code, continue with the installation process.
 
-## {heading(Additional operations with the addon)[id=mk8s-install-advanced-monitoring-additional]}
+## Additional operations with the addon {params[anchor=mk8s-install-advanced-monitoring-additional]}
 
-### {heading(Changing the Prometheus disk size)[id=mk8s-install-advanced-monitoring-disk-change]}
+### Changing the Prometheus disk size {params[anchor=mk8s-install-advanced-monitoring-disk-change]}
 
 The Prometheus disk stores cluster monitoring data. If there is not enough space for them, or you want to increase the performance of the Prometheus disk, increase the disk size.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -240,19 +295,20 @@ The Prometheus disk stores cluster monitoring data. If there is not enough space
 7. Set the required disk size. The operation works only in the direction of increase.
 8. Click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Retrieving the Grafana password from a Kubernetes secret)[id=mk8s-install-advanced-monitoring-get-password]}
+### Retrieving the Grafana password from a Kubernetes secret {params[anchor=mk8s-install-advanced-monitoring-get-password]}
 
 If the add-on was installed without specifying a temporary password, the password value for entering the Grafana web interface can be obtained from the Kubernetes secret. If the `grafana.adminPassword` value was changed after installation, the password in the secret might not match the actual login password.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>kubectl</tab>
+</tablist>
+<tabpanel>
 
-<!--  Kubernetes Dashboard tab removed. For Headlamp: take the steps and k8s, replacing with Headlamp, or delete -->
 
-{tab(kubectl)}
 
 1. [Make sure](/en/kubernetes/mk8s/connect/kubectl#check_connection) that you can connect to the cluster using `kubectl`.
 
@@ -268,37 +324,45 @@ If the add-on was installed without specifying a temporary password, the passwor
 
 1. Get the password to sign in to Grafana from the Kubernetes secret using this name:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Windows (PowerShell))}
+   
       
    ```console
    $ENCODED = kubectl -n <NAMESPACE> get secret <GRAFANA_SECRET_NAME> -o jsonpath='{.data.admin-password}'; `
    [System.Text.Encoding]::Utf8.GetString([System.Convert]::FromBase64String($ENCODED)) | Write-Output
    ```
 
-   {/tab}
    
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    kubectl -n <NAMESPACE> get secret <GRAFANA_SECRET_NAME> -o jsonpath='{.data.admin-password}' | base64 --decode
    ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
    Here:
 
    - `<NAMESPACE>` is the namespace where the addon is installed.
    - `<GRAFANA_SECRET_NAME>` is the secret name from the output of the previous command.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Resetting the Grafana password)[id=mk8s-install-advanced-monitoring-reset-password]}
+### Resetting the Grafana password {params[anchor=mk8s-install-advanced-monitoring-reset-password]}
 
 If the password for the Grafana web interface has been lost or doesn't work (for example, the password in the Kubernetes secret doesn't match the actual password), you can set a new one.
 
@@ -324,15 +388,18 @@ If the password for the Grafana web interface has been lost or doesn't work (for
 
    If the password is successfully reset, the command output contains the message `Admin password changed successfully ✔`.
 
-### {heading(Reinstalling the addon with Grafana PVC deletion)[id=mk8s-install-advanced-monitoring-reinstall]}
+### Reinstalling the addon with Grafana PVC deletion {params[anchor=mk8s-install-advanced-monitoring-reinstall]}
 
 This method allows setting the Grafana password via the `grafana.adminPassword` field in the addon configuration.
 
-{note:warn}
-The PVC deletion also removes Grafana database data: custom dashboards, data sources, and other settings made through the web interface.
-{/note}
+<warn>
 
-1. {linkto(../../manage-addons#removing_addon)[text=Delete the]} `kube-prometheus-stack` addon.
+
+The PVC deletion also removes Grafana database data: custom dashboards, data sources, and other settings made through the web interface.
+
+</warn>
+
+1. [Delete the](../../manage-addons#removing_addon) `kube-prometheus-stack` addon.
 1. Check if the Grafana PVC still exists:
 
    ```console
@@ -352,4 +419,4 @@ The PVC deletion also removes Grafana database data: custom dashboards, data sou
    - `<NAMESPACE>` is the namespace where the addon was installed.
    - `<GRAFANA_PVC_NAME>` is the PVC name from the output of the previous command.
 
-1. Reinstall the addon and {linkto(#mk8s-install-advanced-monitoring-temp-password)[text=set]} the desired password in the configuration.
+1. Reinstall the addon and [set](#mk8s-install-advanced-monitoring-temp-password) the desired password in the configuration.

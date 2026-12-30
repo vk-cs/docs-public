@@ -1,14 +1,8 @@
 {
-  "title": "Скачивание копии через OpenStack CLI и API",
-  "shortDescription": "Как определить копии через OpenStack CLI или API, скачать их файлы из хранилища через AWS CLI и проверить целостность",
-  "metaDescription": "Как определить резервные копии диска ВМ через OpenStack CLI или API, скачать файлы из VK Object Storage с помощью AWS CLI и проверить их целостность.",
-  "sectionTitle": "Скачивание копии через OpenStack CLI и API",
-  "icon": "",
-  "weight": 1,
-  "uuid": "20ca8223-6fba-4b18-b0a6-22ba299a0151",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Скачивание копии через OpenStack CLI и API",
+    "shortDescription": "Как определить копии через OpenStack CLI или API, скачать их файлы из хранилища через AWS CLI и проверить целостность",
+    "metaDescription": "Как определить резервные копии диска ВМ через OpenStack CLI или API, скачать файлы из VK Object Storage с помощью AWS CLI и проверить их целостность.",
+    "sectionTitle": "Скачивание копии через OpenStack CLI и API",
+    "icon": "",
+    "weight": 1
 }

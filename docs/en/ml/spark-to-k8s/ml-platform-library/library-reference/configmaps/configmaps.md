@@ -1,78 +1,115 @@
-# {heading(Working with ConfigMaps)[id=mlspark-library-reference-configmaps]}
+# Working with ConfigMaps {params[number=1;position=prefix;anchor=mlspark-library-reference-configmaps]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 These methods allow you to work with [ConfigMaps](https://kubernetes.io/docs/concepts/configuration/configmap/) (configuration maps) of a Kubernetes cluster in the Managed Containers service, which provides the operation of the Managed Spark cluster. They are used to store configuration data: environment variables, command-line arguments, or configuration files. Using a ConfigMap allows you to separate the configuration of environment-specific data from the application code. This makes it easier to move your Spark applications between code runtime environments.
 
-{note:warn}
+<warn>
 
-The ConfigMap class does not provide secrecy or encryption of the stored data. To work with confidential data, use the {linkto(../secrets#mlspark-library-reference-secrets)[text=methods for working with secrets]} or third-party tools.
 
-{/note}
 
-## {heading(create_configmap_from_yaml)[id=mlspark-library-reference-configmaps-create_configmap_from_yaml]}
+The ConfigMap class does not provide secrecy or encryption of the stored data. To work with confidential data, use the [methods for working with secrets](../secrets#mlspark-library-reference-secrets) or third-party tools.
+
+</warn>
+
+## create_configmap_from_yaml {params[number=1.1;position=prefix;anchor=mlspark-library-reference-configmaps-create_configmap_from_yaml]}
 
 Create a ConfigMap in the specified namespace based on the provided manifest. The manifest must be in YAML format.
 
-Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
+Required token role: `Administrator`. [Learn more about token roles](../../authz#mlspark-library-authz).
 
-### {heading(Method arguments)[id=mlspark-library-reference-configmaps-create_configmap_from_yaml-arguments]}
+### Method arguments {params[number=1.1.1;position=prefix;anchor=mlspark-library-reference-configmaps-create_configmap_from_yaml-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Argument
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Argument</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ID of the Managed Spark cluster.
 
-(required)
-|`str`
-|The ID of the Managed Spark cluster.
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`configmap_yaml_path`
 
-The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path to the YAML file with the manifest to be passed to the Managed Spark cluster</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-|`configmap_yaml_path`
+(optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the namespace in which to create the ConfigMap. The namespace must exist, otherwise the ConfigMap will not be created.
 
-(required)
-|`str`
-|Path to the YAML file with the manifest to be passed to the Managed Spark cluster
+If the argument is omitted, the default value is used: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`namespace`
-
-(optional)
-|`str`
-|The name of the namespace in which to create the ConfigMap. The namespace must exist, otherwise the ConfigMap will not be created.
-
-If the argument is omitted, the default value is used: `default`
-|===
-
-### {heading(Return value)[id=mlspark-library-reference-configmaps-create_configmap_from_yaml-result]}
+### Return value {params[number=1.1.2;position=prefix;anchor=mlspark-library-reference-configmaps-create_configmap_from_yaml-result]}
 
 An object of the `K8sConfigmap` class with information about the created ConfigMap.
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Field
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`dict[str,str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ConfigMap data as `key: value` pairs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the ConfigMap</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the namespace in which the ConfigMap is created</p></td>
+</tr>
+</tbody>
+</table>
 
-|`data`
-|`dict[str,str]`
-|ConfigMap data as `key: value` pairs
+### Method signature, manifest examples, and example of using the method {params[number=1.1.3;position=prefix;anchor=mlspark-library-reference-configmaps-create_configmap_from_yaml-signature]}
 
-|`name`
-|`str`
-|The name of the ConfigMap
+<details>
+<summary>Method signature</summary>
 
-|`namespace`
-|`str`
-|The name of the namespace in which the ConfigMap is created
-|===
-
-### {heading(Method signature, manifest examples, and example of using the method)[id=mlspark-library-reference-configmaps-create_configmap_from_yaml-signature]}
-
-{cut(Method signature)}
 
 ```python
 create_configmap_from_yaml(cluster_id: str,
@@ -81,10 +118,11 @@ create_configmap_from_yaml(cluster_id: str,
                            **kwargs
                           ) -> mlplatform_client.serializers.spark_proxy.K8sConfigmap
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Example of a manifest with application code for a Managed Spark cluster</summary>
 
-{cut(Example of a manifest with application code for a Managed Spark cluster)}
 
 ```yaml
 apiVersion: v1
@@ -124,10 +162,11 @@ data:
 
     spark.stop()
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Example of a manifest with settings for accessing a MongoDB database instance (mongodb_configmap.yaml)</summary>
 
-{cut(Example of a manifest with settings for accessing a MongoDB database instance (mongodb_configmap.yaml))}
 
 ```yaml
 kind: ConfigMap
@@ -145,21 +184,24 @@ data:
     image.public.key=771 
     rsa.public.key=42
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Example of using the method with the mongodb_configmap.yaml manifest</summary>
 
-{cut(Example of using the method with the mongodb_configmap.yaml manifest)}
 
-{note:err}
+<err>
+
+
 
 For simplicity, the access token value is specified in the Python script example.
 
-When working in a production environment, do not handle tokens in plain text. Use environment variables, secret vaults, or other tools for working with sensitive data. {linkto(../../authz#mlspark-library-authz)[text=Learn more about tokens]}.
+When working in a production environment, do not handle tokens in plain text. Use environment variables, secret vaults, or other tools for working with sensitive data. [Learn more about tokens](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Install the library]}, if you have not done so yet.
-1. {linkto(../../authz#mlspark-library-authz)[text=Create an access token]} with the `Administrator` role, if you have not done so yet.
+1. [Install the library](../../install#mlspark-library-install), if you have not done so yet.
+1. [Create an access token](../../authz#mlspark-library-authz) with the `Administrator` role, if you have not done so yet.
 1. Run the Python script:
 
 ```python
@@ -186,48 +228,62 @@ data:
 name: example-configmap
 namespace: default      
 ```
+</details>
 
-{/cut}
-
-## {heading(list_configmaps)[id=mlspark-library-reference-configmaps-list_configmaps]}
+## list_configmaps {params[number=1.2;position=prefix;anchor=mlspark-library-reference-configmaps-list_configmaps]}
 
 Get a list of names of all ConfigMaps in the specified namespace.
 
 To get detailed information about an individual ConfigMap from the list, use the [get_configmap_detail](#mlspark-library-reference-configmaps-get_configmap_detail) method.
 
-Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
+Required token role: `Administrator` or `User`. [Learn more about token roles](../../authz#mlspark-library-authz).
 
-### {heading(Method arguments)[id=mlspark-library-reference-configmaps-list_configmaps-arguments]}
+### Method arguments {params[number=1.2.1;position=prefix;anchor=mlspark-library-reference-configmaps-list_configmaps-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Argument
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Argument</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ID of the Managed Spark cluster.
 
-(required)
-|`str`
-|The ID of the Managed Spark cluster.
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
-|`namespace`
+(optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the namespace for which to get the list of all ConfigMaps.
 
-(optional)
-|`str`
-|The name of the namespace for which to get the list of all ConfigMaps.
+If the argument is omitted, the default value is used: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-If the argument is omitted, the default value is used: `default`
-|===
-
-### {heading(Return value)[id=mlspark-library-reference-configmaps-list_configmaps-result]}
+### Return value {params[number=1.2.2;position=prefix;anchor=mlspark-library-reference-configmaps-list_configmaps-result]}
 
 An object of the `K8sObjectNamesList[str]` class that contains a list of names of all ConfigMaps in the specified namespace.
 
-### {heading(Method signature and example of use)[id=mlspark-library-reference-configmaps-list_configmaps-signature]}
+### Method signature and example of use {params[number=1.2.3;position=prefix;anchor=mlspark-library-reference-configmaps-list_configmaps-signature]}
 
-{cut(Method signature)}
+<details>
+<summary>Method signature</summary>
+
 
 ```python
 list_configmaps(cluster_id: str,
@@ -235,21 +291,24 @@ list_configmaps(cluster_id: str,
                 **kwargs
                ) -> mlplatform_client.serializers.spark_proxy.K8sObjectNamesList[str]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Example of using the method</summary>
 
-{cut(Example of using the method)}
 
-{note:err}
+<err>
+
+
 
 For simplicity, the access token value is specified in the Python script example.
 
-When working in a production environment, do not handle tokens in plain text. Use environment variables, secret vaults, or other tools for working with sensitive data. {linkto(../../authz#mlspark-library-authz)[text=Learn more about tokens]}.
+When working in a production environment, do not handle tokens in plain text. Use environment variables, secret vaults, or other tools for working with sensitive data. [Learn more about tokens](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Install the library]}, if you have not done so yet.
-1. {linkto(../../authz#mlspark-library-authz)[text=Create an access token]} with the `Administrator` or `User` role, if you have not done so yet.
+1. [Install the library](../../install#mlspark-library-install), if you have not done so yet.
+1. [Create an access token](../../authz#mlspark-library-authz) with the `Administrator` or `User` role, if you have not done so yet.
 1. Run the Python script:
 
    ```python
@@ -266,72 +325,101 @@ When working in a production environment, do not handle tokens in plain text. Us
    ```
 
    If successful, the names of all ConfigMaps in the `default` namespace will be displayed.
+</details>
 
-{/cut}
-
-## {heading(get_configmap_detail)[id=mlspark-library-reference-configmaps-get_configmap_detail]}
+## get_configmap_detail {params[number=1.3;position=prefix;anchor=mlspark-library-reference-configmaps-get_configmap_detail]}
 
 Get information about a ConfigMap with the specified name.
 
-Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
+Required token role: `Administrator` or `User`. [Learn more about token roles](../../authz#mlspark-library-authz).
 
-### {heading(Method arguments)[id=mlspark-library-reference-configmaps-get_configmap_detail-arguments]}
+### Method arguments {params[number=1.3.1;position=prefix;anchor=mlspark-library-reference-configmaps-get_configmap_detail-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Argument
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Argument</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ID of the Managed Spark cluster.
 
-(required)
-|`str`
-|The ID of the Managed Spark cluster.
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`configmap_name`
 
-The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
-|`configmap_name`
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the ConfigMap.
 
-(required)
-|`str`
-|The name of the ConfigMap.
+The list of names of all ConfigMaps can be obtained using the [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-The list of names of all ConfigMaps can be obtained using the [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps) method
-|`namespace`
+(optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the namespace in which the ConfigMap is located.
 
-(optional)
-|`str`
-|The name of the namespace in which the ConfigMap is located.
+If the argument is omitted, the default value is used: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-If the argument is omitted, the default value is used: `default`
-|===
-
-### {heading(Return value)[id=mlspark-library-reference-configmaps-get_configmap_detail-result]}
+### Return value {params[number=1.3.2;position=prefix;anchor=mlspark-library-reference-configmaps-get_configmap_detail-result]}
 
 An object of the `K8sConfigmap` class with information about the ConfigMap with the specified name.
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Field
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`dict[str,str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ConfigMap data as `key: value` pairs</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the ConfigMap object</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the namespace in which the ConfigMap is located</p></td>
+</tr>
+</tbody>
+</table>
 
-|`data`
-|`dict[str,str]`
-|ConfigMap data as `key: value` pairs
+### Method signature and example of use {params[number=1.3.3;position=prefix;anchor=mlspark-library-reference-configmaps-get_configmap_detail-signature]}
 
-|`name`
-|`str`
-|The name of the ConfigMap object
+<details>
+<summary>Method signature</summary>
 
-|`namespace`
-|`str`
-|The name of the namespace in which the ConfigMap is located
-|===
-
-### {heading(Method signature and example of use)[id=mlspark-library-reference-configmaps-get_configmap_detail-signature]}
-
-{cut(Method signature)}
 
 ```python
 get_configmap_detail(cluster_id: str,
@@ -340,21 +428,24 @@ get_configmap_detail(cluster_id: str,
                      **kwargs
                     ) -> mlplatform_client.serializers.spark_proxy.K8sConfigmap
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Example of using the method</summary>
 
-{cut(Example of using the method)}
 
-{note:err}
+<err>
+
+
 
 For simplicity, the access token value is specified in the Python script example.
 
-When working in a production environment, do not handle tokens in plain text. Use environment variables, secret vaults, or other tools for working with sensitive data. {linkto(../../authz#mlspark-library-authz)[text=Learn more about tokens]}.
+When working in a production environment, do not handle tokens in plain text. Use environment variables, secret vaults, or other tools for working with sensitive data. [Learn more about tokens](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Install the library]}, if you have not done so yet.
-1. {linkto(../../authz#mlspark-library-authz)[text=Create an access token]} with the `Administrator` or `User` role, if you have not done so yet.
+1. [Install the library](../../install#mlspark-library-install), if you have not done so yet.
+1. [Create an access token](../../authz#mlspark-library-authz) with the `Administrator` or `User` role, if you have not done so yet.
 1. Run the Python script:
 
    ```python
@@ -372,53 +463,69 @@ When working in a production environment, do not handle tokens in plain text. Us
    ```
 
    If successful, information about the ConfigMap named `example-configmap` will be displayed.
+</details>
 
-{/cut}
-
-## {heading(delete_configmap)[id=mlspark-library-reference-configmaps-delete_configmap]}
+## delete_configmap {params[number=1.4;position=prefix;anchor=mlspark-library-reference-configmaps-delete_configmap]}
 
 Delete a ConfigMap with the specified name.
 
-Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
+Required token role: `Administrator`. [Learn more about token roles](../../authz#mlspark-library-authz).
 
-### {heading(Method arguments)[id=mlspark-library-reference-configmaps-delete_configmap-arguments]}
+### Method arguments {params[number=1.4.1;position=prefix;anchor=mlspark-library-reference-configmaps-delete_configmap-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Argument
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Argument</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The ID of the Managed Spark cluster.
 
-(required)
-|`str`
-|The ID of the Managed Spark cluster.
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`configmap_name`
 
-The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
-|`configmap_name`
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the ConfigMap.
 
-(required)
-|`str`
-|The name of the ConfigMap.
+The list of names of all ConfigMaps can be obtained using the [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-The list of names of all ConfigMaps can be obtained using the [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps) method
-|`namespace`
+(optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The name of the namespace in which the ConfigMap is located.
 
-(optional)
-|`str`
-|The name of the namespace in which the ConfigMap is located.
+If the argument is omitted, the default value is used: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-If the argument is omitted, the default value is used: `default`
-|===
-
-### {heading(Return value)[id=mlspark-library-reference-configmaps-delete_configmap-result]}
+### Return value {params[number=1.4.2;position=prefix;anchor=mlspark-library-reference-configmaps-delete_configmap-result]}
 
 No return value.
 
-### {heading(Method signature and example of use)[id=mlspark-library-reference-configmaps-delete_configmap-signature]}
+### Method signature and example of use {params[number=1.4.3;position=prefix;anchor=mlspark-library-reference-configmaps-delete_configmap-signature]}
 
-{cut(Method signature)}
+<details>
+<summary>Method signature</summary>
+
 
 ```python
 delete_configmap(cluster_id: str,
@@ -426,21 +533,24 @@ delete_configmap(cluster_id: str,
                  namespace: str = 'default',
                  **kwargs)
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Example of using the method</summary>
 
-{cut(Example of using the method)}
 
-{note:err}
+<err>
+
+
 
 For simplicity, the access token value is specified in the Python script example.
 
-When working in a production environment, do not handle tokens in plain text. Use environment variables, secret vaults, or other tools for working with sensitive data. {linkto(../../authz#mlspark-library-authz)[text=Learn more about tokens]}.
+When working in a production environment, do not handle tokens in plain text. Use environment variables, secret vaults, or other tools for working with sensitive data. [Learn more about tokens](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Install the library]}, if you have not done so yet.
-1. {linkto(../../authz#mlspark-library-authz)[text=Create an access token]} with the `Administrator` role, if you have not done so yet.
+1. [Install the library](../../install#mlspark-library-install), if you have not done so yet.
+1. [Create an access token](../../authz#mlspark-library-authz) with the `Administrator` role, if you have not done so yet.
 1. Run the Python script:
 
    ```python
@@ -456,5 +566,4 @@ When working in a production environment, do not handle tokens in plain text. Us
    ```
 
    The ConfigMap with the specified name will be deleted from the Managed Spark cluster. This can be verified using the [list_configmaps](#mlspark-library-reference-configmaps-list_configmaps) method.
-
-{/cut}
+</details>

@@ -1,8 +1,15 @@
-# {heading(Bare Metal серверін жасау)[id=terraform-bmaas-create]}
+# Bare Metal серверін жасау {params[number=1;position=prefix;anchor=terraform-bmaas-create]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Terraform көмегімен {linkto(../../../../../computing/bare-metal/concepts/about#bare-metal-about)[text=Bare Metal]} серверлерін жасауға (жалға алуға) болады. Мысал ретінде желілік интерфейстерінің негізгі конфигурациясы бар сервер жасалады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Terraform көмегімен [Bare Metal](../../../../../computing/bare-metal/concepts/about#bare-metal-about) серверлерін жасауға (жалға алуға) болады. Мысал ретінде желілік интерфейстерінің негізгі конфигурациясы бар сервер жасалады.
 
 Сонымен қатар `vkcs_baremetal_server` ресурсының көмегімен келесі желілік интерфейс конфигурациялары бар серверлерді жасауға болады:
 
@@ -28,17 +35,17 @@ Terraform көмегімен {linkto(../../../../../computing/bare-metal/concept
   - [vkcs_baremetal_oses](https://github.com/v-trofimov/terraform-provider-vkcs/blob/741eec9ba10c1faf3846cf651ee5c10af1e3f0d4/docs/data-sources/baremetal_oses.md) — Bare Metal сервері үшін қолжетімді ОЖ туралы ақпарат алуға мүмкіндік береді;
   - [vkcs_baremetal_server](https://github.com/v-trofimov/terraform-provider-vkcs/blob/741eec9ba10c1faf3846cf651ee5c10af1e3f0d4/docs/data-sources/baremetal_server.md) — Bare Metal сервері туралы ақпарат алуға мүмкіндік береді.
 
-## {heading(Дайындық қадамдары)[id=terraform-bmaas-create-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=terraform-bmaas-create-prepare]}
 
 1. Жобаңызда Bare Metal серверлерін жалға алу мүмкіндігін қосу үшін, егер бұл әлі жасалмаса, [техникалық қолдау көрсету қызметіне](/kz/contacts) жүгініңіз.
 1. Жеке шоттың балансы Bare Metal серверінің қажетті конфигурациясын жалға алуға жететінін тексеріңіз.
-1. Егер бұл әлі жасалмаса, {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және провайдерді баптаңыз]}.
+1. Егер бұл әлі жасалмаса, [Terraform орнатыңыз және провайдерді баптаңыз](../../../quick-start#terraform-quick-start).
 
    Провайдер баптауларын `provider.tf` Terraform конфигурация файлына орналастырыңыз.
 
-1. OpenStack клиенті {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=орнатылғанын]} тексеріңіз және жобада {linkto(../../../../cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+1. OpenStack клиенті [орнатылғанын](../../../../cli/openstack-cli#tools-cli-openstack) тексеріңіз және жобада [аутентификациядан өтіңіз](../../../../cli/openstack-cli#openstack-authorize).
 
-## {heading({counter(tf-vm)}. Сервер сипаттамасы бар файлды жасаңыз)[id=terraform-bmaas-create-server-file]}
+## 1. Сервер сипаттамасы бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-bmaas-create-server-file]}
 
 `main.tf` файлын жасаңыз.
 
@@ -109,7 +116,7 @@ data "vkcs_baremetal_server" "example" {
 
 Файлда келесілер сипатталған:
 
-- сервердің параметрлері — {linkto(../../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік аймағында]}ғы ME1 бір физикалық `nic0` желілік интерфейсі бар `tf-server` атаулы сервер;
+- сервердің параметрлері — [қолжетімділік аймағында](../../../../../start/concepts/architecture#architecture-az)ғы ME1 бір физикалық `nic0` желілік интерфейсі бар `tf-server` атаулы сервер;
 - серверге тағайындалатын ресурстар мен деректер:
 
   - серверге кіру үшін SSH-кілттер жұбы — `terraform-bmaas` атаулы жаңа кілттер жұбы жасалады;
@@ -117,7 +124,7 @@ data "vkcs_baremetal_server" "example" {
   - сервердің ОЖ — бағдарламалық массив қолданбай орнатылатын 22.04 нұсқасындағы Ubuntu;
   - сервер орналастырылатын желі және ішкі желі — `tf_test_network` атаулы жаңа желі және әдепкі параметрлері бар ішкі желі жасалады.
 
-## {heading({counter(tf-vm)}. Terraform көмегімен ресурстарды жасаңыз)[id=terraform-bmaas-create-resource]}
+## 2. Terraform көмегімен ресурстарды жасаңыз {params[number=1.3;position=prefix;anchor=terraform-bmaas-create-resource]}
 
 1. Terraform конфигурациясының барлық файлдарын бір каталогқа орналастырыңыз:
 
@@ -140,9 +147,9 @@ data "vkcs_baremetal_server" "example" {
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading({counter(tf-vm)}. Сервердің жұмыс істеуін тексеріңіз)[id=terraform-bmaas-create-check]}
+## 3. Сервердің жұмыс істеуін тексеріңіз {params[number=1.4;position=prefix;anchor=terraform-bmaas-create-check]}
 
-`terraform-bmaas` жасалған кілттер жұбының жеке SSH-кілтінің көмегімен серверге {linkto(../../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix)[text=қосылыңыз]}.
+`terraform-bmaas` жасалған кілттер жұбының жеке SSH-кілтінің көмегімен серверге [қосылыңыз](../../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix).
 
 Сәтті қосылғанда консольде Ubuntu-ның типтік шығысы көрсетіледі:
 
@@ -162,9 +169,9 @@ Swap usage: 0%
 ...
 ```
 
-## {heading(Қолданылмайтын ресурстарды жойыңыз)[id=terraform-bmaas-create-delete]}
+## Қолданылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=terraform-bmaas-create-delete]}
 
-Bare Metal сервері ресурстарды тұтынады және {linkto(../../../../../computing/bare-metal/tariffication#bare-metal-tariffication)[text=тарифтеленеді]}. Ол сізге енді қажет болмаса, оны жойыңыз:
+Bare Metal сервері ресурстарды тұтынады және [тарифтеленеді](../../../../../computing/bare-metal/tariffication#bare-metal-tariffication). Ол сізге енді қажет болмаса, оны жойыңыз:
 
 1. Terraform конфигурациясының файлдары бар каталогқа өтіңіз.
 1. Команданы орындаңыз:

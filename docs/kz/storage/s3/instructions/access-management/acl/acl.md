@@ -1,14 +1,26 @@
-# {heading(Рұқсаттарды басқару тізімдері)[id=s3-instructions-acl]}
+# Рұқсаттарды басқару тізімдері {params[number=1;position=prefix;anchor=s3-instructions-acl]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Бакеттің ACL-ін алу)[id=s3-instructions-bucket-acl-view]} 
 
-{tabs}
+<info>
 
-{tab(AWS CLI)}
 
-1. Бұрын орындалмаса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}-ді баптаңыз.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Бакеттің ACL-ін алу {params[number=1.1;position=prefix;anchor=s3-instructions-bucket-acl-view]} 
+
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. Бұрын орындалмаса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli)-ді баптаңыз.
 1. Консольде команданы орындаңыз:
 
    ```console
@@ -17,44 +29,48 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — ACL-і алу қажет бакеттің атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Команда мысалы)}
+   <details>
+   <summary>Команда мысалы</summary>
+
 
    `kuber_backup` бакетінің ACL-ін шығару командасының мысалы:
 
    ```console
    aws s3api get-bucket-acl --output text --no-cli-pager --bucket kuber_backup --endpoint-url https://hb.vkcloud-storage.ru
    ```
-   {/cut}
+   
+   </details>
 
    `get-bucket-acl` командасы туралы толық ақпарат [әзірлеуші сайтында](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-bucket-acl.html) қолжетімді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/acl#api-spec-s3-get-bucket-acl)[text=REST API-нің]} `GET /?acl` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/acl#api-spec-s3-get-bucket-acl) `GET /?acl` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Объектінің ACL-ін алу)[id=s3-instructions-object-acl-view]} 
+## Объектінің ACL-ін алу {params[number=1.2;position=prefix;anchor=s3-instructions-object-acl-view]} 
 
-{tabs}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}-ді орнатып, баптаңыз.
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli)-ді орнатып, баптаңыз.
 1. Консольде команданы орындаңыз:
 
    ```console
@@ -64,54 +80,60 @@
 
    - `<ИМЯ_БАКЕТА>` — ACL орнату қажет бакеттің атауы.
    - `<КЛЮЧ_ОБЪЕКТА>` — жолын қоса алғанда объектінің толық атауы.
-   - (Міндетті емес) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версиялауы]} бар бакеттегі объектінің {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқа идентификаторы]}. Егер `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - (Міндетті емес) `<ID_ВЕРСИИ>` — [версиялауы](../../../concepts/versioning#s3-concepts-versioning) бар бакеттегі объектінің [нұсқа идентификаторы](../../../concepts/versioning#s3-concepts-versioning-version-id). Егер `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Команда мысалы)}
+   <details>
+   <summary>Команда мысалы</summary>
+
 
    `kuber_backup` бакетіндегі `backups/keycloak/keycloak.tar.gz` объектісінің ACL-ін шығару командасының мысалы:
 
    ```console
    aws s3api get-object-acl --output text --no-cli-pager --bucket kuber_backup --key backups/keycloak/keycloak.tar.gz --endpoint-url https://hb.vkcloud-storage.ru
    ```
-   {/cut}
+   
+   </details>
 
    `get-object-acl` командасы туралы толық ақпарат [әзірлеуші сайтында](https://docs.aws.amazon.com/cli/latest/reference/s3api/get-object-acl.html) қолжетімді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/acl#api-spec-s3-get-object-acl)[text=REST API-нің]} `GET /{object}?acl` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/acl#api-spec-s3-get-object-acl) `GET /{object}?acl` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Бакет үшін ACL орнату)[id=s3-instructions-bucket-acl-add]}
+## Бакет үшін ACL орнату {params[number=1.3;position=prefix;anchor=s3-instructions-bucket-acl-add]}
 
-{note:info}
+<info>
+
+
 
 Бакетке орнатылған ACL объектінің ACL-іне таралмайды.
 
-{/note}
+</info>
 
-### {heading(Бакет үшін ACL конфигурациясын орнату)[id=s3-instructions-bucket-acl-add-config]}
+### Бакет үшін ACL конфигурациясын орнату {params[number=1.3.1;position=prefix;anchor=s3-instructions-bucket-acl-add-config]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}-ді орнатып, баптаңыз.
-1. {linkto(../../../api/acl#api-spec-s3-acl-request-body)[text=ACL конфигурациясы]} бар файлды дайындаңыз.
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli)-ді орнатып, баптаңыз.
+1. [ACL конфигурациясы](../../../api/acl#api-spec-s3-acl-request-body) бар файлды дайындаңыз.
 1. Консольде команданы орындаңыз:
 
    ```console
@@ -121,17 +143,15 @@
 
    - `<ИМЯ_БАКЕТА>` — ACL орнату қажет бакеттің атауы.
    - `<ИМЯ_ФАЙЛА>` — ACL конфигурациясы бар файлдың атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Команда мысалы)}
+   <details>
+   <summary>Команда мысалы</summary>
+
 
    `kuber_backup` бакеті үшін ACL орнату командасының мысалы:
 
@@ -158,27 +178,33 @@
       ]
    }
    ```
-   {/cut}
+   
+   </details>
 
    `put-bucket-acl` командасы туралы толық ақпарат [әзірлеуші сайтында](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-acl.html) қолжетімді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/acl#api-spec-s3-put-bucket-acl)[text=REST API-нің]} `PUT /?acl` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/acl#api-spec-s3-put-bucket-acl) `PUT /?acl` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Бакет үшін алдын ала анықталған ACL орнату)[id=s3-instructions-bucket-acl-add-preset]}
+### Бакет үшін алдын ала анықталған ACL орнату {params[number=1.3.2;position=prefix;anchor=s3-instructions-bucket-acl-add-preset]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}-ді орнатып, баптаңыз.
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli)-ді орнатып, баптаңыз.
 1. Команданы орындаңыз:
 
    ```console
@@ -191,34 +217,35 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — ACL орнату қажет бакеттің атауы.
-   - `<ПРЕДОПРЕДЕЛЕННЫЙ_ACL>` — бакет үшін орнату қажет {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=стандартты ACL-дің]} атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ПРЕДОПРЕДЕЛЕННЫЙ_ACL>` — бакет үшін орнату қажет [стандартты ACL-дің](../../../concepts/access/s3-acl#s3-concepts-acl-pre-set) атауы.
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/acl#api-spec-s3-put-bucket-acl)[text=REST API-нің]} `PUT /?acl` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/acl#api-spec-s3-put-bucket-acl) `PUT /?acl` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Бакет үшін жеке ACL рұқсаттарын орнату)[id=s3-instructions-bucket-acl-add-permission]}
+### Бакет үшін жеке ACL рұқсаттарын орнату {params[number=1.3.3;position=prefix;anchor=s3-instructions-bucket-acl-add-permission]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}-ді орнатып, баптаңыз.
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli)-ді орнатып, баптаңыз.
 1. Команданы орындаңыз:
 
    ```console
@@ -233,58 +260,62 @@
    - `<ИМЯ_БАКЕТА>` — ACL орнату қажет бакеттің атауы.
    - `<ВИД_РАЗРЕШЕНИЯ>` — келесі нұсқалар қолжетімді:
 
-     - `grant-read` — бакет үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `READ` орнатылады.
-     - `grant-write` — бакет үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `WRITE` орнатылады.
-     - `grant-read-acp` — бакет үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `READ_ACP` орнатылады.
-     - `grant-write-acp` — бакет үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `WRITE_ACP` орнатылады.
-     - `grant-full-control` — бакет үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `FULL_CONTROL` орнатылады.
+     - `grant-read` — бакет үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `READ` орнатылады.
+     - `grant-write` — бакет үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `WRITE` орнатылады.
+     - `grant-read-acp` — бакет үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `READ_ACP` орнатылады.
+     - `grant-write-acp` — бакет үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `WRITE_ACP` орнатылады.
+     - `grant-full-control` — бакет үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `FULL_CONTROL` орнатылады.
 
-   - `<ПОЛУЧАТЕЛЬ_РАЗРЕШЕНИЯ>` — бакет үшін рұқсат берілетін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permittees)[text=рұқсат алушы]}:
+   - `<ПОЛУЧАТЕЛЬ_РАЗРЕШЕНИЯ>` — бакет үшін рұқсат берілетін [рұқсат алушы](../../../concepts/access/s3-acl#s3-concepts-acl-permittees):
 
      - `id=<ID_ПРОЕКТА>` — жобаның ID-і;
      - `emailaddress=<PID_ПРОЕКТА>` — жобаның PID-і;
      - `uri=http://acs.amazonaws.com/groups/global/AuthenticatedUsers` — `AuthenticatedUsers` метатобы;
      - `uri=http://acs.amazonaws.com/groups/global/AllUsers` — `AllUsers` метатобы.
 
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Команда мысалы)}
+   <details>
+   <summary>Команда мысалы</summary>
+
 
    `kuber_backup` бакеті үшін `AllUsers` метатобына оқу (`READ`) құқығын беру командасының мысалы:
 
    ```console
    aws s3api put-bucket-acl --bucket kuber_backup --grant-read uri=http://acs.amazonaws.com/groups/global/AllUsers --endpoint-url https://hb.vkcloud-storage.ru
    ```
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/acl#api-spec-s3-put-bucket-acl)[text=REST API-нің]} `PUT /?acl` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/acl#api-spec-s3-put-bucket-acl) `PUT /?acl` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Объект үшін ACL орнату)[id=s3-instructions-object-acl-add]}
+## Объект үшін ACL орнату {params[number=1.4;position=prefix;anchor=s3-instructions-object-acl-add]}
 
-### {heading(Объект үшін ACL конфигурациясын орнату)[id=s3-instructions-object-acl-add-config]}
+### Объект үшін ACL конфигурациясын орнату {params[number=1.4.1;position=prefix;anchor=s3-instructions-object-acl-add-config]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}-ді орнатып, баптаңыз.
-1. {linkto(../../../api/acl#api-spec-s3-acl-request-body)[text=ACL конфигурациясы]} бар файлды дайындаңыз.
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli)-ді орнатып, баптаңыз.
+1. [ACL конфигурациясы](../../../api/acl#api-spec-s3-acl-request-body) бар файлды дайындаңыз.
 1. Консольде команданы орындаңыз:
 
    ```console
@@ -295,18 +326,16 @@
    - `<ИМЯ_БАКЕТА>` — объект орналасқан бакеттің атауы.
    - `<КЛЮЧ_ОБЪЕКТА>` — ACL орнату қажет объектінің, жолын қоса алғанда, толық атауы.
    - `<ИМЯ_ФАЙЛА>` — ACL конфигурациясы бар файлдың атауы.
-   - (Міндетті емес) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версиялауы]} бар бакеттегі объектінің {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқа идентификаторы]}. Егер `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - (Міндетті емес) `<ID_ВЕРСИИ>` — [версиялауы](../../../concepts/versioning#s3-concepts-versioning) бар бакеттегі объектінің [нұсқа идентификаторы](../../../concepts/versioning#s3-concepts-versioning-version-id). Егер `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Команда мысалы)}
+   <details>
+   <summary>Команда мысалы</summary>
+
 
    `kuber_backup` бакетіндегі `backups/keycloak/keycloak.tar.gz` объектісі үшін ACL орнату командасының мысалы:
 
@@ -314,7 +343,7 @@
    aws s3api put-object-acl --bucket kuber_backup --key backups/keycloak/keycloak.tar.gz --access-control-policy file://acl.json --endpoint-url https://hb.vkcloud-storage.ru
    ```
 
-   {var(s3)} {ifdef(public)}{var(cloud)}-ның барлық жобаларындағы{/ifdef}{ifdef(s3,s3-pdf)}инсталляциясының{/ifdef} барлық авторизацияланған пайдаланушыларына оқу (`READ`) құқығын беру үшін JSON форматындағы ACL конфигурация файлының мысалы:
+   VK Object Storage VK Cloud-ның барлық жобаларындағы барлық авторизацияланған пайдаланушыларына оқу (`READ`) құқығын беру үшін JSON форматындағы ACL конфигурация файлының мысалы:
 
    ```json
    {
@@ -333,27 +362,33 @@
       ]
    }
    ```
-   {/cut}
+   
+   </details>
 
    `put-object-acl` командасы туралы толық ақпарат [әзірлеуші сайтында](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-object-acl.html) қолжетімді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/acl#api-spec-s3-put-object-acl)[text=REST API-нің]} `PUT /{object}?acl` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/acl#api-spec-s3-put-object-acl) `PUT /{object}?acl` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Объект үшін алдын ала анықталған ACL орнату)[id=s3-instructions-object-acl-add-preset]}
+### Объект үшін алдын ала анықталған ACL орнату {params[number=1.4.2;position=prefix;anchor=s3-instructions-object-acl-add-preset]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}-ді орнатып, баптаңыз.
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli)-ді орнатып, баптаңыз.
 1. Команданы орындаңыз:
 
    ```console
@@ -369,35 +404,36 @@
 
    - `<ИМЯ_БАКЕТА>` — объект орналасқан бакеттің атауы.
    - `<КЛЮЧ_ОБЪЕКТА>` — ACL орнату қажет объектінің, жолын қоса алғанда, толық атауы.
-   - `<ПРЕДОПРЕДЕЛЕННЫЙ_ACL>` — объект үшін орнату қажет {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=стандартты ACL-дің]} атауы.
-   - (Міндетті емес) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версиялауы]} бар бакеттегі объектінің {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқа идентификаторы]}. Егер `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ПРЕДОПРЕДЕЛЕННЫЙ_ACL>` — объект үшін орнату қажет [стандартты ACL-дің](../../../concepts/access/s3-acl#s3-concepts-acl-pre-set) атауы.
+   - (Міндетті емес) `<ID_ВЕРСИИ>` — [версиялауы](../../../concepts/versioning#s3-concepts-versioning) бар бакеттегі объектінің [нұсқа идентификаторы](../../../concepts/versioning#s3-concepts-versioning-version-id). Егер `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/acl#api-spec-s3-put-object-acl)[text=REST API-нің]} `PUT /{object}?acl` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/acl#api-spec-s3-put-object-acl) `PUT /{object}?acl` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Объект үшін жеке ACL рұқсаттарын орнату)[id=s3-instructions-object-acl-add-permission]}
+### Объект үшін жеке ACL рұқсаттарын орнату {params[number=1.4.3;position=prefix;anchor=s3-instructions-object-acl-add-permission]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}-ді орнатып, баптаңыз.
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli)-ді орнатып, баптаңыз.
 1. Команданы орындаңыз:
 
    ```console
@@ -415,45 +451,44 @@
    - `<КЛЮЧ_ОБЪЕКТА>` — ACL орнату қажет объектінің, жолын қоса алғанда, толық атауы.
    - `<ВИД_РАЗРЕШЕНИЯ>` — келесі нұсқалар қолжетімді:
 
-     - `grant-read` — объект үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `READ` орнатылады.
-     - `grant-write` — объект үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `WRITE` орнатылады.
-     - `grant-read-acp` — объект үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `READ_ACP` орнатылады.
-     - `grant-write-acp` — объект үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `WRITE_ACP` орнатылады.
-     - `grant-full-control` — объект үшін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permissions)[text=рұқсат]} `FULL_CONTROL` орнатылады.
+     - `grant-read` — объект үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `READ` орнатылады.
+     - `grant-write` — объект үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `WRITE` орнатылады.
+     - `grant-read-acp` — объект үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `READ_ACP` орнатылады.
+     - `grant-write-acp` — объект үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `WRITE_ACP` орнатылады.
+     - `grant-full-control` — объект үшін [рұқсат](../../../concepts/access/s3-acl#s3-concepts-acl-permissions) `FULL_CONTROL` орнатылады.
 
-   - `<ПОЛУЧАТЕЛЬ_РАЗРЕШЕНИЯ>` — объект үшін рұқсат берілетін {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-permittees)[text=рұқсат алушы]}:
+   - `<ПОЛУЧАТЕЛЬ_РАЗРЕШЕНИЯ>` — объект үшін рұқсат берілетін [рұқсат алушы](../../../concepts/access/s3-acl#s3-concepts-acl-permittees):
 
      - `id=<ID_ПРОЕКТА>` — жобаның ID-і;
      - `emailaddress=<PID_ПРОЕКТА>` — жобаның PID-і;
      - `uri=http://acs.amazonaws.com/groups/global/AuthenticatedUsers` — `AuthenticatedUsers` метатобы;
      - `uri=http://acs.amazonaws.com/groups/global/AllUsers` — `AllUsers` метатобы.
 
-   - (Міндетті емес) `<ID_ВЕРСИИ>` — {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версиялауы]} бар бакеттегі объектінің {linkto(../../../concepts/versioning#s3-concepts-versioning-version-id)[text=нұсқа идентификаторы]}. Егер `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - (Міндетті емес) `<ID_ВЕРСИИ>` — [версиялауы](../../../concepts/versioning#s3-concepts-versioning) бар бакеттегі объектінің [нұсқа идентификаторы](../../../concepts/versioning#s3-concepts-versioning-version-id). Егер `--version-id` параметрі көрсетілмесе, ағымдағы нұсқа қолданылады.
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Команда мысалы)}
+   <details>
+   <summary>Команда мысалы</summary>
+
 
    `kuber_backup` бакетінің `keycloak.tar.gz` объектісі үшін `AllUsers` метатобына оқу (`READ`) құқығын беру командасының мысалы:
 
    ```console
    aws s3api put-object-acl --endpoint-url https://hb.vkcloud-storage.ru --bucket kuber_backup --key backups/keycloak/keycloak.tar.gz --grant-read uri=http://acs.amazonaws.com/groups/global/AllUsers
    ```
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/acl#api-spec-s3-put-object-acl)[text=REST API-нің]} `PUT /{object}?acl` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/acl#api-spec-s3-put-object-acl) `PUT /{object}?acl` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>

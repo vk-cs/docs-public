@@ -1,10 +1,15 @@
-# {heading(Подключение к мобильному приложению на iOS)[id=captcha-connect-ios]}
+# Подключение к мобильному приложению на iOS {params[number=1;position=prefix;anchor=captcha-connect-ios]}
 
 1. Загрузите VK Капча SDK:
 
-   {tabs}
-
-   {tab(Swift Package Manager)}
+   <tabs>
+   <tablist>
+   <tab>Swift Package Manager</tab>
+   <tab>CocoaPods</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Добавьте библиотеку в зависимости в файле `Package.swift`:
 
@@ -15,9 +20,12 @@
    ```
    Здесь `<ВЕРСИЯ>` — версия VK Капча SDK для iOS Swift Package Manager (`1.0.0`).
 
-   {/tab}
-
-   {tab(CocoaPods)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Добавьте библиотеку в файл `Podfile`:
 
@@ -32,30 +40,37 @@
       pod install --repo-update
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. Получите от [бэкенда](../connect-backend#captcha-connect-backend) ссылку для запуска виджета капчи.
 
-1. Получите от {linkto(../connect-backend#captcha-connect-backend)[text=бэкенда]} ссылку для запуска виджета капчи.
-
-1. Создайте конфигурацию капчи. Воспользуйтесь конфигурационным объектом {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init)[text=VKCaptchaConfiguration(url:theme:language:)]}.
+1. Создайте конфигурацию капчи. Воспользуйтесь конфигурационным объектом [VKCaptchaConfiguration(url:theme:language:)](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init).
 
 1. Запустите проверку пользователя одним из методов SDK:
 
-   - Отображение видимой капчи средствами UIKit: получите контроллер методом {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show)[text=VKCaptcha.getCaptchaViewController(completion:)]} и отобразите его средствами UIKit.
-   - Отображение видимой капчи средствами SDK: вызовите метод {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-open)[text=VKCaptcha.openCaptcha(presenter:completion:)]} и передайте ему объект показа.
-   - Невидимая капча: вызовите метод {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-invisible)[text=VKCaptcha.openInvisibleCaptcha(presenter:completion:)]}. Проверка пройдет в фоновом режиме. Если сервис оценит пользователя как подозрительного, VK Капча SDK автоматически покажет видимую капчу.
+   - Отображение видимой капчи средствами UIKit: получите контроллер методом [VKCaptcha.getCaptchaViewController(completion:)](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show) и отобразите его средствами UIKit.
+   - Отображение видимой капчи средствами SDK: вызовите метод [VKCaptcha.openCaptcha(presenter:completion:)](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-open) и передайте ему объект показа.
+   - Невидимая капча: вызовите метод [VKCaptcha.openInvisibleCaptcha(presenter:completion:)](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-invisible). Проверка пройдет в фоновом режиме. Если сервис оценит пользователя как подозрительного, VK Капча SDK автоматически покажет видимую капчу.
 
-1. {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-result)[text=Обработайте результат]} прохождения капчи:
+1. [Обработайте результат](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-result) прохождения капчи:
 
    - Если метод вернул токен успешного прохождения капчи, отправьте его бэкенду для валидации.
    - Если пользователь закрыл капчу, бэкенду ничего не отправляется. Определите, что будет происходить во фронтенде в этом случае.
 
 Примеры кода на Swift:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Видимая капча: UIKit</tab>
+<tab>Видимая капча: SDK</tab>
+<tab>Невидимая капча</tab>
+</tablist>
+<tabpanel>
 
-{tab(Видимая капча: UIKit)}
+
 
 ```swift
 import UIKit
@@ -95,9 +110,10 @@ final class ExampleViewController: UIViewController {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Видимая капча: SDK)}
+
 
 ```swift
 import UIKit
@@ -137,9 +153,10 @@ final class ExampleViewController: UIViewController {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Невидимая капча)}
+
 
 ```swift
 import UIKit
@@ -179,6 +196,5 @@ final class ExampleViewController: UIViewController {
 }
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

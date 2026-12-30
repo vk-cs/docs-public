@@ -12,11 +12,13 @@
 
 Подробнее о типах тарификации — в разделе [Тарификация](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing).
 
-{note:warn}
+<warn>
+
+
 
 В тарифном плане нельзя одновременно использовать и предоплатные, и постоплатные опции. Постоплатные тарифные опции могут быть только в бесплатном тарифном плане.
 
-{/note}
+</warn>
 
 Применяемый тип тарификации зависит от того, где в [секции schemas](../schemas-section) описаны тарифные опции:
 
@@ -65,95 +67,126 @@
 
 Параметры секции `<БИЛЛИНГ_ОПЦИИ>` зависят от типа опции:
 
-[cols="2,5,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-
-4+^|**Предоплатная опция типа `integer` с шагом изменения**
-
-|`base`
-|Определяет стандартное значение тарифной опции, входящее в стоимость тарифного плана.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top" colspan="4"><p class="tableblock">**Предоплатная опция типа `integer` с шагом изменения**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`base`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет стандартное значение тарифной опции, входящее в стоимость тарифного плана.
 
 Стандартное значение — это минимальное значение, которое может задать пользователь.
 
-Если параметр не задан, стандартное значение равно `0`
-|integer
-| ![](/ru/assets/no.svg "inline")
+Если параметр не задан, стандартное значение равно `0`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет стоимость шага, на который можно изменить значение тарифной опции. Если указан `0`, изменение опции бесплатно</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет параметры шага изменения опции</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">Параметры секции `unit`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет размер шага, на который можно изменить значение тарифной опции</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer, > 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.measurement`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет единицы измерения шага, заданного в параметре `unit.size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top" colspan="4"><p class="tableblock">**Предоплатная опция-переключатель `boolean`**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет стоимость опции</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top" colspan="4"><p class="tableblock">**Постоплатная опция типа `integer` или `number`**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет стоимость единицы тарифной опции.
 
-|`cost`
-|Определяет стоимость шага, на который можно изменить значение тарифной опции. Если указан `0`, изменение опции бесплатно
+<warn>
 
-|float64, >= 0
-| ![](/ru/assets/check.svg "inline")
 
-|`unit`
-|Определяет параметры шага изменения опции
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/check.svg "inline")
-
-4+|Параметры секции `unit`
-
-|`unit.size`
-|Определяет размер шага, на который можно изменить значение тарифной опции
-|integer, > 0
-| ![](/ru/assets/check.svg "inline")
-
-|`unit.measurement`
-|Определяет единицы измерения шага, заданного в параметре `unit.size`
-|string, до 255 символов
-| ![](/ru/assets/no.svg "inline")
-
-4+^|**Предоплатная опция-переключатель `boolean`**
-
-|`cost`
-|
-Определяет стоимость опции
-|float64, >= 0
-| ![](/ru/assets/check.svg "inline")
-
-4+^|**Постоплатная опция типа `integer` или `number`**
-
-|`cost`
-|Определяет стоимость единицы тарифной опции.
-
-{note:warn}
 
 Если сбор метрик происходит по [pull-модели](../../../manage-apps/concepts/about#billing_pull), стоимость должна соответствовать значению `price`, [указанному в методе брокера](../../../instructions/manage-saas-apps/saas-add) для передачи отчета в Marketplace.
 
-{/note}
-|float64, >= 0
-| ![](/ru/assets/check.svg "inline")
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет параметры шага изменения опции</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">Параметры секции `unit`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет размер шага изменения опции. Значение должно быть равно `1`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.measurement`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет единицы измерения опции</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|`unit`
-|Определяет параметры шага изменения опции
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/check.svg "inline")
+<info>
 
-4+|Параметры секции `unit`
 
-|`unit.size`
-|Определяет размер шага изменения опции. Значение должно быть равно `1`
-|integer
-| ![](/ru/assets/check.svg "inline")
-
-|`unit.measurement`
-|Определяет единицы измерения опции
-|string, до 255 символов
-| ![](/ru/assets/no.svg "inline")
-|===
-
-{note:info}
 
 Чтобы эффективно использовать [бонусы](../../../instructions/manage-saas-apps/saas-add#saas_test_marketplace), выдаваемые для тестирования и отладки сервиса в Marketplace, до публикации сервиса указывайте тестовую стоимость тарифного плана и его опций.
 
-{/note}
+</info>
 
 ### Примеры описания секции billing
 
-{cut(Пример секции billing с бесплатной тарифной опцией типа integer с шагом изменения)}
+<details>
+<summary>Пример секции billing с бесплатной тарифной опцией типа integer с шагом изменения</summary>
+
 
 ```json
 "billing": {
@@ -174,17 +207,18 @@
 
 * В настройках тарифного плана для опции выбрано стандартное значение:
 
-  ![](../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_prepayed4.png" alt="" class="pp-img--align-left" width="90%" />
 
 * В настройках тарифного плана значение опции увеличено на 2 шага по сравнению со стандартным:
 
-  ![](../assets/Option_int_with_user_step_free_SaaS1.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_free_SaaS1.png" alt="" class="pp-img--align-left" width="90%" />
 
   Стоимость плана не изменилась, так как опция бесплатная.
+</details>
 
-{/cut}
+<details>
+<summary>Пример секции billing с предоплатной тарифной опцией типа integer с шагом изменения</summary>
 
-{cut(Пример секции billing с предоплатной тарифной опцией типа integer с шагом изменения)}
 
 ```json
 "billing": {
@@ -205,17 +239,18 @@
 
 * В настройках тарифного плана для опции выбрано стандартное значение:
 
-  ![](../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_prepayed4.png" alt="" class="pp-img--align-left" width="90%" />
 
 * В настройках тарифного плана значение предоплатной опции увеличено на 1 шаг по сравнению со стандартным:
 
-  ![](../assets/Option_int_with_user_step_prepayed1.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_prepayed1.png" alt="" class="pp-img--align-left" width="90%" />
 
   Стоимость плана увеличилась на цену шага предоплатной опции.
+</details>
 
-{/cut}
+<details>
+<summary>Пример секции billing с предоплатной тарифной опцией-переключателем boolean</summary>
 
-{cut(Пример секции billing с предоплатной тарифной опцией-переключателем boolean)}
 
 ```json
 "billing": {
@@ -230,11 +265,12 @@
 
 Ниже показано, как стоимость тарифного плана и опция из этого примера отображаются в мастере конфигурации тарифного плана. Название опции, отображаемое в мастере, задается параметром `<ИМЯ_ОПЦИИ>.description` в секции `schemas`. В этом примере `notifications.description` имеет значение `Уведомления о новых отчетах`.
 
-![](../assets/option_bool_paid.png){params[width=90%]}
+<img src="../assets/option_bool_paid.png" alt="" class="pp-img--align-left" width="90%" />
+</details>
 
-{/cut}
+<details>
+<summary>Пример секции billing с постоплатной числовой тарифной опцией</summary>
 
-{cut(Пример секции billing с постоплатной числовой тарифной опцией)}
 
 ```json
 "billing": {
@@ -255,6 +291,5 @@
 
 Вид мастера конфигурации тарифного плана приведен на рисунке. Название опции, отображаемое в мастере, задается параметром `<ИМЯ_ОПЦИИ>.description` в секции `schemas`. В этом примере `storage.description` имеет значение `Хранение в ДЦ Киберпротект для продуктов Кибер Бэкап Облачный`.
 
-![](../assets/Option_postpayed_billing.png){params[width=70%]}
-
-{/cut}
+<img src="../assets/Option_postpayed_billing.png" alt="" class="pp-img--align-left" width="70%" />
+</details>

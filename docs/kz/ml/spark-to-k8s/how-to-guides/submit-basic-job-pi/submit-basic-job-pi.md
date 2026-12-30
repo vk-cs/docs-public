@@ -1,31 +1,42 @@
-# {heading(Негізгі Spark тапсырмаларымен жұмыс істеу)[id=mlspark-htg-basic]}
+# Негізгі Spark тапсырмаларымен жұмыс істеу {params[number=1;position=prefix;anchor=mlspark-htg-basic]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Spark тапсырмаларын кластерге әртүрлі тәсілдермен жіберуге болады:
 
 - Тәуелділіктері жоқ Spark қолданбалары үшін қолданба кодын тапсырма манифесіне беру жеткілікті. Бұл тәсіл төменде көрсетіледі.
-- Өз жұмысы үшін қосымша артефактілерді қажет ететін Spark қолданбалары үшін қажетті артефактілерді [VK Object Storage](/kz/storage/s3) бакетіне қолмен қосып, тапсырма манифесін өңдеу қажет. Бұл тәсіл {linkto(../submit-advanced-job-clickhouse#mlspark-htg-advanced)[text=ClickHouse-пен жұмыс істеу мысалында]} көрсетілген.
+- Өз жұмысы үшін қосымша артефактілерді қажет ететін Spark қолданбалары үшін қажетті артефактілерді [VK Object Storage](/kz/storage/s3) бакетіне қолмен қосып, тапсырма манифесін өңдеу қажет. Бұл тәсіл [ClickHouse-пен жұмыс істеу мысалында](../submit-advanced-job-clickhouse#mlspark-htg-advanced) көрсетілген.
 
 Мысал ретінде π санының жуық мәнін есептейтін қолданба пайдаланылады.
 
-## {heading(Дайындық қадамдары)[id=mlspark-htg-basic-prerequirements]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mlspark-htg-basic-prerequirements]}
 
-1. {linkto(../../ml-platform-library/install#mlspark-library-install)[text=Cloud ML Platform кітапханасын орнатыңыз]}.
+1. [Cloud ML Platform кітапханасын орнатыңыз](../../ml-platform-library/install#mlspark-library-install).
 
-1. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Қолжетімділік токенін жасаңыз]}. Бұл токен кітапханамен жұмыс істеу үшін қажет.
+1. [Қолжетімділік токенін жасаңыз](../../ml-platform-library/authz#mlspark-library-authz). Бұл токен кітапханамен жұмыс істеу үшін қажет.
 
    `Администратор` рөлі бар токен де, `Пользователь` рөлі бар токен де жарайды.
 
-   {note:err}
+   <err>
+
+   
 
    Қарапайым болу үшін токен мәні Python скрипттерінің мысалдарында көрсетілген.
 
    Production-ортада жұмыс істегенде токенді скрипттерде ашық түрде орналастырмаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз.
 
-   {/note}
+   
 
-1. {linkto(../../instructions/create#mlspark-instructions-create)[text=Spark кластерін жасаңыз]}.
+   </err>
+
+1. [Spark кластерін жасаңыз](../../instructions/create#mlspark-instructions-create).
 
    Кластер параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
@@ -44,11 +55,13 @@ Spark тапсырмаларын кластерге әртүрлі тәсілд�
 
 1. Жасалған кластердің идентификаторын тауып, жазып алыңыз (`id` өрісінде болады).
 
-## {heading(1. Spark қолданбасының коды бар файлды жасаңыз)[id=mlspark-htg-basic-create-spark-file]}
+## 1. Spark қолданбасының коды бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=mlspark-htg-basic-create-spark-file]}
 
 Бұл қолданба есептеулерді Spark кластерінің тораптары бойынша тарата отырып, Монте-Карло әдісімен π санының жуық мәнін есептейді.
 
-{cut(calculate-pi.py)}
+<details>
+<summary>calculate-pi.py</summary>
+
 
 ```python
 import sys
@@ -74,10 +87,9 @@ print("Pi is roughly %f" % (4.0 * count / n))
 
 spark.stop()
 ```
+</details>
 
-{/cut}
-
-## {heading(2. Spark тапсырмасын кластерге жіберіңіз)[id=mlspark-htg-basic-send-to-cluster]}
+## 2. Spark тапсырмасын кластерге жіберіңіз {params[number=1.3;position=prefix;anchor=mlspark-htg-basic-send-to-cluster]}
 
 Скриптті орындап, тапсырманы кластерге жіберіңіз:
 
@@ -108,7 +120,7 @@ Job: pi-spark-job, status: SUBMITTED, created_at: ...
 
 π санын есептейтін қолданбаның жұмысы үшін [тек бір орындалатын файл](#mlspark-htg-basic-create-spark-file) қажет, ешқандай қосымша артефактілер пайдаланылмайды.
 
-Мұндай қарапайым жағдайда Spark қолданбасының орындалатын файлын {var(s3)} бакетіне орналастырып, содан кейін манифестке қажетті мәліметтерді қосу үшін әдепкі манифестті түзетудің қажеті жоқ.
+Мұндай қарапайым жағдайда Spark қолданбасының орындалатын файлын VK Object Storage бакетіне орналастырып, содан кейін манифестке қажетті мәліметтерді қосу үшін әдепкі манифестті түзетудің қажеті жоқ.
 
 Тапсырманы кластерге жіберу кезінде орындалатын файлдың атын беру жеткілікті:
 
@@ -118,7 +130,7 @@ spark_job_info = mlp.spark_submit_job(CLUSTER_ID, spark_job_manifest, PY_FILE)
 
 Cloud ML Platform кітапханасы көрсетілген файлдағы кодты орындауға болатындай етіп манифестті өзі түзетеді.
 
-## {heading(3. Spark тапсырмасының күйін қадағалаңыз)[id=mlspark-htg-basic-check-jobs]}
+## 3. Spark тапсырмасының күйін қадағалаңыз {params[number=1.4;position=prefix;anchor=mlspark-htg-basic-check-jobs]}
 
 1. Тапсырма логтарында π санын есептеу нәтижесі пайда болғанына көз жеткізіңіз. Егер нәтиже шықпаса, логтарды алу үшін скриптті тағы бір рет іске қосыңыз: тапсырма әлі аяқталмаған сәттегі аралық жұмыс логтары шығарылуы мүмкін.
 
@@ -135,13 +147,16 @@ Cloud ML Platform кітапханасы көрсетілген файлдағы
    print(logs)
    ```
 
-   {cut(Тапсырма сәтті орындалған кездегі шығару бөлігінің мысалы)}
+   <details>
+   <summary>Тапсырма сәтті орындалған кездегі шығару бөлігінің мысалы</summary>
+
 
    ```text
    Pi is roughly 3.146360
    ```
 
-   {/cut}
+   
+   </details>
 
 1. (Опционалды) Кластердегі оқиғалар туралы ақпарат алыңыз. Ол, мысалы, ақауларды іздеу кезінде кластер мен тапсырмалардың ағымдағы күйін білуге мүмкіндік береді.
 
@@ -157,7 +172,7 @@ Cloud ML Platform кітапханасы көрсетілген файлдағы
    print(events)
    ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=mlspark-htg-basic-delete-unused-resources]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=mlspark-htg-basic-delete-unused-resources]}
 
 Егер жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 

@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The NFS/CIFS file storage supports backup, however, backups are not available in a different type of SDN. To migrate data:
 

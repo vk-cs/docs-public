@@ -1,14 +1,8 @@
 {
-  "title": "Configuring and installing add-ons",
-  "shortDescription": "Setup and installation, including editing the add-on code",
-  "metaDescription": "Configuring and installing add-ons, including editing the add-on code.",
-  "sectionTitle": "Configuring and installing add-ons",
-  "icon": "",
-  "weight": 2,
-  "uuid": "44642c87-461e-41f1-8a70-2c5224bb2037",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Configuring and installing add-ons",
+    "shortDescription": "Setup and installation, including editing the add-on code",
+    "metaDescription": "Configuring and installing add-ons, including editing the add-on code.",
+    "sectionTitle": "Configuring and installing add-ons",
+    "icon": "",
+    "weight": 2
 }

@@ -1,15 +1,19 @@
-# {heading(Управление VLAN)[id=bare-metal-vlan]}
+# Управление VLAN {params[number=1;position=prefix;anchor=bare-metal-vlan]}
 
-На серверах Bare Metal от {var(cloud)} на сетевые интерфейсы и LAG-интерфейсы можно назначать свой VLAN.
+На серверах Bare Metal от VK Cloud на сетевые интерфейсы и LAG-интерфейсы можно назначать свой VLAN.
 
-## {heading(Создание VLAN)[id=bare-metal-vlan-add]}
+## Создание VLAN {params[number=1.1;position=prefix;anchor=bare-metal-vlan-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. Если VLAN будет использоваться для связности с другими сервисами {var(cloud)} в сети Cloud Networks, {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=подготовьте]} сеть, если этого не было сделано ранее. Она будет привязана к определенному VLAN, назначить одну сеть на несколько VLAN нельзя.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Если VLAN будет использоваться для связности с другими сервисами VK Cloud в сети Cloud Networks, [подготовьте](../../../../networks/vnet/instructions/net#vnet-net-add) сеть, если этого не было сделано ранее. Она будет привязана к определенному VLAN, назначить одну сеть на несколько VLAN нельзя.
 1. Перейдите в раздел **Bare Metal** → **VLAN**.
 1. Нажмите кнопку **Добавить**.
 1. Задайте параметры VLAN:
@@ -22,53 +26,62 @@
    - **Описание**: произвольное описание VLAN.
    - **Тип**: тип VLAN.
 
-     - `Sprut` — VLAN привязан к облачной сети {var(cloud)}. Серверы в таком VLAN могут обмениваться трафиком с виртуальными машинами Cloud Servers в выбранной сети.
+     - `Sprut` — VLAN привязан к облачной сети VK Cloud. Серверы в таком VLAN могут обмениваться трафиком с виртуальными машинами Cloud Servers в выбранной сети.
      - `L2Only` — VLAN не привязан к облачной сети, подсеть для него не задается. В таком VLAN трафиком друг с другом обмениваются только серверы Bare Metal на уровне L2. Все серверы Bare Metal в одном проекте подключены к общей L2 сети. Доступа в интернет у такого VLAN нет. Этот тип подходит, если поверх серверов строится собственная сетевая инфраструктура, независимая от облачной сети.
 
    - **Сеть и подсеть**: сеть и подсеть, к которым привязывается VLAN. Поле доступно только для типа `Sprut`. Должно быть уникальным для каждого VLAN.
 
-   {note:info}
-   В сети Bare Metal не поддерживаются {linkto(../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups)[text=группы безопасности]}.
-   {/note}
+   <info>
+
+   
+   В сети Bare Metal не поддерживаются [группы безопасности](../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups).
+   
+
+   </info>
 
 1. Нажмите **Добавить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Изменить имя и описание VLAN {params[number=1.2;position=prefix;anchor=bare-metal-vlan-edit-meta]}
 
-## {heading(Изменить имя и описание VLAN)[id=bare-metal-vlan-edit-meta]}
+У созданного VLAN можно изменить только наименование и описание. Чтобы использовать другой номер, тип или привязку к сети, [создайте](#bare-metal-vlan-add) новый VLAN.
 
-У созданного VLAN можно изменить только наименование и описание. Чтобы использовать другой номер, тип или привязку к сети, {linkto(#bare-metal-vlan-add)[text=создайте]} новый VLAN.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **VLAN**.
 1. В списке VLAN нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного VLAN.
 1. Выберите пункт **Редактирование**.
 1. Измените значения полей **Наименование** и **Описание**.
 1. Нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление VLAN {params[number=1.3;position=prefix;anchor=bare-metal-vlan-delete]}
 
-## {heading(Удаление VLAN)[id=bare-metal-vlan-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **VLAN**.
 1. В списке VLAN нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного VLAN.
 1. Выберите пункт **Удалить** и подтвердите действие.
 
-   Если хотя бы один из серверов подключен к этому VLAN, откроется окно со списком таких серверов. В таком случае сначала {linkto(../manage-net#bare-metal-network-config-nic-or-bond)[text=уберите]} VLAN из сетевой конфигурации указанных серверов и повторите попытку удаления.
+   Если хотя бы один из серверов подключен к этому VLAN, откроется окно со списком таких серверов. В таком случае сначала [уберите](../manage-net#bare-metal-network-config-nic-or-bond) VLAN из сетевой конфигурации указанных серверов и повторите попытку удаления.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

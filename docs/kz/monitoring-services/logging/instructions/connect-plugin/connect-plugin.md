@@ -1,6 +1,13 @@
-# {heading(Плагинді орнату)[id=logging-connect-plugin]}
+# Плагинді орнату {params[number=1;position=prefix;anchor=logging-connect-plugin]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 1. ВМ-ге [Fluent Bit](https://docs.fluentbit.io/manual/installation/linux/ubuntu) 2.1.9 нұсқасын орнатыңыз:
 
@@ -10,50 +17,69 @@
 
 1. `vkcloudlogs-fluent-bit-plugin` плагинін орнатыңыз.
 
-   {tabs}
-
-   {tab(РЕД ОС 7.3, CentOS 7.X, CentOS 8.X, AlmaLinux 9.X)}
+   <tabs>
+   <tablist>
+   <tab>РЕД ОС 7.3, CentOS 7.X, CentOS 8.X, AlmaLinux 9.X</tab>
+   <tab>Ubuntu 22.X, Ubuntu 24.X, Astra Linux SE 1.7.X</tab>
+   <tab>AltLinux Server p10</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo rpm -i https://cloudlogging.hb.ru-msk.vkcloud-storage.ru/vkcloudlogs-fluent-bit-plugin/vkcloudlogs-fluent-bit-plugin-0.1.3-1.x86_64.rpm
    ```
 
-   {/tab}
-
-   {tab(Ubuntu 22.X, Ubuntu 24.X, Astra Linux SE 1.7.X)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    curl -sSLo vkcloudlogs-fluent-bit-plugin_0.1.3_amd64.deb https://cloudlogging.hb.ru-msk.vkcloud-storage.ru/vkcloudlogs-fluent-bit-plugin/vkcloudlogs-fluent-bit-plugin_0.1.3_amd64.deb
    sudo dpkg -i vkcloudlogs-fluent-bit-plugin_0.1.3_amd64.deb
    ```
 
-   {/tab}
-
-   {tab(AltLinux Server p10)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt-get install https://cloudlogging.hb.ru-msk.vkcloud-storage.ru/vkcloudlogs-fluent-bit-plugin/vkcloudlogs-fluent-bit-plugin-0.1.3-1.x86_64.rpm
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Орнатудан кейін `vkcloudlogs-fluent-bit.service` логтерді жинау агенті пайда болады. Әдепкі бойынша ол өшірулі.
 
-   {note:info}
+   <info>
+
+   
    `vkcloudlogs-fluent-bit.service` агенті мына файлдармен жұмыс істейді:
 
-   - `/etc/vkcloudlogs-fluent-bit-plugin/vkcloudlogs-fluent-bit.conf` — логтеу көздерінің сипаттамалары мен тағайындалу жолдары бар агенттің негізгі конфигурация файлы. Толығырақ {linkto(../../concepts/logging-plugin#logging-logging-plugin)[text=%text]} бөлімінде және [Fluent Bit ресми құжаттамасында](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode).
+   - `/etc/vkcloudlogs-fluent-bit-plugin/vkcloudlogs-fluent-bit.conf` — логтеу көздерінің сипаттамалары мен тағайындалу жолдары бар агенттің негізгі конфигурация файлы. Толығырақ [Логтау плагині](../../concepts/logging-plugin#logging-logging-plugin) бөлімінде және [Fluent Bit ресми құжаттамасында](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode).
    - `/etc/vkcloudlogs-fluent-bit-plugin/vkcloudlogs-fluent-bit-plugins.conf` — плагинді қосу конфигурациясы.
-   {/note}
+   
+
+   </info>
 
 1. Логтерді Cloud Logging сервисіне жіберу үшін плагинді баптаңыз.
 
-   1. Сіздің жобаңыз үшін плагиннің авторизация параметрлерін {linkto(../../concepts/logging-plugin#logging-auth-parameters)[text=біліп алыңыз]}.
+   1. Сіздің жобаңыз үшін плагиннің авторизация параметрлерін [біліп алыңыз](../../concepts/logging-plugin#logging-auth-parameters).
    1. Плагиннің қосу параметрлерін `vkcloudlogs-fluent-bit.conf` файлында көрсетіңіз:
 
-      {cut(vkcloudlogs-fluent-bit.conf)}
+      <details>
+      <summary>vkcloudlogs-fluent-bit.conf</summary>
+
 
       Осы мысалда `ssh.service` (секция `[INPUT]`) деректерін Cloud Logging сервисіне (секция `[OUTPUT]`) логтеу бапталады.
 
@@ -75,7 +101,8 @@
          password          <ПАРОЛЬ_ПОЛЬЗОВАТЕЛЯ>
       ```
 
-      {/cut}
+      
+      </details>
 
 1. Логтерді жинау агентін `vkcloudlogs-fluent-bit.service` қосыңыз, команданы орындай отырып:
 
@@ -85,4 +112,4 @@
    ```
 
 1. Деректер жиналу үшін бірнеше минут күтіңіз.
-1. {var(cloud)} **Мониторинг** → **Логирование** бөлімінде {ifdef(public)}[жеке кабинетте](https://kz.cloud.vk.kz/app/services/monitoring/logging){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=жеке кабинетте]}{/ifndef} логтердің бар екенін тексеріңіз.
+1. VK Cloud **Мониторинг** → **Логирование** бөлімінде [жеке кабинетте](https://kz.cloud.vk.kz/app/services/monitoring/logging) логтердің бар екенін тексеріңіз.

@@ -1,14 +1,8 @@
 {
-  "title": "Concepts",
-  "shortDescription": "Concepts for working with the VK Cloud platform",
-  "metaDescription": "Concepts for working with the VK Cloud platform",
-  "sectionTitle": "Concepts",
-  "icon": "",
-  "weight": 1,
-  "uuid": "a8853501-d60a-4e10-b68e-31084e0c1f16",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Concepts",
+    "shortDescription": "Concepts for working with the VK Cloud platform",
+    "metaDescription": "Concepts for working with the VK Cloud platform",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 1
 }

@@ -1,14 +1,8 @@
 {
-  "title": "SDK Reference",
-  "shortDescription": "Description of VK Капча SDK methods for developing web resources and mobile applications",
-  "metaDescription": "VK Капча SDK methods reference — how to display, close the captcha and get a verification token for web applications, iOS, and Android.",
-  "sectionTitle": "SDK Reference",
-  "icon": "",
-  "weight": 3,
-  "uuid": "e019fa62-8eba-4d5b-8aed-3a470e37b733",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "SDK Reference",
+    "shortDescription": "Description of VK Капча SDK methods for developing web resources and mobile applications",
+    "metaDescription": "VK Капча SDK methods reference — how to display, close the captcha and get a verification token for web applications, iOS, and Android.",
+    "sectionTitle": "SDK Reference",
+    "icon": "",
+    "weight": 3
 }

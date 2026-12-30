@@ -1,14 +1,8 @@
 {
-  "title": "О версиях и компонентах Kubernetes",
-  "shortDescription": "Политика поддержки доступных версий Kubernetes в кластерах {var(cloud)}, доступные версии компонентов, история изменений версий",
-  "metaDescription": "Kubernetes,K8S,версия,компоненты,история,политика,поддержка",
-  "sectionTitle": "О версиях и компонентах Kubernetes",
-  "icon": "",
-  "weight": 12,
-  "uuid": "44b87c84-2943-4cd7-a03e-f4bd1d050e5c",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "О версиях и компонентах Kubernetes",
+    "shortDescription": "Политика поддержки доступных версий Kubernetes в кластерах VK Cloud, доступные версии компонентов, история изменений версий",
+    "metaDescription": "Kubernetes,K8S,версия,компоненты,история,политика,поддержка",
+    "sectionTitle": "О версиях и компонентах Kubernetes",
+    "icon": "",
+    "weight": 12
 }

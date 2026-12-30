@@ -1,5 +1,3 @@
-# {heading(Типы СУБД)[id=dbaas-types]}
+# Типы СУБД {params[number=1;position=prefix;anchor=dbaas-types]}
 
-{ifdef(public)}
-Сервис Cloud Databases поддерживает ряд СУБД, доступных для развертывания в {var(cloud)}. Для каждого типа может быть развернута разная {linkto(../work-configs#dbaas-work-configs)[text=конфигурация]}.
-{/ifdef}
+Сервис Cloud Databases поддерживает ряд СУБД, доступных для развертывания в VK Cloud. Для каждого типа может быть развернута разная [конфигурация](../work-configs#dbaas-work-configs).

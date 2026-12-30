@@ -1,1 +1,1 @@
-# {heading(Практические руководства)[id=gpu-how-to-guides]}
+# Практические руководства {params[number=1;position=prefix;anchor=gpu-how-to-guides]}

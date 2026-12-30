@@ -1,5 +1,12 @@
-# {heading(Мәселелерді шешу)[id=tools-account-troubleshooting]}
+# Мәселелерді шешу {params[number=1;position=prefix;anchor=tools-account-troubleshooting]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} жеке кабинетімен жұмыс істеу кезінде туындайтын әртүрлі мәселелерді шешу тәсілдері.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud жеке кабинетімен жұмыс істеу кезінде туындайтын әртүрлі мәселелерді шешу тәсілдері.

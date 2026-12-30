@@ -1,14 +1,8 @@
 {
-  "title": "Тарификация",
-  "shortDescription": "Стоимость сервиса и особенности его тарификации",
-  "metaDescription": "Стоимость сервиса Cloud Alerting и особенности его тарификации.",
-  "sectionTitle": "Тарификация",
-  "icon": "",
-  "weight": 4,
-  "uuid": "3dcbcd5d-171a-4eab-81bc-8fefab9730c7",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Тарификация",
+    "shortDescription": "Стоимость сервиса и особенности его тарификации",
+    "metaDescription": "Стоимость сервиса Cloud Alerting и особенности его тарификации.",
+    "sectionTitle": "Тарификация",
+    "icon": "",
+    "weight": 4
 }

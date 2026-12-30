@@ -1,8 +1,15 @@
-# {heading(Spark кластерін жасау)[id=terraform-aws]}
+# Spark кластерін жасау {params[number=1;position=prefix;anchor=terraform-aws]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Мақалада Terraform көмегімен {var(s3)} бакеттері мен объектілерін жасау және баптау мысалдары келтірілген.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Мақалада Terraform көмегімен VK Object Storage бакеттері мен объектілерін жасау және баптау мысалдары келтірілген.
 
 Желілерді жасау кезінде ресурстар (resource) пайдаланылады:
 
@@ -14,14 +21,14 @@
 
 Ресурстардың толық сипаттамасы — [провайдер құжаттамасында](https://docs.comcloud.xyz/modules/terraform-aws-modules/s3-bucket/aws/latest).
 
-## {heading(Дайындық қадамдар)[id=terraform-aws-prepare]}
+## Дайындық қадамдар {params[number=1.1;position=prefix;anchor=terraform-aws-prepare]}
 
-1. Инстанс жасау жоспарланған {linkto(../../../account/concepts/regions#tools-account-concepts-regions)[text=өңір]} үшін қолжетімді ресурстармен және {linkto(../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоталармен]} танысыңыз. Әртүрлі өңірлер үшін әртүрлі квоталар бапталуы мүмкін.
+1. Инстанс жасау жоспарланған [өңір](../../../account/concepts/regions#tools-account-concepts-regions) үшін қолжетімді ресурстармен және [квоталармен](../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) танысыңыз. Әртүрлі өңірлер үшін әртүрлі квоталар бапталуы мүмкін.
 
-   Қажет болған жағдайда квоталарды {linkto(../../../account/instructions/project-settings/quotas#project-increase-quota)[text=ұлғайтыңыз]}.
+   Қажет болған жағдайда квоталарды [ұлғайтыңыз](../../../account/instructions/project-settings/quotas#project-increase-quota).
 
-1. Егер бұрын жасалмаса, {linkto(../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз]}.
-1. (Қалауыңыз бойынша) Қолжетімділік ережелерін Terraform арқылы баптау үшін қолжетімділік саясаттарын {linkto(../../../../storage/s3/instructions/access-management/bucket-policy#s3-instructions-bucket-policy-enable-and-disable)[text=қосыңыз]}.
+1. Егер бұрын жасалмаса, [Terraform орнатыңыз](../../quick-start#terraform-quick-start).
+1. (Қалауыңыз бойынша) Қолжетімділік ережелерін Terraform арқылы баптау үшін қолжетімділік саясаттарын [қосыңыз](../../../../storage/s3/instructions/access-management/bucket-policy#s3-instructions-bucket-policy-enable-and-disable).
 1. Провайдерді баптаңыз:
 
    1. Платформамен жұмыс істейтін директория жасап, оған өтіңіз.
@@ -52,12 +59,12 @@
 
       Мұнда:
 
-      - `<РЕГИОН>` — {var(s3)} сервисі орналасқан өңір. Баптау аккаунттың {linkto(../../../account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+      - `<РЕГИОН>` — VK Object Storage сервисі орналасқан өңір. Баптау аккаунттың [өңіріне](../../../account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
         - `ru-msk` — Мәскеу өңірі;
         - `kz-ast` — Қазақстан өңірі.
 
-      - `<ПУБЛИЧНЫЙ_КЛЮЧ_ДОСТУПА>`, `<СЕКРЕТНЫЙ_КЛЮЧ>` — объектілік қоймаға қолжетімділіктің {linkto(../../../../storage/s3/instructions/access-management/access-keys#s3-instructions-access-keys)[text=кілт идентификаторы мен құпия кілті]}.
+      - `<ПУБЛИЧНЫЙ_КЛЮЧ_ДОСТУПА>`, `<СЕКРЕТНЫЙ_КЛЮЧ>` — объектілік қоймаға қолжетімділіктің [кілт идентификаторы мен құпия кілті](../../../../storage/s3/instructions/access-management/access-keys#s3-instructions-access-keys).
       - `<ДОМЕН>` — қоймаға қолжетімділік URL-мекенжайы, ол аккаунттың өңіріне байланысты. Мүмкін мәндер:
 
         - `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
@@ -71,7 +78,7 @@
 
    Terraform жұмысы үшін қажетті қосымша файлдар жасалады.
 
-## {heading(1. Бакет пен оның ішіндегі объектілердің сипаттамасы бар файлды жасаңыз)[id=terraform-aws-file]}
+## 1. Бакет пен оның ішіндегі объектілердің сипаттамасы бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-aws-file]}
 
 Төмендегі мысалда `example-bucket` бакеті жасалады, оған `object-one` және `object-two` объектілері қосылады.
 
@@ -112,7 +119,7 @@ resource "aws_s3_object" "object-two" {
     - 4-тен 63-ке дейін таңбадан тұрады;
     - әріп немесе цифрмен басталып, аяқталады;
     - тек латын әліпбиінің кіші әріптерінен, цифрлардан және `.`, `-` таңбаларынан тұрады;
-    - {var(cloud)} платформасының барлық өңірлеріндегі аумағында бірегей.
+    - VK Cloud платформасының барлық өңірлеріндегі аумағында бірегей.
 
     Бакет атауы оның ішіндегі объектілердің URL-мекенжайларында көрсетіледі, сондықтан атауға құпия ақпаратты пайдаланбаңыз.
 
@@ -121,22 +128,26 @@ resource "aws_s3_object" "object-two" {
     - IP-мекенжайлар және оларға ұқсас форматтау (мысалы, `192.168.5.4`), себебі бакет атауы мен сайттың IP-мекенжайы шатысуы мүмкін.
     - Басында `xn--`: одан кейінгінің бәрін браузер [паникод](https://ru.wikipedia.org/wiki/Punycode) ретінде қабылдайды.
 
-    {note:warn}
+    <warn>
+
+    
     Бакет жасалғаннан кейін оның атауын өзгерту мүмкін болмайды.
-    {/note}
+    
+
+    </warn>
 
   - `bucket = aws_s3_bucket.example-bucket.bucket` — объект жасау кезінде бакет жасайтын ресурс көрсетіледі. Бұл мысалда объект `aws_s3_bucket` ресурсы жасайтын `example-bucket` бакетіне орналастырылады.
 
 - (Қалауыңыз бойынша) `force_destroy` — параметр бакеттің ішінде объектілер болса да, оны жоюға рұқсат етеді. Қолжетімді мәндер `true` және `false`. Әдепкі бойынша — `false`.
 - `key` — объект кілті. Объект бакетке жүктелген кездегі атауы.
 - `source` — бакетке жүктелетін файлдың сіздің құрылғыңыздагы жолы.
-- `acl` — объект үшін {linkto(../../../../storage/s3/concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=ACL баптаулары]}. Қолжетімді мәндер: `private`, `public-read`, `auth-read`.
+- `acl` — объект үшін [ACL баптаулары](../../../../storage/s3/concepts/access/s3-acl#s3-concepts-acl-pre-set). Қолжетімді мәндер: `private`, `public-read`, `auth-read`.
 - `etag` — объект нұсқасының идентификаторы. `filemd5("path/to/source")` көмегімен орнатылады. Бұл параметрді тек 16 МБ-ден кіші объектілер үшін пайдаланыңыз. 16 МБ-ден үлкен объектілер үшін `source_hash` пайдаланыңыз, себебі олар құрамдас жүктеу (multipart) әдісімен жүктеледі.
 - `source_hash` — объект нұсқасының идентификаторы. Параметр `etag` ұқсас, бірақ объект өлшеміне шектеусіз. `filemd5("path/to/source")` көмегімен орнатылады.
 
-## {heading(2. Бакеттің автоматты тазартуын баптаңыз)[id=terraform-aws-clean]}
+## 2. Бакеттің автоматты тазартуын баптаңыз {params[number=1.3;position=prefix;anchor=terraform-aws-clean]}
 
-Төмендегі мысалда бакеттен `tmp` префиксі бар объектілерді бір күн өткен соң {linkto(../../../../storage/s3/instructions/manage-lifecycle#s3-instructions-manage-lifecycle)[text=автоматты жою ережесі]} (lifecycle) қосылады.
+Төмендегі мысалда бакеттен `tmp` префиксі бар объектілерді бір күн өткен соң [автоматты жою ережесі](../../../../storage/s3/instructions/manage-lifecycle#s3-instructions-manage-lifecycle) (lifecycle) қосылады.
 
 `main.tf` файлына мына мазмұнды қосыңыз:
 
@@ -166,13 +177,16 @@ resource "aws_s3_bucket_lifecycle_configuration" "example-bucket-lifecyle" {
   - `"Enabled"` — ереже қолданылады;
   - `"Disabled"` — ереже қолданылмайды.
 
-## {heading(3. Бакетке қолжетімділік құқықтарын басқа пайдаланушыларға немесе жобаларға беріңіз)[id=terraform-aws-acl]}
+## 3. Бакетке қолжетімділік құқықтарын басқа пайдаланушыларға немесе жобаларға беріңіз {params[number=1.4;position=prefix;anchor=terraform-aws-acl]}
 
 Төмендегі мысалда бакеттің ACL оқу құқықтары пайдаланушы ID және жоба ID бойынша беріледі.
 
-{note:info}
-Басқа жобаданғы жеке {linkto(../../../../storage/s3/instructions/access-management/access-keys#s3-instructions-access-keys)[text=аккаунт]} үшін {var(s3)} ACL көрсету мүмкін емес.
-{/note}
+<info>
+
+
+Басқа жобаданғы жеке [аккаунт](../../../../storage/s3/instructions/access-management/access-keys#s3-instructions-access-keys) үшін VK Object Storage ACL көрсету мүмкін емес.
+
+</info>
 
 `main.tf` файлына мына мазмұнды қосыңыз:
 
@@ -224,9 +238,9 @@ resource "aws_s3_bucket_acl" "example-bucket-acl" {
 - `email_address = "mcs1234567890"` — бакетке қол жеткізу құқықтары берілетін PID (жоба идентификаторы). [PID-ті қалай білуге болады](/kz/tools-for-using-services/account/instructions/project-settings/manage#project-pid-view).
 - `permission` — [қол жеткізу құқықтарының түрі](/kz/storage/s3/concepts/access/s3-acl#s3-concepts-acl-permissions). Қолжетімді мәндер: `READ`, `WRITE`, `READ_ACP`, `WRITE_ACP`, `FULL_CONTROL`.
 
-## {heading(4. Бакет үшін CORS ережелерін баптаңыз)[id=terraform-aws-cors]}
+## 4. Бакет үшін CORS ережелерін баптаңыз {params[number=1.5;position=prefix;anchor=terraform-aws-cors]}
 
-Төмендегі мысалда {linkto(../../../../storage/s3/concepts/access/s3-cors#s3-concepts-cors)[text=CORS]} ережелері бапталады.
+Төмендегі мысалда [CORS](../../../../storage/s3/concepts/access/s3-cors#s3-concepts-cors) ережелері бапталады.
 
 `main.tf` файлына мына мазмұнды қосыңыз:
 
@@ -257,7 +271,7 @@ resource "aws_s3_bucket_cors_configuration" "example-bucket-cors" {
 - (Қалауыңыз бойынша) `expose_headers` — пайдаланушылар өз қосымшаларынан қолжетімді болатын жауаптағы тақырыптар тізімі. Кіші әріптермен көрсетіледі.
 - (Қалауыңыз бойынша) `max_age_seconds` — браузеріңіз көрсетілген URL үшін жауапты кештейтін уақыт, секундпен.
 
-## {heading(5. Қажетті ресурстарды Terraform көмегімен жасаңыз)[id=terraform-aws-resource]}
+## 5. Қажетті ресурстарды Terraform көмегімен жасаңыз {params[number=1.6;position=prefix;anchor=terraform-aws-resource]}
 
 1. Terraform конфигурация файлдарын бір директорияға орналастырыңыз:
 
@@ -281,11 +295,11 @@ resource "aws_s3_bucket_cors_configuration" "example-bucket-cors" {
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading(6. Конфигурацияның қолданылуын тексеріңіз)[id=terraform-aws-check]}
+## 6. Конфигурацияның қолданылуын тексеріңіз {params[number=1.7;position=prefix;anchor=terraform-aws-check]}
 
 Бакет пен объектілер сәтті жасалғанын, конфигурация бапталғанын тексеріңіз:
 
-1. AWS CLI арқылы {var(s3)} сервисіне [қосылыңыз](/kz/storage/s3/connect/s3-cli).
+1. AWS CLI арқылы VK Object Storage сервисіне [қосылыңыз](/kz/storage/s3/connect/s3-cli).
 1. Бакет пен объектілер жасалғанын тексеріңіз. Команданы орындаңыз:
 
    ```console
@@ -295,7 +309,7 @@ resource "aws_s3_bucket_cors_configuration" "example-bucket-cors" {
    Мұнда:
 
    - `example-bucket` — Terraform арқылы жасалған бакеттің атауы.
-   - `endpoint-url` — {var(s3)} сервисінің домені, аккаунттың {linkto(../../../account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `endpoint-url` — VK Object Storage сервисінің домені, аккаунттың [өңіріне](../../../account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
@@ -326,7 +340,7 @@ resource "aws_s3_bucket_cors_configuration" "example-bucket-cors" {
     --bucket example-bucket
    ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=terraform-aws-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=terraform-aws-delete]}
 
 Егер Terraform көмегімен жасалған ресурстар сізге қажет болмаса, оларды жойыңыз:
 

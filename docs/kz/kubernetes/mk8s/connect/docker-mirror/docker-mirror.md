@@ -1,35 +1,52 @@
-# {heading(Docker айнасын баптау)[id=mk8s-docker-mirror]}
+# Docker айнасын баптау {params[number=1;position=prefix;anchor=mk8s-docker-mirror]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:warn}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
 
 Docker Hub үшін үшінші тарап айналарын абайлап пайдаланыңыз. Айна иелері жүктеу кезінде образдың мазмұнын ауыстыра алады.
 
 VK Cloud командасы hub.docker.com үшін ресми айнаны ұсыну бағытында жұмыс істеп жатыр.
 
-{/note}
+</warn>
 
 Docker Hub-ты баптау үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Docker Registry аддонымен бірге жеке реестр</tab>
+<tab>Managed Containers үшін Daemonset</tab>
+</tablist>
+<tabpanel>
 
-{tab(Docker Registry аддонымен бірге жеке реестр)}
 
-  1. Егер бұл әлі жасалмаса, Docker Registry {linkto(../../../k8s/instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry)[text=аддонын орнатыңыз]}.
+
+  1. Егер бұл әлі жасалмаса, Docker Registry [аддонын орнатыңыз](../../../k8s/instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry).
   1. Қажетті образды жергілікті компьютерге жүктеп алыңыз. Ол үшін команданы орындаңыз:
 
       ```console
       docker pull mirror.gcr.io/<имя_образа>
       ```
 
-  1. Жүктеп алынған образды жеке репозиторийге {linkto(../../../mk8s/quick-start#mk8s-quick-start-upload-to-registry)[text=жүктеңіз]}.
+  1. Жүктеп алынған образды жеке репозиторийге [жүктеңіз](../../../mk8s/quick-start#mk8s-quick-start-upload-to-registry).
 
-  {/tab}
+  
 
-{tab(Managed Containers үшін Daemonset)}
+</tabpanel>
+<tabpanel>
 
-  Айна [CRI-O](https://cri-o.io/) конфигурациясында кластердің жұмысшы тораптарында пайдаланылады. Ол үшін келесі манифесті кластерде {linkto(../kubectl#mk8s-kubectl)[text=`kubectl` көмегімен]} немесе {linkto(../../instructions/manage-resources#mk8s-manage-resources)[text=жеке кабинетте]} қолданыңыз:
+
+
+  Айна [CRI-O](https://cri-o.io/) конфигурациясында кластердің жұмысшы тораптарында пайдаланылады. Ол үшін келесі манифесті кластерде [`kubectl` көмегімен](../kubectl#mk8s-kubectl) немесе [жеке кабинетте](../../instructions/manage-resources#mk8s-manage-resources) қолданыңыз:
 
   ```yaml
 
@@ -118,6 +135,7 @@ Docker Hub-ты баптау үшін:
             name: registries-conf-d
   ```
 
-  {/tab}
+  
 
-{/tabs}
+</tabpanel>
+</tabs>

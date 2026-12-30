@@ -1,13 +1,20 @@
-# {heading(Changing the domain for the WordPress service)[id=marketplace-wordpress-domain]}
+# Changing the domain for the WordPress service {params[number=1;position=prefix;anchor=marketplace-wordpress-domain]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This guide will help you change the domain and configure SSL certificates for your WordPress site. The following example is considered:
 
 - The WordPress service is deployed on a server running AlmaLinux using the HTTPD (Apache) process and the SELinux mandatory access control system.
 - This server is located in the `old-domain.com` domain and will be moved to the new domain `new-domain.com`, registered by you yourself.
 
-## {heading(1. Change the domain name on the server)[id=marketplace-wordpress-domain-edit-name-on-server]}
+## 1. Change the domain name on the server {params[number=1.1;position=prefix;anchor=marketplace-wordpress-domain-edit-name-on-server]}
 
 1. Edit the Apache virtual host configuration:
 
@@ -77,11 +84,15 @@ This guide will help you change the domain and configure SSL certificates for yo
       sudo systemctl restart httpd
       ```
 
-      {note:info}
-      From this moment on, use the address `http://new-domain.com/wp-admin` to access the WordPress dashboard.
-      {/note}
+      <info>
 
-## {heading(2. Change the domain name in the WordPress settings)[id=marketplace-wordpress-domain-edit-name-in-settings]}
+      
+      From this moment on, use the address `http://new-domain.com/wp-admin` to access the WordPress dashboard.
+      
+
+      </info>
+
+## 2. Change the domain name in the WordPress settings {params[number=1.2;position=prefix;anchor=marketplace-wordpress-domain-edit-name-in-settings]}
 
 1. Change the URLs in the WordPress settings:
 
@@ -106,11 +117,15 @@ This guide will help you change the domain and configure SSL certificates for yo
 1. If you use a caching plugin, for example, **WP Super Cache** or **W3 Total Cache**, clear the entire cache via the plugin settings.
 1. Regenerate the permanent URL structure on the site. To do this, go to the **Settings** → **Permalinks** section and click the **Save Changes** button.
 
-   {note:info}
-   From this moment on, use the address `http://new-domain.com` to access your WordPress site.
-   {/note}
+   <info>
 
-## {heading(3. Verify that the site works correctly)[id=marketplace-wordpress-domain-check-correct]}
+   
+   From this moment on, use the address `http://new-domain.com` to access your WordPress site.
+   
+
+   </info>
+
+## 3. Verify that the site works correctly {params[number=1.3;position=prefix;anchor=marketplace-wordpress-domain-check-correct]}
 
 1. Check the SSL certificate:
 
@@ -123,7 +138,7 @@ This guide will help you change the domain and configure SSL certificates for yo
    1. Browse the pages of the site and make sure that the links work correctly.
    1. Make sure that all media files are loaded via the new URL links.
 
-## {heading(4. Strengthen the site security)[id=marketplace-wordpress-domain-increase-security]}
+## 4. Strengthen the site security {params[number=1.4;position=prefix;anchor=marketplace-wordpress-domain-increase-security]}
 
 To improve security, configure HSTS — a mechanism that forcibly activates a secure connection via the HTTPS protocol. To do this, add the following lines to the Apache configuration:
 
@@ -133,7 +148,7 @@ To improve security, configure HSTS — a mechanism that forcibly activates a se
 </VirtualHost>
 ```
 
-## {heading(5. Update the links to your site)[id=marketplace-wordpress-domain-update-links]}
+## 5. Update the links to your site {params[number=1.5;position=prefix;anchor=marketplace-wordpress-domain-update-links]}
 
 1. If your site has already been indexed by search engines, submit a new XML sitemap to Google Search Console and Yandex Webmaster, specifying the new domain name in it.
 1. If you actively maintain social media or other external resources, update the links to your domain in them.

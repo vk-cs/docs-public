@@ -1,58 +1,76 @@
-# {heading(Installing and configuring the Fluent Bit plugin for the data plane)[id=event-log-connect-plugin]}
+# Installing and configuring the Fluent Bit plugin for the data plane {params[number=1;position=prefix;anchor=event-log-connect-plugin]}
 
-## {heading(Installing the plugin)[id=event-log-connect-plugin-install]}
+## Installing the plugin {params[number=1.1;position=prefix;anchor=event-log-connect-plugin-install]}
 
 1. Install [Fluent Bit](https://docs.fluentbit.io/manual/installation/downloads) software on the VM if you have not done so already.
-1. Install the `vkcloudaudit-fluent-bit-plugin` {linkto(../../concepts/audit-plugin#event-log-audit-plugin)[text=plugin]} to collect data plane audit events.
+1. Install the `vkcloudaudit-fluent-bit-plugin` [plugin](../../concepts/audit-plugin#event-log-audit-plugin) to collect data plane audit events.
 
-   {tabs}
-
-   {tab(CentOS 7.X, CentOS 8.X, AlmaLinux 9)}
+   <tabs>
+   <tablist>
+   <tab>CentOS 7.X, CentOS 8.X, AlmaLinux 9</tab>
+   <tab>Ubuntu 22.X, Astra Linux SE 1.7.2 «Орел»</tab>
+   <tab>AltLinux Server p10</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo rpm -i https://cloudaudit.hb.ru-msk.vkcloud-storage.ru/vkcloudaudit-fluent-bit-plugin/vkcloudaudit-fluent-bit-plugin-0.2.1-1.x86_64.rpm
    ```
 
-   {/tab}
-
-   {tab(Ubuntu 22.X, Astra Linux SE 1.7.2 «Орел»)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    wget https://cloudaudit.hb.ru-msk.vkcloud-storage.ru/vkcloudaudit-fluent-bit-plugin/vkcloudaudit-fluent-bit-plugin_0.2.1_amd64.deb
    sudo dpkg -i vkcloudaudit-fluent-bit-plugin_0.2.1_amd64.deb
    ```
 
-   {/tab}
-
-   {tab(AltLinux Server p10)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt-get install https://cloudaudit.hb.ru-msk.vkcloud-storage.ru/vkcloudaudit-fluent-bit-plugin/vkcloudaudit-fluent-bit-plugin-0.2.1-1.x86_64.rpm
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    After installation, the `vkcloudaudit-fluent-bit.service` log collection agent will appear in the VM services. By default, it is disabled.
 
-## {heading(Configuring the plugin)[id=event-log-connect-plugin-configure]}
+## Configuring the plugin {params[number=1.2;position=prefix;anchor=event-log-connect-plugin-configure]}
 
-{note:info}
+<info>
+
+
 For FluentBit version 3.2 and later, support for YAML files has been added for agent configuration. At the same time, the ability to use the CONF format remains, but it will be deprecated in the future. For details, see the [official FluentBit documentation](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit).
-{/note}
+
+</info>
 
 1. Go to the `/etc/vkcloudaudit-fluent-bit-plugin` directory, where the YAML files containing the plugin settings must be located. Examples:
 
-   - `/etc/vkcloudaudit-fluent-bit-plugin/fluent-bit.yaml` — the main plugin configuration file. For details, see {linkto(../../concepts/audit-plugin#event-log-audit-plugin)[text=Data plane audit plugin]}.
+   - `/etc/vkcloudaudit-fluent-bit-plugin/fluent-bit.yaml` — the main plugin configuration file. For details, see [Data plane audit plugin](../../concepts/audit-plugin#event-log-audit-plugin).
    - `/etc/vkcloudaudit-fluent-bit-plugin/input-kubernetes.yaml` — the file that describes the data plane event source.
 
 1. Configure the plugin to send logs to the Cloud Audit service.
 
-   1. {linkto(../../concepts/audit-plugin#event-log-auth-parameters)[text=Find out]} the plugin authorization parameters for your project.
+   1. [Find out](../../concepts/audit-plugin#event-log-auth-parameters) the plugin authorization parameters for your project.
    1. Edit the `fluent-bit.yaml` file and specify the agent connection parameters:
 
-      {cut(fluent-bit.yaml)}
+      <details>
+      <summary>fluent-bit.yaml</summary>
+
       This example configures Kubernetes event collection to the Cloud Audit service for the Moscow region.
 
       ```yaml
@@ -81,11 +99,14 @@ For FluentBit version 3.2 and later, support for YAML files has been added for a
             password: "<USER_PASSWORD>"
             project_id: "<PROJECT_ID>"     
       ```
-      {/cut}
+      
+      </details>
 
    1. Add a file with source parameters to the directory. For example, `input-kubernetes.yaml` for Kubernetes:
 
-      {cut(input-kubernetes.yaml)}
+      <details>
+      <summary>input-kubernetes.yaml</summary>
+
 
       ```yaml
       multiline_parsers:
@@ -132,11 +153,14 @@ For FluentBit version 3.2 and later, support for YAML files has been added for a
             script: filters/kubernetes.lua
             call: create_event
       ```
-      {/cut}
+      
+      </details>
 
    1. To configure conversion of the data collected by the plugin into the audit event format, add a [Lua](https://www.lua.org/) script file to the `/etc/vkcloudaudit-fluent-bit-plugin/filters` directory. For example, `kubernetes.lua`.
 
-      {cut(kubernetes.lua)}
+      <details>
+      <summary>kubernetes.lua</summary>
+
       ```lua
       json = require("examples/filters/pkg/json")
 
@@ -252,7 +276,8 @@ For FluentBit version 3.2 and later, support for YAML files has been added for a
          return str
       end
       ```
-      {/cut}
+      
+      </details>
 
 1. Enable the `vkcloudaudit-fluent-bit.service` event collection agent by running the command:
 
@@ -267,4 +292,4 @@ For FluentBit version 3.2 and later, support for YAML files has been added for a
    ```
 
 1. Wait some time for data to accumulate.
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console and check for events in **Monitoring** → **Event log** on the **Data plane** tab.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console and check for events in **Monitoring** → **Event log** on the **Data plane** tab.

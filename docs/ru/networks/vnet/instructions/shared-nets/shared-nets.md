@@ -1,18 +1,21 @@
-# {heading(Общие сети)[id=vnet-shared-nets]}
+# Общие сети {params[number=1;position=prefix;anchor=vnet-shared-nets]}
 
-{ifdef(public)}
-{linkto(../../concepts/net-types#vnet-net-types-shared-net)[text=Общие сети]} позволяют работать с одной сетью в нескольких проектах в пределах одной {linkto(../../concepts/sdn#vnet-sdn)[text=SDN]}.
+[Общие сети](../../concepts/net-types#vnet-net-types-shared-net) позволяют работать с одной сетью в нескольких проектах в пределах одной [SDN](../../concepts/sdn#vnet-sdn).
 
-{note:info}
-В проектах с {linkto(../../concepts/sdn#vnet-sdn-sprut)[text=SDN Sprut]} возможность создавать общие сети доступна по умолчанию. Чтобы создать общую сеть в проекте с {linkto(../../concepts/sdn#vnet-sdn-neutron)[text=SDN Neutron]}, обратитесь в [техническую поддержку](/ru/contacts).
-{/note}
-{/ifdef}
+<info>
 
-## {heading(Доступ к сети из других проектов)[id=vnet-shared-nets-share]}
 
-{cut(Кто может делиться сетью с другими проектами?)}
+В проектах с [SDN Sprut](../../concepts/sdn#vnet-sdn-sprut) возможность создавать общие сети доступна по умолчанию. Чтобы создать общую сеть в проекте с [SDN Neutron](../../concepts/sdn#vnet-sdn-neutron), обратитесь в [техническую поддержку](/ru/contacts).
 
-Поделиться сетью с другими проектами могут пользователи cо следующими {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference)[text=ролями]}:
+</info>
+
+## Доступ к сети из других проектов {params[number=1.1;position=prefix;anchor=vnet-shared-nets-share]}
+
+<details>
+<summary>Кто может делиться сетью с другими проектами?</summary>
+
+
+Поделиться сетью с другими проектами могут пользователи cо следующими [ролями](../../../../access/iam/concepts/roles-reference#iam-roles-reference):
 
 - владелец проекта;
 - суперадминистратор;
@@ -22,45 +25,51 @@
 - администратор сети;
 - администратор внутренних сетей;
 - администратор Kubernetes.
-
-{/cut}
+</details>
 
 Чтобы предоставить доступ к сети из других проектов:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите ![more-icon](../../../../assets/more-icon.svg "inline") для сети и выберите пункт ![sharing-icon](../../../../assets/sharing-icon.svg "inline") **Поделиться сетью**.
 1. В открывшемся окне выберите тип проекта, с которым нужно поделиться сетью:
 
    - **Мои проекты**: позволяет делиться сетью с проектами, в которых вы владелец.
 
-     Если выбран этот тип, в поле **ID проекта** выберите в списке {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=уникальный идентификатор проекта (PID)]} вида `mcsNNNNNNNNNN`. Доступно добавление нескольких проектов.
+     Если выбран этот тип, в поле **ID проекта** выберите в списке [уникальный идентификатор проекта (PID)](../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) вида `mcsNNNNNNNNNN`. Доступно добавление нескольких проектов.
 
    - **Другие проекты**: позволяет делиться сетью со всеми остальными проектами.
 
-     Если выбран этот тип, в поле **ID проекта в OpenStack** укажите {linkto(../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints-get-project-id)[text=Project ID]} вида `exampled4ef0547e5b222f445`, не совпадает с уникальным идентификатором проекта. Доступно добавление нескольких проектов.
+     Если выбран этот тип, в поле **ID проекта в OpenStack** укажите [Project ID](../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints-get-project-id) вида `exampled4ef0547e5b222f445`, не совпадает с уникальным идентификатором проекта. Доступно добавление нескольких проектов.
 
 1. Нажмите кнопку **Отправить**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Пользователи указанных проектов получат уведомление о приглашении в общую сеть и смогут принять или отклонить его. Решение пользователя распространяется на весь проект: если один пользователь отклонил предложение вступить в сеть, сеть будет недоступна для всего проекта.
 
-## {heading(Просмотр проектов, которым доступна общая сеть)[id=vnet-shared-nets-view-shared]}
+## Просмотр проектов, которым доступна общая сеть {params[number=1.2;position=prefix;anchor=vnet-shared-nets-view-shared]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя нужной общей сети.
 1. Перейдите на вкладку **Информация**.
@@ -69,24 +78,27 @@
 
 В параметре **Пользователи сети** указаны PID проектов, которым разрешен доступ к сети. Параметр отображается только для владельца сети.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Отключение проекта от общей сети {params[number=1.3;position=prefix;anchor=vnet-shared-nets-unshare]}
 
-## {heading(Отключение проекта от общей сети)[id=vnet-shared-nets-unshare]}
+Отключить проект от общей сети может только [владелец сети](../../concepts/net-types#vnet-net-types-shared-net).
 
-Отключить проект от общей сети может только {linkto(../../concepts/net-types#vnet-net-types-shared-net)[text=владелец сети]}.
-
-Перед отключением проекта убедитесь, что в связанных проектах удалены все ВМ, {linkto(../../../../start/concepts/architecture#architecture)[text=PaaS-сервисы]}, файловые хранилища, балансировщики и продвинутые маршрутизаторы, которые подключены к общей сети.
+Перед отключением проекта убедитесь, что в связанных проектах удалены все ВМ, [PaaS-сервисы](../../../../start/concepts/architecture#architecture), файловые хранилища, балансировщики и продвинутые маршрутизаторы, которые подключены к общей сети.
 
 Чтобы отключить проект от общей сети:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите наименование общей сети.
 1. Перейдите на вкладку **Информация**.
@@ -95,29 +107,44 @@
 1. Откроется окно, предупреждающее, что будут отключены соответствующие порты. Нажмите кнопку **Перестать**.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление общей сети {params[number=1.4;position=prefix;anchor=vnet-shared-nets-delete-shared]}
 
-## {heading(Удаление общей сети)[id=vnet-shared-nets-delete-shared]}
-
-Удалить общую сеть может только {linkto(../../concepts/net-types#vnet-net-types-shared-net)[text=владелец сети]}.
+Удалить общую сеть может только [владелец сети](../../concepts/net-types#vnet-net-types-shared-net).
 
 Чтобы удалить общую сеть:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {linkto(../ports#vnet-ports-delete)[text=Удалите]} все занятые порты общей сети в вашем проекте. Чтобы удалить некоторые порты, нужно удалить или отключить сервисы, которые подключены к ним: ВМ, {linkto(../../../../start/concepts/architecture#architecture)[text=PaaS-сервисы]}, файловые хранилища, балансировщики, интерфейсы продвинутых маршрутизаторов, направленные в общую сеть.
+
+1. [Удалите](../ports#vnet-ports-delete) все занятые порты общей сети в вашем проекте. Чтобы удалить некоторые порты, нужно удалить или отключить сервисы, которые подключены к ним: ВМ, [PaaS-сервисы](../../../../start/concepts/architecture#architecture), файловые хранилища, балансировщики, интерфейсы продвинутых маршрутизаторов, направленные в общую сеть.
 1. Убедитесь, что в подключенных проектах также удалены или отключены все сервисы, размещенные в общей сети.
 
-   {note:warn}
+   <warn>
+
+   
    Пока в общей сети есть занятые порты, удалить сеть невозможно.
-   {/note}
+   
 
-{include(../../../../_includes/_delete_net.md)}
+   </warn>
 
-{/tab}
 
-{/tabs}
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. Перейдите в раздел **Виртуальные сети → Сети**.
+1. Удалите сеть одним из способов:
+
+   - Нажмите ![more-icon](../../../../assets/more-icon.svg "inline") для сети и выберите пункт ![trash-icon](../../../../assets/trash-icon.svg "inline") **Удалить**.
+   - Выберите нужную сеть с помощью флажка, затем нажмите кнопку ![trash-icon](../../../../assets/trash-icon.svg "inline") **Удалить** над таблицей.
+
+1. Подтвердите удаление.
+
+</tabpanel>
+</tabs>

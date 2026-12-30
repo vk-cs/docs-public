@@ -1,19 +1,8 @@
 {
-  "title": "ВМ диагностикасы",
-  "shortDescription": "VNC-консоль арқылы ВМ-ге қалай қосылуға және хабарламалар логтарын қалай қарауға болады",
-  "metaDescription": "VK Cloud – OpenStack Console, VNC-консоль, ВМ хабарламалар журналы, ВМ хабарламалар логтары",
-  "sectionTitle": "ВМ диагностикасы",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "b56810a2-941a-4cf6-8c81-bb32bbd3a9aa"
+    "title": "ВМ диагностикасы",
+    "shortDescription": "VNC-консоль арқылы ВМ-ге қалай қосылуға және хабарламалар логтарын қалай қарауға болады",
+    "metaDescription": "VK Cloud – OpenStack Console, VNC-консоль, ВМ хабарламалар журналы, ВМ хабарламалар логтары",
+    "sectionTitle": "ВМ диагностикасы",
+    "icon": "",
+    "weight": 5
 }

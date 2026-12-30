@@ -1,10 +1,10 @@
-# {heading(Gatekeeper)[id=k8s-gatekeeper]}
+# Gatekeeper {params[number=1;position=prefix;anchor=k8s-gatekeeper]}
 
 [Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/) — это [контроллер](https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/), который обеспечивает создание ограничений (constraints) на языке Rego и контроль за их выполнением. Набор ограничений формирует политику, основанную на CRD (CRD-based policy). Gatekeeper проверяет все CRD-операции для ресурсов Kubernetes (создание, изменение, удаление) на соответствие заданным ограничениям и принимает решение о запрете или разрешении определенного действия.
 
 За применение ограничений (в виде политик) отвечает [Open Policy Agent](https://www.openpolicyagent.org/) (OPA).
 
-## {heading(Принцип работы Gatekeeper)[id=k8s-gatekeeper-about]}
+## Принцип работы Gatekeeper {params[number=1.1;position=prefix;anchor=k8s-gatekeeper-about]}
 
 Соблюдение политик контролируется с помощью ограничений (constraints). Эти ограничения создаются на основе шаблонов ограничений (constraint templates) и определяют:
 
@@ -13,9 +13,9 @@
 
 Шаблон ограничений, в свою очередь, проверяет соблюдение описанных в нем правил при заданных в ограничении области действия и параметрах. Эти правила описываются прямо в YAML-файле шаблона ограничений с использованием [языка Rego](https://www.openpolicyagent.org/docs/latest/policy-language/). Также проводится проверка корректности параметров, переданных из ограничения.
 
-## {heading(Устройство ресурсов для Gatekeeper)[id=k8s-gatekeeper-resources]}
+## Устройство ресурсов для Gatekeeper {params[number=1.2;position=prefix;anchor=k8s-gatekeeper-resources]}
 
-### {heading(Структура ограничения)[id=k8s-gatekeeper-constraints]}
+### Структура ограничения {params[number=1.2.1;position=prefix;anchor=k8s-gatekeeper-constraints]}
 
 Пример ограничения:
 
@@ -70,7 +70,7 @@ spec:
 
 Подробнее об ограничениях в [документации Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/howto#constraints).
 
-### {heading(Структура шаблона ограничения)[id=k8s-gatekeeper-template]}
+### Структура шаблона ограничения {params[number=1.2.2;position=prefix;anchor=k8s-gatekeeper-template]}
 
 Пример шаблона ограничения:
 
@@ -97,7 +97,7 @@ spec:
 
 Подробнее о шаблонах в [документации Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/howto#constraint-templates).
 
-## {heading(Как использовать Gatekeeper)[id=k8s-gatekeeper-how-to-use]}
+## Как использовать Gatekeeper {params[number=1.3;position=prefix;anchor=k8s-gatekeeper-how-to-use]}
 
 Чтобы использовать Gatekeeper:
 
@@ -105,4 +105,4 @@ spec:
 1. Создайте ресурс шаблона ограничения на основе манифеста.
 1. Создайте манифест ограничения на основе созданного шаблона ограничения. Для ограничения задайте область действия и параметры.
 
-Примеры использования ограничений Gatekeeper приведены в {linkto(../../how-to-guides/gatekeeper#k8s-gatekeeper)[text=сценариях использования]}.
+Примеры использования ограничений Gatekeeper приведены в [сценариях использования](../../how-to-guides/gatekeeper#k8s-gatekeeper).

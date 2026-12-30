@@ -1,16 +1,19 @@
-# {heading(Метрики image-based приложения)[id=ib_cloud_monitoring_app]}
+# Метрики image-based приложения {params[number=1;position=prefix;anchor=ib_cloud_monitoring_app]}
 
-## {heading(Сбор метрик)[id=collect_metrics]}
+## Сбор метрик {params[number=1.1;position=prefix;anchor=collect_metrics]}
 
 Чтобы дополнительно к системным метрикам ВМ собирать метрики image-based приложения:
 
-1. Настройте сбор системных метрик ВМ (подробнее — в разделе {linkto(../ib_cloud_monitoring_telegraf#ib_cloud_monitoring_telegraf)[text=%text]}).
+1. Настройте сбор системных метрик ВМ (подробнее — в разделе [Агент мониторинга](../ib_cloud_monitoring_telegraf#ib_cloud_monitoring_telegraf)).
 1. В манифесте `plans/<PLAN_NAME>/deployment/deploy.tf` из состава сервисного пакета image-based приложения настройте prometheus-плагин:
 
    1. В директории `/etc/telegraf/telegraf.d` создайте файл `metrics.conf` и задайте настройки prometheus-плагина.
    1. Если на директорию `/etc/telegraf/telegraf.d/` (вместе со всеми файлами) не назначены владелец `telegraf` и группа `telegraf`, назначьте их.
 
-      {caption(Настройка prometheus-плагина)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Настройка prometheus-плагина</div>
+      <div class="pp-caption-block__content">
+
       ```hcl
       resource "ivkcs_agent_exec" "monitoring" {
       ...
@@ -40,14 +43,16 @@
       ...
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
    Здесь:
 
    * `<NAME>` — префикс метрик. Значение не может быть пустым. Если параметр `name_override` не задан, будет применено значение по умолчанию — `prometheus`.
    * `<METRICS_URL>` — URL-адрес, по которому image-based приложение отдает метрики. Например, `http://localhost:8428/metrics`.
 
-## {heading(Пример собранных метрик)[id=collected_metrics_example]}
+## Пример собранных метрик {params[number=1.2;position=prefix;anchor=collected_metrics_example]}
 
 Например, image-based приложение отдает метрики по адресу `http://localhost:8428/metrics` в формате:
 

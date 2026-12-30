@@ -1,20 +1,21 @@
 The Ingress controller can be deployed [in conjunction with the TCP load balancer](/en/kubernetes/k8s/concepts/network) of the VK Cloud platform. As an example, a simple demo application and an Ingress resource will be deployed to test the operation of the controller.
 
-{note:info}
+<info>
+
+
 
 It is assumed throughout the document that the NGINX Ingress Controller will be deployed. However, the proposed approaches can be adapted to other Ingress controllers such as Traefik.
 
-{/note}
+</info>
 
 ## Before you begin
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
    When creating the cluster select the **Assign external IP** option.
 
    Select other cluster settings at your discretion.
-
-1. [Make sure](/en/kubernetes/k8s/instructions/addons/manage-addons#viewing_addons) that the NGINX Ingress add-on (`ingress-nginx`) **is not installed** in the cluster. For demonstration purposes, the Ingress controller will be installed manually.
 
 1. [Make sure](/en/kubernetes/k8s/connect/kubectl) that you can connect to the cluster using `kubectl`.
 
@@ -22,7 +23,7 @@ It is assumed throughout the document that the NGINX Ingress Controller will be 
 
 1. Install [curl](https://curl.se/docs/) if the utility is not already installed.
 
-## {counter(tcp)}. Deploy demo applications
+## 1. Deploy demo applications
 
 These applications will be accessed through the Ingress controller using the Ingress resource.
 
@@ -60,7 +61,7 @@ deployment.apps/coffee   2/2     2            2           ...
 deployment.apps/tea      3/3     3            3           ...
 ```
 
-## {counter(tcp)}. Install Ingress Controller
+## 2. Install Ingress Controller
 
 When installing, select [PROXY](https://www.haproxy.org/download/1.8/doc/proxy-protocol.txt) operation mode as it is necessary for full interaction with the TCP load balancer. If you install an Ingress controller without support for this protocol, the controller will not be able to handle headers that contain information about the request source.
 
@@ -68,9 +69,14 @@ To install an NGINX Ingress Controller with PROXY protocol support:
 
 1. Add the NGINX Helm repository:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable
@@ -78,18 +84,22 @@ To install an NGINX Ingress Controller with PROXY protocol support:
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable; `
    helm repo update
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Install a PROXY-enabled Ingress controller by running the command:
 
@@ -114,7 +124,7 @@ To install an NGINX Ingress Controller with PROXY protocol support:
 
 Check if the Ingress controller is working by browsing to `http://<IP address assigned to the load balancer>`. If the controller is configured correctly, a page with the status of `HTTP 404` will be displayed.
 
-## {counter(tcp)}. Create an Ingress resource
+## 3. Create an Ingress resource
 
 The Ingress resource will publish the `coffee-svc` and `tea-svc` services through the Ingress controller, thus providing access to the applications.
 
@@ -126,11 +136,15 @@ To create an Ingress resource:
 
    This secret contains the public and private parts of the NGINX self-signed certificate, which is used to access the published applications in the `cafe.example.com` domain.
 
-   {note:warn}
+   <warn>
+
+   
 
    The private part of this certificate is publicly available on the Internet, so do not use this certificate to protect real applications in a production environment.
 
-   {/note}.
+   
+
+   </warn>.
 
 1. Download the [cafe-secret.yaml] manifest (https://raw.githubusercontent.com/nginxinc/kubernetes-ingress/v2.4.0/examples/ingress-resources/complete-example/cafe-secret.yaml).
 
@@ -189,7 +203,7 @@ To create an Ingress resource:
 
     Note that the IP address assigned to Ingress must be the same as the IP address assigned to the Ingress controller. This address belongs to the VK Cloud platform's TCP balancer, which routes incoming traffic to the Ingress controller.
 
-## {counter(tcp)}. Check application availability
+## 4. Check application availability
 
 1. Check that pods named `tea` and `coffee` exist by getting a list of all pods in the `default` namespace:
 
@@ -199,9 +213,14 @@ To create an Ingress resource:
 
 1. Run the command:
 
-   {tabs}
-
-   {tab(Coffee)}
+   <tabs>
+   <tablist>
+   <tab>Coffee</tab>
+   <tab>Tea</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<Ingress IP address> https://cafe.example.com/coffee
@@ -223,9 +242,12 @@ To create an Ingress resource:
    - terminates SSL/TLS sessions;
    - provides access to services corresponding to the deployed applications.
 
-   {/tab}
-
-   {tab(Tea)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<Ingress IP address> https://cafe.example.com/tea
@@ -247,25 +269,36 @@ To create an Ingress resource:
    - terminates SSL/TLS sessions;
    - provides access to services corresponding to the deployed applications.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 ## Delete unused resources
 
-{include(/en/_includes/_remove-k8s-resources.md)} the Ingress controller, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test the Ingress controller, delete them:
 
 1. Delete the resources described in the manifests, the `example-nginx-ingress-tcp` app, as well as the `example-nginx-ingress-tcp` namespace and the resources associated with it:
 
-   {note:info}
+   <info>
+
+   
 
    The TCP load balancer created for the Ingress controller will also be removed.
 
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml
@@ -276,9 +309,12 @@ To create an Ingress resource:
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml; `
@@ -288,9 +324,11 @@ To create an Ingress resource:
    kubectl delete namespace example-nginx-ingress-tcp
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

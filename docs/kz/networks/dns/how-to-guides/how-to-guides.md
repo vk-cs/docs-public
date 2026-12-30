@@ -1,1 +1,1 @@
-# {heading(Практикалық нұсқаулықтар)[id=dns-how-to-guides]}
+# Практикалық нұсқаулықтар {params[number=1;position=prefix;anchor=dns-how-to-guides]}

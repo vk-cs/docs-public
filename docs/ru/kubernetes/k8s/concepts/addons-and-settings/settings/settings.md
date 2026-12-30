@@ -1,19 +1,19 @@
-# {heading(Настройки кластера)[id=k8s-settings]}
+# Настройки кластера {params[number=1;position=prefix;anchor=k8s-settings]}
 
 В кластерах Kubernetes в сервисе Managed Containers уже применены определенные настройки, перечисленные ниже.
 
-## {heading(Режим работы kube-proxy)[id=k8s-settings-kube-proxy-mode]}
+## Режим работы kube-proxy {params[number=1.1;position=prefix;anchor=k8s-settings-kube-proxy-mode]}
 
 Сетевой прокси Kubernetes выполняется на каждом узле, обеспечивая доступ к IP-адресам сервисов и других ресурсов Kubernetes.
 
 Этот прокси может работать в [нескольких режимах](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/#options), они перечислены в описании настройки `--proxy-mode`. В кластерах прокси работает в режиме `iptables`. Этот режим работы влияет:
 
-- {linkto(../../../how-to-guides/load-balancer#k8s-load-balancer)[text=на поведение балансировщиков нагрузки]};
-- {linkto(../../../how-to-guides/dns/local-dns-cache#k8s-local-dns-cache)[text=на поведение и настройки локального кеширующего DNS-сервера]}.
+- [на поведение балансировщиков нагрузки](../../../how-to-guides/load-balancer#k8s-load-balancer);
+- [на поведение и настройки локального кеширующего DNS-сервера](../../../how-to-guides/dns/local-dns-cache#k8s-local-dns-cache).
 
-## {heading(Настройки лимитов для подов)[id=k8s-settings-requests-and-limits]}
+## Настройки лимитов для подов {params[number=1.2;position=prefix;anchor=k8s-settings-requests-and-limits]}
 
-При работе с подами {linkto(../../../reference/resource-limiting#k8s-resource-limiting)[text=рекомендуется указывать]} в их конфигурационных файлах параметры `requests` и `limits` для контейнеров, входящих в этот под.
+При работе с подами [рекомендуется указывать](../../../reference/resource-limiting#k8s-resource-limiting) в их конфигурационных файлах параметры `requests` и `limits` для контейнеров, входящих в этот под.
 
 Если эти параметры не указаны, в кластерах Kubernetes в сервисе Managed Containers для соответствующих контейнеров автоматически применяются значения:
 
@@ -22,8 +22,8 @@
 
 Это позволяет избежать ситуации, когда некорректно работающий контейнер исчерпает все вычислительные ресурсы отдельного worker-узла или даже всего кластера.
 
-## {heading(Преднастроенные шаблоны и ограничения Gatekeeper)[id=k8s-settings-templates-and-limitations]}
+## Преднастроенные шаблоны и ограничения Gatekeeper {params[number=1.3;position=prefix;anchor=k8s-settings-templates-and-limitations]}
 
-В сервисе Managed Containers в кластерах Kubernetes действуют {linkto(../../security-policies#k8s-security-policies-default)[text=политики безопасности по умолчанию]}, которые обеспечивают базовую защиту кластеров от нескольких распространенных уязвимостей. Политики по умолчанию можно {linkto(../../security-policies#k8s-security-policies-management-console)[text=изменить или выключить через личный кабинет]}.
+В сервисе Managed Containers в кластерах Kubernetes действуют [политики безопасности по умолчанию](../../security-policies#k8s-security-policies-default), которые обеспечивают базовую защиту кластеров от нескольких распространенных уязвимостей. Политики по умолчанию можно [изменить или выключить через личный кабинет](../../security-policies#k8s-security-policies-management-console).
 
-Подробнее об политиках и рекомендациях по работе с ними читайте в разделе {linkto(../../security-policies#k8s-security-policies)[text=Политики безопасности]}.
+Подробнее об политиках и рекомендациях по работе с ними читайте в разделе [Политики безопасности](../../security-policies#k8s-security-policies).

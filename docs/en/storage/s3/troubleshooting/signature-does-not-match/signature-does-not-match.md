@@ -1,6 +1,13 @@
-# {heading(SignatureDoesNotMatch error when accessing object storage)[id=s3-signature-does-not-match]}
+# SignatureDoesNotMatch error when accessing object storage {params[number=1;position=prefix;anchor=s3-signature-does-not-match]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 When accessing object storage via API or using AWS CLI, the following error is returned:
 
@@ -12,49 +19,59 @@ Check your key and signing method`.
 
 This error indicates that the request signature does not match the one expected by the server. The cause is usually related to the client environment configuration.
 
-### {heading(Solution)[id=s3-signature-does-not-match-resolve]}
+### Solution {params[anchor=s3-signature-does-not-match-resolve]}
 
-1. Make sure that the domain of the service in the `--endpoint-url` command parameter is specified correctly{ifdef(public)} and matches the {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]} of your {var(s3)} account:
+1. Make sure that the domain of the service in the `--endpoint-url` command parameter is specified correctly and matches the [region](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) of your VK Object Storage account:
 
    - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the domain of the Moscow region;
-   - `https://hb.kz-ast.vkcloud-storage.ru` — the domain of the Kazakhstan region{/ifdef}.
+   - `https://hb.kz-ast.vkcloud-storage.ru` — the domain of the Kazakhstan region.
 
 1. Make sure that the **Access Key ID** and **Secret Access Key** are specified in the `~/.aws/credentials` configuration file without typos, extra spaces, or other characters. Also check whether the environment variables (`AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`) override the values from the configuration file.
    
-   To rule out an error in the access keys, create a new pair of **Access Key ID** and **Secret Access Key** for your {linkto(../../instructions/access-management/access-keys#s3-instructions-access-keys)[text={var(s3)} account]}.
+   To rule out an error in the access keys, create a new pair of **Access Key ID** and **Secret Access Key** for your [VK Object Storage account](../../instructions/access-management/access-keys#s3-instructions-access-keys).
 
 1. Make sure that the system time is synchronized with an NTP time server.
 
-   {note:info}
+   <info>
+
+   
    If the system time differs from the server time by more than 15 minutes, the signature will be considered invalid.
-   {/note}
+   
+
+   </info>
 
    To force time synchronization, run the command:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo timedatectl set-ntp true
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    w32tm /resync
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. To get detailed information about the request formation and identify the cause of the error, add the `--debug` flag to the AWS CLI command.
 
-{ifdef(public)}
 
 1. If the issue persists, contact [technical support](/en/contacts).
-
-{/ifdef}

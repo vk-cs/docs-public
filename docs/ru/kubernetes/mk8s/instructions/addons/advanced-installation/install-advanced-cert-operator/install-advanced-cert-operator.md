@@ -1,24 +1,36 @@
-# {heading(Cert-operator)[id=mk8s-install-advanced-cert-operator]}
+# Cert-operator {params[number=1;position=prefix;anchor=mk8s-install-advanced-cert-operator]}
 
-## {heading(Подготовительные шаги)[id=mk8s-install-advanced-cert-operator-prep]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-cert-operator-prep]}
 
-{include(/ru/_includes/_addon-prep.md)}
 
-## {heading(Установка аддона)[id=mk8s-install-advanced-cert-operator-install]}
+1. Ознакомьтесь с [системными требованиями](../../../../concepts/addons-and-settings/addons#k8s-addons-available) аддона, чтобы убедиться, что у вас достаточно ресурсов для его установки.
 
-Аддон {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator)[text=cert-operator]} запускает по одному поду на каждом worker-узле кластера и синхронизирует на них CA-сертификаты. Доступны {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=стандартная и быстрая установка]}.
+1. (Опционально) [Выполните ручное масштабирование](../../../scale#k8s-instructions-scale-vertical-worker-nodes) групп worker-узлов или [настройте автоматическое масштабирование](../../../scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes).
 
-{tabs}
+## Установка аддона {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-cert-operator-install]}
 
-{tab(Стандартная установка)}
+Аддон [cert-operator](../../../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator) запускает по одному поду на каждом worker-узле кластера и синхронизирует на них CA-сертификаты. Доступны [стандартная и быстрая установка](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features).
+
+<tabs>
+<tablist>
+<tab>Стандартная установка</tab>
+<tab>Быстрая установка</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Личный кабинет)}
-
-    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
     1. Выберите проект, где находится нужный кластер.
     1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
     1. Нажмите на имя нужного кластера.
@@ -29,37 +41,50 @@
         - выбранную версию;
         - название приложения;
         - название пространства имен, куда будет установлен аддон (по умолчанию `cert-operator`);
-        - {linkto(#mk8s-install-advanced-cert-operator-edit-code)[text=код настройки аддона]}.
+        - [код настройки аддона](#mk8s-install-advanced-cert-operator-edit-code).
 
-          {note:warn}
+          <warn>
+
+          
           Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-          {/note}
+          
+
+          </warn>
 
     1. Нажмите кнопку **Установить аддон**.
 
        Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. (Опционально) [Познакомьтесь с практическим руководством по работе с cert-operator](../../../../how-to-guides/cert-operator#mk8s-cert-operator).
 
-1. (Опционально) {linkto(../../../../how-to-guides/cert-operator#mk8s-cert-operator)[text=Познакомьтесь с практическим руководством по работе с cert-operator]}.
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Быстрая установка)}
 
-{note:info}
+<info>
+
+
 При быстрой установке код настройки аддона не редактируется.
-{/note}
+
+</info>
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Личный кабинет)}
-
-    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
     1. Выберите проект, где находится нужный кластер.
     1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
     1. Нажмите на имя нужного кластера.
@@ -75,17 +100,17 @@
 
        Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. (Опционально) [Познакомьтесь с практическим руководством по работе с cert-operator](../../../../how-to-guides/cert-operator#mk8s-cert-operator).
 
-1. (Опционально) {linkto(../../../../how-to-guides/cert-operator#mk8s-cert-operator)[text=Познакомьтесь с практическим руководством по работе с cert-operator]}.
+</tabpanel>
+</tabs>
 
-{/tab}
-
-{/tabs}
-
-## {heading(Редактирование кода настройки аддона при установке)[id=mk8s-install-advanced-cert-operator-edit-code]}
+## Редактирование кода настройки аддона при установке {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-cert-operator-edit-code]}
 
 Редактирование кода аддона применимо только для стандартной установки.
 

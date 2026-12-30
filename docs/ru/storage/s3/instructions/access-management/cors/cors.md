@@ -1,151 +1,165 @@
-# {heading(Кросс-доменные запросы)[id=s3-instructions-cors]}
+# Кросс-доменные запросы {params[number=1;position=prefix;anchor=s3-instructions-cors]}
 
-{var(s3)} поддерживает технологию кросс-доменных запросов ({linkto(../../../concepts/access/s3-cors#s3-concepts-cors)[text=CORS]}).
+VK Object Storage поддерживает технологию кросс-доменных запросов ([CORS](../../../concepts/access/s3-cors#s3-concepts-cors)).
 
-В личном кабинете можно задать каждое правило по отдельности, а с помощью {linkto(../../../api/cors#s3-api-cors)[text=API]} — настроить конфигурацию правил CORS. Под настройкой конфигурации правил подразумевается, что все правила CORS для бакета передаются в {var(s3)} в формате XML в одном запросе.
+В личном кабинете можно задать каждое правило по отдельности, а с помощью [API](../../../api/cors#s3-api-cors) — настроить конфигурацию правил CORS. Под настройкой конфигурации правил подразумевается, что все правила CORS для бакета передаются в VK Object Storage в формате XML в одном запросе.
 
-## {heading(Просмотр конфигурации правил CORS)[id=s3-instructions-cors-view]}
+## Просмотр конфигурации правил CORS {params[number=1.1;position=prefix;anchor=s3-instructions-cors-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
 
-{/ifdef}
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{ifdef(s3,s3-pdf)}
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
-
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите ![more-icon](../../../assets/more-icon.svg "inline") для нужного бакета и выберите пункт **Настройки**.
 1. Перейдите на вкладку **CORS**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь методом `GET /?cors` {linkto(../../../api/cors#api-spec-s3-get-bucket-cors)[text=REST API сервиса]}.
 
-{/tab}
+Воспользуйтесь методом `GET /?cors` [REST API сервиса](../../../api/cors#api-spec-s3-get-bucket-cors).
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Добавление правил CORS)[id=s3-instructions-cors-add]}
+## Добавление правил CORS {params[number=1.2;position=prefix;anchor=s3-instructions-cors-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
 
-{/ifdef}
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{ifdef(s3,s3-pdf)}
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
-
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите ![more-icon](../../../assets/more-icon.svg "inline") для нужного бакета и выберите пункт **Настройки**.
 1. Перейдите на вкладку **CORS**.
 1. Нажмите кнопку **Добавить правило** или ![plus-icon](../../../assets/plus-icon.svg "inline") **Добавить новое правило**, если в бакете уже есть добавленные правила CORS.
 
-{include(../../../_includes/_cors.md)}
+
+1. Задайте значения основных параметров на вкладке **Основные**:
+
+   - **AllowedOrigins** — список URL, с которых разрешен доступ к бакету. Можно использовать символ `*` для определения шаблона.
+   - **AllowedMethods** — список разрешенных методов в запросе к объектам бакета. Доступные значения: `GET`, `PUT`, `HEAD`, `POST`, `DELETE`.
+   - (Опционально) **MaxAgeSeconds** — время в секундах, в течение которого браузер кеширует ответ для указанного URL.
+
+1. (Опционально) Задайте значения заголовков на вкладке **Заголовки**:
+
+   - **AllowedHeaders** — список разрешенных заголовков в запросе к объектам бакета. Можно использовать символ `*` для определения шаблона.
+   - **ExposeHeaders** — список заголовков в ответе, к которому пользователи смогут получить доступ из своих приложений.
+
 
 1. Нажмите кнопку **Добавить правило**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{note:warn}
+
+<warn>
+
+
 Добавление новой конфигурации правил удаляет текущую конфигурацию, в том числе правила, заданные в личном кабинете.
-{/note}
 
-Воспользуйтесь методом `PUT /?cors` {linkto(../../../api/cors#api-spec-s3-put-bucket-cors)[text=REST API сервиса]}.
+</warn>
 
-{/tab}
+Воспользуйтесь методом `PUT /?cors` [REST API сервиса](../../../api/cors#api-spec-s3-put-bucket-cors).
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Редактирование правил CORS)[id=s3-instructions-cors-edit]}
+## Редактирование правил CORS {params[number=1.3;position=prefix;anchor=s3-instructions-cors-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
 
-{/ifdef}
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{ifdef(s3,s3-pdf)}
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
-
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите ![more-icon](../../../assets/more-icon.svg "inline") для нужного бакета и выберите пункт **Настройки**.
 1. Перейдите на вкладку **CORS**.
 1. Нажмите на значок ![pencil-icon](../../../assets/pencil-icon.svg "inline"), чтобы отредактировать правило.
 
-{include(../../../_includes/_cors.md)}
+
+1. Задайте значения основных параметров на вкладке **Основные**:
+
+   - **AllowedOrigins** — список URL, с которых разрешен доступ к бакету. Можно использовать символ `*` для определения шаблона.
+   - **AllowedMethods** — список разрешенных методов в запросе к объектам бакета. Доступные значения: `GET`, `PUT`, `HEAD`, `POST`, `DELETE`.
+   - (Опционально) **MaxAgeSeconds** — время в секундах, в течение которого браузер кеширует ответ для указанного URL.
+
+1. (Опционально) Задайте значения заголовков на вкладке **Заголовки**:
+
+   - **AllowedHeaders** — список разрешенных заголовков в запросе к объектам бакета. Можно использовать символ `*` для определения шаблона.
+   - **ExposeHeaders** — список заголовков в ответе, к которому пользователи смогут получить доступ из своих приложений.
+
 
 1. Нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление правил CORS {params[number=1.4;position=prefix;anchor=s3-instructions-cors-delete]}
 
-## {heading(Удаление правил CORS)[id=s3-instructions-cors-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
-
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите ![more-icon](../../../assets/more-icon.svg "inline") для нужного бакета и выберите пункт **Настройки**.
 1. Перейдите на вкладку **CORS**.
 1. Нажмите на значок ![trash-icon](../../../assets/trash-icon.svg "inline"), чтобы удалить правило.
 1. Подтвердите удаление.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{note:warn}
+
+<warn>
+
+
 Операция полностью удаляет текущую конфигурацию правил CORS, в том числе правила, заданные в личном кабинете.
-{/note}
 
-Воспользуйтесь методом `DELETE /?cors` {linkto(../../../api/cors#api-spec-s3-delete-bucket-cors)[text=REST API сервиса]}.
+</warn>
 
-{/tab}
+Воспользуйтесь методом `DELETE /?cors` [REST API сервиса](../../../api/cors#api-spec-s3-delete-bucket-cors).
 
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,14 +1,8 @@
 {
-  "title": "Step-by-step instructions",
-  "shortDescription": "Instructions for working with the Cloud Alerting notification service on the {var(cloud)} platform",
-  "metaDescription": "How to configure triggers and channels to receive notifications about the status of VK Cloud resources. Instructions for working with the Cloud Alerting notification service",
-  "sectionTitle": "Step-by-step instructions",
-  "icon": "",
-  "weight": 2,
-  "uuid": "1cc6a3cc-44a9-426c-9e3b-90386f31f938",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Step-by-step instructions",
+    "shortDescription": "Instructions for working with the Cloud Alerting notification service on the VK Cloud platform",
+    "metaDescription": "How to configure triggers and channels to receive notifications about the status of VK Cloud resources. Instructions for working with the Cloud Alerting notification service",
+    "sectionTitle": "Step-by-step instructions",
+    "icon": "",
+    "weight": 2
 }

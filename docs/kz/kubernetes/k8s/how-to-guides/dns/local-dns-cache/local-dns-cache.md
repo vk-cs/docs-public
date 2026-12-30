@@ -1,12 +1,19 @@
-# {heading(Жергілікті DNS-кэшті баптау)[id=k8s-local-dns-cache]}
+# Жергілікті DNS-кэшті баптау {params[number=1;position=prefix;anchor=k8s-local-dns-cache]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Кластердің әрбір торабында CoreDNS негізіндегі жергілікті кэштейтін DNS серверін баптауға болады. Мұндай схема NodeLocal DNS деп те аталады. Бұл бұрыннан бар қолданбаларды өзгертпей-ақ кластердегі DNS сервисінің тұрақтылығы мен өнімділігін арттыруға мүмкіндік береді.
 
-## {heading(Кластердегі DNS архитектурасына шолу)[id=k8s-local-dns-cache-architecture]}
+## Кластердегі DNS архитектурасына шолу {params[number=1.1;position=prefix;anchor=k8s-local-dns-cache-architecture]}
 
-Белгілі бір {linkto(../../../reference/pods#k8s-pods)[text=под]} DNS сұрауын бастайды делік.
+Белгілі бір [под](../../../reference/pods#k8s-pods) DNS сұрауын бастайды делік.
 
 - Кэштейтін DNS серверлерін пайдаланбай, келесі жағдай орын алады:
 
@@ -31,15 +38,16 @@
 
 Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/).
 
-## {heading(Дайындық қадамдары)[id=k8s-local-dns-cache-prepare]}
+## Дайындық қадамдары {params[number=1.2;position=prefix;anchor=k8s-local-dns-cache-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
+
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
 
    Кластер параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
-1. `kubectl` көмегімен кластерге қосыла алатыныңызға {linkto(../../../connect/kubectl#k8s-kubectl)[text=көз жеткізіңіз]}.
+1. `kubectl` көмегімен кластерге қосыла алатыныңызға [көз жеткізіңіз](../../../connect/kubectl#k8s-kubectl).
 
-## {heading(1. Әрбір торапта кэштейтін DNS серверін жазыңыз)[id=k8s-local-dns-cache-deploy]}
+## 1. Әрбір торапта кэштейтін DNS серверін жазыңыз {params[number=1.3;position=prefix;anchor=k8s-local-dns-cache-deploy]}
 
 DNS сервері келесі конфигурацияда жазылады:
 
@@ -48,7 +56,7 @@ DNS сервері келесі конфигурацияда жазылады:
   - Әрбір тораптағы `169.254.0.10` жергілікті IP мекенжайы. Бұл link-local мекенжай кластер пайдаланатын басқа ішкі желілердегі мекенжайлармен қиылыспау үшін арнайы таңдалған.
   - `kube-dns` сервисінің IP мекенжайы. Managed Containers кластерлерінде бұл әрқашан `10.254.0.10`.
 
-  Мұндай конфигурация Managed Containers кластерлерінде `kube-proxy` {linkto(../../../concepts/addons-and-settings/settings#k8s-settings-kube-proxy-mode)[text=жұмыс істейтін]} `iptables` режиміне байланысты пайдаланылады.
+  Мұндай конфигурация Managed Containers кластерлерінде `kube-proxy` [жұмыс істейтін](../../../concepts/addons-and-settings/settings#k8s-settings-kube-proxy-mode) `iptables` режиміне байланысты пайдаланылады.
 
 - Prometheus метрикаларды жинау үшін жүгінетін порт: `9153`.
 - Сервисті таңдау белгісі: `kube-dns`: `coredns`.
@@ -60,7 +68,9 @@ DNS серверін жазу үшін:
 
 1. NodeLocal DNS үшін манифест файлын жасаңыз:
 
-   {cut(nodelocaldns.yaml)}
+   <details>
+   <summary>nodelocaldns.yaml</summary>
+
 
    ```yaml
    # Copyright 2018 The Kubernetes Authors.
@@ -276,7 +286,8 @@ DNS серверін жазу үшін:
        k8s-app: node-local-dns
    ```
 
-   {/cut}
+   
+   </details>
 
    Бұл файл жоғарыда келтірілген конфигурацияны ескере отырып, [Kubernetes ресми репозиторийіндегі манифест негізінде](https://raw.githubusercontent.com/kubernetes/kubernetes/master/cluster/addons/dns/nodelocaldns/nodelocaldns.yaml) жасалған.
 
@@ -296,7 +307,7 @@ DNS серверін жазу үшін:
    service/node-local-dns created
    ```
 
-## {heading(2. Кэштейтін DNS серверінің жұмысын тексеріңіз)[id=k8s-local-dns-cache-check]}
+## 2. Кэштейтін DNS серверінің жұмысын тексеріңіз {params[number=1.4;position=prefix;anchor=k8s-local-dns-cache-check]}
 
 1. [DNS-пен жұмыс істеуге арналған утилиталарды қамтитын подты](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/) жасаңыз:
 
@@ -325,9 +336,14 @@ DNS серверін жазу үшін:
 
 1. DNS сұрауларының сәтті орындалатынын тексеріңіз:
 
-   {tabs}
-
-   {tab(DNS серверін көрсетпей)}
+   <tabs>
+   <tablist>
+   <tab>DNS серверін көрсетпей</tab>
+   <tab>DNS серверін анық көрсетіп</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    nslookup cloud.vk.kz && \
@@ -355,9 +371,12 @@ DNS серверін жазу үшін:
    Address: 10.254.0.1
    ```
 
-   {/tab}
-
-   {tab(DNS серверін анық көрсетіп)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    nslookup cloud.vk.kz 169.254.0.10 && \
@@ -385,9 +404,10 @@ DNS серверін жазу үшін:
    Address: 10.254.0.1
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. `dnsutils` подындағы bash-сессияны аяқтаңыз:
 
@@ -395,32 +415,43 @@ DNS серверін жазу үшін:
    exit
    ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-local-dns-cache-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=k8s-local-dns-cache-delete]}
 
 Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер жергілікті DNS-кэштің жұмысын тексеру үшін жасалған Kubernetes ресурстары енді қажет болмаса, оларды жойыңыз:
 
 1. Жасалған подты және `nodelocaldns.yaml` манифестінде сипатталған ресурстарды жойыңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f https://k8s.io/examples/admin/dns/dnsutils.yaml
    kubectl  -f nodelocaldns.yaml
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f https://k8s.io/examples/admin/dns/dnsutils.yaml; `
    kubectl  -f nodelocaldns.yaml
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

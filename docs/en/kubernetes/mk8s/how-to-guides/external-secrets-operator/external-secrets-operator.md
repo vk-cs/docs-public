@@ -1,17 +1,17 @@
 Use the [External Secrets Operator](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-eso) add-on to set up synchronization with Kubernetes secrets that are stored in the [VK Cloud Secret Manager](/ru/security/secret-manager/concepts/about#sm-about "change-lang").
 
-## {heading(Before you begin)[id=prep]}
+## Before you begin {params[anchor=prep]}
 
 1. [Create](/en/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2) a Kubernetes cluster of the latest version, if not done so already.
 1. [Verify](/en/kubernetes/mk8s/connect/kubectl) you can connect to the cluster via `kubectl`.
 1. [Install the External Secrets Manager add-on](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-eso), if not done so already.
 1. [Enable API access](/en/tools-for-using-services/api/rest-api/enable-api), if not done so already.
 
-## {heading({counter(eso)}. Create a secret in the secrets manager)[id=eso-kms]}
+## 1. Create a secret in the secrets manager {params[anchor=eso-kms]}
 
 In the VK Cloud Secret Manager, [create](/ru/security/secret-manager/instructions/manage-secret#sm-manage-create "change-lang") a secret with arbitrary keys. The examples that follow use a secret with the `external-secret` ID.
 
-## {heading({counter(eso)}. Create a Kubernetes secret)[id=eso-create]}
+## 2. Create a Kubernetes secret {params[anchor=eso-create]}
 
 1. Create the `external-secrets-operator` namespace, if not done so already:
 
@@ -40,7 +40,7 @@ In the VK Cloud Secret Manager, [create](/ru/security/secret-manager/instruction
    kubectl apply -f password.yaml
    ```
 
-## {heading({counter(eso)}. Create a SecretStore)[id=eso-store]}
+## 3. Create a SecretStore {params[anchor=eso-store]}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Click the username in the page header and select **Project settings**.
@@ -84,7 +84,7 @@ In the VK Cloud Secret Manager, [create](/ru/security/secret-manager/instruction
    kubectl apply -f secretstore.yaml
    ```
 
-## {heading({counter(eso)}. Create an ExternalSecret)[id=eso-external]}
+## 4. Create an ExternalSecret {params[anchor=eso-external]}
    
 1. Create the `externalsecret.yaml` manifest — an object of the `ExternalSecret` type that describes what `SecretStore` to load the secret from and how to update it:
 
@@ -130,7 +130,7 @@ In the VK Cloud Secret Manager, [create](/ru/security/secret-manager/instruction
 
 This will create a new object of the `Secret` type named `external-secret` in Kubernetes. The add-on will check the value of the specified field of the secret in the VK Cloud Secret Manager every five minutes. If the value changes, the add-on will automatically update it in the Kubernetes secret.
 
-## {heading({counter(eso)}. Create an ExternalSecret to synchronize all keys in the secret)[id=eso-secrets-all]}
+## 5. Create an ExternalSecret to synchronize all keys in the secret {params[anchor=eso-secrets-all]}
 
 1. Create the `externalsecretall.yaml` manifest that will synchronize all pairs of values from the secret that you created in the VK Cloud Secret Manager:
 
@@ -161,7 +161,7 @@ This will create a new object of the `Secret` type named `external-secret` in Ku
 
 This will create a new object of the `Secret` type named `external-secret-all` in Kubernetes. The add-on will check all values of the secret in the VK Cloud Secret Manager every five minutes. If the values change, the add-on will automatically update them in the Kubernetes secret.
 
-## {heading({counter(eso)}. Test the add-on)[id=eso-check]}
+## 6. Test the add-on {params[anchor=eso-check]}
 
 1. Verify that the External Secrets Operator add-on correctly synchronizes secrets by using the command:
 
@@ -186,9 +186,10 @@ This will create a new object of the `Secret` type named `external-secret-all` i
    kubectl -n external-secrets-operator get secret external-secret-all -o yaml
    ``` 
 
-## {heading(Delete unused resource)[id=eso-delete]}
+## Delete unused resource {params[anchor=eso-delete]}
 
-{include(/en/_includes/_remove-k8s-resources.md)} the External Secrets Operator, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test the External Secrets Operator, delete them:
 
 1. Delete the `external-secrets-operator` namespace and the resources associated with it:
 
@@ -196,4 +197,5 @@ This will create a new object of the `Secret` type named `external-secret-all` i
    kubectl delete namespace external-secrets-operator
    ```
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

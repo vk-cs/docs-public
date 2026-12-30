@@ -1,14 +1,8 @@
 {
-  "title": "Sending a request to the model via API",
-  "shortDescription": "How to choose a model, create an API key, and send a request via API",
-  "metaDescription": "Learn how to send a request to a VK AI Space model in VK Cloud via API: choose a model, create a key, and use an OpenAI-compatible API.",
-  "sectionTitle": "Sending a request to the model via API",
-  "icon": "",
-  "weight": 4,
-  "uuid": "418eac79-c250-40d5-8162-bf68fd5e0450",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Sending a request to the model via API",
+    "shortDescription": "How to choose a model, create an API key, and send a request via API",
+    "metaDescription": "Learn how to send a request to a VK AI Space model in VK Cloud via API: choose a model, create a key, and use an OpenAI-compatible API.",
+    "sectionTitle": "Sending a request to the model via API",
+    "icon": "",
+    "weight": 4
 }

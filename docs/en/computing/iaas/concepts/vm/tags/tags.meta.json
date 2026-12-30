@@ -1,13 +1,7 @@
 {
-  "title": "Tags",
-  "shortDescription": "Tags for classification and search of virtual machines",
-  "metaDescription": "Learn what virtual machine tags are for in VK Cloud: grouping and searching VMs, tag restrictions and format, and color in OpenStack CLI",
-  "sectionTitle": "Tags",
-  "weight": 2,
-  "uuid": "e8caaa65-021c-49b7-8874-cfa7a47c148e",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Tags",
+    "shortDescription": "Tags for classification and search of virtual machines",
+    "metaDescription": "Learn what virtual machine tags are for in VK Cloud: grouping and searching VMs, tag restrictions and format, and color in OpenStack CLI",
+    "sectionTitle": "Tags",
+    "weight": 2
 }

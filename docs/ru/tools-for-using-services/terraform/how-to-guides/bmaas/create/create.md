@@ -1,6 +1,6 @@
-# {heading(Создание сервера Bare Metal)[id=terraform-bmaas-create]}
+# Создание сервера Bare Metal {params[number=1;position=prefix;anchor=terraform-bmaas-create]}
 
-С помощью Terraform можно создавать (арендовать) серверы {linkto(../../../../../computing/bare-metal/concepts/about#bare-metal-about)[text=Bare Metal]}. В качестве примеров будет создан сервер с базовой конфигурацией сетевых интерфейсов.
+С помощью Terraform можно создавать (арендовать) серверы [Bare Metal](../../../../../computing/bare-metal/concepts/about#bare-metal-about). В качестве примеров будет создан сервер с базовой конфигурацией сетевых интерфейсов.
 
 Также при помощи ресурса `vkcs_baremetal_server` вы можете создать серверы со следующими конфигурациями сетевых интерфейсов:
 
@@ -26,17 +26,17 @@
   - [vkcs_baremetal_oses](https://github.com/v-trofimov/terraform-provider-vkcs/blob/741eec9ba10c1faf3846cf651ee5c10af1e3f0d4/docs/data-sources/baremetal_oses.md) — позволяет получить информацию о доступных для сервера Bare Metal ОС;
   - [vkcs_baremetal_server](https://github.com/v-trofimov/terraform-provider-vkcs/blob/741eec9ba10c1faf3846cf651ee5c10af1e3f0d4/docs/data-sources/baremetal_server.md) — позволяет получить информацию о сервере Bare Metal.
 
-## {heading(Подготовительные шаги)[id=terraform-bmaas-create-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=terraform-bmaas-create-prepare]}
 
 1. Обратитесь в [техническую поддержку](/ru/contacts), чтобы подключить в ваш проект возможность арендовать серверы Bare Metal, если это еще не сделано.
 1. Убедитесь, что баланса лицевого счета хватает для аренды желаемой конфигурации сервера Bare Metal.
-1. {linkto(../../../quick-start#terraform-quick-start)[text=Установите Terraform и настройте провайдер]}, если этого еще не сделано.
+1. [Установите Terraform и настройте провайдер](../../../quick-start#terraform-quick-start), если этого еще не сделано.
 
    Поместите настройки провайдера в файл конфигурации Terraform `provider.tf`.
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=установлен]}, и {linkto(../../../../cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../cli/openstack-cli#tools-cli-openstack), и [пройдите аутентификацию](../../../../cli/openstack-cli#openstack-authorize) в проекте.
 
-## {heading({counter(tf-vm)}. Создайте файл с описанием сервера)[id=terraform-bmaas-create-server-file]}
+## 1. Создайте файл с описанием сервера {params[number=1.2;position=prefix;anchor=terraform-bmaas-create-server-file]}
 
 Создайте файл `main.tf`.
 
@@ -106,7 +106,7 @@ data "vkcs_baremetal_server" "example" {
 
 В файле описаны:
 
-- параметры сервера — сервер с именем `tf-server` в {linkto(../../../../../start/concepts/architecture#architecture-az)[text=зоне доступности]} ME1 с одним физическим сетевым интерфейсом `nic0`;
+- параметры сервера — сервер с именем `tf-server` в [зоне доступности](../../../../../start/concepts/architecture#architecture-az) ME1 с одним физическим сетевым интерфейсом `nic0`;
 - присваиваемые серверу ресурсы и данные:
 
   - пара SSH-ключей для доступа к серверу — создается новая пара ключей с именем `terraform-bmaas`;
@@ -114,7 +114,7 @@ data "vkcs_baremetal_server" "example" {
   - ОС сервера — Ubuntu версии 22.04, установленная без использования программного массива;
   - сеть и подсеть, в которых будет размещен сервер — создается новая сеть с именем `tf_test_network` и подсеть с параметрами по умолчанию.
 
-## {heading({counter(tf-vm)}. Создайте ресурсы при помощи Terraform)[id=terraform-bmaas-create-resource]}
+## 2. Создайте ресурсы при помощи Terraform {params[number=1.3;position=prefix;anchor=terraform-bmaas-create-resource]}
 
 1. Поместите в одну директорию все файлы конфигурации Terraform:
 
@@ -137,9 +137,9 @@ data "vkcs_baremetal_server" "example" {
 
 1. Дождитесь завершения операции.
 
-## {heading({counter(tf-vm)}. Проверьте работоспособность сервера)[id=terraform-bmaas-create-check]}
+## 3. Проверьте работоспособность сервера {params[number=1.4;position=prefix;anchor=terraform-bmaas-create-check]}
 
-{linkto(../../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix)[text=Подключитесь]} к серверу с помощью приватного SSH-ключа из созданной пары ключей `terraform-bmaas`.
+[Подключитесь](../../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix) к серверу с помощью приватного SSH-ключа из созданной пары ключей `terraform-bmaas`.
 
 При успешном подключении в консоли будет показан типовой вывод Ubuntu:
 
@@ -159,9 +159,9 @@ Swap usage: 0%
 ...
 ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=terraform-bmaas-create-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=terraform-bmaas-create-delete]}
 
-Сервер Bare Metal потребляет ресурсы и {linkto(../../../../../computing/bare-metal/tariffication#bare-metal-tariffication)[text=тарифицируется]}. Если он вам больше не нужен, удалите его:
+Сервер Bare Metal потребляет ресурсы и [тарифицируется](../../../../../computing/bare-metal/tariffication#bare-metal-tariffication). Если он вам больше не нужен, удалите его:
 
 1. Перейдите в директорию с файлами конфигурации Terraform.
 1. Выполните команду:

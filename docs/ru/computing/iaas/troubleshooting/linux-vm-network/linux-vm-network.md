@@ -1,4 +1,4 @@
-# {heading(Не удается подключиться к виртуальной машине)[id=iaas-linux-vm-network]}
+# Не удается подключиться к виртуальной машине {params[number=1;position=prefix;anchor=iaas-linux-vm-network]}
 
 В этом руководстве приведены рекомендации по диагностике и устранению проблем с конфигурацией сети на виртуальных машинах.
 
@@ -9,27 +9,27 @@
 
 Описанные шаги также могут быть использованы, когда потерян доступ до другого приложения, например веб-сервера NGINX или когда у виртуальной машины есть несколько сетевых интерфейсов.
 
-## {heading(Перед началом работы)[id=iaas-linux-vm-network-prepare]}
+## Перед началом работы {params[number=1.1;position=prefix;anchor=iaas-linux-vm-network-prepare]}
 
 1. Выполните принудительную перезагрузку.
 
    Эта операция может помочь, если виртуальная машина не отвечает или ее сетевой интерфейс инициализируется некорректно:
 
-   1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Остановите]} виртуальную машину.
-   1. Для остановленной виртуальной машины {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-restart)[text=выполните]} принудительный перезапуск.
+   1. [Остановите](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) виртуальную машину.
+   1. Для остановленной виртуальной машины [выполните](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-restart) принудительный перезапуск.
 
    Если это не решило проблему, выполните остальные шаги и перейдите к диагностике.
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Убедитесь]}, что виртуальная машина запущена.
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=Убедитесь]}, что вы можете получить доступ к VNC-консоли виртуальной машины и авторизоваться в ней.
+1. [Убедитесь](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart), что виртуальная машина запущена.
+1. [Убедитесь](../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc), что вы можете получить доступ к VNC-консоли виртуальной машины и авторизоваться в ней.
 
-   Если это необходимо, {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password)[text=измените пароль]} для логина.
+   Если это необходимо, [измените пароль](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password) для логина.
 
-## {heading(1. Проверьте настройки сетевого интерфейса)[id=iaas-linux-vm-network-settings-check]}
+## 1. Проверьте настройки сетевого интерфейса {params[number=1.2;position=prefix;anchor=iaas-linux-vm-network-settings-check]}
 
-Иногда подключению препятствуют некорректная инициализация сетевого интерфейса виртуальной машины или его неверные настройки. Проверьте {linkto(../../../../computing/iaas/how-to-guides/interface-settings-check#iaas-interface-settings-check)[text=настройки сетевого интерфейса]}.
+Иногда подключению препятствуют некорректная инициализация сетевого интерфейса виртуальной машины или его неверные настройки. Проверьте [настройки сетевого интерфейса](../../../../computing/iaas/how-to-guides/interface-settings-check#iaas-interface-settings-check).
 
-## {heading(2. Проверьте, что нужные приложения запущены на виртуальной машине)[id=iaas-linux-vm-network-app-check]}
+## 2. Проверьте, что нужные приложения запущены на виртуальной машине {params[number=1.3;position=prefix;anchor=iaas-linux-vm-network-app-check]}
 
 Если сетевой интерфейс настроен корректно, но доступа нет, проверьте, что на виртуальной машине запущены необходимые приложения и сервисы, например SSH. Они могут быть не запущены или работать на нестандартном порте. 
 
@@ -49,9 +49,14 @@
 
 1. В зависимости от статуса сервиса SSH выполните следующие действия:
 
-   {tabs}
-
-   {tab(Если сервис SSH запущен)}
+   <tabs>
+   <tablist>
+   <tab>Если сервис SSH запущен</tab>
+   <tab>Если сервис SSH не запущен</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Определите, на каком порте работает сервис SSH:
 
@@ -61,18 +66,21 @@
 
       Вывод будет содержать номер порта, например `Port 22`.
 
-      Если сервис работает на стандартном порте `22` — {linkto(#iaas-linux-vm-network-flavor-check)[text=перейдите к проверке настроек файервола ВМ]}. Иначе перейдите к следующему шагу.
+      Если сервис работает на стандартном порте `22` — [перейдите к проверке настроек файервола ВМ](#iaas-linux-vm-network-flavor-check). Иначе перейдите к следующему шагу.
 
    1. Подключитесь к ВМ, указав номер порта:
 
       ```console
       ssh -i <ПУТЬ_К_КЛЮЧУ> <ИМЯ_ПОЛЬЗОВАТЕЛЯ>@<ВНЕШНИЙ_IP-АДРЕС_ВМ> -p <ПОРТ>
       ```
-   1. Проверьте наличие доступа к виртуальной машине по SSH. Если доступа нет, {linkto(#iaas-linux-vm-network-flavor-check)[text=перейдите к проверке настроек файервола ВМ]}.
+   1. Проверьте наличие доступа к виртуальной машине по SSH. Если доступа нет, [перейдите к проверке настроек файервола ВМ](#iaas-linux-vm-network-flavor-check).
 
-   {/tab}
-
-   {tab(Если сервис SSH не запущен)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Определите, на каком порте работает сервис SSH:
 
@@ -98,22 +106,34 @@
 
       1. Установите утилиту `netstat`:
 
-         {tabs}
-         {tab(Debian, Ubuntu)}
+         <tabs>
+         <tablist>
+         <tab>Debian, Ubuntu</tab>
+         <tab>AlmaLinux, CentOS</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          ```console
          sudo apt install net-tools -y
          ```
 
-         {/tab}
-         {tab(AlmaLinux, CentOS)}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          ```console
          sudo yum install net-tools -y
          ```
 
-         {/tab}
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
       1. Выполните команду:
 
@@ -161,11 +181,16 @@
       sudo systemctl status sshd
       ```
 
-      {caption(Пример фрагмента вывода)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Пример фрагмента вывода</div>
+      <div class="pp-caption-block__content">
+
       ```text
       Active: active (running)
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       Если сервис SSH не запускается, проверьте настройки сервиса в конфигурационном файле `/etc/ssh/sshd_config`.
 
@@ -175,43 +200,62 @@
       sudo journalctl -xeu ssh
       ```
 
-   1. Проверьте наличие доступа к виртуальной машине по SSH. Если доступа нет, {linkto(#iaas-linux-vm-network-flavor-check)[text=перейдите к проверке настроек файервола ВМ]}.
+   1. Проверьте наличие доступа к виртуальной машине по SSH. Если доступа нет, [перейдите к проверке настроек файервола ВМ](#iaas-linux-vm-network-flavor-check).
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(3. Проверьте настройки файервола виртуальной машины)[id=iaas-linux-vm-network-flavor-check]}
+## 3. Проверьте настройки файервола виртуальной машины {params[number=1.4;position=prefix;anchor=iaas-linux-vm-network-flavor-check]}
 
 Если на виртуальной машине настроен файервол (например, `iptables`, `ufw`, `firewalld`), то он может препятствовать подключению.
 
 Далее описано, как временно отключить все правила файервола, разрешив весь трафик. Это поможет убедиться, что проблема именно в файерволе.
 
-{note:warn}
+<warn>
+
+
 После того как проблема с подключением будет локализована, верните настройки файервола (с необходимыми корректировками). Если весь трафик разрешен, безопасность виртуальной машины снизится.
-{/note}
+
+</warn>
 
 Чтобы проверить настройки файервола:
 
 1. Подключитесь к консоли виртуальной машины и авторизуйтесь.
 1. Отключите файервол:
 
-   {tabs}
-   {tab(ufw)}
+   <tabs>
+   <tablist>
+   <tab>ufw</tab>
+   <tab>firewalld</tab>
+   <tab>iptables</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo ufw disable
    ```
 
-   {/tab}
-   {tab(firewalld)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo systemctl stop firewalld
    ```
 
-   {/tab}
-   {tab(iptables)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Сохраните существующие правила `iptables`:
 
@@ -231,8 +275,10 @@
       sudo iptables -X
       ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Проверьте наличие доступа по SSH к виртуальной машине.
 
@@ -245,44 +291,64 @@
 1. Подключитесь к консоли виртуальной машины и авторизуйтесь.
 1. Выполните команду:
 
-   {tabs}
-   {tab(ufw)}
+   <tabs>
+   <tablist>
+   <tab>ufw</tab>
+   <tab>firewalld</tab>
+   <tab>iptables</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo ufw enable
    ```
 
-   {/tab}
-   {tab(firewalld)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo systemctl start firewalld
    ```
 
-   {/tab}
-   {tab(iptables)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo iptables-restore < ~/iptables.rules
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-## {heading(4. Проверьте настройки групп безопасности)[id=iaas-linux-vm-network-sg-check]}
+## 4. Проверьте настройки групп безопасности {params[number=1.5;position=prefix;anchor=iaas-linux-vm-network-sg-check]}
 
 Некорректно настроенные группы безопасности могут препятствовать подключению по SSH, даже если на уровне виртуальной машины препятствий нет.
 
 Далее описано, как временно настроить правила групп безопасности так, чтобы разрешить весь трафик. Это поможет убедиться, что проблема именно в группах безопасности.
 
-{note:warn}
+<warn>
+
+
 После того как проблема с SSH-подключением будет локализована, заново настройте правила групп безопасности (с необходимыми корректировками). Если весь трафик разрешен, безопасность виртуальной машины снизится.
-{/note}
+
+</warn>
 
 Чтобы проверить настройки групп безопасности:
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужная виртуальная машина.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужная виртуальная машина.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Нажмите на имя нужной виртуальной машины.
 1. Перейдите на вкладку **Сети**.
@@ -303,8 +369,8 @@
 
 Чтобы снова включить группы безопасности:
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужная виртуальная машина.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужная виртуальная машина.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Нажмите на имя нужной виртуальной машины.
 1. Перейдите на вкладку **Сети**.
@@ -316,10 +382,14 @@
 
       Если выбранные группы безопасности не содержат правила, разрешающие исходящий трафик, выберите также группу безопасности `default`. Эта группа разрешает исходящий трафик. В противном случае у виртуальной машины не будет доступа в сеть.
 
-   {note:info}
-   Чтобы правила пропускали трафик SSH-сервиса, работающего на стандартном порте `22`, достаточно выбрать группы `default` и `ssh` («разрешен только ssh»).
-   {/note}
+   <info>
 
-## {heading(5. Обратитесь в техническую поддержку)[id=iaas-linux-vm-network-support]}
+   
+   Чтобы правила пропускали трафик SSH-сервиса, работающего на стандартном порте `22`, достаточно выбрать группы `default` и `ssh` («разрешен только ssh»).
+   
+
+   </info>
+
+## 5. Обратитесь в техническую поддержку {params[number=1.6;position=prefix;anchor=iaas-linux-vm-network-support]}
 
 Если диагностика не помогла в решении проблемы, обратитесь в [техническую поддержку](/ru/contacts), предоставив информацию, полученную при диагностике.

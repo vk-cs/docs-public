@@ -1,30 +1,37 @@
-# {heading(Тарификация)[id=s3-cyber-backup-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=s3-cyber-backup-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Тарификация туралы)[id=s3-cyber-backup-tariffication-about]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Тарификация туралы {params[number=1.1;position=prefix;anchor=s3-cyber-backup-tariffication-about]}
 
 Қызмет құны жобаның күрделілігіне байланысты және өрістетілген инфрақұрылымның құны мен баптау қызметтерінің құнынан құралады.
 
 Қызметті қосу және баптау құнын есептеу үшін [техникалық қолдауға](/kz/contacts) хабарласыңыз.
 
-## {heading(Тарификацияланады)[id=s3-cyber-backup-tariffication-yes]}
+## Тарификацияланады {params[number=1.2;position=prefix;anchor=s3-cyber-backup-tariffication-yes]}
 
 - vCPU — әр ядро үшін. 1 vCPU виртуализация серверінің 1 физикалық ядросына сәйкес келеді.
 - Жедел жад (RAM) — жедел жадтың әр 1 ГБ үшін.
 - Дискілер (SSD) — дискілік кеңістіктің әр 1 ГБ үшін.
-- {linkto(../../../networks/vnet/tariffication#vnet-tariffication)[text=Жария IP]}.
+- [Жария IP](../../../networks/vnet/tariffication#vnet-tariffication).
 - Жүктеме теңгергіші (егер пайдаланылса).
 - [VK Object Storage](../../../storage/s3/tariffication) жүйесіндегі Hotbox немесе Icebox тарифі бойынша сақталатын деректер көлемі (ГБ).
 - Резервтік көшірмелерді аралық сақтау үшін диск (SSD) — дискілік кеңістіктің әр 1 ГБ үшін.
 - Кибер Бэкап Облачный сервисінің лицензиясы — резервтік көшірмесі орындалуы тиіс әр құрылғы үшін.
 
-## {heading(Тарификацияланбайды)[id=s3-cyber-backup-tariffication-no]}
+## Тарификацияланбайды {params[number=1.3;position=prefix;anchor=s3-cyber-backup-tariffication-no]}
 
 - Қызмет инфрақұрылымының ресурстарымен негізгі операцияларды орындау: қайта іске қосу, жою.
 - Инфрақұрылымды қолдауға арналған желілік трафик.
 
-## {heading(Бағаны есептеу мысалы)[id=s3-cyber-backup-tariffication-example]}
+## Бағаны есептеу мысалы {params[number=1.4;position=prefix;anchor=s3-cyber-backup-tariffication-example]}
 
 Үш серверден тұратын бапталған істен шығуға төзімді кластердің бағасы келесі формула бойынша есептеледі:
 

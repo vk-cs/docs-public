@@ -1,12 +1,6 @@
 {
-  "title": "Брокерді ортада орналастыру",
-  "shortDescription": "",
-  "metaDescription": "Брокерді ортада орналастыру",
-  "sectionTitle": "Брокерді ортада орналастыру",
-  "uuid": "93bf1d4b-a09e-4cbd-9a42-810813bfe2b4",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Брокерді ортада орналастыру",
+    "shortDescription": "",
+    "metaDescription": "Брокерді ортада орналастыру",
+    "sectionTitle": "Брокерді ортада орналастыру"
 }

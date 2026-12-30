@@ -1,14 +1,8 @@
 {
-  "title": "Pods",
-  "shortDescription": "General information about pods in Kubernetes",
-  "metaDescription": "",
-  "sectionTitle": "Pods",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "eb5c0daa-7268-45ab-bd06-99544fabff40"
+    "title": "Pods",
+    "shortDescription": "General information about pods in Kubernetes",
+    "metaDescription": "",
+    "sectionTitle": "Pods",
+    "icon": "",
+    "weight": 1
 }

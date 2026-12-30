@@ -1,14 +1,8 @@
 {
-  "title": "Questions and answers",
-  "shortDescription": "Answers to frequently asked questions about migration to SDN Sprut",
-  "metaDescription": "Answers to frequently asked questions about migration to SDN Sprut",
-  "sectionTitle": "Questions and answers",
-  "icon": "",
-  "weight": 10,
-  "uuid": "bb91fefe-16a2-4ee7-9384-821e32343cf3",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Questions and answers",
+    "shortDescription": "Answers to frequently asked questions about migration to SDN Sprut",
+    "metaDescription": "Answers to frequently asked questions about migration to SDN Sprut",
+    "sectionTitle": "Questions and answers",
+    "icon": "",
+    "weight": 10
 }

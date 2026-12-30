@@ -1,37 +1,53 @@
-# {heading(Создание образа ВМ с ОС Windows)[id=iaas-win-image]}
+# Создание образа ВМ с ОС Windows {params[number=1;position=prefix;anchor=iaas-win-image]}
 
-{note:info}
-Список ОС Windows, для которых поддерживается миграция в {var(cloud)}, приведен в разделе об {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system)[text=операционных системах]}.
-{/note}
+<info>
 
-Создание и загрузка образа ВМ в {var(cloud)} рассмотрены на примере ОС Windows Server 2016 редакции Standard. Для подготовки образа используется компьютер с ОС Windows 11 Pro. Все команды выполняются в консоли Windows PowerShell.
+
+Список ОС Windows, для которых поддерживается миграция в VK Cloud, приведен в разделе об [операционных системах](../../../../computing/iaas/concepts/oper-system#iaas-oper-system).
+
+</info>
+
+Создание и загрузка образа ВМ в VK Cloud рассмотрены на примере ОС Windows Server 2016 редакции Standard. Для подготовки образа используется компьютер с ОС Windows 11 Pro. Все команды выполняются в консоли Windows PowerShell.
 
 Требования к компьютеру, который используется для подготовки образа:
 
-[cols="1,3", options="header"]
-|===
-|Компонент
-|Требования к компоненту
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Компонент</th>
+<th class="tableblock halign-left valign-top">Требования к компоненту</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Операционная система</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Windows 10/11 (кроме редакции Home), Windows Server 2012 R2 и выше</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процессор (CPU)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2–4 ядра с поддержкой технологии виртуализации (Intel VT-x или AMD-V)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Оперативная память (RAM)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Минимум 8 ГБ для работы с виртуальными машинами и инструментами. Рекомендуется 16 ГБ и более для комфортной работы с образами Windows, особенно при использовании нескольких виртуальных машин</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Дисковое пространство</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не менее 50 ГБ свободного места на диске для хранения образов Windows и временных файлов. Рекомендуется использовать SSD для более быстрой обработки файлов и создания образов</p></td>
+</tr>
+</tbody>
+</table>
 
-|Операционная система
-|Windows 10/11 (кроме редакции Home), Windows Server 2012 R2 и выше
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=iaas-win-image-preparatory-steps]}
 
-|Процессор (CPU)
-|2–4 ядра с поддержкой технологии виртуализации (Intel VT-x или AMD-V)
+1. Скачайте установочный ISO-образ ОС Windows, для которого планируется миграция в VK Cloud. Рекомендуется использовать en-US версию образа.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 
-|Оперативная память (RAM)
-|Минимум 8 ГБ для работы с виртуальными машинами и инструментами. Рекомендуется 16 ГБ и более для комфортной работы с образами Windows, особенно при использовании нескольких виртуальных машин
-
-|Дисковое пространство
-|Не менее 50 ГБ свободного места на диске для хранения образов Windows и временных файлов. Рекомендуется использовать SSD для более быстрой обработки файлов и создания образов
-|===
-
-## {heading(Подготовительные шаги)[id=iaas-win-image-preparatory-steps]}
-
-1. Скачайте установочный ISO-образ ОС Windows, для которого планируется миграция в {var(cloud)}. Рекомендуется использовать en-US версию образа.
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-
-## {heading(1. Подготовьте инструментарий)[id=iaas-win-image-toolkit-prepare]}
+## 1. Подготовьте инструментарий {params[number=1.2;position=prefix;anchor=iaas-win-image-toolkit-prepare]}
 
 1. Включите механизм виртуализации Hyper-V.
 
@@ -62,7 +78,7 @@
 1. [Скачайте](https://github.com/cloudbase/windows-imaging-tools/archive/refs/heads/master.zip) архив репозитория Windows Imaging Tools — инструмента для автоматизации создания Windows-образов.
 1. [Скачайте](https://github.com/cloudbase/WindowsUpdateCLI/archive/refs/heads/master.zip) архив репозитория WindowsUpdateCLI — модуля для управления обновлениями Windows.
 
-## {heading(2. Создайте внешний виртуальный коммутатор в Hyper-V)[id=iaas-win-image-switch-create]}
+## 2. Создайте внешний виртуальный коммутатор в Hyper-V {params[number=1.3;position=prefix;anchor=iaas-win-image-switch-create]}
 
 Это позволит вашим виртуальным машинам, созданным из подготовленного образа, подключаться к интернету через физический сетевой адаптер.
 
@@ -78,7 +94,7 @@
 1. Если отобразится предупреждение о том, что эти изменения могут нарушить текущее сетевое подключение, согласитесь продолжить.
 1. Завершите создание виртуального коммутатора, нажав кнопку **OK**.
 
-## {heading(3. Подготовьте конфигурацию Windows Imaging Tools)[id=iaas-win-image-config-prepare]}
+## 3. Подготовьте конфигурацию Windows Imaging Tools {params[number=1.4;position=prefix;anchor=iaas-win-image-config-prepare]}
 
 1. Распакуйте архив репозитория Windows Imaging Tools в корневую директорию диска `C:`. В результате будет создана директория `C:\windows-imaging-tools-master`.
 1. Создайте в `C:\windows-imaging-tools-master` директории `ISO` и `IMG`. Директория `ISO` будет использоваться для ISO-файлов, `IMG` — для Windows-образа, который будет создан в результате выполнения инструкции.
@@ -87,7 +103,7 @@
 
    ISO-файл будет смонтирован как виртуальный диск. В проводнике Windows появится новый диск, например `E:`.
 
-## {heading(4. Подготовьте установочный WIM-файл ОС)[id=iaas-win-image-file-prepare]}
+## 4. Подготовьте установочный WIM-файл ОС {params[number=1.5;position=prefix;anchor=iaas-win-image-file-prepare]}
 
 Установочный ISO-образ Windows может содержать в себе несколько редакций операционной системы. Так как установка проходит в автоматическом режиме, заранее выберите нужную редакцию и экспортируйте ее в отдельный WIM-файл. Для этого:
 
@@ -132,7 +148,7 @@
    - `SourceIndex` — порядковый номер экспортируемой редакции.
    - `DestinationImageFile` — полный путь для сохранения экспортируемой редакции.
 
-## {heading(5. Соберите образ локально)[id=iaas-win-image-locally-assemble]}
+## 5. Соберите образ локально {params[number=1.6;position=prefix;anchor=iaas-win-image-locally-assemble]}
 
 1. Перейдите в директорию `C:\windows-imaging-tools-master` и импортируйте модули со скриптами для автоматизации создания образа:
 
@@ -182,9 +198,13 @@
    - `purge_updates=False` — запрет на очистку директории `WinSXS` после установки обновлений.
    - `disk_layout` — тип разметки диска.
 
-   {note:info}
-   {var(cloud)} поддерживает загрузочные диски, размеченные для загрузки ОС с помощью BIOS. Разметка для загрузки через UEFI не поддерживается.
-   {/note}
+   <info>
+
+   
+   VK Cloud поддерживает загрузочные диски, размеченные для загрузки ОС с помощью BIOS. Разметка для загрузки через UEFI не поддерживается.
+   
+
+   </info>
 
 1. Запустите локальную сборку образа с помощью команды:
 
@@ -194,9 +214,9 @@
 
 1. Дождитесь завершения операции и убедитесь, что файл `C:\windows-imaging-tools-master\IMG\Win_Server_2016_img.raw` создан.
 
-## {heading(6. Импортируйте образ в {var(cloud)})[id=iaas-win-image-import]}
+## 6. Импортируйте образ в VK Cloud {params[number=1.7;position=prefix;anchor=iaas-win-image-import]}
 
-{linkto(../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import)[text=Воспользуйтесь OpenStack CLI]} для импорта образа:
+[Воспользуйтесь OpenStack CLI](../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import) для импорта образа:
 
 ```console
 openstack image create \
@@ -214,14 +234,17 @@ openstack image create \
     --property os_type=windows \
     <ИМЯ_ОБРАЗА>
 ```
-Замените <ИМЯ_ОБРАЗА> на актуальное. Аргументы вида `--property <КЛЮЧ>=<ЗНАЧЕНИЕ>` используются для присвоения образу {linkto(../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata)[text=метатегов]}.
+Замените <ИМЯ_ОБРАЗА> на актуальное. Аргументы вида `--property <КЛЮЧ>=<ЗНАЧЕНИЕ>` используются для присвоения образу [метатегов](../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata).
 
-{note:warn}
+<warn>
+
+
 Если образ предназначен для ВМ с vGPU, добавьте в команду аргумент с метатегом `--property hw_video_model=none`. Иначе гипервизор эмулирует дополнительный видеоадаптер, который конфликтует с vGPU.
-{/note}
 
-Дождитесь завершения операции. После загрузки образа появится возможность {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создавать ВМ]} стандартными средствами {var(cloud)}.
+</warn>
 
-## {heading(Удалите неиспользуемые ресурсы)[id=iaas-win-image-delete]}
+Дождитесь завершения операции. После загрузки образа появится возможность [создавать ВМ](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) стандартными средствами VK Cloud.
 
-Если импортированный образ вам больше не нужен, {linkto(../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete)[text=удалите его]}.
+## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=iaas-win-image-delete]}
+
+Если импортированный образ вам больше не нужен, [удалите его](../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete).

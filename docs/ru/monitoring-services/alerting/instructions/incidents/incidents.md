@@ -1,10 +1,10 @@
-# {heading(Инциденты)[id=alerting-incidents]}
+# Инциденты {params[number=1;position=prefix;anchor=alerting-incidents]}
 
 Инцидент — это фиксация события, которое соответствует условию, заданному в триггере. Инцидент содержит информацию о триггере, время события, значение метрики и все ее метки.
 
-## {heading(Изменение статуса инцидента)[id=alerting-incidents-edit]}
+## Изменение статуса инцидента {params[number=1.1;position=prefix;anchor=alerting-incidents-edit]}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Мониторинг → Алертинг**.
 1. Перейдите на вкладку **Инциденты**.
 1. В таблице инцидентов выберите инцидент, статус которого необходимо изменить.
@@ -14,7 +14,7 @@
    - `Открытый` → `Закрытый`;
    - `В работе` → `Закрытый`.
 
-## {heading(Повторное создание инцидентов)[id=alerting-incidents-create]}
+## Повторное создание инцидентов {params[number=1.2;position=prefix;anchor=alerting-incidents-create]}
 
 Если инцидент был создан, но значение метрики продолжает соответствовать условию, заданному в триггере, инцидент является активным и новые инциденты не создаются.
 

@@ -1,10 +1,17 @@
-# {heading(Серверді басқару)[id=bare-metal-manage-server]}
+# Серверді басқару {params[number=1;position=prefix;anchor=bare-metal-manage-server]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Сервер туралы ақпарат алу)[id=bare-metal-server-get-info]}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Сервер туралы ақпарат алу {params[number=1.1;position=prefix;anchor=bare-metal-server-get-info]}
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Cloud Computing** → **Bare Metal** бөліміне өтіңіз.
 1. Bare Metal серверлерінің тізімінде қажетті сервердің атауын басыңыз.
 1. Қажетті ақпарат бар қойындыны таңдаңыз:
@@ -13,9 +20,9 @@
    - **Желі**: сервер қай желіге қосылған және қосылу параметрлері.
    - **Қосылу**: серверге ж偏远 қосылу туралы ақпарат.
 
-## {heading(Сервер үшін тег жасау)[id=bare-metal-server-tag-create]}
+## Сервер үшін тег жасау {params[number=1.2;position=prefix;anchor=bare-metal-server-tag-create]}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Cloud Computing** → **Bare Metal** бөліміне өтіңіз.
 1. Сервер мәзірін келесі тәсілдердің бірімен ашыңыз:
 

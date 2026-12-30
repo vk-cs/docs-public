@@ -2,100 +2,124 @@ VK Cloud supports the installation of extensions on already deployed DB instance
 
 Available extensions:
 
-[cols="4,^1,^1,^1,^1,^1", options="header"]
-|===
-| Extension
-| Postgres
-| MySQL
-| ClickHouse
-| Redis
-| MongoDB
-
-| Prometheus for the server
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-| Prometheus for server metrics (node_exporter)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-
-| Zabbix Agent (zabbix)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-
-| Popular Hints for the PostgreSQL glider (pg_hint_plan)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-| Set of extensions (postgres_extensions)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-| A tool for SQL traffic analysis and charting (pgbadger)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-| Extension for storing time series data (timescaledb)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-| Extension for creating and managing sets of table partitions (pg_partman)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-| An extension that collects statistics on system metrics (pg_stat_kcache) (pg_stat_kcache)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-| An extension that supports the jsonb data query language (jsquery)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-| Support for geographical objects in Postgres (postgis)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-| Tracking SQL statement execution statistics (pg_stat_statements)
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/no.svg "inline")
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 44.4444%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Extension</th>
+<th class="tableblock halign-center valign-top"> Postgres</th>
+<th class="tableblock halign-center valign-top"> MySQL</th>
+<th class="tableblock halign-center valign-top"> ClickHouse</th>
+<th class="tableblock halign-center valign-top"> Redis</th>
+<th class="tableblock halign-center valign-top"> MongoDB</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Prometheus for the server</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Prometheus for server metrics (node_exporter)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Zabbix Agent (zabbix)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Popular Hints for the PostgreSQL glider (pg_hint_plan)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Set of extensions (postgres_extensions)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> A tool for SQL traffic analysis and charting (pgbadger)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Extension for storing time series data (timescaledb)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Extension for creating and managing sets of table partitions (pg_partman)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> An extension that collects statistics on system metrics (pg_stat_kcache) (pg_stat_kcache)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> An extension that supports the jsonb data query language (jsquery)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Support for geographical objects in Postgres (postgis)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Tracking SQL statement execution statistics (pg_stat_statements)</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-center valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
 For some extensions, mandatory parameters must be added — without them, the installation will fail with an error. [Learn more](../../extensions) about extensions and their parameters.
 
@@ -103,8 +127,10 @@ The number of extensions installed per DB instance is limited and depends on the
 
 Learn more about working with extensions in VK Cloud in the article [Managing extensions](../../instructions/managing-extensions).
 
-{note:info}
+<info>
+
+
 
 The extension is installed on all instance databases.
 
-{/note}
+</info>

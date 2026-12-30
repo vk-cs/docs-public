@@ -1,43 +1,56 @@
 Packer allows you to create virtual machine images with the necessary parameters using a configuration file. The Alt Linux 10 OS image in QCOW format will be used as an example.
 
-## {heading(Preparatory steps)[id=iaas-packer-preparatory-steps]}
+## Preparatory steps {params[anchor=iaas-packer-preparatory-steps]}
 
 1. [Install](https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli) the latest version of Packer.
 
-   {note:info}
+   <info>
+
+   
 
    You can download Packer from the VK Cloud [mirror](https://hashicorp-releases.mcs.mail.ru/packer/).
 
-   {/note}
+   
+
+   </info>
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 1. [Load the image](http://ftp.altlinux.org/pub/distributions/ALTLinux/p10/images/cloud/x86_64/) OS Alt Linux 10 to your computer (file `alt-p10-cloud-x86_64.qcow2`).
 
-## {heading(1. Convert image to RAW format)[id=iaas-packer-convert-image]}
+## 1. Convert image to RAW format {params[anchor=iaas-packer-convert-image]}
 
 Use the utility `qemu-img`:
 
 1. Install 'qemu-img' if not done before:
 
-    {tabs}
-
-    {tab(RHEL/Centos)}
+    <tabs>
+    <tablist>
+    <tab>RHEL/Centos</tab>
+    <tab>Ubuntu</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```console
     sudo yum install qemu-img
     ```
 
-    {/tab}
-
-    {tab(Ubuntu)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```console
     sudo apt install qemu-utils
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
 1. Run the file conversion using the command:
 
@@ -47,11 +60,11 @@ Use the utility `qemu-img`:
 
     The syntax of the conversion command is given in the [official QEMU documentation](https://www.qemu.org/docs/master/tools/qemu-img.html).
 
-## {heading(2. Upload the base image to the cloud)[id=iaas-packer-download-base-image]}
+## 2. Upload the base image to the cloud {params[anchor=iaas-packer-download-base-image]}
 
 Import the image according to the [instructions](../../instructions/images/images-manage#iaas-images-manage-import).
 
-## {heading(3. Create a Packer configuration file)[id=iaas-packer-create-config-file]}
+## 3. Create a Packer configuration file {params[anchor=iaas-packer-create-config-file]}
 
 1. Run the command to search for networks and copy the ID of the required external network:
 
@@ -68,7 +81,7 @@ Import the image according to the [instructions](../../instructions/images/image
 1. Specify the copied IDs in the following variables:
 
     ```console
-    export NET_ID=<NETWORK_ID>
+    export NETWORK_ID=<NETWORK_ID>
     export SOURCE_IMAGE=<IMAGE_ID>
     ```
 
@@ -78,15 +91,21 @@ Import the image according to the [instructions](../../instructions/images/image
 
 1. Select a configuration template for the new image of the VM, for example, `STD3-2-6`.
 
-   {note:info}
+   <info>
+
+   
 
    You can see all the available configuration templates in the **Type of virtual machine** list when [creating a VM](https://msk.cloud.vk.com/app/en/services/infra/servers/add) in the VK Cloud management console.
 
-   {/note}
+   
+
+   </info>
 
 1. Create the `altlinux.pkr.hcl` file. In the `flavor` attribute, specify the configuration template you selected in the previous step. In this example, it is `STD3-2-6`.
 
-    {cut(altlinux.pkr.hcl)}
+    <details>
+    <summary>altlinux.pkr.hcl</summary>
+
 
       ```hcl
       variable "network_id" {
@@ -136,13 +155,18 @@ Import the image according to the [instructions](../../instructions/images/image
       }
       ```
 
-      {note:info}
+      <info>
+
+      
 
       When creating a VM, specify the availability zone in which the disk must be created. Detailed information about the syntax of the configuration file in the [official Packer documentation](https://developer.hashicorp.com/packer/docs/templates/hcl_templates).
 
-      {/note}
+      
 
-    {/cut}
+      </info>
+
+    
+    </details>
 
 1. Check the created configuration using the command:
 
@@ -150,7 +174,7 @@ Import the image according to the [instructions](../../instructions/images/image
     packer validate altlinux.pkr.hcl
     ```
 
-## {heading(4. Upload the prepared image to the cloud)[id=iaas-packer-download-prepare-image]}
+## 4. Upload the prepared image to the cloud {params[anchor=iaas-packer-download-prepare-image]}
 
 1. Run the image creation using the command:
 
@@ -167,7 +191,7 @@ Import the image according to the [instructions](../../instructions/images/image
 
 1. Write down the ID `c6320138-035f-40d8-XXXX-e814edb2ce5f` — you will need it in the next step.
 
-## {heading(5. Complete the image setup)[id=iaas-packer-settings-end]}
+## 5. Complete the image setup {params[anchor=iaas-packer-settings-end]}
 
 1. Set [meta tags](../../instructions/images/image-metadata) to the created image using the command:
 
@@ -190,9 +214,14 @@ Import the image according to the [instructions](../../instructions/images/image
 
 1. Make sure that the image is displayed correctly.
 
-    {tabs}
-
-    {tab(Management console)}
+    <tabs>
+    <tablist>
+    <tab>Management console</tab>
+    <tab>OpenStack CLI</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
     1. Go to **Cloud Servers → Images**.
@@ -200,9 +229,12 @@ Import the image according to the [instructions](../../instructions/images/image
 
       The image will also become available when creating a VM.
 
-    {/tab}
-
-    {tab(OpenStack CLI)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```console
     openstack image show c6320138-035f-40d8-XXXX-e814edb2ce5f
@@ -235,10 +267,11 @@ Import the image according to the [instructions](../../instructions/images/image
     +------------------+------------------------------------------------------+
     ```
 
-    {/tab}
+    
+    
+    </tabpanel>
+    </tabs>
 
-    {/tabs}
-
-## {heading(Delete unused resources)[id=iaas-packer-image-delete]}
+## Delete unused resources {params[anchor=iaas-packer-image-delete]}
 
 If you no longer need the image, [delete it](../../instructions/images/images-manage#iaas-images-manage-import).

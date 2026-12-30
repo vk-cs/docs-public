@@ -1,12 +1,21 @@
-# {heading(Deployment of Valkey)[id=valkey-start]}
+# Deployment of Valkey {params[number=1;position=prefix;anchor=valkey-start]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-The Valkey service in {var(cloud)} is a high-performance in-memory data store optimized for scenarios that require instant access to information. The service is suitable for implementing caching, managing user sessions, processing task queues, and working with complex data structures in real time.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+The Valkey service in VK Cloud is a high-performance in-memory data store optimized for scenarios that require instant access to information. The service is suitable for implementing caching, managing user sessions, processing task queues, and working with complex data structures in real time.
 
 Valkey is fully compatible with the Redis OSS 7.2 protocol and command-line interface, which allows you to migrate existing solutions or deploy new microservices without changing application code. For more information, see the [official Valkey documentation](https://valkey.io/topics/).
 
-{cut(Minimum infrastructure requirements)}
+<details>
+<summary>Minimum infrastructure requirements</summary>
+
 
 * **vCPU**: 2.
 * **RAM**: 8 GB.
@@ -19,24 +28,23 @@ Valkey is fully compatible with the Redis OSS 7.2 protocol and command-line inte
 
   * The VM must have Internet access.
   * Private DNS must be disabled.
+</details>
 
-{/cut}
-
-This guide will help you deploy the Valkey service on dedicated virtual machines in {var(cloud)} and configure TLS client connectivity from your application.
+This guide will help you deploy the Valkey service on dedicated virtual machines in VK Cloud and configure TLS client connectivity from your application.
 
 By using the Valkey service, you agree to the license agreements of [Marketplace VK Cloud](../../../../start/legal/offer/private-special-conditions/policy-marketplace) and [Valkey](https://github.com/valkey-io/valkey/blob/unstable/COPYING).
 
-## {heading(Preparation steps)[id=marketplace-valkey-prep]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=marketplace-valkey-prep]}
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Register]} in {var(cloud)} and [go to](https://msk.cloud.vk.com/app) your account.
+1. [Register](../../../../intro/onboarding/account/create-account#onboarding-create-account) in VK Cloud and [go to](https://msk.cloud.vk.com/app) your account.
 1. Configure the network so that the service is accessible from the Internet:
 
-   1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Create]} a network with Internet access if you have not already done so.
-   1. In the {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=subnet settings]} where the VMs with the deployed service will be located, disable the **Private DNS** option.
+   1. [Create](../../../../networks/vnet/instructions/net#vnet-net-add) a network with Internet access if you have not already done so.
+   1. In the [subnet settings](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit) where the VMs with the deployed service will be located, disable the **Private DNS** option.
 
-## {heading(1. Connect the Valkey service)[id=valkey-start-install]}
+## 1. Connect the Valkey service {params[number=1.2;position=prefix;anchor=valkey-start-install]}
 
-1. In your {var(cloud)} [account](https://msk.cloud.vk.com/app/), go to the **Application Store** section.
+1. In your VK Cloud [account](https://msk.cloud.vk.com/app/), go to the **Application Store** section.
 1. Click the **Valkey** service card.
 
    If the **Valkey** service card is not shown on the page, click **All solutions** and find the card in the catalog.
@@ -51,39 +59,56 @@ By using the Valkey service, you agree to the license agreements of [Marketplace
 
 1. Specify the parameters of the VMs on which the service will be deployed:
 
-   {tabs}
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Sentinel</tab>
+   <tab>Cluster</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    - **Type of virtual machine**: select a VM configuration from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes. For development and testing, choose `2-8`; for production workloads, choose `4-16` or higher.
    - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
-   {/tab}
-   {tab(Sentinel)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    - **Number of nodes**: specify how many virtual machines the system creates for your cluster. One node becomes the primary node, and the others become replicas. Nodes are distributed across the `MS1`, `ME1`, and `PA2` zones. The Sentinel monitoring service runs on each node. Specify at least `3`. To ensure fault tolerance if two nodes fail at once, specify `5`.
    - **Type of virtual machine**: select a VM configuration from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes. For development and testing, choose `2-8`; for production workloads, choose `4-16` or higher.
    - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
-   {/tab}
-   {tab(Cluster)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    - **Number of nodes**: specify how many virtual machines the system creates for your cluster. One node becomes the primary node, and the others become replicas. Nodes are distributed across the `MS1`, `ME1`, and `PA2` zones. The Sentinel monitoring service runs on each node. Specify at least `6`. To ensure fault tolerance if two shards fail at once, specify `9`.
    - **Type of virtual machine**: select a VM configuration from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes. For development and testing, choose `2-8`; for production workloads, choose `4-16` or higher.
    - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Specify the data disk parameters:
 
    - **Disk size**: specify the required VM disk size in gigabytes. To store data with RDB backups, the disk must be twice the size of the in-memory data volume. If you also need the append-only file log (AOF), the required disk size increases to three times the memory volume. For example, for an `8-32` VM type with AOF enabled, you need about 70 GB for a data store or 50 GB for a cache.
-   - **Disk type**: select {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=one of the disk types]}. For intensive writes, choose `High-IOPS SSD`.
+   - **Disk type**: select [one of the disk types](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list). For intensive writes, choose `High-IOPS SSD`.
 
 1. Keep the default system disk parameter values.
 1. Click **Next step**.
 1. Configure access parameters:
 
-   - **Client network**: enter `subnet` to open the service only from the selected subnet, or specify a network range such as `10.20.0.0/16` where your applications run. You can {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=view]} the subnet address in your account.
+   - **Client network**: enter `subnet` to open the service only from the selected subnet, or specify a network range such as `10.20.0.0/16` where your applications run. You can [view](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) the subnet address in your account.
    - **Single address through the load balancer**: for the **Sentinel** tariff, enable this option if your application code does not support the Sentinel mechanism. The service then has one address that always points to the current primary node. The load balancer for this address is billed separately.
 
 1. Configure Valkey parameters:
@@ -109,15 +134,22 @@ By using the Valkey service, you agree to the license agreements of [Marketplace
 
    Cloud infrastructure deployment will start, and the service properties page will open. The process status is also displayed in **Application Store** → **My services**.
 
-   After successful deployment, messages will be sent to the email address associated with your {var(cloud)} account:
+   After successful deployment, messages will be sent to the email address associated with your VK Cloud account:
 
-   - a notification with a link to the service instance in your {var(cloud)} account;
+   - a notification with a link to the service instance in your VK Cloud account;
    - an email with a one-time link to the access data.
 
 1. Follow the one-time link from the email and save the service access data:
 
-   {tabs}
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Sentinel</tab>
+   <tab>Cluster</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    - `nodes`: list of Valkey nodes.
    - `endpoint`: node address.
@@ -128,8 +160,12 @@ By using the Valkey service, you agree to the license agreements of [Marketplace
    - `sshUser`: login for SSH access to the VM.
    - `sshKey`: private SSH key. Save this key to a file, for example `valkey_ssh.pem`.
 
-   {/tab}
-   {tab(Sentinel)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    - `nodes`: list of Valkey nodes.
    - `endpoint`: primary node address or the single load balancer address if **Single address through the load balancer** is enabled.
@@ -143,8 +179,12 @@ By using the Valkey service, you agree to the license agreements of [Marketplace
    - `sshUser`: login for SSH access to the VM.
    - `sshKey`: private SSH key. Save this key to a file, for example `valkey_ssh.pem`.
 
-   {/tab}
-   {tab(Cluster)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    - `nodes`: addresses of the Valkey service nodes. The addresses are listed in the parameter separated by commas without spaces.
    - `clusterCA`: cluster certificate authority certificate.
@@ -154,28 +194,41 @@ By using the Valkey service, you agree to the license agreements of [Marketplace
    - `sshUser`: login for SSH access to the VM.
    - `sshKey`: private SSH key. Save this key to a file, for example `valkey_ssh.pem`.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {note:info}
-   If the access data is lost, {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=generate]} new credentials.
-   {/note}
+   <info>
 
-## {heading(2. Check connectivity to the Valkey service)[id=valkey-start-check]}
+   
+   If the access data is lost, [generate](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) new credentials.
+   
+
+   </info>
+
+## 2. Check connectivity to the Valkey service {params[number=1.3;position=prefix;anchor=valkey-start-check]}
 
 To test the connection, you can use any Linux VM in the client network, for example your application server.
 
 1. Install the `valkey-cli` utility on the VM from which you want to connect to the service, if you have not already done so:
 
-   {tabs}
-   {tab(Ubuntu 24.04 and later)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu 24.04 and later</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```bash
    sudo apt install -y valkey-tools
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Connect]} to this VM over SSH.
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) to this VM over SSH.
 1. Save the certificate from the email to the `~/valkey-ca.pem` file:
 
     ```bash
@@ -188,8 +241,15 @@ To test the connection, you can use any Linux VM in the client network, for exam
 
 1. Perform write and read operations in the Valkey service:
 
-   {tabs}
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Sentinel</tab>
+   <tab>Cluster</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Perform a write operation in the Valkey service:
 
@@ -224,8 +284,12 @@ To test the connection, you can use any Linux VM in the client network, for exam
 
       Expected result: `"hello"`.
 
-   {/tab}
-   {tab(Sentinel)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. If **Single address through the load balancer** is disabled in the Valkey service, find out the IP address of the primary node:
 
@@ -275,8 +339,12 @@ To test the connection, you can use any Linux VM in the client network, for exam
 
       Expected result: `"hello"`.
 
-   {/tab}
-   {tab(Cluster)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Perform a write operation in the Valkey service:
 
@@ -313,18 +381,28 @@ To test the connection, you can use any Linux VM in the client network, for exam
 
       Expected result: `"hello"`.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The `appUser` account does not have access to administrative commands such as `CONFIG`, `FLUSHALL`, and `KEYS`. Use `adminUser` and `adminPassword` for them.
 
-## {heading(3. Optional: connect your application)[id=valkey-start-check]}
+## 3. Optional: connect your application {params[number=1.4;position=prefix;anchor=valkey-start-check]}
 
 1. Save the `clusterCA` value to a file on the application server if you have not already done so.
 1. Pass the Valkey connection parameters to the Valkey client in your application code. The following are examples for Python with the `redis` library for the selected tariff. In other languages, use a Redis or Valkey client that supports TLS and username-password authentication.
 
-   {tabs}
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Sentinel with load balancer</tab>
+   <tab>Sentinel without load balancer</tab>
+   <tab>Cluster</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```python
    import redis
@@ -346,8 +424,12 @@ To test the connection, you can use any Linux VM in the client network, for exam
    - `<APPLICATION_PASSWORD>` is the `appPassword` value from the email.
    - `<PATH_TO_CERTIFICATE>` is the full path to the file with `clusterCA` on your application server, for example `/opt/app/valkey-ca.pem`.
 
-   {/tab}
-   {tab(Sentinel with load balancer)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```python
    import redis
@@ -369,8 +451,12 @@ To test the connection, you can use any Linux VM in the client network, for exam
    - `<APPLICATION_PASSWORD>` is the `appPassword` value from the email.
    - `<PATH_TO_CERTIFICATE>` is the full path to the file with `clusterCA` on your application server, for example `/opt/app/valkey-ca.pem`.
 
-   {/tab}
-   {tab(Sentinel without load balancer)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```python
    from redis.sentinel import Sentinel
@@ -403,8 +489,12 @@ To test the connection, you can use any Linux VM in the client network, for exam
    - `<PATH_TO_CERTIFICATE>` is the full path to the file with `clusterCA` on your application server, for example `/opt/app/valkey-ca.pem`.
    - `<NODE_NAME>` is the primary node name from the `masterName` parameter in the email.
 
-   {/tab}
-   {tab(Cluster)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Make sure that the client supports cluster mode.
    1. Install `redis` library version `5.0.8` or later if you have not already done so. Older library versions run the `INFO` command when connecting, but that command is not available to the `appUser` account. The `python3-redis` package from Ubuntu 24.04 is not suitable.
@@ -435,5 +525,7 @@ To test the connection, you can use any Linux VM in the client network, for exam
       - `<APPLICATION_PASSWORD>` is the `appPassword` value from the email.
       - `<PATH_TO_CERTIFICATE>` is the full path to the file with `clusterCA` on your application server, for example `/opt/app/valkey-ca.pem`.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

@@ -1,18 +1,27 @@
-# {heading(About the service)[id=sm-about]}
+# About the service {params[number=1;position=prefix;anchor=sm-about]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:info}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<info>
+
+
 
 To get access to the service, contact [technical support](/en/contacts).
 
-{/note}
+</info>
 
-Secret Manager is a service for centralized storage of {linkto(#sm-about-secrets)[text=secrets]} in a secure and isolated {var(cloud)} environment.
+Secret Manager is a service for centralized storage of [secrets](#sm-about-secrets) in a secure and isolated VK Cloud environment.
 
 Secret Manager allows you to manage secrets in applications and services with a large amount of sensitive data and high requirements for protecting it from unauthorized access.
 
-## {heading(Secrets)[id=sm-about-secrets]}
+## Secrets {params[number=1.1;position=prefix;anchor=sm-about-secrets]}
 
 A *secret* is one or more key/value pairs, where the *key* is a unique pair identifier and its *value* is sensitive data stored in the secret.
 
@@ -23,10 +32,10 @@ Data for the value can be:
 
 All secrets are automatically encrypted using the AES-GCM-256 algorithm.
 
-## {heading(Versions)[id=sm-about-versions]}
+## Versions {params[number=1.2;position=prefix;anchor=sm-about-versions]}
 
 Secret Manager allows you to store multiple versions of the same secret.
 
-Each time a secret is updated, a new version is created and marked as current. The previous version remains in Secret Manager. Previous versions cannot be modified, but their content can be viewed through the {var(cloud)} management console or the {linkto(../../../../tools-for-using-services/api/api-spec/sm-api#api-spec-sm)[text=API]}.
+Each time a secret is updated, a new version is created and marked as current. The previous version remains in Secret Manager. Previous versions cannot be modified, but their content can be viewed through the VK Cloud management console or the [API](../../../../tools-for-using-services/api/api-spec/sm-api#api-spec-sm).
 
 When accessing a secret, only its current version is available.

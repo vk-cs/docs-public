@@ -1,22 +1,35 @@
-# {heading(DNS zones)[id=dns-dns-zone]}
+# DNS zones {params[number=1;position=prefix;anchor=dns-dns-zone]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Viewing the list of DNS zones)[id=dns-dns-zone-list]}
 
-{tabs}
+<info>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Viewing the list of DNS zones {params[number=1.1;position=prefix;anchor=dns-dns-zone-list]}
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Select a project.
 1. Go to the **DNS** → **DNS zones** section.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Use the {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=method]} `GET /v2/dns/`.
+
+Use the [method](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/`.
 
 Example request:
 
@@ -48,19 +61,23 @@ content-length: 329
 }]
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Creating a DNS zone)[id=dns-dns-zone-add]}
+## Creating a DNS zone {params[number=1.2;position=prefix;anchor=dns-dns-zone-add]}
 
 A DNS zone is a logical grouping of the domain names of your resources that contains their resource records.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Select a project.
 1. Go to the **DNS** → **DNS zones** section.
 1. Click the **Add zone** button.
@@ -68,9 +85,13 @@ A DNS zone is a logical grouping of the domain names of your resources that cont
 
    - **DNS zone**: the name of the zone being created, for example, a domain that was previously purchased.
 
-     {note:info}
+     <info>
+
+     
      The DNS zone name must contain at least one dot and must not end with a dot or digits.
-     {/note}
+     
+
+     </info>
 
    - **Contact email**: the email of the zone administrator.
    - **Time to expire**: the time (in seconds) after which the secondary NS server stops responding to requests for this zone if the primary NS server is not responding. This value must be greater than the sum of the values in the **Time to refresh** and **Time to retry** fields.
@@ -79,13 +100,14 @@ A DNS zone is a logical grouping of the domain names of your resources that cont
    - **Time to live (TTL)**: the cache lifetime in case of a negative response to a query in the zone.
 
 1. Click the **Add zone** button.
-1. Contact the owner of the [specified](https://msk.cloud.vk.ru/app/services/dns/list) domain to delegate zone management to the {var(cloud)} DNS servers.
+1. Contact the owner of the [specified](https://msk.cloud.vk.ru/app/services/dns/list) domain to delegate zone management to the VK Cloud DNS servers.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Use the {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=method]} `POST /v2/dns/`.
+
+Use the [method](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `POST /v2/dns/`.
 
 Example request:
 
@@ -127,30 +149,38 @@ content-length: 319
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 With most providers, you can delegate zone management yourself. If you have any questions about how to do this, contact the owner of the [specified](https://msk.cloud.vk.ru/app/services/dns/list) domain for assistance.
-{/note}
 
-## {heading(Viewing a DNS zone)[id=dns-dns-zone-view]}
+</info>
 
-{tabs}
+## Viewing a DNS zone {params[number=1.3;position=prefix;anchor=dns-dns-zone-view]}
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Select a project.
 1. Go to the **DNS** → **DNS zones** section.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired zone and select **Edit**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Use the {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=method]} `GET /v2/dns/<dns-uuid>`.
+
+Use the [method](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/<dns-uuid>`.
 
 Example request:
 
@@ -182,27 +212,32 @@ content-length: 321
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing a DNS zone {params[number=1.4;position=prefix;anchor=dns-dns-zone-edit]}
 
-## {heading(Editing a DNS zone)[id=dns-dns-zone-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Select a project.
 1. Go to the **DNS** → **DNS zones** section.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired zone and select **Edit**.
 1. Make the changes and click the **Save changes** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Use the {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=method]} `PUT /v2/dns/<dns-uuid>`.
+
+Use the [method](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `PUT /v2/dns/<dns-uuid>`.
 
 Example request:
 
@@ -237,11 +272,10 @@ content-length: 330
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Creating a DNS subzone)[id=dns-dns-zone-subzone-add]}
+## Creating a DNS subzone {params[number=1.5;position=prefix;anchor=dns-dns-zone-subzone-add]}
 
 A subzone is a DNS zone located one level below the current one. For example, for the `example.com` domain, the subzone would be `subzone.example.com`.
 
@@ -250,37 +284,49 @@ A subzone can be created:
 - In the same project where the main zone is located. This approach is used to separate the resource records of the subzone from the records of the main zone.
 - With a third-party DNS provider.
 
-{note:warn}
+<warn>
+
+
 You cannot create a subzone for a zone in another project.
-{/note}
 
-To create a subzone in the {var(cloud)} project, [create](#dns-dns-zone-add) two NS resource records with the subzone name, delegating the subzone again to the {var(cloud)} DNS servers.
+</warn>
 
-{note:info}
+To create a subzone in the VK Cloud project, [create](#dns-dns-zone-add) two NS resource records with the subzone name, delegating the subzone again to the VK Cloud DNS servers.
+
+<info>
+
+
 If you want to create a subzone with a third-party provider, the created NS records must point to the third-party provider's DNS servers.
-{/note}
+
+</info>
 
 After creating the NS records, you can create a zone for the delegated subdomain.
 
-## {heading(Deleting a DNS zone)[id=dns-dns-zone-delete]}
+## Deleting a DNS zone {params[number=1.6;position=prefix;anchor=dns-dns-zone-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: if necessary, you can delete several zones at once by selecting them using the checkboxes.
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Select a project.
 1. Go to the **DNS** → **DNS zones** section.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired zone and select **Delete**.
 1. Confirm the action.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Use the {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=method]} `DELETE /v2/dns/<dns-uuid>`.
+
+Use the [method](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `DELETE /v2/dns/<dns-uuid>`.
 
 Example request:
 
@@ -296,6 +342,5 @@ Example response:
 HTTP/1.1 204 No Content
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

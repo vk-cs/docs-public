@@ -1,16 +1,8 @@
 {
-  "title": "Ошибка Cannot continue with installation",
-  "shortDescription": "При создании ВМ появляется сообщение Cannot continue with installation, no valid storage devices detected",
-  "metaDescription": "При создании ВМ появляется сообщение Cannot continue with installation, no valid storage devices detected",
-  "sectionTitle": "Ошибка Cannot continue with installation",
-  "icon": "",
-  "weight": 24,
-  "uuid": "0247a301-39c8-4173-8a11-c221c8f5dd21",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg"
-    ]
-  }
+    "title": "Ошибка Cannot continue with installation",
+    "shortDescription": "При создании ВМ появляется сообщение Cannot continue with installation, no valid storage devices detected",
+    "metaDescription": "При создании ВМ появляется сообщение Cannot continue with installation, no valid storage devices detected",
+    "sectionTitle": "Ошибка Cannot continue with installation",
+    "icon": "",
+    "weight": 24
 }

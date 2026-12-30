@@ -2,15 +2,17 @@ There are [multiple versions](/en/kubernetes/mk8s/concepts/versions/components) 
 
 To upgrade the Kube Prometheus Stack add-on from version `36.2.0` to version `54.2.2`, it is necessary to uninstall the current version of the add-on and then install the new one. Therefore, the upgrade process includes preparing the environment of the current version of the add-on for saving and further re-using it with the new version.
 
-{note:warn}
+<warn>
+
+
 
 It is further assumed that the add-on is installed in the namespace (e.g., `kube-prometheus-stack`) that contains only those Kubernetes resources that relate to the add-on.
 
 If there are other Kubernetes resources in the namespace, modify the commands and script so that they do not affect resources not related to the add-on.
 
-{/note}
+</warn>
 
-## {heading(Before you start)[id=mk8s-update-monitoring-addon-prepare]}
+## Before you start {params[anchor=mk8s-update-monitoring-addon-prepare]}
 
 1. If you already have an existing Kubernetes cluster with the Kube Prometheus Stack add-on that needs to be upgraded in the Managed Containers service, skip this step.
 
@@ -30,11 +32,15 @@ If there are other Kubernetes resources in the namespace, modify the commands an
 
 1. Make sure the add-on is available and working. To do this, [access the Grafana web interface](/en/kubernetes/mk8s/monitoring#using_grafana).
 
-   {note:warn}
+   <warn>
+
+   
 
    Write down the password to access Grafana, even if it is stored as a Kubernetes secret. During the add-on upgrade process, the namespace where the add-on and the secret are located will be deleted along with all contents.
 
-   {/note}
+   
+
+   </warn>
 
 1. [Install](/en/kubernetes/mk8s/install-tools/helm) Helm version 3.0.0 or higher if the utility has not been already installed.
 
@@ -44,27 +50,36 @@ If there are other Kubernetes resources in the namespace, modify the commands an
 
    The path to your kubeconfig files may differ from the example below.
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export KUBECONFIG="/home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml"
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    $Env:KUBECONFIG="C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml"
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading({counter(addon)}. Get information you need to update your add-on)[id=1_get_information_you_need_to_update_your_addon]}
+## 1. Get information you need to update your add-on {params[anchor=1_get_information_you_need_to_update_your_addon]}
 
 1. [Go to editing the add-on configuration code](/en/kubernetes/mk8s/instructions/addons/manage-addons#editing_addon_code).
 
@@ -86,9 +101,14 @@ If there are other Kubernetes resources in the namespace, modify the commands an
 
    The values of your variables may differ from the example below.
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export CHART_NAME="<APP_NAME>"
@@ -96,18 +116,22 @@ If there are other Kubernetes resources in the namespace, modify the commands an
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    $CHART_NAME="<APP_NAME>"
    $NAMESPACE="prometheus-monitoring"
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Get information about [Persistent Volumes (PVs) and Persistent Volume Claims (PVCs)](/en/kubernetes/mk8s/reference/pvs-and-pvcs). They are used to store the collected metrics, as well as other data necessary for the add-on to work.
 
@@ -117,7 +141,9 @@ If there are other Kubernetes resources in the namespace, modify the commands an
 
    The output of the command will contain a list of PVCs (`NAME`) and their corresponding PVs (`VOLUMES`) with the size of the volumes (`CAPACITY`). Write this information down, you will need it later. The Grafana PVC name starts with the app name (in the example below — `kube-prometheus-stack`).
 
-   {cut(Example of the command partial output)}
+   <details>
+   <summary>Example of the command partial output</summary>
+
 
    ```text
    NAME                                                                             STATUS   VOLUME                                     CAPACITY   ...
@@ -126,9 +152,10 @@ If there are other Kubernetes resources in the namespace, modify the commands an
    prometheus-prometheus-prometheus-db-prometheus-prometheus-prometheus-0           Bound    pvc-ZZZZZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZZZZZZZZZ   10Gi       ...
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading({counter(addon)}. Prepare add-on environment for update)[id=2_prepare_addon_environment_for_update]}
+## 2. Prepare add-on environment for update {params[anchor=2_prepare_addon_environment_for_update]}
 
 Volumes for the add-on are created by default using the `Retain` [reclaim policy](/en/kubernetes/mk8s/concepts/storage#mk8s-storage-reclaim-policies) if no changes related to the storage class have been made to the add-on configuration code. So, deleting the add-on will cause the deletion of the persistent volumes of data as well. This will result in the loss of metrics accumulated during the add-on operation, as well as other data necessary for the add-on to work.
 
@@ -139,13 +166,20 @@ In addition, the following Kubernetes resources, which are also used by the add-
 
 Before you update the add-on, protect the persistent volumes used by this add-on from deletion, and remove the mentioned Kubernetes resources using one of the methods below.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Ready-to-use bash script for Linux</tab>
+<tab>Separate commands for Linux/macOS/Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Ready-to-use bash script for Linux)}
+
 
 1. Create a file with the script code:
 
-   {cut(prepare-for-addon-update.sh)}
+   <details>
+   <summary>prepare-for-addon-update.sh</summary>
+
 
    ```console
    #!/bin/sh
@@ -280,7 +314,8 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    echo "Completed!"
    ```
 
-   {/cut}
+   
+   </details>
 
    The script performs the following actions:
 
@@ -309,10 +344,12 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    - `-k`: path to the kubeconfig file. The default value is retrieved from the `$KUBECONFIG` environment variable if specified.
    - `-c`: name of the kubeconfig context that should be used when working with the cluster. Default value: empty string.
    - `-n`: name of the namespace in which the add-on is installed. Default value is `prometheus-monitoring`.
-   - `-r`: app name (Helm release) the addon is installed with. Default value is `kube-prometheus-stack` — this is the Helm chart name. When installed via the management console, the app name defaults to `addon-<HASH>`, so {linkto(#1_get_information_you_need_to_update_your_addon)[text=check the actual name]} and specify it explicitly.
+   - `-r`: app name (Helm release) the addon is installed with. Default value is `kube-prometheus-stack` — this is the Helm chart name. When installed via the management console, the app name defaults to `addon-<HASH>`, so [check the actual name](#1_get_information_you_need_to_update_your_addon) and specify it explicitly.
    - `-d`: value of the [--dry-run](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands) argument for `kubectl`. Default value is `none`. Use `server` or `client` for test running of the script: no changes will be made to the cluster.
 
-   {cut(Help output example)}
+   <details>
+   <summary>Help output example</summary>
+
 
    ```text
    Usage:
@@ -324,17 +361,22 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    -d dry run              "none". [none,server,client]
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Run the script.
 
-   {note:warn}
+   <warn>
+
+   
 
    If you run the script with the `prometheus-monitoring` namespace explicitly (the `-n` parameter) or implicitly specified, this namespace will be removed.
 
    If you run the script for a different namespace, it will not be removed.
 
-   {/note}
+   
+
+   </warn>
 
    Run the command, specifying the required values after the flags. You can omit the parameter if you are satisfied with its default value.
 
@@ -360,7 +402,9 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    Completed!
    ```
 
-   {cut(Command output example)}
+   <details>
+   <summary>Command output example</summary>
+
 
    ```text
    Settings retain policy for the prometheus PVs...
@@ -392,11 +436,13 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    Completed!
    ```
 
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Separate commands for Linux/macOS/Windows)}
+
 
 1. Get the list of PVs that are used by the add-on via PVCs in the add-on namespace:
 
@@ -420,7 +466,9 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    kubectl get pv
    ```
 
-   {cut(Example of partial command output)}
+   <details>
+   <summary>Example of partial command output</summary>
+
 
    ```text
    NAME                                       CAPACITY   ...   RECLAIM POLICY   STATUS  CLAIM    ...
@@ -429,7 +477,8 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    pvc-ZZZZZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZZZZZZZZZ   10Gi       ...   Retain           Bound   prometheus-monitoring/prometheus-prometheus-prometheus-db-prometheus-prometheus-prometheus-0 ...
    ```
 
-   {/cut}
+   
+   </details>
 
 4. Delete the Helm chart of the current version of the add-on. This is necessary for successfully removing the PVCs and CRDs sets that are used by the add-on.
 
@@ -467,7 +516,9 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    kubectl get pv
    ```
 
-   {cut(Example of partial command output)}
+   <details>
+   <summary>Example of partial command output</summary>
+
 
    ```text
    NAME                                       CAPACITY   ...   RECLAIM POLICY   STATUS      ...
@@ -476,7 +527,8 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    pvc-ZZZZZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZZZZZZZZZ   10Gi       ...   Retain           Available   ...
    ```
 
-   {/cut}
+   
+   </details>
 
 9. Get a list of CRDs that the add-on has worked with:
 
@@ -498,11 +550,10 @@ Before you update the add-on, protect the persistent volumes used by this add-on
    kubectl delete ns $NAMESPACE
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(addon)}. Update add-on version)[id=3_update_addon_version]}
+## 3. Update add-on version {params[anchor=3_update_addon_version]}
 
 1. [Uninstall the current version of the add-on](/en/kubernetes/mk8s/instructions/addons/manage-addons#removing_addon) using VK Cloud interfaces.
 1. [Install](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-monitoring) the Kube Prometheus Stack add-on version `54.2.2` in the cluster.
@@ -513,9 +564,15 @@ Before you update the add-on, protect the persistent volumes used by this add-on
 
    1. Review the previous version of the add-on configuration code, [obtained earlier](#1_get_information_you_need_to_update_your_addon). Find code fragments that are responsible for setting up the storage for the following add-on components:
 
-      {tabs}
-
-      {tab(Grafana)}
+      <tabs>
+      <tablist>
+      <tab>Grafana</tab>
+      <tab>Alert Manager</tab>
+      <tab>Prometheus</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```yaml
       grafana:
@@ -532,9 +589,12 @@ Before you update the add-on, protect the persistent volumes used by this add-on
         ...
       ```
 
-      {/tab}
-
-      {tab(Alert Manager)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```yaml
       alertmanager:
@@ -556,9 +616,12 @@ Before you update the add-on, protect the persistent volumes used by this add-on
                     storage: 1Gi
       ```
 
-      {/tab}
-
-      {tab(Prometheus)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```yaml
       prometheus:
@@ -580,9 +643,10 @@ Before you update the add-on, protect the persistent volumes used by this add-on
                     storage: 10Gi
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Review the configuration code for the new version of the add-on that you plan to install.
 
@@ -592,11 +656,15 @@ Before you update the add-on, protect the persistent volumes used by this add-on
 
       If you specified the password for access to Grafana in the `grafana.adminPassword` field when installing the previous version of the add-on, you do not need to specify it again. The new version of the add-on will use the previous PVs as a storage, so the password will remain the same. Installing a new version of the add-on will not change the password for accessing Grafana, even if you leave this field empty: a secret with the password for Grafana will be generated, but it will not be used.
 
-      {note:warn}
+      <warn>
+
+      
 
       Incorrectly specified configuration code may cause errors during installation or inoperability of the add-on.
 
-      {/note}
+      
+
+      </warn>
 
    1. Install the add-on.
 
@@ -610,12 +678,16 @@ Before you update the add-on, protect the persistent volumes used by this add-on
 
    The output of the command should be similar to the output of the [previously executed](#1_get_information_you_need_to_update_your_addon) command for the add-on of the previous version. Thus, the `alertmanager...` PVC must be associated with the same PV that Alert Manager used earlier. Similarly for Prometheus and Grafana.
 
-## {heading({counter(addon)}. Verify add-on operability after updating)[id=4_verify_addon_operability_after_updating]}
+## 4. Verify add-on operability after updating {params[anchor=4_verify_addon_operability_after_updating]}
 
-[Get access to the Grafana web interface](/en/kubernetes/mk8s/monitoring#using_grafana). To connect, use the same password that was used with the previous version of the add-on. If you forgot your Grafana password, {linkto(/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-reset-password)[text=reset it]}.
+[Get access to the Grafana web interface](/en/kubernetes/mk8s/monitoring#using_grafana). To connect, use the same password that was used with the previous version of the add-on. If you forgot your Grafana password, [reset it](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-reset-password).
 
 A successful connection to Grafana indicates a successful add-on update.
 
-## {heading(Delete unused resources)[id=mk8s-update-monitoring-addon-delete]}
+## Delete unused resources {params[anchor=mk8s-update-monitoring-addon-delete]}
 
-{include(/en/_includes/_delete-test-cluster.md)}
+
+A running cluster consumes computing resources and is charged accordingly. If you created it for testing purposes and no longer need it:
+
+- [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) it to use it later.
+- [Delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

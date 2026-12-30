@@ -1,28 +1,28 @@
-# {heading(Тарификация)[id=s3-cyber-backup-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=s3-cyber-backup-tariffication]}
 
-## {heading(О тарификации)[id=s3-cyber-backup-tariffication-about]}
+## О тарификации {params[number=1.1;position=prefix;anchor=s3-cyber-backup-tariffication-about]}
 
 Стоимость сервиса зависит от сложности проекта и складывается из стоимости развернутой инфраструктуры и услуг по настройке.
 
 Чтобы рассчитать стоимость подключения и настройки сервиса, обратитесь в [техническую поддержку](/ru/contacts).
 
-## {heading(Тарифицируется)[id=s3-cyber-backup-tariffication-yes]}
+## Тарифицируется {params[number=1.2;position=prefix;anchor=s3-cyber-backup-tariffication-yes]}
 
 - vCPU — за каждое ядро. 1 vCPU соответствует 1 физическому ядру сервера виртуализации.
 - Оперативная память (RAM) — за каждый 1 ГБ оперативной памяти.
 - Диски (SSD) — за каждый 1 ГБ дискового пространства.
-- {linkto(../../../networks/vnet/tariffication#vnet-tariffication)[text=Публичный IP]}.
+- [Публичный IP](../../../networks/vnet/tariffication#vnet-tariffication).
 - Балансировщик нагрузки (если используется).
-- Объем хранимых данных (в ГБ) по тарифу Hotbox или Icebox в {linkto(../../../storage/s3/tariffication#s3-tariffication)[text=VK Object Storage]}.
+- Объем хранимых данных (в ГБ) по тарифу Hotbox или Icebox в [VK Object Storage](../../../storage/s3/tariffication#s3-tariffication).
 - Диск (SSD) для промежуточного хранения резервных копий — за каждый 1 ГБ дискового пространства.
 - Лицензия сервиса Кибер Бэкап Облачный — за каждое устройство, резервную копию которого необходимо выполнить.
 
-## {heading(Не тарифицируется)[id=s3-cyber-backup-tariffication-no]}
+## Не тарифицируется {params[number=1.3;position=prefix;anchor=s3-cyber-backup-tariffication-no]}
 
 - Выполнение базовых операций с ресурсами инфраструктуры сервиса: перезапуск, удаление.
 - Сетевой трафик для поддержания инфраструктуры.
 
-## {heading(Пример расчета цены)[id=s3-cyber-backup-tariffication-example]}
+## Пример расчета цены {params[number=1.4;position=prefix;anchor=s3-cyber-backup-tariffication-example]}
 
 Цена настроенного отказоустойчивого кластера из трех серверов будет рассчитываться по формуле:
 

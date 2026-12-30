@@ -70,9 +70,11 @@ A user with this role can create and modify components responsible for billing a
 
     This component is an administrative module for configuring the entire payment system at the VK Cloud platform level.
 
-{cut(Full list of billing components)}
+<details>
+<summary>Full list of billing components</summary>
+
 `billing`, `projects_billing`, `projects_billing_card`, `projects_billing_infra`, `projects_billing_hotbox`, `projects_billing_global`, `billing_bank_integration`, `billing_contracts`, `system_billing`, `cloudkitty`, `scrooge`, `scrooge_v1_machinery`, `scrooge_v1_plans_defaults`, `scrooge_v1_plans_customs`.
-{/cut}
+</details>
 
 ### billing_delete
 
@@ -84,9 +86,11 @@ A user with this role can delete components responsible for billing and balance 
 
 Component descriptions are provided for the `billing_modify` permission.
 
-{cut(Full list of billing components)}
+<details>
+<summary>Full list of billing components</summary>
+
 `billing`, `projects_billing`, `projects_billing_card`, `projects_billing_infra`, `projects_billing_hotbox`, `projects_billing_global`, `billing_bank_integration`, `billing_contracts`, `system_billing`, `cloudkitty`, `scrooge`, `scrooge_v1_machinery`, `scrooge_v1_plans_defaults`, `scrooge_v1_plans_customs`.
-{/cut}
+</details>
 
 ### billing_view
 
@@ -98,9 +102,11 @@ A user with this role can view data from components responsible for billing and 
 
 Component descriptions are provided for the `billing_modify` permission.
 
-{cut(Full list of billing components)}
+<details>
+<summary>Full list of billing components</summary>
+
 `billing`, `projects_billing`, `projects_billing_card`, `projects_billing_infra`, `projects_billing_hotbox`, `projects_billing_global`, `billing_bank_integration`, `billing_contracts`, `system_billing`, `cloudkitty`, `scrooge`, `scrooge_v1_machinery`, `scrooge_v1_plans_defaults`, `scrooge_v1_plans_customs`.
-{/cut}
+</details>
 
 ### organization_access_modify
 
@@ -142,9 +148,11 @@ A user with this role can create and modify components responsible for access ma
 
 -   Resources and limits: `quota`, `projects_quota`. Components for managing quotas — limits on the number of CPU cores, RAM, or disk space to prevent one project from consuming all cloud resources.
 
-{cut(Full list of organization components)}
+<details>
+<summary>Full list of organization components</summary>
+
 `keystone`, `accounts`, `users`, `groups`, `domain_users`, `domain_groups`, `federations`, `web_roles`, `project`, `base_project`, `projects`, `projects_access`, `projects_base`, `quota`, `projects_quota`, `domain`, `partners`, `public_session`, `admin_session`.
-{/cut}
+</details>
 
 ### organization_access_delete
 
@@ -156,9 +164,11 @@ A user with this role can delete components responsible for managing the organiz
 
 Component descriptions are provided for the `organization_access_modify` permission.
 
-{cut(Full list of organization components)}
+<details>
+<summary>Full list of organization components</summary>
+
 `keystone`, `accounts`, `users`, `groups`, `domain_users`, `domain_groups`, `federations`, `web_roles`, `project`, `base_project`, `projects`, `projects_access`, `projects_base`, `quota`, `projects_quota`, `domain`, `partners`, `public_session`, `admin_session`.
-{/cut}
+</details>
 
 ### organization_access_view
 
@@ -170,9 +180,11 @@ A user with this role can view data from components responsible for managing the
 
 Component descriptions are provided for the `organization_access_modify` permission.
 
-{cut(Full list of organization components)}
+<details>
+<summary>Full list of organization components</summary>
+
 `keystone`, `accounts`, `users`, `groups`, `domain_users`, `domain_groups`, `federations`, `web_roles`, `project`, `base_project`, `projects`, `projects_access`, `projects_base`, `quota`, `projects_quota`, `domain`, `partners`, `public_session`, `admin_session`.
-{/cut}
+</details>
 
 ### monitoring_modify
 
@@ -196,9 +208,11 @@ A user with this role can create and modify monitoring service components.
 
     -   `tracing_trace`: tracking the path of a complex request through all cloud services to find at which stage a delay or error occurred.
 
-{cut(Full list of monitoring components)}
+<details>
+<summary>Full list of monitoring components</summary>
+
 `ceilometer`, `gnocchi`, `aodh`, `panko`, `monitoring_metric`, `monitoring_dashboard`, `metrics_server`, `tracing_trace`.
-{/cut}
+</details>
 
 ### monitoring_delete
 
@@ -210,9 +224,11 @@ A user with this role can delete monitoring component data.
 
 Component descriptions are provided for the `monitoring_modify` permission.
 
-{cut(Full list of monitoring components)}
+<details>
+<summary>Full list of monitoring components</summary>
+
 `ceilometer`, `gnocchi`, `aodh`, `panko`, `monitoring_metric`, `monitoring_dashboard`, `metrics_server`, `tracing_trace`.
-{/cut}
+</details>
 
 ### monitoring_view
 
@@ -224,9 +240,11 @@ A user with this role can view monitoring component data.
 
 Component descriptions are provided for the `monitoring_modify` permission.
 
-{cut(Full list of monitoring components)}
+<details>
+<summary>Full list of monitoring components</summary>
+
 `ceilometer`, `gnocchi`, `aodh`, `panko`, `monitoring_metric`, `monitoring_dashboard`, `metrics_server`, `tracing_trace`.
-{/cut}
+</details>
 
 ### logging_modify
 
@@ -248,9 +266,11 @@ A user with this role can create and modify logging components.
 
     A tool that simplifies the system administrator's work. It automatically generates configurations or installation scripts for agents (collector programs) installed on virtual machines so they start sending their logs to the central storage.
 
-{cut(Full list of logging components)}
+<details>
+<summary>Full list of logging components</summary>
+
 `logging`, `logging_config`, `logging_agentgenerator`.
-{/cut}
+</details>
 
 ### logging_delete
 
@@ -262,9 +282,11 @@ A user with this role can delete logging service components.
 
 Component descriptions are provided for the `logging_modify` permission.
 
-{cut(Full list of logging components)}
+<details>
+<summary>Full list of logging components</summary>
+
 `logging`, `logging_config`, `logging_agentgenerator`.
-{/cut}
+</details>
 
 ### logging_view
 
@@ -276,9 +298,11 @@ A user with this role can view data from logging service components.
 
 Component descriptions are provided for the `logging_modify` permission.
 
-{cut(Full list of logging components)}
+<details>
+<summary>Full list of logging components</summary>
+
 `logging`, `logging_config`, `logging_agentgenerator`.
-{/cut}
+</details>
 
 ### audit_modify
 

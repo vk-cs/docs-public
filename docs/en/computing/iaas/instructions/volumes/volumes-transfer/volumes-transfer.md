@@ -1,14 +1,25 @@
-# {heading(Moving a disk between projects)[id=iaas-volumes-transfer]}
+# Moving a disk between projects {params[number=1;position=prefix;anchor=iaas-volumes-transfer]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{tabs}
 
-{tab(OpenStack CLI)}
+<info>
 
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]}, and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 1. Log in to the project from which you need to move the disk.
-1. {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=Detach]} the disk you want to move from the VM.
+1. [Detach](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) the disk you want to move from the VM.
 1. View the list of disks:
 
    ```console
@@ -57,6 +68,5 @@
   openstack volume transfer request delete <REQUEST_ID>
   ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

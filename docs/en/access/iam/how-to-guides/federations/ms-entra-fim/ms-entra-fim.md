@@ -1,6 +1,13 @@
-# {heading(Setting up identity federation via MS Entra)[id=iam-ms-entra-fim]}
+# Setting up identity federation via MS Entra {params[number=1;position=prefix;anchor=iam-ms-entra-fim]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 You can connect your Identity Provider (IdP) to VK Cloud. This will allow your employees to log in to VK Cloud without entering a login and password, using corporate authentication credentials from the identity provider. This mode is called identity federation.
 
@@ -8,9 +15,12 @@ To work in federation mode, the identity provider must support the SAML 2.0 stan
 
 Below is the setup of identity federation for logging in to VK Cloud with [Microsoft Entra](https://www.microsoft.com/en-in/security/business/microsoft-entra) as the identity provider.
 
-{note:info}
+<info>
+
+
 To set up login to the VK Cloud technical support portal using identity federation, see the [instruction](/en/access/iam/instructions/support-fim).
-{/note}
+
+</info>
 
 ## Preparation steps
 
@@ -18,9 +28,12 @@ To set up login to the VK Cloud technical support portal using identity federati
 
 ## 1. Create an identity federation in VK Cloud
 
-{note:info}
+<info>
+
+
 Operations for creating a VK Cloud identity federation are available only to users with the [role](/en/access/iam/concepts/roles-reference) of project owner.
-{/note}
+
+</info>
 
 1. [Go](https://cloud.vk.ru/account) to your VK Cloud account.
 1. Go to the **Identity Federation** section.
@@ -65,11 +78,14 @@ Operations for creating a VK Cloud identity federation are available only to use
 1. Go to the **Federations** tab and click the **Upload IdP metadata** button to upload the new metadata.
 1. Select the Microsoft Entra metadata file and click the **Upload** button.
 
-## {heading(4. Configure the group and role mapping in VK Cloud)[id=iam-ms-entra-fim-groups-roles]}
+## 4. Configure the group and role mapping in VK Cloud {params[number=1.1;position=prefix;anchor=iam-ms-entra-fim-groups-roles]}
 
-{note:info}
+<info>
+
+
 Operations for configuring the group and role mapping in VK Cloud are available only to the following management console [roles](/en/access/iam/concepts/roles-reference): owner, superadministrator, and user administrator (IAM).
-{/note}
+
+</info>
 
 1. In the same section of the [VK Cloud account](https://cloud.vk.ru/account), go to the **Groups** tab.
 1. Click the name of the project for which the identity federation is being configured.
@@ -90,11 +106,14 @@ Operations for configuring the group and role mapping in VK Cloud are available 
 
 1. [Create](https://learn.microsoft.com/ru-ru/entra/fundamentals/how-to-create-delete-users) a test user in Microsoft Entra and [add](https://learn.microsoft.com/ru-ru/entra/fundamentals/quickstart-create-group-add-members) them to the desired group.
 1. (Optional) Go to the **Token encryption** menu item and add the certificate that can be obtained from the federation metadata file.
-    {cut(How to obtain a certificate from the metadata file?)}
+    <details>
+    <summary>How to obtain a certificate from the metadata file?</summary>
+
     1. Open the metadata file in a text editor.
     1. Copy the content between the `<X509Certificate>` and `</X509Certificate>` tags.
     1. Paste the copied text into a separate text file and save it with the `.cer` extension.
-    {/cut}
+    
+    </details>
 1. Enter the URL for federated user login in the browser address bar. You will be redirected to the authentication page.
 1. Enter the test user's authentication credentials. After successful authorization, you will be redirected to the main page of the VK Cloud management console.
 1. Verify that the automatically assigned VK Cloud user role matches the one selected when [adding the group](#iam-ms-entra-fim-groups-roles).

@@ -1,5 +1,48 @@
-# {heading(Профильді өзгерту)[id=vk-cloud-account-manage-editinfo]}
+# Профильді өзгерту {params[number=1;position=prefix;anchor=vk-cloud-account-manage-editinfo]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{include(../../../../../_includes/_user_edit_info.md)[tags=edit_info]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+
+## Пайдаланушы профилін өзгерту {params[number=1.1;position=prefix;anchor=account-manage-editinfo-profile]}
+
+1. [Өтіңіз](https://cloud.vk.ru/account) VK Cloud аккаунтына.
+1. **Жеке ақпарат** бөліміне өтіңіз.
+   
+
+
+1. Өрістерді толтырыңыз:
+
+   - **Аты-жөні**: атыңыз бен тегіңізді енгізіңіз;
+   - **Компания**: жұмыс істейтін компанияңыздың атауын көрсетіңіз;
+   - **Лауазым**: лауазымыңызды көрсетіңіз.
+
+   <info>
+
+   
+   Телефон нөмірін немесе email-ды өзгерту үшін [техникалық қолдауға хабарласыңыз](../../../../../intro/onboarding/contact_support#onboarding-contact-support).
+   
+
+   </info>
+
+1. **Өзгерістерді сақтау** түймесін басыңыз.
+
+## Құпиясөзді ауыстыру {params[number=1.2;position=prefix;anchor=account-manage-editinfo-password]}
+
+1. [Өтіңіз](https://cloud.vk.ru/account) VK Cloud аккаунтына.
+1. **Қауіпсіздік** бөліміне өтіңіз.
+1. Құпиясөзді өзгерту үшін ![pencil-icon](../../../../../assets/pencil-icon.svg "inline") белгішесін басыңыз.
+1. Өрістерді толтырыңыз:
+
+   - **Ескі құпиясөз**: аккаунттың ағымдағы құпиясөзін енгізіңіз;
+   - **Жаңа құпиясөз**: аккаунт үшін жаңа құпиясөз орнатыңыз;
+   - **Құпиясөзді қайталаңыз**: жаңа құпиясөзді қайтадан енгізіңіз.
+
+1. **Сақтау** түймесін басыңыз.
+   

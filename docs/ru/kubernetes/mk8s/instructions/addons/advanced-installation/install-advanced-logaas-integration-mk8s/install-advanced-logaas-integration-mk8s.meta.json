@@ -1,17 +1,8 @@
 {
-  "title": "Fluent Bit для Cloud Logging (logaas-integration)",
-  "shortDescription": "",
-  "metaDescription": "Узнайте, как установить и настроить аддон Fluent Bit для Cloud Logging (logaas-integration) в кластеры второго поколения в сервисе Managed Containers",
-  "sectionTitle": "Fluent Bit для Cloud Logging (logaas-integration)",
-  "icon": "",
-  "weight": 90,
-  "additionalUuids": [
-    "4c28be68-7dc3-414a-a9ac-76dc02ff5d08"
-  ],
-  "uuid": "c3c18865-4a42-4113-a944-1fe7753e6d3c",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Fluent Bit для Cloud Logging (logaas-integration)",
+    "shortDescription": "",
+    "metaDescription": "Узнайте, как установить и настроить аддон Fluent Bit для Cloud Logging (logaas-integration) в кластеры второго поколения в сервисе Managed Containers",
+    "sectionTitle": "Fluent Bit для Cloud Logging (logaas-integration)",
+    "icon": "",
+    "weight": 90
 }

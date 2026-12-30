@@ -1,14 +1,8 @@
 {
-  "title": "Настройка зеркала Docker",
-  "shortDescription": "",
-  "metaDescription": "Как настроить зеркало Docker Hub для работы с Kubernetes в VK Cloud. Настройте приватный реестр с аддоном Docker Registry или Daemonset для Managed Containers",
-  "sectionTitle": "Настройка зеркала Docker",
-  "icon": "",
-  "weight": 5,
-  "uuid": "530ccb80-5e09-4549-93bb-64dc13b35669",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Настройка зеркала Docker",
+    "shortDescription": "",
+    "metaDescription": "Как настроить зеркало Docker Hub для работы с Kubernetes в VK Cloud. Настройте приватный реестр с аддоном Docker Registry или Daemonset для Managed Containers",
+    "sectionTitle": "Настройка зеркала Docker",
+    "icon": "",
+    "weight": 5
 }

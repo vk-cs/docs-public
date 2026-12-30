@@ -1,14 +1,8 @@
 {
-  "title": "Развертывание WordPress",
-  "shortDescription": "Подключение и настройка системы WordPress для управления контентом веб-сайтов",
-  "metaDescription": "Подключение и настройка системы WordPress для управления контентом веб-сайтов",
-  "sectionTitle": "Развертывание WordPress",
-  "icon": "",
-  "weight": 22,
-  "uuid": "6dd9f4ba-fc8e-4d75-881a-2f7dc9dfdc93",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Развертывание WordPress",
+    "shortDescription": "Подключение и настройка системы WordPress для управления контентом веб-сайтов",
+    "metaDescription": "Подключение и настройка системы WordPress для управления контентом веб-сайтов",
+    "sectionTitle": "Развертывание WordPress",
+    "icon": "",
+    "weight": 22
 }

@@ -1,5 +1,12 @@
-# {heading(Velero қолдану)[id=mk8s-how-to-velero-managed]}
+# Velero қолдану {params[number=1;position=prefix;anchor=mk8s-how-to-velero-managed]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Kubernetes кластерлерінде {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-velero)[text=Velero аддонын]} қолданып, қолмен және кесте бойынша резервтік көшірмелеуді орындау.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Kubernetes кластерлерінде [Velero аддонын](../../concepts/addons-and-settings/addons#mk8s-addons-velero) қолданып, қолмен және кесте бойынша резервтік көшірмелеуді орындау.

@@ -1,4 +1,4 @@
-# {heading(Быстрый старт)[id=monitoring-quick-start]}
+# Быстрый старт {params[number=1;position=prefix;anchor=monitoring-quick-start]}
 
 Быстрый старт поможет вам начать работу с сервисом Cloud Monitoring и познакомиться с его возможностями на примере виртуальной машины.
 
@@ -9,27 +9,34 @@
 - Добавите один из системных графиков в свои графики.
 - Создадите собственный график с данными мониторинга на примере метрики `cpu_usage_system`.
 
-{note:warn}
-Работающая ВМ потребляет вычислительные ресурсы и {linkto(../../../computing/iaas/tariffication#iaas-tariffication)[text=тарифицируется]}.
-{/note}
+<warn>
 
-## {heading(Подготовительные шаги)[id=monitoring-quick-start-prepare]}
 
-1. {linkto(../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте новую ВМ]} с активированной опцией **Включить мониторинг** или {linkto(../../../monitoring-services/monitoring/instructions/mon-setup-current#monitoring-mon-setup-current)[text=установите агент мониторинга]} в существующую ВМ.
+Работающая ВМ потребляет вычислительные ресурсы и [тарифицируется](../../../computing/iaas/tariffication#iaas-tariffication).
+
+</warn>
+
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=monitoring-quick-start-prepare]}
+
+1. [Создайте новую ВМ](../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) с активированной опцией **Включить мониторинг** или [установите агент мониторинга](../../../monitoring-services/monitoring/instructions/mon-setup-current#monitoring-mon-setup-current) в существующую ВМ.
 1. Подождите некоторое время, чтобы накопились данные для мониторинга.
 
-## {heading({counter(mon)}. Посмотрите системные графики)[id=monitoring-quick-start-view]}
+## 1. Посмотрите системные графики {params[number=1.2;position=prefix;anchor=monitoring-quick-start-view]}
 
 Системные графики создаются автоматически и сгруппированы по названию ресурса, к которому они относятся.
 
 1. Перейдите в раздел **Мониторинг → Дашборды**.
 1. Нажмите на имя созданной ВМ, чтобы увидеть доступные системные графики.
 
-   {note:info}
-   Если вы не видите графики сразу, подождите 3–5 минут — в это время сервис собирает первые метрики.
-   {/note}
+   <info>
 
-## {heading({counter(mon)}. Добавьте график в свои графики)[id=monitoring-quick-start-add]}
+   
+   Если вы не видите графики сразу, подождите 3–5 минут — в это время сервис собирает первые метрики.
+   
+
+   </info>
+
+## 2. Добавьте график в свои графики {params[number=1.3;position=prefix;anchor=monitoring-quick-start-add]}
 
 Системные графики можно добавить в свои графики и сгруппировать их по разделам для быстрого доступа.
 
@@ -43,20 +50,19 @@
     1. Раскройте раздел, в который добавлен график.
     1. Убедитесь, что в разделе есть добавленный график.
 
-## {heading({counter(mon)}. Создайте график метрики cpu_usage_system)[id=monitoring-quick-start-create]}
+## 3. Создайте график метрики cpu_usage_system {params[number=1.4;position=prefix;anchor=monitoring-quick-start-create]}
 
 График метрики `cpu_usage_system` отражает процент ресурсов CPU, используемый процессами операционной системы ВМ в определенный момент времени.
 
-1. Нажмите кнопку **Создать график**, выберите способ создания графика **По параметрам** и нажмите кнопку **Далее**.
-1. На шаге **Конфигурация** заполните параметры:
+1. Нажмите кнопку **Добавить график**, выберите способ создания графика **По параметрам** и нажмите кнопку **Далее**.
+1. В блоке **Конфигурация** заполните параметры:
 
     - **Название**: укажите название графика, например, `cpu-monitoring`.
     - **Раздел**: выберите созданный ранее раздел.
     - **Тип ресурса**: выберите вариант **Виртуальная машина**.
     - **Тип диаграммы**: выберите вариант **Линейная**.
 
-1. Нажмите кнопку **Следующий шаг**.
-1. На шаге **Параметры** выберите:
+1. В блоке **Параметры** выберите:
 
     - **Категория метрики**: выберите `cpu`.
     - **Название метрики**: выберите `cpu_usage_system`.
@@ -67,14 +73,14 @@
 
    При корректной настройке на графике появятся значения для виртуальных машин с включенным мониторингом, сгруппированные по идентификаторам ВМ.
 
-## {heading({counter(mon)}. Проследите за сбором данных)[id=monitoring-quick-start-follow]}
+## 4. Проследите за сбором данных {params[number=1.5;position=prefix;anchor=monitoring-quick-start-follow]}
 
 1. Подождите некоторое время, чтобы накопились данные для мониторинга.
 1. Обновите страницу. Появятся данные за новый период.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=monitoring-quick-start-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=monitoring-quick-start-delete]}
 
-Работающая ВМ потребляет вычислительные ресурсы и {linkto(../../../computing/iaas/tariffication#iaas-tariffication)[text=тарифицируется]}. Если она вам больше не нужна:
+Работающая ВМ потребляет вычислительные ресурсы и [тарифицируется](../../../computing/iaas/tariffication#iaas-tariffication). Если она вам больше не нужна:
 
-- {linkto(../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=остановите]} ее, чтобы воспользоваться ею позже;
-- {linkto(../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=удалите]} ее навсегда.
+- [остановите](../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) ее, чтобы воспользоваться ею позже;
+- [удалите](../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) ее навсегда.

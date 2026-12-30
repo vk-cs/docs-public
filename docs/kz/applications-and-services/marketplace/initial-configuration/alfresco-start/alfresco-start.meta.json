@@ -1,14 +1,8 @@
 {
-  "title": "Alfresco орнату",
-  "shortDescription": "Корпоративтік контентті басқару және бизнес-процесстерді автоматтандыру үшін Alfresco орнату",
-  "metaDescription": "VK Cloud Marketplace: корпоративтік контентті басқару және бизнес-процесстерді автоматтандыру үшін Alfresco жүйесін орнату қадамдары",
-  "sectionTitle": "Alfresco орнату",
-  "icon": "",
-  "weight": 1,
-  "uuid": "7575bb07-b3e5-44bd-a883-0af28fa80e9d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Alfresco орнату",
+    "shortDescription": "Корпоративтік контентті басқару және бизнес-процесстерді автоматтандыру үшін Alfresco орнату",
+    "metaDescription": "VK Cloud Marketplace: корпоративтік контентті басқару және бизнес-процесстерді автоматтандыру үшін Alfresco жүйесін орнату қадамдары",
+    "sectionTitle": "Alfresco орнату",
+    "icon": "",
+    "weight": 1
 }

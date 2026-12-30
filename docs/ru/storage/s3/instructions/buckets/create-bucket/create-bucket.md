@@ -1,61 +1,64 @@
-# {heading(Создание бакета)[id=s3-instructions-create-bucket]}
+# Создание бакета {params[number=1;position=prefix;anchor=s3-instructions-create-bucket]}
 
-Чтобы загружать объекты в хранилище, предварительно нужно создать {linkto(../../../concepts/about#s3-concepts-about-bucket)[text=бакет]} для их размещения.
+Чтобы загружать объекты в хранилище, предварительно нужно создать [бакет](../../../concepts/about#s3-concepts-about-bucket) для их размещения.
 
 Учетная запись пользователя, который создает бакет, получает полные права доступа к бакету и объектам. В бакет может быть загружено любое количество объектов.
 
-{ifdef(public)}
 
-{note:warn}
+<warn>
+
+
 Создание бакета не [тарифицируется](../../../tariffication). Средства списываются за хранение и скачивание объектов.
-{/note}
 
-{/ifdef}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>AWS CLI</tab>
+<tab>Golang SDK</tab>
+<tab>Python SDK</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
 
-{/ifdef}
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите кнопку **Создать**.
 1. В блоке **Конфигурация**:
 
-    1. Введите имя бакета, соответствующее {linkto(../../../concepts/about#s3-concepts-about-bucket-naming)[text=рекомендуемым правилам]}.
+    1. Введите имя бакета, соответствующее [рекомендуемым правилам](../../../concepts/about#s3-concepts-about-bucket-naming).
 
         После создания бакета изменить его имя будет невозможно.
 
-    1. Выберите {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=класс хранения]}. Вы сможете {linkto(../../change-storage-class#s3-instructions-change-storage-class)[text=изменить]} его после создания бакета.
+    1. Выберите [класс хранения](../../../concepts/about#s3-concepts-about-storage-class). Вы сможете [изменить](../../change-storage-class#s3-instructions-change-storage-class) его после создания бакета.
 
-    1. (Опционально) Включите опцию **Шифровать объекты**, чтобы все новые объекты в бакете автоматически шифровались в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}. Вы сможете {linkto(../manage-encryption#s3-instructions-manage-encryption)[text=изменить]} настройки шифрования после создания бакета.
+    1. (Опционально) Включите опцию **Шифровать объекты**, чтобы все новые объекты в бакете автоматически шифровались в режиме [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3). Вы сможете [изменить](../manage-encryption#s3-instructions-manage-encryption) настройки шифрования после создания бакета.
 
 1. В блоке **Версионирование и блокировка**:
 
-    1. (Опционально) Включите опцию **Версионирование объектов**, чтобы хранить несколько {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версий]} каждого объекта. Отключить версионирование позже — нельзя, только приостановить.
-    1. (Опционально) Включите опцию **Блокировка объектов** для {linkto(../../../concepts/objects-lock#s3-concepts-object-lock)[text=защиты объектов от удаления и перезаписи]}. Отключить блокировку объектов позже — нельзя, но можно {linkto(../../../instructions/objects/object-lock#s3-instructions-object-lock)[text=изменить]} конфигурацию.
+    1. (Опционально) Включите опцию **Версионирование объектов**, чтобы хранить несколько [версий](../../../concepts/versioning#s3-concepts-versioning) каждого объекта. Отключить версионирование позже — нельзя, только приостановить.
+    1. (Опционально) Включите опцию **Блокировка объектов** для [защиты объектов от удаления и перезаписи](../../../concepts/objects-lock#s3-concepts-object-lock). Отключить блокировку объектов позже — нельзя, но можно [изменить](../../../instructions/objects/object-lock#s3-instructions-object-lock) конфигурацию.
 
-        {note:info}
+        <info>
 
-        При включении {linkto(../../../concepts/objects-lock#s3-concepts-object-lock)[text=блокировки объектов]} автоматически будет подключено {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версионирование объектов]} в бакете.
+        
 
-        {/note}
+        При включении [блокировки объектов](../../../concepts/objects-lock#s3-concepts-object-lock) автоматически будет подключено [версионирование объектов](../../../concepts/versioning#s3-concepts-versioning) в бакете.
+
+        
+
+        </info>
 
     1. (Опционально) Включите опцию **Блокировать объекты по умолчанию** и настройте необходимые параметры:
 
         - **Режим защиты**:
 
-            - `Governance`: {linkto(../../../concepts/objects-lock#s3-concepts-object-lock-governance)[text=управляемый режим блокировки]} с возможностью ее обхода.
-            - `Compliance`: {linkto(../../../concepts/objects-lock#s3-concepts-object-lock-compliance)[text=строгий режим блокировки]} без возможности ее снятия до истечения установленного срока.
+            - `Governance`: [управляемый режим блокировки](../../../concepts/objects-lock#s3-concepts-object-lock-governance) с возможностью ее обхода.
+            - `Compliance`: [строгий режим блокировки](../../../concepts/objects-lock#s3-concepts-object-lock-compliance) без возможности ее снятия до истечения установленного срока.
 
         - **Срок хранения, дни**: количество дней, которое действует блокировка.
 
@@ -63,29 +66,12 @@
 
 1. Нажмите кнопку **Создать бакет**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{ifdef(s3,s3-pdf)}
 
-{tab(Файловый менеджер)}
 
-{note:warn}
-Здесь и далее мы используем файловый менеджер «CloudBerry Explorer for Amazon S3». Если вы используете другой файловый менеджер, интерфейс и названия его элементов могут отличаться от используемых в данной инструкции.
-{/note}
-
-Чтобы создать новый бакет, выполните следующие действия:
-
-1. На панели файлового менеджера, в которой открыт ваш проект, нажмите кнопку **New Bucket**.
-1. Затем укажите имя нового бакета (например, `new-bkt-1`) и нажмите кнопку **Ок**.
-1. Созданный бакет отображается на панели вашего проекта.
-
-{/tab}
-
-{/ifdef}
-
-{tab(AWS CLI)}
-
-1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
+1. Установите и настройте [AWS CLI](../../../connect/s3-cli#s3-connect-cli), если он еще не установлен.
 1. Откройте консоль и выполните команду:
 
     ```console
@@ -97,20 +83,16 @@
 
     Здесь:
 
-    - `<ИМЯ_БАКЕТА>` — имя бакета, соответствующее {linkto(../../../concepts/about#s3-concepts-about-bucket-naming)[text=рекомендуемым правилам]}.
+    - `<ИМЯ_БАКЕТА>` — имя бакета, соответствующее [рекомендуемым правилам](../../../concepts/about#s3-concepts-about-bucket-naming).
 
         После создания бакета изменить его имя будет невозможно.
 
-    {ifdef(public)}
-    - `<ENDPOINT_URL>` — домен сервиса VK Object Storage, должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+    - `<ENDPOINT_URL>` — домен сервиса VK Object Storage, должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
         - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
         - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-    {/ifdef}
-    {ifdef(s3,s3-pdf)}
-    - `<ENDPOINT_URL>` — ссылка с доменным именем, которое было указано при установке сервиса.
-    {/ifdef}
-    - `<КОД_РЕГИОНА>` — код региона аккаунта, например `ru-msk`{ifdef(public)} для региона Москва. Доступные значения приведены в {linkto(../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro-auth)[text=описании API сервиса VK Object Storage]}{/ifdef}.
+    
+    - `<КОД_РЕГИОНА>` — код региона аккаунта, например `ru-msk` для региона Москва. Доступные значения приведены в [описании API сервиса VK Object Storage](../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro-auth).
 
     Пример команды создания бакета:
 
@@ -129,11 +111,12 @@
     }  
     ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Golang SDK)}
 
-1. Установите и настройте {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} для Go, если он еще не установлен.
+
+1. Установите и настройте [SDK](../../../connect/s3-sdk#s3-connect-sdk) для Go, если он еще не установлен.
 1. Добавьте код в свой проект:
 
     ```go
@@ -171,32 +154,29 @@
     }
     ```
 
-    В этом примере кода создается бакет с {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=классом хранения]} `Hotbox`.
+    В этом примере кода создается бакет с [классом хранения](../../../concepts/about#s3-concepts-about-storage-class) `Hotbox`.
 
     Здесь:
 
-    - `<ИМЯ_БАКЕТА>` — имя бакета, соответствующее {linkto(../../../concepts/about#s3-concepts-about-bucket-naming)[text=рекомендуемым правилам]}.
+    - `<ИМЯ_БАКЕТА>` — имя бакета, соответствующее [рекомендуемым правилам](../../../concepts/about#s3-concepts-about-bucket-naming).
 
         После создания бакета изменить его имя будет невозможно.     
 
-    {ifdef(public)}
-    - `<ENDPOINT_URL>` — домен сервиса {var(s3)}, должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+    - `<ENDPOINT_URL>` — домен сервиса VK Object Storage, должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
         - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
         - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-    {/ifdef}
-    {ifdef(s3,s3-pdf)}
-    - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-    {/ifdef}
-    - `<КОД_РЕГИОНА>` — код региона аккаунта, например `ru-msk`{ifdef(public)} для региона Москва. Доступные значения приведены в {linkto(../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro-auth)[text=описании API сервиса {var(s3)}]}{/ifdef}.
+    
+    - `<КОД_РЕГИОНА>` — код региона аккаунта, например `ru-msk` для региона Москва. Доступные значения приведены в [описании API сервиса VK Object Storage](../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro-auth).
 
     Команда `CreateBucket` подробно описана в [официальной документации к библиотеке aws-sdk-go](https://docs.aws.amazon.com/sdk-for-go/api/service/s3/#S3.CreateBucket).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python SDK)}
 
-1. Установите и настройте {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} для Python, если он еще не установлен.
+
+1. Установите и настройте [SDK](../../../connect/s3-sdk#s3-connect-sdk) для Python, если он еще не установлен.
 1. Добавьте код в свой проект:
 
     ```python
@@ -213,27 +193,22 @@
     s3_client.create_bucket(Bucket=test_bucket_name)
     ```
 
-    В этом примере кода создается бакет с {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=классом хранения]} `Hotbox`.
+    В этом примере кода создается бакет с [классом хранения](../../../concepts/about#s3-concepts-about-storage-class) `Hotbox`.
 
     Здесь:
 
-    - `<ИМЯ_БАКЕТА>` — имя бакета, соответствующее {linkto(../../../concepts/about#s3-concepts-about-bucket-naming)[text=рекомендуемым правилам]}.
+    - `<ИМЯ_БАКЕТА>` — имя бакета, соответствующее [рекомендуемым правилам](../../../concepts/about#s3-concepts-about-bucket-naming).
 
         После создания бакета изменить его имя будет невозможно.     
 
-    {ifdef(public)}
-    - `<ENDPOINT_URL>` — домен сервиса {var(s3)}, должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+    - `<ENDPOINT_URL>` — домен сервиса VK Object Storage, должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
         - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
         - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-    {/ifdef}
-    {ifdef(s3,s3-pdf)}
-    - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-    {/ifdef}
-    - `<КОД_РЕГИОНА>` — код региона аккаунта, например `ru-msk`{ifdef(public)} для региона Москва. Доступные значения приведены в {linkto(../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro-auth)[text=описании API сервиса {var(s3)}]}{/ifdef}.
+    
+    - `<КОД_РЕГИОНА>` — код региона аккаунта, например `ru-msk` для региона Москва. Доступные значения приведены в [описании API сервиса VK Object Storage](../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro-auth).
 
     Команда `create_bucket` подробно описана в [официальной документации к библиотеке boto3](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html?highlight=delete_objects#S3.Client.create_bucket).
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

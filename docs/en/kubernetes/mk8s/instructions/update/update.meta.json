@@ -1,14 +1,8 @@
 {
-  "title": "Updating cluster",
-  "shortDescription": "How to update a Kubernetes cluster using a management console or using Terraform",
-  "metaDescription": "",
-  "sectionTitle": "Updating cluster",
-  "icon": "",
-  "weight": 8,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "89d8fb24-5225-4db8-aa97-a12a8f2a5c24"
+    "title": "Updating cluster",
+    "shortDescription": "How to update a Kubernetes cluster using a management console or using Terraform",
+    "metaDescription": "",
+    "sectionTitle": "Updating cluster",
+    "icon": "",
+    "weight": 8
 }

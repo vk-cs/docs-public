@@ -1,14 +1,8 @@
 {
-  "title": "Step-by-step instructions",
-  "shortDescription": "How to install and configure a monitoring agent on virtual machines",
-  "metaDescription": "The displayed information is controlled using dashboards, where you can add a graph, populate it with metrics, and track system indicators.",
-  "sectionTitle": "Step-by-step instructions",
-  "icon": "",
-  "weight": 2,
-  "uuid": "73308995-cbae-4f98-9d23-7cf4b621721d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Step-by-step instructions",
+    "shortDescription": "How to install and configure a monitoring agent on virtual machines",
+    "metaDescription": "The displayed information is controlled using dashboards, where you can add a graph, populate it with metrics, and track system indicators.",
+    "sectionTitle": "Step-by-step instructions",
+    "icon": "",
+    "weight": 2
 }

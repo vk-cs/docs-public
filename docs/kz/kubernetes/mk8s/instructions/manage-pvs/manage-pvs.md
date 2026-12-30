@@ -1,16 +1,26 @@
-# {heading(Тұрақты томдарды (PV) басқару)[id=mk8s-manage-pvs]}
+# Тұрақты томдарды (PV) басқару {params[number=1;position=prefix;anchor=mk8s-manage-pvs]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Managed Containers сервисінде Kubernetes кластерлері үшін жасалған {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)[text=тұрақты томдарды (PV)]} басқаруға болады: оларды жоюға немесе {var(cloud)} платформасы басқаратын {linkto(../../concepts/cluster-generations#mk8s-cluster-generations-service-projects)[text=сервистік жобадан]} пайдаланушылық жобаға жылжытуға болады. Жылжыту кластерді жою кезінде PV-дегі деректерге қолжетімділікті жоғалтпауға мүмкіндік береді. Кластердегі PV туралы толығырақ — {linkto(../../concepts/storage#mk8s-storage-pv-disks)[text=Кластердегі сақтау қоймасы]} бөлімінде.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Managed Containers сервисінде Kubernetes кластерлері үшін жасалған [тұрақты томдарды (PV)](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs) басқаруға болады: оларды жоюға немесе VK Cloud платформасы басқаратын [сервистік жобадан](../../concepts/cluster-generations#mk8s-cluster-generations-service-projects) пайдаланушылық жобаға жылжытуға болады. Жылжыту кластерді жою кезінде PV-дегі деректерге қолжетімділікті жоғалтпауға мүмкіндік береді. Кластердегі PV туралы толығырақ — [Кластердегі сақтау қоймасы](../../concepts/storage#mk8s-storage-pv-disks) бөлімінде.
 
 PV-ді тек ол түйіндер тобына қосылмаған жағдайда ғана жылжытуға немесе жоюға болады. PV қосылған түйіндер тобы ол үшін **Принадлежит** бағанында **Кластеры Kubernetes** → **Диски PV** бөлімінде көрсетіледі.
 
-## {heading(PV-ді сервистік жобадан пайдаланушылық жобаға жылжыту)[id=mk8s-manage-pvs-move-between-projects]}
+## PV-ді сервистік жобадан пайдаланушылық жобаға жылжыту {params[number=1.1;position=prefix;anchor=mk8s-manage-pvs-move-between-projects]}
 
-{note:warn}
-Тасымалдаудан кейін PV-ді пайдаланушылық жобадан {linkto(../../concepts/cluster-generations#mk8s-cluster-generations-service-projects)[text=сервистік жобаға]} қайтару мүмкін емес.
-{/note}
+<warn>
+
+
+Тасымалдаудан кейін PV-ді пайдаланушылық жобадан [сервистік жобаға](../../concepts/cluster-generations#mk8s-cluster-generations-service-projects) қайтару мүмкін емес.
+
+</warn>
 
 1. [VK Cloud жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -22,9 +32,9 @@ PV-ді тек ол түйіндер тобына қосылмаған жағд�
 
 1. Жылжытуды растаңыз. 
 
-Жылжытудан кейін PV бұдан былай **Кластеры Kubernetes → Диски PV** бөлімінде көрсетілмейді және **Облачные вычисления → Диски** бөлімінде пайда болады, онда сіз оны кез келген басқа диск сияқты {linkto(../../../../computing/iaas/instructions/volumes#iaas-volumes)[text=басқара]} аласыз.
+Жылжытудан кейін PV бұдан былай **Кластеры Kubernetes → Диски PV** бөлімінде көрсетілмейді және **Облачные вычисления → Диски** бөлімінде пайда болады, онда сіз оны кез келген басқа диск сияқты [басқара](../../../../computing/iaas/instructions/volumes#iaas-volumes) аласыз.
 
-## {heading(PV-ді жою)[id=mk8s-manage-pvs-delete]}
+## PV-ді жою {params[number=1.2;position=prefix;anchor=mk8s-manage-pvs-delete]}
 
 1. [VK Cloud жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.

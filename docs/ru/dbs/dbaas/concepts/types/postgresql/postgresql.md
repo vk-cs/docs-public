@@ -1,4 +1,4 @@
-# {heading(PostgreSQL)[id=dbaas-concepts-postgresql]}
+# PostgreSQL {params[number=1;position=prefix;anchor=dbaas-concepts-postgresql]}
 
 PostgreSQL — это объектно-реляционная СУБД с открытым исходным кодом. Она может хранить большие объемы данных, поддерживает множество типов данных и предоставляет возможность создания собственных типов.
 
@@ -10,16 +10,12 @@ PostgreSQL — это объектно-реляционная СУБД с отк
 
 Подробнее в [официальной документации PostgreSQL](https://www.postgresql.org/docs/).
 
-Список версий PostgreSQL, которые поддерживаются в {var(cloud)}, доступен при {linkto(../../../instructions/create#dbaas-create)[text=создании]} инстанса этой базы данных.
+Список версий PostgreSQL, которые поддерживаются в VK Cloud, доступен при [создании](../../../instructions/create#dbaas-create) инстанса этой базы данных.
 
-{ifdef(public)}
-В {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва для PostgreSQL версий 16 и 18 вы можете создать геораспределенные конфигурации с хостами в разных {linkto(../../../../../start/concepts/architecture#architecture-az)[text=зонах доступности]}, чтобы дополнительно повысить отказоустойчивость.
-{/ifdef}
+В [регионе](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва для PostgreSQL версий 16 и 18 вы можете создать геораспределенные конфигурации с хостами в разных [зонах доступности](../../../../../start/concepts/architecture#architecture-az), чтобы дополнительно повысить отказоустойчивость.
 
-{ifdef(public)}
-## {heading(Что дальше?)[id=dbaas-concepts-postgresql-whats-next]}
+## Что дальше? {params[number=1.1;position=prefix;anchor=dbaas-concepts-postgresql-whats-next]}
 
-- {linkto(../../../instructions/create#dbaas-create)[text=Создайте]} инстанс базы данных.
-- {linkto(../../../connect#dbaas-connect)[text=Подключитесь]} к базе данных.
-- {linkto(../../extensions#dbaas-concepts-extensions)[text=Ознакомьтесь]} с доступными расширениями баз данных.
-{/ifdef}
+- [Создайте](../../../instructions/create#dbaas-create) инстанс базы данных.
+- [Подключитесь](../../../connect#dbaas-connect) к базе данных.
+- [Ознакомьтесь](../../extensions#dbaas-concepts-extensions) с доступными расширениями баз данных.

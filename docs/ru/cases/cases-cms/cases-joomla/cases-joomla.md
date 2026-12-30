@@ -28,11 +28,15 @@
 
 1. [Создайте](/ru/networks/dns/instructions/publicdns/dns-zone#dns-dns-zone-add) DNS-зону.
 
-   {note:warn}
+   <warn>
+
+   
 
    Убедитесь, что DNS-зона делегирована успешно и NS-записи настроены верно: зона должна находиться в статусе **NS-записи настроены верно**.
 
-   {/note}
+   
+
+   </warn>
 
 1. [Создайте](/ru/networks/dns/instructions/publicdns/records#dns-records-add) запись в выделенной зоне:
 

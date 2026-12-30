@@ -28,9 +28,14 @@ To connect to Kubernetes Dashboard, a browser must be installed on the host.
 
 ## Connect to cluster
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Version of Kubernetes 1.23 and higher</tab>
+<tab>Version of Kubernetes 1.22 and lower</tab>
+</tablist>
+<tabpanel>
 
-{tab(Version of Kubernetes 1.23 and higher)}
+
 
 1. On the host in a separate terminal session, run the command:
 
@@ -38,11 +43,15 @@ To connect to Kubernetes Dashboard, a browser must be installed on the host.
    kauthproxy -n kubernetes-dashboard https://kubernetes-dashboard.svc
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    Do not close this terminal session, or you will lose access to the Kubernetes Dashboard web interface.
 
-   {/note}
+   
+
+   </warn>
 
 1. Enter the password for your personal VK Cloud account, if it is not present in the kubeconfig configuration file.
 
@@ -50,9 +59,10 @@ To connect to Kubernetes Dashboard, a browser must be installed on the host.
 
    The browser will open and you will be directed to the Kubernetes Dashboard web interface.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Version of Kubernetes 1.22 and lower)}
+
 
 1. Get the secret:
 
@@ -70,11 +80,15 @@ To connect to Kubernetes Dashboard, a browser must be installed on the host.
      kauthproxy -n kube-system https://kubernetes-dashboard.svc
      ```
 
-   {note:warn}
+   <warn>
+
+   
 
    Do not close this terminal session, otherwise you will lose access to the Kubernetes Dashboard web interface.
 
-   {/note}
+   
+
+   </warn>
 
    The browser will open and you will be directed to the Kubernetes Dashboard authorization page.
 
@@ -84,6 +98,5 @@ To connect to Kubernetes Dashboard, a browser must be installed on the host.
 
    The Kubernetes Dashboard web interface will open.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

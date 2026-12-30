@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=monitoring-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=monitoring-concepts]}
 
-{ifdef(public)}
 Основная информация об инструментах мониторинга сервисов виртуальных машин и платформенных приложений.
-{/ifdef}

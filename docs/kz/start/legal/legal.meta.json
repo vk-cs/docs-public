@@ -1,23 +1,8 @@
 {
-  "title": "Құқықтық ақпарат",
-  "shortDescription": "Негізгі келісімдер, жария оферталар, шарттар жасасу және шоттар ұсыну үшін реквизиттер",
-  "metaDescription": "VK Cloud-тың негізгі келісімдері мен жария оферталары",
-  "sectionTitle": "Құқықтық ақпарат",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "662d6e10-8813-4c62-bf9d-25a7695542ad"
+    "title": "Құқықтық ақпарат",
+    "shortDescription": "Негізгі келісімдер, жария оферталар, шарттар жасасу және шоттар ұсыну үшін реквизиттер",
+    "metaDescription": "VK Cloud-тың негізгі келісімдері мен жария оферталары",
+    "sectionTitle": "Құқықтық ақпарат",
+    "icon": "",
+    "weight": 6
 }

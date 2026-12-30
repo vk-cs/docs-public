@@ -1,14 +1,8 @@
 {
-  "title": "Istio",
-  "shortDescription": "",
-  "metaDescription": "VK Managed Containers service: configuring and installing the Istio add-on",
-  "sectionTitle": "Istio",
-  "icon": "",
-  "weight": 130,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "b455c4f6-264d-4131-8550-3d39280df6b3"
+    "title": "Istio",
+    "shortDescription": "",
+    "metaDescription": "VK Managed Containers service: configuring and installing the Istio add-on",
+    "sectionTitle": "Istio",
+    "icon": "",
+    "weight": 130
 }

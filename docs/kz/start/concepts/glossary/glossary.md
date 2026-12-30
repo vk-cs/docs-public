@@ -1,6 +1,15 @@
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:info}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<info>
+
+
 
 Көбірек терминдерді тиісті бөлімдерден табуға болады:
 
@@ -8,7 +17,7 @@
 - [Виртуалды желілер](/kz/networks/vnet/concepts).
 - [Контейнерлер](/kz/kubernetes/mk8s/reference).
 
-{/note}
+</info>
 
 ## Виртуалды машиналар (instances)
 

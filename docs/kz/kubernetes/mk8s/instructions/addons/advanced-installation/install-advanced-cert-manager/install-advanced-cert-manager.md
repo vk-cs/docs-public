@@ -1,24 +1,44 @@
-# {heading(Cert-manager)[id=mk8s-install-advanced-cert-manager]}
+# Cert-manager {params[number=1;position=prefix;anchor=mk8s-install-advanced-cert-manager]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дайындық қадамдары)[id=mk8s-install-advanced-cert-manager-prepare]}
 
-{include(/kz/_includes/_addon-prep.md)}
+<info>
 
-## {heading(Аддонды орнату)[id=mk8s-install-advanced-cert-manager-install]}
 
-Аддон үшін {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=орнатудың бірнеше нұсқасы]} қолжетімді.
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tabs}
+</info>
 
-{tab(Стандартты орнату)}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-cert-manager-prepare]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-cert-manager-install]}
+
+Аддон үшін [орнатудың бірнеше нұсқасы](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features) қолжетімді.
+
+<tabs>
+<tablist>
+<tab>Стандартты орнату</tab>
+<tab>Бөлінген worker-түйіндерге орнату</tab>
+<tab>Жылдам орнату</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -31,35 +51,43 @@
       - таңдалған нұсқаны;
       - қолданба атауын;
       - аддон орнатылатын атаулар кеңістігінің атауын;
-      - {linkto(#mk8s-install-advanced-cert-manager-edit-code)[text=аддонды баптау коды]}.
+      - [аддонды баптау коды](#mk8s-install-advanced-cert-manager-edit-code).
 
-        {note:warn}
+        <warn>
+
+        
 
         Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
 
-        {/note}
+        
+
+        </warn>
 
    1. **Аддонды орнату** батырмасын басыңыз.
 
       Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   <!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддон орнатуының дұрыстығын [сынақтық өздігінен қол қойылған сертификатты шығару арқылы тексеріңіз](https://cert-manager.io/docs/installation/kubectl/#2-optional-end-to-end-verify-the-installation).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Бөлінген worker-түйіндерге орнату)}
+
 
 1. Егер бұл әлі жасалмаса, аддонды орнату үшін бөлінген worker-түйіндер тобын дайындаңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -68,22 +96,27 @@
 
    1. Кластерде аддондар орналастырылатын бөлінген worker-түйіндер тобы бар екеніне көз жеткізіңіз.
 
-      Егер мұндай топ жоқ болса — {linkto(../../../manage-node-group#mk8s-manage-node-group-add-group)[text=оны қосыңыз]}.
+      Егер мұндай топ жоқ болса — [оны қосыңыз](../../../manage-node-group#mk8s-manage-node-group-add-group).
 
-   1. Егер бұл әлі жасалмаса, осы түйіндер тобы үшін {linkto(../../../manage-node-group#mk8s-manage-node-group-labels-taints)[text=мына мәндерді орнатыңыз]}:
+   1. Егер бұл әлі жасалмаса, осы түйіндер тобы үшін [мына мәндерді орнатыңыз](../../../manage-node-group#mk8s-manage-node-group-labels-taints):
 
       - **Белгіні (label)**: `addonNodes` кілті, `dedicated` мәні.
       - **Шектеуді (taint)**: `NoSchedule` әсері, `addonNodes` кілті, `dedicated` мәні.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -96,13 +129,18 @@
       - таңдалған нұсқаны;
       - қолданба атауын;
       - аддон орнатылатын атаулар кеңістігінің атауын;
-      - {linkto(#mk8s-install-advanced-cert-manager-edit-code)[text=аддонды баптау коды]}.
+      - [аддонды баптау коды](#mk8s-install-advanced-cert-manager-edit-code).
 
    1. Аддонды баптау кодында қажетті ерекшеліктерді (tolerations) және түйін селекторларын (nodeSelector) орнатыңыз:
 
-      {tabs}
-
-      {tab(Ерекшеліктер)}
+      <tabs>
+      <tablist>
+      <tab>Ерекшеліктер</tab>
+      <tab>Түйін селекторлары</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```yaml
       tolerations:
@@ -118,9 +156,12 @@
       - `webhook.tolerations`;
       - `cainjector.tolerations`.
 
-      {/tab}
-
-      {tab(Түйін селекторлары)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```yaml
       nodeSelector:
@@ -133,45 +174,56 @@
       - `webhook.nodeSelector`;
       - `cainjector.nodeSelector`.
 
-      {/tab}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {/tabs}
+      <warn>
 
-      {note:warn}
+      
 
       Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
 
-      {/note}
+      
+
+      </warn>
 
    1. **Аддонды орнату** батырмасын басыңыз.
 
       Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   <!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддон орнатуының дұрыстығын [сынақтық өздігінен қол қойылған сертификатты шығару арқылы тексеріңіз](https://cert-manager.io/docs/installation/kubectl/#2-optional-end-to-end-verify-the-installation).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Жылдам орнату)}
 
-{note:info}
+
+<info>
+
+
 
 Жылдам орнату кезінде аддонды баптау коды өңделмейді.
 
 Егер бұл сізге сәйкес келмесе, **стандартты орнатуды** немесе **бөлінген worker-түйіндерге орнатуды** орындаңыз.
 
-{/note}
+</info>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -189,28 +241,28 @@
 
       Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   <!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддон орнатуының дұрыстығын [сынақтық өздігінен қол қойылған сертификатты шығару арқылы тексеріңіз](https://cert-manager.io/docs/installation/kubectl/#2-optional-end-to-end-verify-the-installation).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=mk8s-install-advanced-cert-manager-edit-code]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-cert-manager-edit-code]}
 
 Аддон кодын өңдеу стандартты орнатуға және бөлінген worker-түйіндерге орнатуға қолданылады.
 
 Өрістер сипаттамасымен бірге аддонды баптаудың толық коды [GitHub](https://github.com/cert-manager/cert-manager/blob/master/deploy/charts/cert-manager/values.yaml)-та қолжетімді.
 
-{note:err}
+<err>
+
+
 
 `podAnnotations.timestamp` өрістерін немесе оларда берілген мәндерді өшірмеңіз. Бұл өрістер аддонды дұрыс орнату және оның жұмыс істеуі үшін қажет.
 
-{/note}
+</err>
 
-Кодты өңдегеннен кейін {linkto(#mk8s-install-advanced-cert-manager-install)[text=аддонды орнатуды жалғастырыңыз]}.
+Кодты өңдегеннен кейін [аддонды орнатуды жалғастырыңыз](#mk8s-install-advanced-cert-manager-install).

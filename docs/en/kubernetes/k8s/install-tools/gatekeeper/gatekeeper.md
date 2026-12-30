@@ -1,10 +1,12 @@
 Gatekeeper is a controller embedded between the Kubernetes API and the Open Policy Agent (OPA) policy engine to check that Kubernetes resources created, modified and deleted are compliant with policies. For more information about Gatekeeper, see [Kubernetes reference](/en/kubernetes/k8s/reference/gatekeeper) and [official Gatekeeper documentation](https://open-policy-agent.github.io/gatekeeper/website/docs/).
 
-{note:warn}
+<warn>
+
+
 
 Use these instructions if your cluster is version 1.20 or lower. Starting with Kubernetes 1.21, Gatekeeper is [already installed](/en/kubernetes/k8s/concepts/architecture) in the cluster along with [preconfigured templates and restrictions](/en/kubernetes/k8s/concepts/addons-and-settings/settings).
 
-{/note}
+</warn>
 
 ## Installation
 
@@ -12,18 +14,26 @@ Use these instructions if your cluster is version 1.20 or lower. Starting with K
 
 1. Run the commands
 
-   {tabs}
-
-   {tab(Windows (PowerShell))}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add gatekeeper https://open-policy-agent.github.io/gatekeeper/charts; `
    helm install gatekeeper/gatekeeper --name-template=gatekeeper --namespace opa-gatekeeper --create-namespace
    ```
 
-   {/tab}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add gatekeeper https://open-policy-agent.github.io/gatekeeper/charts
@@ -31,9 +41,10 @@ Use these instructions if your cluster is version 1.20 or lower. Starting with K
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 ## Checking Gatekeeper operation
 
@@ -67,8 +78,12 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
    kubectl delete crd -l gatekeeper.sh/system=yes
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    This operation will also delete the constraints and their templates.
 
-   {/note}
+   
+
+   </warn>

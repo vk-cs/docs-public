@@ -1,8 +1,10 @@
-{note:info}
+<info>
+
+
 
 The article describes how to create an MLflow instance through your VK Cloud management console. How to create an instance using Terraform, read the article [Creating MLflow instance](/en/tools-for-using-services/terraform/how-to-guides/mlplatform/mlflow).
 
-{/note}
+</info>
 
 To create an MLflow instance:
 
@@ -35,11 +37,15 @@ To create an MLflow instance:
         - One or more numbers.
         - One or more special characters from the range: `!`, `#`, `$`, `%`, `&`, `(`, `)`, `*`, `+`, `,`, `.`, `:`, `;`, `<`, `=`, `>`, `?`, `@`, `[`, `]`, `^`,`_`, `{`, `|`, `}`, `~`, `-`.
 
-        {note:err}
+        <err>
+
+        
 
         Save your password. It is impossible to recover the password.
 
-        {/note}
+        
+
+        </err>
 
 1. Click the **Next step** button.
 

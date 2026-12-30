@@ -1,6 +1,13 @@
-# {heading(Қауіпсіздік тобын жою мүмкін емес)[id=vnet-secgroups-delete-problem]}
+# Қауіпсіздік тобын жою мүмкін емес {params[number=1;position=prefix;anchor=vnet-secgroups-delete-problem]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Қауіпсіздік тобын жою кезінде қате пайда болады:
 
@@ -13,16 +20,16 @@ Security Group f4ad1825-XXXX-XXXX-XXXX in use.
 
 Мәселе қауіпсіздік тобы пайдаланылып, порттарға байланып тұрған кезде туындайды.
 
-### {heading(Шешім)[id=vnet-secgroups-delete-problem-resolve]}
+### Шешім {params[anchor=vnet-secgroups-delete-problem-resolve]}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
-1. Қосымша `neutron` пакеті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=орнатылғанына]} көз жеткізіңіз.
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+1. Қосымша `neutron` пакеті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) көз жеткізіңіз.
 1. Қауіпсіздік тобымен байланысты порт идентификаторларының тізімін алыңыз:
 
    ```console
    neutron port-list -c id -c name -c security_groups | grep <ID_ГРУППЫ_БЕЗОПАСНОСТИ> | awk '{print $2}'
    ```
-   Мұнда `<ID_ГРУППЫ_БЕЗОПАСНОСТИ>` — {linkto(../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view)[text=жою мүмкін болмаған қауіпсіздік тобының идентификаторы]}.
+   Мұнда `<ID_ГРУППЫ_БЕЗОПАСНОСТИ>` — [жою мүмкін болмаған қауіпсіздік тобының идентификаторы](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view).
 
 1. Қауіпсіздік тобын әрбір порттан ажыратыңыз:
 

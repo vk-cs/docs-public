@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To view the logs of a service instance:
 
@@ -11,27 +18,36 @@ To view the logs of a service instance:
 1. Find the `sid` cookie value in the list and save it.
 1. Get a JWT authorization token for Marketplace by running the command:
 
-    {tabs}
-
-    {tab(Linux (bash))}
+    <tabs>
+    <tablist>
+    <tab>Linux (bash)</tab>
+    <tab>Windows (cmd)</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```console
     curl -X POST https://cloud.vk.ru/marketplace/api/um/v1/tokens/sid \
     --cookie 'sid=<SID>'
     ```
 
-    {/tab}
-
-    {tab(Windows (cmd))}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```console
     curl -X POST https://cloud.vk.ru/marketplace/api/um/v1/tokens/sid ^
     --cookie "sid=<SID>"
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
     Here `<SID>` is the value of the `sid` cookie.
 
@@ -39,27 +55,36 @@ To view the logs of a service instance:
 
 1. Get the service instance log:
 
-    {tabs}
-
-    {tab(Linux (bash))}
+    <tabs>
+    <tablist>
+    <tab>Linux (bash)</tab>
+    <tab>Windows (cmd)</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```console
     curl -v https://cloud.vk.ru/marketplace/api/notifications/api/v1/instance?uuid=<UUID> \
     -H 'Authorization: Bearer <JWT_TOKEN>'
     ```
 
-    {/tab}
-
-    {tab(Windows (cmd))}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```console
     curl -v https://cloud.vk.ru/marketplace/api/notifications/api/v1/instance?uuid=<UUID> ^
     -H "Authorization: Bearer <JWT_TOKEN>"
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
     Here:
 

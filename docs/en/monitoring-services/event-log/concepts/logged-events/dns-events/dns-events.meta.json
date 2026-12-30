@@ -1,14 +1,8 @@
 {
-  "title": "Public DNS events",
-  "shortDescription": "Events that Public DNS reports to Cloud Audit",
-  "metaDescription": "Events that Public DNS reports to Cloud Audit",
-  "sectionTitle": "Public DNS events",
-  "icon": "",
-  "weight": 0,
-  "uuid": "def67999-e77c-489c-84be-b1242d6d7fe5",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Public DNS events",
+    "shortDescription": "Events that Public DNS reports to Cloud Audit",
+    "metaDescription": "Events that Public DNS reports to Cloud Audit",
+    "sectionTitle": "Public DNS events",
+    "icon": "",
+    "weight": 0
 }

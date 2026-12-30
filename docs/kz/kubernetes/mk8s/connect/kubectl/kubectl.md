@@ -1,6 +1,13 @@
-# {heading(kubectl көмегімен кластерге қосылу)[id=mk8s-kubectl]}
+# kubectl көмегімен кластерге қосылу {params[number=1;position=prefix;anchor=mk8s-kubectl]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 `kubectl` утилитасы Kubernetes кластерін пәрмен жолынан басқару бойынша барлық операциялар спектрін орындауға мүмкіндік береді. Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/reference/kubectl/).
 
@@ -9,21 +16,34 @@
 * Егер кластерге сыртқы IP мекенжайы тағайындалса, оған интернетке қолжетімділігі бар кез келген хосттан қосылуға болады.
 * Егер кластерге тек ішкі IP мекенжайы тағайындалса, оған тек VK Cloud ішіндегі хосттан — кластермен бір ішкі желіде орналасқан виртуалды машинадан қосылуға болады.
 
-## {heading(Дайындық қадамдары)[id=mk8s-kubectl-before-work]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-kubectl-before-work]}
 
 1. Кластерге қосылу жоспарланып отырған хостта, егер `kubectl` утилитасы әлі орнатылмаған болса, оны орнатыңыз.
 
-   {note:warn}
+   <warn>
+
+   
 
    `kubectl` минорлық нұсқасы сіз қосылатын кластердің минорлық нұсқасынан бір бірліктен артық айырмашылығы жоқ екеніне көз жеткізіңіз. Мысалы, 1.32 нұсқасындағы `kubectl` 1.**31**, 1.**32** және 1.**33** нұсқаларындағы кластерлермен дұрыс жұмыс істейді.
 
    Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/releases/version-skew-policy/#kubectl).
 
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Linux (curl))}
+   <tabs>
+   <tablist>
+   <tab>Linux (curl)</tab>
+   <tab>Linux (apt)</tab>
+   <tab>Linux (yum)</tab>
+   <tab>macOS (curl)</tab>
+   <tab>macOS (Homebrew)</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. `kubectl` утилитасының қажетті нұсқасын жүктеп алыңыз.
 
@@ -51,9 +71,12 @@
        kubectl version
        ```
 
-   {/tab}
-
-   {tab(Linux (apt))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Kubernetes репозиторийін қосыңыз:
 
@@ -85,11 +108,15 @@
        sudo apt-get install -y kubectl
        ```
 
-       {note:info}
+       <info>
+
+       
 
        Орнатуға қолжетімді барлық нұсқалардың тізімін `sudo apt-cache policy kubectl` пәрмені арқылы алуға болады.
 
-       {/note}
+       
+
+       </info>
 
     1. Пәрменді орындап, `kubectl` нұсқасын тексеріңіз:
 
@@ -97,9 +124,12 @@
        kubectl version
        ```
 
-   {/tab}
-
-   {tab(Linux (yum))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Kubernetes репозиторийін қосыңыз. 1.33.0 нұсқасындағы кластерлерге арналған пәрмендер мысалы:
 
@@ -120,11 +150,15 @@
        sudo yum install -y kubectl
        ```
 
-       {note:info}
+       <info>
+
+       
 
        Орнатуға қолжетімді барлық нұсқалардың тізімін `yum --showduplicates list kubectl` пәрмені арқылы алуға болады.
 
-       {/note}
+       
+
+       </info>
 
     1. Пәрменді орындап, `kubectl` нұсқасын тексеріңіз:
 
@@ -132,9 +166,12 @@
        kubectl version
        ```
 
-   {/tab}
-
-   {tab(macOS (curl))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. `kubectl` утилитасының қажетті нұсқасын жүктеп алыңыз.
 
@@ -170,9 +207,12 @@
        kubectl version
        ```
 
-   {/tab}
-
-   {tab(macOS (Homebrew))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Орнату пәрмендерінің бірін орындаңыз:
 
@@ -191,9 +231,12 @@
        ```console
        kubectl version
        ```
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. `kubectl` утилитасының қажетті нұсқасын жүктеп алыңыз.
 
@@ -208,12 +251,16 @@
        1. **Бастау -> Бұл компьютер -> Қасиеттер -> Жүйенің қосымша параметрлері -> Орта айнымалылары -> Жүйелік айнымалылар** мәзір бөліміне өтіңіз.
        1. `kubectl.exe` файлы бар директорияға жолды қосып, `PATH` айнымалысының мәнін өзгертіңіз.
 
-       {note:info}
+       <info>
+
+       
        Docker Desktop for Windows `PATH` орта айнымалысына `kubectl` бағдарламасының өз нұсқасын қосады. Егер Docker Desktop орнатылған болса:
 
        * не жүктелген файлға жолды Docker Desktop орнатушысы қосқан жазбаның алдына қойыңыз;
        * не Docker Desktop-пен бірге жеткізілетін `kubectl` файлын жойыңыз.
-       {/note}
+       
+
+       </info>
 
     1. Пәрменді орындап, `kubectl` нұсқасын тексеріңіз:
 
@@ -221,28 +268,197 @@
        kubectl version
        ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-1. {linkto(../../concepts/access-management#mk8s-access-management)[text=Single Sign-On (SSO)]} пайдаланып қосылу үшін қажет нәрсенің бәрін дайындаңыз.
+1. [Single Sign-On (SSO)](../../concepts/access-management#mk8s-access-management) пайдаланып қосылу үшін қажет нәрсенің бәрін дайындаңыз.
 
     1. Кластерге қосылу жоспарланып отырған хостта, егер `client-keystone-auth` плагині әлі орнатылмаған болса, оны орнатыңыз:
 
-       {include(/kz/_includes/_client-keystone-auth.md)}
+       
+       <tabs>
+       <tablist>
+       <tab>Linux (bash)</tab>
+       <tab>macOS (zsh)</tab>
+       <tab>Windows (PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
+       
+       1. `zip` және `unzip` пакеттері орнатылмаған болса, оларды орнатыңыз:
+       
+          ```console
+          sudo apt install zip unzip
+          ```
+       
+       1. Терминалда келесі пәрменді орындаңыз:
+       
+          ```console
+          curl -sSL \
+            https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+          | bash
+          ```
+       
+          `keystone-auth` утилитасын орнату басталады.
+       
+       1. Егер `bash`-тен өзгеше командалық қабықты пайдалансаңыз, утилитаға дейінгі жолды `PATH` орта айнымалысына қосыңыз.
+       
+       1. Командалық қабықты қайта іске қосыңыз немесе `source` пәрменін орындаңыз.
+       
+          Қажетті пәрмендер бойынша нұсқау орнату аяқталғаннан кейін көрсетіледі.
+       
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
+       
+       1. Терминалда келесі пәрменді орындаңыз:
+       
+          ```console
+          curl -sSL \
+            https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+          | bash
+          ```
+       
+          `keystone-auth` утилитасын орнату басталады.
+       
+       1. Егер `zsh`-тен өзгеше командалық қабықты пайдалансаңыз, утилитаға дейінгі жолды `PATH` орта айнымалысына қосыңыз.
+       
+       1. Командалық қабықты қайта іске қосыңыз немесе `source` пәрменін орындаңыз.
+       
+          Қажетті пәрмендер бойынша нұсқау орнату аяқталғаннан кейін көрсетіледі.
+       
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
+       
+       1. PowerShell ішінде келесі пәрменді орындаңыз:
+       
+          ```console
+          iex (New-Object System.Net.WebClient).DownloadString( `
+          'https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/windows/client-install.ps1' `
+          )
+       
+          ```
+       
+          `keystone-auth` утилитасын орнату басталады.
+       
+       1. Сұрауға жауап ретінде `Y` енгізіп, утилита директориясын `PATH` орта айнымалысына қосуды растаңыз:
+       
+          ```text
+          Add client-keystone-auth installation dir to your PATH? [Y/n]
+          ```
+       
+       
+       
+       </tabpanel>
+       </tabs>
 
-    1. Сізде Kubernetes кластерлерімен жұмыс істеу үшін {linkto(../../../../access/iam/concepts/rolesandpermissions#rolesandpermissions-k8s)[text=қажетті рөл]} бар екенін тексеріңіз. Егер мұндай рөл болмаса, жоба иесінен немесе суперәкімшіден оны сізге қосуды сұраңыз.
-    1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=API арқылы қолжетімділікті белсендіріңіз]}.
+    1. Сізде Kubernetes кластерлерімен жұмыс істеу үшін [қажетті рөл](../../../../access/iam/concepts/rolesandpermissions#rolesandpermissions-k8s) бар екенін тексеріңіз. Егер мұндай рөл болмаса, жоба иесінен немесе суперәкімшіден оны сізге қосуды сұраңыз.
+    1. [API арқылы қолжетімділікті белсендіріңіз](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate).
 
-## {heading(Кластерге қосылу)[id=mk8s-kubectl-connect]}
+## Кластерге қосылу {params[number=1.2;position=prefix;anchor=mk8s-kubectl-connect]}
 
-{include(/kz/_includes/_kubeconfig.md)[tags=novariables,variables]}
 
-## {heading(Кластерге қосылуды тексеру)[id=mk8s-kubectl-check-connection]}
+Кластерге қосылу жоспарланып отырған хостта мына әрекеттерді орындаңыз:
 
-{tabs}
+1. Кластердің конфигурация файлын жүктеп алыңыз:
 
-{tab(Kubernetes 1.23 және одан жоғары нұсқасы)}
+    1. Кластерге қосылатын пайдаланушы аккаунтымен [VK Cloud жеке кабинетіне](https://kz.cloud.vk.kz/app/) өтіңіз.
+    1. Қажетті кластер орналасқан жобаны таңдаңыз.
+    1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
+    1. Қажетті кластер үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Кластерге қол жеткізу үшін Kubeconfig алу** тармағын таңдаңыз.
+
+   Конфигурация файлы әрбір жаңа кластер үшін автоматты түрде жасалады және `<кластер атауы>_kubeconfig.yaml` пішіміндегі атауға ие болады.
+
+   Бұдан әрі жүктеп алынған файлдың атауы `kubernetes-cluster-1234_kubeconfig.yaml` және ол `C:\Users\user\.kube` директориясында (Windows үшін) немесе `/home/user/.kube` директориясында (Linux және macOS үшін) орналасқан деп есептеледі. Қажет болса, төменде келтірілген командаларды түзетіңіз.   
+
+1. Конфигурация файлында басқа пайдаланушыларға қолжетімді болмауы тиіс сезімтал ақпарат бар. Сондықтан осы файлға қол жеткізу құқықтарын шектеңіз:
+
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   sudo chmod 0600 /home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   icacls.exe 'C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml' `
+     /c /t `
+     /Inheritance:d `
+     /Remove:g BUILTIN\Administrators Everyone Users `
+     /Grant:r ${env:UserName}:RW
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>
+
+1. Конфигурация файлының жолын `$KUBECONFIG` орта айнымалысында көрсетіңіз:
+
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   export KUBECONFIG=/home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   $env:KUBECONFIG = 'C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml'
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>
+      
+
+
+## Кластерге қосылуды тексеру {params[number=1.3;position=prefix;anchor=mk8s-kubectl-check-connection]}
+
+<tabs>
+<tablist>
+<tab>Kubernetes 1.23 және одан жоғары нұсқасы</tab>
+<tab>Kubernetes 1.22 және одан төмен нұсқасы</tab>
+</tablist>
+<tabpanel>
+
+
 
 Хостта:
 
@@ -254,11 +470,12 @@
 
 1. VK Cloud жеке кабинетіне арналған пайдаланушы құпиясөзін енгізіңіз.
 
-   Бұл кластерге қосылған кезде {linkto(../../concepts/access-management#mk8s-access-management)[text=аутентификация]} үшін қажет.
+   Бұл кластерге қосылған кезде [аутентификация](../../concepts/access-management#mk8s-access-management) үшін қажет.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Kubernetes 1.22 және одан төмен нұсқасы)}
+
 
 Хостта мына пәрменді орындаңыз:
 
@@ -266,9 +483,8 @@
 kubectl cluster-info
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Егер кластер қалыпты жұмыс істеп тұрса және `kubectl` онымен жұмыс істеуге бапталған болса, ұқсас ақпарат шығарылады:
 

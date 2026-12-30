@@ -1,31 +1,37 @@
-# {heading(Стандартные маршрутизаторы)[id=vnet-router]}
+# Стандартные маршрутизаторы {params[number=1;position=prefix;anchor=vnet-router]}
 
 Вы можете управлять маршрутизаторами: просматривать, редактировать и удалять их.
 
-## {heading(Просмотр списка маршрутизаторов и информации о них)[id=vnet-router-view]}
+## Просмотр списка маршрутизаторов и информации о них {params[number=1.1;position=prefix;anchor=vnet-router-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 
    Будет отображен список маршрутизаторов.
 
 1. Нажмите на имя нужного маршрутизатора.
 
-   Откроется страница с подробной информацией о нем. На этой странице можно также {linkto(#vnet-router-edit)[text=редактировать]} параметры маршрутизатора.
+   Откроется страница с подробной информацией о нем. На этой странице можно также [редактировать](#vnet-router-edit) параметры маршрутизатора.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Чтобы посмотреть список маршрутизаторов и их идентификаторы, выполните команду:
 
@@ -43,32 +49,33 @@
 
    - `id` — идентификатор маршрутизатора.
    - `external_gateway_info` — информация о подключении к внешней сети. Пустое поле означает, что подключение к внешней сети не настроено.
-   - `interfaces_info` — информация об {linkto(#vnet-router-interfaces-manage)[text=интерфейсах маршрутизатора]}. Пустое поле означает, что интерфейсы не добавлены.
-   - `routes` — информация о {linkto(#vnet-router-interfaces-manage)[text=статических маршрутах маршрутизатора]}. Пустое поле означает, что статические маршруты не добавлены.
+   - `interfaces_info` — информация об [интерфейсах маршрутизатора](#vnet-router-interfaces-manage). Пустое поле означает, что интерфейсы не добавлены.
+   - `routes` — информация о [статических маршрутах маршрутизатора](#vnet-router-interfaces-manage). Пустое поле означает, что статические маршруты не добавлены.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Добавление маршрутизатора {params[number=1.2;position=prefix;anchor=vnet-router-add]}
 
-## {heading(Добавление маршрутизатора)[id=vnet-router-add]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Нажмите кнопку **Добавить маршрутизатор**.
-{ifdef(public)}
-1. Если к вашему проекту подключена {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=SDN Sprut]}, в поле **Тип маршрутизатора** выберите `Стандартный`. Если SDN Sprut не подключена, в проекте доступны только стандартные маршрутизаторы, поле не отображается.
-{/ifdef}
+1. Если к вашему проекту подключена [SDN Sprut](../../../../networks/vnet/concepts/sdn#vnet-sdn), в поле **Тип маршрутизатора** выберите `Стандартный`. Если SDN Sprut не подключена, в проекте доступны только стандартные маршрутизаторы, поле не отображается.
 1. Задайте параметры маршрутизатора:
 
    - **Название**. Допустимы только цифры, латинские буквы, пробелы и спецсимволы: `?`, `!`, `~`, `@`, `#`, `$`, `%`, `^`, `"`, `&`, `_`, `-`, `+`, `*`, `=`, `;`, `:`, `,`, `.`, `/`, `\`, `|`, `` ` ``, `[`, `]`, `{`, `}`, `(`, `)`, `<`, `>`.
-   {ifdef(public)}
-   - **SDN**: выберите {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=SDN]}, в которой будет создан маршрутизатор. Поле отображается, если к проекту подключены SDN Sprut и Neutron.
-   {/ifdef}
+   - **SDN**: выберите [SDN](../../../../networks/vnet/concepts/sdn#vnet-sdn), в которой будет создан маршрутизатор. Поле отображается, если к проекту подключены SDN Sprut и Neutron.
+   
    - **Подключение к внешней сети**: если эта опция выбрана, то маршрутизатор будет иметь доступ в интернет и публичный IP-адрес.
 
      Выберите эту опцию, если планируется назначать Floating IP-адреса портам в подсетях, подключенных к маршрутизатору, и обеспечивать доступ в интернет из этих подсетей.
@@ -77,53 +84,67 @@
 
 1. Нажмите кнопку **Добавить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Создайте маршрутизатор нужного типа:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>С подключением к внешней сети</tab>
+   <tab>Без подключения к внешней сети</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(С подключением к внешней сети)}
+   
       
    ```console
    openstack router create <ИМЯ_МАРШРУТИЗАТОРА> --external-gateway ext-net
    ```
 
-   {/tab}
    
-   {tab(Без подключения к внешней сети)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    openstack router create <ИМЯ_МАРШРУТИЗАТОРА>
    ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
    Маршрутизатор с подключением к внешней сети будет иметь доступ в интернет и публичный IP-адрес. Создайте маршрутизатор такого типа, если планируется назначать Floating IP-адреса портам в подсетях, подключенных к маршрутизатору, и обеспечивать доступ в интернет из этих подсетей.
 
-1. О том, как подключить один или несколько интерфейсов к маршрутизатору, читайте далее. Это можно сделать либо путем {linkto(#vnet-router-edit)[text=редактирования маршрутизатора]} либо {linkto(#vnet-router-interfaces-manage)[text=работой с его интерфейсами]} напрямую.
+1. О том, как подключить один или несколько интерфейсов к маршрутизатору, читайте далее. Это можно сделать либо путем [редактирования маршрутизатора](#vnet-router-edit) либо [работой с его интерфейсами](#vnet-router-interfaces-manage) напрямую.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование маршрутизатора {params[number=1.3;position=prefix;anchor=vnet-router-edit]}
 
-## {heading(Редактирование маршрутизатора)[id=vnet-router-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Выполните одно из действий для маршрутизатора, который нужно отредактировать:
 
@@ -139,22 +160,27 @@
 
    - Управляйте подсетями, подключенными к маршрутизатору. Вы можете добавить новые подсети к маршрутизатору, выбрав их из списка, либо отключить уже добавленные подсети.
 
-     {note:info}
+     <info>
+
+     
      Добавить или удалить подсеть также можно, изменив интерфейс маршрутизатора.
-     {/note}
+     
+
+     </info>
 
 1. После редактирования маршрутизатора нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#vnet-router-view)[text=Получите идентификатор]} нужного маршрутизатора.
+1. [Получите идентификатор](#vnet-router-view) нужного маршрутизатора.
 1. Выполните одно из доступных действий:
 
    - Измените имя маршрутизатора:
@@ -165,33 +191,47 @@
 
    - Управляйте подключением к внешней сети:
 
-     {tabs}
+     <tabs>
+     <tablist>
+     <tab>Включить подключение к внешней сети</tab>
+     <tab>Отключить подключение к внешней сети</tab>
+     </tablist>
+     <tabpanel>
      
-     {tab(Включить подключение к внешней сети)}
+     
           
      ```console
      openstack router set <ID_МАРШРУТИЗАТОРА> --external-gateway ext-net
      ```
 
-     {/tab}
      
-     {tab(Отключить подключение к внешней сети)}
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
      
      ```console
      openstack router unset <ID_МАРШРУТИЗАТОРА> --external-gateway
      ```
 
-     {/tab}
      
-     {/tabs}
+     
+     </tabpanel>
+     </tabs>
 
      Выполните подключение маршрутизатора к внешней сети, если планируется назначать Floating IP-адреса портам в подсетях, подключенных к маршрутизатору, и обеспечивать доступ в интернет из этих подсетей.
 
    - Управляйте подсетями, подключенными к маршрутизатору. Вы можете добавить новые подсети к маршрутизатору, либо отключить уже добавленные подсети.
 
-     {tabs}
+     <tabs>
+     <tablist>
+     <tab>Добавить подсеть</tab>
+     <tab>Отключить подсеть</tab>
+     </tablist>
+     <tabpanel>
      
-     {tab(Добавить подсеть)}
+     
           
      1. Получите идентификатор нужной подсети.
      1. Выполните команду:
@@ -205,9 +245,12 @@
      - Выбранная подсеть будет подключена к маршрутизатору.
      - В списке интерфейсов появятся интерфейсы `INTERFACE_DISTRIBUTED` и (если маршрутизатора подключен к внешней сети) `SNAT`, относящиеся к этой подсети.
 
-     {/tab}
      
-     {tab(Отключить подсеть)}
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
      
      ```console
      openstack router remove subnet <ID_МАРШРУТИЗАТОРА> <ID_ПОДСЕТИ>
@@ -221,27 +264,36 @@
 
      - Подсеть, в которой находились эти интерфейсы, будет отключена от маршрутизатора.
 
-     {/tab}
      
-     {/tabs}
+     
+     </tabpanel>
+     </tabs>
 
-     {note:info}
-     Добавить или удалить подсеть также можно, {linkto(#vnet-router-interfaces-manage)[text=изменив интерфейс]} маршрутизатора.
-     {/note}
+     <info>
 
-{/tab}
+     
+     Добавить или удалить подсеть также можно, [изменив интерфейс](#vnet-router-interfaces-manage) маршрутизатора.
+     
 
-{/tabs}
+     </info>
 
-## {heading(Управление интерфейсами)[id=vnet-router-interfaces-manage]}
+</tabpanel>
+</tabs>
 
-Управление интерфейсами маршрутизатора — альтернативный способ {linkto(#vnet-router-edit)[text=управления подсетями]}, которые подключены к нему.
+## Управление интерфейсами {params[number=1.4;position=prefix;anchor=vnet-router-interfaces-manage]}
 
-{tabs}
+Управление интерфейсами маршрутизатора — альтернативный способ [управления подсетями](#vnet-router-edit), которые подключены к нему.
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {linkto(#vnet-router-view)[text=Перейдите]} на страницу маршрутизатора, затем выберите вкладку **Интерфейсы**.
+
+
+1. [Перейдите](#vnet-router-view) на страницу маршрутизатора, затем выберите вкладку **Интерфейсы**.
 1. Чтобы добавить интерфейс:
 
    1. Нажмите кнопку **Добавить интерфейс**.
@@ -263,20 +315,21 @@
    - Будет также удален соответствующий интерфейс `SNAT` (если он есть).
    - Подсеть, в которой находился этот интерфейс, будет отключена от маршрутизатора.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#vnet-router-view)[text=Получите идентификатор]} нужного маршрутизатора.
+1. [Получите идентификатор](#vnet-router-view) нужного маршрутизатора.
 
 1. Чтобы добавить интерфейс:
 
-   1. {linkto(../ports#vnet-ports-view)[text=Получите идентификатор порта OpenStack]}, находящегося в подсети, которую нужно подключить к маршрутизатору. Этот порт не должен использоваться никакими объектами (балансировщиками нагрузки, виртуальными машинами и т. д.) Если такого порта нет, {linkto(../ports#vnet-ports-add)[text=создайте его]}.
+   1. [Получите идентификатор порта OpenStack](../ports#vnet-ports-view), находящегося в подсети, которую нужно подключить к маршрутизатору. Этот порт не должен использоваться никакими объектами (балансировщиками нагрузки, виртуальными машинами и т. д.) Если такого порта нет, [создайте его](../ports#vnet-ports-add).
    1. Выполните команду:
 
       ```console
@@ -288,13 +341,17 @@
    - Выбранная подсеть будет подключена к маршрутизатору.
    - В списке интерфейсов появятся интерфейсы `INTERFACE_DISTRIBUTED` и (если маршрутизатора подключен к внешней сети) `SNAT`, относящиеся к этой подсети.
 
-   {note:info}
-   Чтобы получить список интерфейсов, {linkto(#vnet-router-view)[text=посмотрите детальную информацию о маршрутизаторе]} с помощью OpenStack CLI.
-   {/note}
+   <info>
+
+   
+   Чтобы получить список интерфейсов, [посмотрите детальную информацию о маршрутизаторе](#vnet-router-view) с помощью OpenStack CLI.
+   
+
+   </info>
 
 1. Чтобы удалить интерфейс:
 
-   1. {linkto(#vnet-router-view)[text=Посмотрите интерфейсы (порты)]}, настроенные на маршрутизаторе.
+   1. [Посмотрите интерфейсы (порты)](#vnet-router-view), настроенные на маршрутизаторе.
    1. Выполните команду:
 
       ```console
@@ -310,17 +367,21 @@
 
    - Подсеть, в которой находились эти интерфейсы, будет отключена от маршрутизатора.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Управление статическими маршрутами {params[number=1.5;position=prefix;anchor=vnet-router-static-routs-manage]}
 
-## {heading(Управление статическими маршрутами)[id=vnet-router-static-routs-manage]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {linkto(#vnet-router-view)[text=Перейдите]} на страницу маршрутизатора, затем выберите вкладку **Статические маршруты**.
+1. [Перейдите](#vnet-router-view) на страницу маршрутизатора, затем выберите вкладку **Статические маршруты**.
 1. Чтобы добавить статический маршрут:
 
    1. Нажмите кнопку **Добавить статический маршрут** или **Добавить**.
@@ -330,16 +391,17 @@
 
 1. Чтобы удалить статический маршрут, нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного маршрута и выберите пункт **Удалить маршрут**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#vnet-router-view)[text=Получите идентификатор]} нужного маршрутизатора.
+1. [Получите идентификатор](#vnet-router-view) нужного маршрутизатора.
 1. Чтобы добавить статический маршрут, выполните команду:
 
    ```console
@@ -348,7 +410,7 @@
 
 1. Чтобы удалить статический маршрут:
 
-   1. {linkto(#vnet-router-view)[text=Посмотрите статические маршруты]}, настроенные на маршрутизаторе.
+   1. [Посмотрите статические маршруты](#vnet-router-view), настроенные на маршрутизаторе.
    1. Выполните команду:
 
       ```console
@@ -361,26 +423,33 @@
    openstack router set <ID_МАРШРУТИЗАТОРА> --no-route
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление маршрутизатора {params[number=1.6;position=prefix;anchor=vnet-router-delete]}
 
-## {heading(Удаление маршрутизатора)[id=vnet-router-delete]}
+<warn>
 
-{note:warn}
-Перед удалением маршрутизатора последовательно удалите {linkto(#vnet-router-static-routs-manage)[text=статические маршруты]} и настроенные {linkto(#vnet-router-interfaces-manage)[text=интерфейсы]} (если они есть).
-{/note}
 
-{tabs}
+Перед удалением маршрутизатора последовательно удалите [статические маршруты](#vnet-router-static-routs-manage) и настроенные [интерфейсы](#vnet-router-interfaces-manage) (если они есть).
 
-{tab(Личный кабинет)}
+</warn>
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 Это групповая операция: при необходимости можно удалить сразу несколько маршрутизаторов, выбрав их с помощью флажков.
 
 Для удаления маршрутизатора:
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный балансировщик.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный балансировщик.
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Выполните одно из действий для нужного маршрутизатора:
 
@@ -390,22 +459,22 @@
 
 1. Подтвердите удаление маршрутизатора.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#vnet-router-view)[text=Получите идентификатор]} нужного маршрутизатора.
+1. [Получите идентификатор](#vnet-router-view) нужного маршрутизатора.
 1. Выполните команду:
 
    ```console
    openstack router delete <ID_МАРШРУТИЗАТОРА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

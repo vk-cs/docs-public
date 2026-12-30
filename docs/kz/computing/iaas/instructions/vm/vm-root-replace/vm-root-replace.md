@@ -1,16 +1,31 @@
-# {heading(ВМ-нің root-дискін ауыстыру)[id=iaas-vm-root-replace]}
+# ВМ-нің root-дискін ауыстыру {params[number=1;position=prefix;anchor=iaas-vm-root-replace]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:warn}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
 Жаңа [root-диск](/kz/computing/iaas/concepts/data-storage/disk-types#iaas-root-boot-disk) виртуалды машинаның операциялық жүйесін іске қосу және оның жұмысын қамтамасыз ету үшін қажетті компоненттер мен жүйелік файлдарды қамтуы керек. Олардың болмауы ВМ жұмыс істемеуіне әкеледі.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Root-дискі ауыстырылуы тиіс [ВМ-ді тоқтатыңыз](../vm-manage#iaas-vm-manage-start-stop-restart).
 1. Root-дискті ауыстыру үшін пайдаланылатын дискіні [ВМ-ден ажыратыңыз](../../volumes/volumes-connect#iaas-volumes-connect-dismount-disk).
 1. Қажет болса, мақсатты дискіні [клондаңыз](../../volumes/volumes-manage#iaas-volumes-manage-clone-volume).
@@ -38,13 +53,18 @@
 
 1. Ашылған терезеде **Новый root-диск** таңдаңыз және **Заменить** батырмасын басыңыз.
 
-   {note:info}
+   <info>
+
+   
    Егер қажетті диск тізімде болмаса, оның [ВМ-ден ажыратылғанын](../../volumes/volumes-connect#iaas-volumes-connect-dismount-disk) тексеріңіз.
-   {/note}
+   
 
-{/tab}
+   </info>
 
-{tab(OpenStack CLI)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. [Қол жеткізу токенін алыңыз](/kz/tools-for-using-services/api/rest-api/case-keystone-token).
@@ -68,9 +88,14 @@
 1. Таңдалған дискінің идентификаторын көшіріп алыңыз.
 1. Root-дискті ауыстырыңыз:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Команданы орындаңыз:
 
@@ -83,9 +108,12 @@
    -d '{"replaceRoot": {"volume_id": "<ID_ЗАМЕНЯЮЩЕГО_ДИСКА>"}}'
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    PowerShell ішінде команданы орындаңыз:
 
@@ -98,10 +126,10 @@
    -d "{\"replaceRoot\": {\"volume_id\": \"<ID_ЗАМЕНЯЮЩЕГО_ДИСКА>\"}}"
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

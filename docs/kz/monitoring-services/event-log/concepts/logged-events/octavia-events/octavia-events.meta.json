@@ -1,14 +1,8 @@
 {
-  "title": "Octavia компонентінің оқиғалары",
-  "shortDescription": "Жүктемені теңгеру сервисі Cloud Audit-ке жіберетін оқиғалар",
-  "metaDescription": "Жүктемені теңгеру сервисі Cloud Audit-ке жіберетін оқиғалар",
-  "sectionTitle": "Octavia компонентінің оқиғалары",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "21282b95-af7b-4eb0-a294-1e32aef3cc30"
+    "title": "Octavia компонентінің оқиғалары",
+    "shortDescription": "Жүктемені теңгеру сервисі Cloud Audit-ке жіберетін оқиғалар",
+    "metaDescription": "Жүктемені теңгеру сервисі Cloud Audit-ке жіберетін оқиғалар",
+    "sectionTitle": "Octavia компонентінің оқиғалары",
+    "icon": "",
+    "weight": 4
 }

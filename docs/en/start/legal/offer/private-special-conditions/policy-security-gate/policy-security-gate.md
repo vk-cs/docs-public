@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document (hereinafter — the "Agreement") is a license agreement for the use of a demo version of the computer program "Security Gate" (hereinafter — the "Software") within the "VK Cloud" Platform.
 

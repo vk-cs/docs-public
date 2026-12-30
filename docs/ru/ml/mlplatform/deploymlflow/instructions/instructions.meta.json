@@ -1,14 +1,8 @@
 {
-  "title": "Пошаговые инструкции",
-  "shortDescription": "Создание инстанса MLflow Deploy и управление им",
-  "metaDescription": "Создание инстанса MLflow Deploy и управление им",
-  "sectionTitle": "Пошаговые инструкции",
-  "icon": "",
-  "weight": 2,
-  "uuid": "242d1607-916e-408d-ba6b-b3b79887ab7c",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Пошаговые инструкции",
+    "shortDescription": "Создание инстанса MLflow Deploy и управление им",
+    "metaDescription": "Создание инстанса MLflow Deploy и управление им",
+    "sectionTitle": "Пошаговые инструкции",
+    "icon": "",
+    "weight": 2
 }

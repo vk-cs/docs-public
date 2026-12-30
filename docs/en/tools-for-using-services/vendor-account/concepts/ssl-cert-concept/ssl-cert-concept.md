@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Marketplace provides an automatic SSL certificate management system for instances of image-based applications. The system is based on the Terraform resource [ivkcs_cert](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_cert).
 
@@ -14,36 +21,52 @@ System capabilities:
 
 The system covers all stages of the SSL certificate lifecycle:
 
-[cols="1,2,1", options="header"]
-|===
-|Lifecycle stage
-|Description
-|Certificate status
-
-|Creation
-|The system requests an SSL certificate from the certificate authority
-|`INITIAL`
-
-|Validation request
-|The system asks the provider to confirm domain ownership
-|`REQUEST_VALIDATION`
-
-|Waiting for validation
-|The system waits for confirmation from the provider
-|`WAIT_VALIDATION`
-
-|Placement and usage
-|When deploying an instance of an image-based application, the system saves the SSL certificate and its key on the instance VM in the directory specified by the provider. The certificate is ready for use
-|`READY`
-
-|Monitoring
-|The system tracks the SSL certificate expiration date
-|`READY` or `EXPIRE_SOON`
-
-|Renewal
-|The system renews the SSL certificate 30 days before its expiration date. After the renewal, the system runs a custom script if specified by the provider
-|`RENEW`
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 50%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Lifecycle stage</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Certificate status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Creation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The system requests an SSL certificate from the certificate authority</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`INITIAL`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Validation request</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The system asks the provider to confirm domain ownership</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`REQUEST_VALIDATION`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Waiting for validation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The system waits for confirmation from the provider</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`WAIT_VALIDATION`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Placement and usage</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">When deploying an instance of an image-based application, the system saves the SSL certificate and its key on the instance VM in the directory specified by the provider. The certificate is ready for use</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`READY`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Monitoring</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The system tracks the SSL certificate expiration date</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`READY` or `EXPIRE_SOON`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Renewal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The system renews the SSL certificate 30 days before its expiration date. After the renewal, the system runs a custom script if specified by the provider</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`RENEW`</p></td>
+</tr>
+</tbody>
+</table>
 
 In case of an error during creation or renewal, the SSL certificate transitions to the `FAILED` status.
 

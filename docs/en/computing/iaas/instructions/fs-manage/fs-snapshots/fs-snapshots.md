@@ -1,26 +1,39 @@
-# {heading(Working with snapshots)[id=iaas-fs-snapshots]}
+# Working with snapshots {params[number=1;position=prefix;anchor=iaas-fs-snapshots]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Creating a snapshot)[id=iaas-fs-snapshots-creating]}
 
-{tabs}
+<info>
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
-1. Select the {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=project]} where the desired file storage is located.
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Creating a snapshot {params[number=1.1;position=prefix;anchor=iaas-fs-snapshots-creating]}
+
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+1. Select the [project](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) where the desired file storage is located.
 1. Go to **Cloud Computing** → **File Storage**.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired storage and select **Create Snapshot**.
 1. (Optional) Change the snapshot name and add a description.
 1. Click **Create Snapshot**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. Make sure the Manila client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=installed]}.
+
+1. Make sure the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. Make sure the Manila client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Run the command:
 
    ```console
@@ -31,27 +44,32 @@
    - `<SNAPSHOT_NAME>` — name for the file storage snapshot being created.
    - `<STORAGE>` — name or identifier of the file storage.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Getting a list of snapshots {params[number=1.2;position=prefix;anchor=iaas-fs-snapshots-getting]}
 
-## {heading(Getting a list of snapshots)[id=iaas-fs-snapshots-getting]}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
-1. Select the {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=project]} where the desired file storage is located.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+1. Select the [project](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) where the desired file storage is located.
 1. Go to **Cloud Computing** → **File Storage**.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired storage and select **Snapshot List**. Information about the snapshots will be displayed.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. Make sure the Manila client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=installed]}.
+
+1. Make sure the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. Make sure the Manila client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Run the command:
 
    ```console
@@ -60,29 +78,34 @@
 
    Here `<STORAGE>` — name or identifier of the file storage.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Restoring storage from a snapshot {params[number=1.3;position=prefix;anchor=iaas-fs-snapshots-restoring]}
 
-## {heading(Restoring storage from a snapshot)[id=iaas-fs-snapshots-restoring]}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
-1. Select the {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=project]} where the desired file storage is located.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+1. Select the [project](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) where the desired file storage is located.
 1. Go to **Cloud Computing** → **File Storage**.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired storage and select **Snapshot List**.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired snapshot and select **Restore File Storage**.
 1. Click **Confirm**. The process of creating a new storage from the snapshot will begin.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. Make sure the Manila client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=installed]}.
+
+1. Make sure the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. Make sure the Manila client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Run the command:
 
    ```console
@@ -99,29 +122,34 @@
 
    The values of `<STORAGE_TYPE>`, `<PROTOCOL>`, and `<SIZE>` must match the corresponding characteristics of the snapshot.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a snapshot {params[number=1.4;position=prefix;anchor=iaas-fs-snapshots-deleting]}
 
-## {heading(Deleting a snapshot)[id=iaas-fs-snapshots-deleting]}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
-1. Select the {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=project]} where the desired file storage is located.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+1. Select the [project](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) where the desired file storage is located.
 1. Go to **Cloud Computing** → **File Storage**.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired storage and select **Snapshot List**.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired snapshot and select **Delete Snapshot**.
 1. Click **Confirm**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. Make sure the Manila client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=installed]}.
+
+1. Make sure the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. Make sure the Manila client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Run the command:
 
    ```console
@@ -130,6 +158,5 @@
 
    Here `<SNAPSHOT>` — name or identifier of the snapshot to be deleted.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

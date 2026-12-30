@@ -1,14 +1,8 @@
 {
-  "title": "Практикалық нұсқаулықтар",
-  "shortDescription": "{var(cloud)} Аккаунт сервисін пайдалану сценарийлері",
-  "metaDescription": "VK Cloud Аккаунт сервисін пайдалану сценарийлері",
-  "sectionTitle": "Практикалық нұсқаулықтар",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "4404bdaf-e8ad-4cad-af29-20769cfe914f"
+    "title": "Практикалық нұсқаулықтар",
+    "shortDescription": "VK Cloud Аккаунт сервисін пайдалану сценарийлері",
+    "metaDescription": "VK Cloud Аккаунт сервисін пайдалану сценарийлері",
+    "sectionTitle": "Практикалық нұсқаулықтар",
+    "icon": "",
+    "weight": 2
 }

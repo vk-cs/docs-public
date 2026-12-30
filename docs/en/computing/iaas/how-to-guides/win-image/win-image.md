@@ -1,37 +1,52 @@
-{note:info}
+<info>
+
+
 
 The list of Windows OS supported for migration to VK Cloud is listed in the [Operating system](../../concepts/about#operating_system) section.
 
-{/note}
+</info>
 
 Creating and uploading a VM image to VK Cloud is considered below using Windows Server 2016 Standard edition as an example. A computer with Windows 11 Pro is used to prepare the image. All commands are run in the Windows PowerShell console.
 
 Requirements for the computer used to prepare the image:
 
-[cols="1,3", options="header"]
-|===
-|Component
-|Component requirements
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Component</th>
+<th class="tableblock halign-left valign-top">Component requirements</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Operating system</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Windows 10/11 (except Home edition), Windows Server 2012 R2 and higher</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CPU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2-4 cores with virtualization technology support (Intel VT-x or AMD-V)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RAM</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Minimum 8 GB for running virtual machines and tools. 16 GB or more is recommended for comfortable work with Windows images, especially when using multiple virtual machines</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disk space</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">At least 50 GB of free disk space to store Windows images and temporary files. SSD is recommended for faster file processing and image creation</p></td>
+</tr>
+</tbody>
+</table>
 
-|Operating system
-|Windows 10/11 (except Home edition), Windows Server 2012 R2 and higher
-
-|CPU
-|2-4 cores with virtualization technology support (Intel VT-x or AMD-V)
-
-|RAM
-|Minimum 8 GB for running virtual machines and tools. 16 GB or more is recommended for comfortable work with Windows images, especially when using multiple virtual machines
-
-|Disk space
-|At least 50 GB of free disk space to store Windows images and temporary files. SSD is recommended for faster file processing and image creation
-|===
-
-## {heading(Before you start)[id=iaas-win-image-preparatory-steps]}
+## Before you start {params[anchor=iaas-win-image-preparatory-steps]}
 
 1. Download the installation ISO image of the Windows OS that you plan to migrate to VK Cloud. It is recommended to use the en-US version of the image.
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
-## {heading(1. Prepare tools)[id=iaas-win-image-toolkit-prepare]}
+## 1. Prepare tools {params[anchor=iaas-win-image-toolkit-prepare]}
 
 1. Enable the Hyper-V virtualization engine.
 
@@ -62,7 +77,7 @@ Requirements for the computer used to prepare the image:
 1. [Download](https://github.com/cloudbase/windows-imaging-tools/archive/refs/heads/master.zip) the archive of the Windows Imaging Tools repository — a tool for automating the creation of Windows images.
 1. [Download](https://github.com/cloudbase/WindowsUpdateCLI/archive/refs/heads/master.zip) the archive of the WindowsUpdateCLI repository — a module for managing Windows updates.
 
-## {heading(2. Create external virtual switch in Hyper-V)[id=iaas-win-image-switch-create]}
+## 2. Create external virtual switch in Hyper-V {params[anchor=iaas-win-image-switch-create]}
 
 This will allow your virtual machines created from the prepared image to connect to internet via a physical network adapter.
 
@@ -78,7 +93,7 @@ This will allow your virtual machines created from the prepared image to connect
 1. If you receive a warning that these changes may disrupt your current network connection, agree to continue.
 1. Complete the virtual switch creation by clicking the **OK** button.
 
-## {heading(3. Configure Windows Imaging Tools)[id=iaas-win-image-config-prepare]}
+## 3. Configure Windows Imaging Tools {params[anchor=iaas-win-image-config-prepare]}
 
 1. Unzip the Windows Imaging Tools repository archive to the root directory of the `C:` drive. This will create the `C:\windows-imaging-tools-master` directory.
 1. Create `ISO` and `IMG` directories in `C:\windows-imaging-tools-master`. The `ISO` directory will be used for ISO files, `IMG` — for the Windows image that will be created as a result of executing the instruction.
@@ -87,7 +102,7 @@ This will allow your virtual machines created from the prepared image to connect
 
     The ISO file will be mounted as a virtual drive. A new drive, for example `E:`, will appear in Windows Explorer.
 
-## {heading(4. Prepare OS installation WIM file)[id=iaas-win-image-file-prepare]}
+## 4. Prepare OS installation WIM file {params[anchor=iaas-win-image-file-prepare]}
 
 The Windows installation ISO image may contain several editions of the operating system. Since the installation is automatic, select the required edition in advance and export it to a separate WIM file. To do this:
 
@@ -132,7 +147,7 @@ The Windows installation ISO image may contain several editions of the operating
     * `SourceIndex` is the index number of the exported edition.
     * `DestinationImageFile` is the full path where to save the exported edition.
 
-## {heading(5. Build image locally)[id=iaas-win-image-locally-assemble]}
+## 5. Build image locally {params[anchor=iaas-win-image-locally-assemble]}
 
 1. Go to the `C:\windows-imaging-tools-master` directory and import modules with scripts to automate image creation:
 
@@ -182,11 +197,15 @@ The Windows installation ISO image may contain several editions of the operating
     * `purge_updates=False` — disabling the cleanup of the `WinSXS` directory after installing updates.
     * `disk_layout` — the type of disk layout.
 
-    {note:info}
+    <info>
+
+    
 
     The VK Cloud platform supports boot disks with partitioning to boot the OS using BIOS. The disk layout for booting via UEFI is not supported.
 
-    {/note}
+    
+
+    </info>
 
 1. Run a local image build using the command:
 
@@ -196,7 +215,7 @@ The Windows installation ISO image may contain several editions of the operating
 
 1. Wait for the operation to complete and make sure that the `C:\windows-imaging-tools-master\IMG\Win_Server_2016_img.raw` file is created.
 
-## {heading(6. Import image to VK Cloud)[id=iaas-win-image-import]}
+## 6. Import image to VK Cloud {params[anchor=iaas-win-image-import]}
 
 [Use OpenStack CLI](../../instructions/images/images-manage#iaas-images-manage-import) to import the image:
 
@@ -218,12 +237,15 @@ openstack image create \
 ```
 Replace <IMAGE_NAME> with the actual one. Arguments of the form `--property <key>=<value>` are used to assign [meta tags](/en/computing/iaas/instructions/images/image-metadata) to the image.
 
-{note:warn}
+<warn>
+
+
 If the image is intended for VMs with vGPU, add the argument with the meta tag `--property hw_video_model=none` to the command. Otherwise, the hypervisor emulates an additional video adapter that conflicts with vGPU.
-{/note}
+
+</warn>
 
 Wait for the operation to complete. After uploading the image, you will be able to [create a VM](../../instructions/vm/vm-create) by standard means of the VK Cloud platform.
 
-## {heading(Delete unused resources)[id=iaas-win-image-delete]}
+## Delete unused resources {params[anchor=iaas-win-image-delete]}
 
 If you no longer need the imported image, [delete it](../../instructions/images/images-manage#iaas-images-manage-import).

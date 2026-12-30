@@ -1,12 +1,18 @@
-# {heading(Working with logs)[id=logging-view-logs]}
+# Working with logs {params[number=1;position=prefix;anchor=logging-view-logs]}
 
-## {heading(Viewing logs)[id=logging-view]}
+## Viewing logs {params[number=1.1;position=prefix;anchor=logging-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+<tab>Grafana</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Monitoring** → **Logging** section.
 
    The list of logs and a histogram of log distribution over time will be displayed. It lets you quickly spot spikes in errors or activity.
@@ -16,26 +22,51 @@
    - `Stream` — the list shows fewer details, but you can expand detailed information without leaving the list.
    - `Table` — a more detailed view that lets you copy individual entry fields. Detailed information is shown on a separate panel.
 
-1. (Optional) {linkto(#logging-filter)[text=Use]} the search tools.
+1. (Optional) [Use](#logging-filter) the search tools.
 1. Click the required log in the list. Detailed information about it will be displayed.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Use {ifdef(public)}{linkto(../../../../tools-for-using-services/api/api-spec/logging#api-spec-logging)[text=the API methods]}{/ifdef}{ifndef(public)}the Cloud Logging API methods{/ifndef}.
 
-To refine the search results, specify a search expression for the `message` field in the `like` parameter. Use the {linkto(../../concepts/search-tools#logging-search-tools)[text=search query language]} to write the search expression.
+Use [the API methods](../../../../tools-for-using-services/api/api-spec/logging#api-spec-logging).
+
+To refine the search results, specify a search expression for the `message` field in the `like` parameter. Use the [search query language](../../concepts/search-tools#logging-search-tools) to write the search expression.
 
 Examples of search expressions:
 
-{include(../../../../_includes/_logs_query.md)}
 
-{/tab}
+- Searching for messages containing `internal error`:
 
-{tab(Grafana)}
+  ```sql
+  "internal error"
+  ```
 
-1. {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-add#marketplace-pr-instance-add)[text=Deploy]} the Grafana service from the [Marketplace](https://msk.cloud.vk.ru/app/services/marketplace) to your project.
+- Searching for messages containing `error: "service unavailable"`:
+
+  ```sql
+  "error: \"service unavailable\""
+  ```
+
+- Using time, logging level and `payload`:
+
+  ```sql
+  level >= debug AND (timestamp <= "2023-04-10T10:20:00Z" OR payload.code = 200)
+  ```
+
+- Using `NOT`, `EXISTS`:
+
+  ```sql
+  service_id <> databases AND NOT message: hello AND payload.status EXISTS
+  ```
+
+</tabpanel>
+<tabpanel>
+
+
+
+1. [Deploy](../../../../applications-and-services/marketplace/instructions/pr-instance-add#marketplace-pr-instance-add) the Grafana service from the [Marketplace](https://msk.cloud.vk.ru/app/services/marketplace) to your project.
 
    When deploying the service, it will be automatically integrated with Cloud Logging:
 
@@ -44,7 +75,7 @@ Examples of search expressions:
 
 1. Go to the Grafana console and log in.
 1. Create a dashboard and add a visualization to it.
-1. Select a data source associated with `{var(cloud)} Logging`.
+1. Select a data source associated with `VK Cloud Logging`.
 1. From the list in the upper-right corner, select the `Logs` visualization.
 1. (Optional) Configure the visualization parameters:
 
@@ -55,47 +86,62 @@ Examples of search expressions:
    - **Prettify JSON**: enable improved visualization of logs in JSON format.
    - **Enable log details**: display an expandable area with detailed log content.
 
-1. In the **Service** field, specify the identifier of the service whose logs you want to display on the dashboard. Use the service identifiers pre-configured in the {var(cloud)} logging system, or {linkto(../../concepts/logging-plugin#logging-conf-parameters)[text=your own identifiers]}.
+1. In the **Service** field, specify the identifier of the service whose logs you want to display on the dashboard. Use the service identifiers pre-configured in the VK Cloud logging system, or [your own identifiers](../../concepts/logging-plugin#logging-conf-parameters).
 
-   {tabs}
-    
-   {tab(Pre-configured identifiers)}
+   <tabs>
+   <tablist>
+   <tab>Pre-configured identifiers</tab>
+   <tab>Your own identifiers</tab>
+   </tablist>
+   <tabpanel>
+   
+   
         
    - `default` — an identifier that has no services associated with it and is intended for testing and debugging.
    - `containers` — Managed Containers.
    - `databases` — Cloud Databases.
    - `mlplatform` — Cloud ML Platform.
 
-   {/tab}
-    
-   {tab(Your own identifiers)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
     
    Your own identifiers (`service_ID`) are located on the **Other resources** tab in the settings of the **Monitoring → Logging** section. They consist of lowercase Latin letters, numbers, and the `-` character, for example `a01bc23-d456-7890-a1bc-d2e3f45g6789`.
 
-   {/tab}
-    
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Click the **Apply** button.
-1. (Optional) In the **Group** field, specify the log group identifier (`group_id`). Use the `group_id` value specified in the {linkto(../../concepts/logging-plugin#logging-conf-parameters)[text=logging plugin settings]} during its installation. If the **Unique Labels** option is enabled, the `group_id` is displayed in the logs of the required service on the dashboard being created.
-1. (Optional) In the **Stream** field, specify the log source identifier (`stream_id`). Use the `stream_id` value specified in the {linkto(../../concepts/logging-plugin#logging-conf-parameters)[text=logging plugin settings]} during its installation. If the **Unique Labels** option is enabled, the `stream_id` is displayed in the logs of the required service on the dashboard being created.
+1. (Optional) In the **Group** field, specify the log group identifier (`group_id`). Use the `group_id` value specified in the [logging plugin settings](../../concepts/logging-plugin#logging-conf-parameters) during its installation. If the **Unique Labels** option is enabled, the `group_id` is displayed in the logs of the required service on the dashboard being created.
+1. (Optional) In the **Stream** field, specify the log source identifier (`stream_id`). Use the `stream_id` value specified in the [logging plugin settings](../../concepts/logging-plugin#logging-conf-parameters) during its installation. If the **Unique Labels** option is enabled, the `stream_id` is displayed in the logs of the required service on the dashboard being created.
 1. Save the changes you made.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Table column settings {params[number=1.2;position=prefix;anchor=logging-columns]}
 
-## {heading(Table column settings)[id=logging-columns]}
+<info>
 
-{note:info}
+
 This setting is only available in the `Table` view.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Monitoring → Logging** section.
 1. Select the `Table` view.
 1. In the table header, click the ![settings-icon](../../../../assets/settings-icon.svg "inline") icon. If needed, scroll the table horizontally or change the page zoom level so that the icon is displayed.
@@ -110,24 +156,27 @@ This setting is only available in the `Table` view.
 
 The column settings are saved and applied automatically the next time you visit the **Logging** section.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Using filters and search queries)[id=logging-filter]}
+## Using filters and search queries {params[number=1.3;position=prefix;anchor=logging-filter]}
 
 When working with filters and search queries, you can:
 
-- {linkto(#logging-query-filter)[text=Apply filters or a query]} to find the records you need.
-- {linkto(#logging-query-history)[text=Use the query history]} to save or reuse a previously used query.
-- {linkto(#logging-share-query)[text=Share a query]} with another user.
+- [Apply filters or a query](#logging-query-filter) to find the records you need.
+- [Use the query history](#logging-query-history) to save or reuse a previously used query.
+- [Share a query](#logging-share-query) with another user.
 
-### {heading(Applying filters or a query)[id=logging-query-filter]}
+### Applying filters or a query {params[number=1.3.1;position=prefix;anchor=logging-query-filter]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Monitoring → Logging** section.
 
    The list of logs and a histogram of log distribution over time will be displayed. It lets you quickly spot spikes in errors or activity.
@@ -137,13 +186,40 @@ When working with filters and search queries, you can:
   
        - **Period**: the period for which logs will be displayed.
        - **Level**: the severity level of the event. All levels are selected by default.
-       - **Product**: the {var(cloud)} service the logs are collected from. All services for which logging is configured are selected by default.
-   - Formulate and enter a query using the {linkto(../../concepts/search-tools#logging-search-tools)[text=search query language]}, or select a previously entered query from the {linkto(#logging-query-history)[text=query history]} or the **Saved queries** list.
+       - **Product**: the VK Cloud service the logs are collected from. All services for which logging is configured are selected by default.
+   - Formulate and enter a query using the [search query language](../../concepts/search-tools#logging-search-tools), or select a previously entered query from the [query history](#logging-query-history) or the **Saved queries** list.
 
-   {cut(Examples of search expressions)}
+   <details>
+   <summary>Examples of search expressions</summary>
 
-   {include(../../../../_includes/_logs_query.md)}
-   {/cut}
+
+   
+   - Searching for messages containing `internal error`:
+   
+     ```sql
+     "internal error"
+     ```
+   
+   - Searching for messages containing `error: "service unavailable"`:
+   
+     ```sql
+     "error: \"service unavailable\""
+     ```
+   
+   - Using time, logging level and `payload`:
+   
+     ```sql
+     level >= debug AND (timestamp <= "2023-04-10T10:20:00Z" OR payload.code = 200)
+     ```
+   
+   - Using `NOT`, `EXISTS`:
+   
+     ```sql
+     service_id <> databases AND NOT message: hello AND payload.status EXISTS
+     ```
+   
+   
+   </details>
 
 1. Use any parameter of a specific log to find other logs with the same values for that parameter:
 
@@ -156,19 +232,22 @@ When working with filters and search queries, you can:
 
    The list will display logs that match the search criteria.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Using the query history)[id=logging-query-history]}
+### Using the query history {params[number=1.3.2;position=prefix;anchor=logging-query-history]}
 
 The service remembers the queries you have run in the current project, keeping the query history between page reloads. You can rerun a query from the history or save it to the quick access list.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Monitoring → Logging** section.
 1. Above the **Query** field, click the ![more-icon](../../../../assets/more-icon.svg "inline") icon and select **Query history**.
 
@@ -177,14 +256,23 @@ The service remembers the queries you have run in the current project, keeping t
 1. (Optional) Use search to find the required query.
 1. Choose an action for the query:
 
-   {tabs}
-   {tab(Use the query)}
+   <tabs>
+   <tablist>
+   <tab>Use the query</tab>
+   <tab>Save the query</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    Click the required query in the list.
 
    The query and filter values will be substituted into the **Query** field and applied.
-   {/tab}
-
-   {tab(Save the query)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    1. Click the ![more-icon](../../../../assets/more-icon.svg "inline") icon for the query and select **Save query**.
    1. In the window that opens, enter a name for the query.
    1. (Optional) Edit the query.
@@ -192,24 +280,29 @@ The service remembers the queries you have run in the current project, keeping t
    1. Confirm saving.
 
       The query will appear in the **Saved queries** list in the **Query** field.
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Sharing a query)[id=logging-share-query]}
+### Sharing a query {params[number=1.3.3;position=prefix;anchor=logging-share-query]}
 
 To send another user a link with the current search query, period, and filters:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Monitoring → Logging** section.
-1. Formulate a query, set the period, and, if needed, {linkto(#logging-filter)[text=filters]}.
+1. Formulate a query, set the period, and, if needed, [filters](#logging-filter).
 1. Above the **Query** field, click the ![more-icon](../../../../assets/more-icon.svg "inline") icon and select **Share**.
 
    A link to the query will be copied to the clipboard.
@@ -218,33 +311,36 @@ To send another user a link with the current search query, period, and filters:
 
 The link contains the query text, the selected period, and the active **Level** and **Product** filters. If the period was specified relative to the current moment, it is recalculated when the link is opened. Following the link runs the query automatically.
 
-The link alone does not grant access to the project and logs: the recipient will see the results only if they have the required {linkto(../../concepts/iam-access#logging-concepts-iam)[text=permissions in the service]}.
+The link alone does not grant access to the project and logs: the recipient will see the results only if they have the required [permissions in the service](../../concepts/iam-access#logging-concepts-iam).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Working with a log entry)[id=logging-record]}
+## Working with a log entry {params[number=1.4;position=prefix;anchor=logging-record]}
 
 When working with a log entry, you can:
 
-- {linkto(#logging-copy-record)[text=Copy the full entry]} in JSON format to save it separately, for example, for a report.
-- {linkto(#logging-copy-fields)[text=Copy the value of one of the entry's fields]}, for example, to search for the same value in other services.
-- {linkto(#logging-share-log)[text=Share the entry]} with another user.
+- [Copy the full entry](#logging-copy-record) in JSON format to save it separately, for example, for a report.
+- [Copy the value of one of the entry's fields](#logging-copy-fields), for example, to search for the same value in other services.
+- [Share the entry](#logging-share-log) with another user.
 
-### {heading(Copying the full entry)[id=logging-copy-record]}
+### Copying the full entry {params[number=1.4.1;position=prefix;anchor=logging-copy-record]}
 
 To copy the full entry in JSON format:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Monitoring → Logging** section.
 
    The list of logs and a histogram of log distribution over time will be displayed. It lets you quickly spot spikes in errors or activity.
-1. Find the required entry. If needed, {linkto(#logging-filter)[text=use]} the search tools.
+1. Find the required entry. If needed, [use](#logging-filter) the search tools.
 1. Copy the entry using one of the following methods:
 
     - In the `Stream` view, click ![more-icon](../../../../assets/more-icon.svg "inline") for the required entry and select **Copy log details**.
@@ -252,59 +348,89 @@ To copy the full entry in JSON format:
 
    The full entry will be copied to the clipboard in JSON format.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Copying a field value)[id=logging-copy-fields]}
+### Copying a field value {params[number=1.4.2;position=prefix;anchor=logging-copy-fields]}
 
 To copy the value of one of the entry's fields:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Monitoring → Logging** section.
-1. Find the required entry. If needed, {linkto(#logging-filter)[text=use]} the search tools.
+1. Find the required entry. If needed, [use](#logging-filter) the search tools.
 1. Click the required entry. In the detailed information that opens, copy the required field using the ![copy-icon](../../../../assets/copy-icon.svg "inline") icon.
 
    Only the required value, without JSON markup, will be copied to the clipboard.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Sharing a log entry)[id=logging-share-log]}
+### Sharing a log entry {params[number=1.4.3;position=prefix;anchor=logging-share-log]}
 
 To send another user a link to a specific entry:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Monitoring → Logging** section.
-1. Find the required entry. If needed, {linkto(#logging-filter)[text=use]} the search tools.
+1. Find the required entry. If needed, [use](#logging-filter) the search tools.
 1. Click the ![more-icon](../../../../assets/more-icon.svg "inline") icon for the entry and select **Share**.
 
    The link will be copied to the clipboard.
 1. Send the link to the required user.
 
-Using the link, a recipient with {linkto(../../concepts/iam-access#logging-concepts-iam)[text=permissions]} to view logs will see the same entry open.
+Using the link, a recipient with [permissions](../../concepts/iam-access#logging-concepts-iam) to view logs will see the same entry open.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating a trigger from a log {params[number=1.5;position=prefix;anchor=event-log-trigger]}
 
-## {heading(Creating a trigger from a log)[id=event-log-trigger]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
-{include(../../../../_includes/_add-event-trigger.md)[tags=logging]}
 
-{/tab}
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+1. Go to the **Monitoring → Logging** section.
+1. [Find](#logging-filter) the required event.
+1. Add a trigger using one of the following methods:
 
-{/tabs}
+    - In the `Stream` view, click ![more-icon](../../../../assets/more-icon.svg "inline") for the required log and select **Create alert**.
+    - In the `Table` view, click the required log, then click the **Create trigger** button on the panel that opens.
+1. Enter the trigger name.
+1. (Optional) Edit the query using the [search query language](../../../logging/concepts/search-tools#logging-search-tools).
+1. Click the **Verify query** button.
+
+   If the query is correct, a preview chart of trigger firings based on the records found will be displayed on the right side of the screen.
+
+1. Select an existing notification channel from the list or the `Create new channel` option. If you are creating a new notification channel, specify its parameters:
+
+   - **Channel name**: enter a name for the channel.
+   - **Notification type**: select `Email` or `SMS`.
+   
+   - **Recipient**: enter the email address or phone number of the notification recipient.
+
+1. (Optional) Click ![plus-icon](../../../../assets/plus-icon.svg "inline") **Add channel** to add another notification channel and specify its parameters.
+1. Click the **Create trigger** button.
+
+</tabpanel>
+</tabs>

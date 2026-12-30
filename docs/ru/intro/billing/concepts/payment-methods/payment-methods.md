@@ -1,35 +1,49 @@
-# {heading(Способы оплаты)[id=billing-payment-methods]}
+# Способы оплаты {params[number=1;position=prefix;anchor=billing-payment-methods]}
 
-Есть несколько способов {linkto(../../instructions/payment#billing-payment)[text=пополнить]} баланс {linkto(../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=проекта]}. Внесенные средства поступают на {linkto(../balance#billing-balance)[text=баланс лицевого счета]} проекта, откуда потом расходуются на оплату сервисов.
+Есть несколько способов [пополнить](../../instructions/payment#billing-payment) баланс [проекта](../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects). Внесенные средства поступают на [баланс лицевого счета](../balance#billing-balance) проекта, откуда потом расходуются на оплату сервисов.
 
-Список доступных способов оплаты отображается на странице **Баланс** личного кабинета при нажатии на кнопку **Пополнить баланс**. Доступные способы зависят от {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региона]}.
+Список доступных способов оплаты отображается на странице **Баланс** личного кабинета при нажатии на кнопку **Пополнить баланс**. Доступные способы зависят от [региона](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions).
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Москва</tab>
+<tab>Казахстан</tab>
+</tablist>
+<tabpanel>
 
-{tab(Москва)}
+
 
 - Банковская карта.
 
-  {note:warn}
+  <warn>
+
+  
   Рекомендуется использовать физические банковские карты. Платежи с виртуальных карт могут быть отклонены системой безопасности.
-  {/note}
+  
+
+  </warn>
 
   Поддерживаются карты, выпущенные в России, с валютой рубль.
 
-  Для всех карт, кроме UnionPay, можно {linkto(../../instructions/add-card#billing-add-card-refill)[text=настроить автопополнение]}.
+  Для всех карт, кроме UnionPay, можно [настроить автопополнение](../../instructions/add-card#billing-add-card-refill).
 
 - Система быстрых платежей (СБП).
 - Электронные платежные системы: SberPay и ЮMoney.
 - Мобильные платежи с телефонов основных сотовых операторов.
 - Банковский перевод.
 
-   {note:warn}
-   В {linkto(../report#billing-report)[text=отчетных документах]} для юридических лиц учитываются только платежи, совершенные при помощи банковского перевода.
-   {/note}
+   <warn>
 
-{/tab}
+   
+   В [отчетных документах](../report#billing-report) для юридических лиц учитываются только платежи, совершенные при помощи банковского перевода.
+   
 
-{tab(Казахстан)}
+   </warn>
+
+</tabpanel>
+<tabpanel>
+
+
 
 - Банковская карта.
 
@@ -39,8 +53,7 @@
 
 - Банковский перевод.
 
-  Эта опция недоступна в личном кабинете. Для оплаты этим способом обратитесь в [техническую поддержку](/ru/contacts) и запросите счет, сообщив реквизиты организации, {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=идентификатор (PID) проекта]} и сумму в тенге.
+  Эта опция недоступна в личном кабинете. Для оплаты этим способом обратитесь в [техническую поддержку](/ru/contacts) и запросите счет, сообщив реквизиты организации, [идентификатор (PID) проекта](../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) и сумму в тенге.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

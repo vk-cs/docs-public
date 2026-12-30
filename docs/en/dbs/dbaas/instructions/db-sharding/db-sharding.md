@@ -1,20 +1,32 @@
-# {heading(DB instance sharding)[id=dbaas-db-sharding]}
+# DB instance sharding {params[number=1;position=prefix;anchor=dbaas-db-sharding]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:warn}
-Shard management is available only in the **Cluster** {linkto(../../concepts/work-configs#dbaas-work-configs)[text=configuration]} for ClickHouse{ifdef(public)} and MongoDB{/ifdef} DBMSs.
-{/note}
 
-## {heading(Adding a shard)[id=dbaas-db-sharding-add]}
+<info>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Management console)}
-{/ifdef}
+This article was translated with the help of artificial intelligence.
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+</info>
+
+<warn>
+
+
+Shard management is available only in the **Cluster** [configuration](../../concepts/work-configs#dbaas-work-configs) for ClickHouse and MongoDB DBMSs.
+
+</warn>
+
+## Adding a shard {params[number=1.1;position=prefix;anchor=dbaas-db-sharding-add]}
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Add shard**.
@@ -34,81 +46,81 @@ Shard management is available only in the **Cluster** {linkto(../../concepts/wor
 
 1. Click **Expand cluster**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Scaling a shard {params[number=1.2;position=prefix;anchor=dbaas-db-sharding-scaling]}
 
-## {heading(Scaling a shard)[id=dbaas-db-sharding-scaling]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Management console)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../assets/more-icon.svg "inline") for the desired shard of the DB instance and select **Scale shard**.
 1. Set the number of hosts in the shard in the **Number of nodes** parameter.
 1. Click **Confirm**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Deleting a host from a shard)[id=dbaas-db-sharding-delete-host]}
+## Deleting a host from a shard {params[number=1.3;position=prefix;anchor=dbaas-db-sharding-delete-host]}
 
 The operation is available only for ClickHouse.
 
-{note:info}
+<info>
+
+
 The only host of a shard cannot be deleted.
-{/note}
 
-{ifdef(public)}
-{tabs}
+</info>
 
-{tab(Management console)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../assets/more-icon.svg "inline") for the desired host of the DB instance shard and select **Delete instance**.
 1. Click **Confirm**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Deleting a shard)[id=dbaas-db-sharding-delete-shard]}
+## Deleting a shard {params[number=1.4;position=prefix;anchor=dbaas-db-sharding-delete-shard]}
 
 The operation is available only for ClickHouse.
 
-{note:warn}
+<warn>
+
+
 The shard will be deleted together with all the hosts included in it.
-{/note}
 
-{ifdef(public)}
-{tabs}
+</warn>
 
-{tab(Management console)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../assets/more-icon.svg "inline") for the desired shard of the DB instance and select **Delete shard**.
 1. Click **Confirm**.
 
-{ifdef(public)}
-{/tab}
-
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>

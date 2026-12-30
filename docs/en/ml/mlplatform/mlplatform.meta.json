@@ -1,23 +1,8 @@
 {
-  "title": "Cloud ML Platform",
-  "shortDescription": "Platform for the full cycle of ML development and collaboration of Data teams",
-  "metaDescription": "Cloud ML Platform is a service for creating and managing JupyterHub instances",
-  "sectionTitle": "Cloud ML Platform",
-  "icon": "",
-  "weight": 1,
-  "uuid": "0261e568-6e32-47f8-8184-13dfbb04a298",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "Cloud ML Platform",
+    "shortDescription": "Platform for the full cycle of ML development and collaboration of Data teams",
+    "metaDescription": "Cloud ML Platform is a service for creating and managing JupyterHub instances",
+    "sectionTitle": "Cloud ML Platform",
+    "icon": "",
+    "weight": 1
 }

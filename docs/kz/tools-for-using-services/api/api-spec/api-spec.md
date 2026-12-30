@@ -1,5 +1,12 @@
-# {heading(API спецификациясы)[id=tools-api-spec]}
+# API спецификациясы {params[number=1;position=prefix;anchor=tools-api-spec]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} платформасының ашық API спецификациялары.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud платформасының ашық API спецификациялары.

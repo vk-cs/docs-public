@@ -1,36 +1,55 @@
-# {heading(ON-Premises инфрақұрылымы мен SDN Neutron арасында VPN-туннельді ұйымдастыру)[id=vnet-vpn-tunnel]}
+# ON-Premises инфрақұрылымы мен SDN Neutron арасында VPN-туннельді ұйымдастыру {params[number=1;position=prefix;anchor=vnet-vpn-tunnel]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} VPN-туннель арқылы on-premises инфрақұрылымы мен {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron)[text=SDN Neutron]} бар {var(cloud)} виртуалды желісінің арасында желілік байланысты орнатуға мүмкіндік береді.
 
-Мысал ретінде {var(cloud)} ішінде стандартты маршрутизатор негізінде басқа бір желіге дейін VPN-туннель құрылады. VPN-эндпоинт ретінде виртуалды машина қолданылады. VPN-туннельді баптау нұсқауларын кез келген басқа VPN-эндпоинтпен, мысалы, корпоративтік файерволмен немесе басқа желілік жабдықпен жұмыс істеуге бейімдеуге болады.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud VPN-туннель арқылы on-premises инфрақұрылымы мен [SDN Neutron](../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron) бар VK Cloud виртуалды желісінің арасында желілік байланысты орнатуға мүмкіндік береді.
+
+Мысал ретінде VK Cloud ішінде стандартты маршрутизатор негізінде басқа бір желіге дейін VPN-туннель құрылады. VPN-эндпоинт ретінде виртуалды машина қолданылады. VPN-туннельді баптау нұсқауларын кез келген басқа VPN-эндпоинтпен, мысалы, корпоративтік файерволмен немесе басқа желілік жабдықпен жұмыс істеуге бейімдеуге болады.
 
 Мысалдағы VPN-туннель келесі желілерді байланыстырады:
 
-- Клиенттік желі — on-premises инфрақұрылымындағы желіні имитациялайтын {var(cloud)} желісі.
-- Виртуалды желі — стандартты маршрутизаторға қосылған {var(cloud)} желісі.
+- Клиенттік желі — on-premises инфрақұрылымындағы желіні имитациялайтын VK Cloud желісі.
+- Виртуалды желі — стандартты маршрутизаторға қосылған VK Cloud желісі.
 
 Туннельдің жұмыс істеуін тексеру үшін әр желіде виртуалды машиналар жасалады.
 
-{note:warn}
-Әрі қарай {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron)[text=Neutron]} SDN бар желілер үшін VPN-туннельді баптау мысалы келтірілген.
-{linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut)[text=Sprut]} SDN бар желілерде {var(cloud)} виртуалды желісінің клиенттік желімен байланысы {linkto(../../../../../networks/directconnect/how-to-guides/dc-advanced-router#vnet-dc-advanced-router)[text=жетілдірілген маршрутизатор]} көмегімен бапталады.
-{/note}
+<warn>
 
-## {heading(Дайындық қадамдары)[id=vnet-vpn-tunnel-prep]}
 
-1. OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+Әрі қарай [Neutron](../../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron) SDN бар желілер үшін VPN-туннельді баптау мысалы келтірілген.
+[Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut) SDN бар желілерде VK Cloud виртуалды желісінің клиенттік желімен байланысы [жетілдірілген маршрутизатор](../../../../../networks/directconnect/how-to-guides/dc-advanced-router#vnet-dc-advanced-router) көмегімен бапталады.
 
-1. {linkto(../../../../../networks/vnet/instructions/net#vnet-net-add)[text=Желілерді жасаңыз]}.
+</warn>
 
-   {note:info}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=vnet-vpn-tunnel-prep]}
+
+1. OpenStack клиенті [орнатылғанына](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+
+1. [Желілерді жасаңыз](../../../../../networks/vnet/instructions/net#vnet-net-add).
+
+   <info>
+
+   
    Қалауыңыз бойынша кез келген параметрлері бар желіні жасауға болады. Қажет болған жағдайда осы сценарийдегі келесі қадамдарды түзетіңіз.
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Клиенттік желі)}
+   <tabs>
+   <tablist>
+   <tab>Клиенттік желі</tab>
+   <tab>Виртуалды желі</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Бұл желі клиенттік желі рөлін атқарады.
 
@@ -49,9 +68,12 @@
         - **DHCP IP мекенжайлары пулы**: `172.16.0.2 - 172.16.0.6`.
         - **Жеке DNS**: бұл опцияның таңдалғанына көз жеткізіңіз.
 
-   {/tab}
-
-   {tab(Виртуалды желі)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Бұл желі виртуалды желі рөлін атқарады.
 
@@ -70,9 +92,10 @@
         - **DHCP IP мекенжайлары пулы**: `10.0.0.2 - 10.0.0.6`.
         - **Жеке DNS**: бұл опцияның таңдалғанына көз жеткізіңіз.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Осы желілер үшін қандай маршрутизаторлар жасалғанын анықтаңыз. Бұл ақпарат VPN-ді әрі қарай баптау үшін қажет болады.
 
@@ -88,9 +111,13 @@
     1. **Порттар** қойындысына өтіңіз.
     1. Порттар тізімінен `SNAT` құрылғысының портын тауып, оның IP мекенжайын көшіріңіз.
 
-       {note:info}
+       <info>
+
+       
        Егер порттар тізімінен `SNAT` құрылғысының портын таппасаңыз, виртуалды желіні жасау кезінде SDN Neutron таңдалғанына көз жеткізіңіз.
-       {/note}
+       
+
+       </info>
 
 1. `clientNet` клиенттік желісінде VPN-шлюз ретінде қызмет ететін виртуалды машинаны келесі параметрлермен жасаңыз:
 
@@ -107,39 +134,61 @@
 
 1. Әрі қарай жұмыс істеу үшін қажетті мәліметтерді жинаңыз. Бұдан әрі мыналар болжанады:
 
-[cols="5,1", options="header"]
-|===
-|Нысан
-|Мәні
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 83.3333%;">
+<col style="width: 16.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Нысан</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`router_5678` маршрутизаторының жария IP мекенжайы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.0.2.100`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`clientSubnet` ішкі желісіндегі `client_vpn_gw` виртуалды машинасының IP мекенжайы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`172.16.0.5`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`client_vpn_gw` виртуалды машинасының Floating IP мекенжайы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.0.2.200`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`client_vpn_gw` клиенттік VPN-шлюзі жағындағы клиенттік ішкі желі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`172.16.0.0/29`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бұлттық VPN-шлюзі жағындағы виртуалды ішкі желі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`10.0.0.0/29`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бұлттық ішкі желідегі `SNAT` портының IP мекенжайы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`10.0.0.5`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`router_5678` маршрутизаторының жария IP мекенжайы
-|`192.0.2.100`
+<img src="assets/vpn-tunnel.png" alt="Example Infrastructure" class="pp-img--align-left pp-img-noBorder" />
 
-|`clientSubnet` ішкі желісіндегі `client_vpn_gw` виртуалды машинасының IP мекенжайы
-|`172.16.0.5`
+## 1. Бұлттық желі жағында VPN-туннелін баптаңыз {params[number=1.2;position=prefix;anchor=vnet-vpn-tunnel-cloud-network-tunnel]}
 
-|`client_vpn_gw` виртуалды машинасының Floating IP мекенжайы
-|`192.0.2.200`
+[VPN-туннелін жасаңыз](../../../../../networks/vnet/instructions/vpn#vnet-vpn) келесі параметрлермен:
 
-|`client_vpn_gw` клиенттік VPN-шлюзі жағындағы клиенттік ішкі желі
-|`172.16.0.0/29`
+<tabs>
+<tablist>
+<tab>1. IKE баптауы</tab>
+<tab>2. IPsec баптауы</tab>
+<tab>3. Endpoint Groups жасау</tab>
+<tab>4. Туннельді баптау</tab>
+</tablist>
+<tabpanel>
 
-|Бұлттық VPN-шлюзі жағындағы виртуалды ішкі желі
-|`10.0.0.0/29`
 
-|Бұлттық ішкі желідегі `SNAT` портының IP мекенжайы
-|`10.0.0.5`
-|===
-
-![Example Infrastructure](assets/vpn-tunnel.png){params[noBorder=true]}
-
-## {heading(1. Бұлттық желі жағында VPN-туннелін баптаңыз)[id=vnet-vpn-tunnel-cloud-network-tunnel]}
-
-{linkto(../../../../../networks/vnet/instructions/vpn#vnet-vpn)[text=VPN-туннелін жасаңыз]} келесі параметрлермен:
-
-{tabs}
-
-{tab(1. IKE баптауы)}
 
 **IKE-саясаты** ретінде `Жаңа IKE-саясаты` таңдаңыз және мыналарды орнатыңыз:
 
@@ -150,9 +199,10 @@
 - **IKE нұсқасы**: `v2`.
 - **Диффи—Хеллман тобы**: `group14`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(2. IPsec баптауы)}
+
 
 **IPsec-саясаты** ретінде `Жаңа IPsec-саясаты` таңдаңыз және мыналарды орнатыңыз:
 
@@ -162,9 +212,10 @@
 - **Шифрлау алгоритмі**: `aes-256`.
 - **Диффи—Хеллман тобы**: `group14`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(3. Endpoint Groups жасау)}
+
 
 Таңдаңыз:
 
@@ -178,9 +229,10 @@
     - **Топ атауы**: `client-endpoint-group`.
     - **Ішкі желі мекенжайы**: `172.16.0.0/29`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(4. Туннельді баптау)}
+
 
 **Баптаулар** ретінде `Негізгі` таңдаңыз және мыналарды орнатыңыз:
 
@@ -197,15 +249,14 @@
         - сандар;
         - арнайы таңбалар `-`, `+`, `&`, `!`, `@`, `#`, `$`, `%`, `^`, `*`, `(`, `)`, `,`, `.`, `:`, `;`, `_`, `=`, `<`, `>`, `{`, `}`, `/`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## 2. Клиенттік желі жағында VPN-туннелін баптаңыз {params[number=1.3;position=prefix;anchor=vnet-vpn-tunnel-client-network-tunnel]}
 
-## {heading(2. Клиенттік желі жағында VPN-туннелін баптаңыз)[id=vnet-vpn-tunnel-client-network-tunnel]}
+1. VPN-шлюз порты кез келген трафикті қайта жібере алуы үшін, сол порт үшін [IP Source Guard](../../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard) функциясын өшіріңіз:
 
-1. VPN-шлюз порты кез келген трафикті қайта жібере алуы үшін, сол порт үшін {linkto(../../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard)[text=IP Source Guard]} функциясын өшіріңіз:
-
-    1. `client_vpn_gw` виртуалды машинасының `172.16.0.5` жеке IP мекенжайы бар портын табыңыз. Осы порттың идентификаторын {linkto(../../../../../networks/vnet/instructions/ports#vnet-ports-view)[text=алыңыз]}.
+    1. `client_vpn_gw` виртуалды машинасының `172.16.0.5` жеке IP мекенжайы бар портын табыңыз. Осы порттың идентификаторын [алыңыз](../../../../../networks/vnet/instructions/ports#vnet-ports-view).
 
     1. Осы порт арқылы кез келген мекенжайлардан трафик өтуіне рұқсат беріңіз:
 
@@ -229,7 +280,7 @@
    sudo apt install -y strongswan libcharon-extra-plugins libcharon-extauth-plugins libstrongswan-extra-plugins
    ```
 
-1. `/etc/ipsec.conf` файлына клиенттік желі жағындағы VPN-қосылым параметрлерін қосыңыз. Бұл параметрлер {linkto(#vnet-vpn-tunnel-cloud-network-tunnel)[text=бұлттық желі жағында]} жасалған туннель баптауларының айнадағы көрінісі болып табылады.
+1. `/etc/ipsec.conf` файлына клиенттік желі жағындағы VPN-қосылым параметрлерін қосыңыз. Бұл параметрлер [бұлттық желі жағында](#vnet-vpn-tunnel-cloud-network-tunnel) жасалған туннель баптауларының айнадағы көрінісі болып табылады.
 
    ```ini
    conn client-vkcloud-vpn
@@ -250,17 +301,23 @@
       auto=start
    ```
 
-   {note:info}
-   `group14` Диффи—Хеллман тобы үшін баламалы белгілеу — `modp_2048`. `modp` атауларының топ атауларымен сәйкестігі [RFC 3526](https://www.rfc-editor.org/rfc/rfc3526) құжатында келтірілген.
-   {/note}
+   <info>
 
-1. `/etc/ipsec.secrets` файлында ортақ пайдалану кілтін (PSK) көрсетіңіз. Кілт {linkto(#vnet-vpn-tunnel-cloud-network-tunnel)[text=бұлттық желі жағында]} көрсетілген кілтпен сәйкес келуі тиіс:
+   
+   `group14` Диффи—Хеллман тобы үшін баламалы белгілеу — `modp_2048`. `modp` атауларының топ атауларымен сәйкестігі [RFC 3526](https://www.rfc-editor.org/rfc/rfc3526) құжатында келтірілген.
+   
+
+   </info>
+
+1. `/etc/ipsec.secrets` файлында ортақ пайдалану кілтін (PSK) көрсетіңіз. Кілт [бұлттық желі жағында](#vnet-vpn-tunnel-cloud-network-tunnel) көрсетілген кілтпен сәйкес келуі тиіс:
 
    ```ini
    192.0.2.200 192.0.2.100 : PSK "<КЛЮЧ_СОВМЕСТНОГО_ИСПОЛЬЗОВАНИЯ_ЗАДАННЫЙ_ЗАРАНЕЕ>"
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Кейбір арнайы таңбалар, мысалы `#`, `&` немесе `{`, операциялық жүйе арқылы интерпретациялануы мүмкін. Бұл жағдайда кілт қате болады да, VPN-туннелі жұмыс істемейді, сондықтан кілтті міндетті түрде `""` таңбалары арқылы экранирлеңіз.
 
    Мысал:
@@ -268,7 +325,9 @@
     ```plaintext
     192.0.2.200 192.0.2.100 : PSK "k7@Jm4Px&9Lq#Wn2!v5*Cz8$Ys3%Ft6^Rg1=Hd0+Bl9}Qw7{Ko5&Np3@Xr1*Mj4"
     ```
-   {/note}
+   
+
+   </warn>
 
 1. StrongSwan сервисін қайта іске қосыңыз:
 
@@ -276,13 +335,18 @@
    sudo systemctl restart strongswan-starter
    ```
 
-## {heading(3. Статикалық маршруттарды қосыңыз)[id=vnet-vpn-tunnel-add-static-routs]}
+## 3. Статикалық маршруттарды қосыңыз {params[number=1.4;position=prefix;anchor=vnet-vpn-tunnel-add-static-routs]}
 
 Трафик VPN-туннелі арқылы өтуі үшін статикалық маршруттарды қосу қажет:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Бұлттық желі жағында</tab>
+<tab>Клиенттік желі жағында</tab>
+</tablist>
+<tabpanel>
 
-{tab(Бұлттық желі жағында)}
+
 
 1. Жеке кабинетте `vkcloudNet` желісіне арналған ішкі желілер тізімі бар бетті ашыңыз.
 1. `vkcloudSubnet` ішкі желісі үшін ![ ](../../../../../assets/more-icon.svg "inline") басып, `Ішкі желіні өңдеу` тармағын таңдаңыз.
@@ -293,9 +357,10 @@
    172.16.0.0/29 - 10.0.0.5
    ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Клиенттік желі жағында)}
+
 
 1. Жеке кабинетте `clientSubnet` клиенттік ішкі желісі мен `client_vpn_gw` VPN-шлюзі қосылған `router_1234` маршрутизаторы туралы ақпараты бар бетті ашыңыз.
 1. **Статикалық маршруттар** қойындысында **Статикалық маршрут қосу** батырмасын басыңыз.
@@ -306,17 +371,16 @@
 
 1. **Маршрут қосу** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## 4. VPN-туннелінің жұмыс қабілетін тексеріңіз {params[number=1.5;position=prefix;anchor=vnet-vpn-tunnel-check]}
 
-## {heading(4. VPN-туннелінің жұмыс қабілетін тексеріңіз)[id=vnet-vpn-tunnel-check]}
-
-1. {var(cloud)} платформасы жағынан VPN-туннелінің күйін қараңыз.
+1. VK Cloud платформасы жағынан VPN-туннелінің күйін қараңыз.
 
    Ол үшін жеке кабинетте `vkcloud-client-vpn` VPN бетiн ашып, **Туннель параметрлері** қойындысына өтіңіз. VPN `ACTIVE` мәртебесінде болуы тиіс.
 
-1. ICMP-трафикке рұқсат беретін `icmp` қауіпсіздік тобын {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add)[text=жасаңыз]}.
+1. ICMP-трафикке рұқсат беретін `icmp` қауіпсіздік тобын [жасаңыз](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add).
 
    Осы топта кіріс ережесін жасаңыз:
 
@@ -325,7 +389,7 @@
 
    Бұл тестілік виртуалды машиналардың бір-бірін ping арқылы тексере алуы үшін қажет.
 
-1. Екі виртуалды машинаны {linkto(../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасаңыз]}:
+1. Екі виртуалды машинаны [жасаңыз](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create):
 
     - `clientVM`:
 
@@ -353,18 +417,22 @@
 
    `clientVM` хосты ping-ке жауап беруі тиіс.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=vnet-vpn-tunnel-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.6;position=prefix;anchor=vnet-vpn-tunnel-delete]}
 
 Егер жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Виртуалды машиналарды жойыңыз]}.
-1. {linkto(../../../../../networks/vnet/instructions/vpn#vnet-vpn-delete)[text=VPN-туннелін жойыңыз]}.
-1. {linkto(../../../../../networks/vnet/instructions/router#vnet-router-static-routs-manage)[text=Клиенттік желі жағында]} жазылған статикалық маршруттарды жойыңыз.
+1. [Виртуалды машиналарды жойыңыз](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
+1. [VPN-туннелін жойыңыз](../../../../../networks/vnet/instructions/vpn#vnet-vpn-delete).
+1. [Клиенттік желі жағында](../../../../../networks/vnet/instructions/router#vnet-router-static-routs-manage) жазылған статикалық маршруттарды жойыңыз.
 
-   {note:info}
+   <info>
+
+   
    Бұлттық желі жағындағы статикалық маршруттар олар жазылған ішкі желімен бірге жойылады.
-   {/note}
+   
 
-1. {linkto(../../../../../networks/vnet/instructions/router#vnet-router-delete)[text=Клиенттік және бұлттық желілердің маршрутизаторларын жойыңыз]}.
-1. Клиенттік және бұлттық {linkto(../../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=ішкі желілерді]} және {linkto(../../../../../networks/vnet/instructions/net#vnet-net-delete)[text=желілерді]} жойыңыз.
-1. {linkto(../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Floating IP мекенжайларын жойыңыз]}.
+   </info>
+
+1. [Клиенттік және бұлттық желілердің маршрутизаторларын жойыңыз](../../../../../networks/vnet/instructions/router#vnet-router-delete).
+1. Клиенттік және бұлттық [ішкі желілерді](../../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) және [желілерді](../../../../../networks/vnet/instructions/net#vnet-net-delete) жойыңыз.
+1. [Floating IP мекенжайларын жойыңыз](../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete).

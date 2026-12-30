@@ -1,14 +1,8 @@
 {
-  "title": "Тарифтеу",
-  "shortDescription": "Сервисті тарифтеудің ерекшеліктері және құнын есептеу",
-  "metaDescription": "Managed Containers сервисін тарифтеудің ерекшеліктері: «pay as you go» қағидаты, CPU, RAM, дискілер, теңгергіштер және Floating IP бойынша master және worker түйіндерге арналған шығындар егжей-тегжейі",
-  "sectionTitle": "Тарифтеу",
-  "icon": "",
-  "weight": 9,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "97c1190d-1159-4298-904d-360f609b2c64"
+    "title": "Тарифтеу",
+    "shortDescription": "Сервисті тарифтеудің ерекшеліктері және құнын есептеу",
+    "metaDescription": "Managed Containers сервисін тарифтеудің ерекшеліктері: «pay as you go» қағидаты, CPU, RAM, дискілер, теңгергіштер және Floating IP бойынша master және worker түйіндерге арналған шығындар егжей-тегжейі",
+    "sectionTitle": "Тарифтеу",
+    "icon": "",
+    "weight": 9
 }

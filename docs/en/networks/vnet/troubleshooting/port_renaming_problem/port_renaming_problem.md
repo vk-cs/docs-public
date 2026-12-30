@@ -1,10 +1,17 @@
-# {heading(Port is not renamed after security group unbinding)[id=vnet-port-renaming-problem]}
+# Port is not renamed after security group unbinding {params[number=1;position=prefix;anchor=vnet-port-renaming-problem]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Unbinding a security group from a port should not affect the ability to rename it in the interface.
 
-### {heading(Solution)[id=vnet-port-renaming-problem-resolve]}
+### Solution {params[anchor=vnet-port-renaming-problem-resolve]}
 
 Change the port name via the OpenStack CLI:
 

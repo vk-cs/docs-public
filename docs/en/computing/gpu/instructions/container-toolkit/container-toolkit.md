@@ -1,4 +1,4 @@
-# {heading(Installing NVIDIA Container Toolkit)[id=gpu-instructions-container-toolkit]}
+# Installing NVIDIA Container Toolkit {params[number=1;position=prefix;anchor=gpu-instructions-container-toolkit]}
 
 1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect) to a VM with a GPU, or [create](../../../../computing/iaas/instructions/vm/vm-create) a new one if you haven't done so already.
 1. Install Docker:
@@ -10,9 +10,14 @@
 
 1. Install NVIDIA Container Toolkit:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Install the required dependencies:
 
@@ -40,9 +45,12 @@
       sudo apt install -y nvidia-container-toolkit
       ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Install the required dependencies:
 
@@ -65,9 +73,10 @@
       sudo dnf install -y nvidia-container-toolkit
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Configure Docker to work with NVIDIA Container Toolkit:
 

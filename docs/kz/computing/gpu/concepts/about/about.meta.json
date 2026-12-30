@@ -1,18 +1,8 @@
 {
-  "title": "Қызмет туралы",
-  "shortDescription": "Cloud GPU сервисінің мақсаты, ерекшеліктері мен мүмкіндіктері",
-  "metaDescription": "Cloud GPU сервисінің мақсаты, ерекшеліктері мен мүмкіндіктері",
-  "sectionTitle": "Қызмет туралы",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  },
-  "uuid": "f9fd9e0d-ca5d-4fef-8c81-3529930f2fba"
+    "title": "Қызмет туралы",
+    "shortDescription": "Cloud GPU сервисінің мақсаты, ерекшеліктері мен мүмкіндіктері",
+    "metaDescription": "Cloud GPU сервисінің мақсаты, ерекшеліктері мен мүмкіндіктері",
+    "sectionTitle": "Қызмет туралы",
+    "icon": "",
+    "weight": 1
 }

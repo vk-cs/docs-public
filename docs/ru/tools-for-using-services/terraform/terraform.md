@@ -1,10 +1,10 @@
-# {heading(Terraform)[id=tools-terraform]}
+# Terraform {params[number=1;position=prefix;anchor=tools-terraform]}
 
-{ifdef(public)}
-Использование Terraform-провайдера {var(cloud)} для управления платформой, быстрый старт и примеры манифестов.
+Использование Terraform-провайдера VK Cloud для управления платформой, быстрый старт и примеры манифестов.
 
-{note:info}
-Дополнительная информация о провайдере и поддерживаемых ресурсах размещена в [GitHub-репозитории](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs) {var(cloud)}.
-{/note}
+<info>
 
-{/ifdef}
+
+Дополнительная информация о провайдере и поддерживаемых ресурсах размещена в [GitHub-репозитории](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs) VK Cloud.
+
+</info>

@@ -1,6 +1,13 @@
-# {heading(MLflow Deploy)[id=mlflowdeploy]}
+# MLflow Deploy {params[number=1;position=prefix;anchor=mlflowdeploy]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 MLflow Deploy — MLflow және JupyterHub-пен интеграцияланған, ML-модельдерді Docker-контейнерлерге автоматты түрде орап, оларды REST API арқылы қолжетімді етуге мүмкіндік беретін сервис.
 

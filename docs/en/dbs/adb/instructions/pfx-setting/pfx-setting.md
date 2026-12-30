@@ -1,24 +1,47 @@
-# {heading(Setting up ADB connections)[id=adb-pfx-setting]}
+# Setting up ADB connections {params[number=1;position=prefix;anchor=adb-pfx-setting]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Adding a PXF connection)[id=adb-pfx-add-pxf]}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Adding a PXF connection {params[number=1.1;position=prefix;anchor=adb-pfx-add-pxf]}
 
 A PXF connection allows Arenadata DB to work with external data sources. These can be both third-party DBMSs and data in text and binary formats.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Аналитические БД → Инстансы АБД** section.
 1. Click the name of the desired ADB instance.
 1. On the **PXF подключения** tab, click the **Добавить PXF подключение** button.
 1. In the **Подключение** field, select the desired connection type and set the corresponding parameters:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>S3</tab>
+    <tab>Kafka</tab>
+    <tab>Hive</tab>
+    <tab>Postgres</tab>
+    <tab>Clickhouse</tab>
+    <tab>HDFS</tab>
+    <tab>Oracle</tab>
+    <tab>MS SQL</tab>
+    <tab>MySQL</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(S3)}
+    
         
     - **Название PXF подключения**: enter the PXF connection name.
     - **Бакет S3**: select a VK Object Storage bucket or [create a new bucket](../../../../storage/s3/instructions/buckets/create-bucket).
@@ -34,17 +57,23 @@ A PXF connection allows Arenadata DB to work with external data sources. These c
     - **S3 Access Key ID**: specify the access key identifier.
     - **S3 Secret Key**: specify the secret access key.
 
-    {/tab}
     
-    {tab(Kafka)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     - **Название PXF подключения**: enter the PXF connection name.
     - **Bootstrap Servers**: specify the list of Kafka brokers separated by commas in the `<HOST_NAME>:<PORT>` or `<IP_ADDRESS>:<PORT>` format.
     - **Kafka-Топик**: specify the Kafka topic name.
 
-    {/tab}
     
-    {tab(Hive)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     - **Название PXF подключения**: enter the PXF connection name.
     - **Hostname**: enter the name of the Hive host for which the PXF connection will be added.
@@ -53,9 +82,12 @@ A PXF connection allows Arenadata DB to work with external data sources. These c
     - **Логин**: enter the database administrator login.
     - **Пароль**: enter the database administrator password.
 
-    {/tab}
     
-    {tab(Postgres)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     - **Название PXF подключения**: enter the PXF connection name.
     - **Hostname/IP**: enter the name or IP address of the Postgres host for which the PXF connection will be added.
@@ -65,11 +97,12 @@ A PXF connection allows Arenadata DB to work with external data sources. These c
     - **Пароль**: enter the database administrator password.
     - **TLS-сертификат**: enter the TLS certificate in the PEM format. Using a TLS certificate helps protect data during transmission and improve connection security.
 
-    {/tab}
-
-    {/tab}
     
-    {tab(Clickhouse)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     - **Название PXF подключения**: enter the PXF connection name.
     - **Hostname/IP**: enter the name or IP address of the Clickhouse host for which the PXF connection will be added.
@@ -79,17 +112,23 @@ A PXF connection allows Arenadata DB to work with external data sources. These c
     - **Пароль**: enter the database administrator password.
     - **TLS-сертификат**: enter the TLS certificate in the PEM format. Using a TLS certificate helps protect data during transmission and improve connection security.
 
-    {/tab}
     
-    {tab(HDFS)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     - **Название PXF подключения**: enter the PXF connection name.
     - **Hostname/IP**: enter the name or IP address of the HDFS host for which the PXF connection will be added.
     - **Порт**: specify the port number for the HDFS host. The default value is `8020`.
 
-    {/tab}
-
-    {tab(Oracle)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     - **Название PXF подключения**: enter the PXF connection name.
     - **Hostname/IP**: enter the name or IP address of the Oracle DB host for which the PXF connection will be added.
@@ -99,9 +138,12 @@ A PXF connection allows Arenadata DB to work with external data sources. These c
     - **Пароль**: enter the database administrator password.
     - **TLS-сертификат**: enter the TLS certificate in the PEM format. Using a TLS certificate helps protect data during transmission and improve connection security.
 
-    {/tab}
-
-    {tab(MS SQL)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     - **Название PXF подключения**: enter the PXF connection name.
     - **Hostname/IP**: enter the name or IP address of the MS SQL host for which the PXF connection will be added.
@@ -111,9 +153,12 @@ A PXF connection allows Arenadata DB to work with external data sources. These c
     - **Пароль**: enter the database administrator password.
     - **TLS-сертификат**: enter the TLS certificate in the PEM format. Using a TLS certificate helps protect data during transmission and improve connection security.
 
-    {/tab}
-
-    {tab(MySQL)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     - **Название PXF подключения**: enter the PXF connection name.
     - **Hostname/IP**: enter the name or IP address of the MySQL host for which the PXF connection will be added.
@@ -123,23 +168,27 @@ A PXF connection allows Arenadata DB to work with external data sources. These c
     - **Пароль**: enter the database administrator password.
     - **TLS-сертификат**: enter the TLS certificate in the PEM format. Using a TLS certificate helps protect data during transmission and improve connection security.
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
 1. Click the **Добавить** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Viewing PXF connections {params[number=1.2;position=prefix;anchor=adb-pfx-view-pxf]}
 
-## {heading(Viewing PXF connections)[id=adb-pfx-view-pxf]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Аналитические БД → Инстансы АБД** section.
 1. Click the name of the desired ADB instance, and then select the **PXF подключения** tab.
 
@@ -147,22 +196,24 @@ A PXF connection allows Arenadata DB to work with external data sources. These c
 
 1. Click the connection name to view detailed information about its parameter values.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a PXF connection {params[number=1.3;position=prefix;anchor=adb-pfx-delete-pxf]}
 
-## {heading(Deleting a PXF connection)[id=adb-pfx-delete-pxf]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Аналитические БД → Инстансы АБД** section.
 1. Click the name of the desired ADB instance, and then select the **PXF подключения** tab.
 1. Click ![](../../../../assets/more-icon.svg "inline") for the desired connection and select the **Удалить** option.
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

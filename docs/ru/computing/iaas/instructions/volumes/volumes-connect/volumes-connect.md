@@ -1,12 +1,17 @@
-# {heading(Подключение и отключение диска)[id=iaas-volumes-connect]}
+# Подключение и отключение диска {params[number=1;position=prefix;anchor=iaas-volumes-connect]}
 
-## {heading(Подключение диска к ВМ)[id=iaas-volumes-connect-mount-disk]}
+## Подключение диска к ВМ {params[number=1.1;position=prefix;anchor=iaas-volumes-connect-mount-disk]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Диски**.
 1. Найдите в списке диск, не подключенный к ВМ: значок слева от названия диска — серый, при наведении на него появляется надпись **Не подключен к инстансу**.
 1. Используйте один из способов, чтобы открыть окно выбора виртуальной машины для подключения диска.
@@ -25,11 +30,12 @@
 1. В открывшемся окне укажите виртуальную машину в поле **Выберите инстанс**.
 1. Нажмите кнопку **Подключить диск**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Выведите список дисков и скопируйте идентификатор диска:
 
    ```console
@@ -62,28 +68,29 @@
    openstack volume show <ID_ДИСКА>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Отключение диска от ВМ {params[number=1.2;position=prefix;anchor=iaas-volumes-connect-dismount-disk]}
 
-## {heading(Отключение диска от ВМ)[id=iaas-volumes-connect-dismount-disk]}
+<warn>
 
-{note:warn}
 
-Для отключения root-диска ВМ воспользуйтесь {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=соответствующей инструкцией]}.
 
-{ifndef(public)}
-Если диск подключен к работающей ВМ, перед отключением размонтируйте его в операционной системе ВМ.
-Так все данные из кеша операционной системы будут записаны на диск: при отключении смонтированного диска несохраненные данные могут быть потеряны, а файловая система — повреждена.
-{/ifndef}
+Для отключения root-диска ВМ воспользуйтесь [соответствующей инструкцией](../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace).
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Откройте страницу с нужным списком дисков.
 
    - Все диски: перейдите в раздел **Облачные вычисления** → **Диски**.
@@ -108,11 +115,12 @@
 
 1. В открывшемся окне проверьте название диска и нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Выведите список дисков и скопируйте идентификатор диска:
 
    ```console
@@ -137,6 +145,5 @@
    openstack volume show <ID_ДИСКА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

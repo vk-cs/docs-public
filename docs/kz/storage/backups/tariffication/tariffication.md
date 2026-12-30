@@ -1,16 +1,25 @@
-# {heading(Тарификация)[id=backup-backup-cost]}
+# Тарификация {params[number=1;position=prefix;anchor=backup-backup-cost]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Тарификация туралы)[id=backup-tariffication]}
 
-Cloud Backup-тағы {linkto(/kz/storage/backups/concepts/about#backup-about)[text=резервтік көшірмелеу]} құны дискінің уақытша суретін (snapshot) сақтау және одан кейінгі резервтік көшірмені сақтау құнынан құралады:
+<info>
 
-1. Резервтік көшірме жасау үшін жүйе дискінің уақытша суретін (snapshot) құрады, ол {linkto(/kz/computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=дискілік жадта]} сақталады және минут сайын тарифицирленеді (орташа есеппен бір сағат).
 
-2. Диск суреті негізінде сығылған резервтік көшірме жасалады, ол {linkto(/kz/storage/s3/concepts/about#s3-concepts-about)[text={var(s3)}]} объектілік жадында `BackupBucket` {linkto(/kz/storage/s3/concepts/about#s3-concepts-about-storage-class)[text=сақтау класы]} бар бакеттерде сақталады.
+Жасанды интеллект көмегімен аударылған мақала.
 
-   {cut(Резервтік көшірмелердегі деректер қалай сығылады)}
+</info>
+
+## Тарификация туралы {params[number=1.1;position=prefix;anchor=backup-tariffication]}
+
+Cloud Backup-тағы [резервтік көшірмелеу](/kz/storage/backups/concepts/about#backup-about) құны дискінің уақытша суретін (snapshot) сақтау және одан кейінгі резервтік көшірмені сақтау құнынан құралады:
+
+1. Резервтік көшірме жасау үшін жүйе дискінің уақытша суретін (snapshot) құрады, ол [дискілік жадта](/kz/computing/iaas/concepts/data-storage/disk-types#iaas-disk-types) сақталады және минут сайын тарифицирленеді (орташа есеппен бір сағат).
+
+2. Диск суреті негізінде сығылған резервтік көшірме жасалады, ол [VK Object Storage](/kz/storage/s3/concepts/about#s3-concepts-about) объектілік жадында `BackupBucket` [сақтау класы](/kz/storage/s3/concepts/about#s3-concepts-about-storage-class) бар бакеттерде сақталады.
+
+   <details>
+   <summary>Резервтік көшірмелердегі деректер қалай сығылады</summary>
+
 
    Дискідегі файлдардың түріне байланысты оларға әртүрлі сығу дәрежесі қолданылады:
 
@@ -18,22 +27,29 @@ Cloud Backup-тағы {linkto(/kz/storage/backups/concepts/about#backup-about)[t
       - төмен: бұрыннан сығылған форматтар (суреттер, бейне жазбалар, архивтер).
 
    Деректерді сығудың нақты коэффициенті алдын ала белгісіз, сондықтан олардың қорытынды көлемін резервтік көшірмені жасау аяқталғаннан кейін ғана анықтауға болады.
-   {/cut}
+   
+   </details>
 
-Резервтік көшірмені сақтаудың қорытынды құны деректер көлеміне, жиілікке және таңдалған резервтік көшірмелеу стратегиясына байланысты. Сервисді пайдалану шығындарын азайту үшін {linkto(/kz/storage/backups/concepts/best-practices#backup-cost-manage)[text=резервтік көшірмелеуді баптаудың үздік тәжірибелерін]} пайдаланыңыз.
+Резервтік көшірмені сақтаудың қорытынды құны деректер көлеміне, жиілікке және таңдалған резервтік көшірмелеу стратегиясына байланысты. Сервисді пайдалану шығындарын азайту үшін [резервтік көшірмелеуді баптаудың үздік тәжірибелерін](/kz/storage/backups/concepts/best-practices#backup-cost-manage) пайдаланыңыз.
 
-{include(/kz/_includes/_tariffication.md)[tags=prices]}
 
-{include(/kz/_includes/_tariffication.md)[tags=calculator]}
 
-## {heading(Тарифицирленеді)[id=backup-tariffication-yes]}
+Бағалар [жобаның баптауларында](https://kz.cloud.vk.kz/app/project/prices) [бағалар тізіміне](https://cloud.vk.ru/pricelist) немесе шарттың өзекті шарттарына сәйкес ұсынылған. VK Cloud сервистерін төлеумен байланысты құралдардың қалай жұмыс істейтіні туралы [Биллинг](/kz/intro/billing#billing) бөлімінен оқыңыз.
 
-- Диск суреттері (snapshot) дискілік кеңістіктің әрбір 1 ГБ үшін. Баға барлық {linkto(/kz/computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=диск түрі]} үшін бірдей және **Виртуалды серверлер** бөліміндегі [бағалық тізімде](https://cloud.vk.ru/pricelist) көрсетілген.
-- Сақталатын деректер көлемі әрбір 1 ГБ үшін `BackupBucket` сақтау класы бойынша {var(s3)} {linkto(/kz/storage/s3/tariffication#s3-tariffication)[text=тарифтері]} бойынша.
 
-## {heading(Тарифицирленбейді)[id=backup-tariffication-no]}
 
-- {var(s3)} сұраулары.
+
+
+Таңдалған сервистер конфигурациясының құнын есептеу үшін [калькуляторды](https://cloud.vk.ru/pricing/) пайдаланыңыз.
+
+## Тарифицирленеді {params[number=1.2;position=prefix;anchor=backup-tariffication-yes]}
+
+- Диск суреттері (snapshot) дискілік кеңістіктің әрбір 1 ГБ үшін. Баға барлық [диск түрі](/kz/computing/iaas/concepts/data-storage/disk-types#iaas-disk-types) үшін бірдей және **Виртуалды серверлер** бөліміндегі [бағалық тізімде](https://cloud.vk.ru/pricelist) көрсетілген.
+- Сақталатын деректер көлемі әрбір 1 ГБ үшін `BackupBucket` сақтау класы бойынша VK Object Storage [тарифтері](/kz/storage/s3/tariffication#s3-tariffication) бойынша.
+
+## Тарифицирленбейді {params[number=1.3;position=prefix;anchor=backup-tariffication-no]}
+
+- VK Object Storage сұраулары.
 - Резервтік көшірмелер жасау операциялары.
 - Кіріс және шығыс трафик.
 - Мониторинг.

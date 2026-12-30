@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Joomla!](https://www.joomla.org) — PHP және JavaScript тілдерінде жазылған және деректер қорының қоймасы ретінде MySQL ДҚБЖ пайдаланатын контентті басқару жүйесі (CMS).
 
@@ -30,11 +37,15 @@
 
 1. DNS аймағын [жасаңыз](/kz/networks/dns/instructions/publicdns/dns-zone#dns-dns-zone-add).
 
-   {note:warn}
+   <warn>
+
+   
 
    DNS аймағы сәтті делегацияланғанына және NS жазбалары дұрыс бапталғанына көз жеткізіңіз: аймақ **NS жазбалары дұрыс бапталған** күйінде болуы тиіс.
 
-   {/note}
+   
+
+   </warn>
 
 1. Бөлінген аймақта жазба [жасаңыз](/kz/networks/dns/instructions/publicdns/records#dns-records-zone-add):
 

@@ -1,18 +1,20 @@
-# {heading(Установка Linux-драйвера GPU)[id=gpu-instructions-driver-install-gpu-linux]}
+# Установка Linux-драйвера GPU {params[number=1;position=prefix;anchor=gpu-instructions-driver-install-gpu-linux]}
 
-{note:info}
+<info>
+
+
 
 Установка драйвера GPU на ВМ с ОС Windows выполняется в интерактивном режиме с помощью установочного файла с [сайта производителя](https://www.nvidia.com/en-us/drivers/). 
 
-{/note}
+</info>
 
 1. Проверьте тип конфигурации вашей ВМ:
 
-   1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
-   1. В появившемся списке найдите ВМ, для которой необходимо установить драйвер GPU. Убедитесь, что в столбце **Тип** указан {linkto(../../../concepts/about#gpu-about-flavors-model)[text=шаблон конфигурации выделенного GPU]}.
+   1. В появившемся списке найдите ВМ, для которой необходимо установить драйвер GPU. Убедитесь, что в столбце **Тип** указан [шаблон конфигурации выделенного GPU](../../../concepts/about#gpu-about-flavors-model).
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Подключитесь]} к ВМ с GPU или {linkto(../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создайте]} новую, если этого не было сделано ранее.
+1. [Подключитесь](../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) к ВМ с GPU или [создайте](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) новую, если этого не было сделано ранее.
 1. Проверьте, установлен ли драйвер GPU:
 
    ```console
@@ -22,20 +24,29 @@
    Возможны следующие результаты:
 
    - Ошибка `No such file or directory` означает, что драйвер не установлен.
-   - В выводе команды указывается версия драйвера. Это означает, что драйвер уже установлен и стек NVIDIA успешно инициализирован. Перейдите в раздел {linkto(../../driver-update-linux#gpu-instructions-driver-update-linux)[text=%text]}.
-   - `nvidia-smi` выполняется, но в выводе команды ошибка `... couldn’t communicate with the NVIDIA driver`. Это означает, что драйвер поврежден или используется его некорректная версия (например, для {linkto(../../../concepts/about#gpu-about-vgpu-flavors)[text=vGPU]}). Переустановите драйвер: сначала {linkto(../../driver-uninstall#gpu-instructions-driver-uninstall-gpu-linux)[text=удалите]} драйвер GPU, затем повторно установите его, выполнив шаги этой инструкции заново.
+   - В выводе команды указывается версия драйвера. Это означает, что драйвер уже установлен и стек NVIDIA успешно инициализирован. Перейдите в раздел [Обновление Linux-драйвера GPU](../../driver-update-linux#gpu-instructions-driver-update-linux).
+   - `nvidia-smi` выполняется, но в выводе команды ошибка `... couldn’t communicate with the NVIDIA driver`. Это означает, что драйвер поврежден или используется его некорректная версия (например, для [vGPU](../../../concepts/about#gpu-about-vgpu-flavors)). Переустановите драйвер: сначала [удалите](../../driver-uninstall#gpu-instructions-driver-uninstall-gpu-linux) драйвер GPU, затем повторно установите его, выполнив шаги этой инструкции заново.
    
 1. Установите драйвер:
 
-   {note:info}
+   <info>
+
+   
 
    Драйвер устанавливается из [репозитория NVIDIA CUDA](https://developer.download.nvidia.com/compute/cuda/repos/).
 
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Определите версию дистрибутива:
 
@@ -79,9 +90,12 @@
 
       Здесь `<ВЕРСИЯ_ВЕТКИ>` — номер мажорной версии драйвера, из которой необходимо установить драйвер. Например, `550`.
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Определите версию Red Hat Enterprise Linux вашего дистрибутива:
 
@@ -126,9 +140,10 @@
 
       Здесь `<ПАКЕТ_ДРАЙВЕРА>` — название пакета из списка, полученного в предыдущем пункте. Например, `cuda-drivers-3:570.211.01-1.el9.x86_64`.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    1. Проверьте, что драйвер установлен:
 

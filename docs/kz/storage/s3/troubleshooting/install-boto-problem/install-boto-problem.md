@@ -1,11 +1,18 @@
-# {heading(SDK көмегімен файлды жүктеу жұмыс істемейді)[id=s3-install-boto-problem]}
+# SDK көмегімен файлды жүктеу жұмыс істемейді {params[number=1;position=prefix;anchor=s3-install-boto-problem]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 SDK для Python көмегімен файлды жүктеу жұмыс істемейді.
 
 Мәселе boto3 кітапханасының өзекті нұсқасымен үйлесімсіздіктен туындауы мүмкін.
 
-### {heading(Шешім)[id=s3-install-boto-problem-resolve]}
+### Шешім {params[anchor=s3-install-boto-problem-resolve]}
 
 boto3 кітапханасының ескі нұсқасын орнатыңыз, мысалы 1.35.77.

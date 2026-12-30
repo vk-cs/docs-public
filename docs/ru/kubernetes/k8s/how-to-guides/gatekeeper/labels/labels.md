@@ -1,21 +1,24 @@
-# {heading(Настройка обязательных меток)[id=k8s-labels]}
+# Настройка обязательных меток {params[number=1;position=prefix;anchor=k8s-labels]}
 
-С помощью {linkto(../../../reference/gatekeeper#k8s-gatekeeper)[text=Gatekeeper]} можно задать ограничение, которое будет требовать наличие определенной метки у создаваемых ресурсов Kubernetes. Например, это ограничение может быть полезно, если политики компании требуют указывать имя создателя любых ресурсов Kubernetes, чтобы облегчить аудит и разбор потенциальных инцидентов.
+С помощью [Gatekeeper](../../../reference/gatekeeper#k8s-gatekeeper) можно задать ограничение, которое будет требовать наличие определенной метки у создаваемых ресурсов Kubernetes. Например, это ограничение может быть полезно, если политики компании требуют указывать имя создателя любых ресурсов Kubernetes, чтобы облегчить аудит и разбор потенциальных инцидентов.
 
 Для демонстрации работы Gatekeeper будут созданы:
 
 * Шаблон ограничений и соответствующее ему ограничение. Оно будет требовать наличия метки (label) `creator-name` в ресурсах Kubernetes, которые создаются в любых пространствах имен (кроме системных)
 * Несколько ресурсов Kubernetes для проверки работы ограничения.
 
-## {heading(Подготовительные шаги)[id=k8s-labels-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=k8s-labels-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=magnum]}
+
+
+1. [Создайте](/ru/kubernetes/k8s/instructions/create-cluster/create-webui#k8s-create-webui) кластер Kubernetes актуальной версии, если это еще не сделано.
+
 
    Параметры кластера выберите на свое усмотрение.
 
-1. {linkto(../../../connect/kubectl#k8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
+1. [Убедитесь](../../../connect/kubectl#k8s-kubectl), что вы можете подключиться к кластеру с помощью `kubectl`.
 
-## {heading(Создайте ограничение, проверяющее метки)[id=k8s-labels-create-constraint]}
+## Создайте ограничение, проверяющее метки {params[number=1.2;position=prefix;anchor=k8s-labels-create-constraint]}
 
 1. Создайте шаблон ограничения:
 
@@ -33,7 +36,9 @@
 
    1. Создайте манифест ограничения на основе шаблона, созданного ранее:
 
-      {cut(constraint.yaml)}
+      <details>
+      <summary>constraint.yaml</summary>
+
 
       ```yaml
       apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -52,7 +57,8 @@
               allowedRegex: "(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?"
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Создайте ограничение на основе манифеста ограничения:
 
@@ -79,13 +85,20 @@
 
 1. Проверьте работу ограничения, попробовав создать несколько пространств имен (namespaces):
 
-   {tabs}
-
-   {tab(Пространство, удовлетворяющее ограничению)}
+   <tabs>
+   <tablist>
+   <tab>Пространство, удовлетворяющее ограничению</tab>
+   <tab>Пространство, не удовлетворяющее ограничению</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Создайте манифест пространства имен:
 
-      {cut(example-allowed.yaml)}
+      <details>
+      <summary>example-allowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -96,7 +109,8 @@
           creator-name: john.doe
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Попытайтесь создать пространство имен на основе манифеста:
 
@@ -119,13 +133,18 @@
       allowed-namespace   Active   ...
       ```
 
-   {/tab}
-
-   {tab(Пространство, не удовлетворяющее ограничению)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Создайте манифест пространства имен:
 
-      {cut(example-disallowed.yaml)}
+      <details>
+      <summary>example-disallowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -136,7 +155,8 @@
           my-label: sample
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Попытайтесь создать пространство имен на основе манифеста:
 
@@ -162,19 +182,25 @@
       Error from server (NotFound): namespaces "disallowed-namespace" not found
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Удалите неиспользуемые ресурсы)[id=k8s-labels-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.3;position=prefix;anchor=k8s-labels-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы ограничения, вам больше не нужны, удалите их:
 
 1. Удалите созданное пространство имен `allowed-namespace` и связанные с ним ресурсы, а также шаблон ограничения и само ограничение:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete ns allowed-namespace
@@ -183,9 +209,12 @@
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete ns allowed-namespace; `
@@ -193,10 +222,10 @@
    kubectl delete constrainttemplate.templates.gatekeeper.sh/k8srequiredlabels
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{ifdef(public)}
-{include(/ru/_includes/_delete-test-cluster-short.md)}
-{/ifdef}
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

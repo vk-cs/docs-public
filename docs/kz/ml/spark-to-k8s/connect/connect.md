@@ -1,5 +1,12 @@
-# {heading(Spark кластеріне қосылу)[id=mlspark-connect]}
+# Spark кластеріне қосылу {params[number=1;position=prefix;anchor=mlspark-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Spark кластеріне қалай қосылуға болады.

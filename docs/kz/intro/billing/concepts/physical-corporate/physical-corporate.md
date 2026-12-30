@@ -1,185 +1,241 @@
-# {heading(Жеке және заңды тұлғалардың биллингі)[id=billing-physical-corporate]}
+# Жеке және заңды тұлғалардың биллингі {params[number=1;position=prefix;anchor=billing-physical-corporate]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Бұл мақалада {var(cloud)} жүйесінде жеке және заңды тұлғаларға (соның ішінде жеке кәсіпкерлерге) қолжетімді жұмыс схемалары мен мүмкіндіктер сипатталған.
 
-Әдепкі бойынша жаңа жобаларда жеке тұлғаларға арналған жұмыс схемасы қолданылады. Бұл схема {var(cloud)} тарапынан бухгалтерлік {linkto(../report#billing-report-legal-entities)[text=есептік құжаттарды]} алуды көздемейді.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Бұл мақалада VK Cloud жүйесінде жеке және заңды тұлғаларға (соның ішінде жеке кәсіпкерлерге) қолжетімді жұмыс схемалары мен мүмкіндіктер сипатталған.
+
+Әдепкі бойынша жаңа жобаларда жеке тұлғаларға арналған жұмыс схемасы қолданылады. Бұл схема VK Cloud тарапынан бухгалтерлік [есептік құжаттарды](../report#billing-report-legal-entities) алуды көздемейді.
 
 Заңды тұлғаларға (ЮЛ) және жеке кәсіпкерлерге (ИП) ыңғайлы болу үшін есептік құжаттарды алуға, құжат айналымын оңтайландыруға және қызметтерді ыңғайлырақ төлеуге мүмкіндік беретін мүмкіндіктер іске асырылған. Бұл опцияларды жобада қосымша қосып, баптау керек.
 
-Ұйымдар мен ИП {var(cloud)} жүйесімен жеке немесе заңды тұлға ретінде, өз таңдауы бойынша жұмыс істей алады.
+Ұйымдар мен ИП VK Cloud жүйесімен жеке немесе заңды тұлға ретінде, өз таңдауы бойынша жұмыс істей алады.
 
-{note:info}
-Егер сіз {var(cloud)} жүйесімен заңды тұлға немесе ИП ретінде жұмыс істеуді жоспарласаңыз, жеке кабинетте ЮЛ-ді {linkto(#billing-physical-corporate-legal-entities-registration-complete)[text=қосымша тіркеуден]} өткізіңіз.
-{/note}
+<info>
 
-## {heading(Төлем схемасы)[id=billing-physical-corporate-payment-scheme]}
 
-### {heading(Алдын ала төлем)[id=billing-physical-corporate-prepay]}
+Егер сіз VK Cloud жүйесімен заңды тұлға немесе ИП ретінде жұмыс істеуді жоспарласаңыз, жеке кабинетте ЮЛ-ді [қосымша тіркеуден](#billing-physical-corporate-legal-entities-registration-complete) өткізіңіз.
 
-Пайдаланушы жоба балансын алдын ала белгілі бір сомаға {linkto(../../instructions/payment#billing-payment-balance-charge)[text=толтырады]}. Енгізілген қаражат жобаның дербес шотына түседі, кейіннен сол жерден қызметтерді төлеуге жұмсалады. Егер жоба минусқа кетсе, дербес шот балансы оң мәнге айналғанға дейін ол автоматты түрде {linkto(../../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze)[text=мұздатылады]}.
+</info>
 
-{tabs}
+## Төлем схемасы {params[number=1.1;position=prefix;anchor=billing-physical-corporate-payment-scheme]}
 
-{tab(Жеке тұлғалар)}
+### Алдын ала төлем {params[number=1.1.1;position=prefix;anchor=billing-physical-corporate-prepay]}
 
-Жеке тұлғалар {var(cloud)} жүйесімен тек алдын ала төлем бойынша жұмыс істейді.
+Пайдаланушы жоба балансын алдын ала белгілі бір сомаға [толтырады](../../instructions/payment#billing-payment-balance-charge). Енгізілген қаражат жобаның дербес шотына түседі, кейіннен сол жерден қызметтерді төлеуге жұмсалады. Егер жоба минусқа кетсе, дербес шот балансы оң мәнге айналғанға дейін ол автоматты түрде [мұздатылады](../../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze).
 
-{/tab}
+<tabs>
+<tablist>
+<tab>Жеке тұлғалар</tab>
+<tab>Заңды тұлғалар және ИП</tab>
+</tablist>
+<tabpanel>
 
-{tab(Заңды тұлғалар және ИП)}
+
+
+Жеке тұлғалар VK Cloud жүйесімен тек алдын ала төлем бойынша жұмыс істейді.
+
+</tabpanel>
+<tabpanel>
+
+
 
 Заңды тұлғалар мен ИП әдепкі бойынша алдын ала төлем бойынша жұмыс істейді, бірақ олар үшін кейінгі төлем бойынша жұмыс та қолжетімді.
 
-Алдын ала төлем бойынша жұмыс істегенде заңды тұлғаға {linkto(../report#billing-report-legal-entities)[text=есептік құжаттардан]} тек әмбебап беру құжаты (УПД) ұсынылады. Қалған құжаттар опционалды.
+Алдын ала төлем бойынша жұмыс істегенде заңды тұлғаға [есептік құжаттардан](../report#billing-report-legal-entities) тек әмбебап беру құжаты (УПД) ұсынылады. Қалған құжаттар опционалды.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Кейінгі төлем {params[number=1.1.2;position=prefix;anchor=billing-physical-corporate-postpay]}
 
-### {heading(Кейінгі төлем)[id=billing-physical-corporate-postpay]}
+Пайдаланушыға айына бір рет қызметтерді пайдаланғаны үшін шот қойылады. Мұндай схема кезінде жоба дербес шотының балансы әрқашан теріс болады, бірақ жоба [мұздатылмайды](../../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze).
 
-Пайдаланушыға айына бір рет қызметтерді пайдаланғаны үшін шот қойылады. Мұндай схема кезінде жоба дербес шотының балансы әрқашан теріс болады, бірақ жоба {linkto(../../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze)[text=мұздатылмайды]}.
+<tabs>
+<tablist>
+<tab>Жеке тұлғалар</tab>
+<tab>Заңды тұлғалар және ИП</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке тұлғалар)}
 
 Жеке тұлғалар үшін кейінгі төлем бойынша жұмыс істеу қолжетімсіз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Заңды тұлғалар және ИП)}
 
-Кейінгі төлем бойынша жұмыс істеу {var(cloud)} жүйесімен осы схема бекітілген {linkto(#billing-physical-corporate-agreement-type)[text=жеке шарт]} жасалған жағдайда қолжетімді. Әдепкі бойынша заңды тұлғалар мен ИП алдын ала төлем бойынша жұмыс істейді.
 
-Кейінгі төлем бойынша жұмыс істегенде заңды тұлға мен ИП үшін {linkto(../report#billing-report-legal-entities)[text=есептік құжаттар]} ретінде әмбебап беру құжаты (УПД) мен төлем шоты ұсынылады. Қалған құжаттар опционалды.
+Кейінгі төлем бойынша жұмыс істеу VK Cloud жүйесімен осы схема бекітілген [жеке шарт](#billing-physical-corporate-agreement-type) жасалған жағдайда қолжетімді. Әдепкі бойынша заңды тұлғалар мен ИП алдын ала төлем бойынша жұмыс істейді.
 
-{/tab}
+Кейінгі төлем бойынша жұмыс істегенде заңды тұлға мен ИП үшін [есептік құжаттар](../report#billing-report-legal-entities) ретінде әмбебап беру құжаты (УПД) мен төлем шоты ұсынылады. Қалған құжаттар опционалды.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Шарт түрі)[id=billing-physical-corporate-agreement-type]}
+## Шарт түрі {params[number=1.2;position=prefix;anchor=billing-physical-corporate-agreement-type]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке тұлғалар</tab>
+<tab>Заңды тұлғалар және ИП</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке тұлғалар)}
 
-Жеке тұлғалар {var(cloud)} жүйесімен тиісті қызметтердің [жария оферта шарттары](/kz/start/legal) бойынша жұмыс істейді. {var(cloud)} тарапынан жария оферта шарттары мынадай түрде жасалады:
 
-- {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=Мәскеу өңіріндегі]} жобалар үшін — РФ-да тіркелген ООО «ВК» атынан;
+Жеке тұлғалар VK Cloud жүйесімен тиісті қызметтердің [жария оферта шарттары](/kz/start/legal) бойынша жұмыс істейді. VK Cloud тарапынан жария оферта шарттары мынадай түрде жасалады:
+
+- [Мәскеу өңіріндегі](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) жобалар үшін — РФ-да тіркелген ООО «ВК» атынан;
 - Қазақстан өңіріндегі жобалар үшін — Қазақстанда тіркелген ТОО «QazCloud» атынан.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Заңды тұлғалар және ИП)}
 
-ЮЛ және ИП {var(cloud)} жүйесімен тиісті қызметтердің [жария офертасы](/kz/start/legal) шарттары негізінде немесе жеке шарт бойынша жұмыс істейді.
 
-Шарттарға қатысты барлық сұрақтар бойынша {var(cloud)} құжат айналымы бөліміне [docs_vktech@vk.company](mailto:docs_vktech@vk.company) поштасына жазыңыз.
+ЮЛ және ИП VK Cloud жүйесімен тиісті қызметтердің [жария офертасы](/kz/start/legal) шарттары негізінде немесе жеке шарт бойынша жұмыс істейді.
 
-### {heading(Жария оферта шарттары)[id=billing-physical-corporate-offer]}
+Шарттарға қатысты барлық сұрақтар бойынша VK Cloud құжат айналымы бөліміне [docs_vktech@vk.company](mailto:docs_vktech@vk.company) поштасына жазыңыз.
 
-Әдепкі бойынша барлық пайдаланушылар жария оферта шарттары бойынша жұмыс істейді. {var(cloud)} тарапынан жария оферта шарттары мынадай түрде жасалады:
+### Жария оферта шарттары {params[number=1.2.1;position=prefix;anchor=billing-physical-corporate-offer]}
+
+Әдепкі бойынша барлық пайдаланушылар жария оферта шарттары бойынша жұмыс істейді. VK Cloud тарапынан жария оферта шарттары мынадай түрде жасалады:
 
 - Мәскеу өңіріндегі жобалар үшін — РФ-да тіркелген ООО «ВК» атынан;
 - Қазақстан өңіріндегі жобалар үшін — Қазақстанда тіркелген ТОО «QazCloud» атынан.
 
-### {heading(Жеке шарт)[id=billing-physical-corporate-individual]}
+### Жеке шарт {params[number=1.2.2;position=prefix;anchor=billing-physical-corporate-individual]}
 
-Егер сіздің ЮЛ немесе ИП жоба өңіріне сәйкес елдің резиденті болмаса немесе сізге шарттың неғұрлым икемді талаптары қажет болса — мысалы, {linkto(#billing-physical-corporate-payment-scheme)[text=кейінгі төлем]} есеп айырысу схемасы, — {var(cloud)} жүйесімен {linkto(../../../../intro/billing/instructions/corporate#billing-corporate-setup)[text=жеке шарт жасаңыз]}.
+Егер сіздің ЮЛ немесе ИП жоба өңіріне сәйкес елдің резиденті болмаса немесе сізге шарттың неғұрлым икемді талаптары қажет болса — мысалы, [кейінгі төлем](#billing-physical-corporate-payment-scheme) есеп айырысу схемасы, — VK Cloud жүйесімен [жеке шарт жасаңыз](../../../../intro/billing/instructions/corporate#billing-corporate-setup).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Ұсынылатын төлем тәсілдері {params[number=1.3;position=prefix;anchor=billing-physical-corporate-payment-methods]}
 
-## {heading(Ұсынылатын төлем тәсілдері)[id=billing-physical-corporate-payment-methods]}
+Жеке және заңды тұлғаларға, соның ішінде ИП-ға да, тиісті өңірдегі барлық [төлем тәсілдері](../../concepts/payment-methods#billing-payment-methods) қолжетімді, бірақ олардың кейбірі жеке тұлғаларға, ал басқалары заңды тұлғаларға ыңғайлырақ.
 
-Жеке және заңды тұлғаларға, соның ішінде ИП-ға да, тиісті өңірдегі барлық {linkto(../../concepts/payment-methods#billing-payment-methods)[text=төлем тәсілдері]} қолжетімді, бірақ олардың кейбірі жеке тұлғаларға, ал басқалары заңды тұлғаларға ыңғайлырақ.
+<tabs>
+<tablist>
+<tab>Жеке тұлғалар</tab>
+<tab>Заңды тұлғалар және ИП</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке тұлғалар)}
 
 Жобаға байланыстырылған банктік карта — ең ыңғайлы төлем тәсілі. Бұл тәсілдің артықшылықтары:
 
-- балансты {linkto(../../instructions/add-card#billing-add-card-refill)[text=автоматты толтыруды]} баптауға болады;
+- балансты [автоматты толтыруды](../../instructions/add-card#billing-add-card-refill) баптауға болады;
 - қолмен толтырғанда карта деректемелерін әр жолы қайта енгізудің қажеті жоқ.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Заңды тұлғалар және ИП)}
 
-Қызметтерді банктік аударым арқылы төлеу ұсынылады, өйткені тек осындай төлемдер ғана {linkto(../report#billing-report-edm)[text=есептік құжаттарда]} көрсетілуі мүмкін.
 
-{note:info}
-Заңды тұлғалар мен ИП да жоба балансын банктік картадан толтыра алады — мысалы, жобаның мұздатылуын болдырмау үшін қаражатты шұғыл есепке жатқызу қажет болса. Банктік карталармен жасалған төлемдер бойынша есептен шығарулар {linkto(../report#billing-report-documents-composition)[text=заңды тұлғаларға арналған жабушы құжаттарға]} кірмейді: УПД, өзара есеп айырысуларды салыстыру актісі.
-{/note}
+Қызметтерді банктік аударым арқылы төлеу ұсынылады, өйткені тек осындай төлемдер ғана [есептік құжаттарда](../report#billing-report-edm) көрсетілуі мүмкін.
 
-{/tab}
+<info>
 
-{/tabs}
 
-## {heading(Заңды тұлғаларды қосымша тіркеу)[id=billing-physical-corporate-legal-entities-registration-complete]}
+Заңды тұлғалар мен ИП да жоба балансын банктік картадан толтыра алады — мысалы, жобаның мұздатылуын болдырмау үшін қаражатты шұғыл есепке жатқызу қажет болса. Банктік карталармен жасалған төлемдер бойынша есептен шығарулар [заңды тұлғаларға арналған жабушы құжаттарға](../report#billing-report-documents-composition) кірмейді: УПД, өзара есеп айырысуларды салыстыру актісі.
 
-{linkto(../../instructions/corporate#billing-corporate)[text=заңды тұлғаларға арналған жабушы құжаттар]} деп жеке кабинеттегі жоба баптауларында заңды тұлғаның немесе ИП-ның деректемелерін сақтауды айтады. Деректемелерді қолмен көрсету қажет емес, олар СТН енгізілгеннен кейін автоматты түрде толтырылады.
+</info>
 
-Қосымша тіркеуден кейін {linkto(#billing-physical-corporate-payment-scheme)[text=алдын ала төлем]} бойынша жұмыс істейтін ұйымдар жеке кабинеттен толық деректемелері бар {linkto(../../instructions/bill-generation#billing-bill-generation)[text=төлем шоттарын]} жүктей алады. Кейінгі төлем бойынша жұмыс істейтін ұйымдар төлем шоттарын {var(cloud)} тарапынан алады және оларды ЖК-де өздігінен қалыптастыра алмайды.
+</tabpanel>
+</tabs>
 
-## {heading(ЭДО)[id=billing-physical-corporate-edm]}
+## Заңды тұлғаларды қосымша тіркеу {params[number=1.4;position=prefix;anchor=billing-physical-corporate-legal-entities-registration-complete]}
 
-{tabs}
+[заңды тұлғаларға арналған жабушы құжаттар](../../instructions/corporate#billing-corporate) деп жеке кабинеттегі жоба баптауларында заңды тұлғаның немесе ИП-ның деректемелерін сақтауды айтады. Деректемелерді қолмен көрсету қажет емес, олар СТН енгізілгеннен кейін автоматты түрде толтырылады.
 
-{tab(Жеке тұлғалар)}
+Қосымша тіркеуден кейін [алдын ала төлем](#billing-physical-corporate-payment-scheme) бойынша жұмыс істейтін ұйымдар жеке кабинеттен толық деректемелері бар [төлем шоттарын](../../instructions/bill-generation#billing-bill-generation) жүктей алады. Кейінгі төлем бойынша жұмыс істейтін ұйымдар төлем шоттарын VK Cloud тарапынан алады және оларды ЖК-де өздігінен қалыптастыра алмайды.
 
-Жеке тұлғалар үшін {var(cloud)} жүйесімен электрондық құжат айналымы (ЭДО) жүйелері арқылы жұмыс істеу қолжетімсіз.
+## ЭДО {params[number=1.5;position=prefix;anchor=billing-physical-corporate-edm]}
 
-{/tab}
+<tabs>
+<tablist>
+<tab>Жеке тұлғалар</tab>
+<tab>Заңды тұлғалар және ИП</tab>
+</tablist>
+<tabpanel>
 
-{tab(Заңды тұлғалар және ИП)}
 
-{var(cloud)} жүйесімен {linkto(../report#billing-report-edm)[text=электрондық құжат айналымы (ЭДО)]} жүйесі арқылы жұмыс істейтін ұйымдар мен ИП {var(cloud)} тарапынан {linkto(../report#billing-report-legal-entities)[text=есептік құжаттарды]} электрондық түрде алады.
 
-ЭДО бойынша жұмыс істемейтін ұйымдар мен ИП {linkto(../report#billing-report-originals-delivering)[text=есептік құжаттардың түпнұсқаларын]} өздерінің пошталық мекенжайына алады.
+Жеке тұлғалар үшін VK Cloud жүйесімен электрондық құжат айналымы (ЭДО) жүйелері арқылы жұмыс істеу қолжетімсіз.
+
+</tabpanel>
+<tabpanel>
+
+
+
+VK Cloud жүйесімен [электрондық құжат айналымы (ЭДО)](../report#billing-report-edm) жүйесі арқылы жұмыс істейтін ұйымдар мен ИП VK Cloud тарапынан [есептік құжаттарды](../report#billing-report-legal-entities) электрондық түрде алады.
+
+ЭДО бойынша жұмыс істемейтін ұйымдар мен ИП [есептік құжаттардың түпнұсқаларын](../report#billing-report-originals-delivering) өздерінің пошталық мекенжайына алады.
 
 Әдепкі бойынша ЭДО қосылмаған.
 
-{note:info}
-ЭДО бойынша жұмыс тек РФ резиденті ұйымдарға және {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=Мәскеу өңірінде]} жұмыс істейтін ИП-ға ғана қолжетімді.
-{/note}
+<info>
 
-{/tab}
 
-{/tabs}
+ЭДО бойынша жұмыс тек РФ резиденті ұйымдарға және [Мәскеу өңірінде](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) жұмыс істейтін ИП-ға ғана қолжетімді.
 
-## {heading(Жеке және заңды тұлғалар үшін айырмашылықтар: қорытынды)[id=billing-physical-corporate-differences]}
+</info>
 
-[cols="1,2,2", options="header"]
-|===
-| 
-|Жеке тұлғалар 
-|Заңды тұлғалар және ИП
+</tabpanel>
+</tabs>
 
-|Төлем схемасы 
-|Алдын ала төлем 
-|Алдын ала төлем немесе кейінгі төлем
+## Жеке және заңды тұлғалар үшін айырмашылықтар: қорытынды {params[number=1.6;position=prefix;anchor=billing-physical-corporate-differences]}
 
-|Шарт түрі 
-|Жария оферта шарттары 
-|Жария оферта шарттары немесе жеке шарт
-
-|Ұсынылатын<br>төлем тәсілі 
-|Жобаға байланыстырылған карта 
-|Банктік аударым
-
-|Қосымша тіркеу 
-|![](../../../../assets/no.svg "inline") 
-|Опционалды
-
-|ЭДО-ға қосылу 
-|![](../../../../assets/no.svg "inline") 
-|Опционалды
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Жеке тұлғалар</th>
+<th class="tableblock halign-left valign-top">Заңды тұлғалар және ИП</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Төлем схемасы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Алдын ала төлем</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Алдын ала төлем немесе кейінгі төлем</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шарт түрі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жария оферта шарттары</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жария оферта шарттары немесе жеке шарт</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ұсынылатын<br>төлем тәсілі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жобаға байланыстырылған карта</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Банктік аударым</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қосымша тіркеу</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Опционалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ЭДО-ға қосылу</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Опционалды</p></td>
+</tr>
+</tbody>
+</table>
 
 ![](../../../../assets/no.svg "inline") белгішесі опцияның қолжетімсіз немесе қатысы жоқ екенін білдіреді.

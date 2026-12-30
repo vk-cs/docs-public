@@ -1,8 +1,15 @@
-# {heading(SDK)[id=s3-connect-sdk]}
+# SDK {params[number=1;position=prefix;anchor=s3-connect-sdk]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} қызметіне SDK көмегімен қосылу үшін:
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage қызметіне SDK көмегімен қосылу үшін:
 
 1. Қажетті құралдарды немесе SDK орнатыңыз:
 
@@ -16,44 +23,44 @@
    - [Go-ға арналған SDK](https://docs.aws.amazon.com/sdk-for-go).
    - [iOS және Android үшін Mobile SDK](https://docs.amplify.aws).
 
-1. Бұрын жасалмаса, {linkto(../../instructions/access-management/access-keys#s3-instructions-access-keys-new-account-access-key)[text=аккаунт]} және {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]} жасаңыз. Қосылу деректерін сақтаңыз:
+1. Бұрын жасалмаса, [аккаунт](../../instructions/access-management/access-keys#s3-instructions-access-keys-new-account-access-key) және [бакет](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) жасаңыз. Қосылу деректерін сақтаңыз:
 
-   {ifdef(public)}
 
-   {tabs}
-
-   {tab(Мәскеу өңірі)}
+   <tabs>
+   <tablist>
+   <tab>Мәскеу өңірі</tab>
+   <tab>Қазақстан өңірі</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    - Endpoint URL: `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru`.
    - Access Key ID: аккаунт жасау кезінде алынған қатынау кілтінің идентификаторы.
    - Secret Key: аккаунт жасау кезінде алынған құпия кілт.
    - Default region name: `ru-msk`.
 
-   {/tab}
-
-   {tab(Қазақстан өңірі)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    - Endpoint URL: `https://hb.kz-ast.vkcloud-storage.ru`.
    - Access Key ID: аккаунт жасау кезінде алынған қатынау кілтінің идентификаторы.
    - Secret Key: аккаунт жасау кезінде алынған құпия кілт.
    - Default region name: `kz-ast`.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   
 
-   {/ifdef}
 
-   {ifdef(s3,s3-pdf)}
-
-   - Endpoint URL: қызметті орнату кезінде көрсетілген домендік атауы бар сілтеме.
-   - Access Key ID: аккаунт жасау кезінде алынған қатынау кілтінің идентификаторы.
-   - Secret Key: аккаунт жасау кезінде алынған құпия кілт.
-   - Default region name: {var(s3)} қызметі орналасқан өңір, қызметті орнату кезінде көрсетілген. Әдепкі бойынша `ru-msk` мәні қолданылады.
-
-   {/ifdef}
-
-1. {var(s3)} қызметіне қосылу параметрлерін келесі тәсілдердің бірімен конфигурациялаңыз:
+1. VK Object Storage қызметіне қосылу параметрлерін келесі тәсілдердің бірімен конфигурациялаңыз:
 
    - Деректерді `~/.aws/credentials` конфигурациялық файлына қосыңыз.
 
@@ -61,9 +68,14 @@
 
    - Деректерді орта айнымалыларында көрсетіңіз:
 
-     {tabs}
-
-     {tab(Linux (bash) / MacOS (zsh))}
+     <tabs>
+     <tablist>
+     <tab>Linux (bash) / MacOS (zsh)</tab>
+     <tab>Windows (PowerShell)</tab>
+     </tablist>
+     <tabpanel>
+     
+     
 
      ```console
      export AWS_ACCESS_KEY_ID=<КІЛТ_ИДЕНТИФИКАТОРЫ>
@@ -71,9 +83,12 @@
      export AWS_DEFAULT_REGION=<ӨҢІР>
      ```
 
-     {/tab}
-
-     {tab(Windows (PowerShell))}
+     
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
 
      ```console
      $Env:AWS_ACCESS_KEY_ID="<КІЛТ_ИДЕНТИФИКАТОРЫ>"
@@ -81,21 +96,28 @@
      $Env:AWS_DEFAULT_REGION="<ӨҢІР>"
      ```
 
-     {/tab}
+     
+     
+     </tabpanel>
+     </tabs>
 
-     {/tabs}
+     <warn>
 
-     {note:warn}
+     
      Кейбір құралдар мен SDK `AWS_DEFAULT_REGION` айнымалысын оқымай, өңірді басқа тәсілмен көрсетуді талап етуі мүмкін — қажетті құралдың құжаттамасын тексеріңіз.
-     {/note}
+     
+
+     </warn>
 
    - Деректерді тікелей бастапқы кодқа қосыңыз.
 
-1. Орнатылған SDK арқылы {var(s3)} қызметіне қосылыңыз.
+1. Орнатылған SDK арқылы VK Object Storage қызметіне қосылыңыз.
 
-   Төмендегі мысалдарда сәтті қосылған кезде{ifdef(public)} Мәскеу өңірі үшін{/ifdef} қойманың бакеттер тізімі шығарылады.
+   Төмендегі мысалдарда сәтті қосылған кезде Мәскеу өңірі үшін қойманың бакеттер тізімі шығарылады.
 
-   {cut(Python мысалы)}
+   <details>
+   <summary>Python мысалы</summary>
+
 
    Объектілік қоймаға қосылу параметрлерінің барлығы бастапқы кодта көрсетілген.
 
@@ -116,9 +138,12 @@
        print(key['Name'])
    ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(Go мысалы)}
+   <details>
+   <summary>Go мысалы</summary>
+
 
    Аккаунт кілтінің идентификаторы мен құпия кілт сәйкесінше `AWS_ACCESS_KEY_ID` және `AWS_SECRET_ACCESS_KEY` орта айнымалыларына қосылған. Объектілік қоймаға қатынау үшін қалған деректер бастапқы кодта көрсетілген.
 
@@ -152,4 +177,5 @@
    }
    ```
 
-   {/cut}
+   
+   </details>

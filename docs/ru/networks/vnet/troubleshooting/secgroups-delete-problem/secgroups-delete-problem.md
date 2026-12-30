@@ -1,4 +1,4 @@
-# {heading(Не получается удалить группу безопасности)[id=vnet-secgroups-delete-problem]}
+# Не получается удалить группу безопасности {params[number=1;position=prefix;anchor=vnet-secgroups-delete-problem]}
 
 При удалении группы безопасности возникает ошибка:
 
@@ -11,16 +11,16 @@ Security Group f4ad1825-XXXX-XXXX-XXXX in use.
 
 Проблема возникает, если группа безопасности используется и привязана к портам.
 
-### {heading(Решение)[id=vnet-secgroups-delete-problem-resolve]}
+### Решение {params[anchor=vnet-secgroups-delete-problem-resolve]}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что дополнительный пакет `neutron` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что дополнительный пакет `neutron` [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Получите список идентификаторов портов, связанных с группой безопасности:
 
    ```console
    neutron port-list -c id -c name -c security_groups | grep <ID_ГРУППЫ_БЕЗОПАСНОСТИ> | awk '{print $2}'
    ```
-   Здесь `<ID_ГРУППЫ_БЕЗОПАСНОСТИ>` — {linkto(../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view)[text=идентификатор группы безопасности]}, которую не получилось удалить.
+   Здесь `<ID_ГРУППЫ_БЕЗОПАСНОСТИ>` — [идентификатор группы безопасности](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view), которую не получилось удалить.
 
 1. Отвяжите группу безопасности от каждого порта:
 
@@ -38,4 +38,4 @@ Security Group f4ad1825-XXXX-XXXX-XXXX in use.
    openstack security group delete <ID_ГРУППЫ_БЕЗОПАСНОСТИ>
    ```
 
-1. Если проблема сохраняется, обратитесь {ifdef(public)}в [техническую поддержку](/ru/contacts){/ifdef}{ifdef(private,private-pg)}к администратору {var(cloud)}{/ifdef}. 
+1. Если проблема сохраняется, обратитесь в [техническую поддержку](/ru/contacts). 

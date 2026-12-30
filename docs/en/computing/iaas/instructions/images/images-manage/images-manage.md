@@ -1,12 +1,17 @@
 An image is a file that contains a virtual disk with an installed operating system or other data. Images are used to create virtual machines in the cloud.
 
-## {heading(Creating an image)[id=iaas-images-manage-create]}
+## Creating an image {params[anchor=iaas-images-manage-create]}
 
 The VK Cloud service allows you to create an image from the disk of an existing virtual machine.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Stop the VM](../../../instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) that image you want to create.
 1. Go to **Cloud Servers → Images**.
@@ -19,15 +24,18 @@ The VK Cloud service allows you to create an image from the disk of an existing 
 
 1. Click the **Create image** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:warn}
+
+<warn>
+
+
 
 The disk to create the image must be disconnected from the VM and have the status `available`.
 
-{/note}
+</warn>
 
 1. Get the `ID` of the disk:
 
@@ -49,27 +57,33 @@ The disk to create the image must be disconnected from the VM and have the statu
 
    The successfully created image must have the status `active`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Importing an image)[id=iaas-images-manage-import]}
+## Importing an image {params[anchor=iaas-images-manage-import]}
 
 The VK Cloud service supports uploading your own virtual machine images with [some restrictions](../../../concepts/about#operating_system) by operating systems.
 
-{note:warn}
+<warn>
+
+
 
 Only RAW images are supported. If your image is in a different format, [convert it](../../../how-to-guides/packer#iaas-packer-convert-image).
 
-{/note}
+</warn>
 
 The recommended way to import an image is using the CLI.
 
 When downloading through your VK Cloud management console, the size of the downloaded file is [limited](/en/tools-for-using-services/account/concepts/quotasandlimits#images-volumes).
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Cloud Servers → Images**.
@@ -81,9 +95,10 @@ When downloading through your VK Cloud management console, the size of the downl
    - **Name of the image**: specify the name of the image.
 1. Click the **Create image** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 The parameters of the image import command depend on the need for backup support:
 
@@ -95,15 +110,19 @@ The parameters of the image import command depend on the need for backup support
 
 - If support is needed, add parameters `--property hw_qemu_guest_agent=yes --property os_require_quiesce=yes` to the command above.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Exporting an image {params[anchor=iaas-images-manage-export]}
 
-## {heading(Exporting an image)[id=iaas-images-manage-export]}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+<tab>cURL</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(OpenStack CLI)}
 
 1. Get the `ID` and `Disk Format` of the image from the list:
 
@@ -119,9 +138,10 @@ The parameters of the image import command depend on the need for backup support
 
 If the exported image is not in RAW format and you plan to use it to create a VM on the VK Cloud platform, [convert the image](../../../how-to-guides/packer#iaas-packer-convert-image).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(cURL)}
+
 
 1. [Get](/en/tools-for-using-services/api/rest-api/case-keystone-token) the access token `X-Auth-Token`.
 1. Get the `id` and `disk_format` of the image from the list:
@@ -138,11 +158,10 @@ If the exported image is not in RAW format and you plan to use it to create a VM
 
 If the exported image is not in RAW format and you plan to use it to create a VM on the VK Cloud platform, [convert the image](../../../how-to-guides/packer#iaas-packer-convert-image).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Changing the visibility status of an image)[id=iaas-images-manage-status-edit]}
+## Changing the visibility status of an image {params[anchor=iaas-images-manage-status-edit]}
 
 Changing the visibility status of an image allows you to access an image from multiple projects. Sharing an image across multiple projects allows you to speed up the deployment of virtual machines.
 
@@ -155,9 +174,14 @@ The VK Cloud service provides the following image visibility statuses for users:
 
 By default, all images have the `private` status. To share an image with other projects:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Cloud Servers → Images**.
@@ -174,9 +198,10 @@ By default, all images have the `private` status. To share an image with other p
 
 1. Click the **Allow access** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Get the `ID` of the image from the list:
 
@@ -216,15 +241,19 @@ To view the projects that have access to the image, run the command:
 openstack image member list <IMAGE_ID>
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting an image {params[anchor=iaas-images-manage-delete]}
 
-## {heading(Deleting an image)[id=iaas-images-manage-delete]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Images**.
@@ -235,9 +264,10 @@ openstack image member list <IMAGE_ID>
 
 4. Click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 To delete an image that is not attached to projects:
 
@@ -251,6 +281,5 @@ To delete an image from a project:
 openstack image remove project <IMAGE_ID> <PROJECT_ID>
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

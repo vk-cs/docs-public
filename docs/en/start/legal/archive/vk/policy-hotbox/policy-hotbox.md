@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document constitutes an official offer of VK LLC (hereinafter referred to as the "Company") to conclude a user agreement (hereinafter — the "Agreement") with You (hereinafter — the "Customer") on the provision of services granting access to the "Hot Data Cloud" Service as part of the "VK Cloud" Platform (hereinafter — the "Platform"), on the terms set forth in this Agreement, which is available on the Internet at: [https://cloud.vk.ru/docs/start/legal/archive/vk/policy-hotbox](/en/start/legal/archive/vk/policy-hotbox).
 
@@ -92,37 +99,52 @@ For the purposes of calculating the Compensation, the cost of other services ava
 
 The amount of Compensation is determined on the basis of the table below (hereinafter — the Table):
 
-[cols="1,2,3", options="header"]
-|===
-| Availability time (in %)\*
-| Unavailability time (min or h) in one Billing Period in total
-| Compensation amount
-
-| 99.95% and above
-| less than 22 minutes
-| not paid
-
-| 99.9%–99.95%
-| from 22 to 45 minutes
-| 3% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred
-
-| 99.0%–99.9%
-| from 45 minutes to 7.5 hours
-| 10% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred
-
-| 95.0%–99.0%
-| from 7.5 hours to 36 hours
-| 20% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred
-
-| 90.0%–95.0%
-| from 36 hours to 73 hours
-| 25% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred
-
-| less than 90%
-| more than 73 hours
-| 50% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Availability time (in %)\*</th>
+<th class="tableblock halign-left valign-top"> Unavailability time (min or h) in one Billing Period in total</th>
+<th class="tableblock halign-left valign-top"> Compensation amount</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 99.95% and above</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> less than 22 minutes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> not paid</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 99.9%–99.95%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> from 22 to 45 minutes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 3% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 99.0%–99.9%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> from 45 minutes to 7.5 hours</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 10% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 95.0%–99.0%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> from 7.5 hours to 36 hours</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 20% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 90.0%–95.0%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> from 36 hours to 73 hours</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 25% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> less than 90%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> more than 73 hours</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 50% of the amount debited from the Personal Balance for the Service for the Billing Period in which the Downtime occurred</p></td>
+</tr>
+</tbody>
+</table>
 
 _\* The calculation is based on 43,800 minutes in a Billing Period_
 

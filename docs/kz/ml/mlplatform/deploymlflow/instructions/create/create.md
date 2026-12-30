@@ -1,8 +1,15 @@
-# {heading(MLflow Deploy инстансын жасау)[id=mlflowdeploy-instructions-create]}
+# MLflow Deploy инстансын жасау {params[number=1;position=prefix;anchor=mlflowdeploy-instructions-create]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Мақалада {var(cloud)} жеке кабинеті арқылы MLflow Deploy инстансын жасау жолы сипатталған.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Мақалада VK Cloud жеке кабинеті арқылы MLflow Deploy инстансын жасау жолы сипатталған.
 
 Инстансты келесі құралдардың көмегімен де жасауға болады:
 
@@ -19,7 +26,7 @@ MLflow Deploy инстансын жасауға кіріспес бұрын, қ�
 
 MLflow Deploy инстансын жасау үшін:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** бөліміне өтіңіз.
 1. **MLflow Deploy** картасындағы **Инстанс жасау** батырмасын басыңыз.
 1. **Конфигурация** қадамында инстанс параметрлерін көрсетіңіз:

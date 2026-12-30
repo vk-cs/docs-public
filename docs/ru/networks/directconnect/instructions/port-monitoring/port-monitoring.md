@@ -1,15 +1,20 @@
-# {heading(Мониторинг портов коммутаторов)[id=directconnect-port-monitoring]}
+# Мониторинг портов коммутаторов {params[number=1;position=prefix;anchor=directconnect-port-monitoring]}
 
-## {heading(Просмотр состояния портов коммутаторов)[id=directconnect-port-state]}
+## Просмотр состояния портов коммутаторов {params[number=1.1;position=prefix;anchor=directconnect-port-state]}
 
 Вы можете получить параметры портов коммутаторов, через которые происходит подключение к сервису Cloud Direct Connect, в личном кабинете или с помощью запроса к API.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Direct Connect**.
 
    Отобразится список портов коммутаторов Direct Connect, их статусы и информация о них.
@@ -24,13 +29,14 @@
    - скорость входящего и исходящего трафика в пакетах в секунду;
    - оптическая мощность входящего и исходящего сигнала.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=Активируйте]} доступ по API.
+
+1. [Активируйте](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate) доступ по API.
 1. Установите утилиты [cURL](https://curl.se) и [jq](https://jqlang.org/), если они еще не установлены.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token)[text=Получите]} токен доступа `X-Auth-Token`.
+1. [Получите](../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token) токен доступа `X-Auth-Token`.
 1. Получите список всех соединений:
 
    ```console
@@ -41,7 +47,9 @@
 
 1. Запишите значение параметра `uuid` из полученного ответа.
 
-   {cut(Пример ответа)}
+   <details>
+   <summary>Пример ответа</summary>
+
 
    ```json
 
@@ -79,7 +87,8 @@
 
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Получите подробные данные о порте:
 
@@ -89,7 +98,9 @@
 
    Здесь `connectionUuid` — значение параметра `uuid`, полученное при запросе списка соединений.
 
-   {cut(Пример ответа)}
+   <details>
+   <summary>Пример ответа</summary>
+
 
    ```json
    {
@@ -145,24 +156,31 @@
    - `rx_power` — оптическая мощность входящего сигнала;
    - `tx_power` — оптическая мощность исходящего сигнала.
 
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Оптическая мощность может не отображаться, если коммутатор не поддерживает передачу этого параметра.
-{/note}
 
-## {heading(Просмотр графиков состояния)[id=directconnect-port-dashboards]}
+</info>
 
-{tabs}
+## Просмотр графиков состояния {params[number=1.2;position=prefix;anchor=directconnect-port-dashboards]}
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Direct Connect**.
 
    Отобразится список портов коммутаторов Direct Connect, их статусы и информация о них.
@@ -177,10 +195,13 @@
    - скорость входящего и исходящего трафика в битах в секунду;
    - скорость входящего и исходящего трафика в пакетах в секунду;
    - оптическая мощность входящего и исходящего сигнала.
-{/tab}
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-{note:info}
-Изменения статуса порта также записываются в {linkto(../../../../monitoring-services/event-log/instructions/view-event-log#event-log-manage)[text=журнал событий]} сервиса Cloud Audit.
-{/note}
+<info>
+
+
+Изменения статуса порта также записываются в [журнал событий](../../../../monitoring-services/event-log/instructions/view-event-log#event-log-manage) сервиса Cloud Audit.
+
+</info>

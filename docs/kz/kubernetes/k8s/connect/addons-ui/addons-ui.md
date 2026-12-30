@@ -1,17 +1,24 @@
-# {heading(Аддондардың веб-интерфейстеріне қосылу)[id=k8s-addons-ui]}
+# Аддондардың веб-интерфейстеріне қосылу {params[number=1;position=prefix;anchor=k8s-addons-ui]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Кластерге {linkto(../../concepts/addons-and-settings/addons#k8s-addons)[text=орнатуға болатын]} кейбір {linkto(../../concepts/addons-and-settings/addons#k8s-addons)[text=аддондарда]} веб-интерфейс бар. Веб-интерфейске қосылу тәсілі кластердің IP-мекенжайына байланысты:
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Кластерге [орнатуға болатын](../../concepts/addons-and-settings/addons#k8s-addons) кейбір [аддондарда](../../concepts/addons-and-settings/addons#k8s-addons) веб-интерфейс бар. Веб-интерфейске қосылу тәсілі кластердің IP-мекенжайына байланысты:
 
 - Егер кластерге сыртқы IP-мекенжай тағайындалса, интернетке қолжетімділігі бар кез келген хосттан қосылуға болады.
 - Егер кластерге тек ішкі IP-мекенжай тағайындалса, онда тек VK Cloud ішіндегі хосттан — кластермен бір ішкі желіде орналасқан виртуалды машинадан қосылуға болады.
 
 Қосылу үшін хостта браузер орнатылған болуы керек.
 
-## {heading(Дайындық қадамдары)[id=k8s-addons-ui-before-work]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-addons-ui-before-work]}
 
-1. Аддонның веб-интерфейсіне қосылу жоспарланып отырған хостта {linkto(../kubectl#k8s-kubectl-check-connection)[text=кластерге `kubectl` көмегімен қосыла алатыныңызға көз жеткізіңіз]}.
+1. Аддонның веб-интерфейсіне қосылу жоспарланып отырған хостта [кластерге `kubectl` көмегімен қосыла алатыныңызға көз жеткізіңіз](../kubectl#k8s-kubectl-check-connection).
 
 1. Осы хостта `kauthproxy` утилитасы әлі орнатылмаған болса, оны орнатыңыз:
 
@@ -28,13 +35,19 @@
       - Linux/macOS үшін `/usr/local/bin`;
       - Windows үшін `C:\`.
 
-## {heading(Аддонның веб-интерфейсіне қосылу)[id=k8s-addons-ui-web-ui]}
+## Аддонның веб-интерфейсіне қосылу {params[number=1.2;position=prefix;anchor=k8s-addons-ui-web-ui]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Jaeger</tab>
+<tab>Kiali</tab>
+<tab>Kube Prometheus Stack (Grafana)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Jaeger)}
 
-1. Кластерде `jaeger` аддоны {linkto(../../instructions/addons/advanced-installation/install-advanced-jaeger#k8s-install-advanced-jaeger)[text=орнатылғанына]} {linkto(../../instructions/addons/manage-addons#k8s-manage-addons-view)[text=көз жеткізіңіз]}.
+
+1. Кластерде `jaeger` аддоны [орнатылғанына](../../instructions/addons/advanced-installation/install-advanced-jaeger#k8s-install-advanced-jaeger) [көз жеткізіңіз](../../instructions/addons/manage-addons#k8s-manage-addons-view).
 1. Хостта терминалдың бөлек сессиясында команданы орындаңыз:
 
    ```console
@@ -45,19 +58,24 @@
 
    Браузер ашылады, және сіз Query UI веб-интерфейсіне бағытталасыз. Веб-интерфейс тек HTTP арқылы қолжетімді.
 
-   {note:warn}
+   <warn>
+
+   
 
    Бұл терминал сессиясын жаппаңыз, әйтпесе веб-интерфейске қолжетімділік жоғалады.
 
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{tab(Kiali)}
+</tabpanel>
+<tabpanel>
+
+
 
 Kiali — Istio-мен жұмыс істеуге арналған веб-интерфейс. Оған қосылу үшін:
 
-1. Кластерде `kiali` аддоны {linkto(../../instructions/addons/advanced-installation/install-advanced-kiali#k8s-install-advanced-kiali)[text=орнатылғанына]} {linkto(../../instructions/addons/manage-addons#k8s-manage-addons-view)[text=көз жеткізіңіз]}.
+1. Кластерде `kiali` аддоны [орнатылғанына](../../instructions/addons/advanced-installation/install-advanced-kiali#k8s-install-advanced-kiali) [көз жеткізіңіз](../../instructions/addons/manage-addons#k8s-manage-addons-view).
 1. Хостта терминалдың бөлек сессиясында команданы орындаңыз:
 
    ```console
@@ -68,19 +86,24 @@ Kiali — Istio-мен жұмыс істеуге арналған веб-инт�
 
    Браузер ашылады, және сіз Kiali веб-интерфейсіне бағытталасыз. Kiali-мен жұмыс істеу туралы толығырақ [ресми құжаттамада](https://kiali.io/docs/features/).
 
-   {note:warn}
+   <warn>
+
+   
 
    Бұл терминал сессиясын жаппаңыз, әйтпесе Kiali веб-интерфейсіне қолжетімділік жоғалады.
 
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{tab(Kube Prometheus Stack (Grafana))}
+</tabpanel>
+<tabpanel>
+
+
 
 Kube Prometheus Stack аддонының құрамына [Grafana](https://grafana.com/) кіреді — бұл метрикалар мен кластер күйін визуализациялауға арналған құрал. Оған қосылу үшін: 
 
-1. Кластерде `kube-prometheus-stack` аддоны {linkto(../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring)[text=орнатылғанына]} {linkto(../../instructions/addons/manage-addons#k8s-manage-addons-view)[text=көз жеткізіңіз]}.
+1. Кластерде `kube-prometheus-stack` аддоны [орнатылғанына](../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring) [көз жеткізіңіз](../../instructions/addons/manage-addons#k8s-manage-addons-view).
 1. Хостта терминалдың бөлек сессиясында команданы орындаңыз:
 
    ```console
@@ -89,6 +112,5 @@ Kube Prometheus Stack аддонының құрамына [Grafana](https://graf
    Мұнда `<ПРОСТРАНСТВО_ИМЕН>` — аддон орнатылған атаулар кеңістігінің атауы.
 1. Браузерде http://127.0.0.1:8001 мекенжайын ашыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

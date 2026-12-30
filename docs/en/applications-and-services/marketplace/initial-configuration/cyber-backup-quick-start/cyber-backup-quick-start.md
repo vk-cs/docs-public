@@ -1,51 +1,63 @@
-# {heading(Service installation and configuration of Cyber Backup Cloud)[id=marketplace-cyber-backup-quick-start]}
+# Service installation and configuration of Cyber Backup Cloud {params[number=1;position=prefix;anchor=marketplace-cyber-backup-quick-start]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 You can back up and restore your virtual machines using the [Cyber Backup Cloud](https://msk.cloud.vk.ru/app/services/marketplace/v2/apps/service/630008e7-a649-4111-a21f-6d8461cd5f7a/latest/info) service.
 
-{cut(How the service works)}
+<details>
+<summary>How the service works</summary>
+
 
 1. Service agents are installed on the target VMs.
 1. Backup plans for the target VMs to the service cloud are configured.
 1. If necessary, the state of the target VM is restored from a backup copy stored on the service side.
-
-{/cut}
+</details>
 
 After completing all the steps in this guide, you will:
 
-1. Connect the Cyber Backup Cloud service in your {var(cloud)} management console and create an account in the service.
-1. Register a VM created in {var(cloud)} in the service.
+1. Connect the Cyber Backup Cloud service in your VK Cloud management console and create an account in the service.
+1. Register a VM created in VK Cloud in the service.
 1. Create a backup of this VM in the service.
-1. Restore the VM in {var(cloud)} from a backup copy stored in the service.
+1. Restore the VM in VK Cloud from a backup copy stored in the service.
 
 By using the service, you agree to the Marketplace service [license agreement](../../../../start/legal/offer/private-special-conditions/policy-marketplace) and to the [end-user license agreement](https://cyberprotect.ru/static/pdf/Cyberprotect_EULA_RUS.pdf) of the vendor LLC "Cyberprotect".
 
-## {heading(Preparation steps)[id=marketplace-cyber-backup-quick-start-prepare-step]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=marketplace-cyber-backup-quick-start-prepare-step]}
 
 It is assumed that the project already contains a virtual machine (VM) whose data you plan to protect using the Cyber Backup Cloud service.
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
-1. {linkto(../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on)[text=Configure]} two-factor authentication (2FA) for your account if it is not yet configured.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
+1. [Configure](../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on) two-factor authentication (2FA) for your account if it is not yet configured.
 1. Make sure that the VM to be registered in the service:
 
    - Meets its [system requirements](https://docs.cyberprotect.ru/ru-RU/CyberBackupCloud/21.06/user/#supported-operating-systems-and-environments.html).
    - Is accessible via SSH connection:
 
      - Has an external IP address.
-     - Has the `ssh` {linkto(../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups)[text=security group]} assigned to it.
+     - Has the `ssh` [security group](../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups) assigned to it.
 
-       If the security group is not assigned, {linkto(../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg)[text=assign]} it.
+       If the security group is not assigned, [assign](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg) it.
 
-     - You have the private SSH key from the {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-key-pared)[text=key pair]} used to access the VM. The key pair name is displayed on the VM page in the **Cloud Computing** section.
+     - You have the private SSH key from the [key pair](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-key-pared) used to access the VM. The key pair name is displayed on the VM page in the **Cloud Computing** section.
 
    The example in this article describes the connection for a VM running Ubuntu 22.04 named `Ubuntu-CBC`.
 
-   {note:info}
-   If you increase the size of the VM boot disk or add new disks, these changes are automatically reflected in the service console.
-   {/note}
+   <info>
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-key-pared)[text=Connect]} to the VM.
+   
+   If you increase the size of the VM boot disk or add new disks, these changes are automatically reflected in the service console.
+   
+
+   </info>
+
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-key-pared) to the VM.
 1. Place an arbitrary non-empty file in your home directory. For example, run the following in the console:
 
    ```console
@@ -54,9 +66,9 @@ It is assumed that the project already contains a virtual machine (VM) whose dat
 
    The `cp_help.txt` file will be created in the home directory.
 
-## {heading(1. Connect the Cyber Backup Cloud service)[id=marketplace-cyber-backup-quick-start-connect-service]}
+## 1. Connect the Cyber Backup Cloud service {params[number=1.2;position=prefix;anchor=marketplace-cyber-backup-quick-start-connect-service]}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 1. Go to the **App Store** section.
 1. On the **Cyber Backup Cloud** service card, click the **Details** button.
 1. On the service page, click the **Connect** button.
@@ -67,17 +79,17 @@ It is assumed that the project already contains a virtual machine (VM) whose dat
 1. On the opened plan page, click **Connect plan**.
 1. Wait for the installation to complete.
 
-   An email for activating an account in the Cyber Backup Cloud service will be sent to the email address associated with your {var(cloud)} account.
+   An email for activating an account in the Cyber Backup Cloud service will be sent to the email address associated with your VK Cloud account.
 
 1. Follow the link from the email. In the registration window, set a password for your account.
 
-   Your login will match the {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=identifier (PID)]} of the project in {var(cloud)} in which you connected the service.
+   Your login will match the [identifier (PID)](../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) of the project in VK Cloud in which you connected the service.
 
 1. Confirm your agreement with the legal terms of service use: select all the agreements in the list and click the **Accept** button.
 
 The Cyber Backup Cloud service console will open — a management console available at https://ru01-cloud.cyberprotect.ru.
 
-## {heading(2. Install the Cyber Backup Cloud service agent on the VM)[id=marketplace-cyber-backup-quick-start-install-agent]}
+## 2. Install the Cyber Backup Cloud service agent on the VM {params[number=1.3;position=prefix;anchor=marketplace-cyber-backup-quick-start-install-agent]}
 
 Installing the agent is required:
 
@@ -101,7 +113,7 @@ Installing the agent is required:
 
          Once the window is closed, it will be impossible to view the token value.
 
-   1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Connect]} to the VM and upload the Linux service agent distribution to it.
+   1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) to the VM and upload the Linux service agent distribution to it.
    1. Install the `rpm` package on the VM:
 
       ```console
@@ -119,9 +131,13 @@ Installing the agent is required:
       - `<PATH_TO_LINUX_DISTRIBUTION>` — the full path to the distribution, including the file name and extension, for example: `ubuntu/Backup_AgentForLinux_x86_64.bin`.
       - `<REGISTRATION_TOKEN>` — the token you generated in the Cyber Backup Cloud console.
 
-      {note:info}
+      <info>
+
+      
       In some cases, additional packages may need to be installed on Linux. For more details, see the [official service documentation](https://docs.cyberprotect.ru/ru-RU/CyberBackupCloud/21.06/user/#linux-packages.html).
-      {/note}
+      
+
+      </info>
 
    1. In the installer window that opens, select the **Agent for Linux** option and follow the installation wizard steps.
 
@@ -129,7 +145,7 @@ Installing the agent is required:
 
 After successful agent installation, the `Ubuntu-CBC` VM will be registered in the Cyber Backup Cloud service and will appear in the console in the **Devices** → **All devices** section. The VM will be displayed in the console with the name `ubuntu-cbc` and the **Unprotected** status.
 
-## {heading(3. Create a protection plan for the VM and the first backup)[id=marketplace-cyber-backup-quick-start-create-plan]}
+## 3. Create a protection plan for the VM and the first backup {params[number=1.4;position=prefix;anchor=marketplace-cyber-backup-quick-start-create-plan]}
 
 A protection plan allows you to configure a backup schedule for the VM. You can specify:
 
@@ -160,11 +176,11 @@ To create a protection plan and apply it:
 
 The backup will start, and its progress will be shown on the VM card. When the backup is complete, the **OK** status will be displayed.
 
-## {heading(4. Delete data from the VM)[id=marketplace-cyber-backup-quick-start-delete-data]}
+## 4. Delete data from the VM {params[number=1.5;position=prefix;anchor=marketplace-cyber-backup-quick-start-delete-data]}
 
-{linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Connect]} to the `Ubuntu-CBC` VM and delete the `cp_help.txt` file from your home directory.
+[Connect](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) to the `Ubuntu-CBC` VM and delete the `cp_help.txt` file from your home directory.
 
-## {heading(5. Restore the VM from the backup)[id=marketplace-cyber-backup-quick-start-restore-vm]}
+## 5. Restore the VM from the backup {params[number=1.6;position=prefix;anchor=marketplace-cyber-backup-quick-start-restore-vm]}
 
 1. [Log in](https://cloud.acronis-infoprotect.ru/login) to the service console.
 1. In the **Devices** → **All devices** section, click the **Restore** button on your VM card.
@@ -186,10 +202,10 @@ The backup will start, and its progress will be shown on the VM card. When the b
 
    The window that opens will show the operation progress in percentages.
 
-The data on the original VM in the {var(cloud)} cloud will be restored, and the VM will be rebooted. All changes that occurred on the VM since the last application of the protection plan will be lost. The VM name in {var(cloud)} will not change after recovery.
+The data on the original VM in the VK Cloud cloud will be restored, and the VM will be rebooted. All changes that occurred on the VM since the last application of the protection plan will be lost. The VM name in VK Cloud will not change after recovery.
 
-## {heading(6. Check the operability of the restored VM)[id=marketplace-cyber-backup-quick-start-check-vm]}
+## 6. Check the operability of the restored VM {params[number=1.7;position=prefix;anchor=marketplace-cyber-backup-quick-start-check-vm]}
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Connect]} to the `Ubuntu-CBC` VM.
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) to the `Ubuntu-CBC` VM.
 1. Check that the `cp_help.txt` file is present in the home directory.
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage)[text=Perform]} arbitrary operations on the VM.
+1. [Perform](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage) arbitrary operations on the VM.

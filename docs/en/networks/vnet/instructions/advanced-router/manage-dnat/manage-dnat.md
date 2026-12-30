@@ -1,12 +1,20 @@
 To provide access to a private network from the Internet, configure _DNAT_— destination network address translation for an advanced router. DNAT forwards incoming packets from an external IP address or port to an IP address or port inside the private network. At the same time, from one public IP address, you can configure data transfer to many internal addresses of private networks using unique ports (TCP or UDP).
 
-## {heading(Adding DNAT rule)[id=vnet-manage-dnat-rule-add]}
+## Adding DNAT rule {params[anchor=vnet-manage-dnat-rule-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **DNAT** tab.
 1. Click ![plus-icon](/en/assets/plus-icon.svg "inline") **Add a DNAT rule**.
@@ -24,17 +32,24 @@ To provide access to a private network from the Internet, configure _DNAT_— de
 1. (Optional) Enter a description of the DNAT rule. You can only use numbers, Latin letters, spaces and characters: `?`, `!`, `~`, `@`, `#`, `$`, `%`, `^`, `"`, `&`, `_`, `-`, `+`, `*`, `=`, `;`, `:`, `,`, `.`, `/`, `\`, `|`, `` ` ``, `[`, `]`, `{`, `}`, `(`, `)`, `<`, `>`.
 1. Click **Add**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing DNAT rule {params[anchor=vnet-manage-dnat-rule-edit]}
 
-## {heading(Editing DNAT rule)[id=vnet-manage-dnat-rule-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **DNAT** tab.
 1. Open the DNAT rule settings with one of the following ways:
@@ -56,19 +71,26 @@ To provide access to a private network from the Internet, configure _DNAT_— de
    - **Description**: the description of the DNAT rule. You can only use numbers, Latin letters, spaces and characters: `?`, `!`, `~`, `@`, `#`, `$`, `%`, `^`, `"`, `&`, `_`, `-`, `+`, `*`, `=`, `;`, `:`, `,`, `.`, `/`, `\`, `|`, `` ` ``, `[`, `]`, `{`, `}`, `(`, `)`, `<`, `>`.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting DNAT rule {params[anchor=vnet-manage-dnat-rule-delete]}
 
-## {heading(Deleting DNAT rule)[id=vnet-manage-dnat-rule-delete]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 This is a group operation: you can delete several rules at once by setting the checkboxes.
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **DNAT** tab.
 1. Delete the rule with one of the following ways:
@@ -77,6 +99,5 @@ This is a group operation: you can delete several rules at once by setting the c
    - Set the checkbox for the required rule, then click ![trash-icon](/en/assets/trash-icon.svg "inline") **Delete** above the table.
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

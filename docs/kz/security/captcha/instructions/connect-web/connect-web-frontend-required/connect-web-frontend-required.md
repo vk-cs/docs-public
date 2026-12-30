@@ -1,27 +1,43 @@
-# {heading(Фронтенд сұрауы бойынша капча көрсету)[id=captcha-connect-web-frontend-first]}
+# Фронтенд сұрауы бойынша капча көрсету {params[number=1;position=prefix;anchor=captcha-connect-web-frontend-first]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-1. {linkto(../connect-web-install#captcha-connect-web-install)[text=Орнатыңыз]} VK Капча SDK.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+1. [Орнатыңыз](../connect-web-install#captcha-connect-web-install) VK Капча SDK.
 
 1. Фронтендке `CaptchaWidget` класын және `CaptchaPublicEvents` объектісін импорттау қосыңыз:
 
-   {tabs}
-
-   {tab(npm, yarn, pnpm)}
+   <tabs>
+   <tablist>
+   <tab>npm, yarn, pnpm</tab>
+   <tab>JS-скрипт</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```typescript
    import { CaptchaPublicEvents, CaptchaWidget } from "@vkid/captcha";
    ```
-   {/tab}
-
-   {tab(JS-скрипт)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    ```javascript
    await window.vkidCaptcha;
    const { CaptchaPublicEvents, CaptchaWidget } = window.CaptchaSDK;
    ```
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Капча виджетінің данасын жасаңыз:
 
@@ -29,11 +45,17 @@
    const captchaWidget = new CaptchaWidget();
    ```
 
-1. SDK әдісі {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-events-on)[text=captchaWidget.on()]} көмегімен оқиғаларға жазылыңыз.
+1. SDK әдісі [captchaWidget.on()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-events-on) көмегімен оқиғаларға жазылыңыз.
 
-   {tabs}
-
-   {tab(Көрінбейтін капча)}
+   <tabs>
+   <tablist>
+   <tab>Көрінбейтін капча</tab>
+   <tab>Кірістірілген капча</tab>
+   <tab>Қалқымалы терезе</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Сервис пайдаланушыны күдікті деп бағаласа, көрінбейтін капча автоматты түрде көрінетін капчамен ауыстырылады. Бұл ретте VK Капча SDK `captcha: challenge visible` оқиғасын, ал капчадан өткеннен кейін — `captcha: challenge hidden` оқиғасын жібереді.
 
@@ -46,9 +68,12 @@
    captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
    ```
 
-   {/tab}
-
-   {tab(Кірістірілген капча)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Капча бетке кірістірілген болса, пайдаланушы оны мақсатты әрекетке дейін өтуі керек, сондықтан мақсатты әрекет түймесі `captcha: success` оқиғасын алғанға дейін блокталған болуы тиіс.
 
@@ -59,9 +84,12 @@
    captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
    ```
 
-   {/tab}
-
-   {tab(Қалқымалы терезе)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Мысал:
 
@@ -70,17 +98,24 @@
    captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
    ```
 
-   {/tab}
-
-   {/tabs}
-
-1. {linkto(../../connect-backend#captcha-connect-backend)[text=Бэкендтен]} капча виджітін іске қосу сілтемесін алыңыз.
-
-1. Капчаны бетке монтаждаңыз. SDK әдісі {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render)[text=captchaWidget.render()]} қолданыңыз.
-
-   {tabs}
    
-   {tab(Көрінбейтін капча)}
+   
+   </tabpanel>
+   </tabs>
+
+1. [Бэкендтен](../../connect-backend#captcha-connect-backend) капча виджітін іске қосу сілтемесін алыңыз.
+
+1. Капчаны бетке монтаждаңыз. SDK әдісі [captchaWidget.render()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render) қолданыңыз.
+
+   <tabs>
+   <tablist>
+   <tab>Көрінбейтін капча</tab>
+   <tab>Кірістірілген капча</tab>
+   <tab>Қалқымалы терезе</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. `invisible` параметрінде `true` мәнін көрсетіңіз.
 
@@ -97,15 +132,22 @@
 
       Көрінбейтін капча үшін VK Капча SDK пайдаланушыға деректерді өңдеу туралы автоматты хабарлама көрсетеді.
 
-      {note:warn}
+      <warn>
+
+      
       Егер VK Капча SDK хабарламасын жасырсаңыз, пайдаланушыға өз хабарламаңызды қосыңыз.
-      {/note}
+      
 
-   1. (Қалауыңыз бойынша) Фондық тексеру сәтсіз аяқталғанда пайдаланушыға стандартты қалқымалы терезенің орнына өз хабарламаңызды көрсету үшін {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render)[text=captchaWidget.render()]} шақыруына `hideFailureScreens` параметрін `true` мәнімен қосыңыз. Сонда тексеру сәтсіз аяқталғанда {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute)[text=captchaWidget.execute()]} әдісінің promise-объектісі себеп кодымен қабылданбайды, ал VK Капча SDK сол кодты `captcha: check failed` оқиғасында жібереді. Сервис көрінетін тапсырма сұраса, ол әдеттегідей ашылады.
+      </warn>
 
-   {/tab}
+   1. (Қалауыңыз бойынша) Фондық тексеру сәтсіз аяқталғанда пайдаланушыға стандартты қалқымалы терезенің орнына өз хабарламаңызды көрсету үшін [captchaWidget.render()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render) шақыруына `hideFailureScreens` параметрін `true` мәнімен қосыңыз. Сонда тексеру сәтсіз аяқталғанда [captchaWidget.execute()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute) әдісінің promise-объектісі себеп кодымен қабылданбайды, ал VK Капча SDK сол кодты `captcha: check failed` оқиғасында жібереді. Сервис көрінетін тапсырма сұраса, ол әдеттегідей ашылады.
 
-   {tab(Кірістірілген капча)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    `container` параметрінде капча виджетін кірістіру қажет HTML-элементті немесе CSS-селекторды көрсетіңіз.
 
@@ -121,9 +163,12 @@
 
    Егер CSS-селектор элементтерді таппаса, кірістірілген капча орнына қалқымалы терезе көрсетіледі. Бұл қате саналмайды.
 
-   {/tab}
-
-   {tab(Қалқымалы терезе)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    `container` және `invisible` параметрлерін көрсетпеңіз.
 
@@ -138,27 +183,34 @@
 
    Капча бетке монтаждалады, бірақ мақсатты әрекет шақырылғанға дейін пайдаланушыға көрінбейді.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-1. Мақсатты әрекетте SDK әдісі {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute)[text=captchaWidget.execute()]} шақырыңыз.
+1. Мақсатты әрекетте SDK әдісі [captchaWidget.execute()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute) шақырыңыз.
 
    Әдіс капчадан өту нәтижесі бар promise-объектіні қайтарады: капчаны сәтті өту токенін немесе қатені. Нәтижені `try` блогында `await` арқылы күтіңіз.
 
 1. Капчадан өту нәтижесін өңдеңіз:
 
    - Егер promise-объектіде капчаны сәтті өту токені болса, оны валидациялау үшін бэкендке жіберіңіз.
-   - Promise-объекті қабылданбаса, `await` қате қайтарады. Оны өңдеңіз. Қате кодтары {linkto(../../../concepts/reference-sdk/reference-sdk-web#captcha-concepts-reference-sdk-web)[text=%text]} мақаласында сипатталған.
-   - (Қалауыңыз бойынша) {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-hide-failure-screens)[text=Көрінбейтін капчаның сәтсіз тексеруін өңдеңіз]}, егер `captchaWidget.render()` әдісінде `hideFailureScreens` параметрін `true` мәнімен көрсетсеңіз.
+   - Promise-объекті қабылданбаса, `await` қате қайтарады. Оны өңдеңіз. Қате кодтары [Веб-қосымшаларға арналған SDK анықтамалығы](../../../concepts/reference-sdk/reference-sdk-web#captcha-concepts-reference-sdk-web) мақаласында сипатталған.
+   - (Қалауыңыз бойынша) [Көрінбейтін капчаның сәтсіз тексеруін өңдеңіз](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-hide-failure-screens), егер `captchaWidget.render()` әдісінде `hideFailureScreens` параметрін `true` мәнімен көрсетсеңіз.
 
-1. (Қалауыңыз бойынша) Бет қайта жүктелмей экрандар ауысатын бір беттік қосымша (SPA, Single Page Application) үшін алдыңғы капчаны беттен алу үшін SDK әдісі {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-destroy)[text=captchaWidget.destroy()]} қолданыңыз.
+1. (Қалауыңыз бойынша) Бет қайта жүктелмей экрандар ауысатын бір беттік қосымша (SPA, Single Page Application) үшін алдыңғы капчаны беттен алу үшін SDK әдісі [captchaWidget.destroy()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-destroy) қолданыңыз.
 
 TypeScript тіліндегі код мысалдары:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Көрінбейтін капча</tab>
+<tab>Кірістірілген капча</tab>
+<tab>Қалқымалы терезе</tab>
+</tablist>
+<tabpanel>
 
-{tab(Көрінбейтін капча)}
+
 
 ```typescript
 import { CaptchaPublicEvents, CaptchaWidget } from '@vkid/captcha';
@@ -203,9 +255,10 @@ async function onSubmit({ login, password }: Credentials) {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кірістірілген капча)}
+
 
 ```typescript
 import { CaptchaPublicEvents, CaptchaWidget } from '@vkid/captcha';
@@ -247,9 +300,10 @@ async function onSubmit({ login, password }: Credentials) {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Қалқымалы терезе)}
+
 
 ```typescript
 import { CaptchaPublicEvents, CaptchaWidget } from '@vkid/captcha';
@@ -290,8 +344,7 @@ async function onSubmit({ login, password }: Credentials) {
 }
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Мұнда `showCaptchaError(reason)` — тексеру қатесі туралы хабарламаны пайдаланушыға көрсететін қосымшаңыздың функциясы. Капча тексеріліп жатқанда немесе деректер бэкендке жіберіліп жатқанда `onSubmit` қайта шақыруларды өткізіп жібереді.

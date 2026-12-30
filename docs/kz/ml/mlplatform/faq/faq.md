@@ -1,16 +1,26 @@
-# {heading(Сұрақтар мен жауаптар)[id=mlplatform-faq]}
+# Сұрақтар мен жауаптар {params[number=1;position=prefix;anchor=mlplatform-faq]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{cut(Қолдау қызметіне жүгіну)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<details>
+<summary>Қолдау қызметіне жүгіну</summary>
+
 
 Қолдау қызметіне жүгінген кезде Cloud ML Platform инстансыңыздың ID-н көрсетуді ұмытпаңыз. Инстанс ID-н «ML Platform» -> «Инстансы» -> Инстанс атауы бөлімінен табуға болады.
 
 Инстанс атауын басқаннан кейін толық ақпарат бар бет ашылады. «ID» жолында «Копировать» белгішесін басу арқылы инстанс ID-н көшіре аласыз.
+</details>
 
-{/cut}
+<details>
+<summary>JupyterHub инстансы қолжетімсіз болғандағы әрекеттер</summary>
 
-{cut(JupyterHub инстансы қолжетімсіз болғандағы әрекеттер)}
 
 Егер JupyterHub интерфейсі жауап беруді тоқтатса, JupyterHub бар ВМ инстансын қайта жүктеуіңіз керек.
 
@@ -20,13 +30,13 @@
 2. JupyterHub бар ВМ инстансы үшін ![ ](/kz/assets/more-icon.svg "inline") белгішесін басып, **Перезагрузить** тармағын таңдаңыз.
 
 Виртуалды машиналарды басқару туралы толығырақ — [«ВМ басқару»](/kz/computing/iaas/instructions/vm/vm-manage) мақаласында.
+</details>
 
-{/cut}
+<details>
+<summary>Jupyter Kernel қателерін жою</summary>
 
-{cut(Jupyter Kernel қателерін жою)}
 
 Кітапханаларды орнатқаннан кейін немесе Jupyter Kernel тұрып қалған кезде оны қайта іске қосу қажет. Kernel-ді қайта іске қосу үшін JupyterHub интерфейсінде «Kernel» -> «Restart Kernel» мәзір тармағын таңдаңыз.
 
 JupyterHub интерфейсіне қосылу туралы толығырақ [«JupyterHub-қа қосылу»](../jupyterhub/instructions/connect) мақаласынан біле аласыз.
-
-{/cut}
+</details>

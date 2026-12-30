@@ -1,28 +1,31 @@
-# {heading(Подключение дисков LL NVMe к worker-узлам)[id=k8s-llnvme-disks]}
+# Подключение дисков LL NVMe к worker-узлам {params[number=1;position=prefix;anchor=k8s-llnvme-disks]}
 
-{linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=LL NVMe]} (Low Latency NVMe) — {linkto(../../../../computing/iaas/concepts/data-storage/volume-sla#iaas-volume-sla-llnvme)[text=локальные диски с быстрым откликом]}, которые доступны на платформе {var(cloud)} в высокопроизводительных конфигурациях по запросу через [техническую поддержку](/ru/contacts). Среди всех дисков на платформе {var(cloud)} они отличаются наименьшей задержкой: их гарантированное время отклика составляет не более 0,5 мс. В отличие от других дисков на платформе {var(cloud)}, диск LL NVMe является локальным, т.е. базируется на том же гипервизоре, что и ВМ, к которой он подключен.
+[LL NVMe](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types) (Low Latency NVMe) — [локальные диски с быстрым откликом](../../../../computing/iaas/concepts/data-storage/volume-sla#iaas-volume-sla-llnvme), которые доступны на платформе VK Cloud в высокопроизводительных конфигурациях по запросу через [техническую поддержку](/ru/contacts). Среди всех дисков на платформе VK Cloud они отличаются наименьшей задержкой: их гарантированное время отклика составляет не более 0,5 мс. В отличие от других дисков на платформе VK Cloud, диск LL NVMe является локальным, т.е. базируется на том же гипервизоре, что и ВМ, к которой он подключен.
  
-## {heading(Подготовительные шаги)[id=k8s-llnvme-disks-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=k8s-llnvme-disks-prepare]}
 
 1. Обратитесь в [техническую поддержку](/ru/contacts), чтобы получить доступ к конфигурации для подключения диска LL NVMe к worker-узлам, которая включает в себя:
    
    - тип диска: `ef-nvme`;
-   - {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=шаблон конфигурации ВМ]} для группы узлов на основе этого типа диска.
+   - [шаблон конфигурации ВМ](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) для группы узлов на основе этого типа диска.
    
     Дождитесь доступа к этой конфигурации, прежде чем переходить к следующим шагам.
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=magnum]}
 
-1. В личном кабинете {var(cloud)} {linkto(../../instructions/manage-node-group#k8s-manage-node-group-add-group)[text=добавьте]} группу узлов с ВМ на основе конфигурации для LL NVMe:
+
+1. [Создайте](/ru/kubernetes/k8s/instructions/create-cluster/create-webui#k8s-create-webui) кластер Kubernetes актуальной версии, если это еще не сделано.
+
+
+1. В личном кабинете VK Cloud [добавьте](../../instructions/manage-node-group#k8s-manage-node-group-add-group) группу узлов с ВМ на основе конфигурации для LL NVMe:
 
    - **Категория виртуальной машины**: `ВМ с локальными дисками`.
    - **Тип Node-узлов**: шаблон конфигурации ВМ для диска Low Latency NVMe (в названии такого шаблона будет `NVME`).
    - Другие настройки оставьте без изменений.
 
-1. {linkto(../../connect/kubectl#k8s-kubectl)[text=Установите и настройте]} `kubectl`, если это еще не сделано.
-1. {linkto(../../connect/kubectl#k8s-kubectl-connect)[text=Подключитесь]} к кластеру при помощи `kubectl`.
+1. [Установите и настройте](../../connect/kubectl#k8s-kubectl) `kubectl`, если это еще не сделано.
+1. [Подключитесь](../../connect/kubectl#k8s-kubectl-connect) к кластеру при помощи `kubectl`.
 
-## {heading(1. Добавьте класс хранения (StorageClass) для дисков LL NVMe)[id=k8s-llnvme-disks-nvme-storageclass]}
+## 1. Добавьте класс хранения (StorageClass) для дисков LL NVMe {params[number=1.2;position=prefix;anchor=k8s-llnvme-disks-nvme-storageclass]}
 
 1. Создайте файл манифеста для `StorageClass`, например `csi-ef-nvme.yaml`, и добавьте в него следующее содержимое:
 
@@ -41,7 +44,7 @@
    ```
    Здесь:
    - `type: ef-nvme` описывает тип диска LL NVMe. 
-   - `volumeBindingMode: WaitForFirstConsumer` позволяет отложить создание и привязку {linkto(../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs)[text=постоянного тома]} (persistent volume) до момента, когда будет создан под, использующий [Persistent Volume Claim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#introduction). Это нужно, чтобы Kubernetes создал диск после того, как под будет запланирован на узел.
+   - `volumeBindingMode: WaitForFirstConsumer` позволяет отложить создание и привязку [постоянного тома](../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs) (persistent volume) до момента, когда будет создан под, использующий [Persistent Volume Claim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#introduction). Это нужно, чтобы Kubernetes создал диск после того, как под будет запланирован на узел.
 
       Подробнее о настройках привязки томов в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/storage/storage-classes/#volume-binding-mode). 
    - `localToNode: "true"` обеспечивает размещение дисков на тех же гипервизорах, что и ВМ, к которым они будут привязаны.
@@ -52,24 +55,30 @@
    kubectl apply -f csi-ef-nvme.yaml
    ```
 
-## {heading(2. Создайте приложение)[id=k8s-llnvme-disks-nvme-app]}
+## 2. Создайте приложение {params[number=1.3;position=prefix;anchor=k8s-llnvme-disks-nvme-app]}
 
 Чтобы изучить процесс подключения дисков LL NVMe к worker-узлам, запустите тестовое приложение `coffee`.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../instructions/manage-node-group#k8s-manage-node-group-labels-taints)[text=Добавьте]} метку `disktype: ef-nvme` для ранее созданной группы узлов, чтобы обеспечить размещение пода на узлах с дисками LL NVMe:
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Добавьте](../../instructions/manage-node-group#k8s-manage-node-group-labels-taints) метку `disktype: ef-nvme` для ранее созданной группы узлов, чтобы обеспечить размещение пода на узлах с дисками LL NVMe:
 
    - **Key**: `disktype`.
    - **Value**: `ef-nvme`.
    - Другие настройки оставьте без изменений.
    
-   {note:warn}
+   <warn>
+
+   
    Последующее перемещение пода на другой узел может привести к миграции диска и временной деградации производительности. При настройке рабочих нагрузок старайтесь избегать перемещения подов с дисками LL NVMe между узлами, чтобы сохранить стабильную производительность.
-   {/note}
+   
+
+   </warn>
 
 1. Создайте файл манифеста:
 
-   {cut(coffee.yaml)}
+   <details>
+   <summary>coffee.yaml</summary>
+
 
    ```yaml
    apiVersion: v1
@@ -147,7 +156,8 @@
        app: coffee
    ```
    
-   {/cut}
+   
+   </details>
 
 1. Создайте необходимые ресурсы Kubernetes на основе манифеста:
 
@@ -173,26 +183,38 @@
       <ID_ПОСТОЯННОГО_ТОМА>           ...   Bound    example-app/coffee-pvc   csi-ef-nvme    ...
       ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=k8s-llnvme-disks-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.4;position=prefix;anchor=k8s-llnvme-disks-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы дисков LL NVMe, вам больше не нужны, удалите их:
 
 1. Удалите созданное пространство имен `example-app` и связанные с ним ресурсы:
 
-   {tabs}
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns example-app
    ```
-   {/tab}
    
-   {tab(Windows)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns example-app; `
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-1. {linkto(../../concepts/storage#k8s-storage-reclaim-policies)[text=Удалите]} созданный постоянный том.
+1. [Удалите](../../concepts/storage#k8s-storage-reclaim-policies) созданный постоянный том.
 
-{include(/ru/_includes/_delete-test-cluster-short.md)}
+
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

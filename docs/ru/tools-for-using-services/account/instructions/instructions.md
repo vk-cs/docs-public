@@ -1,5 +1,1 @@
-# {heading(Пошаговые инструкции)[id=tools-account-instructions]}
-
-{ifdef(oublic)}
-Работа с личным кабинетом {var(cloud)}.
-{/ifdef}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=tools-account-instructions]}

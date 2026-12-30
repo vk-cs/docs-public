@@ -1,16 +1,28 @@
-# {heading(Стандартные маршрутизаторы)[id=vnet-router]}
+# Стандартные маршрутизаторы {params[number=1;position=prefix;anchor=vnet-router]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сіз маршрутизаторларды басқара аласыз: оларды қарау, өңдеу және жою.
 
-## {heading(Маршрутизаторлар тізімін және олар туралы ақпаратты қарау)[id=vnet-router-view]}
+## Маршрутизаторлар тізімін және олар туралы ақпаратты қарау {params[number=1.1;position=prefix;anchor=vnet-router-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 
@@ -18,16 +30,17 @@
 
 1. Қажетті маршрутизатордың атауын басыңыз.
 
-   Ол туралы толық ақпарат бар бет ашылады. Осы бетте маршрутизатор параметрлерін {linkto(#vnet-router-edit)[text=өңдеуге]} де болады.
+   Ол туралы толық ақпарат бар бет ашылады. Осы бетте маршрутизатор параметрлерін [өңдеуге](#vnet-router-edit) де болады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Маршрутизаторлар тізімін және олардың идентификаторларын көру үшін команданы орындаңыз:
 
@@ -45,32 +58,34 @@
 
     - `id` — маршрутизатор идентификаторы.
     - `external_gateway_info` — сыртқы желіге қосылу туралы ақпарат. Бос өріс сыртқы желіге қосылу бапталмағанын білдіреді.
-    - `interfaces_info` — {linkto(#vnet-router-interfaces-manage)[text=маршрутизатор интерфейстері]} туралы ақпарат. Бос өріс интерфейстер қосылмағанын білдіреді.
-    - `routes` — {linkto(#vnet-router-interfaces-manage)[text=маршрутизатордың статикалық маршруттары]} туралы ақпарат. Бос өріс статикалық маршруттар қосылмағанын білдіреді.
+    - `interfaces_info` — [маршрутизатор интерфейстері](#vnet-router-interfaces-manage) туралы ақпарат. Бос өріс интерфейстер қосылмағанын білдіреді.
+    - `routes` — [маршрутизатордың статикалық маршруттары](#vnet-router-interfaces-manage) туралы ақпарат. Бос өріс статикалық маршруттар қосылмағанын білдіреді.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Маршрутизаторды қосу {params[number=1.2;position=prefix;anchor=vnet-router-add]}
 
-## {heading(Маршрутизаторды қосу)[id=vnet-router-add]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. **Маршрутизаторды қосу** түймесін басыңыз.
-   {ifdef(public)}
-1. Егер жобаңызға {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=SDN Sprut]} қосылған болса, **Маршрутизатор түрі** өрісінде `Стандартный` таңдаңыз. Егер SDN Sprut қосылмаған болса, жобада тек стандартты маршрутизаторлар қолжетімді болады, өріс көрсетілмейді.
-   {/ifdef}
+1. Егер жобаңызға [SDN Sprut](../../../../networks/vnet/concepts/sdn#vnet-sdn) қосылған болса, **Маршрутизатор түрі** өрісінде `Стандартный` таңдаңыз. Егер SDN Sprut қосылмаған болса, жобада тек стандартты маршрутизаторлар қолжетімді болады, өріс көрсетілмейді.
+   
 1. Маршрутизатор параметрлерін орнатыңыз:
 
     - **Атауы**. Тек цифрлар, латын әріптері, бос орындар және арнайы таңбалар рұқсат етіледі: `?`, `!`, `~`, `@`, `#`, `$`, `%`, `^`, `"`, `&`, `_`, `-`, `+`, `*`, `=`, `;`, `:`, `,`, `.`, `/`, `\`, `|`, `` ` ``, `[`, `]`, `{`, `}`, `(`, `)`, `<`, `>`.
-      {ifdef(public)}
-    - **SDN**: маршрутизатор жасалатын {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=SDN]} таңдаңыз. Өріс жобаға SDN Sprut және Neutron қосылған жағдайда көрсетіледі.
-      {/ifdef}
+    - **SDN**: маршрутизатор жасалатын [SDN](../../../../networks/vnet/concepts/sdn#vnet-sdn) таңдаңыз. Өріс жобаға SDN Sprut және Neutron қосылған жағдайда көрсетіледі.
+      
     - **Сыртқы желіге қосылу**: егер бұл опция таңдалса, маршрутизатор интернетке қол жеткізе алады және жария IP-мекенжайы болады.
 
       Бұл опцияны маршрутизаторға қосылған ішкі желілердегі порттарға Floating IP-мекенжайларын тағайындау және осы ішкі желілерден интернетке қол жеткізуді қамтамасыз ету жоспарланса, таңдаңыз.
@@ -79,52 +94,66 @@
 
 1. **Қосу** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Қажетті түрдегі маршрутизаторды жасаңыз:
 
-   {tabs}
-
-   {tab(С подключением к внешней сети)}
+   <tabs>
+   <tablist>
+   <tab>С подключением к внешней сети</tab>
+   <tab>Без подключения к внешней сети</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack router create <ИМЯ_МАРШРУТИЗАТОРА> --external-gateway ext-net
    ```
 
-   {/tab}
-
-   {tab(Без подключения к внешней сети)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack router create <ИМЯ_МАРШРУТИЗАТОРА>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Сыртқы желіге қосылған маршрутизатор интернетке қол жеткізе алады және жария IP-мекенжайы болады. Егер маршрутизаторға қосылған ішкі желілердегі порттарға Floating IP-мекенжайларын тағайындау және осы ішкі желілерден интернетке қол жеткізуді қамтамасыз ету жоспарланса, осындай түрдегі маршрутизаторды жасаңыз.
 
-1. Маршрутизаторға бір немесе бірнеше интерфейсті қалай қосу керектігі туралы төменде оқыңыз. Мұны не {linkto(#vnet-router-edit)[text=маршрутизаторды өңдеу]} арқылы, не {linkto(#vnet-router-interfaces-manage)[text=оның интерфейстерімен]} тікелей жұмыс істеу арқылы жасауға болады.
+1. Маршрутизаторға бір немесе бірнеше интерфейсті қалай қосу керектігі туралы төменде оқыңыз. Мұны не [маршрутизаторды өңдеу](#vnet-router-edit) арқылы, не [оның интерфейстерімен](#vnet-router-interfaces-manage) тікелей жұмыс істеу арқылы жасауға болады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Маршрутизаторды өңдеу {params[number=1.3;position=prefix;anchor=vnet-router-edit]}
 
-## {heading(Маршрутизаторды өңдеу)[id=vnet-router-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. Өңдеу қажет маршрутизатор үшін әрекеттердің бірін орындаңыз:
@@ -141,21 +170,26 @@
 
     - Маршрутизаторға қосылған ішкі желілерді басқарыңыз. Тізімнен таңдап, маршрутизаторға жаңа ішкі желілерді қоса аласыз немесе бұрын қосылған ішкі желілерді ажырата аласыз.
 
-      {note:info}
+      <info>
+
+      
       Ішкі желіні маршрутизатор интерфейсін өзгерту арқылы да қосуға немесе жоюға болады.
-      {/note}
+      
+
+      </info>
 
 1. Маршрутизаторды өңдегеннен кейін **Сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
-1. Қажетті маршрутизатордың {linkto(#vnet-router-view)[text=идентификаторын алыңыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+1. Қажетті маршрутизатордың [идентификаторын алыңыз](#vnet-router-view).
 1. Қолжетімді әрекеттердің бірін орындаңыз:
 
     - Маршрутизатор атауын өзгертіңіз:
@@ -166,33 +200,47 @@
 
     - Сыртқы желіге қосылуды басқарыңыз:
 
-      {tabs}
-
-      {tab(Включить подключение к внешней сети)}
+      <tabs>
+      <tablist>
+      <tab>Включить подключение к внешней сети</tab>
+      <tab>Отключить подключение к внешней сети</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack router set <ID_МАРШРУТИЗАТОРА> --external-gateway ext-net
       ```
 
-      {/tab}
-
-      {tab(Отключить подключение к внешней сети)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack router unset <ID_МАРШРУТИЗАТОРА> --external-gateway
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Егер маршрутизаторға қосылған ішкі желілердегі порттарға Floating IP-мекенжайларын тағайындау және осы ішкі желілерден интернетке қол жеткізуді қамтамасыз ету жоспарланса, маршрутизаторды сыртқы желіге қосуды орындаңыз.
 
     - Маршрутизаторға қосылған ішкі желілерді басқарыңыз. Маршрутизаторға жаңа ішкі желілерді қоса аласыз немесе бұрын қосылған ішкі желілерді ажырата аласыз.
 
-      {tabs}
-
-      {tab(Добавить подсеть)}
+      <tabs>
+      <tablist>
+      <tab>Добавить подсеть</tab>
+      <tab>Отключить подсеть</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
         1. Қажетті ішкі желінің идентификаторын алыңыз.
         1. Команданы орындаңыз:
@@ -206,9 +254,12 @@
         - Таңдалған ішкі желі маршрутизаторға қосылады.
         - Интерфейстер тізімінде осы ішкі желіге қатысты `INTERFACE_DISTRIBUTED` және (егер маршрутизатор сыртқы желіге қосылған болса) `SNAT` интерфейстері пайда болады.
 
-      {/tab}
-
-      {tab(Отключить подсеть)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack router remove subnet <ID_МАРШРУТИЗАТОРА> <ID_ПОДСЕТИ>
@@ -222,27 +273,36 @@
 
         - Осы интерфейстер орналасқан ішкі желі маршрутизатордан ажыратылады.
 
-      {/tab}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {/tabs}
+      <info>
 
-      {note:info}
-      Ішкі желіні {linkto(#vnet-router-interfaces-manage)[text=маршрутизатор интерфейсін өзгерту]} арқылы да қосуға немесе жоюға болады.
-      {/note}
+      
+      Ішкі желіні [маршрутизатор интерфейсін өзгерту](#vnet-router-interfaces-manage) арқылы да қосуға немесе жоюға болады.
+      
 
-{/tab}
+      </info>
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Интерфейстерді басқару)[id=vnet-router-interfaces-manage]}
+## Интерфейстерді басқару {params[number=1.4;position=prefix;anchor=vnet-router-interfaces-manage]}
 
-Маршрутизатор интерфейстерін басқару — оған қосылған {linkto(#vnet-router-edit)[text=ішкі желілерді басқарудың]} балама тәсілі.
+Маршрутизатор интерфейстерін басқару — оған қосылған [ішкі желілерді басқарудың](#vnet-router-edit) балама тәсілі.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {linkto(#vnet-router-view)[text=Маршрутизатор бетіне өтіңіз]}, содан кейін **Интерфейстер** қойындысын таңдаңыз.
+
+1. [Маршрутизатор бетіне өтіңіз](#vnet-router-view), содан кейін **Интерфейстер** қойындысын таңдаңыз.
 
 1. Интерфейс қосу үшін:
 
@@ -265,20 +325,21 @@
     - Сәйкес `SNAT` интерфейсі де (егер бар болса) жойылады.
     - Бұл интерфейс орналасқан ішкі желі маршрутизатордан ажыратылады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-1. Қажетті маршрутизатордың {linkto(#vnet-router-view)[text=идентификаторын алыңыз]}.
+1. Қажетті маршрутизатордың [идентификаторын алыңыз](#vnet-router-view).
 
 1. Интерфейс қосу үшін:
 
-    1. Маршрутизаторға қосылуы керек ішкі желіде орналасқан {linkto(../ports#vnet-ports-view)[text=OpenStack порт идентификаторын алыңыз]}. Бұл портты ешбір объектілер (жүктеме теңгергіштер, виртуалды машиналар және т.б.) пайдаланбауы керек. Егер мұндай порт болмаса, оны {linkto(../ports#vnet-ports-add)[text=жасаңыз]}.
+    1. Маршрутизаторға қосылуы керек ішкі желіде орналасқан [OpenStack порт идентификаторын алыңыз](../ports#vnet-ports-view). Бұл портты ешбір объектілер (жүктеме теңгергіштер, виртуалды машиналар және т.б.) пайдаланбауы керек. Егер мұндай порт болмаса, оны [жасаңыз](../ports#vnet-ports-add).
     1. Команданы орындаңыз:
 
        ```console
@@ -290,13 +351,17 @@
     - Таңдалған ішкі желі маршрутизаторға қосылады.
     - Интерфейстер тізімінде осы ішкі желіге қатысты `INTERFACE_DISTRIBUTED` және (егер маршрутизатор сыртқы желіге қосылған болса) `SNAT` интерфейстері пайда болады.
 
-   {note:info}
-   Интерфейстер тізімін алу үшін OpenStack CLI көмегімен {linkto(#vnet-router-view)[text=маршрутизатор туралы толық ақпаратты қараңыз]}.
-   {/note}
+   <info>
+
+   
+   Интерфейстер тізімін алу үшін OpenStack CLI көмегімен [маршрутизатор туралы толық ақпаратты қараңыз](#vnet-router-view).
+   
+
+   </info>
 
 1. Интерфейсті жою үшін:
 
-    1. Маршрутизаторда бапталған {linkto(#vnet-router-view)[text=интерфейстерді (порттарды) қараңыз]}.
+    1. Маршрутизаторда бапталған [интерфейстерді (порттарды) қараңыз](#vnet-router-view).
     1. Команданы орындаңыз:
 
        ```console
@@ -311,17 +376,21 @@
 
     - Осы интерфейстер орналасқан ішкі желі маршрутизатордан ажыратылады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Статикалық маршруттарды басқару {params[number=1.5;position=prefix;anchor=vnet-router-static-routs-manage]}
 
-## {heading(Статикалық маршруттарды басқару)[id=vnet-router-static-routs-manage]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {linkto(#vnet-router-view)[text=Маршрутизатор бетіне өтіңіз]}, содан кейін **Статикалық маршруттар** қойындысын таңдаңыз.
+1. [Маршрутизатор бетіне өтіңіз](#vnet-router-view), содан кейін **Статикалық маршруттар** қойындысын таңдаңыз.
 
 1. Статикалық маршрут қосу үшін:
 
@@ -332,16 +401,17 @@
 
 1. Статикалық маршрутты жою үшін қажетті маршрут үшін ![ ](../../../../assets/more-icon.svg "inline") басып, **Маршрутты жою** тармағын таңдаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-1. Қажетті маршрутизатордың {linkto(#vnet-router-view)[text=идентификаторын алыңыз]}.
+1. Қажетті маршрутизатордың [идентификаторын алыңыз](#vnet-router-view).
 
 1. Статикалық маршрут қосу үшін команданы орындаңыз:
 
@@ -351,7 +421,7 @@
 
 1. Статикалық маршрутты жою үшін:
 
-    1. Маршрутизаторда бапталған {linkto(#vnet-router-view)[text=статикалық маршруттарды қараңыз]}.
+    1. Маршрутизаторда бапталған [статикалық маршруттарды қараңыз](#vnet-router-view).
     1. Команданы орындаңыз:
 
        ```console
@@ -364,25 +434,32 @@
    openstack router set <ID_МАРШРУТИЗАТОРА> --no-route
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Маршрутизаторды жою {params[number=1.6;position=prefix;anchor=vnet-router-delete]}
 
-## {heading(Маршрутизаторды жою)[id=vnet-router-delete]}
+<warn>
 
-{note:warn}
-Маршрутизаторды жоймас бұрын, {linkto(#vnet-router-static-routs-manage)[text=статикалық маршруттарды]} және бапталған {linkto(#vnet-router-interfaces-manage)[text=интерфейстерді]} (егер бар болса) ретімен жойыңыз.
-{/note}
 
-{tabs}
+Маршрутизаторды жоймас бұрын, [статикалық маршруттарды](#vnet-router-static-routs-manage) және бапталған [интерфейстерді](#vnet-router-interfaces-manage) (егер бар болса) ретімен жойыңыз.
 
-{tab(Жеке кабинет)}
+</warn>
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 Бұл топтық операция: қажет болса, бірден бірнеше маршрутизаторды жалаушалар арқылы таңдап жоюға болады.
 
 Маршрутизаторды жою үшін:
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті жүктеме теңгергіші орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. Қажетті маршрутизатор үшін әрекеттердің бірін орындаңыз:
@@ -393,16 +470,17 @@
 
 1. Маршрутизаторды жоюды растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторизациялана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-1. Қажетті маршрутизатордың {linkto(#vnet-router-view)[text=идентификаторын алыңыз]}.
+1. Қажетті маршрутизатордың [идентификаторын алыңыз](#vnet-router-view).
 
 1. Команданы орындаңыз:
 
@@ -410,6 +488,5 @@
    openstack router delete <ID_МАРШРУТИЗАТОРА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

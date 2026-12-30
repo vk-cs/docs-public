@@ -1,14 +1,8 @@
 {
-  "title": "Kgateway",
-  "shortDescription": "",
-  "metaDescription": "Installing the Kgateway add-on in Kubernetes: step-by-step instructions for VK Cloud, dedicated worker nodes and quick installation",
-  "sectionTitle": "Kgateway",
-  "icon": "",
-  "weight": 150,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "7da09d5a-9a89-4b3f-a845-5869aa5144c2"
+    "title": "Kgateway",
+    "shortDescription": "",
+    "metaDescription": "Installing the Kgateway add-on in Kubernetes: step-by-step instructions for VK Cloud, dedicated worker nodes and quick installation",
+    "sectionTitle": "Kgateway",
+    "icon": "",
+    "weight": 150
 }

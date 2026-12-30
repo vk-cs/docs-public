@@ -1,22 +1,7 @@
 {
-  "title": "Есептеулер",
-  "sectionTitle": "Есептеулер",
-  "metaDescription": "Есептеулер",
-  "weight": 1,
-  "icon": "",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "06e29552-797e-4b16-b966-a93ca3c2baf6"
+    "title": "Есептеулер",
+    "sectionTitle": "Есептеулер",
+    "metaDescription": "Есептеулер",
+    "weight": 1,
+    "icon": ""
 }

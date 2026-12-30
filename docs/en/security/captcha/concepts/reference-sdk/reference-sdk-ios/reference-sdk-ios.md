@@ -1,12 +1,23 @@
-# {heading(SDK reference for iOS)[id=captcha-concepts-reference-sdk-ios]}
+# SDK reference for iOS {params[number=1;position=prefix;anchor=captcha-concepts-reference-sdk-ios]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(System requirements)[id=reference-sdk-ios-requirements]}
 
-{include(../../../../../_includes/_captcha-requirements.md)[tags=captcha-req-ios]}
+<info>
 
-## {heading(Initialize the captcha)[id=reference-sdk-ios-init]}
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## System requirements {params[number=1.1;position=prefix;anchor=reference-sdk-ios-requirements]}
+
+
+- iOS version 15 and above;
+- Xcode version 16.2 and above;
+- Swift Package Manager version 5.9 and above;
+- CocoaPods version 1.9 and above.
+
+## Initialize the captcha {params[number=1.2;position=prefix;anchor=reference-sdk-ios-init]}
 
 Get the link for launching the captcha from the backend. If the API returns a requirement to pass the captcha in the response to the original request, use the link from that response. If the backend passes a ready-made link to the application separately, pass it to the VK Капча SDK configuration.
 
@@ -14,27 +25,38 @@ Create a `VKCaptcha` object with the `VKCaptchaConfiguration(url:theme:language:
 
 Configuration parameters:
 
-[cols="3,2,5", options="header", width=100%]
-|===
-|Parameter
-|Type
-|Description
-
-|`url` (required)
-|`URL`
-|Link for launching the captcha received from the backend
-
-|`theme` (optional)
-|`CaptchaTheme`
-|Color scheme of the captcha. Possible values:
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`url` (required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`URL`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Link for launching the captcha received from the backend</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`theme` (optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`CaptchaTheme`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Color scheme of the captcha. Possible values:
 
 - `.light` — light;
 - `.dark` — dark;
-- `.system` — system (default value)
-
-|`language` (optional)
-|`CaptchaLanguage?`
-|Language for localizing the captcha task. By default, the language of the current locale is used. If the VK Капча SDK does not support it, English is used. Possible values:
+- `.system` — system (default value)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`language` (optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`CaptchaLanguage?`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Language for localizing the captcha task. By default, the language of the current locale is used. If the VK Капча SDK does not support it, English is used. Possible values:
 
 - `.russian` — Russian;
 - `.english` — English;
@@ -43,8 +65,10 @@ Configuration parameters:
 - `.german` — German;
 - `.polish` — Polish;
 - `.french` — French;
-- `.turkish` — Turkish
-|===
+- `.turkish` — Turkish</p></td>
+</tr>
+</tbody>
+</table>
 
 Example of creating the configuration:
 
@@ -65,22 +89,33 @@ private func prepareCaptcha(url: URL) -> VKCaptcha? {
 
 Here, the `activeCaptcha` property holds the captcha instance until the result is received. Launch and close the captcha on the main thread.
 
-## {heading(Get the captcha view controller)[id=reference-sdk-ios-show]}
+## Get the captcha view controller {params[number=1.3;position=prefix;anchor=reference-sdk-ios-show]}
 
 The `VKCaptcha.getCaptchaViewController(completion:)` method returns the captcha view controller `UIViewController`. Display it from the active view controller using UIKit.
 
 Method parameters:
 
-[cols="3,2,5", options="header", width=100%]
-|===
-|Parameter
-|Type
-|Description
-
-|`completion` (required)
-|`(Result<String, Error>) -> Void`
-|Callback function with the captcha completion result. For details, see the {linkto(#reference-sdk-ios-result)[text=%text]} section
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`completion` (required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`(Result<String, Error>) -> Void`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Callback function with the captcha completion result. For details, see the [Handle the verification result](#reference-sdk-ios-result) section</p></td>
+</tr>
+</tbody>
+</table>
 
 Example of a method call:
 
@@ -95,28 +130,40 @@ private func showCaptcha(url: URL) {
 }
 ```
 
-Error codes are listed in the {linkto(#reference-sdk-ios-result)[text=%text]} section.
+Error codes are listed in the [Handle the verification result](#reference-sdk-ios-result) section.
 
-## {heading(Open the captcha via a presenter)[id=reference-sdk-ios-open]}
+## Open the captcha via a presenter {params[number=1.4;position=prefix;anchor=reference-sdk-ios-open]}
 
 The `VKCaptcha.openCaptcha(presenter:completion:)` method displays the captcha via a presenter object. In the `presenter` parameter, pass `VKCaptchaPresenterDefault(presentingViewController:)` with the view controller of the current screen, or implement your own `VKCaptchaPresenter`.
 
 Method parameters:
 
-[cols="3,2,5", options="header", width=100%]
-|===
-|Parameter
-|Type
-|Description
-
-|`presenter` (required)
-|`VKCaptchaPresenter`
-|Object that displays and closes the captcha screen. The standard `VKCaptchaPresenterDefault` object displays the captcha modally over the passed view controller
-
-|`completion` (required)
-|`(Result<String, Error>) -> Void`
-|Callback function with the captcha completion result. For details, see the {linkto(#reference-sdk-ios-result)[text=%text]} section
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`presenter` (required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`VKCaptchaPresenter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object that displays and closes the captcha screen. The standard `VKCaptchaPresenterDefault` object displays the captcha modally over the passed view controller</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`completion` (required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`(Result<String, Error>) -> Void`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Callback function with the captcha completion result. For details, see the [Handle the verification result](#reference-sdk-ios-result) section</p></td>
+</tr>
+</tbody>
+</table>
 
 Example of a method call:
 
@@ -131,34 +178,49 @@ private func openCaptcha(url: URL) {
 }
 ```
 
-Error codes are listed in the {linkto(#reference-sdk-ios-result)[text=%text]} section.
+Error codes are listed in the [Handle the verification result](#reference-sdk-ios-result) section.
 
-## {heading(Run an invisible verification)[id=reference-sdk-ios-invisible]}
+## Run an invisible verification {params[number=1.5;position=prefix;anchor=reference-sdk-ios-invisible]}
 
-{note:info}
+<info>
+
+
 The method is available in the VK Капча SDK starting from version 1.0.0.
-{/note}
 
-The `VKCaptcha.openInvisibleCaptcha(presenter:completion:)` method runs the verification in the background ({linkto(../../about#captcha-about-types)[text=invisible captcha]}). If the service considers the user suspicious, the VK Капча SDK automatically displays a visible captcha.
+</info>
+
+The `VKCaptcha.openInvisibleCaptcha(presenter:completion:)` method runs the verification in the background ([invisible captcha](../../about#captcha-about-types)). If the service considers the user suspicious, the VK Капча SDK automatically displays a visible captcha.
 
 Pass `VKCaptchaPresenterDefault(presentingViewController:)` with a view controller that is already displayed in the active window of the application, or implement your own `VKCaptchaPresenter`.
 
 Method parameters:
 
-[cols="3,2,5", options="header", width=100%]
-|===
-|Parameter
-|Type
-|Description
-
-|`presenter` (required)
-|`VKCaptchaPresenter`
-|Object that displays and closes the captcha screen. The standard `VKCaptchaPresenterDefault` object runs the hidden verification in the passed view controller and, if user participation is required, displays a visible captcha over it
-
-|`completion` (required)
-|`(Result<String, Error>) -> Void`
-|Callback function with the captcha completion result. For details, see the {linkto(#reference-sdk-ios-result)[text=%text]} section
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`presenter` (required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`VKCaptchaPresenter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Object that displays and closes the captcha screen. The standard `VKCaptchaPresenterDefault` object runs the hidden verification in the passed view controller and, if user participation is required, displays a visible captcha over it</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`completion` (required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`(Result<String, Error>) -> Void`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Callback function with the captcha completion result. For details, see the [Handle the verification result](#reference-sdk-ios-result) section</p></td>
+</tr>
+</tbody>
+</table>
 
 The VK Капча SDK allocates 10 seconds for the page to load, then 10 seconds to wait for the result of the hidden verification. If the service requests a visible captcha and it is displayed to the user, the countdown stops: the user solves the task without a time limit, and the `.timeout` error will not occur.
 
@@ -175,11 +237,11 @@ private func checkCaptcha(url: URL) {
 }
 ```
 
-Error codes are listed in the {linkto(#reference-sdk-ios-result)[text=%text]} section.
+Error codes are listed in the [Handle the verification result](#reference-sdk-ios-result) section.
 
-## {heading(Handle the verification result)[id=reference-sdk-ios-result]}
+## Handle the verification result {params[number=1.6;position=prefix;anchor=reference-sdk-ios-result]}
 
-The VK Капча SDK passes a value of the `Result<String, Error>` type to `completion` for both visible and invisible captchas. On `.success(token)`, pass the token to the backend of your application so that it validates it with the {linkto(../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.validate]} method.
+The VK Капча SDK passes a value of the `Result<String, Error>` type to `completion` for both visible and invisible captchas. On `.success(token)`, pass the token to the backend of your application so that it validates it with the [GET /captchaNotRobot.validate](../../../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha) method.
 
 If the verification is canceled, the token is not passed to the backend. For other errors, define the handling in your application.
 
@@ -204,52 +266,79 @@ Here, `handleCaptchaError(_:)` and `repeatRequest(withCaptchaToken:)` are method
 
 Error codes:
 
-[cols="3,7", options="header", width=100%]
-|===
-|Code `VKCaptchaResultError`
-|Description
-
-|`.cancel`
-|The user closed the captcha or the application canceled the verification
-
-|`.connection`
-|Failed to load the captcha page, find the active window, or display the task
-
-|`.failed`
-|The verification failed, the page returned an error, or an invisible verification is already running on this instance
-
-|`.tokenExpired`
-|The session has expired. Get a new link from the backend and run the verification again
-
-|`.timeout`
-|The time allotted for loading the page or receiving the verification result has expired
-
-|`.unknown`
-|The verification completed without a token and without an error message
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 70%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Code `VKCaptchaResultError`</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`.cancel`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The user closed the captcha or the application canceled the verification</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`.connection`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Failed to load the captcha page, find the active window, or display the task</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`.failed`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The verification failed, the page returned an error, or an invisible verification is already running on this instance</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`.tokenExpired`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The session has expired. Get a new link from the backend and run the verification again</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`.timeout`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The time allotted for loading the page or receiving the verification result has expired</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`.unknown`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The verification completed without a token and without an error message</p></td>
+</tr>
+</tbody>
+</table>
 
 For the invisible captcha, if the page failed to load, the VK Капча SDK passes the original page load error to `completion` instead of `VKCaptchaResultError`. Handle it in the general case using `case .failure(let error)`.
 
-## {heading(Close the captcha)[id=reference-sdk-ios-close]}
+## Close the captcha {params[number=1.7;position=prefix;anchor=reference-sdk-ios-close]}
 
 The `VKCaptcha.closeCaptcha(animated:completion:)` method closes the visible captcha or cancels the active invisible verification, including before the task is displayed.
 
 Method parameters:
 
-[cols="3,2,5", options="header", width=100%]
-|===
-|Parameter
-|Type
-|Description
-
-|`animated` (optional)
-|`boolean`
-|Flag for the captcha closing animation. Default value is `true`
-
-|`completion` (optional)
-|`() -> Void`
-|Callback function called after the captcha is closed
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`animated` (optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`boolean`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Flag for the captcha closing animation. Default value is `true`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`completion` (optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`() -> Void`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Callback function called after the captcha is closed</p></td>
+</tr>
+</tbody>
+</table>
 
 Example of a method call:
 

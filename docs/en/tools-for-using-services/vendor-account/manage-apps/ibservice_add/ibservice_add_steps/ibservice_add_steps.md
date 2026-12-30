@@ -1,6 +1,13 @@
-# {heading(Procedure)[id=ibservice_add_steps]}
+# Procedure {params[number=1;position=prefix;anchor=ibservice_add_steps]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To add an image-based application to the store:
 
@@ -8,11 +15,15 @@ To add an image-based application to the store:
 
    The recommended method is using Packer.
 
-   {note:err}
+   <err>
 
-   Before the service is published in the store, the image will be published in the cloud platform (for details, see the section {linkto(../ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image)[text=%text]}). Instances of the service for users of the cloud platform will be deployed from the public image. The image data will be publicly available.
+   
 
-   {/note}
+   Before the service is published in the store, the image will be published in the cloud platform (for details, see the section [Publishing a service image](../ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image)). Instances of the service for users of the cloud platform will be deployed from the public image. The image data will be publicly available.
+
+   
+
+   </err>
 1. [Create](../ib_structure) the file structure of the service package.
 1. [Prepare](../ibservice_configure) the files describing the service configuration (tariff plans, options).
 1. [Prepare](../tf_manifest) the files describing the service infrastructure configuration.

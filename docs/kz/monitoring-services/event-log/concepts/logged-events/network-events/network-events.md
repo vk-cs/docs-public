@@ -1,493 +1,670 @@
-# {heading(Neutron және Sprut компоненттерінің оқиғалары)[id=event-log-network]}
-
-{include(/kz/_includes/_translated_by_ai.md)}
-
-{ifndef(private-pdf,private-pg-pdf)}[Виртуалды желілер сервисі](/kz/networks/vnet){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../../networks/vnet#vnet)[text=виртуалды желілер сервисі]}{/ifdef} Cloud Audit-ке жіберетін оқиғалар:
-
-[cols="2,3", options="header"]
-|===
-|Оқиға
-|Сипаттамасы
-
-|`create-subnet`
-|Ішкі желі құрылды
-
-|`update-subnet`
-|Ішкі желі жаңартылды
-
-|`delete-subnet`
-|Ішкі желі жойылды
-
-|`create-firewall-group`
-|Файервол тобы құрылды
-
-|`update-firewall-group`
-|Файервол тобы жаңартылды
-
-|`delete-firewall-group`
-|Файервол тобы жойылды
-
-|`create-firewall-policy`
-|Файервол саясаты құрылды
-
-|`update-firewall-policy`
-|Файервол саясаты жаңартылды
-
-|`delete-firewall-policy`
-|Файервол саясаты жойылды
-
-|`create-firewall-rule`
-|Файервол ережесі құрылды
-
-|`update-firewall-rule`
-|Файервол ережесі жаңартылды
-
-|`delete-firewall-rule`
-|Файервол ережесі жойылды
-
-|`insert-rule-into-firewall-policy`
-|Файервол саясатына ереже қосылды
-
-|`remove-rule-from-firewall-policy`
-|Файервол саясатынан ереже жойылды
-
-|`create-security-group`
-|Қауіпсіздік тобы құрылды
-
-|`update-security-group`
-|Қауіпсіздік тобы жаңартылды
-
-|`delete-security-group`
-|Қауіпсіздік тобы жойылды
-
-|`create-security-group-rule`
-|Қауіпсіздік тобының ережесі құрылды
-
-|`delete-security-group-rule`
-|Қауіпсіздік тобының ережесі жойылды
-
-|`create-firewall`
-|Файервол құрылды
-
-|`update-firewall`
-|Файервол жаңартылды
-
-|`delete-firewall`
-|Файервол жойылды
-
-|`create-vlan-transparent-network`
-|Мөлдір VLAN желісі құрылды
-
-|`create-load-balancer-pool`
-|Жүктеме теңгергішінің пулы құрылды
-
-|`create-load-balancer-vip`
-|Жүктеме теңгергішінің виртуалды IP мекенжайы құрылды
-
-|`update-vip`
-|Жүктеме теңгергішінің виртуалды IP мекенжайы жаңартылды
-
-|`delete-vip`
-|Жүктеме теңгергішінің виртуалды IP мекенжайы жойылды
-
-|`create-load-balancer-member`
-|Жүктеме теңгергішінің объектісі құрылды
-
-|`update-member`
-|Жүктеме теңгергішінің объектісі жаңартылды
-
-|`delete-member`
-|Жүктеме теңгергішінің объектісі жойылды
-
-|`create-load-balancer-health-monitor`
-|Жүктеме теңгергішінің мониторинг объектісі құрылды
-
-|`associate-health-monitor-with-pool`
-|Мониторинг объектісі пулға қосылды
-
-|`disassociate-health-monitor-from-pool`
-|Мониторинг объектісі пулдан ажыратылды
-
-|`update-quota-for-project`
-|Жобаға арналған квоталар жаңартылды
-
-|`reset-quota-for-project`
-|Жобаға арналған квоталар қайта жүктелді
-
-|`create-load-balancer`
-|Жүктеме теңгергіші құрылды
-
-|`update-load-balancer`
-|Жүктеме теңгергіші жаңартылды
-
-|`remove-load-balancer`
-|Жүктеме теңгергіші жойылды
-
-|`create-listener`
-|Тыңдаушы құрылды
-
-|`update-listener`
-|Тыңдаушы жаңартылды
-
-|`remove-listener`
-|Тыңдаушы жойылды
-
-|`create-pool`
-|Пул құрылды
-
-|`update-pool`
-|Пул жаңартылды
-
-|`remove-pool`
-|Пул жойылды
-
-|`add-member-to-pool`
-|Пулға объект қосылды
-
-|`update-pool-member`
-|Пул объектісі жаңартылды
-
-|`remove-member-from-pool`
-|Пулдан объект жойылды
-
-|`create-health-monitor`
-|Мониторинг объектісі құрылды
-
-|`update-health-monitor`
-|Мониторинг объектісі жаңартылды
-
-|`remove-health-monitor`
-|Мониторинг объектісі жойылды
-
-|`create-trunk`
-|Магистраль құрылды
-
-|`add-subports-to-trunk`
-|Магистральға субпорт қосылды
-
-|`delete-subports-from-trunk`
-|Магистральдан субпорт жойылды
-
-|`update-trunk`
-|Магистраль жаңартылды
-
-|`delete-trunk`
-|Магистраль жойылды
-
-|`update-bandwidth-limit-rule`
-|Өткізу қабілетін шектеу ережесі жаңартылды
-
-|`delete-bandwidth-limit-rule`
-|Өткізу қабілетін шектеу ережесі жойылды
-
-|`create-qos-policy`
-|QoS саясаты құрылды
-
-|`update-qos-policy`
-|QoS саясаты жаңартылды
-
-|`delete-qos-policy`
-|QoS саясаты жойылды
-
-|`create-dscp-marking-rule`
-|DSCP ережесі құрылды
-
-|`update-dscp-marking-rule`
-|DSCP ережесі жаңартылды
-
-|`delete-dscp-marking-rule`
-|DSCP ережесі жойылды
-
-|`create-bandwidth-limit-rule`
-|Өткізу қабілетін шектеу құрылды
-
-|`create-floating-ip`
-|{linkto(../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP мекенжайы]} құрылды
-
-|`update-floating-ip`
-|Floating IP мекенжайы жаңартылды
-
-|`delete-floating-ip`
-|Floating IP мекенжайы жойылды
-
-|`create-flavor`
-|ВМ конфигурациясының үлгісі құрылды
-
-|`update-flavor`
-|ВМ конфигурациясының үлгісі жаңартылды
-
-|`delete-flavor`
-|ВМ конфигурациясының үлгісі жойылды
-
-|`associate-flavor-with-service-profile`
-|ВМ конфигурациясының үлгісі сервистік тіркелгіге қосылды
-
-|`disassociate-flavor`
-|ВМ конфигурациясының үлгісі сервистік тіркелгіден ажыратылды
-
-|`create-service-profile`
-|Сервистік тіркелгі құрылды
-
-|`update-service-profile`
-|Сервистік тіркелгі жаңартылды
-
-|`delete-service-profile`
-|Сервистік тіркелгі жойылды
-
-|`create-ike-policy`
-|IKE саясаты құрылды
-
-|`update-ike-policy`
-|IKE саясаты жаңартылды
-
-|`remove-ike-policy`
-|IKE саясаты жойылды
-
-|`create-ipsec-policy`
-|IPsec саясаты құрылды
-
-|`update-ipsec-policy`
-|IPsec саясаты жаңартылды
-
-|`remove-ipsec-policy`
-|IPsec саясаты жойылды
-
-|`create-ipsec-connection`
-|IPsec қосылымы құрылды
-
-|`update-ipsec-connection`
-|IPsec қосылымы жаңартылды
-
-|`remove-ipsec-connection`
-|IPsec қосылымы жойылды
-
-|`create-vpn-endpoint-group`
-|VPN эндпоинттер тобы құрылды
-
-|`update-vpn-endpoint-group`
-|VPN эндпоинттер тобы жаңартылды
-
-|`remove-vpn-endpoint-group`
-|VPN эндпоинттер тобы жойылды
-
-|`create-vpn-service`
-|VPN сервисі құрылды
-
-|`update-vpn-service`
-|VPN сервисі жаңартылды
-
-|`remove-vpn-service`
-|VPN сервисі жойылды
-
-|`create-segment`
-|Сегмент құрылды
-
-|`update-segment`
-|Сегмент жаңартылды
-
-|`delete-segment`
-|Сегмент жойылды
-
-|`create-router`
-|Маршрутизатор құрылды
-
-|`update-router`
-|Маршрутизатор жаңартылды
-
-|`delete-router`
-|Маршрутизатор жойылды
-
-|`add-interface-to-router`
-|Маршрутизатор интерфейсі қосылды
-
-|`remove-interface-from-router`
-|Маршрутизатор интерфейсі жойылды
-
-|`create-network`
-|Желі құрылды
-
-|`update-network`
-|Желі жаңартылды
-
-|`delete-network`
-|Желі жойылды
-
-|`add-tag`
-|Тег қосылды
-
-|`remove-tag`
-|Тег жойылды
-
-|`replace-all-tags`
-|Барлық тегтер ауыстырылды
-
-|`remove-all-tags`
-|Барлық тегтер жойылды
-
-|`create-subnet-pool`
-|Ішкі желі пулы құрылды
-
-|`update-subnet-pool`
-|Ішкі желі пулы жаңартылды
-
-|`delete-subnet-pool`
-|Ішкі желі пулы жойылды
-
-|`create-port`
-|Порт құрылды
-
-|`update-port`
-|Порт жаңартылды
-
-|`delete-port`
-|Порт жойылды
-
-|`create-metering-label`
-|Өлшеу меткасы құрылды
-
-|`delete-metering-label`
-|Өлшеу меткасы жойылды
-
-|`create-metering-label-rule`
-|Өлшеу меткасына арналған ереже құрылды
-
-|`delete-metering-label-rule`
-|Өлшеу меткасына арналған ереже жойылды
-
-|`create-rbac-policy`
-|RBAC саясаты (рөлдерге негізделген қолжетімділікті басқару) құрылды
-
-|`update-rbac-policy`
-|RBAC саясаты жаңартылды
-
-|`delete-rbac-policy`
-|RBAC саясаты жойылды
-
-|`update-agent`
-|Желілік агент жаңартылды
-
-|`delete-agent`
-|Желілік агент жойылды
-
-|`create-agent-dhcp-network`
-|Желі DHCP агентіне қосылды
-
-|`delete-agent-dhcp-network`
-|Желі DHCP агентінен жойылды
-
-<!-- direct_connect actions -->
-|`create-dc-router`
-|{linkto(../../../../../networks/vnet/concepts/router#vnet-router-advanced)[text=кеңейтілген маршрутизатор]} құрылды
-
-|`update-dc-router`
-|Кеңейтілген маршрутизатор жаңартылды
-
-|`delete-dc-router`
-|Кеңейтілген маршрутизатор жойылды
-
-|`create-dc-interface`
-|Кеңейтілген маршрутизатор интерфейсі құрылды
-
-|`update-dc-interface`
-|Кеңейтілген маршрутизатор интерфейсі жаңартылды
-
-|`delete-dc-interface`
-|Кеңейтілген маршрутизатор интерфейсі жойылды
-
-|`create-dc-bgp`
-|{linkto(../../../../../networks/vnet/instructions/advanced-router/manage-bgp#vnet-manage-bgp-add)[text=BGP ресурсы]} кеңейтілген маршрутизаторда құрылды
-
-|`update-dc-bgp`
-|Кеңейтілген маршрутизатордағы BGP ресурсы жаңартылды
-
-|`delete-dc-bgp`
-|Кеңейтілген маршрутизатордағы BGP ресурсы жойылды
-
-|`create-dc-static-route`
-|{ifndef(private-pdf,private-pg-pdf)}[Direct Connect желісі](/kz/networks/directconnect){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../../networks/directconnect#directconnect)[text=Direct Connect желісі]}{/ifdef} арқылы статикалық маршрут құрылды
-
-|`update-dc-static-route`
-|Direct Connect желісі арқылы статикалық маршрут жаңартылды
-
-|`delete-dc-static-route`
-|Direct Connect желісі арқылы статикалық маршрут жойылды
-
-|`create-dc-bgp-neighbor`
-|Direct Connect желісі үшін BGP көршілігі құрылды
-
-|`update-dc-bgp-neighbor`
-|Direct Connect желісі үшін BGP көршілігі жаңартылды
-
-|`delete-dc-bgp-neighbor`
-|Direct Connect желісі үшін BGP көршілігі жойылды
-
-|`create-dc-bgp-static-announce`
-|Статикалық маршруттың BGP анонсы құрылды
-
-|`update-dc-bgp-static-announce`
-|Статикалық маршруттың BGP анонсы жаңартылды
-
-|`delete-dc-bgp-static-announce`
-|Статикалық маршруттың BGP анонсы жойылды
-
-|`create-dc-vrrp`
-|Direct Connect желісі үшін VRRP протоколы бапталды
-
-|`update-dc-vrrp`
-|Direct Connect желісі үшін VRRP протоколының баптаулары жаңартылды
-
-|`delete-dc-vrrp`
-|Direct Connect желісі үшін VRRP протоколының баптаулары жойылды
-
-|`create-dc-vrrp-interface`
-|Direct Connect желісінің VRRP-і жұмыс істейтін интерфейс құрылды
-
-|`update-dc-vrrp-interface`
-|Direct Connect желісінің VRRP-і жұмыс істейтін интерфейс жаңартылды
-
-|`delete-dc-vrrp-interface`
-|Direct Connect желісінің VRRP-і жұмыс істейтін интерфейс жойылды
-
-|`create-dc-vrrp-address`
-|Direct Connect желісінің VRRP протоколының виртуалды IP мекенжайы құрылды
-
-|`update-dc-vrrp-address`
-|Direct Connect желісінің VRRP протоколының виртуалды IP мекенжайы жаңартылды
-
-|`delete-dc-vrrp-address`
-|Direct Connect желісінің VRRP протоколының виртуалды IP мекенжайы жойылды
-
-|`create-dc-conntrack-helper`
-|Кеңейтілген маршрутизаторға арналған қосылымдарды бақылау модулі (Conntrack Helper) құрылды
-
-|`update-dc-conntrack-helper`
-|Кеңейтілген маршрутизаторға арналған қосылымдарды бақылау модулі жаңартылды
-
-|`delete-dc-conntrack-helper`
-|Кеңейтілген маршрутизаторға арналған қосылымдарды бақылау модулі жойылды
-
-|`create-dc-ip-port-forwarding`
-|Direct Connect желісі үшін порттарды қайта бағыттау ережесі құрылды
-
-|`update-dc-ip-port-forwarding`
-|Direct Connect желісі үшін порттарды қайта бағыттау ережесі жаңартылды
-
-|`delete-dc-ip-port-forwarding`
-|Direct Connect желісі үшін порттарды қайта бағыттау ережесі жойылды
-
-<!--  anycastips-->
-|`create-anycastips`
-|{linkto(../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-anycast-ip)[text=Anycast IP мекенжайы]} құрылды
-
-|`update-anycastips`
-|Anycast IP мекенжайы жаңартылды
-
-|`delete-anycastips`
-|Anycast IP мекенжайы жойылды
-
-|`associate-anycastip`
-|Anycast IP мекенжайына арналған байланыстыру құрылды
-
-|`disassociate-anycastip`
-|Anycast IP мекенжайына арналған байланыстыру жойылды
-|===
+# Neutron және Sprut компоненттерінің оқиғалары {params[number=1;position=prefix;anchor=event-log-network]}
+
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+[Виртуалды желілер сервисі](/kz/networks/vnet) Cloud Audit-ке жіберетін оқиғалар:
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Оқиға</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-subnet`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-subnet`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-subnet`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-firewall-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол тобы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-firewall-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол тобы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-firewall-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол тобы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол саясаты құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол саясаты жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол саясаты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-firewall-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол ережесі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-firewall-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол ережесі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-firewall-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол ережесі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`insert-rule-into-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол саясатына ереже қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-rule-from-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол саясатынан ереже жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-security-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қауіпсіздік тобы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-security-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қауіпсіздік тобы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-security-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қауіпсіздік тобы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-security-group-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қауіпсіздік тобының ережесі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-security-group-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қауіпсіздік тобының ережесі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-firewall`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-firewall`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-firewall`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файервол жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-vlan-transparent-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мөлдір VLAN желісі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің пулы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer-vip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің виртуалды IP мекенжайы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-vip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің виртуалды IP мекенжайы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-vip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің виртуалды IP мекенжайы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің объектісі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің объектісі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің объектісі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің мониторинг объектісі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`associate-health-monitor-with-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг объектісі пулға қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`disassociate-health-monitor-from-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг объектісі пулдан ажыратылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-quota-for-project`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жобаға арналған квоталар жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`reset-quota-for-project`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жобаға арналған квоталар қайта жүктелді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тыңдаушы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тыңдаушы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тыңдаушы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пул құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пул жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пул жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`add-member-to-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пулға объект қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-pool-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пул объектісі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-member-from-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пулдан объект жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг объектісі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг объектісі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг объектісі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Магистраль құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`add-subports-to-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Магистральға субпорт қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-subports-from-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Магистральдан субпорт жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Магистраль жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Магистраль жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-bandwidth-limit-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өткізу қабілетін шектеу ережесі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-bandwidth-limit-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өткізу қабілетін шектеу ережесі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-qos-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS саясаты құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-qos-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS саясаты жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-qos-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS саясаты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dscp-marking-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DSCP ережесі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dscp-marking-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DSCP ережесі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dscp-marking-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DSCP ережесі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-bandwidth-limit-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өткізу қабілетін шектеу құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-floating-ip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Floating IP мекенжайы](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip) құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-floating-ip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Floating IP мекенжайы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-floating-ip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Floating IP мекенжайы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ВМ конфигурациясының үлгісі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ВМ конфигурациясының үлгісі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ВМ конфигурациясының үлгісі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`associate-flavor-with-service-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ВМ конфигурациясының үлгісі сервистік тіркелгіге қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`disassociate-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ВМ конфигурациясының үлгісі сервистік тіркелгіден ажыратылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-service-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервистік тіркелгі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-service-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервистік тіркелгі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-service-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервистік тіркелгі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-ike-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IKE саясаты құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-ike-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IKE саясаты жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-ike-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IKE саясаты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-ipsec-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPsec саясаты құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-ipsec-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPsec саясаты жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-ipsec-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPsec саясаты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-ipsec-connection`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPsec қосылымы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-ipsec-connection`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPsec қосылымы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-ipsec-connection`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IPsec қосылымы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-vpn-endpoint-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VPN эндпоинттер тобы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-vpn-endpoint-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VPN эндпоинттер тобы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-vpn-endpoint-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VPN эндпоинттер тобы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-vpn-service`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VPN сервисі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-vpn-service`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VPN сервисі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-vpn-service`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VPN сервисі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-segment`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сегмент құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-segment`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сегмент жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-segment`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сегмент жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Маршрутизатор құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Маршрутизатор жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Маршрутизатор жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`add-interface-to-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Маршрутизатор интерфейсі қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-interface-from-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Маршрутизатор интерфейсі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`add-tag`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тег қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-tag`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тег жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`replace-all-tags`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Барлық тегтер ауыстырылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-all-tags`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Барлық тегтер жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-subnet-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желі пулы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-subnet-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желі пулы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-subnet-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желі пулы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Порт құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Порт жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Порт жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-metering-label`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өлшеу меткасы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-metering-label`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өлшеу меткасы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-metering-label-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өлшеу меткасына арналған ереже құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-metering-label-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өлшеу меткасына арналған ереже жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-rbac-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RBAC саясаты (рөлдерге негізделген қолжетімділікті басқару) құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-rbac-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RBAC саясаты жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-rbac-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RBAC саясаты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-agent`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желілік агент жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-agent`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желілік агент жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-agent-dhcp-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желі DHCP агентіне қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-agent-dhcp-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желі DHCP агентінен жойылды
+
+<!-- direct_connect actions --></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[кеңейтілген маршрутизатор](../../../../../networks/vnet/concepts/router#vnet-router-advanced) құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизатор жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизатор жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизатор интерфейсі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизатор интерфейсі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизатор интерфейсі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-bgp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[BGP ресурсы](../../../../../networks/vnet/instructions/advanced-router/manage-bgp#vnet-manage-bgp-add) кеңейтілген маршрутизаторда құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-bgp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизатордағы BGP ресурсы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-bgp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизатордағы BGP ресурсы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-static-route`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Direct Connect желісі](/kz/networks/directconnect) арқылы статикалық маршрут құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-static-route`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі арқылы статикалық маршрут жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-static-route`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі арқылы статикалық маршрут жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-bgp-neighbor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі үшін BGP көршілігі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-bgp-neighbor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі үшін BGP көршілігі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-bgp-neighbor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі үшін BGP көршілігі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-bgp-static-announce`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Статикалық маршруттың BGP анонсы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-bgp-static-announce`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Статикалық маршруттың BGP анонсы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-bgp-static-announce`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Статикалық маршруттың BGP анонсы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-vrrp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі үшін VRRP протоколы бапталды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-vrrp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі үшін VRRP протоколының баптаулары жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-vrrp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі үшін VRRP протоколының баптаулары жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-vrrp-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісінің VRRP-і жұмыс істейтін интерфейс құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-vrrp-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісінің VRRP-і жұмыс істейтін интерфейс жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-vrrp-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісінің VRRP-і жұмыс істейтін интерфейс жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-vrrp-address`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісінің VRRP протоколының виртуалды IP мекенжайы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-vrrp-address`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісінің VRRP протоколының виртуалды IP мекенжайы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-vrrp-address`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісінің VRRP протоколының виртуалды IP мекенжайы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-conntrack-helper`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизаторға арналған қосылымдарды бақылау модулі (Conntrack Helper) құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-conntrack-helper`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизаторға арналған қосылымдарды бақылау модулі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-conntrack-helper`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кеңейтілген маршрутизаторға арналған қосылымдарды бақылау модулі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-ip-port-forwarding`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі үшін порттарды қайта бағыттау ережесі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-ip-port-forwarding`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі үшін порттарды қайта бағыттау ережесі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-ip-port-forwarding`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Direct Connect желісі үшін порттарды қайта бағыттау ережесі жойылды
+
+<!--  anycastips--></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-anycastips`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Anycast IP мекенжайы](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-anycast-ip) құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-anycastips`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anycast IP мекенжайы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-anycastips`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anycast IP мекенжайы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`associate-anycastip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anycast IP мекенжайына арналған байланыстыру құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`disassociate-anycastip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Anycast IP мекенжайына арналған байланыстыру жойылды</p></td>
+</tr>
+</tbody>
+</table>

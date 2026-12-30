@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The `Volume status is in-use` error when recreating a pod occurs when a persistent volume does not have time to unmount from the old node. This is a feature of the interaction between Kubernetes and OpenStack.
 

@@ -1,162 +1,210 @@
-# {heading(ivkcs_user_data ресурсы)[id=ivkcs_user_data]}
+# ivkcs_user_data ресурсы {params[number=1;position=prefix;anchor=ivkcs_user_data]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:warn}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
 
 Ресурсті пайдалану үшін сервис бейнесінде [cloud-init](https://cloudinit.readthedocs.io/en/latest) бағдарламалық пакеті болуы керек.
 
-{/note}
+</warn>
 
-`ivkcs_user_data` ресурсының аргументтері {linkto(#tab_arguments)[text=%number кестеде]} келтірілген.
+`ivkcs_user_data` ресурсының аргументтері [1 кестеде](#tab_arguments) келтірілген.
 
-{caption({counter(table)[id=numb_tab_arguments]} кесте — ivkcs_user_data ресурсының аргументтері)[align=right;position=above;id=tab_arguments;number={const(numb_tab_arguments)}]}
-[cols="4,5,2,2,2,2", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Форматы
-|Міндетті
-|Әдепкі мәні
-|Мән өзгергенде ресурсты қайта жасау
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_arguments" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">1 кесте — ivkcs_user_data ресурсының аргументтері</div>
+<div class="pp-caption-block__content">
 
-|
-`uuid`
-|
-Сервисді орналастыру идентификаторы
-|string
-| ![](/kz/assets/check.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 23.5294%;">
+<col style="width: 29.4117%;">
+<col style="width: 11.7647%;">
+<col style="width: 11.7647%;">
+<col style="width: 11.7647%;">
+<col style="width: 11.7648%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+<th class="tableblock halign-left valign-top">Әдепкі мәні</th>
+<th class="tableblock halign-left valign-top">Мән өзгергенде ресурсты қайта жасау</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`uuid`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Сервисді орналастыру идентификаторы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`hosts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Агентті инициализациялау үшін хост атауларының тізімі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, тізім элементтері — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`target_os`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Мақсатты ОҚ (мұқияттырақ — [target_os аргументі](#target_os) бөлімінде)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ssh_private_key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Хостты идентификациялау үшін `RSA` форматындағы жабық кілт. `ssh_public_key` аргументімен бірге пайдаланылады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ssh_public_key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Хостты идентификациялау үшін `RSA` форматындағы ашық кілт. `ssh_private_key` аргументімен бірге пайдаланылады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ssh_authorized_keys`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Пайдаланушыны SSH арқылы аутентификациялау кілттері. Әдепкі бойынша пайдаланушыға жазылады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, тізім элементтері — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ca_certificates`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+ОҚ-ға сенімді ретінде орнатылуы тиіс түбірткі сертификаттардың тізімі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, тізім элементтері — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`agent_install`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Агентті орнату керек пе, жоқ па соны анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`true`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`agent_memory_limit`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Агент үшін пайдаланылатын жедел жады шектеуі, МБ</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`512`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`packages`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Қандай пакеттер орнатылуы тиіс соны анықтайды (мұқияттырақ — [packages аргументі](#packages) бөлімінде)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">set</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`user_script`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud-init арқылы іске қосылатын скрипттер</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`token_file_path`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Marketplace API қолжетімділік токенін жазу үшін файл жолы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`token_rotate`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Токен ротациясын қосу керек пе, жоқ па соны анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `false`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`token_file_owner`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Токені бар файлдың иесі болып тағайындалатын пайдаланушы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`token_file_group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Токені бар файлға тағайындалатын топ</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`hosts`
-|
-Агентті инициализациялау үшін хост атауларының тізімі
-|list, тізім элементтері — string
-| ![](/kz/assets/check.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/check.svg "inline")
+</div>
+</div>
 
-|
-`target_os`
-|
-Мақсатты ОҚ (мұқияттырақ — {linkto(#target_os)[text=%text]} бөлімінде)
-|string
-| ![](/kz/assets/check.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
+<info>
 
-|
-`ssh_private_key`
-|
-Хостты идентификациялау үшін `RSA` форматындағы жабық кілт. `ssh_public_key` аргументімен бірге пайдаланылады
-|string
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
 
-|
-`ssh_public_key`
-|
-Хостты идентификациялау үшін `RSA` форматындағы ашық кілт. `ssh_private_key` аргументімен бірге пайдаланылады
-|string
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-
-|
-`ssh_authorized_keys`
-|
-Пайдаланушыны SSH арқылы аутентификациялау кілттері. Әдепкі бойынша пайдаланушыға жазылады
-|list, тізім элементтері — string
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-
-|
-`ca_certificates`
-|
-ОҚ-ға сенімді ретінде орнатылуы тиіс түбірткі сертификаттардың тізімі
-|list, тізім элементтері — string
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-
-|
-`agent_install`
-|
-Агентті орнату керек пе, жоқ па соны анықтайды
-|boolean
-| ![](/kz/assets/no.svg "inline")
-|`true`
-| ![](/kz/assets/no.svg "inline")
-
-|
-`agent_memory_limit`
-|
-Агент үшін пайдаланылатын жедел жады шектеуі, МБ
-|integer
-| ![](/kz/assets/no.svg "inline")
-|`512`
-| ![](/kz/assets/no.svg "inline")
-
-|
-`packages`
-|
-Қандай пакеттер орнатылуы тиіс соны анықтайды (мұқияттырақ — {linkto(#packages)[text=%text]} бөлімінде)
-|set
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-
-|`user_script`
-|Cloud-init арқылы іске қосылатын скрипттер
-|list
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-
-|`token_file_path`
-|
-Marketplace API қолжетімділік токенін жазу үшін файл жолы
-|string
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/check.svg "inline")
-
-|`token_rotate`
-|Токен ротациясын қосу керек пе, жоқ па соны анықтайды
-|boolean
-| ![](/kz/assets/no.svg "inline")
-| `false`
-| ![](/kz/assets/check.svg "inline")
-
-|`token_file_owner`
-|Токені бар файлдың иесі болып тағайындалатын пайдаланушы
-|string
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/check.svg "inline")
-
-|`token_file_group`
-|Токені бар файлға тағайындалатын топ
-|string
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/check.svg "inline")
-|===
-{/caption}
-
-{note:info}
 
 Агентті орнатқанда жедел жадыны шектеу үшін `agent_memory_limit` аргументін пайдаланыңыз.
 
-{/note}
+</info>
 
 `ivkcs_user_data` ресурсы `user_data` атрибутын жолдар тізімі форматында қайтарады. Тізімдегі индекс `hosts` аргументінде берілген хосттың индексіне сәйкес келеді. Мәні MIME-архив форматындағы cloud-config конфигурациясы болып табылады. Алынған мәнді `vkcs_compute_instance` ресурсының `user_data` аргументінде пайдаланыңыз.
 
-{caption(`ivkcs_user_data` ресурсын пайдалану мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`ivkcs_user_data` ресурсын пайдалану мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 
 # Кілттік жұп жасау
@@ -184,119 +232,171 @@ resource "vkcs_compute_instance" "single" {
   ...
 }
 ```
-{/caption}
 
-## {heading(target_os аргументі)[id=target_os]}
+</div>
+</div>
 
-`target_os` аргументінің мүмкін мәндері {linkto(#tab_target_os)[text=%number кестеде]} келтірілген. Әрбір мән бұлтты платформаның нақты бір базалық бейнесіне және оның белгілі бір конфигурациясына (ОҚ және Cloud-init нұсқасының тіркесімі) сәйкес келеді.
+## target_os аргументі {params[number=1.1;position=prefix;anchor=target_os]}
+
+`target_os` аргументінің мүмкін мәндері [2 кестеде](#tab_target_os) келтірілген. Әрбір мән бұлтты платформаның нақты бір базалық бейнесіне және оның белгілі бір конфигурациясына (ОҚ және Cloud-init нұсқасының тіркесімі) сәйкес келеді.
 
 Дұрыс cloud-config конфигурациясының жасалуы кестедегі базалық бейнелер үшін кепілдендірілген.
 
-{caption({counter(table)[id=numb_tab_target_os]} кесте — target_os аргументінің мүмкін мәндері)[align=right;position=above;id=tab_target_os;number={const(numb_tab_target_os)}]}
-[cols="3,2,2,2", options="header"]
-|===
-|Мәні
-|ОҚ
-|Cloud-init нұсқасы
-|Базалық ОҚ
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_target_os" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">2 кесте — target_os аргументінің мүмкін мәндері</div>
+<div class="pp-caption-block__content">
 
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Мәні</th>
+<th class="tableblock halign-left valign-top">ОҚ</th>
+<th class="tableblock halign-left valign-top">Cloud-init нұсқасы</th>
+<th class="tableblock halign-left valign-top">Базалық ОҚ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `freebsd132`
 
-{note:warn}
+<warn>
+
+
 
 Агентті орнатуға қолдау көрсетілмейді.
 
-{/note}
-|FreeBSD 13.2
-|23.1.1
-|FreeBSD
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FreeBSD 13.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">23.1.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FreeBSD</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`debian114`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian 11.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20.4.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ubuntu2204`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ubuntu 22.04</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`redos73`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RedOS 7.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">21.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`centos84`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CentOS 8.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RHEL</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`altserver10`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Альт Сервер 10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22.3.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`astralinux17`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Astra Linux SE 1.7 «Воронеж»</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`almalinux9`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AlmaLinux 9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RHEL</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`debian114`
-|Debian 11.4
-|20.4.1
-|Debian
-
-|
-`ubuntu2204`
-|Ubuntu 22.04
-|22.2
-|Debian
-
-|
-`redos73`
-|RedOS 7.3
-|21.4
-|Debian
-
-|
-`centos84`
-|CentOS 8.4
-|19.4
-|RHEL
-
-|
-`altserver10`
-|Альт Сервер 10
-|22.3.4
-|Debian
-
-|
-`astralinux17`
-|Astra Linux SE 1.7 «Воронеж»
-|20.2
-|Debian
-
-|
-`almalinux9`
-|AlmaLinux 9
-|22.1
-|RHEL
-|===
-{/caption}
+</div>
+</div>
 
 Кестеде қажетті ОҚ болмаса, туыстығы жағынан ең жақын ОҚ үшін немесе ең жақын базалық ОҚ үшін мәнді пайдаланыңыз. Мысалы, Ubuntu 21.10-ға туыстық жағынан ең жақын ОҚ — Ubuntu 22.04, сондықтан `ubuntu2204` мәнін көрсетіңіз.
 
-{note:info}
+<info>
+
+
 
 Егер сервис жұмысы үшін тек агент және ВМ-ге қолжетімділік үшін SSH-кілттер `ssh_authorized_keys` қажет болса, `target_os` аргументінің кез келген мәнін пайдаланыңыз.
 
-{/note}
+</info>
 
 `target_os` мәніне сәйкес келетін VK Cloud-тағы базалық бейненің ID-сын [OpenStack CLI](/kz/tools-for-using-services/cli/openstack-cli)-де `openstack image list` командасын орындап білуге болады. Команда жобада қолжетімді барлық ВМ бейнелерінің тізімін шығарады. Әрбір бейне үшін оның ID-сы, `target_os` мәні және күйі көрсетіледі.
 
-## {heading(packages аргументі)[id=packages]}
+## packages аргументі {params[number=1.2;position=prefix;anchor=packages]}
 
-`packages` аргументтері {linkto(#tab_packages)[text=%number кестеде]} келтірілген.
+`packages` аргументтері [3 кестеде](#tab_packages) келтірілген.
 
-{caption({counter(table)[id=numb_tab_packages]} кесте — packages аргументтері)[align=right;position=above;id=tab_packages;number={const(numb_tab_packages)}]}
-[cols="3,3,3,3", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Форматы
-|Міндетті
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_packages" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">3 кесте — packages аргументтері</div>
+<div class="pp-caption-block__content">
 
-|
-`name`
-|Пакет атауы
-|string
-| ![](/kz/assets/check.svg "inline")
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пакет атауы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`version`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пакет нұсқасы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`version`
-|Пакет нұсқасы
-|string
-| ![](/kz/assets/check.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
-{note:warn}
+<warn>
+
+
 
 Альт Сервер ОҚ үшін пакет атауы мен нұсқасын арнайы форматта көрсету қажет.
 
-{/note}
+</warn>
 
 Альт Сервер ОҚ үшін пакет атауы мен нұсқасын көрсету үшін мына форматты пайдаланыңыз:
 
@@ -311,14 +411,22 @@ version: "<VERSION_PART_2>"
 * `<VERSION_PART_1>` — пакет нұсқасының алғашқы `-` таңбасына дейінгі мәні.
 * `<VERSION_PART_2>` — пакет нұсқасының алғашқы `-` таңбасынан кейінгі мәні.
 
-{caption(mc атаулы және 4.8.28-alt1:p10+299225.100.2.1 нұсқалы пакетті жазу мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">mc атаулы және 4.8.28-alt1:p10+299225.100.2.1 нұсқалы пакетті жазу мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 name: "mc=4.8.28"
 version: "alt1:p10+299225.100.2.1"
 ```
-{/caption}
 
-{caption(Пакеттерді орнатумен `ivkcs_user_data` ресурсының мысалы)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пакеттерді орнатумен `ivkcs_user_data` ресурсының мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "ivkcs_user_data" "user_data" {
   uuid      = var.instance_uuid
@@ -336,65 +444,109 @@ resource "ivkcs_user_data" "user_data" {
   }
 }
 ```
-{/caption}
 
-## {heading(user_script аргументі)[id=user_script]}
+</div>
+</div>
 
-`user_script` аргументтері {linkto(#tab_userscript)[text=%number кестеде]} келтірілген.
+## user_script аргументі {params[number=1.3;position=prefix;anchor=user_script]}
 
-{caption({counter(table)[id=numb_tab_userscript]} кесте — user_script аргументтері)[align=right;position=above;id=tab_userscript;number={const(numb_tab_userscript)}]}
-[cols="2,3,1,1", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Форматы
-|Әдепкі мәні
+`user_script` аргументтері [4 кестеде](#tab_userscript) келтірілген.
 
-|`name`
-|Скрипт атауы. Скрипттерді орындау алфавиттік ретпен жүзеге асырылады
-|string
-| ![](/en/assets/no.svg "inline")
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_userscript" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">4 кесте — user_script аргументтері</div>
+<div class="pp-caption-block__content">
 
-|`content_type`
-|Скрипт түрі. Скрипт қашан орындалатынын анықтайды. Мүмкін мәндері:
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 42.8571%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Әдепкі мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт атауы. Скрипттерді орындау алфавиттік ретпен жүзеге асырылады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`content_type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт түрі. Скрипт қашан орындалатынын анықтайды. Мүмкін мәндері:
 
   - `text/x-shellscript-per-boot`;
   - `text/x-shellscript-per-instance`;
-  - `text/x-shellscript-per-once`
-|string
-| ![](/en/assets/no.svg "inline")
+  - `text/x-shellscript-per-once`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`content`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт денесі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|`content`
-|Скрипт денесі
-|string
-| ![](/en/assets/no.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
-Скрипттердің орындалу реті {linkto(#tab_scripttype)[text=%number кестеде]} келтірілген.
+Скрипттердің орындалу реті [5 кестеде](#tab_scripttype) келтірілген.
 
-{caption({counter(table)[id=numb_tab_scripttype]} кесте — Скрипт түрлері)[align=right;position=above;id=tab_scripttype;number={const(numb_tab_scripttype)}]}
-[cols="1,2,3", options="header"]
-|===
-|Орындалу реті
-|Скрипт түрі
-|Сипаттамасы
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_scripttype" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">5 кесте — Скрипт түрлері</div>
+<div class="pp-caption-block__content">
 
-|1
-|`x-shellscript-per-boot`
-|Жүйе әрбір жүктелген сайын алфавиттік ретпен орындалады
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Орындалу реті</th>
+<th class="tableblock halign-left valign-top">Скрипт түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-shellscript-per-boot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүйе әрбір жүктелген сайын алфавиттік ретпен орындалады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-shellscript-per-instance`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жаңа инстанс алғаш рет іске қосылғанда алфавиттік ретпен орындалады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-shellscript-per-once`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Алфавиттік ретпен бір рет орындалады. Инстанс өзгергенде қайта іске қосылмайды</p></td>
+</tr>
+</tbody>
+</table>
 
-|2
-|`x-shellscript-per-instance`
-|Жаңа инстанс алғаш рет іске қосылғанда алфавиттік ретпен орындалады
+</div>
+</div>
 
-|3
-|`x-shellscript-per-once`
-|Алфавиттік ретпен бір рет орындалады. Инстанс өзгергенде қайта іске қосылмайды
-|===
-{/caption}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`user_script` бар `ivkcs_user_data` ресурсының мысалы</div>
+<div class="pp-caption-block__content">
 
-{caption(`user_script` бар `ivkcs_user_data` ресурсының мысалы)[align=left;position=above]}
 ```hcl
 
 resource "ivkcs_user_data" "init" {
@@ -427,7 +579,9 @@ EOT
   }
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 Қосымша ақпарат:
 

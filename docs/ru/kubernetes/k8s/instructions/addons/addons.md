@@ -1,5 +1,3 @@
-# {heading(Работа с аддонами)[id=k8s-addons]}
+# Работа с аддонами {params[number=1;position=prefix;anchor=k8s-addons]}
 
-{ifdef(public)}
 В этом разделе описаны доступные действия над аддонами и процедура продвинутой установки аддонов.
-{/ifdef}

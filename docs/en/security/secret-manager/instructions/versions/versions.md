@@ -1,20 +1,33 @@
-# {heading(Secret version management)[id=sm-versions]}
+# Secret version management {params[number=1;position=prefix;anchor=sm-versions]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:info}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<info>
+
+
 
 To get access to the service, contact [technical support](/en/contacts).
 
-{/note}
+</info>
 
-## {heading(Creating a new secret version)[id=sm-versions-create]}
+## Creating a new secret version {params[number=1.1;position=prefix;anchor=sm-versions-create]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Security services → Secrets Manager** section.
 1. In the list of secrets, click the name of the desired secret.
 1. Go to the **Version history** tab.
@@ -39,17 +52,20 @@ To get access to the service, contact [technical support](/en/contacts).
 1. (Optional) Fill in the **Description** field.
 1. Click **Create**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Viewing secret versions {params[number=1.2;position=prefix;anchor=sm-versions-view]}
 
-## {heading(Viewing secret versions)[id=sm-versions-view]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Security services → Secrets Manager** section.
 1. In the list of secrets, click the name of the desired secret.
 1. Go to the **Version history** tab.
@@ -60,6 +76,5 @@ To get access to the service, contact [technical support](/en/contacts).
 
         To view the value, click the ![ ](../../../../assets/eye-icon.svg "inline") icon.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

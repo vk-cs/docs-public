@@ -1,10 +1,12 @@
-# {heading(Запуск заданий в кластере Spark)[id=mlspark-instructions-launch]}
+# Запуск заданий в кластере Spark {params[number=1;position=prefix;anchor=mlspark-instructions-launch]}
 
-Чтобы запустить задание на {linkto(../create#mlspark-instructions-create)[text=созданном]} кластере Managed Spark:
+Чтобы запустить задание на [созданном](../create#mlspark-instructions-create) кластере Managed Spark:
 
-1. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Авторизуйтесь]} в библиотеке Cloud ML Platform.
+1. [Авторизуйтесь](../../ml-platform-library/authz#mlspark-library-authz) в библиотеке Cloud ML Platform.
 
-    {cut(Пример скрипта Python)}
+    <details>
+    <summary>Пример скрипта Python</summary>
+
 
     ```python
     from mlplatform_client import MLPlatform
@@ -13,25 +15,32 @@
     mlp = MLPlatform(REFRESH_TOKEN)
     ```
 
-    {/cut}
+    
+    </details>
 
 1. Создайте манифест `job_manifest` с описанием задания одним из способов:
 
     - Получите стандартный манифест с помощью метода [get_default_manifest](../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_default_manifest).
-    - Загрузите манифест из YAML-файла с помощью метода {linkto(../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_manifest_from_yaml_file)[text=get_manifest_from_yaml_file]}.
+    - Загрузите манифест из YAML-файла с помощью метода [get_manifest_from_yaml_file](../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_manifest_from_yaml_file).
 
 1. (Опционально) [Создайте](/ru/storage/s3/instructions/buckets/create-bucket) дополнительные бакеты для хранения файлов или зависимостей.
 
-    {note:info}
+    <info>
 
-    По умолчанию кластер Managed Spark имеет доступ к бакету, имя которого указано в параметре `s3_bucket_name`. Получить это имя можно с помощью метода {linkto(../../ml-platform-library/library-reference/clusters#mlspark-library-reference-clusters-get_clusters)[text=get_clusters]} или в разделе **ML Platform → Spark в k8s** личного кабинета {var(cloud)} на странице свойств кластера Managed Spark.
+    
 
-    {/note}
+    По умолчанию кластер Managed Spark имеет доступ к бакету, имя которого указано в параметре `s3_bucket_name`. Получить это имя можно с помощью метода [get_clusters](../../ml-platform-library/library-reference/clusters#mlspark-library-reference-clusters-get_clusters) или в разделе **ML Platform → Spark в k8s** личного кабинета VK Cloud на странице свойств кластера Managed Spark.
 
-1. (Опционально) {linkto(../../instructions/buckets#mlspark-instructions-buckets)[text=Предоставьте]} кластеру Managed Spark доступ к дополнительно созданным бакетам.
+    
+
+    </info>
+
+1. (Опционально) [Предоставьте](../../instructions/buckets#mlspark-instructions-buckets) кластеру Managed Spark доступ к дополнительно созданным бакетам.
 1. (Опционально) [Загрузите](/ru/storage/s3/instructions/objects/upload-object) в бакеты файлы и зависимости, необходимые для выполнения задания Spark.
 
-    {cut(Пример скрипта Python)}
+    <details>
+    <summary>Пример скрипта Python</summary>
+
 
     ```python
     job_manifest.set_jars([f"s3a://<ИМЯ_БАКЕТА>/spark-files/test.jar"])
@@ -39,13 +48,16 @@
     job_manifest.add_pyfiles([f"s3a://<ИМЯ_БАКЕТА>/spark-files/python_file.py"])
     ```
 
-    {/cut}
+    
+    </details>
 
 1. (Опционально) Настройте манифест `job_manifest` в соответствии с требованиями задания:
 
     - Создайте переменные.
 
-      {cut(Пример скрипта Python)}
+      <details>
+      <summary>Пример скрипта Python</summary>
+
 
       ```python
       #Получить список кластеров Managed Spark
@@ -68,37 +80,50 @@
 
       ```
 
-      {/cut}
+      
+      </details>
 
     - Измените настройки исполнителя Spark.
 
-      {cut(Пример скрипта Python)}
+      <details>
+      <summary>Пример скрипта Python</summary>
+
 
       ```python
       job_manifest.set_executor_settings(
         {"instances": 2, "cores": 2, "memory": "1024m"})
       ```
 
-      {/cut}
+      
+      </details>
 
     - Измените настройки драйвера Spark.
 
-      {cut(Пример скрипта Python)}
+      <details>
+      <summary>Пример скрипта Python</summary>
+
 
       ```python
       job_manifest.set_driver_settings(
         {"coreLimit": "100m", "cores": 2, "memory": "1024m"})
       ```
 
-      {/cut}
+      
+      </details>
 
-    Больше примеров настройки манифеста приведено в описании метода {linkto(../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_default_manifest-signature)[text=get_default_manifest-signature]}.
+    Больше примеров настройки манифеста приведено в описании метода [get_default_manifest-signature](../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_default_manifest-signature).
 
-1. Отправьте задание Spark в кластер с помощью метода {linkto(../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-spark_submit_job)[text=spark_submit_job]}. Чтобы указать путь к файлу с кодом приложения, используйте один из способов:
+1. Отправьте задание Spark в кластер с помощью метода [spark_submit_job](../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-spark_submit_job). Чтобы указать путь к файлу с кодом приложения, используйте один из способов:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Локальный файл</tab>
+    <tab>Файл в Docker-образе</tab>
+    <tab>Файл в бакете</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Локальный файл)}
+    
     Укажите локальный путь к файлу приложения на Python в аргументе `pycode_file_path` метода `spark_submit_job`.
 
     Пример скрипта Python:
@@ -107,9 +132,12 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest, pycode_file_path="<ИМЯ_ПРИЛОЖЕНИЯ>.py")
     ```
 
-    {/tab}
     
-    {tab(Файл в Docker-образе)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
         
     Укажите путь к файлу приложения, встроенному в Docker-образ кластера Managed Spark, в поле `main_app_file` манифеста приложения.
 
@@ -120,17 +148,26 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
     
-    {tab(Файл в бакете)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     Укажите путь к файлу приложения, загруженному в бакет, в поле `main_app_file` манифеста приложения.
 
     Пример скрипта для разных языков:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Scala</tab>
+    <tab>Java</tab>
+    <tab>Python</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Scala)}
+    
         
     ```scala
     job_manifest.spec_type = "Scala"
@@ -140,9 +177,12 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
     
-    {tab(Java)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```java
     job_manifest.spec_type = "Java"
@@ -152,9 +192,12 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
     
-    {tab(Python)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```python
     job_manifest.main_app_file = f"s3a://{BUCKET_NAME}/spark-files/<ИМЯ_ПРИЛОЖЕНИЯ>.py"
@@ -162,18 +205,22 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
     Здесь `spark-files` — директория бакета, куда ранее были загружены файлы с кодом приложения.
 
-    {/tab}
+    
+    
+    </tabpanel>
+    </tabs>
 
-    {/tabs}
+<info>
 
-{note:info}
 
-Подробные примеры запуска заданий Spark приведены в разделах {linkto(../../how-to-guides/submit-basic-job-pi#mlspark-htg-basic)[text=Базовая работа с заданиями Spark]} и {linkto(../../how-to-guides/submit-advanced-job-clickhouse#mlspark-htg-advanced)[text=Продвинутая работа с заданиями Spark]}.
 
-{/note}
+Подробные примеры запуска заданий Spark приведены в разделах [Базовая работа с заданиями Spark](../../how-to-guides/submit-basic-job-pi#mlspark-htg-basic) и [Продвинутая работа с заданиями Spark](../../how-to-guides/submit-advanced-job-clickhouse#mlspark-htg-advanced).
+
+</info>

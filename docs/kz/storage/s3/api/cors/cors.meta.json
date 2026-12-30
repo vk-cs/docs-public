@@ -1,16 +1,8 @@
 {
-  "title": "CORS",
-  "shortDescription": "Бакеттерде доменаралық сұраулар механизмінің (CORS) конфигурациясын орнату, жою және көру",
-  "metaDescription": "VK Object Storage бакеттеріндегі доменаралық сұраулар механизмінің (CORS) конфигурациясымен жұмыс істеуге арналған барлық қолжетімді әдістер: ағымдағы конфигурацияны алу (GetBucketCORS), конфигурацияны орнату (PutBucketCORS), конфигурацияны жою (DeleteBucketCORS)",
-  "sectionTitle": "CORS",
-  "icon": "",
-  "weight": 3,
-  "uuid": "bc73cb11-f884-4e3f-95c9-00ba1e7b237b",
-  "build": {
-    "for": [
-      "public",
-      "s3",
-      "s3-pdf"
-    ]
-  }
+    "title": "CORS",
+    "shortDescription": "Бакеттерде доменаралық сұраулар механизмінің (CORS) конфигурациясын орнату, жою және көру",
+    "metaDescription": "VK Object Storage бакеттеріндегі доменаралық сұраулар механизмінің (CORS) конфигурациясымен жұмыс істеуге арналған барлық қолжетімді әдістер: ағымдағы конфигурацияны алу (GetBucketCORS), конфигурацияны орнату (PutBucketCORS), конфигурацияны жою (DeleteBucketCORS)",
+    "sectionTitle": "CORS",
+    "icon": "",
+    "weight": 3
 }

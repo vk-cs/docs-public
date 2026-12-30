@@ -1,13 +1,20 @@
-# {heading(Secure token)[id=cdn-secure-token]}
+# Secure token {params[number=1;position=prefix;anchor=cdn-secure-token]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-*Secure token* — бұл CDN-ресурс файлдарын қалаусыз жүктеп алудан қорғауға мүмкіндік беретін, {linkto(../../../../networks/cdn/instructions/manage-cdn/secure-token#cdn-secure-token)[text=жеке кабинетте қосылатын]} опция.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+*Secure token* — бұл CDN-ресурс файлдарын қалаусыз жүктеп алудан қорғауға мүмкіндік беретін, [жеке кабинетте қосылатын](../../../../networks/cdn/instructions/manage-cdn/secure-token#cdn-secure-token) опция.
 Secure token көмегімен контентке уақытша қолжетімділікті ұйымдастырып, деректеріңіздің қауіпсіздігін қамтамасыз етуге болады.
 
 Егер Secure token опциясы қосулы болса, CDN арқылы таратылатын файлдарға қолжетімділік арнайы кодты (secure token) қамтитын қолтаңбаланған сілтемелер арқылы ғана жүзеге асырылады. Пайдаланушы сілтеме бойынша өткен кезде CDN алынған secure token-ді ресурс құпия кілтінен және сұрау параметрлерінен есептелген хэшпен салыстырады да, нәтижесіне қарай контентке қолжетімділікке рұқсат береді немесе тыйым салады.
 
-Контенттің бір бөлігіне кәдімгі сілтемелер арқылы қолжетімділікті ұйымдастыру үшін, ол үшін бөлек {linkto(../../../../networks/cdn/instructions/create-resource#cdn-create-resource)[text=ресурс жасаңыз]} және жеке {linkto(../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups)[text=бастауы]} болсын.
+Контенттің бір бөлігіне кәдімгі сілтемелер арқылы қолжетімділікті ұйымдастыру үшін, ол үшін бөлек [ресурс жасаңыз](../../../../networks/cdn/instructions/create-resource#cdn-create-resource) және жеке [бастауы](../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups) болсын.
 
 Қолтаңбаланған сілтеме келесі түрде болады:
 
@@ -28,12 +35,19 @@ http://cdn.example.com/files/image.jpg?md5=CUQ1rzAvtQCxwLS&expires=1301605293
 
 Қолтаңбаланған сілтемені осы мақсат үшін алдын ала арнайы скрипт қосылуы тиіс сайтыңыз жасайды.
 
-## {heading(Скрипт мысалдары)[id=cdn-secure-token-scripts]}
+## Скрипт мысалдары {params[number=1.1;position=prefix;anchor=cdn-secure-token-scripts]}
 
-### {heading(IP мекенжайы бойынша қолжетімділікті шектеусіз қолтаңбаланған сілтеме жасауға арналған скрипттер)[id=cdn-secure-token-standardscripts]}
+### IP мекенжайы бойынша қолжетімділікті шектеусіз қолтаңбаланған сілтеме жасауға арналған скрипттер {params[number=1.1.1;position=prefix;anchor=cdn-secure-token-standardscripts]}
 
-{tabs}
-{tab(PHP)}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>OpenSSL</tab>
+</tablist>
+<tabpanel>
+
+
 ```php
 <?php
 
@@ -65,8 +79,11 @@ echo $url;
 echo "
 ";
 ```
-{/tab}
-{tab(Python)}
+
+</tabpanel>
+<tabpanel>
+
+
 ```python
 import base64 
 from hashlib import md5 
@@ -92,8 +109,11 @@ secured_url = f"{hostname}{path}?md5={token}&expires={expires}"
 ```python
 print(secured_url)
 ```
-{/tab}
-{tab(OpenSSL)}
+
+</tabpanel>
+<tabpanel>
+
+
 ```bash
 #!/bin/bash
 # Generate a pre-signed link without IP address restriction
@@ -111,13 +131,21 @@ echo $HOSTNAME$FILEPATH'?md5='$TOKEN'&expires='$EXPIRES
 - `<ПУТЬ_К_ФАЙЛУ>` — сілтеме арқылы қолжетімділік қажет болатын файлға жол. Мысал: `/files/photo.jpg`.
 - `<СРОК_ДЕЙСТВИЯ_ССЫЛКИ>` — сілтеме жасалған сәттен бастап секундпен көрсетілген оның әрекет ету мерзімі.
 - `<ДОМЕННОЕ_ИМЯ>` — `HTTP` немесе `HTTPS` протоколы көрсетілген CDN-ресурстың домендік атауы. Мысал: `https://cdn.example.com`.
-{/tab}
-{/tabs}
 
-### {heading(IP мекенжайы бойынша қолжетімділікті шектеумен қолтаңбаланған сілтеме жасауға арналған скрипттер)[id=cdn-secure-token-ipscripts]}
+</tabpanel>
+</tabs>
 
-{tabs}
-{tab(PHP)}
+### IP мекенжайы бойынша қолжетімділікті шектеумен қолтаңбаланған сілтеме жасауға арналған скрипттер {params[number=1.1.2;position=prefix;anchor=cdn-secure-token-ipscripts]}
+
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>OpenSSL</tab>
+</tablist>
+<tabpanel>
+
+
 ```php
 <?php
 
@@ -151,8 +179,11 @@ echo $url;
 echo "
 ";
 ```
-{/tab}
-{tab(Python)}
+
+</tabpanel>
+<tabpanel>
+
+
 ```python
 import base64 
 from hashlib import md 
@@ -180,8 +211,11 @@ secured_url = f"{hostname}{path}?md5={token}&expires={expires}"
 ```python
 print(secured_url)
 ```
-{/tab}
-{tab(OpenSSL)}
+
+</tabpanel>
+<tabpanel>
+
+
 ```bash
 #!/bin/bash
 # Generate a pre-signed link with IP-based access restriction
@@ -202,5 +236,6 @@ echo $HOSTNAME$FILEPATH'?md5='$TOKEN'&expires='$EXPIRES
 - `<IP-АДРЕС>` — файлға қолжетімділікке рұқсат етілетін IP мекенжайы. Мысал: `1.2.3.4`.
 - `<СРОК_ДЕЙСТВИЯ_ССЫЛКИ>` — сілтеме жасалған сәттен бастап секундпен көрсетілген оның әрекет ету мерзімі.
 - `<ДОМЕННОЕ_ИМЯ>` — `HTTP` немесе `HTTPS` протоколы көрсетілген CDN-ресурстың домендік атауы. Мысал: `https://cdn.example.com`.
-{/tab}
-{/tabs}
+
+</tabpanel>
+</tabs>

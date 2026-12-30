@@ -1,14 +1,8 @@
 {
-  "title": "Cloud Networks",
-  "metaDescription": "VK Cloud Cloud Networks сервисінің API сипаттамаларын зерттеңіз: әдістер сипаттамасы, параметрлер, сұраулар мен жауаптар мысалдары. Бұлттық сервистерді интеграциялау және автоматтандыру үшін толық құжаттаманы алыңыз.",
-  "shortDescription": "Cloud Networks сервисінің OpenAPI-сипаттамалары",
-  "sectionTitle": "Cloud Networks",
-  "icon": "",
-  "weight": 6,
-  "uuid": "42affd86-804c-4175-ab24-82fc9fa24d8d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cloud Networks",
+    "metaDescription": "VK Cloud Cloud Networks сервисінің API сипаттамаларын зерттеңіз: әдістер сипаттамасы, параметрлер, сұраулар мен жауаптар мысалдары. Бұлттық сервистерді интеграциялау және автоматтандыру үшін толық құжаттаманы алыңыз.",
+    "shortDescription": "Cloud Networks сервисінің OpenAPI-сипаттамалары",
+    "sectionTitle": "Cloud Networks",
+    "icon": "",
+    "weight": 6
 }

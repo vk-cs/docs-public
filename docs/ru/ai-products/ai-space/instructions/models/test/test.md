@@ -1,18 +1,49 @@
-# {heading(Проверка работы модели)[id=ai-space-instructions-models-test]}
+# Проверка работы модели {params[number=1;position=prefix;anchor=ai-space-instructions-models-test]}
 
-В VK AI Space вы можете проверить ответ {linkto(../../../concepts/models#ai-space-concepts-models)[text=модели]} при тестировании: выбрать модель, задать параметры и системный промпт, отправить запрос.
+В VK AI Space вы можете проверить ответ [модели](../../../concepts/models#ai-space-concepts-models) при тестировании: выбрать модель, задать параметры и системный промпт, отправить запрос.
 
-## {heading(Предварительные шаги)[id=ai-space-instructions-models-test-prep]}
+## Предварительные шаги {params[number=1.1;position=prefix;anchor=ai-space-instructions-models-test-prep]}
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
-1. При предоплате убедитесь, что {linkto(../../billing/balance#ai-space-instructions-billing-balance-topup)[text=баланс лицевого счета]} положительный.
+1. При предоплате убедитесь, что [баланс лицевого счета](../../billing/balance#ai-space-instructions-billing-balance-topup) положительный.
 
    При нулевом балансе тестирование моделей недоступно, запросы через API тоже отклоняются.
 
-## {heading(1. Выберите модель)[id=ai-space-instructions-models-test-choose]}
+## 1. Выберите модель {params[number=1.2;position=prefix;anchor=ai-space-instructions-models-test-choose]}
 
 1. Нажмите на название проекта в шапке страницы и в списке **Проекты** выберите нужный проект.
 1. В разделе **Модели** выберите модель одним из способов:
@@ -30,13 +61,25 @@
 
 После выбора откроется чат модели.
 
-## {heading(2. Настройте параметры)[id=ai-space-instructions-models-test-settings]}
+## 2. Настройте параметры {params[number=1.3;position=prefix;anchor=ai-space-instructions-models-test-settings]}
 
-{include(../../../_includes/_model-settings.md)[tags=model-settings]}
+
+1. В чате модели нажмите кнопку **Параметры** (![](../../../../assets/settings-icon.svg "inline")).
+1. Задайте параметры:
+
+   - **Температура**: влияет на случайность при генерации ответа. Низкие значения делают ответы более точными и предсказуемыми, высокие — более творческими и разнообразными.
+   - **Выходные токены**: максимальная длина ответа, который может сгенерировать модель.
+   - **Top-p**: ограничивает выбор следующего слова наиболее вероятными вариантами, суммарная вероятность которых не превышает заданного порога. Чем ниже значение, тем точнее ответ.
+   - **Top-k**: ограничивает выбор следующего слова заданным числом наиболее вероятных вариантов. Меньшее значение дает более предсказуемый текст, большее — более разнообразный.
+
+   Если модель не поддерживает [параметр](/ru/ai-products/ai-space/concepts/models#ai-space-concepts-models-parameters), его поле недоступно.
+
+1. Примените изменения.
+
 
 Чтобы сбросить параметры, откройте **Параметры** и нажмите кнопку **Сбросить**.
 
-## {heading(3. Задайте системный промпт)[id=ai-space-instructions-models-test-prompt]}
+## 3. Задайте системный промпт {params[number=1.4;position=prefix;anchor=ai-space-instructions-models-test-prompt]}
 
 Системный промпт — инструкция, которую модель получает вместе с каждым запросом в чате. С его помощью вы определяете, как модель поведет себя в вашем продукте, например в чат-боте поддержки.
 
@@ -56,16 +99,16 @@
 
 1. Сохраните изменения.
 
-Системный промпт и примеры входят во {linkto(../../../concepts/models#ai-space-concepts-models-cost)[text=входные токены]} каждого запроса. Чем они длиннее, тем дороже запрос и тем меньше места остается в {linkto(../../../concepts/models#ai-space-concepts-models-card)[text=контексте]} для диалога.
+Системный промпт и примеры входят во [входные токены](../../../concepts/models#ai-space-concepts-models-cost) каждого запроса. Чем они длиннее, тем дороже запрос и тем меньше места остается в [контексте](../../../concepts/models#ai-space-concepts-models-card) для диалога.
 
 Чтобы проверить промпт, отправьте не только типичный запрос, но и запрос, который нарушает заданные правила. Например, вопрос не по теме или просьбу о скидке.
 
-## {heading(4. Отправьте запрос)[id=ai-space-instructions-models-test-send]}
+## 4. Отправьте запрос {params[number=1.5;position=prefix;anchor=ai-space-instructions-models-test-send]}
 
 1. На вкладке **Тестирование** в поле **Напишите запрос** введите текст.
 1. Отправьте запрос в чат.
 1. Оцените ответ модели. Под ответом отображается стоимость запроса.
 
-   Если ответ не устраивает, {linkto(#ai-space-instructions-models-test-settings)[text=измените параметры]} или {linkto(#ai-space-instructions-models-test-prompt)[text=задайте новый системный промпт]}.
+   Если ответ не устраивает, [измените параметры](#ai-space-instructions-models-test-settings) или [задайте новый системный промпт](#ai-space-instructions-models-test-prompt).
 
 Чтобы очистить историю текущего чата, нажмите ![](../../../../assets/more-icon.svg "inline") и выберите **Очистить чат**.

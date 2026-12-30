@@ -1,5 +1,12 @@
-# {heading(Тарификация)[id=km-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=km-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервисті пайдалану тарифталыспайды.

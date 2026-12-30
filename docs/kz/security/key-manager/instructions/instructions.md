@@ -1,4 +1,11 @@
-# {heading(Кілттер менеджері)[id=km-instructions]}
+# Кілттер менеджері {params[number=1;position=prefix;anchor=km-instructions]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

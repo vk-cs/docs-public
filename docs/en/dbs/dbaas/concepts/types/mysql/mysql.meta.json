@@ -1,23 +1,8 @@
 {
-  "title": "MySQL",
-  "shortDescription": "",
-  "metaDescription": "MySQL is a column-oriented analytical DBMS with open source code that allows running analytical queries in real time on structu",
-  "sectionTitle": "MySQL",
-  "icon": "",
-  "weight": 3,
-  "uuid": "f659953f-b8c9-4a76-bf05-1237724d84e4",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "MySQL",
+    "shortDescription": "",
+    "metaDescription": "MySQL is a column-oriented analytical DBMS with open source code that allows running analytical queries in real time on structu",
+    "sectionTitle": "MySQL",
+    "icon": "",
+    "weight": 3
 }

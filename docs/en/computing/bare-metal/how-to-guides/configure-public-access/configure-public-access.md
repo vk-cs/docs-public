@@ -1,17 +1,24 @@
-# {heading(Configuring public access via an advanced router)[id=bare-metal-configure-public-access]}
+# Configuring public access via an advanced router {params[number=1;position=prefix;anchor=bare-metal-configure-public-access]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Access to a Bare Metal server via an {linkto(../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net)[text=external network]} IP address can be configured using {linkto(../../../../networks/vnet/concepts/router#vnet-router-advanced)[text=advanced routers]}.
 
-## {heading(Preparatory steps)[id=bare-metal-router-preparatory-steps]}
+<info>
 
-1. If you do not have a Bare Metal server, {linkto(../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order)[text=order]} one.
-1. {linkto(../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=Create]} an advanced router.
 
-## {heading({counter(TOC)}. Get the server network information)[id=bare-metal-router-get-info]}
+This article was translated with the help of artificial intelligence.
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+</info>
+
+Access to a Bare Metal server via an [external network](../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net) IP address can be configured using [advanced routers](../../../../networks/vnet/concepts/router#vnet-router-advanced).
+
+## Preparatory steps {params[number=1.1;position=prefix;anchor=bare-metal-router-preparatory-steps]}
+
+1. If you do not have a Bare Metal server, [order](../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order) one.
+1. [Create](../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add) an advanced router.
+
+## 1. Get the server network information {params[number=1.2;position=prefix;anchor=bare-metal-router-get-info]}
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Navigate to **Cloud Computing** → **Bare Metal**.
 1. In the list of Bare Metal servers, click the name of the desired server.
 1. Go to the **Network** tab.
@@ -23,9 +30,9 @@ Access to a Bare Metal server via an {linkto(../../../../networks/vnet/concepts/
    - CIDR: `10.0.0.0/24`;
    - IP address: `10.0.0.2`.
 
-## {heading({counter(TOC)}. Configure the advanced router)[id=bare-metal-router-settings]}
+## 2. Configure the advanced router {params[number=1.3;position=prefix;anchor=bare-metal-router-settings]}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Navigate to **Virtual Networks** → **Routers**.
 1. Click the name of the desired router.
 1. Go to the **Interfaces** tab.
@@ -43,7 +50,7 @@ Access to a Bare Metal server via an {linkto(../../../../networks/vnet/concepts/
 
    1. Click **Add interface**.
    1. Enter the interface name.
-   1. Select any subnet from the `internet` {linkto(../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net)[text=external network]}.
+   1. Select any subnet from the `internet` [external network](../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net).
    1. Click **Add**.
    1. Write down the external IP address of the added interface.
 
@@ -59,37 +66,46 @@ Access to a Bare Metal server via an {linkto(../../../../networks/vnet/concepts/
    1. As the **IP after translation**, specify the internal IP address of the Bare Metal server `10.0.0.2`.
    1. Click **Add**.
 
-## {heading({counter(TOC)}. Configure password access)[id=bare-metal-router-assets]}
+## 3. Configure password access {params[number=1.4;position=prefix;anchor=bare-metal-router-assets]}
 
 Configure password access if it has not been done yet:
 
-1. {linkto(../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix)[text=Connect]} to the Bare Metal server via SSH using the internal IP address.
+1. [Connect](../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix) to the Bare Metal server via SSH using the internal IP address.
 
-   To complete this step, you will need to create an intermediate host in the form of a {linkto(../../../../computing/iaas/concepts/vm#iaas-concepts-vm)[text=virtual machine]} with a {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP address]}.
+   To complete this step, you will need to create an intermediate host in the form of a [virtual machine](../../../../computing/iaas/concepts/vm#iaas-concepts-vm) with a [Floating IP address](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip).
 
 1. If you are using the `root` account, create a separate user with the `sudo` group:
 
-   {tabs}
-    
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>CentOS/RHEL/AlmaLinux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```shell
    sudo useradd -m <USERNAME> \
    sudo usermod -aG sudo <USERNAME>
    ```
 
-   {/tab}
-
-   {tab(CentOS/RHEL/AlmaLinux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```shell
    sudo useradd -m <USERNAME> \
    sudo usermod -aG wheel <USERNAME>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Set a password:
 
@@ -97,13 +113,17 @@ Configure password access if it has not been done yet:
    sudo passwd <USERNAME>
    ```
 
-   Here `<USERNAME>` is the name of your account. If the OS was installed from {var(cloud)} images, you can use the {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=default account]} name.
+   Here `<USERNAME>` is the name of your account. If the OS was installed from VK Cloud images, you can use the [default account](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account) name.
 
-   {note:info}
+   <info>
+
+   
 
    The configured password can only be used for access via the VNC console. SSH connections are still performed only using a key pair.
 
-   {/note}
+   
+
+   </info>
 
 1. End the SSH session:
 
@@ -111,9 +131,9 @@ Configure password access if it has not been done yet:
    quit
    ```
 
-## {heading({counter(TOC)}. Configure the network in the OS)[id=bare-metal-router-settings-os]}
+## 4. Configure the network in the OS {params[number=1.5;position=prefix;anchor=bare-metal-router-settings-os]}
 
-1. {linkto(../../../../computing/bare-metal/connect/console#bare-metal-console)[text=Connect]} to the server via the VNC console.
+1. [Connect](../../../../computing/bare-metal/connect/console#bare-metal-console) to the server via the VNC console.
 1. Enter the username and press ENTER.
 1. Enter the password.
 
@@ -158,20 +178,24 @@ Configure password access if it has not been done yet:
       sudo ip route add default via 10.0.0.3 dev eth0
       ```
 
-   {note:info}
+   <info>
+
+   
 
    The modified route is preserved until the server is rebooted. After the reboot, the network configuration will need to be performed again.
 
-   To prevent the route from being reset, {linkto(../../../../computing/iaas/how-to-guides/interface-settings-check#iaas-interface-settings-check)[text=configure]} the network interface configuration in the OS using the network parameters obtained in the first step. For the gateway, specify the IP address assigned to the internal interface.
+   To prevent the route from being reset, [configure](../../../../computing/iaas/how-to-guides/interface-settings-check#iaas-interface-settings-check) the network interface configuration in the OS using the network parameters obtained in the first step. For the gateway, specify the IP address assigned to the internal interface.
 
-   {/note}
+   
 
-1. {linkto(../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix)[text=Connect]} to the server via SSH using the external address.
+   </info>
 
-## {heading(Delete unused resources)[id=bare-metal-router-clean-up]}
+1. [Connect](../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix) to the server via SSH using the external address.
+
+## Delete unused resources {params[number=1.6;position=prefix;anchor=bare-metal-router-clean-up]}
 
 The created resources are billed and consume computing resources. If you no longer need them:
 
-- {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Stop]} the intermediate host to use it later, or {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=delete]} it permanently.
-- {linkto(../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete)[text=Cancel]} the Bare Metal server lease.
-- {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Delete the Floating IP address]} assigned to the intermediate host. Floating IP addresses present in the project are billed even if they are not bound to any service.
+- [Stop](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) the intermediate host to use it later, or [delete](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) it permanently.
+- [Cancel](../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete) the Bare Metal server lease.
+- [Delete the Floating IP address](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete) assigned to the intermediate host. Floating IP addresses present in the project are billed even if they are not bound to any service.

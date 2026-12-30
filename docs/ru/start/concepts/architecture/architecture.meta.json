@@ -1,17 +1,8 @@
 {
-  "title": "Архитектура {var(cloud)}",
-  "shortDescription": "Перечень компонентов и сервисов {var(cloud)}, механизмы обеспечения безопасности и отказоустойчивости",
-  "metaDescription": "Описание архитектуры VK Cloud, безопасность и отказоустойчивость платформы, миграция в VK Cloud.",
-  "sectionTitle": "Архитектура {var(cloud)}",
-  "icon": "",
-  "weight": 2,
-  "uuid": "767e44a6-d657-4d6f-8db0-e22f0700f208",
-  "additionalUuids": [
-    "668da823-819b-4ae9-8842-8459dc790be9"
-  ],
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Архитектура VK Cloud",
+    "shortDescription": "Перечень компонентов и сервисов VK Cloud, механизмы обеспечения безопасности и отказоустойчивости",
+    "metaDescription": "Описание архитектуры VK Cloud, безопасность и отказоустойчивость платформы, миграция в VK Cloud.",
+    "sectionTitle": "Архитектура VK Cloud",
+    "icon": "",
+    "weight": 2
 }

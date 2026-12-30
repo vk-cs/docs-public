@@ -13,7 +13,7 @@ OpenClaw features include:
 
 By using the OpenClaw service, you agree to the license agreements of [Marketplace VK Cloud](/ru/start/legal/offer/private-special-conditions/policy-marketplace) and [OpenClaw](https://github.com/openclaw/openclaw/blob/main/LICENSE).
 
-## {heading(Prerequisites)[id=marketplace-openclaw-prep]}
+## Prerequisites {params[anchor=marketplace-openclaw-prep]}
 
 To deploy the OpenClaw service on a VM in your VK Cloud project:
 
@@ -29,7 +29,7 @@ To deploy the OpenClaw service on a VM in your VK Cloud project:
     1. [Create](/en/networks/vnet/instructions/net#vnet-net-add) a network with internet access, if not already done.
     1. In the [subnet settings](/en/networks/vnet/instructions/net#vnet-net-add) where the VM will be hosted, disable the **Private DNS** option.
 
-## {heading({counter(openclaw)}. Connect the service)[id=marketplace-openclaw-enable]}
+## 1. Connect the service {params[anchor=marketplace-openclaw-enable]}
 
 1. In your VK Cloud [management console](https://msk.cloud.vk.com/app/en), go to the **Marketplace** section.
 1. On the **OpenClaw** service card, click the **Details** button.
@@ -77,11 +77,15 @@ To deploy the OpenClaw service on a VM in your VK Cloud project:
     - `os_user` — the system username for SSH login.
     - `keypair` — the private key for SSH connection to the virtual machine where the service is deployed.
 
-   {note:info}
-   If the access credentials are lost, [generate](/en/applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) new ones.
-   {/note}
+   <info>
 
-## {heading({counter(openclaw)}. Verify the service functionality)[id=marketplace-openclaw-check]}
+   
+   If the access credentials are lost, [generate](/en/applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) new ones.
+   
+
+   </info>
+
+## 2. Verify the service functionality {params[anchor=marketplace-openclaw-check]}
 
 1. Access the OpenClaw service web interface using one of the following methods:
 
@@ -94,7 +98,7 @@ To deploy the OpenClaw service on a VM in your VK Cloud project:
 
 1. Run a test task to verify that the agent correctly executes the scenario.
 
-## {heading({counter(openclaw)}. Add a model via the web interface)[id=marketplace-openclaw-add-model]}
+## 3. Add a model via the web interface {params[anchor=marketplace-openclaw-add-model]}
 
 1. In the OpenClaw service web interface, go to the **Config** section.
 1. Switch to **Raw** mode and add the settings for the required model to the JSON configuration without removing existing parameters.

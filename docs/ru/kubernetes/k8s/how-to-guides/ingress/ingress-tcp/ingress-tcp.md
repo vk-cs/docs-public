@@ -1,30 +1,34 @@
-# {heading(Развертывание Ingress-контроллера с TCP-балансировщиком)[id=k8s-ingress-tcp]}
+# Развертывание Ingress-контроллера с TCP-балансировщиком {params[number=1;position=prefix;anchor=k8s-ingress-tcp]}
 
-{note:warn}
-При развертывании Ingress-контроллера для него будет создан {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартный балансировщик нагрузки]}.
+<warn>
 
-Использование балансировщика {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифицируется]}.
-{/note}
 
-Ingress-контроллер можно развернуть {linkto(../../../concepts/network#k8s-network)[text=в связке с TCP-балансировщиком нагрузки]} платформы {var(cloud)}. Далее для примера будут созданы простые демоприложения и ресурс Ingress для проверки работоспособности контроллера. Далее предполагается, что будет развернут NGINX Ingress Controller. Однако предложенные подходы можно адаптировать и под другие Ingress-контроллеры, например, Traefik.
+При развертывании Ingress-контроллера для него будет создан [стандартный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types).
 
-## {heading(1. Подготовительные шаги)[id=k8s-ingress-tcp-prepare]}
+Использование балансировщика [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=magnum]}
+</warn>
+
+Ingress-контроллер можно развернуть [в связке с TCP-балансировщиком нагрузки](../../../concepts/network#k8s-network) платформы VK Cloud. Далее для примера будут созданы простые демоприложения и ресурс Ingress для проверки работоспособности контроллера. Далее предполагается, что будет развернут NGINX Ingress Controller. Однако предложенные подходы можно адаптировать и под другие Ingress-контроллеры, например, Traefik.
+
+## 1. Подготовительные шаги {params[number=1.1;position=prefix;anchor=k8s-ingress-tcp-prepare]}
+
+
+
+1. [Создайте](/ru/kubernetes/k8s/instructions/create-cluster/create-webui#k8s-create-webui) кластер Kubernetes актуальной версии, если это еще не сделано.
+
 
    При создании кластера выберите опцию **Назначить внешний IP**.
 
    Прочие параметры кластера выберите на свое усмотрение.
 
-1. {linkto(../../../instructions/addons/manage-addons#k8s-manage-addons-view)[text=Убедитесь]}, что аддон NGINX Ingress (`ingress-nginx`) **не установлен** в кластере. В демонстрационных целях Ingress-контроллер будет установлен вручную.
+1. [Убедитесь](../../../connect/kubectl#k8s-kubectl), что вы можете подключиться к кластеру с помощью `kubectl`.
 
-1. {linkto(../../../connect/kubectl#k8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
-
-1. {linkto(../../../install-tools/helm#k8s-helm)[text=Установите]} Helm, если утилита еще не установлена.
+1. [Установите](../../../install-tools/helm#k8s-helm) Helm, если утилита еще не установлена.
 
 1. Установите [curl](https://curl.se/docs/), если утилита еще не установлена.
 
-## {heading(2. Разверните демоприложения)[id=k8s-ingress-tcp-deploy-demo]}
+## 2. Разверните демоприложения {params[number=1.2;position=prefix;anchor=k8s-ingress-tcp-deploy-demo]}
 
 К этим приложениям будет организован доступ через Ingress-контроллер с помощью ресурса Ingress.
 
@@ -62,7 +66,7 @@ deployment.apps/coffee   2/2     2            2           ...
 deployment.apps/tea      3/3     3            3           ...
 ```
 
-## {heading(3. Установите Ingress-контроллер)[id=k8s-ingress-tcp-install-ingress]}
+## 3. Установите Ingress-контроллер {params[number=1.3;position=prefix;anchor=k8s-ingress-tcp-install-ingress]}
 
 При установке выберите режим работы c использованием [PROXY-протокола](https://www.haproxy.org/download/1.8/doc/proxy-protocol.txt), так как это необходимо для полноценного взаимодействия с TCP-балансировщиком нагрузки. Если установить Ingress-контроллер без поддержки этого протокола, то контроллер не сможет обрабатывать заголовки, содержащие информацию о непосредственном источнике запросов.
 
@@ -70,9 +74,14 @@ deployment.apps/tea      3/3     3            3           ...
 
 1. Добавьте Helm-репозиторий NGINX:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable
@@ -80,18 +89,22 @@ deployment.apps/tea      3/3     3            3           ...
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable; `
    helm repo update
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Установите Ingress-контроллер с поддержкой PROXY-протокола, выполнив команду:
 
@@ -116,7 +129,7 @@ deployment.apps/tea      3/3     3            3           ...
 
 Проверьте работоспособность Ingress-контроллера, перейдя в браузере по адресу `http://<IP-АДРЕС_БАЛАНСИРОВЩИКА>`. Если контроллер настроен корректно, отобразится страница со статусом `HTTP 404`.
 
-## {heading(4. Создайте ресурс Ingress)[id=k8s-ingress-tcp-create-ingress]}
+## 4. Создайте ресурс Ingress {params[number=1.4;position=prefix;anchor=k8s-ingress-tcp-create-ingress]}
 
 Ресурс Ingress опубликует сервисы `coffee-svc` и `tea-svc` через Ingress-контроллер, таким образом предоставив доступ к приложениям.
 
@@ -128,9 +141,13 @@ deployment.apps/tea      3/3     3            3           ...
 
    В этом секрете содержатся публичная и приватная части самоподписанного сертификата NGINX, который используется для доступа к опубликованным приложениям на домене `cafe.example.com`.
 
-   {note:warn}
+   <warn>
+
+   
    Приватная часть этого сертификата публично доступна в интернете, поэтому не используйте этот сертификат для защиты реальных приложений, работающих в промышленном окружении (production environment).
-   {/note}
+   
+
+   </warn>
 
 1. Загрузите манифест [cafe-secret.yaml](https://raw.githubusercontent.com/nginxinc/kubernetes-ingress/v2.4.0/examples/ingress-resources/complete-example/cafe-secret.yaml).
 
@@ -187,9 +204,9 @@ deployment.apps/tea      3/3     3            3           ...
                        /coffee   coffee-svc:80 (...)
    ```
 
-   Обратите внимание, что назначенный Ingress IP-адрес должен совпадать с IP-адресом, назначенном Ingress-контроллеру. Этот адрес принадлежит TCP-балансировщику платформы {var(cloud)}, который направляет входящий трафик в Ingress-контроллер.
+   Обратите внимание, что назначенный Ingress IP-адрес должен совпадать с IP-адресом, назначенном Ingress-контроллеру. Этот адрес принадлежит TCP-балансировщику платформы VK Cloud, который направляет входящий трафик в Ingress-контроллер.
 
-## {heading(5. Проверьте доступность приложений)[id=k8s-ingress-tcp-check]}
+## 5. Проверьте доступность приложений {params[number=1.5;position=prefix;anchor=k8s-ingress-tcp-check]}
 
 1. Проверьте, что поды с именами `tea` и `coffee` существуют, получив список всех подов в пространстве имен `default`:
 
@@ -199,9 +216,14 @@ deployment.apps/tea      3/3     3            3           ...
 
 1. Выполните команду:
 
-   {tabs}
-
-   {tab(Coffee)}
+   <tabs>
+   <tablist>
+   <tab>Coffee</tab>
+   <tab>Tea</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<IP-адрес Ingress> https://cafe.example.com/coffee
@@ -219,13 +241,16 @@ deployment.apps/tea      3/3     3            3           ...
 
    Получение подобных ответов означает, что Ingress-контроллер корректно настроен:
 
-   - взаимодействует с TCP-балансировщиком нагрузки {var(cloud)};
+   - взаимодействует с TCP-балансировщиком нагрузки VK Cloud;
    - терминирует SSL/TLS-сессии;
    - обеспечивает доступ к сервисам, соответствующим развернутым приложениям.
 
-   {/tab}
-
-   {tab(Tea)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<IP-адрес Ingress> https://cafe.example.com/tea
@@ -243,27 +268,37 @@ deployment.apps/tea      3/3     3            3           ...
 
    Получение подобных ответов означает, что Ingress-контроллер корректно настроен:
 
-   - взаимодействует с TCP-балансировщиком нагрузки {var(cloud)};
+   - взаимодействует с TCP-балансировщиком нагрузки VK Cloud;
    - терминирует SSL/TLS-сессии;
    - обеспечивает доступ к сервисам, соответствующим развернутым приложениям.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Удалите неиспользуемые ресурсы)[id=k8s-ingress-tcp-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=k8s-ingress-tcp-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы Ingress-контроллера, вам больше не нужны, удалите их:
 
 1. Удалите ресурсы, описанные в файлах манифестов, приложение `example-nginx-ingress-tcp`, а также пространство имен `example-nginx-ingress-tcp` и связанные с ним ресурсы:
 
-   {note:info}
+   <info>
+
+   
    Также будет удален TCP-балансировщик нагрузки, созданный для Ingress-контроллера.
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml
@@ -274,9 +309,12 @@ deployment.apps/tea      3/3     3            3           ...
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml; `
@@ -286,10 +324,10 @@ deployment.apps/tea      3/3     3            3           ...
    kubectl delete namespace example-nginx-ingress-tcp
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{ifdef(public)}
-{include(/ru/_includes/_delete-test-cluster-short.md)}
-{/ifdef}
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

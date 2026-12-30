@@ -1,18 +1,28 @@
-# {heading(Image-based қосымшаның метрикалары)[id=ib_cloud_monitoring_app]}
+# Image-based қосымшаның метрикалары {params[number=1;position=prefix;anchor=ib_cloud_monitoring_app]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Метрикаларды жинау)[id=collect_metrics]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Метрикаларды жинау {params[number=1.1;position=prefix;anchor=collect_metrics]}
 
 ВМ жүйелік метрикаларына қоса image-based қосымшаның метрикаларын жинау үшін:
 
-1. ВМ жүйелік метрикаларын жинауды баптаңыз (толығырақ — {linkto(../ib_cloud_monitoring_telegraf#ib_cloud_monitoring_telegraf)[text=%text]} бөлімінде).
+1. ВМ жүйелік метрикаларын жинауды баптаңыз (толығырақ — [Мониторинг агенті](../ib_cloud_monitoring_telegraf#ib_cloud_monitoring_telegraf) бөлімінде).
 1. Image-based қосымшаның сервистік пакетінің құрамындағы `plans/<PLAN_NAME>/deployment/deploy.tf` манифестінде prometheus-плагинді баптаңыз:
 
    1. `/etc/telegraf/telegraf.d` каталогінде `metrics.conf` файлын жасап, prometheus-плагинінің баптауларын көрсетіңіз.
    1. Егер `/etc/telegraf/telegraf.d/` каталогіне (барлық файлдарымен бірге) `telegraf` иесі мен `telegraf` тобы тағайындалмаса, оларды тағайындаңыз.
 
-      {caption(Prometheus-плагинді баптау)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Prometheus-плагинді баптау</div>
+      <div class="pp-caption-block__content">
+
       ```hcl
       resource "ivkcs_agent_exec" "monitoring" {
       ...
@@ -43,14 +53,16 @@
       ...
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
    Мұнда:
 
    * `<NAME>` — метрикалардың префиксі. Мән бос болмауы керек. Егер `name_override` параметрі көрсетілмесе, әдепкі мән — `prometheus` қолданылады.
    * `<METRICS_URL>` — image-based қосымша метрикаларды береді URL-мекенжайы. Мысалы, `http://localhost:8428/metrics`.
 
-## {heading(Жиналған метрикалардың мысалы)[id=collected_metrics_example]}
+## Жиналған метрикалардың мысалы {params[number=1.2;position=prefix;anchor=collected_metrics_example]}
 
 Мысалы, image-based қосымша метрикаларды `http://localhost:8428/metrics` мекенжайы бойынша келесі форматта береді:
 

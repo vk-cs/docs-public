@@ -1,12 +1,19 @@
-# {heading(Tariff option examples)[id=tariff-examples]}
+# Tariff option examples {params[number=1;position=prefix;anchor=tariff-examples]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Free)[id=free-options]}
 
-### {heading(Immutable option of the integer type)[id=integer_const]}
+<info>
 
-![pic1](../assets/Option_int_const_example.png){params[width=40%]}
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Free {params[number=1.1;position=prefix;anchor=free-options]}
+
+### Immutable option of the integer type {params[number=1.1.1;position=prefix;anchor=integer_const]}
+
+<img src="../assets/Option_int_const_example.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
 ```yaml
 actions:
@@ -30,9 +37,9 @@ Here:
     - `type` — the type of the tariff option. Specify `integer`.
     - `const` — the value of the tariff option.
 
-### {heading(Option of the integer type with value selection from a list)[id=integer_list]}
+### Option of the integer type with value selection from a list {params[number=1.1.2;position=prefix;anchor=integer_list]}
 
-![pic1](../assets/Option_int_enum_example.png){params[width=60%]}
+<img src="../assets/Option_int_enum_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
 
 ```yaml
 actions:
@@ -57,7 +64,7 @@ Here:
     - `enum` — the possible values of the tariff option.
     - `default` — the default value.
 
-### {heading(Option of the integer type with an increment step of 1)[id=integer_step_1]}
+### Option of the integer type with an increment step of 1 {params[number=1.1.3;position=prefix;anchor=integer_step_1]}
 
 Before changing the value:
 
@@ -93,7 +100,7 @@ Here:
     If the parameter is not set, the default value will be `0`.
     - `minimum` and `maximum` — the maximum and minimum values of the tariff option (optional).
 
-### {heading(Option of the integer type with a custom increment step)[id=integer_users_step]}
+### Option of the integer type with a custom increment step {params[number=1.1.4;position=prefix;anchor=integer_users_step]}
 
 ```yaml
 actions:
@@ -153,9 +160,9 @@ Free tariff option of the integer type with a custom increment step (billing.bas
 
 ![pic1](../assets/Option_int_with_user_step_free2.png)
 
-### {heading(Free constant tariff option of the string type)[id=string_const]}
+### Free constant tariff option of the string type {params[number=1.1.5;position=prefix;anchor=string_const]}
 
-![pic1](../assets/Option_string_const_example.png){params[width=60%]}
+<img src="../assets/Option_string_const_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
 
 ```yaml
 actions:
@@ -178,9 +185,9 @@ Here:
     - `type` — the type of the tariff option. Specify `string`.
     - `const` — the value of the tariff option.
 
-### {heading(Free tariff option of the string type with value input)[id=string_input]}
+### Free tariff option of the string type with value input {params[number=1.1.6;position=prefix;anchor=string_input]}
 
-![pic1](../assets/Option_string_input.png){params[width=40%]}
+<img src="../assets/Option_string_input.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
 ```yaml
 actions:
@@ -204,9 +211,9 @@ Here:
     - `default` — the default value.
     - Additional parameters given in the [reference](../../../manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_string) (optional).
 
-### {heading(Free tariff option of the string type with value selection from a list)[id=string_list]}
+### Free tariff option of the string type with value selection from a list {params[number=1.1.7;position=prefix;anchor=string_list]}
 
-![pic1](../assets/Option_string_enum_example.png){params[width=55%]}
+<img src="../assets/Option_string_enum_example.png" alt="pic1" class="pp-img--align-left" width="55%" />
 
 ```yaml
 actions:
@@ -234,9 +241,9 @@ Here:
 
 Below is shown how the option from this example will be displayed in the tariff plan configuration wizard.
 
-### {heading(Free constant tariff option of the boolean type)[id=boolean_const]}
+### Free constant tariff option of the boolean type {params[number=1.1.8;position=prefix;anchor=boolean_const]}
 
-![pic1](../assets/Option_bool_const.png){params[width=40%]}
+<img src="../assets/Option_bool_const.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
 ```yaml
 actions:
@@ -260,9 +267,9 @@ Here:
     - `type` — the type of the tariff option. Specify `boolean`.
     - `const` — the value of the tariff option.
 
-### {heading(Free boolean switch tariff option)[id=boolean_switch]}
+### Free boolean switch tariff option {params[number=1.1.9;position=prefix;anchor=boolean_switch]}
 
-![pic1](../assets/Option_bool.png){params[width=50%]}
+<img src="../assets/Option_bool.png" alt="pic1" class="pp-img--align-left" width="50%" />
 
 ```yaml
 actions:
@@ -290,9 +297,9 @@ Here:
 
 Below is shown how the option from this example will be displayed in the tariff plan configuration wizard.
 
-## {heading(Prepaid tariff options)[id=prepaid]}
+## Prepaid tariff options {params[number=1.2;position=prefix;anchor=prepaid]}
 
-### {heading(Prepaid tariff option of the integer type with an increment step)[id=prepaid-int]}
+### Prepaid tariff option of the integer type with an increment step {params[number=1.2.1;position=prefix;anchor=prepaid-int]}
 
 Here:
 
@@ -336,9 +343,9 @@ Here:
 
     ![pic1](../assets/Option_int_with_user_step_prepayed3.png)
 
-### {heading(Prepaid boolean switch tariff option)[id=prepaid_boolean]}
+### Prepaid boolean switch tariff option {params[number=1.2.2;position=prefix;anchor=prepaid_boolean]}
 
-![pic1](../assets/option_bool_paid.png){params[width=90%]}
+<img src="../assets/option_bool_paid.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
 ```yaml
 actions:
@@ -369,15 +376,17 @@ Here:
 
 - `billing` — a sequence of one value of the integer type, `cost` — the cost of the option when the switch is in the active position.
 
-## {heading(Tariff option of the integer or number type)[id=postpaid_integer_or_number]}
+## Tariff option of the integer or number type {params[number=1.3;position=prefix;anchor=postpaid_integer_or_number]}
 
-{note:warn}
+<warn>
+
+
 
 For a [postpaid tariff option](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push), the name of the YAML file must match the value of `param` in the API request for transmitting metrics on the actually used resources that your service will send to Marketplace.
 
-{/note}
+</warn>
 
-![pic1](../assets/option_postpayed_ib.png){params[width=75%]}
+<img src="../assets/option_postpayed_ib.png" alt="pic1" class="pp-img--align-left" width="75%" />
 
 ```yaml
 actions:
@@ -409,11 +418,11 @@ Here:
     - `hint` — the description of the tariff option (optional).
     - `type` — the type of the tariff option. Specify `integer` or `number`.
 
-## {heading(Tariff options of the datasource type)[id=datasource]}
+## Tariff options of the datasource type {params[number=1.4;position=prefix;anchor=datasource]}
 
-### {heading(VM type)[id=datasource_vm]}
+### VM type {params[number=1.4.1;position=prefix;anchor=datasource_vm]}
 
-![pic1](../assets/Option_datasource_flavor.png){params[width=45%]}
+<img src="../assets/Option_datasource_flavor.png" alt="pic1" class="pp-img--align-left" width="45%" />
 
 ```yaml
 actions:
@@ -440,9 +449,9 @@ Here:
 
 Below is shown how the option from this example will be displayed in the tariff plan configuration wizard.
 
-### {heading(Availability zone)[id=datasource_az]}
+### Availability zone {params[number=1.4.2;position=prefix;anchor=datasource_az]}
 
-![pic1](../assets/Option_datasource_az.png){params[width=45%]}
+<img src="../assets/Option_datasource_az.png" alt="pic1" class="pp-img--align-left" width="45%" />
 
 ```yaml
 actions:
@@ -470,7 +479,7 @@ Here:
 
 Below is shown how the option from this example will be displayed in the tariff plan configuration wizard.
 
-### {heading(Subnet)[id=datasource_subnet]}
+### Subnet {params[number=1.4.3;position=prefix;anchor=datasource_subnet]}
 
 ```yaml
 actions:
@@ -496,11 +505,11 @@ Here:
 
 Below is shown how the option from this example will be displayed in the tariff plan configuration wizard.
 
-![pic1](../assets/Option_datasource_subnet.png){params[width=40%]}
+<img src="../assets/Option_datasource_subnet.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
-### {heading(Network)[id=datasource_net]}
+### Network {params[number=1.4.4;position=prefix;anchor=datasource_net]}
 
-![pic1](../assets/Option_datasource_net.png){params[width=55%]}
+<img src="../assets/Option_datasource_net.png" alt="pic1" class="pp-img--align-left" width="55%" />
 
 ```yaml
 actions:
@@ -535,9 +544,9 @@ Here:
 
 Below is shown how the option from this example will be displayed in the tariff plan configuration wizard.
 
-### {heading(Disk)[id=disk]}
+### Disk {params[number=1.4.5;position=prefix;anchor=disk]}
 
-![pic1](../assets/Option_datasource_volume.png){params[width=40%]}
+<img src="../assets/Option_datasource_volume.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
 A disk is described by two tariff options (two separate YAML files):
 
@@ -592,11 +601,15 @@ To describe a disk:
     - `maximum` and `minimum` — the maximum and minimum values (optional).
     - `tag` — a tag. The value must be the same as in the file describing the disk type.
 
-    {note:info}
+    <info>
+
+    
 
     Disk size is measured in GB.
 
-    {/note}
+    
+
+    </info>
 
     Example of a disk size description via a tariff option of the `integer` type with a change step of 1, `YAML` format:
 
@@ -613,8 +626,10 @@ To describe a disk:
       tag: disk1
     ```
 
-{note:warn}
+<warn>
+
+
 
 The cost of a disk is determined by the cloud platform tariffs, so it cannot be specified in the tariff option description.
 
-{/note}
+</warn>

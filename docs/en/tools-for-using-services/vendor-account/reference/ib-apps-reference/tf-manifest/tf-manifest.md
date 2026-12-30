@@ -7,48 +7,70 @@ The manifest uses the following elements:
 * `data-sources` — data sources that allow obtaining specific information from the [Terraform provider](#tf_providers), for example, getting available VM types or getting script execution results.
 * `outputs` — output parameters, the results of the manifest execution.
 
-## {heading(Terraform resource and data source providers)[id=tf_providers]}
+## Terraform resource and data source providers {params[anchor=tf_providers]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-[cols="2,5,2", options="header"]
-|===
-|Name
-|Description
-|Designation in the manifest
 
-|VK CS
-|Contains resources and data sources for describing service infrastructure.
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 55.5555%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Designation in the manifest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Contains resources and data sources for describing service infrastructure.
 
 The full list of resources and data sources is provided in the [provider's official documentation](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-Examples of manifests describing resource creation are provided in the [how-to guides](/en/tools-for-using-services/terraform/how-to-guides) for using Terraform
-|`vkcs`
+Examples of manifests describing resource creation are provided in the [how-to guides](/en/tools-for-using-services/terraform/how-to-guides) for using Terraform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`vkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS Infra (iVK CS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Contains resources and data sources that extend the capabilities of the VK CS provider, for example, allowing to track the state of a service instance, run scripts, and use their results during deployment. Bash and Python are supported for scripts.
 
-|VK CS Infra (iVK CS)
-|Contains resources and data sources that extend the capabilities of the VK CS provider, for example, allowing to track the state of a service instance, run scripts, and use their results during deployment. Bash and Python are supported for scripts.
+Resources and data sources are described in the [VK CS Infra (iVK CS) provider reference](../../../manage-apps/ivkcs)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ivkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Null</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The provider's resources are used to launch external processes or actions not directly related to infrastructure resources</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`null`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Random</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The provider's resources are used to generate passwords for accessing the service instance. For more details, see the [provider's official documentation](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`random`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The provider's resources are used to configure time-based interactions between other resources, for example, to create a pause or a timestamp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`time`</p></td>
+</tr>
+</tbody>
+</table>
 
-Resources and data sources are described in the [VK CS Infra (iVK CS) provider reference](../../../manage-apps/ivkcs)
-|`ivkcs`
-
-|Null
-|The provider's resources are used to launch external processes or actions not directly related to infrastructure resources
-|`null`
-
-|Random
-|The provider's resources are used to generate passwords for accessing the service instance. For more details, see the [provider's official documentation](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)
-|`random`
-
-|Time
-|The provider's resources are used to configure time-based interactions between other resources, for example, to create a pause or a timestamp
-|`time`
-|===
-
-## {heading(Terraform manifest components)[id=tf_manifest_parts]}
+## Terraform manifest components {params[anchor=tf_manifest_parts]}
 
 The diagram of a Terraform manifest describing the steps of deploying a service on a VM in VK Cloud:
 
-![pic1](../assets/steps_tf.png){params[noBorder=true]}
+<img src="../assets/steps_tf.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
 
 The specific steps of service deployment depend on the infrastructure required for your service and its settings.
 
@@ -69,16 +91,20 @@ Optional components that are described using [iVK CS provider resources](/en/too
 * [Using monitoring](../tfmanifest_monitoring) during service deployment or reinstallation.
 * Using the [DNS of the VK Cloud platform](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_dns).
 
-   {note:warn}
+   <warn>
+
+   
 
    Resource DNS records created during manifest execution cannot be managed through the VK Cloud personal dashboard, for example, they cannot be deleted.
 
-   {/note}
+   
+
+   </warn>
 
 * [Creating VK Object Storage buckets](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_s3). The created buckets will be displayed in the VK Cloud personal dashboard.
 * [Rebooting a VM](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_compute_instance_reboot) during service deployment.
 
-## {heading(Example of a Terraform manifest)[id=tf_manifest_example]}
+## Example of a Terraform manifest {params[anchor=tf_manifest_example]}
 
 Below is a manifest for deploying the Grafana service on a single VM using:
 

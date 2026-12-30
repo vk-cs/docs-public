@@ -18,13 +18,13 @@ Kubernetes clusters in the Managed Containers service are tightly integrated wit
 - The cluster [supports](#storage_types) storage provided by the VK Cloud platform. Block storage support is implemented using [Cinder CSI](#working_with_container_storage_interface_csi).
 - [Pre-configured storage classes](#mk8s-storage-storage-classes) that implement different [persistent volume reclaim policies](/en/kubernetes/mk8s/reference/pvs-and-pvcs#mk8s-pvs-and-pvcs-release) are available for block storage in the cluster.
 
-## {heading(Managing persistent volumes (PVs))[id=pv-disks]}
+## Managing persistent volumes (PVs) {params[anchor=pv-disks]}
 
 In the Managed Containers service, you can [manage](/en/kubernetes/mk8s/instructions/manage-pvs) PVs created for Kubernetes clusters. Such PVs are located in the [service project](/en/kubernetes/mk8s/concepts/cluster-generations#service-projects) managed by the VK Cloud platform. If you want to keep access to the data located on these PVs when deleting or moving the cluster, you can move the PVs from the service project to yours.
 
 You can only move or delete a PV if it is not connected to a node group.
 
-## {heading(Supported VK Cloud storage types)[id=storage_types]}
+## Supported VK Cloud storage types {params[anchor=storage_types]}
 
 - Block storages:
 
@@ -34,7 +34,7 @@ You can only move or delete a PV if it is not connected to a node group.
 
 - [File Storage](https://www.snia.org/education/what-is-nas) connected via [NFS](https://www.ibm.com/docs/en/aix/7.1?topic=management-network-file-system) and [CIFS](https://learn.microsoft.com/en-us/windows/win32/fileio/microsoft-smb-protocol-and-cifs-protocol-overview).
 
-## {heading(Working with Container Storage Interface (CSI))[id=working_with_container_storage_interface_csi]}
+## Working with Container Storage Interface (CSI) {params[anchor=working_with_container_storage_interface_csi]}
 
 Kubernetes clusters use [OpenStack Cinder](https://docs.openstack.org/cinder/latest/) to integrate with block storage in VK Cloud.
 
@@ -56,7 +56,7 @@ Using Cinder CSI allows you to:
   - When a volume is dynamically provisioned, the disk corresponding to that volume in VK Cloud will be automatically created.
   - If the `Delete` reclaim policy is set for a volume, the associated volume and the corresponding disk in VK Cloud will be deleted after the PVC is deleted.
 
-## {heading(Available reclaim policies for persistent volumes)[id=mk8s-storage-reclaim-policies]}
+## Available reclaim policies for persistent volumes {params[anchor=mk8s-storage-reclaim-policies]}
 
 A [reclaim policy](/en/kubernetes/mk8s/reference/pvs-and-pvcs#mk8s-pvs-and-pvcs-release) can be set for a PV. The policy will be triggered when the PVC associated with that volume is deleted:
 
@@ -68,13 +68,17 @@ A [reclaim policy](/en/kubernetes/mk8s/reference/pvs-and-pvcs#mk8s-pvs-and-pvcs-
 
   This policy is only applicable to block storage.
 
-  {note:warn}
+  <warn>
+
+  
 
   Use this policy and the storage classes that implement it with caution: deleting a PVC will cause the PV and the disk corresponding to that volume to be deleted.
 
-  {/note}
+  
 
-## {heading(Pre-configured storage classes)[id=mk8s-storage-storage-classes]}
+  </warn>
+
+## Pre-configured storage classes {params[anchor=mk8s-storage-storage-classes]}
 
 When using [dynamic provisioning](/en/kubernetes/mk8s/reference/pvs-and-pvcs#dynamic-provisioning) of a persistent volume, a storage class must be specified. The default storage class is not configured in Kubernetes clusters you create in the Managed Containers service. You can either set the default class manually, or explicitly specify the required class when creating a PVC.
 
@@ -85,140 +89,184 @@ In Managed Containers, there are pre-configured storage classes that use Cinder 
 
 Each storage class has a reclaim policy configured for it.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Moscow region</tab>
+<tab>Any region and availability zone</tab>
+</tablist>
+<tabpanel>
 
-{tab(Moscow region)}
 
-[cols="1,1,1,1", options="header"]
-|===
 
-| Storage class name
-| Cinder CSI storage type
-| Availability zone
-| Reclaim policy
-
-| csi-ceph-ssd-gz1                
-| `ceph-ssd`
-| GZ1                 
-| Delete
-
-| csi-ceph-ssd-gz1-retain         
-| `ceph-ssd`
-| GZ1                 
-| Retain
-
-| csi-ceph-ssd-me1                
-|`ceph-ssd`
-| ME1                 
-| Delete
-
-| csi-ceph-ssd-me1-retain         
-| `ceph-ssd`
-| ME1                 
-| Retain
-
-| csi-ceph-ssd-pa2                
-|`ceph-ssd`
-| PA2                 
-| Delete
-
-| csi-ceph-ssd-pa2-retain         
-| `ceph-ssd`
-| PA2                 
-| Retain
-
-| csi-high-iops-gz1               
-|`high-iops`
-| GZ1                 
-| Delete
-
-| csi-high-iops-gz1-retain        
-| `high-iops`
-| GZ1                 
-| Retain
-
-| csi-high-iops-me1               
-| `high-iops`
-| ME1                 
-| Delete
-
-| csi-high-iops-me1-retain        
-| `high-iops`
-| ME1                 
-| Retain
-
-| csi-high-iops-pa2               
-| `high-iops`
-| PA2                 
-| Delete
-
-| csi-high-iops-pa2-retain        
-| `high-iops`
-| PA2              
-| Retain
-
-| csi-highops-ha-me1              
-| `high-iops-ha`
-| ME1                 
-| Delete
-
-| csi-highops-ha-me1-retain       
-| `high-iops-ha`
-| ME1                 
-| Retain
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Storage class name</th>
+<th class="tableblock halign-left valign-top"> Cinder CSI storage type</th>
+<th class="tableblock halign-left valign-top"> Availability zone</th>
+<th class="tableblock halign-left valign-top"> Reclaim policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-ceph-ssd-gz1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `ceph-ssd`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> GZ1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-ceph-ssd-gz1-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `ceph-ssd`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> GZ1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-ceph-ssd-me1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ceph-ssd`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ME1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-ceph-ssd-me1-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `ceph-ssd`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ME1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-ceph-ssd-pa2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ceph-ssd`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-ceph-ssd-pa2-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `ceph-ssd`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-high-iops-gz1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`high-iops`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> GZ1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-high-iops-gz1-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> GZ1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-high-iops-me1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ME1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-high-iops-me1-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ME1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-high-iops-pa2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-high-iops-pa2-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-highops-ha-me1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops-ha`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ME1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-highops-ha-me1-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops-ha`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ME1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+</tbody>
+</table>
 
 All the storage classes listed:
 
 - Allow for volume expansion (`allowVolumeExpansion: true`).
 - Use immediate volume provisioning and binding (`volumeBindingMode: Immediate`).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Any region and availability zone)}
 
-[cols="1,1,1",options="header"]
-|===
 
-| Storage class name
-| Cinder CSI storage type
-| Reclaim policy
-
-| csi-ceph-ssd                    
-| `ceph-ssd`
-| Delete
-
-| csi-ceph-ssd-retain             
-| `ceph-ssd`
-| Retain
-
-| csi-high-iops                   
-| `high-iops`
-| Delete
-
-| csi-high-iops-retain            
-|`high-iops`
-| Retain
-
-| csi-highops-ha                  
-| `high-iops-ha`
-| Delete
-
-| csi-highops-ha-retain           
-| `high-iops-ha`
-| Retain
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Storage class name</th>
+<th class="tableblock halign-left valign-top"> Cinder CSI storage type</th>
+<th class="tableblock halign-left valign-top"> Reclaim policy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-ceph-ssd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `ceph-ssd`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-ceph-ssd-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `ceph-ssd`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-high-iops</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-high-iops-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`high-iops`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-highops-ha</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops-ha`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Delete</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> csi-highops-ha-retain</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `high-iops-ha`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retain</p></td>
+</tr>
+</tbody>
+</table>
 
 All the storage classes listed:
 
 - Allow for volume expansion (`allowVolumeExpansion: true`).
 - Allow Kubernetes to delay creating and binding a [persistent volume](/en/kubernetes/mk8s/reference/pvs-and-pvcs) until the first pod that uses the respective [Persistent Volume Claim](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#introduction) is created (`volumeBindingMode: WaitForFirstConsumer`).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(See also)[id=mk8s-storage-see-also]}
+## See also {params[anchor=mk8s-storage-see-also]}
 
 - [Container service overview](/en/kubernetes/mk8s/concepts/about).
 - [Container service architecture](/en/kubernetes/mk8s/concepts/architecture).

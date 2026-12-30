@@ -1,4 +1,4 @@
-# {heading(Загрузка конфигурации сервиса в брокер)[id=saas_broker_add_configuration]}
+# Загрузка конфигурации сервиса в брокер {params[number=1;position=prefix;anchor=saas_broker_add_configuration]}
 
 Загрузите конфигурацию сервиса в брокер. Если SaaS-брокер создан по шаблону, то выполните действия:
 
@@ -19,7 +19,10 @@
       }
       ```
 
-   {caption(Пример содержимого файла `plan_mapping.json`)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример содержимого файла `plan_mapping.json`</div>
+   <div class="pp-caption-block__content">
+
    ```json
    {
      "VKT": {
@@ -30,7 +33,9 @@
      }
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. В директории с брокером переименуйте файл `.env.example` в `.env`.
 1. В файле `.env` укажите имя сервиса в `BROKER_MODE`:
 

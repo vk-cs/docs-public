@@ -1,13 +1,7 @@
 {
-  "title": "Image-based қосымшаның конфигурациялық файлдарының тізімі",
-  "shortDescription": "",
-  "metaDescription": "Image-based қосымшаның конфигурациялық файлдарының тізімі",
-  "sectionTitle": "Image-based қосымшаның конфигурациялық файлдарының тізімі",
-  "weight": 1,
-  "uuid": "140f666e-0df0-4d7b-9411-53d363444b76",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Image-based қосымшаның конфигурациялық файлдарының тізімі",
+    "shortDescription": "",
+    "metaDescription": "Image-based қосымшаның конфигурациялық файлдарының тізімі",
+    "sectionTitle": "Image-based қосымшаның конфигурациялық файлдарының тізімі",
+    "weight": 1
 }

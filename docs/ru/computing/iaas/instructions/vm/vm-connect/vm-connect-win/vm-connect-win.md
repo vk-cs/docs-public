@@ -1,38 +1,51 @@
-# {heading(Подключение к ВМ Windows)[id=iaas-vm-connect-win]}
+# Подключение к ВМ Windows {params[number=1;position=prefix;anchor=iaas-vm-connect-win]}
 
 Рекомендуемый способ подключения к виртуальной машине Windows — по протоколу RDP (Remote Desktop Protocol).
 
-## {heading({counter(vm_win)}. Проверьте возможность подключения по RDP)[id=iaas-vm-connect-win-rdp]}
+## 1. Проверьте возможность подключения по RDP {params[number=1.1;position=prefix;anchor=iaas-vm-connect-win-rdp]}
 
 Убедитесь, что выполняются следующие условия:
 
 - виртуальная машина запущена и процесс загрузки ОС завершился;
 - в настройках сети ВМ разрешен удаленный доступ по протоколу RDP (TCP-порт `3389`);
-- у ВМ есть внешний IP-адрес ({linkto(../../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP]}), доступный для подключения.
+- у ВМ есть внешний IP-адрес ([Floating IP](../../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)), доступный для подключения.
 
-  {note:info}
+  <info>
+
+  
   Внешний IP-адрес ВМ можно посмотреть в [личном кабинете](https://msk.cloud.vk.ru/app/) VK Cloud в разделе **Облачные вычисления → Виртуальные машины**.
-  {/note}
+  
+
+  </info>
 
 Вместо внешнего IP-адреса можно использовать полное доменное имя виртуальной машины (FQDN). Для подключения по полному доменному имени требуются правильно настроенные DNS-записи.
 
-{note:info}
-VK Cloud предоставляет {linkto(../../../../../../networks/dns/instructions/publicdns#dns-publicdns)[text=DNS-серверы]}, на которые вы можете делегировать свой домен.
-{/note}
+<info>
 
-Если подключение к виртуальной машине по RDP невозможно или недоступно, используйте {linkto(../../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=VNC-консоль]}.
 
-## {heading({counter(vm_win)}. Подготовьте учетные данные)[id=iaas-vm-connect-win-credentials]}
+VK Cloud предоставляет [DNS-серверы](../../../../../../networks/dns/instructions/publicdns#dns-publicdns), на которые вы можете делегировать свой домен.
 
-1. {linkto(../../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=Узнайте]} имя созданного по умолчанию пользователя ОС.
-1. {linkto(../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password)[text=Установите]} пароль для входа в ОС и запишите имя пользователя и пароль.
-1. Если пароль был утрачен, {linkto(../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password)[text=сбросьте]} его.
+</info>
 
-## {heading({counter(vm_win)}. Подключитесь к ВМ)[id=iaas-vm-connect-win-vm]}
+Если подключение к виртуальной машине по RDP невозможно или недоступно, используйте [VNC-консоль](../../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc).
 
-{tabs}
+## 2. Подготовьте учетные данные {params[number=1.2;position=prefix;anchor=iaas-vm-connect-win-credentials]}
 
-{tab(Linux)}
+1. [Узнайте](../../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account) имя созданного по умолчанию пользователя ОС.
+1. [Установите](../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password) пароль для входа в ОС и запишите имя пользователя и пароль.
+1. Если пароль был утрачен, [сбросьте](../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password) его.
+
+## 3. Подключитесь к ВМ {params[number=1.3;position=prefix;anchor=iaas-vm-connect-win-vm]}
+
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>macOS</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
+
+
 
 В Linux для подключения по RDP используйте утилиту Remmina.
 
@@ -58,9 +71,10 @@ VK Cloud предоставляет {linkto(../../../../../../networks/dns/instr
 
 1. Нажмите кнопку **Save and Connect** для подключения к ВМ. Новое подключение при этом сохранится в списке.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(macOS)}
+
 
 В macOS для подключения по RDP используйте программу Microsoft Remote Desktop. Укажите параметры подключения вручную или с помощью файла конфигурации RDP.
 
@@ -96,21 +110,23 @@ VK Cloud предоставляет {linkto(../../../../../../networks/dns/instr
 
 1. Найдите новое подключение в списке и дважды кликните на него, чтобы подключиться к ВМ.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 Для подключения по RDP укажите параметры подключения вручную или с помощью файла конфигурации RDP.
 
-{cut(Как получить файл конфигурации RDP для ВМ VK Cloud)}
+<details>
+<summary>Как получить файл конфигурации RDP для ВМ VK Cloud</summary>
+
 
 1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления → Виртуальные машины**.
 1. Нажмите на имя нужной ВМ, чтобы перейти на страницу ВМ.
 1. Перейдите на вкладку **Общая информация** и выберите вкладку **Windows** внизу страницы.
 1. Нажмите кнопку **Скачать конфиг RDP**.
-
-{/cut}
+</details>
 
 Подключитесь к виртуальной машине:
 
@@ -136,10 +152,12 @@ VK Cloud предоставляет {linkto(../../../../../../networks/dns/instr
      1. Нажмите кнопку **Подключить** и повторно подтвердите подключение в открывшемся окне.
      1. В окне входа в операционную систему введите `<ПАРОЛЬ>`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 При первом подключении подтвердите использование сертификата.
-{/note}
+
+</info>

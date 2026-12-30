@@ -1,21 +1,28 @@
-# {heading(Пайдалану External Secrets Operator)[id=mk8s-external-secrets-operator]}
+# Пайдалану External Secrets Operator {params[number=1;position=prefix;anchor=mk8s-external-secrets-operator]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../../concepts/addons-and-settings/addons#mk8s-addons-eso)[text=External Secrets Operator]} аддонын қолданып, VK Cloud [құпия менеджері](/kz/security/secret-manager/concepts/about#sm-about "change-lang") сақталған Kubernetes секреттерімен синхронизацияны баптаңыз.
 
-## {heading(Дайындық қадамдары)[id=mk8s-eso-prepare]}
+<info>
 
-1. {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=Жоқ болса]} жаңа нұсқасы бар кластер жасаңыз.
-1. Кластерге `kubectl` арқылы қосыла алатыныңызға көз {linkto(../../connect/kubectl#mk8s-kubectl)[text=жеткізіңіз]}.
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-eso#mk8s-install-advanced-eso)[text=External Secrets Operator аддонын орнатыңыз]}, егер бұрын жасалмаған болса.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=API арқылы қолжетімділікті қосыңыз]}, егер бұрын жасалмаған болса.
 
-## {heading({counter(eso)}. Секрет менеджерінде секрет жасаңыз)[id=mk8s-eso-kms]}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[External Secrets Operator](../../concepts/addons-and-settings/addons#mk8s-addons-eso) аддонын қолданып, VK Cloud [құпия менеджері](/kz/security/secret-manager/concepts/about#sm-about "change-lang") сақталған Kubernetes секреттерімен синхронизацияны баптаңыз.
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-eso-prepare]}
+
+1. [Жоқ болса](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) жаңа нұсқасы бар кластер жасаңыз.
+1. Кластерге `kubectl` арқылы қосыла алатыныңызға көз [жеткізіңіз](../../connect/kubectl#mk8s-kubectl).
+1. [External Secrets Operator аддонын орнатыңыз](../../instructions/addons/advanced-installation/install-advanced-eso#mk8s-install-advanced-eso), егер бұрын жасалмаған болса.
+1. [API арқылы қолжетімділікті қосыңыз](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate), егер бұрын жасалмаған болса.
+
+## 1. Секрет менеджерінде секрет жасаңыз {params[number=1.2;position=prefix;anchor=mk8s-eso-kms]}
 
 VK Cloud құпия менеджерінде құпия [жасаңыз](/kz/security/secret-manager/instructions/manage-secret#sm-manage-create "change-lang") және оған ерікті кілттерді қосыңыз. Әрі қарай, мысал үшін `external-secret` идентификаторы бар құпия қолданылады.
 
-## {heading({counter(eso)}. Kubernetes секретін жасаңыз)[id=mk8s-eso-create]}
+## 2. Kubernetes секретін жасаңыз {params[number=1.3;position=prefix;anchor=mk8s-eso-create]}
 
 1. `external-secrets-operator` namespace жасаңыз, егер бұрын жасалмаған болса:
 
@@ -44,7 +51,7 @@ VK Cloud құпия менеджерінде құпия [жасаңыз](/kz/sec
    kubectl apply -f password.yaml
    ```
 
-## {heading({counter(eso)}. SecretStore жасаңыз)[id=mk8s-eso-store]}
+## 3. SecretStore жасаңыз {params[number=1.4;position=prefix;anchor=mk8s-eso-store]}
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Беттің басындағы пайдаланушы атына басып, **Жоба параметрлері** таңдаңыз.
@@ -78,7 +85,7 @@ VK Cloud құпия менеджерінде құпия [жасаңыз](/kz/sec
    Мұнда:
 
     - `<PROJECT_ID>`, `<USER_DOMAIN_NAME>` және `<USERNAME>` — жоба параметрлерінен көшіріп алған мәндеріңіз.
-    - `<BASE_URL>` — аймаққа байланысты {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=мекенжай]}:
+    - `<BASE_URL>` — аймаққа байланысты [мекенжай](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
         - `https://msk.cloud.vk.ru` Мәскеу аймағы үшін;
         - `https://kz.cloud.vk.kz` Қазақстан аймағы үшін.
 
@@ -88,7 +95,7 @@ VK Cloud құпия менеджерінде құпия [жасаңыз](/kz/sec
    kubectl apply -f secretstore.yaml
    ```
 
-## {heading({counter(eso)}. ExternalSecret жасаңыз)[id=mk8s-eso-external]}
+## 4. ExternalSecret жасаңыз {params[number=1.5;position=prefix;anchor=mk8s-eso-external]}
 
 1. `externalsecret.yaml` манифестін жасаңыз — `ExternalSecret` типті объект, бұл секретті қай `SecretStore`-дан жүктеу керектігін және оны қалай жаңарту керектігін сипаттайды:
 
@@ -134,7 +141,7 @@ VK Cloud құпия менеджерінде құпия [жасаңыз](/kz/sec
 
 Kubernetes-те `external-secret` аты бар жаңа `Secret` типті объект жасалады. Аддон әр бес минут сайын VK Cloud секреттер менеджеріндегі секреттегі көрсетілген өрістің мәнін тексереді. Егер мән өзгерсе, аддон оны автоматты түрде Kubernetes секретінде жаңартады.
 
-## {heading({counter(eso)}. Барлық секрет кілттерін синхронизациялау үшін ExternalSecret жасаңыз)[id=mk8s-eso-secrets-all]}
+## 5. Барлық секрет кілттерін синхронизациялау үшін ExternalSecret жасаңыз {params[number=1.6;position=prefix;anchor=mk8s-eso-secrets-all]}
 
 1. `externalsecretall.yaml` манифестін жасаңыз. Оның көмегімен VK Cloud секреттер менеджерінде жасаған секретіңізден барлық жұп мәндерді синхронизациялай аласыз.
 
@@ -165,7 +172,7 @@ Kubernetes-те `external-secret` аты бар жаңа `Secret` типті о�
 
 Kubernetes-те `external-secret-all` аты бар жаңа `Secret` типті объект жасалады. Аддон әр бес минут сайын VK Cloud секреттер менеджеріндегі секреттің барлық кілттерінің мәнін тексереді. Егер олардың мәндері өзгерсе, аддон оларды автоматты түрде Kubernetes секретінде жаңартады.
 
-## {heading({counter(eso)}. Аддон жұмысын тексеріңіз)[id=mk8s-eso-check]}
+## 6. Аддон жұмысын тексеріңіз {params[number=1.7;position=prefix;anchor=mk8s-eso-check]}
 
 1. External Secrets Operator секреттерді синхронизалағанын мына командамен тексеріңіз:
 
@@ -190,7 +197,7 @@ Kubernetes-те `external-secret-all` аты бар жаңа `Secret` типті
    kubectl -n external-secrets-operator get secret external-secret-all -o yaml
    ``` 
 
-## {heading(Қолданылмайтын ресурстарды жойыңыз)[id=mk8s-eso-delete]}
+## Қолданылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=mk8s-eso-delete]}
 
 Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер External Secrets Operator аддонының жұмысын тексеру үшін жасалған Kubernetes ресурстары сізге қажет болмаса, оларды жойыңыз:
 
@@ -200,4 +207,5 @@ Kubernetes-те `external-secret-all` аты бар жаңа `Secret` типті
    kubectl delete namespace external-secrets-operator
    ```
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.

@@ -1,4 +1,4 @@
-# {heading(Не получается удалить подсеть)[id=vnet-subnet-delete-problem]}
+# Не получается удалить подсеть {params[number=1;position=prefix;anchor=vnet-subnet-delete-problem]}
 
 При удалении подсети возникает ошибка:
 
@@ -10,7 +10,7 @@ Unable to complete operation on subnet: One or more ports have an IP allocation 
 
 Проблема возникает, если была удалена виртуальная машина, а порт остался и все еще считается подключенным к этой ВМ. Поэтому при попытке удалить подсеть с таким портом возникает ошибка.
 
-### {heading(Решение)[id=vnet-subnet-delete-problem-resolve]}
+### Решение {params[anchor=vnet-subnet-delete-problem-resolve]}
 
 1. Отвяжите порт от удаленной ВМ, для этого привяжите его к несуществующему ресурсу: 
 
@@ -27,6 +27,6 @@ Unable to complete operation on subnet: One or more ports have an IP allocation 
    ```console
    openstack subnet delete <ID_ПОДСЕТИ>
    ```
-   Здесь `<ID_ПОДСЕТИ>` — {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=идентификатор подсети]}, которую нужно удалить.
+   Здесь `<ID_ПОДСЕТИ>` — [идентификатор подсети](../../../../networks/vnet/instructions/net#vnet-net-view), которую нужно удалить.
 
-1. Если проблема сохраняется, обратитесь {ifdef(public)}в [техническую поддержку](/ru/contacts){/ifdef}{ifdef(private,private-pg)}к администратору {var(cloud)}{/ifdef}.
+1. Если проблема сохраняется, обратитесь в [техническую поддержку](/ru/contacts).

@@ -1,18 +1,8 @@
 {
-  "title": "Тұжырымдамалар",
-  "shortDescription": "Cloud Logging сервисінің негізгі ұғымдары",
-  "metaDescription": "Cloud Logging — ВМ ішіндегі пайдаланушы қолданбаларының логтарымен және VK Cloud бұлтында жұмыс істеуге арналған сервис. Логтау плагинін баптау параметрлері. Логтардағы жазбаларды іздеу және сүзу",
-  "sectionTitle": "Тұжырымдамалар",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  },
-  "uuid": "723faab7-37fc-474e-8fd5-3fae4ed59a00"
+    "title": "Тұжырымдамалар",
+    "shortDescription": "Cloud Logging сервисінің негізгі ұғымдары",
+    "metaDescription": "Cloud Logging — ВМ ішіндегі пайдаланушы қолданбаларының логтарымен және VK Cloud бұлтында жұмыс істеуге арналған сервис. Логтау плагинін баптау параметрлері. Логтардағы жазбаларды іздеу және сүзу",
+    "sectionTitle": "Тұжырымдамалар",
+    "icon": "",
+    "weight": 2
 }

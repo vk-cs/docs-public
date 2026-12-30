@@ -1,34 +1,41 @@
-# {heading(Қауіпсіздік саясаттары)[id=mk8s-security-policies]}
+# Қауіпсіздік саясаттары {params[number=1;position=prefix;anchor=mk8s-security-policies]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes кластеры — бұл көптеген ресурстарды өрістетуге болатын күрделі жүйе. Мұндай жүйемен жұмыс істеу кезінде туындайтын типтік тәуекелдер:
 
 - тым кең қол жеткізу құқықтарын беру;
 - шабуылдарға осал, шамадан тыс көп қуат тұтынатын немесе корпоративтік саясаттарға сәйкес келмейтін ресурстарды өрістету.
 
-Осы тәуекелдерді азайту үшін Managed Containers сервисінде кластерге {linkto(../access-management#mk8s-access-management)[text=қол жеткізу құқықтарын шектеуді]} қолдаудан бөлек, қауіпсіздік саясаттары да іске асырылған.
+Осы тәуекелдерді азайту үшін Managed Containers сервисінде кластерге [қол жеткізу құқықтарын шектеуді](../access-management#mk8s-access-management) қолдаудан бөлек, қауіпсіздік саясаттары да іске асырылған.
 
 Қауіпсіздік саясаттарымен жұмыс істеуге арналған Kubernetes кластерлерінің мүмкіндіктері:
 
-- Кластерлерге {linkto(../../reference/gatekeeper#mk8s-gatekeeper)[text=Gatekeeper]} ендірілген, ол кластерде шектеу қалыптары (constraint template) мен шектеулер (constraint) көмегімен қауіпсіздік саясаттарын іске асыруға мүмкіндік береді. Сондай-ақ {linkto(#mk8s-security-policies-default)[text=әдепкі бойынша алдын ала бапталған қауіпсіздік саясаттары]} қолдау табады.
-- {linkto(#mk8s-security-policies-management-console)[text=VK Cloud жеке кабинетінен қауіпсіздік саясаттарымен жұмыс істеу]} мүмкіндігі қарастырылған.
+- Кластерлерге [Gatekeeper](../../reference/gatekeeper#mk8s-gatekeeper) ендірілген, ол кластерде шектеу қалыптары (constraint template) мен шектеулер (constraint) көмегімен қауіпсіздік саясаттарын іске асыруға мүмкіндік береді. Сондай-ақ [әдепкі бойынша алдын ала бапталған қауіпсіздік саясаттары](#mk8s-security-policies-default) қолдау табады.
+- [VK Cloud жеке кабинетінен қауіпсіздік саясаттарымен жұмыс істеу](#mk8s-security-policies-management-console) мүмкіндігі қарастырылған.
 
-## {heading(Әдепкі бойынша қауіпсіздік саясаттары)[id=mk8s-security-policies-default]}
+## Әдепкі бойынша қауіпсіздік саясаттары {params[number=1.1;position=prefix;anchor=mk8s-security-policies-default]}
 
 Managed Containers сервисіндегі Kubernetes кластерлерінде әдепкі қауіпсіздік саясаттары қолданылады, олар кластерді бірнеше кең таралған осалдықтан базалық деңгейде қорғайды:
 
 <!-- prettier-ignore -->
 | Әдепкі қауіпсіздік саясаты              | Сәйкес Gatekeeper ресурстары |
 |-------------------------------------------------| ---------------------------------- |
-| {linkto(#mk8s-security-policies-host-filesystem)[text=host-filesystem шектеуі]} | Шектеу және шектеу қалыбы: `k8spsphostfilesystem` |
-| {linkto(#mk8s-security-policies-host-namespaces)[text=host-namespaces шектеуі]} | Шектеу және шектеу қалыбы: `k8spsphostnamespace` |
+| [host-filesystem шектеуі](#mk8s-security-policies-host-filesystem) | Шектеу және шектеу қалыбы: `k8spsphostfilesystem` |
+| [host-namespaces шектеуі](#mk8s-security-policies-host-namespaces) | Шектеу және шектеу қалыбы: `k8spsphostnamespace` |
 
-Бұл саясаттар {linkto(../../concepts/addons-and-settings/settings#mk8s-settings-templates-and-limitations)[text=Gatekeeper-дің алдын ала бапталған қалыптары мен шектеулері]} көмегімен іске асырылады.
+Бұл саясаттар [Gatekeeper-дің алдын ала бапталған қалыптары мен шектеулері](../../concepts/addons-and-settings/settings#mk8s-settings-templates-and-limitations) көмегімен іске асырылады.
 
 Әдепкі қауіпсіздік саясаттарын өзгертуге немесе жоюға болмайды, олар әрқашан қосулы болады. Егер кластерлеріңіз үшін әдепкі қауіпсіздік саясаттарын өзгертуге қатысты сұрақтарыңыз болса, [техникалық қолдау қызметіне](/kz/contacts) хабарласыңыз.
 
-## {heading(Қауіпсіздік саясаттарымен жеке кабинет арқылы жұмыс істеу)[id=mk8s-security-policies-management-console]}
+## Қауіпсіздік саясаттарымен жеке кабинет арқылы жұмыс істеу {params[number=1.2;position=prefix;anchor=mk8s-security-policies-management-console]}
 
 Кең таралған қауіпсіздік саясаттарын жеке кабинет арқылы баптай аласыз. Кластерде қажетті Gatekeeper шектеулері мен шектеу қалыптарының жинағы автоматты түрде жасалады.
 
@@ -37,39 +44,48 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
 - Егер кластерден жеке кабинетте қосылған саясатқа сәйкес келетін шектеу немесе қалып жойылса, олар қалпына келтіріледі.
 - Егер кластерде жеке кабинетте қосылған қандай да бір саясатқа сәйкес келмейтін, қолмен жасалған шектеулер болса, олар жойылады.
 
-Үшінші тараптың қауіпсіздік саясаттарымен жұмыс істеу мысалдарын {linkto(../../how-to-guides/gatekeeper#mk8s-gatekeeper)[text=Gatekeeper пайдалану]} бөлімінен қараңыз.
+Үшінші тараптың қауіпсіздік саясаттарымен жұмыс істеу мысалдарын [Gatekeeper пайдалану](../../how-to-guides/gatekeeper#mk8s-gatekeeper) бөлімінен қараңыз.
 
-Жеке кабинет арқылы {linkto(../../instructions/manage-security#mk8s-manage-security)[text=саясаттармен жұмыс істегенде]}, жеке кабинетте бапталған кез келген саясаттарға сәйкес келетін жекелеген шектеулерді немесе қалыптарды өзгерту ұсынылмайды: саясаттардың дұрыс жұмыс істемеуі немесе болмауы кластер қауіпсіздігін төмендетуі мүмкін.
+Жеке кабинет арқылы [саясаттармен жұмыс істегенде](../../instructions/manage-security#mk8s-manage-security), жеке кабинетте бапталған кез келген саясаттарға сәйкес келетін жекелеген шектеулерді немесе қалыптарды өзгерту ұсынылмайды: саясаттардың дұрыс жұмыс істемеуі немесе болмауы кластер қауіпсіздігін төмендетуі мүмкін.
 
-{note:warn}
+<warn>
+
+
 
 VK Cloud жоғарыда көрсетілген әрекеттер салдарынан тікелей немесе жанама түрде туындаған кластер мәселелері үшін жауапкершілік көтермейді.
 
-{/note}
+</warn>
 
-## {heading(Қолжетімді қауіпсіздік саясаттары және олардың баптаулары)[id=mk8s-security-policies-available-policies]}
+## Қолжетімді қауіпсіздік саясаттары және олардың баптаулары {params[number=1.3;position=prefix;anchor=mk8s-security-policies-available-policies]}
 
 Саясаттардың бір бөлігінде баптаулар жоқ, олар үшін тек атаулар кеңістігін таңдауға болады.
 
-### {heading(NodePort-ты бұғаттау)[id=mk8s-security-policies-block-nodeport]}
+### NodePort-ты бұғаттау {params[number=1.3.1;position=prefix;anchor=mk8s-security-policies-block-nodeport]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+</tablist>
+<tabpanel>
 
-{tab(Сипаттама)}
+
 
 `NodePort` түріндегі сервистерді (services) пайдалануға тыйым салады.
 
 `NodePort` түріндегі сервистерді пайдалану желілік қауіпсіздікті қамтамасыз ету құралдарын айналып өтіп, басқа подтардың немесе түйіндердің трафигін ұстап қалуға мүмкіндік береді.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Wildcard Ingress-ті бұғаттау {params[number=1.3.2;position=prefix;anchor=mk8s-security-policies-block-wildcard-ingress]}
 
-### {heading(Wildcard Ingress-ті бұғаттау)[id=mk8s-security-policies-block-wildcard-ingress]}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Сипаттама)}
 
 Ingress ресурсы үшін Ingress маршрутизациялау ережесіндегі `spec.rules.host` параметрінің бар-жоғын тексереді. Параметр мәні ретінде мыналарға тыйым салады:
 
@@ -78,23 +94,28 @@ Ingress ресурсы үшін Ingress маршрутизациялау ере�
 
 Көрсетілген `spec.rules.host` мәндері бар Ingress ресурстарын пайдалану, сервистердің өздеріне қолжетімділік болмаса да, басқа сервистердің трафигін ұстап қалуға мүмкіндік береді.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Service Account жаңартуын бұғаттау {params[number=1.3.3;position=prefix;anchor=mk8s-security-policies-block-service-account-upd]}
 
-### {heading(Service Account жаңартуын бұғаттау)[id=mk8s-security-policies-block-service-account-upd]}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+<tab>Баптаулар</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Сипаттама)}
 
 Жұмыс жүктемесі ([workload](https://kubernetes.io/docs/concepts/workloads/)) үшін сервистік аккаунтты жаңартуға тыйым салады. Тыйым салу үшін ерекшеліктер бапталған топтар мен пайдаланушыларға бұл шектеу қолданылмайды.
 
 Жұмыс жүктемесі үшін сервистік аккаунтты ауыстыру мүмкіндігі ештеңемен шектелмесе, бұл кластерде өкілеттіктердің артуына әкелуі мүмкін.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Баптаулар)}
+
 
 - **allowedGroups**: мүшелеріне сервистік аккаунттарды жаңартуға рұқсат етілген топ атауы.
 
@@ -104,107 +125,132 @@ Ingress ресурсы үшін Ingress маршрутизациялау ере�
 
   Өріске бір пайдаланушы атын көрсету керек. Бірнеше пайдаланушыны көрсету үшін ![Плюс](./assets/plus-icon.svg "inline") **Қосу** сілтемесін басыңыз. Қажетсіз өрісті оның жанындағы ![Удалить](./assets/trash-icon.svg "inline") белгішесін басып өшіруге болады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Контейнер ресурстарының сұраулары {params[number=1.3.4;position=prefix;anchor=mk8s-security-policies-resources-request]}
 
-### {heading(Контейнер ресурстарының сұраулары)[id=mk8s-security-policies-resources-request]}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+<tab>Баптаулар</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Сипаттама)}
 
 Контейнерлер үшін [есептеу ресурстарын сұрауды](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits) міндетті етеді: CPU — `requests.cpu` параметрінде, жад — `requests.memory` параметрінде. Осы параметрлер мәндерінің бапталған шектерден аспауын тексереді.
 
 Шамадан тыс жоғары сұраулары бар контейнер жасау, егер лимиттер орнатылмаса, ресурстардың таусылуына әкелуі мүмкін.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Баптаулар)}
+
 
 - **cpu**: `requests.cpu` көмегімен сұратуға болатын CPU-дың ең үлкен көлемі. Мән цифрларды және (міндетті емес) `m` таңбасын қамтуы мүмкін.
 - **memory**: `requests.memory` көмегімен сұратуға болатын жадтың ең үлкен көлемі. Мән цифрларды және келесі суффикстердің бірін қамтуы мүмкін: `E`, `P`, `T`, `G`, `M`, `k`, `Ei`, `Pi`,`Ti`, `Gi`, `Mi`, `Ki`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Контейнер ресурстарының лимиттері {params[number=1.3.5;position=prefix;anchor=mk8s-security-policies-resources-limits]}
 
-### {heading(Контейнер ресурстарының лимиттері)[id=mk8s-security-policies-resources-limits]}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+<tab>Баптаулар</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Сипаттама)}
 
 Контейнерлер үшін [есептеу ресурстары лимиттерін](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits) көрсетуді міндетті етеді: CPU — `limits.cpu` параметрінде, жад — `limits.memory` параметрінде. Осы параметрлер мәндерінің бапталған шектерден аспауын тексереді.
 
 Лимиттері тым жоғары контейнер жасау есептеу ресурстарының таусылуына әкелуі мүмкін.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Баптаулар)}
+
 
 - **cpu**: `limits.cpu` көмегімен шектеуге болатын CPU-дың ең үлкен көлемі. Мән цифрларды және (міндетті емес) `m` таңбасын қамтуы мүмкін.
 - **memory**: `limits.memory` көмегімен шектеуге болатын жадтың ең үлкен көлемі. Мән цифрларды және келесі суффикстердің бірін қамтуы мүмкін: `E`, `P`, `T`, `G`, `M`, `k`, `Ei`, `Pi`,`Ti`, `Gi`, `Mi`, `Ki`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### SHA-хеші бар образдарды іске қосу {params[number=1.3.6;position=prefix;anchor=mk8s-security-policies-sha-hash-images]}
 
-### {heading(SHA-хеші бар образдарды іске қосу)[id=mk8s-security-policies-sha-hash-images]}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Сипаттама)}
 
 SHA-хеш (digest) көрсетілмеген контейнер образдарын пайдалануға тыйым салады.
 
 Егер `image` параметрінің мәнінде SHA-хеш көрсетілмесе, образдың бір ғана нұсқасы қолданылатынына кепілдік берілмейді. Хештердің орнына тегтер пайдаланылған жағдайда, подтардың бір бөлігі ескі образды, ал екіншісі жаңа образды пайдаланатын жағдай туындауы мүмкін, дегенмен образ тегтері бірдей болып қалады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Рұқсат етілген репозиторийлер {params[number=1.3.7;position=prefix;anchor=mk8s-security-policies-allowed-repos]}
 
-### {heading(Рұқсат етілген репозиторийлер)[id=mk8s-security-policies-allowed-repos]}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+<tab>Баптаулар</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Сипаттама)}
 
 Баптауларда сенімді деп көрсетілмеген репозиторий префикстері бар контейнер образдарын пайдалануға тыйым салады.
 
 Сенімсіз репозиторийлерден алынған образдарды пайдалану кластер қауіпсіздігін төмендетуі мүмкін. Мысалы, мұндай образдарға зиянды код енгізілген болуы мүмкін.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Баптаулар)}
+
 
 **repos**: сенімді репозиторий атауы.
 
 Өріске бір репозиторий атауын көрсету керек. Бірнеше репозиторийді көрсету үшін ![Плюс](./assets/plus-icon.svg "inline") **Қосу** сілтемесін басыңыз. Қажетсіз өрісті оның жанындағы ![Удалить](./assets/trash-icon.svg "inline") белгішесін басып өшіруге болады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### host-filesystem шектеуі {params[number=1.3.8;position=prefix;anchor=mk8s-security-policies-host-filesystem]}
 
-### {heading(host-filesystem шектеуі)[id=mk8s-security-policies-host-filesystem]}
+<info>
 
-{note:info}
+
 
 Бұл — әдепкі саясат. Ол кластерде барлық атаулар кеңістіктері деңгейінде әлдеқашан бапталған, оны жоюға немесе өзгертуге болмайды.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+<tab>Баптаулар</tab>
+</tablist>
+<tabpanel>
 
-{tab(Сипаттама)}
+
 
 Контейнерлерде [hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath) түріндегі томдарды (volumes) пайдалануға тыйым салады. Мұндай томдарды монтаждау Kubernetes кластері түйінінің директориясын монтаждаумен тең. Ерекшеліктер бапталған директорияларға бұл тыйым қолданылмайды.
 
 Шектеусіз `hostPath` пайдалану контейнерге под орындалатын кластер түйінінің файлдық жүйесіне толық қолжетімділік береді. Бұл кластер туралы сезімтал ақпараттың ашылуына, артықшылықтардың кеңеюіне және басқа да мәселелерге әкелуі мүмкін.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Баптаулар)}
+
 
 **pathPrefix**: монтаждауға рұқсат етілген жол префиксі.
 
@@ -217,21 +263,26 @@ SHA-хеш (digest) көрсетілмеген контейнер образда
 
 Бірнеше префиксті көрсету үшін ![Плюс](./assets/plus-icon.svg "inline") **Қосу** сілтемесін басыңыз. Қажетсіз өрісті оның жанындағы ![Удалить](./assets/trash-icon.svg "inline") белгішесін басып өшіруге болады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### host-namespaces шектеуі {params[number=1.3.9;position=prefix;anchor=mk8s-security-policies-host-namespaces]}
 
-### {heading(host-namespaces шектеуі)[id=mk8s-security-policies-host-namespaces]}
+<info>
 
-{note:info}
+
 
 Бұл — әдепкі саясат. Ол кластерде барлық атаулар кеңістіктері деңгейінде әлдеқашан бапталған, оны жоюға немесе өзгертуге болмайды.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+</tablist>
+<tabpanel>
 
-{tab(Сипаттама)}
+
 
 `hostIPC: true` және `hostPID: true` параметрлері арқылы Kubernetes кластері түйінінің процестеріне және процестер арасындағы байланыс (IPC) құралдарына қолжетімділік алуға тыйым салады.
 
@@ -244,27 +295,31 @@ SHA-хеш (digest) көрсетілмеген контейнер образда
 
 Бұл — өте кең мүмкіндіктер, олар осалдықтарға теңестіріледі. Олар процестермен айла-шарғы жасауға, сезімтал орта айнымалыларын ашуға және басқа осалдықтарды пайдалануға мүмкіндік береді.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Репликалар санын шектеу {params[number=1.3.10;position=prefix;anchor=mk8s-security-policies-min-max-replicas]}
 
-### {heading(Репликалар санын шектеу)[id=mk8s-security-policies-min-max-replicas]}
+<tabs>
+<tablist>
+<tab>Сипаттама</tab>
+<tab>Баптаулар</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Сипаттама)}
 
 Kubernetes deployment-тері үшін бапталған ауқымға кірмейтін репликалар санын орнатуға тыйым салады.
 
 Егер репликалар санына төменгі шектеу болмаса, репликациясы бапталмаған қолданбаларды өрістетуге болады, бұл істен шығуға төзімділікті төмендетеді. Егер репликалар санына жоғарғы шектеу болмаса, кластерді шамадан тыс масштабтауға немесе оның ресурстарын мүлде тауысып қоюға болады. Мысалы, кластер артық репликаларды орналастыру үшін көрсетілген шекке дейін автоматты түрде масштабталуы мүмкін, бірақ бұл ретте жаңа жұмыс жүктемесін орналастыруға бос түйіндер қалмайды.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Баптаулар)}
+
 
 - **min_replicas**: репликалардың ең аз саны;
 - **max_replicas**: репликалардың ең көп саны.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,28 +1,13 @@
 {
-  "title": "MLflow",
-  "shortDescription": "MLflow is one of the main open source tools for solving MLOps problems",
-  "metaDescription": "MLflow is a service for creating and managing MLflow instances",
-  "sectionTitle": "MLflow",
-  "icon": "",
-  "weight": 3,
-  "relativeSections": [
-    {
-      "partialPath": "/en/tools-for-using-services/terraform/how-to-guides/mlplatform/mlflow"
-    }
-  ],
-  "uuid": "18fe60a7-f606-4dec-92ff-2fea19521c86",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
+    "title": "MLflow",
+    "shortDescription": "MLflow is one of the main open source tools for solving MLOps problems",
+    "metaDescription": "MLflow is a service for creating and managing MLflow instances",
+    "sectionTitle": "MLflow",
+    "icon": "",
+    "weight": 3,
+    "relativeSections": [
+        {
+            "partialPath": "/en/tools-for-using-services/terraform/how-to-guides/mlplatform/mlflow"
+        }
     ]
-  }
 }

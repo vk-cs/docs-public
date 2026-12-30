@@ -1,19 +1,30 @@
-# {heading(Connecting to a mobile app on Android)[id=captcha-connect-android]}
+# Connecting to a mobile app on Android {params[number=1;position=prefix;anchor=captcha-connect-android]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 1. Download the VK Капча SDK:
 
-   {tabs}
-
-   {tab(Maven)}
+   <tabs>
+   <tablist>
+   <tab>Maven</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Add the Maven repository to `dependencyResolutionManagement` or `settings.gradle.kts`:
 
       ```kotlin
       dependencyResolutionManagement {
           repositories {
-              maven(url = "https://artifactory-external.vkpartner.ru/artifactory/vkid-sdk-android/")
+              maven(url = "https://nexus-external.vkteam.ru/repository/maven/")
           }
       }
       ```
@@ -39,26 +50,31 @@
       </application>
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. Get the link for launching the captcha widget from the [backend](../connect-backend#captcha-connect-backend).
 
-1. Get the link for launching the captcha widget from the {linkto(../connect-backend#captcha-connect-backend)[text=backend]}.
-
-1. (Optional) Configure the captcha localization language. Use the SDK method {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-lang)[text=VKCaptcha.setLocale()]}.
+1. (Optional) Configure the captcha localization language. Use the SDK method [VKCaptcha.setLocale()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-lang).
 
 1. Run the user verification with one of the SDK methods:
 
-   - For the visible captcha, call {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show)[text=VKCaptcha.openCaptcha()]}.
-   - For the invisible captcha, call {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-invisible)[text=VKCaptcha.openInvisibleCaptcha()]}. VK Капча SDK runs the verification in the background. If the service considers the user suspicious, VK Капча SDK automatically displays a visible captcha.
+   - For the visible captcha, call [VKCaptcha.openCaptcha()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show).
+   - For the invisible captcha, call [VKCaptcha.openInvisibleCaptcha()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-invisible). VK Капча SDK runs the verification in the background. If the service considers the user suspicious, VK Капча SDK automatically displays a visible captcha.
 
-1. {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result)[text=Handle the result]} of the captcha completion:
+1. [Handle the result](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result) of the captcha completion:
 
    - If a successful captcha completion token is returned, send it to the backend for validation.
 
-     {note:info}
-     If you need to get the successful captcha completion token again, use the SDK method {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-token)[text=VKCaptcha.getToken()]}.
-     {/note}
+     <info>
+
+     
+     If you need to get the successful captcha completion token again, use the SDK method [VKCaptcha.getToken()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-token).
+     
+
+     </info>
 
    - If the user closed the captcha, the token is not sent to the backend. For the other errors, determine the handling in the application.
 

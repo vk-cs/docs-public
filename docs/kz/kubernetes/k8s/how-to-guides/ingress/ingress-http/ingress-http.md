@@ -1,34 +1,43 @@
-# {heading(Ingress-контроллерін HTTP-балансировщикпен жайып орналастыру)[id=k8s-ingress-http]}
+# Ingress-контроллерін HTTP-балансировщикпен жайып орналастыру {params[number=1;position=prefix;anchor=k8s-ingress-http]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:warn}
-Ingress-контроллерін жайып орналастырған кезде ол үшін {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктеме балансировщигі]} жасалады.
 
-Балансировщикті пайдалану {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеледі]}.
-{/note}
+<info>
 
-Ingress-контроллерін VK Cloud платформасының {linkto(../../../concepts/network#k8s-network)[text=HTTP жүктеме балансировщигімен бірге]} жайып орналастыруға болады. Төменде мысал ретінде контроллердің жұмысқа қабілеттілігін тексеру үшін қарапайым демо-қосымшалар мен Ingress ресурсы жасалады.
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
+Ingress-контроллерін жайып орналастырған кезде ол үшін [стандартты жүктеме балансировщигі](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) жасалады.
+
+Балансировщикті пайдалану [тарифтеледі](../../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
+
+Ingress-контроллерін VK Cloud платформасының [HTTP жүктеме балансировщигімен бірге](../../../concepts/network#k8s-network) жайып орналастыруға болады. Төменде мысал ретінде контроллердің жұмысқа қабілеттілігін тексеру үшін қарапайым демо-қосымшалар мен Ingress ресурсы жасалады.
 
 Төменде NGINX Ingress Controller жайып орналастырылады деп болжанады. Алайда ұсынылған тәсілдерді басқа Ingress-контроллерлерге, мысалы, Traefik-ке де бейімдеуге болады. Мұндай жайып орналастыру кезінде Ingress үшін жүктеме балансировщигінің ережелеріне worker-түйіндерді қолмен қосу қажет. Бұл worker-топ өлшемін қолмен өзгерткенде де, автомасштабтауды қосқанда да дұрыс.
 
-## {heading(1. Дайындық қадамдары)[id=k8s-ingress-http-prepare]}
+## 1. Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-ingress-http-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
+
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
 
    Кластерді жасаған кезде **Сыртқы IP тағайындау** опциясын таңдаңыз.
 
    Кластердің қалған параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
-1. {linkto(../../../instructions/addons/manage-addons#k8s-manage-addons-view)[text=Тексеріңіз]}, кластерде NGINX Ingress (`ingress-nginx`) аддоны **орнатылмаған** болуы керек. Көрсету мақсатында Ingress-контроллері қолмен орнатылады.
+1. [Тексеріңіз](../../../connect/kubectl#k8s-kubectl), `kubectl` көмегімен кластерге қосыла алуыңыз керек.
 
-1. {linkto(../../../connect/kubectl#k8s-kubectl)[text=Тексеріңіз]}, `kubectl` көмегімен кластерге қосыла алуыңыз керек.
-
-1. Утилита әлі орнатылмаған болса, {linkto(../../../install-tools/helm#k8s-helm)[text=Helm орнатыңыз]}.
+1. Утилита әлі орнатылмаған болса, [Helm орнатыңыз](../../../install-tools/helm#k8s-helm).
 
 1. Утилита әлі орнатылмаған болса, [curl](https://curl.se/docs/) орнатыңыз.
 
-## {heading(2. Демо-қосымшаларды жайып орналастырыңыз)[id=k8s-ingress-http-deploy-demo]}
+## 2. Демо-қосымшаларды жайып орналастырыңыз {params[number=1.2;position=prefix;anchor=k8s-ingress-http-deploy-demo]}
 
 Осы қосымшаларға қолжетімділік Ingress-контроллері арқылы Ingress ресурсының көмегімен ұйымдастырылады.
 
@@ -66,13 +75,18 @@ deployment.apps/coffee   2/2     2            2           ...
 deployment.apps/tea      3/3     3            3           ...
 ```
 
-## {heading(3. Ingress-контроллерін орнатыңыз)[id=k8s-ingress-http-install-ingress]}
+## 3. Ingress-контроллерін орнатыңыз {params[number=1.3;position=prefix;anchor=k8s-ingress-http-install-ingress]}
 
 1. NGINX үшін Helm-репозиторийін қосыңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable
@@ -80,24 +94,33 @@ deployment.apps/tea      3/3     3            3           ...
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable; `
    helm repo update
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Команданы орындап, `NodePort` сервисімен Ingress-контроллерін орнатыңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm install nginx-ingress-http nginx-stable/nginx-ingress \
@@ -108,9 +131,12 @@ deployment.apps/tea      3/3     3            3           ...
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm install nginx-ingress-http nginx-stable/nginx-ingress `
@@ -120,9 +146,10 @@ deployment.apps/tea      3/3     3            3           ...
     --set controller.service.externalTrafficPolicy=Local
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Ingress-контроллерінің орнатылуы аяқталғанын және контроллерге порт тағайындалғанын күтіңіз.
 
@@ -139,7 +166,7 @@ deployment.apps/tea      3/3     3            3           ...
    nginx-ingress-http-nginx-ingress   NodePort   ...            <none>        80:<тағайындалған порт>/TCP   ...
    ```
 
-## {heading(5. Ingress ресурсін жасаңыз)[id=k8s-ingress-http-create-ingress]}
+## 5. Ingress ресурсін жасаңыз {params[number=1.4;position=prefix;anchor=k8s-ingress-http-create-ingress]}
 
 Ingress ресурсы `coffee-svc` және `tea-svc` сервистерін `cafe.example.com` доменінде Ingress-контроллері арқылы жариялап, осылайша қосымшаларға қолжетімділік ұсынады.
 
@@ -147,7 +174,9 @@ Ingress ресурсы `coffee-svc` және `tea-svc` сервистерін `c
 
 1. `cafe-ingress.yaml` манифест файлын келесі мазмұнмен жасаңыз:
 
-   {cut(cafe-ingress.yaml)}
+   <details>
+   <summary>cafe-ingress.yaml</summary>
+
 
    ```text
    apiVersion: networking.k8s.io/v1
@@ -176,7 +205,8 @@ Ingress ресурсы `coffee-svc` және `tea-svc` сервистерін `c
                  number: 80
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Осы манифесті кластерде қолданыңыз:
 
@@ -209,7 +239,7 @@ Ingress ресурсы `coffee-svc` және `tea-svc` сервистерін `c
                        /coffee   coffee-svc:80 (10.100.54.13:8080,10.100.54.14:8080)
    ```
 
-## {heading(6. Қосымшалардың қолжетімділігін тексеріңіз)[id=k8s-ingress-http-check-apps]}
+## 6. Қосымшалардың қолжетімділігін тексеріңіз {params[number=1.5;position=prefix;anchor=k8s-ingress-http-check-apps]}
 
 1. `default` аттар кеңістігіндегі барлық подтар тізімін алып, `tea` және `coffee` атаулары бар подтардың бар екеніне көз жеткізіңіз:
 
@@ -219,9 +249,14 @@ Ingress ресурсы `coffee-svc` және `tea-svc` сервистерін `c
 
 1. Команданы орындаңыз:
 
-   {tabs}
-
-   {tab(Coffee)}
+   <tabs>
+   <tablist>
+   <tab>Coffee</tab>
+   <tab>Tea</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<HTTP-балансировщиктің жария IP-мекенжайы> https://cafe.example.com/coffee
@@ -242,9 +277,12 @@ Ingress ресурсы `coffee-svc` және `tea-svc` сервистерін `c
    - VK Cloud HTTP жүктеме балансировщигімен өзара әрекеттеседі (ол SSL/TLS-сессияларын терминирлейді);
    - жайып орналастырылған қосымшаларға сәйкес келетін сервистерге қолжетімділік береді.
 
-   {/tab}
-
-   {tab(Tea)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<HTTP-балансировщиктің жария IP-мекенжайы> https://cafe.example.com/tea
@@ -265,25 +303,35 @@ Ingress ресурсы `coffee-svc` және `tea-svc` сервистерін `c
    - VK Cloud HTTP жүктеме балансировщигімен өзара әрекеттеседі (ол SSL/TLS-сессияларын терминирлейді);
    - жайып орналастырылған қосымшаларға сәйкес келетін сервистерге қолжетімділік береді.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-ingress-http-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.6;position=prefix;anchor=k8s-ingress-http-delete]}
 
 Жұмыс істеп тұрған кластер тарифтеледі және есептеу ресурстарын тұтынады. Егер Ingress-контроллерінің жұмысын тексеру үшін жасалған Kubernetes ресурстары сізге енді қажет болмаса, оларды жойыңыз:
 
 1. Манифест файлдарында сипатталған ресурстарды, `example-nginx-ingress-http` қосымшасын, сондай-ақ `example-nginx-ingress-http` аттар кеңістігін және онымен байланысты ресурстарды жойыңыз:
 
-   {note:info}
+   <info>
+
+   
 
    Ingress-контроллері үшін жасалған HTTP жүктеме балансировщигі жойылмайды. Қажет болса, оны VK Cloud жеке кабинетінің интерфейсінен қолмен жойыңыз.
 
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml
@@ -292,9 +340,12 @@ Ingress ресурсы `coffee-svc` және `tea-svc` сервистерін `c
    kubectl delete namespace example-nginx-ingress-http
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml; `
@@ -303,8 +354,10 @@ Ingress ресурсы `coffee-svc` және `tea-svc` сервистерін `c
    kubectl delete namespace example-nginx-ingress-http
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.

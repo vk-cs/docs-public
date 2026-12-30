@@ -1,6 +1,13 @@
-# {heading(Billing)[id=billing]}
+# Billing {params[number=1;position=prefix;anchor=billing]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Marketplace supports the following billing types:
 
@@ -9,7 +16,7 @@ Marketplace supports the following billing types:
 * Usage Based.
 * BYOL (Bring Your Own License).
 
-For more details on billing, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing)[text=%text]}.
+For more details on billing, see the section [Billing](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing).
 
 Requirements for service billing:
 

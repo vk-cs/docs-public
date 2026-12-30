@@ -1,14 +1,8 @@
 {
-  "title": "Cert-operator",
-  "shortDescription": "",
-  "metaDescription": "Установка и использование аддона cert-operator в Managed Containers: перенос CA-сертификатов реестров на worker-узлы",
-  "sectionTitle": "Cert-operator",
-  "icon": "",
-  "weight": 30,
-  "uuid": "613b2cce-00d6-44ef-91a8-df7813d44d7f",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cert-operator",
+    "shortDescription": "",
+    "metaDescription": "Установка и использование аддона cert-operator в Managed Containers: перенос CA-сертификатов реестров на worker-узлы",
+    "sectionTitle": "Cert-operator",
+    "icon": "",
+    "weight": 30
 }

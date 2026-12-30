@@ -1,22 +1,35 @@
-# {heading(DNS-аймақтар)[id=dns-dns-zone]}
+# DNS-аймақтар {params[number=1;position=prefix;anchor=dns-dns-zone]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(DNS-аймақтар тізімін қарау)[id=dns-dns-zone-list]}
 
-{tabs}
+<info>
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## DNS-аймақтар тізімін қарау {params[number=1.1;position=prefix;anchor=dns-dns-zone-list]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **DNS** → **DNS-аймақтар** бөліміне өтіңіз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `GET /v2/dns/` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/` пайдаланыңыз.
 
 Сұрау үлгісі:
 
@@ -48,19 +61,23 @@ content-length: 329
 }]
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(DNS-аймақты құру)[id=dns-dns-zone-add]}
+## DNS-аймақты құру {params[number=1.2;position=prefix;anchor=dns-dns-zone-add]}
 
 DNS-аймақ — бұл ресурстарыңыздың домендік атауларын біріктіретін, олардың ресурстық жазбаларын қамтитын логикалық бірлестік.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **DNS** → **DNS-аймақтар** бөліміне өтіңіз.
 1. **Аймақ қосу** батырмасын басыңыз.
@@ -68,9 +85,13 @@ DNS-аймақ — бұл ресурстарыңыздың домендік ат
 
    - **DNS-аймақ**: құрылатын аймақтың атауы, мысалы, бұрын сатып алынған домен.
 
-     {note:info}
+     <info>
+
+     
      DNS-аймақ атауында кемінде бір нүкте болуы керек, ол нүктемен немесе цифрлармен аяқталмауы тиіс.
-     {/note}
+     
+
+     </info>
 
    - **Контактный email**: аймақ әкімшісінің поштасы.
    - **Time to expire**: бастапқы NS-сервер жауап бермесе, осы аймақ бойынша сұрауларға екінші NS-сервер жауап беруді тоқтататын уақыт (секундпен). Мәні **Time to refresh** және **Time to retry** өрістеріндегі мәндердің қосындысынан үлкен болуы керек.
@@ -79,13 +100,14 @@ DNS-аймақ — бұл ресурстарыңыздың домендік ат
    - **Time to live (TTL)**: аймақтағы сұрауға теріс жауап берілген кезде кэштің өмір сүру уақыты.
 
 1. **Аймақ қосу** батырмасын басыңыз.
-1. Аймақты басқаруды {var(cloud)} DNS-серверлеріне делегирлеу үшін [көрсетілген](https://kz.cloud.vk.kz/app/services/dns/list) доменнің иесіне жүгініңіз.
+1. Аймақты басқаруды VK Cloud DNS-серверлеріне делегирлеу үшін [көрсетілген](https://kz.cloud.vk.kz/app/services/dns/list) доменнің иесіне жүгініңіз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `POST /v2/dns/` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `POST /v2/dns/` пайдаланыңыз.
 
 Сұрау үлгісі:
 
@@ -127,30 +149,38 @@ content-length: 319
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Көптеген провайдерлерде аймақты басқаруды өз бетінше делегирлеуге болады. Мұны қалай жасау керегі туралы сұрақтарыңыз болса, [көрсетілген](https://kz.cloud.vk.kz/app/services/dns/list) доменнің иесінен көмек сұраңыз.
-{/note}
 
-## {heading(DNS-аймақты қарау)[id=dns-dns-zone-view]}
+</info>
 
-{tabs}
+## DNS-аймақты қарау {params[number=1.3;position=prefix;anchor=dns-dns-zone-view]}
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **DNS** → **DNS-аймақтар** бөліміне өтіңіз.
 1. Қажетті аймақ үшін ![ ](../../../../../assets/more-icon.svg "inline") батырмасын басып, **Редактировать** тармағын таңдаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `GET /v2/dns/<dns-uuid>` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/<dns-uuid>` пайдаланыңыз.
 
 Сұрау үлгісі:
 
@@ -182,27 +212,32 @@ content-length: 321
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## DNS-аймақты өңдеу {params[number=1.4;position=prefix;anchor=dns-dns-zone-edit]}
 
-## {heading(DNS-аймақты өңдеу)[id=dns-dns-zone-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **DNS** → **DNS-аймақтар** бөліміне өтіңіз.
 1. Қажетті аймақ үшін ![ ](../../../../../assets/more-icon.svg "inline") батырмасын басып, **Редактировать** тармағын таңдаңыз.
 1. Өзгерістер енгізіп, **Өзгерістерді сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `PUT /v2/dns/<dns-uuid>` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `PUT /v2/dns/<dns-uuid>` пайдаланыңыз.
 
 Сұрау үлгісі:
 
@@ -237,11 +272,10 @@ content-length: 330
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(DNS ішкі аймағын құру)[id=dns-dns-zone-subzone-add]}
+## DNS ішкі аймағын құру {params[number=1.5;position=prefix;anchor=dns-dns-zone-subzone-add]}
 
 Ішкі аймақ — бұл ағымдағы аймақтан бір деңгей төмен орналасқан DNS-аймақ. Мысалы, `example.com` домені үшін `subzone.example.com` ішкі аймақ болады.
 
@@ -250,37 +284,49 @@ content-length: 330
 - Негізгі аймақ орналасқан сол жобада. Бұл тәсіл ішкі аймақтың ресурстық жазбаларын негізгі аймақтың жазбаларынан бөлу үшін қолданылады.
 - Үшінші тарап DNS-провайдерінде.
 
-{note:warn}
+<warn>
+
+
 Басқа жобадағы аймақ үшін ішкі аймақ құруға болмайды.
-{/note}
 
-{var(cloud)} жобасында ішкі аймақ құру үшін ішкі аймақ атауымен ішкі аймақты {var(cloud)} DNS-серверлеріне қайта делегирлейтін екі NS ресурстық жазбасын [құрыңыз](#dns-dns-zone-add).
+</warn>
 
-{note:info}
+VK Cloud жобасында ішкі аймақ құру үшін ішкі аймақ атауымен ішкі аймақты VK Cloud DNS-серверлеріне қайта делегирлейтін екі NS ресурстық жазбасын [құрыңыз](#dns-dns-zone-add).
+
+<info>
+
+
 Егер ішкі аймақты үшінші тарап провайдерінде құрғыңыз келсе, онда құрылған NS-жазбалар үшінші тарап провайдерінің DNS-серверлерін көрсетуі тиіс.
-{/note}
+
+</info>
 
 NS-жазбаларды құрғаннан кейін делегирленген ішкі домен үшін аймақ құра аласыз.
 
-## {heading(DNS-аймақты жою)[id=dns-dns-zone-delete]}
+## DNS-аймақты жою {params[number=1.6;position=prefix;anchor=dns-dns-zone-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірден бірнеше аймақты жоюға болады.
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **DNS** → **DNS-аймақтар** бөліміне өтіңіз.
 1. Қажетті аймақ үшін ![ ](../../../../../assets/more-icon.svg "inline") батырмасын басып, **Удалить** тармағын таңдаңыз.
 1. Әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `DELETE /v2/dns/<dns-uuid>` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `DELETE /v2/dns/<dns-uuid>` пайдаланыңыз.
 
 Сұрау үлгісі:
 
@@ -296,6 +342,5 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/6f981b26
 HTTP/1.1 204 No Content
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

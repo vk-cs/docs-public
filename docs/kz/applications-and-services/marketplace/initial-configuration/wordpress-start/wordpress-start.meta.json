@@ -1,14 +1,8 @@
 {
-  "title": "WordPress орнату",
-  "shortDescription": "Веб-сайттардың контентін басқару үшін WordPress жүйесін қосу және баптау",
-  "metaDescription": "Веб-сайттардың контентін басқару үшін WordPress жүйесін қосу және баптау",
-  "sectionTitle": "WordPress орнату",
-  "icon": "",
-  "weight": 22,
-  "uuid": "6dd9f4ba-fc8e-4d75-881a-2f7dc9dfdc93",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "WordPress орнату",
+    "shortDescription": "Веб-сайттардың контентін басқару үшін WordPress жүйесін қосу және баптау",
+    "metaDescription": "Веб-сайттардың контентін басқару үшін WordPress жүйесін қосу және баптау",
+    "sectionTitle": "WordPress орнату",
+    "icon": "",
+    "weight": 22
 }

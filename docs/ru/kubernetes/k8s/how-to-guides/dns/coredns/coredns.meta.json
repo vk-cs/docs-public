@@ -1,14 +1,8 @@
 {
-  "title": "Добавление статических DNS-записей",
-  "shortDescription": "Как добавить домен и IP-адрес в DNS-сервис кластера, используя ресурс СoreDNS",
-  "metaDescription": "Узнайте, как добавить домен и IP-адрес в DNS-сервис кластера, используя ресурс СoreDNS для кластера Kubernetes в VK Cloud",
-  "sectionTitle": "Добавление статических DNS-записей",
-  "icon": "",
-  "weight": 3,
-  "uuid": "2c86aa74-8baa-4a4a-8584-36d2ff715b38",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Добавление статических DNS-записей",
+    "shortDescription": "Как добавить домен и IP-адрес в DNS-сервис кластера, используя ресурс СoreDNS",
+    "metaDescription": "Узнайте, как добавить домен и IP-адрес в DNS-сервис кластера, используя ресурс СoreDNS для кластера Kubernetes в VK Cloud",
+    "sectionTitle": "Добавление статических DNS-записей",
+    "icon": "",
+    "weight": 3
 }

@@ -1,5 +1,12 @@
-# {heading(Қадамдық нұсқаулықтар)[id=mlplatform-jupyterhub-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=mlplatform-jupyterhub-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 JupyterHub инстансын қалай жасауға және оны басқаруға болады.

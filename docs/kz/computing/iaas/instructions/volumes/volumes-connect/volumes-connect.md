@@ -1,14 +1,26 @@
-# {heading(Дискіні қосу және ажырату)[id=iaas-volumes-connect]}
+# Дискіні қосу және ажырату {params[number=1;position=prefix;anchor=iaas-volumes-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дискіні ВМ-ге қосу)[id=iaas-volumes-connect-mount-disk]}
 
-{tabs}
+<info>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Перейдите]}{/ifdef} {var(cloud)} жеке кабинетіне өтіңіз.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Дискіні ВМ-ге қосу {params[number=1.1;position=prefix;anchor=iaas-volumes-connect-mount-disk]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне өтіңіз.
 1. **Бұлттық есептеулер → Дискілер** бөліміне өтіңіз.
 1. Тізімнен ВМ-ге қосылмаған дискіні табыңыз: диск атауының сол жағындағы белгіше сұр түсті, оған меңзерді апарғанда **Инстансқа қосылмаған** деген жазу пайда болады.
 1. Дискіні қосу үшін виртуалды машинаны таңдау терезесін ашу үшін тәсілдердің бірін қолданыңыз.
@@ -27,9 +39,10 @@
 1. Ашылған терезеде **Инстансты таңдаңыз** өрісінде виртуалды машинаны көрсетіңіз.
 1. **Дискіні қосу** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Дискілер тізімін шығарып, дискінің ID мәнін көшіріп алыңыз:
@@ -64,23 +77,29 @@
    openstack volume show <ID_ДИСКА>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Дискіні ВМ-ден ажырату {params[number=1.2;position=prefix;anchor=iaas-volumes-connect-dismount-disk]}
 
-## {heading(Дискіні ВМ-ден ажырату)[id=iaas-volumes-connect-dismount-disk]}
+<warn>
 
-{note:warn}
+
 
 ВМ root-дискін ажырату үшін [тиісті нұсқаулықты](/kz/computing/iaas/instructions/vm/vm-root-replace) пайдаланыңыз.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Перейдите]}{/ifdef} {var(cloud)} жеке кабинетіне өтіңіз.
+
+1. [Перейдите](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне өтіңіз.
 1. Қажетті дискілер тізімі бар бетті ашыңыз.
 
    - Барлық дискілер: **Бұлттық есептеулер** → **Дискілер** бөліміне өтіңіз.
@@ -105,9 +124,10 @@
 
 1. Ашылған терезеде диск атауын тексеріп, **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Дискілер тізімін шығарып, дискінің ID мәнін көшіріп алыңыз:
@@ -134,6 +154,5 @@
    openstack volume show <ID_ДИСКА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

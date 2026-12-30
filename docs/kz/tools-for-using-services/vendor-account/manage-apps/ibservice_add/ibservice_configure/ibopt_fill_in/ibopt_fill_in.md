@@ -1,14 +1,21 @@
-# {heading(Tariftiқ опциялардың YAML-файлдарын толтыру)[id=IB_option_fill_in]}
+# Tariftiқ опциялардың YAML-файлдарын толтыру {params[number=1;position=prefix;anchor=IB_option_fill_in]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-`parameters/<OPTION_NAME>.yaml` файлдарында кем дегенде бір тарифтік жоспарда қолданылатын барлық тарифтік опцияларды сипаттаңыз (қосымша мәліметтер — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)[text=%text]} бөлімінде).
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+`parameters/<OPTION_NAME>.yaml` файлдарында кем дегенде бір тарифтік жоспарда қолданылатын барлық тарифтік опцияларды сипаттаңыз (қосымша мәліметтер — [Тарифтік опциялардың түрлері](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types) бөлімінде).
 
 Әрбір жеке YAML-файл бір тарифтік опцияға сәйкес келеді. Онда тарифтік опцияның баптаулары, ал ақылы опциялар үшін — құны сипатталады.
 
 Тарифтік опцияларды сипаттау үшін қолданылатын параметрлердің егжей-тегжейлі сипаттамасы [YAML-файл тарифной опции](../iboption) бөлімінде келтірілген.
 
-## {heading(integer түріндегі тегін тарифтік константа-опциясы)[id=option_int_const]}
+## integer түріндегі тегін тарифтік константа-опциясы {params[number=1.1;position=prefix;anchor=option_int_const]}
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
@@ -20,7 +27,10 @@
    * `type` — тарифтік опцияның түрі. `integer` мәнін көрсетіңіз.
    * `const` — тарифтік опцияның мәні.
 
-{caption(`integer` түріндегі константа-опциясын сипаттау мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`integer` түріндегі константа-опциясын сипаттау мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -32,15 +42,23 @@ schema:
   type: integer
   const: 20
 ```
-{/caption}
 
-{linkto(#pic_option_int_const)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_int_const]} — integer түріндегі тарифтік константа-опциясы)[align=center;position=under;id=pic_option_int_const;number={const(numb_pic_option_int_const)} ]}
-![pic1](../../../assets/Option_int_const_example.png){params[width=40%]}
-{/caption}
+[1 суретте](#pic_option_int_const) жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
 
-## {heading(Тізімнен мән таңдау мүмкіндігі бар integer түріндегі тегін тарифтік опциясы)[id=option_int_enum]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_const" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_const_example.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 1 — integer түріндегі тарифтік константа-опциясы</div>
+</div>
+
+## Тізімнен мән таңдау мүмкіндігі бар integer түріндегі тегін тарифтік опциясы {params[number=1.2;position=prefix;anchor=option_int_enum]}
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
@@ -53,7 +71,10 @@ schema:
    * `enum` — тарифтік опцияның мүмкін мәндері.
    * `default` — әдепкі мән.
 
-{caption(Тізімнен мән таңдау мүмкіндігі бар `integer` түріндегі опцияны сипаттау мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Тізімнен мән таңдау мүмкіндігі бар `integer` түріндегі опцияны сипаттау мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -65,15 +86,23 @@ schema:
   enum: [3, 5, 7]
   default: 5
 ```
-{/caption}
 
-{linkto(#pic_option_int_enum)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_int_enum]} — Тізімнен мән таңдау мүмкіндігі бар integer түріндегі тарифтік опциясы)[align=center;position=under;id=pic_option_int_enum;number={const(numb_pic_option_int_enum)} ]}
-![pic1](../../../assets/Option_int_enum_example.png){params[width=60%]}
-{/caption}
+[2 суретте](#pic_option_int_enum) жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
 
-## {heading(1 өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы)[id=option_int_step]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_enum" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_enum_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 2 — Тізімнен мән таңдау мүмкіндігі бар integer түріндегі тарифтік опциясы</div>
+</div>
+
+## 1 өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы {params[number=1.3;position=prefix;anchor=option_int_step]}
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
@@ -88,7 +117,10 @@ schema:
       Егер параметр орнатылмаса, әдепкі мән `0` тең болады.
    * `minimum` және `maximum` — тарифтік опцияның ең үлкен және ең кіші мәндері (міндетті емес).
 
-{caption(1 өзгеру қадамы бар `integer` түріндегі тегін опцияны сипаттау мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">1 өзгеру қадамы бар `integer` түріндегі тегін опцияны сипаттау мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -101,19 +133,33 @@ schema:
   default: 20
   minimum: 20
 ```
-{/caption}
+
+</div>
+</div>
 
 3, 4 суреттерде жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_int_step]} — 1 өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы)[align=center;position=under;id=pic_option_int_step;number={const(numb_pic_option_int_step)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/Option_int_with_step_standart.png)
-{/caption}
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_int_step_plus]} — 1 өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы, мән 1 қадамға ұлғайтылған)[align=center;position=under;id=pic_option_int_step_plus;number={const(numb_pic_option_int_step_plus)} ]}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 3 — 1 өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_plus" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/Option_int_with_step_standart1.png)
-{/caption}
 
-## {heading(Пайдаланушылық өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы)[id=option_int_with_user_step_free]}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 4 — 1 өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы, мән 1 қадамға ұлғайтылған</div>
+</div>
+
+## Пайдаланушылық өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы {params[number=1.4;position=prefix;anchor=option_int_with_user_step_free]}
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
@@ -125,7 +171,10 @@ schema:
    * `unit.size` — өзгеру қадамының өлшемі.
    * `unit.measurement` — тарифтік опцияның өлшем бірліктері (міндетті емес).
 
-   {caption(`billing` секциясын толтыру мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">`billing` секциясын толтыру мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```yaml
    billing:
      base: 25
@@ -133,7 +182,9 @@ schema:
      unit:
         size: 100
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. `schema` секциясында мынадай параметрлерді орнатыңыз:
 
    * `description` — тарифтік опцияның атауы.
@@ -141,28 +192,49 @@ schema:
    * `type` — тарифтік опцияның түрі. `integer` мәнін көрсетіңіз.
    * `default` — әдепкі мән (міндетті емес). Опцияның стандартты мәніне қатысты орнатылады:
 
-      * Әдепкі мән стандартты мәнге тең болуы үшін `default` параметрін көрсетпеңіз немесе `0` мәнін көрсетіңіз ({linkto(#pic_option_int_with_user_step_free)[text=%number сурет]}).
+      * Әдепкі мән стандартты мәнге тең болуы үшін `default` параметрін көрсетпеңіз немесе `0` мәнін көрсетіңіз ([5 сурет](#pic_option_int_with_user_step_free)).
 
-         {caption(Сурет {counter(pic)[id=numb_pic_option_int_with_user_step_free]} — Пайдаланушылық өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы (billing.base = 25, schema.default = 0, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_with_user_step_free;number={const(numb_pic_option_int_with_user_step_free)} ]}
+         <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+         <div id="pic_option_int_with_user_step_free" class="pp-caption-block__anchor"></div>
+         <div class="pp-caption-block__content">
+
          ![pic1](../../../assets/Option_int_with_user_step_free.png)
-         {/caption}
-      * Әдепкі мән стандартты мән және `n` мәні негізінде формула бойынша есептелуі үшін `n` мәнін көрсетіңіз ({linkto(#pic_option_int_with_user_step_free1)[text=%number сурет]}, {linkto(#pic_option_int_with_user_step_free2)[text=%number сурет]}):
+         
+         </div>
+         <div class="pp-caption pp-caption--center pp-caption--under">Сурет 5 — Пайдаланушылық өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы (billing.base = 25, schema.default = 0, billing.unit.size = 100)</div>
+         </div>
+      * Әдепкі мән стандартты мән және `n` мәні негізінде формула бойынша есептелуі үшін `n` мәнін көрсетіңіз ([6 сурет](#pic_option_int_with_user_step_free1), [7 сурет](#pic_option_int_with_user_step_free2)):
 
          ```txt
          billing.base + n * billing.unit.size
          ```
 
-         {caption(Сурет {counter(pic)[id=numb_pic_option_int_with_user_step_free1]} — Пайдаланушылық өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы (billing.base = 25, schema.default = 1, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_with_user_step_free1;number={const(numb_pic_option_int_with_user_step_free1)} ]}
-         ![pic1](../../../assets/Option_int_with_user_step_free1.png)
-         {/caption}
+         <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+         <div id="pic_option_int_with_user_step_free1" class="pp-caption-block__anchor"></div>
+         <div class="pp-caption-block__content">
 
-         {caption(Сурет {counter(pic)[id=numb_pic_option_int_with_user_step_free2]} — Пайдаланушылық өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы (billing.base = 25, schema.default = 2, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_with_user_step_free2;number={const(numb_pic_option_int_with_user_step_free2)} ]}
+         ![pic1](../../../assets/Option_int_with_user_step_free1.png)
+         
+         </div>
+         <div class="pp-caption pp-caption--center pp-caption--under">Сурет 6 — Пайдаланушылық өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы (billing.base = 25, schema.default = 1, billing.unit.size = 100)</div>
+         </div>
+
+         <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+         <div id="pic_option_int_with_user_step_free2" class="pp-caption-block__anchor"></div>
+         <div class="pp-caption-block__content">
+
          ![pic1](../../../assets/Option_int_with_user_step_free2.png)
-         {/caption}
+         
+         </div>
+         <div class="pp-caption pp-caption--center pp-caption--under">Сурет 7 — Пайдаланушылық өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы (billing.base = 25, schema.default = 2, billing.unit.size = 100)</div>
+         </div>
 
    * `minimum` және `maximum` — тарифтік опцияның ең үлкен және ең кіші мәндері (міндетті емес). Әдепкі мән үшін жасалғандай орнатылады.
 
-{caption(Пайдаланушылық өзгеру қадамы бар `integer` түріндегі тегін опцияны сипаттау мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пайдаланушылық өзгеру қадамы бар `integer` түріндегі тегін опцияны сипаттау мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -180,27 +252,34 @@ schema:
   type: integer
   default: 0
 ```
-{/caption}
 
-{note:info}
+</div>
+</div>
 
-`billing` және `schema` секцияларының параметрлерінің егжей-тегжейлі сипаттамасы {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]} және {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)[text=%text]} бөлімдерінде келтірілген.
+<info>
 
-{/note}
 
-## {heading(Өзгеру қадамы бар integer түріндегі алдын ала төлемді тарифтік опциясы)[id=option_int_step_prepayed]}
+
+`billing` және `schema` секцияларының параметрлерінің егжей-тегжейлі сипаттамасы [billing секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing) және [schema секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema) бөлімдерінде келтірілген.
+
+</info>
+
+## Өзгеру қадамы бар integer түріндегі алдын ала төлемді тарифтік опциясы {params[number=1.5;position=prefix;anchor=option_int_step_prepayed]}
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
 1. `actions` параметрін көрсетіңіз.
-1. `billing` секциясында мынадай параметрлерді орнатыңыз ({linkto(#pic_option_int_step_prepayed)[text=%number сурет]}, {linkto(#pic_option_int_step_prepayed1)[text=%number сурет]}, {linkto(#pic_option_int_step_prepayed2)[text=%number сурет]}):
+1. `billing` секциясында мынадай параметрлерді орнатыңыз ([8 сурет](#pic_option_int_step_prepayed), [9 сурет](#pic_option_int_step_prepayed1), [10 сурет](#pic_option_int_step_prepayed2)):
 
    * `base` — стандартты мән. Стандартты мән тарифтік жоспардың құнына кіреді.
    * `cost` — өзгеру қадамының құны.
    * `unit.size` — өзгеру қадамының өлшемі.
    * `unit.measurement` — тарифтік опцияның өлшем бірліктері (міндетті емес).
 
-      {caption(`billing` секциясын толтыру мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">`billing` секциясын толтыру мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```yaml
       billing:
         base: 25
@@ -208,42 +287,72 @@ schema:
         unit:
            size: 100
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       Жоғарыдағы мысалда стандартты мәннен тыс әрбір 100 опция бірлігінің құны 150 ақша бірлігі.
 
-   {caption(Сурет {counter(pic)[id=numb_pic_option_int_step_prepayed]} — Өзгеру қадамы бар integer түріндегі ақылы тарифтік опциясы (billing.base = 25, billing.cost = 150, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_step_prepayed;number={const(numb_pic_option_int_step_prepayed)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Сурет 8 — Өзгеру қадамы бар integer түріндегі ақылы тарифтік опциясы (billing.base = 25, billing.cost = 150, billing.unit.size = 100)</div>
+   </div>
 
-   {caption(Сурет {counter(pic)[id=numb_pic_option_int_step_prepayed1]} — Өзгеру қадамы бар integer түріндегі ақылы тарифтік опциясы, мән 1 қадамға ұлғайтылған (billing.base = 25, billing.cost = 150, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_step_prepayed1;number={const(numb_pic_option_int_step_prepayed1)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed1" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed1.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Сурет 9 — Өзгеру қадамы бар integer түріндегі ақылы тарифтік опциясы, мән 1 қадамға ұлғайтылған (billing.base = 25, billing.cost = 150, billing.unit.size = 100)</div>
+   </div>
 
-   {caption(Сурет {counter(pic)[id=numb_pic_option_int_step_prepayed2]} — Өзгеру қадамы бар integer түріндегі ақылы тарифтік опциясы, мән 2 қадамға ұлғайтылған (billing.base = 25, billing.cost = 150, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_step_prepayed2;number={const(numb_pic_option_int_step_prepayed2)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed2" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed2.png)
-   {/caption}
-1. `schema` секциясын пайдаланушылық өзгеру қадамы бар тегін тарифтік опция үшін жасалғандай толтырыңыз (қосымша мәліметтер — {linkto(../ibopt_fill_in#option_int_with_user_step_free)[text=%text]} бөлімінде).
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Сурет 10 — Өзгеру қадамы бар integer түріндегі ақылы тарифтік опциясы, мән 2 қадамға ұлғайтылған (billing.base = 25, billing.cost = 150, billing.unit.size = 100)</div>
+   </div>
+1. `schema` секциясын пайдаланушылық өзгеру қадамы бар тегін тарифтік опция үшін жасалғандай толтырыңыз (қосымша мәліметтер — [Пайдаланушылық өзгеру қадамы бар integer түріндегі тегін тарифтік опциясы](../ibopt_fill_in#option_int_with_user_step_free) бөлімінде).
 
-   Егер тарифтік опцияның әдепкі мәні стандартты мәнге тең болмаса (`schema.default ≠ 0`), пайдаланушы тарифтік жоспарды баптау шеберіне өткенде мұндай тарифтік опция үшін оның құны көрсетіледі ({linkto(#pic_option_int_step_prepayed3)[text=%number сурет]}). Пайдаланушы опцияның мәнін тарифтік жоспардың құнына кіретін стандартты мәнге дейін азайта алады.
+   Егер тарифтік опцияның әдепкі мәні стандартты мәнге тең болмаса (`schema.default ≠ 0`), пайдаланушы тарифтік жоспарды баптау шеберіне өткенде мұндай тарифтік опция үшін оның құны көрсетіледі ([11 сурет](#pic_option_int_step_prepayed3)). Пайдаланушы опцияның мәнін тарифтік жоспардың құнына кіретін стандартты мәнге дейін азайта алады.
 
-   {caption(Сурет {counter(pic)[id=numb_pic_option_int_step_prepayed3]} — Өзгеру қадамы бар integer түріндегі ақылы тарифтік опциясы (billing.base = 25, billing.cost = 150, billing.unit.size = 100, schema.default = 1))[align=center;position=under;id=pic_option_int_step_prepayed3;number={const(numb_pic_option_int_step_prepayed3)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed3" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed3.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Сурет 11 — Өзгеру қадамы бар integer түріндегі ақылы тарифтік опциясы (billing.base = 25, billing.cost = 150, billing.unit.size = 100, schema.default = 1)</div>
+   </div>
 
-{note:info}
+<info>
 
-`billing` және `schema` секцияларының параметрлерінің егжей-тегжейлі сипаттамасы {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]} және {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)[text=%text]} бөлімдерінде келтірілген.
 
-{/note}
 
-## {heading(integer немесе number түріндегі кейін төлемді тарифтік опциясы)[id=option_postpayed_ib]}
+`billing` және `schema` секцияларының параметрлерінің егжей-тегжейлі сипаттамасы [billing секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing) және [schema секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema) бөлімдерінде келтірілген.
 
-{note:warn}
+</info>
 
-Кейін төлемді тарифтік опциясының YAML-файлының атауы метрикаларды беру жөніндегі API-сұранымдағы `param` мәніне сәйкес болуы тиіс (қосымша мәліметтер — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)[text=%text]} бөлімінде).
+## integer немесе number түріндегі кейін төлемді тарифтік опциясы {params[number=1.6;position=prefix;anchor=option_postpayed_ib]}
 
-{/note}
+<warn>
+
+
+
+Кейін төлемді тарифтік опциясының YAML-файлының атауы метрикаларды беру жөніндегі API-сұранымдағы `param` мәніне сәйкес болуы тиіс (қосымша мәліметтер — [Кейін төлемді тарификацияның Push-моделі](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push) бөлімінде).
+
+</warn>
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
@@ -260,7 +369,10 @@ schema:
    * `hint` — тарифтік опцияның сипаттамасы (міндетті емес).
    * `type` — тарифтік опцияның түрі. `integer` немесе `number` мәнін көрсетіңіз.
 
-{caption(Кейін төлемді сандық тарифтік опциясын сипаттау мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Кейін төлемді сандық тарифтік опциясын сипаттау мысалы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - resource_usages
@@ -275,15 +387,23 @@ schema:
   description: Хранение в ДЦ Киберпротект для продуктов Бэкап Облачный
   type: number
 ```
-{/caption}
 
-{linkto(#pic_option_postpayed_ib)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген. Тарифтік опция бірлігінің құны 7 ақша бірлігі.
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_postpayed_ib]} — Кейін төлемді тарифтік опциясы)[align=center;position=under;id=pic_option_postpayed_ib;number={const(numb_pic_option_postpayed_ib)} ]}
-![pic1](../../../assets/option_postpayed_ib.png){params[width=75%]}
-{/caption}
+[12 суретте](#pic_option_postpayed_ib) жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген. Тарифтік опция бірлігінің құны 7 ақша бірлігі.
 
-## {heading(string түріндегі тегін тарифтік константа-опциясы)[id=option_string]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_postpayed_ib" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/option_postpayed_ib.png" alt="pic1" class="pp-img--align-left" width="75%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 12 — Кейін төлемді тарифтік опциясы</div>
+</div>
+
+## string түріндегі тегін тарифтік константа-опциясы {params[number=1.7;position=prefix;anchor=option_string]}
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
@@ -295,7 +415,10 @@ schema:
    * `type` — тарифтік опцияның түрі. `string` мәнін көрсетіңіз.
    * `const` — тарифтік опцияның мәні.
 
-{caption(`string` түріндегі константа-опциясын сипаттау мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`string` түріндегі константа-опциясын сипаттау мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -306,15 +429,23 @@ schema:
   type: string
   const: admin@example.ru
 ```
-{/caption}
 
-{linkto(#pic_option_string)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_string]} — string түріндегі тарифтік константа-опциясы)[align=center;position=under;id=pic_option_string;number={const(numb_pic_option_string)} ]}
-![pic1](../../../assets/Option_string_const_example.png){params[width=60%]}
-{/caption}
+[13 суретте](#pic_option_string) жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
 
-## {heading(Мән енгізу мүмкіндігі бар string түріндегі тегін тарифтік опциясы)[id=option_string_input]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_string" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_string_const_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 13 — string түріндегі тарифтік константа-опциясы</div>
+</div>
+
+## Мән енгізу мүмкіндігі бар string түріндегі тегін тарифтік опциясы {params[number=1.8;position=prefix;anchor=option_string_input]}
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
@@ -325,9 +456,12 @@ schema:
    * `hint` — тарифтік опцияның сипаттамасы (міндетті емес).
    * `type` — тарифтік опцияның түрі. `string` мәнін көрсетіңіз.
    * `default` — әдепкі мән.
-   * {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_string)[text=%text]} бөлімінде келтірілген қосымша параметрлер (міндетті емес).
+   * [string түріндегі тарифтік опцияға арналған schema секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_string) бөлімінде келтірілген қосымша параметрлер (міндетті емес).
 
-{caption(Мән енгізу мүмкіндігі бар `string` түріндегі опцияны сипаттау мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Мән енгізу мүмкіндігі бар `string` түріндегі опцияны сипаттау мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -338,15 +472,23 @@ schema:
   hint: Email для выпуска SSL-сертификата
   type: string
 ```
-{/caption}
 
-{linkto(#pic_option_string_input)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_string_input]} — Мән енгізу мүмкіндігі бар string түріндегі тарифтік опциясы)[align=center;position=under;id=pic_option_string_input;number={const(numb_pic_option_string_input)} ]}
-![pic1](../../../assets/Option_string_input.png){params[width=40%]}
-{/caption}
+[14 суретте](#pic_option_string_input) жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
 
-## {heading(Тізімнен мән таңдау мүмкіндігі бар string түріндегі тегін тарифтік опциясы)[id=option_string_enum]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_string_input" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_string_input.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 14 — Мән енгізу мүмкіндігі бар string түріндегі тарифтік опциясы</div>
+</div>
+
+## Тізімнен мән таңдау мүмкіндігі бар string түріндегі тегін тарифтік опциясы {params[number=1.9;position=prefix;anchor=option_string_enum]}
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
@@ -359,7 +501,10 @@ schema:
    * `enum` — тарифтік опцияның мүмкін мәндері.
    * `default` — әдепкі мән.
 
-{caption(Тізімнен мән таңдау мүмкіндігі бар `string` түріндегі опцияны сипаттау мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Тізімнен мән таңдау мүмкіндігі бар `string` түріндегі опцияны сипаттау мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -372,15 +517,23 @@ schema:
   enum: ["Ubuntu 20.4", "Windows 8.1", "Windows 10"]
   default: Windows 8.1
 ```
-{/caption}
 
-{linkto(#pic_option_string_enum)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_string_enum]} — Тізімнен мән таңдау мүмкіндігі бар string түріндегі тарифтік опциясы)[align=center;position=under;id=pic_option_string_enum;number={const(numb_pic_option_string_enum)} ]}
-![pic1](../../../assets/Option_string_enum_example.png){params[width=55%]}
-{/caption}
+[15 суретте](#pic_option_string_enum) жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
 
-## {heading(boolean түріндегі тегін тарифтік константа-опциясы)[id=option_bool_const]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_string_enum" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_string_enum_example.png" alt="pic1" class="pp-img--align-left" width="55%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 15 — Тізімнен мән таңдау мүмкіндігі бар string түріндегі тарифтік опциясы</div>
+</div>
+
+## boolean түріндегі тегін тарифтік константа-опциясы {params[number=1.10;position=prefix;anchor=option_bool_const]}
 
 `parameters/<OPTION_NAME>.yaml` файлын мынадай түрде толтырыңыз:
 
@@ -392,7 +545,10 @@ schema:
    * `type` — тарифтік опцияның түрі. `boolean` мәнін көрсетіңіз.
    * `const` — тарифтік опцияның мәні.
 
-{caption(`boolean` түріндегі константа-опциясын сипаттау мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`boolean` түріндегі константа-опциясын сипаттау мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -404,15 +560,23 @@ schema:
   type: boolean
   const: false
 ```
-{/caption}
 
-{linkto(#pic_option_bool_const)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_bool_const]} — boolean түріндегі тарифтік константа-опциясы (const = false))[align=center;position=under;id=pic_option_bool_const;number={const(numb_pic_option_bool_const)} ]}
-![pic1](../../../assets/Option_bool_const.png){params[width=40%]}
-{/caption}
+[16 суретте](#pic_option_bool_const) жоғарыда сипатталған опцияның тарифтік жоспарды баптау шеберінде қалай көрсетілетіні келтірілген.
 
-## {heading(Boolean қосқышы бар тегін тегін опциясы)[id=option_bool]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool_const" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_bool_const.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 16 — boolean түріндегі тарифтік константа-опциясы (const = false)</div>
+</div>
+
+## Boolean қосқышы бар тегін тегін опциясы {params[number=1.11;position=prefix;anchor=option_bool]}
 
 `parameters/<OPTION_NAME>.yaml` файлын келесі түрде толтырыңыз:
 
@@ -426,7 +590,10 @@ schema:
 
       Егер `default` параметрі орнатылмаса, әдепкі мән `false` болады.
 
-{caption(Тегін `boolean` қосқышы бар опцияның сипаттамасының мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Тегін `boolean` қосқышы бар опцияның сипаттамасының мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -438,15 +605,23 @@ schema:
   type: boolean
   default: true
 ```
-{/caption}
 
-{linkto(#pic_option_bool)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
+</div>
+</div>
 
-{caption({counter(pic)[id=numb_pic_option_bool]} сурет — Boolean қосқышы бар тарифтік опция)[align=center;position=under;id=pic_option_bool;number={const(numb_pic_option_bool)} ]}
-![pic1](../../../assets/Option_bool.png){params[width=50%]}
-{/caption}
+[17 суретте](#pic_option_bool) жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
 
-## {heading(Алдын ала төлеммен boolean қосқышы бар тарифтік опция)[id=option_bool_paid]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_bool.png" alt="pic1" class="pp-img--align-left" width="50%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">17 сурет — Boolean қосқышы бар тарифтік опция</div>
+</div>
+
+## Алдын ала төлеммен boolean қосқышы бар тарифтік опция {params[number=1.12;position=prefix;anchor=option_bool_paid]}
 
 `parameters/<OPTION_NAME>.yaml` файлын келесі түрде толтырыңыз:
 
@@ -462,7 +637,10 @@ schema:
 
 1. `billing` бөлімінде қосқыш белсенді күйде тұрғандағы опция құны болып табылатын `cost` параметрін орнатыңыз.
 
-{caption(Ақылы `boolean` қосқышы бар опцияның сипаттамасының мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Ақылы `boolean` қосқышы бар опцияның сипаттамасының мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -477,15 +655,23 @@ schema:
 billing:
   cost: 50
 ```
-{/caption}
 
-{linkto(#pic_option_bool_paid)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
+</div>
+</div>
 
-{caption({counter(pic)[id=numb_pic_option_bool_paid]} сурет — Ақылы boolean қосқышы бар тарифтік опция)[align=center;position=under;id=pic_option_bool_paid;number={const(numb_pic_option_bool_paid)} ]}
-![pic1](../../../assets/option_bool_paid.png){params[width=90%]}
-{/caption}
+[18 суретте](#pic_option_bool_paid) жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
 
-## {heading(datasource типті тарифтік опция (ВМ түрі))[id=option_datasource_flavor]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool_paid" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/option_bool_paid.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">18 сурет — Ақылы boolean қосқышы бар тарифтік опция</div>
+</div>
+
+## datasource типті тарифтік опция (ВМ түрі) {params[number=1.13;position=prefix;anchor=option_datasource_flavor]}
 
 `parameters/<OPTION_NAME>.yaml` файлын келесі түрде толтырыңыз:
 
@@ -496,9 +682,12 @@ billing:
    * `hint` — тарифтік опцияның сипаттамасы (міндетті емес).
    * `type` — тарифтік опцияның түрі. `string` мәнін көрсетіңіз.
    * `datasource.type` — бұлттық платформа нысанының түрі. `flavor` мәнін көрсетіңіз.
-   * `datasource.filter` — фильтрлер (міндетті емес). Мүмкін фильтрлер {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]} бөлімінде берілген.
+   * `datasource.filter` — фильтрлер (міндетті емес). Мүмкін фильтрлер [Деректер көзі түріндегі тарифтік опцияға арналған schema секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource) бөлімінде берілген.
 
-{caption(ВМ түрі үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">ВМ түрі үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -510,15 +699,23 @@ schema:
   datasource:
     type: flavor
 ```
-{/caption}
 
-{linkto(#pic_option_datasource_flavor)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
+</div>
+</div>
 
-{caption({counter(pic)[id=numb_pic_option_datasource_flavor]} сурет — datasource типті тарифтік опция (ВМ түрі))[align=center;position=under;id=pic_option_datasource_flavor;number={const(numb_pic_option_datasource_flavor)} ]}
-![pic1](../../../assets/Option_datasource_flavor.png){params[width=45%]}
-{/caption}
+[19 суретте](#pic_option_datasource_flavor) жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
 
-## {heading(datasource типті тарифтік опция (қолжетімділік аймағы))[id=option_datasource_az]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_flavor" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_flavor.png" alt="pic1" class="pp-img--align-left" width="45%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">19 сурет — datasource типті тарифтік опция (ВМ түрі)</div>
+</div>
+
+## datasource типті тарифтік опция (қолжетімділік аймағы) {params[number=1.14;position=prefix;anchor=option_datasource_az]}
 
 `parameters/<OPTION_NAME>.yaml` файлын келесі түрде толтырыңыз:
 
@@ -528,10 +725,13 @@ schema:
    * `description` — тарифтік опцияның атауы.
    * `hint` — тарифтік опцияның сипаттамасы (міндетті емес).
    * `type` — тарифтік опцияның түрі. `string` мәнін көрсетіңіз.
-   * `default` — әдепкі мән (міндетті емес). Мүмкін мәндер {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]} бөлімінде берілген.
+   * `default` — әдепкі мән (міндетті емес). Мүмкін мәндер [Деректер көзі түріндегі тарифтік опцияға арналған schema секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource) бөлімінде берілген.
    * `datasource.type` — бұлттық платформа нысанының түрі. `az` мәнін көрсетіңіз.
 
-{caption(Қолжетімділік аймағы үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Қолжетімділік аймағы үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -544,15 +744,23 @@ schema:
   datasource:
     type: az
 ```
-{/caption}
 
-{linkto(#pic_option_datasource_az)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
+</div>
+</div>
 
-{caption({counter(pic)[id=numb_pic_option_datasource_az]} сурет — datasource типті тарифтік опция (қолжетімділік аймағы))[align=center;position=under;id=pic_option_datasource_az;number={const(numb_pic_option_datasource_az)} ]}
-![pic1](../../../assets/Option_datasource_az.png){params[width=45%]}
-{/caption}
+[20 суретте](#pic_option_datasource_az) жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
 
-## {heading(datasource типті тарифтік опция (желі ішкі желісі))[id=option_datasource_subnet]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_az" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_az.png" alt="pic1" class="pp-img--align-left" width="45%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">20 сурет — datasource типті тарифтік опция (қолжетімділік аймағы)</div>
+</div>
+
+## datasource типті тарифтік опция (желі ішкі желісі) {params[number=1.15;position=prefix;anchor=option_datasource_subnet]}
 
 `parameters/<OPTION_NAME>.yaml` файлын келесі түрде толтырыңыз:
 
@@ -564,7 +772,10 @@ schema:
    * `type` — тарифтік опцияның түрі. `string` мәнін көрсетіңіз.
    * `datasource.type` — бұлттық платформа нысанының түрі. `subnet` мәнін көрсетіңіз.
 
-{caption(Желі ішкі желісі үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Желі ішкі желісі үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -576,15 +787,23 @@ schema:
   datasource:
     type: subnet
 ```
-{/caption}
 
-{linkto(#pic_option_datasource_subnet)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
+</div>
+</div>
 
-{caption({counter(pic)[id=numb_pic_option_datasource_subnet]} сурет — datasource типті тарифтік опция (желі ішкі желісі))[align=center;position=under;id=pic_option_datasource_subnet;number={const(numb_pic_option_datasource_subnet)} ]}
-![pic1](../../../assets/Option_datasource_subnet.png){params[width=40%]}
-{/caption}
+[21 суретте](#pic_option_datasource_subnet) жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
 
-## {heading(datasource типті тарифтік опция (желі))[id=option_datasource_net]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_subnet" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_subnet.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">21 сурет — datasource типті тарифтік опция (желі ішкі желісі)</div>
+</div>
+
+## datasource типті тарифтік опция (желі) {params[number=1.16;position=prefix;anchor=option_datasource_net]}
 
 `parameters/<OPTION_NAME>.yaml` файлын келесі түрде толтырыңыз:
 
@@ -598,9 +817,12 @@ schema:
    * `datasource.value_is` — ақпарат шығару түрі. Мәндер қолжетімді:
       * `uuid` — желінің UUID-ін көрсету.
       * `name` — желінің атауын көрсету.
-   * `datasource.filter` — фильтрлер (міндетті емес). Мүмкін фильтрлер {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]} бөлімінде берілген.
+   * `datasource.filter` — фильтрлер (міндетті емес). Мүмкін фильтрлер [Деректер көзі түріндегі тарифтік опцияға арналған schema секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource) бөлімінде берілген.
 
-{caption(Желі үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Желі үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -617,15 +839,23 @@ schema:
       kind: private
       shared: false
 ```
-{/caption}
 
-{linkto(#pic_option_datasource_net)[text=%number суретте]} жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
+</div>
+</div>
 
-{caption({counter(pic)[id=numb_pic_option_datasource_net]} сурет — datasource типті тарифтік опция (желі))[align=center;position=under;id=pic_option_datasource_net;number={const(numb_pic_option_datasource_net)} ]}
-![pic1](../../../assets/Option_datasource_net.png){params[width=55%]}
-{/caption}
+[22 суретте](#pic_option_datasource_net) жоғарыда сипатталған опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
 
-## {heading(Дискті тарифтік опциялар файлдары арқылы сипаттау)[id=IBoption_fill_in_volume]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_net" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_net.png" alt="pic1" class="pp-img--align-left" width="55%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">22 сурет — datasource типті тарифтік опция (желі)</div>
+</div>
+
+## Дискті тарифтік опциялар файлдары арқылы сипаттау {params[number=1.17;position=prefix;anchor=IBoption_fill_in_volume]}
 
 Диск екі тарифтік опциямен (екі бөлек YAML-файлмен) сипатталады:
 
@@ -642,14 +872,17 @@ schema:
       * `description` — тарифтік опцияның атауы.
       * `hint` — тарифтік опцияның сипаттамасы (міндетті емес).
       * `type` — тарифтік опцияның түрі. `string` мәнін көрсетіңіз.
-      * `default` — әдепкі мән (міндетті емес). Мүмкін мәндер {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]} бөлімінде берілген.
+      * `default` — әдепкі мән (міндетті емес). Мүмкін мәндер [Деректер көзі түріндегі тарифтік опцияға арналған schema секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource) бөлімінде берілген.
       * `tag` — тег. Тег диск түрін сипаттайтын опцияны диск өлшемін сипаттайтын опциямен байланыстырады.
       * `datasource.type` — бұлттық платформа нысанының түрі. `volume_type` мәнін көрсетіңіз.
-      * `datasource.filter` — фильтрлер (міндетті емес). Мүмкін фильтрлер {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]} бөлімінде берілген.
+      * `datasource.filter` — фильтрлер (міндетті емес). Мүмкін фильтрлер [Деректер көзі түріндегі тарифтік опцияға арналған schema секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource) бөлімінде берілген.
 
          Егер фильтрлер көрсетілмесе, бұлттық платформа қолдайтын барлық диск түрлері көрсетіледі.
 
-   {caption(Диск түрі үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Диск түрі үшін `datasource` опциясының сипаттамасының мысалы, `YAML` форматы</div>
+   <div class="pp-caption-block__content">
+
    ```yaml
    actions:
    - create
@@ -666,7 +899,9 @@ schema:
          disk_class:
            enum: ["ssd", "hdd"]
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Бөлек `parameters/<OPTION_NAME>.yaml` файлында диск өлшемін өзгеру қадамы 1 болатын `integer` типті тарифтік опция арқылы сипаттаңыз:
 
    1. `actions` параметрін көрсетіңіз.
@@ -679,13 +914,20 @@ schema:
       * `maximum` және `minimum` — максималды және минималды мәндер (міндетті емес).
       * `tag` — тег. Мән диск түрін сипаттайтын файлдағыдай болуы керек.
 
-      {note:info}
+      <info>
+
+      
 
       Диск өлшемі ГБ-пен өлшенеді.
 
-      {/note}
+      
 
-   {caption(Өзгеру қадамы 1 болатын `integer` типті тарифтік опция арқылы диск өлшемін сипаттау мысалы, `YAML` форматы)[align=left;position=above]}
+      </info>
+
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Өзгеру қадамы 1 болатын `integer` типті тарифтік опция арқылы диск өлшемін сипаттау мысалы, `YAML` форматы</div>
+   <div class="pp-caption-block__content">
+
    ```yaml
    actions:
    - create
@@ -698,16 +940,26 @@ schema:
      minimum: 100
      tag: disk1
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
-{note:warn}
+<warn>
+
+
 
 Диск құны бұлттық платформаның тарифтерімен анықталады, сондықтан оны тарифтік опцияның сипаттамасында орнату мүмкін емес.
 
-{/note}
+</warn>
 
-{linkto(#pic_option_fill_in_volume)[text=%number суретте]} жоғарыда сипатталған опциялардың (диск түрі мен өлшемі) тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
+[23 суретте](#pic_option_fill_in_volume) жоғарыда сипатталған опциялардың (диск түрі мен өлшемі) тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
 
-{caption({counter(pic)[id=numb_pic_option_fill_in_volume]} сурет — Диск өлшемі мен түрін теңшеуге мүмкіндік беретін integer және datasource типті тарифтік опциялар)[align=center;position=under;id=pic_option_fill_in_volume;number={const(numb_pic_option_fill_in_volume)} ]}
-![pic1](../../../assets/Option_datasource_volume.png){params[width=40%]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_fill_in_volume" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_volume.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">23 сурет — Диск өлшемі мен түрін теңшеуге мүмкіндік беретін integer және datasource типті тарифтік опциялар</div>
+</div>

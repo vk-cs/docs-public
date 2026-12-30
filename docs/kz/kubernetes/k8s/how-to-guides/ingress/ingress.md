@@ -1,5 +1,12 @@
-# {heading(Ingress пайдалану)[id=k8s-ingress]}
+# Ingress пайдалану {params[number=1;position=prefix;anchor=k8s-ingress]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Кластерде жайылған сервистерге Ingress көмегімен қалай қолжетімділік ұсынуға болады.

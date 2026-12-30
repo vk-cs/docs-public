@@ -1,14 +1,8 @@
 {
-  "title": "Fluent Bit",
-  "shortDescription": "",
-  "metaDescription": "Мұнда Fluent Bit аддонын баптау және орнату сипатталған.",
-  "sectionTitle": "Fluent Bit",
-  "icon": "",
-  "weight": 7,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "1e5bf178-281a-45ff-8c6b-340c8bd5e548"
+    "title": "Fluent Bit",
+    "shortDescription": "",
+    "metaDescription": "Мұнда Fluent Bit аддонын баптау және орнату сипатталған.",
+    "sectionTitle": "Fluent Bit",
+    "icon": "",
+    "weight": 7
 }

@@ -1,6 +1,13 @@
-# {heading(Виртуалды IP мекенжайын ұйымдастыру)[id=vnet-vip-keepalived]}
+# Виртуалды IP мекенжайын ұйымдастыру {params[number=1;position=prefix;anchor=vnet-vip-keepalived]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Егер кіріс трафикті бірнеше біртипті виртуалды машиналардан тұратын кластер өңдесе, олар үшін виртуалды IP мекенжайын (Virtual IP, VIP) жасауға болады. Мұндай мекенжай осы виртуалды машиналар арқылы кіріс трафикті ақауға төзімді түрде өңдеуді ұйымдастыру үшін қолданылады. Технология былай жұмыс істейді: VIP кластердегі виртуалды машиналардың біріне тағайындалады, ол осы VIP-тен келетін трафикті өңдейді. Осындай мекенжайға жүгінген клиенттер осы виртуалды машинаға бағытталады. Егер виртуалды машина істен шықса, VIP кластердегі басқа виртуалды машинаға ауысады, ал трафикті өңдеу жалғасады. Виртуалды машиналар өз күйін бақылап, VIP тағайындауын [VRRP](https://www.rfc-editor.org/rfc/rfc3768) протоколы арқылы басқарады.
 
@@ -11,15 +18,15 @@
     - осы IP мекенжайына қызмет көрсету үшін [keepalived](https://keepalived.readthedocs.io/en/latest/introduction.html) іске асырылымындағы VRRP бапталады.
 - барлық қажетті баптаулар мен жұмысқа қабілеттілікті тексеру орындалатын Floating IP мекенжайы бар үшінші виртуалды машина жасалады.
 
-![Сценарийге арналған диаграмма](./assets/vip-keepalived.png){params[noBorder=true]}
+<img src="./assets/vip-keepalived.png" alt="Сценарийге арналған диаграмма" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(1. Дайындық қадамдары)[id=vnet-vip-keepalived-prep]}
+## 1. Дайындық қадамдары {params[number=1.1;position=prefix;anchor=vnet-vip-keepalived-prep]}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Виртуалды машиналар мен виртуалды IP мекенжайы орналастырылатын ішкі желіні таңдаңыз. Олар бір ішкі желіде орналасуы керек.
 
-   Егер қажетті ішкі желі болмаса, {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-add)[text=оны жасаңыз]}.
+   Егер қажетті ішкі желі болмаса, [оны жасаңыз](../../../../networks/vnet/instructions/net#vnet-net-subnet-add).
 
    Келесі ақпаратты жазып алыңыз:
     - ішкі желінің атауы;
@@ -49,9 +56,15 @@
     - `kld-vm1` мен `kld-vm-2` арасындағы VRRP трафигіне;
     - таңдалған виртуалды IP мекенжайына ICMP трафигіне (жұмысқа қабілеттілікті тексеру үшін).
 
-   {tabs}
-
-   {tab(kld-vm-1)}
+   <tabs>
+   <tablist>
+   <tab>kld-vm-1</tab>
+   <tab>kld-vm-2</tab>
+   <tab>kld-jumphost-vm</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Келесі параметрлерді орнатыңыз:
 
@@ -65,9 +78,12 @@
 
    Виртуалды машинаның қалған параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
-   {/tab}
-
-   {tab(kld-vm-2)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Келесі параметрлерді орнатыңыз:
 
@@ -81,9 +97,12 @@
 
    Виртуалды машинаның қалған параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
-   {/tab}
-
-   {tab(kld-jumphost-vm)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Келесі параметрлерді орнатыңыз:
 
@@ -93,19 +112,20 @@
     - **Желі:** бұрын таңдалған желі мен ішкі желі.
     - **DNS атауы:** `kld-jumphost-vm`.
     - **Firewall баптаулары:** `default`, `ssh`.
-    - **Сыртқы IP тағайындау:** опция таңдалғанына көз жеткізіңіз. Интернеттен виртуалды машинаға SSH арқылы қосылу үшін сыртқы IP мекенжайы ({linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP]}) қажет.
+    - **Сыртқы IP тағайындау:** опция таңдалғанына көз жеткізіңіз. Интернеттен виртуалды машинаға SSH арқылы қосылу үшін сыртқы IP мекенжайы ([Floating IP](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)) қажет.
 
    Виртуалды машинаның қалған параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. `kld-vm-1` және `kld-vm-2` виртуалды машиналары виртуалды IP мекенжайымен жұмыс істейтін OpenStack портын анықтаңыз:
 
     1. `kld-vm-1` виртуалды машинасы үшін:
 
-        1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=SSH арқылы қосылыңыз]} `kld-jumphost-vm` виртуалды машинасына.
+        1. [SSH арқылы қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) `kld-jumphost-vm` виртуалды машинасына.
         1. `kld-vm-1` виртуалды машинасына SSH арқылы қосылыңыз.
         1. Команданы орындаңыз:
 
@@ -147,56 +167,78 @@
 Барлық алынған деректерді жазып алыңыз. Келтірілген мысал үшін нәтиже:
 
 <!-- prettier-ignore-start -->
-[cols="4,3", options="header"]
-|===
-|Объект
-|Мәні
-
-2+|**kld-vm-1 виртуалды машинасы үшін**
-
-|Желілік интерфейс атауы
-|`ens3`
-
-|Желілік интерфейстің IP мекенжайы
-|`192.168.0.11`
-
-|Желілік интерфейс үшін OpenStack портының идентификаторы
-|`e1bd636a-aaaa-bbbb-cccc-a673e7cbef83`
-
-2+|**kld-vm-2 виртуалды машинасы үшін**
-
-|Желілік интерфейс атауы
-|`ens3`
-
-|Желілік интерфейстің IP мекенжайы
-|`192.168.0.22`
-
-|Желілік интерфейс үшін OpenStack портының идентификаторы
-|`74268d00-xxxx-yyyy-zzzz-cf9f93536d5c`
-
-2+|**Басқа**
-
-|Виртуалды машиналар мен виртуалды IP мекенжайына арналған ішкі желі
-|`192.168.0.0/24`
-
-|Ішкі желінің атауы
-|`mysubnet`
-
-|Ішкі желі орналасқан желінің атауы
-|`mynetwork`
-
-|Виртуалды IP мекенжайы
-|`192.168.0.254/24`
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 57.1428%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Объект</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">**kld-vm-1 виртуалды машинасы үшін**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желілік интерфейс атауы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ens3`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желілік интерфейстің IP мекенжайы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.168.0.11`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желілік интерфейс үшін OpenStack портының идентификаторы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`e1bd636a-aaaa-bbbb-cccc-a673e7cbef83`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">**kld-vm-2 виртуалды машинасы үшін**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желілік интерфейс атауы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ens3`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желілік интерфейстің IP мекенжайы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.168.0.22`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желілік интерфейс үшін OpenStack портының идентификаторы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`74268d00-xxxx-yyyy-zzzz-cf9f93536d5c`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">**Басқа**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Виртуалды машиналар мен виртуалды IP мекенжайына арналған ішкі желі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.168.0.0/24`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желінің атауы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mysubnet`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ішкі желі орналасқан желінің атауы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mynetwork`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Виртуалды IP мекенжайы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.168.0.254/24`</p></td>
+</tr>
+</tbody>
+</table>
 <!-- prettier-ignore-end -->
 
-## {heading(2. keepalived орнатыңыз және баптаңыз)[id=vnet-vip-keepalived-install-configure-keepalived]}
+## 2. keepalived орнатыңыз және баптаңыз {params[number=1.2;position=prefix;anchor=vnet-vip-keepalived-install-configure-keepalived]}
 
 1. `keepalived` орнатыңыз:
 
     1. `kld-vm-1` виртуалды машинасы үшін:
 
-        1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=SSH арқылы қосылыңыз]} `kld-jumphost-vm` виртуалды машинасына.
+        1. [SSH арқылы қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) `kld-jumphost-vm` виртуалды машинасына.
         1. `kld-vm-1` виртуалды машинасына SSH арқылы қосылыңыз.
         1. Командаларды орындаңыз:
 
@@ -210,9 +252,14 @@
 
 1. `keepalived` баптаңыз:
 
-   {tabs}
-
-   {tab(kld-vm-1)}
+   <tabs>
+   <tablist>
+   <tab>kld-vm-1</tab>
+   <tab>kld-vm-2</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. `kld-jumphost-vm` виртуалды машинасына SSH арқылы қосылыңыз.
     1. `kld-vm-1` виртуалды машинасына SSH арқылы қосылыңыз.
@@ -245,9 +292,12 @@
        }
        ```
 
-   {/tab}
-
-   {tab(kld-vm-2)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. `kld-jumphost-vm` виртуалды машинасына SSH арқылы қосылыңыз.
     1. `kld-vm-2` виртуалды машинасына SSH арқылы қосылыңыз.
@@ -280,9 +330,10 @@
        }
        ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Конфигурациялық файлда:
 
@@ -331,9 +382,9 @@
 
     1. `kld-vm-2` виртуалды машинасында дәл осы әрекеттерді орындаңыз.
 
-## {heading(3. IP Source Guard баптаңыз)[id=vnet-vip-keepalived-configure-ipsourceguard]}
+## 3. IP Source Guard баптаңыз {params[number=1.3;position=prefix;anchor=vnet-vip-keepalived-configure-ipsourceguard]}
 
-Виртуалды машиналарда орнатылған `keepalived` тек `192.168.0.11` және `192.168.0.22` IP мекенжайларынан ғана емес, сонымен қатар `192.168.0.254` виртуалды IP мекенжайынан да трафик жібере алуы керек. {var(cloud)} ішіндегі OpenStack порттарында {linkto(../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard)[text=IP Source Guard механизмі]} қолданылатындықтан, виртуалды машиналар порттары үшін виртуалды IP мекенжайынан келетін трафикке рұқсат беріңіз:
+Виртуалды машиналарда орнатылған `keepalived` тек `192.168.0.11` және `192.168.0.22` IP мекенжайларынан ғана емес, сонымен қатар `192.168.0.254` виртуалды IP мекенжайынан да трафик жібере алуы керек. VK Cloud ішіндегі OpenStack порттарында [IP Source Guard механизмі](../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard) қолданылатындықтан, виртуалды машиналар порттары үшін виртуалды IP мекенжайынан келетін трафикке рұқсат беріңіз:
 
 1. `kld-vm-1` үшін:
 
@@ -347,12 +398,12 @@
    openstack port set 74268d00-xxxx-yyyy-zzzz-cf9f93536d5c --allowed-address ip-address=192.168.0.254/24
    ```
 
-## {heading(4. Виртуалды IP мекенжайының жұмысқа қабілеттілігін тексеріңіз)[id=vnet-vip-keepalived-check]}
+## 4. Виртуалды IP мекенжайының жұмысқа қабілеттілігін тексеріңіз {params[number=1.4;position=prefix;anchor=vnet-vip-keepalived-check]}
 
 Екі терминал сессиясын ашыңыз:
 
 1. Бірінші сессияда:
-    1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=SSH арқылы қосылыңыз]} `kld-jumphost-vm` виртуалды машинасына.
+    1. [SSH арқылы қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) `kld-jumphost-vm` виртуалды машинасына.
     1. Виртуалды IP мекенжайын үздіксіз пингтеуді іске қосыңыз:
 
        ```console
@@ -400,11 +451,11 @@
               valid_lft forever preferred_lft forever
        ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=vnet-vip-keepalived-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=vnet-vip-keepalived-delete]}
 
 Егер жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Виртуалды машиналарды жойыңыз]}.
-1. `kld-jumphost-vm` виртуалды машинасына тағайындалған Floating IP мекенжайын {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=жойыңыз]}.
-1. Виртуалды IP мекенжайы тағайындалған портты {linkto(../../../../networks/vnet/instructions/ports#vnet-ports-delete)[text=жойыңыз]}.
-1. Виртуалды машиналар орналастырылған {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=ішкі желіні]} және {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=желіні]} жойыңыз.
+1. [Виртуалды машиналарды жойыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
+1. `kld-jumphost-vm` виртуалды машинасына тағайындалған Floating IP мекенжайын [жойыңыз](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete).
+1. Виртуалды IP мекенжайы тағайындалған портты [жойыңыз](../../../../networks/vnet/instructions/ports#vnet-ports-delete).
+1. Виртуалды машиналар орналастырылған [ішкі желіні](../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) және [желіні](../../../../networks/vnet/instructions/net#vnet-net-delete) жойыңыз.

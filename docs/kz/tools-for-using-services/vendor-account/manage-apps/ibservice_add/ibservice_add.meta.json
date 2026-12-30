@@ -1,13 +1,7 @@
 {
-  "title": "Image-based қосымшаны дүкенге қосу",
-  "shortDescription": "",
-  "metaDescription": "Image-based қосымшаны дүкенге қосу",
-  "sectionTitle": "Image-based қосымшаны дүкенге қосу",
-  "weight": 2,
-  "uuid": "ba36c460-79cd-45bf-aa90-8ff6512a1089",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Image-based қосымшаны дүкенге қосу",
+    "shortDescription": "",
+    "metaDescription": "Image-based қосымшаны дүкенге қосу",
+    "sectionTitle": "Image-based қосымшаны дүкенге қосу",
+    "weight": 2
 }

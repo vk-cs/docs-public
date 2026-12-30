@@ -1,14 +1,8 @@
 {
-  "title": "Docker айнасын баптау",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud жүйесіндегі Kubernetes-пен жұмыс істеу үшін Docker Hub айнасын қалай баптауға болады. Docker Registry аддонымен бірге жеке реестрді немесе Managed Containers үшін Daemonset-ті баптаңыз",
-  "sectionTitle": "Docker айнасын баптау",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "ac27229c-9c4e-4404-a5d8-85ca3aa66815"
+    "title": "Docker айнасын баптау",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud жүйесіндегі Kubernetes-пен жұмыс істеу үшін Docker Hub айнасын қалай баптауға болады. Docker Registry аддонымен бірге жеке реестрді немесе Managed Containers үшін Daemonset-ті баптаңыз",
+    "sectionTitle": "Docker айнасын баптау",
+    "icon": "",
+    "weight": 5
 }

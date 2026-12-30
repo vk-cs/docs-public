@@ -1,4 +1,4 @@
-# {heading(Аутентификация и авторизация)[id=mllib-lib-reference]}
+# Аутентификация и авторизация {params[number=1;position=prefix;anchor=mllib-lib-reference]}
 
 Эти методы позволяют выполнять следующие операции:
 
@@ -7,17 +7,17 @@
 - Развертывать на инстансах MLflow Deploy ML-модели и проверять их работоспособность.
 - Получать предсказания ML-моделей.
 
-## {heading(get_flavors)[id=mllib-lib-reference-get_flavors]}
+## get_flavors {params[number=1.1;position=prefix;anchor=mllib-lib-reference-get_flavors]}
 
 Получить список всех [шаблонов конфигурации ВМ](/ru/computing/iaas/concepts/vm/flavor), доступных для создания инстансов JupyterHub, MLflow, MLflow Deploy.
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-get_flavors-arguments]}
+### Аргументы метода {params[number=1.1.1;position=prefix;anchor=mllib-lib-reference-get_flavors-arguments]}
 
 Аргументов нет.
 
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-get_flavors-payloads]}
+### Возвращаемое значение {params[number=1.1.2;position=prefix;anchor=mllib-lib-reference-get_flavors-payloads]}
 
 Список доступных шаблонов конфигурации ВМ. Каждый элемент списка содержит следующую информацию:
 
@@ -27,26 +27,31 @@
 - количество ядер CPU;
 - дополнительные спецификации.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-get_flavors-signature]}
+### Сигнатура метода и пример использования {params[number=1.1.3;position=prefix;anchor=mllib-lib-reference-get_flavors-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 get_flavors(**kwargs
            ) -> List[mlplatform_client.serializers.nova.NovaFlavor]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -98,43 +103,47 @@ get_flavors(**kwargs
         gpu_info: , 
     # конец фрагмента
    ```
+</details>
 
-{/cut}
-
-## {heading(get_internal_networks)[id=mllib-lib-reference-get_internal_networks]}
+## get_internal_networks {params[number=1.2;position=prefix;anchor=mllib-lib-reference-get_internal_networks]}
 
 Получить список всех [стандартных сетей](/ru/networks/vnet/concepts/net-types#vnet-net-types-standard-net), доступных в проекте.
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-get_internal_networks-arguments]}
+### Аргументы метода {params[number=1.2.1;position=prefix;anchor=mllib-lib-reference-get_internal_networks-arguments]}
 
 Аргументов нет.
 
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-get_internal_networks-payloads]}
+### Возвращаемое значение {params[number=1.2.2;position=prefix;anchor=mllib-lib-reference-get_internal_networks-payloads]}
 
 Список стандартных сетей проекта. Каждый элемент списка содержит ID, имя, [SDN](/ru/networks/vnet/concepts/sdn) и другие параметры сети.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-get_internal_networks-signature]}
+### Сигнатура метода и пример использования {params[number=1.2.3;position=prefix;anchor=mllib-lib-reference-get_internal_networks-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 get_internal_networks(**kwargs
                      ) -> List[mlplatform_client.serializers.gateway.NetworkOut]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -178,43 +187,47 @@ get_internal_networks(**kwargs
     external: False, 
     # конец фрагмента
    ```
+</details>
 
-{/cut}
-
-## {heading(get_external_networks)[id=mllib-lib-reference-get_external_networks]}
+## get_external_networks {params[number=1.3;position=prefix;anchor=mllib-lib-reference-get_external_networks]}
 
 Получить список всех [внешних сетей](/ru/networks/vnet/concepts/net-types#vnet-net-types-external-net), доступных в проекте.
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-get_external_networks-arguments]}
+### Аргументы метода {params[number=1.3.1;position=prefix;anchor=mllib-lib-reference-get_external_networks-arguments]}
 
 Аргументов нет.
 
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-get_external_networks-payloads]}
+### Возвращаемое значение {params[number=1.3.2;position=prefix;anchor=mllib-lib-reference-get_external_networks-payloads]}
 
 Список внешних сетей проекта. Каждый элемент списка содержит ID, имя, [SDN](/ru/networks/vnet/concepts/sdn) и другие параметры сети.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-get_external_networks-signature]}
+### Сигнатура метода и пример использования {params[number=1.3.3;position=prefix;anchor=mllib-lib-reference-get_external_networks-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 get_external_networks(**kwargs
                      ) -> List[mlplatform_client.serializers.gateway.NetworkOut]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -247,77 +260,92 @@ get_external_networks(**kwargs
     sdn: neutron
     external: True]
    ```
+</details>
 
-{/cut}
-
-## {heading(create_jupyter_hub)[id=mllib-lib-reference-create_jupyter_hub]}
+## create_jupyter_hub {params[number=1.4;position=prefix;anchor=mllib-lib-reference-create_jupyter_hub]}
 
 Создать инстанс JupyterHub.
 
-{note:info}
+<info>
+
+
 
 В рамках Cloud ML Platform инстанс JupyterHub используется для разработки и обучения ML-моделей.
 
-{/note}
+</info>
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-create_jupyter_hub-arguments]}
+### Аргументы метода {params[number=1.4.1;position=prefix;anchor=mllib-lib-reference-create_jupyter_hub-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_name`
 
-|`instance_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя инстанса JupyterHub</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`domain_name`
 
-(обязательный)
-|`str`
-|Имя инстанса JupyterHub
-
-|`domain_name`
-
-(необязательный)
-|`str`
-|Доменное имя инстанса. Если не указано, будет создано автоматически.
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Доменное имя инстанса. Если не указано, будет создано автоматически.
 
 Требования к доменному имени:
 
 - максимальная длина — 63 символа;
 - может содержать только цифры, строчные латинские буквы и спецсимволы `.`, `-`;
-- не может начинаться и оканчиваться спецсимволом `-`
+- не может начинаться и оканчиваться спецсимволом `-`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jh_admin_name`
 
-|`jh_admin_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логин администратора инстанса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jh_admin_password`
 
-(обязательный)
-|`str`
-|Логин администратора инстанса
-
-|`jh_admin_password`
-
-(обязательный)
-|`str`
-|Пароль администратора инстанса.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пароль администратора инстанса.
 
 Требования к паролю:
 
 - должен состоять как минимум из 8 символов;
-- может содержать только цифры, спецсимволы `!`,`#`,`$`,`%`,`&`,`(`,`)`,`*`,`+`,`,`,`.`,`:`,`;`,`<`,`=`,`>`,`?`,`@`,`[`,`]`,`^`,`_`,`{`,<code>&#124;</code>,`}`,`~`,`-`, заглавные и строчные латинские буквы
+- может содержать только цифры, спецсимволы `!`,`#`,`$`,`%`,`&`,`(`,`)`,`*`,`+`,`,`,`.`,`:`,`;`,`<`,`=`,`>`,`?`,`@`,`[`,`]`,`^`,`_`,`{`,<code>&#124;</code>,`}`,`~`,`-`, заглавные и строчные латинские буквы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`flavor`
 
-|`flavor`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор шаблона конфигурации для создания ВМ инстанса.
 
-(обязательный)
-|`str`
-|Идентификатор шаблона конфигурации для создания ВМ инстанса.
+Список шаблонов конфигурации и их идентификаторов можно получить с помощью метода [get_flavors](#mllib-lib-reference-get_flavors)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`volumes`
 
-Список шаблонов конфигурации и их идентификаторов можно получить с помощью метода [get_flavors](#mllib-lib-reference-get_flavors)
-
-|`volumes`
-
-(обязательный)
-|`List[MLPlatformVolumeIn]`
-|Список дисков инстанса.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`List[MLPlatformVolumeIn]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Список дисков инстанса.
 
 Каждый диск описывается объектом класса `MLPlatformVolumeIn` с полями:
 
@@ -325,11 +353,13 @@ get_external_networks(**kwargs
 - `volume_type`: [тип диска](/ru/computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list). Допустимые значения — `VolumeType.ceph_ssd` и `VolumeType.high_iops`.
 - `availability_zone`: [зона доступности](/ru/start/concepts/architecture#architecture-az). Допустимые значения — `AvailabilityZone.GZ1` и `AvailabilityZone.MS1`.
 
-{note:warn}
+<warn>
+
+
 
 Поддерживаются инстансы JupyterHub только с одним диском.
 
-{/note}
+</warn>
 
 Пример описания диска:
 
@@ -338,13 +368,14 @@ MLPlatformVolumeIn(
     size=50,
     volume_type=VolumeType.ceph_ssd,
     availability_zone=AvailabilityZone.MS1)
-```
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`networks`
 
-|`networks`
-
-(обязательный)
-|`MLPlatformNetworkIn`
-|Сеть, к которой будет подключен инстанс.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`MLPlatformNetworkIn`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сеть, к которой будет подключен инстанс.
 
 Сеть описывается объектом класса `MLPlatformVolumeIn` с полем `network_id`, содержащим идентификатор сети. Списки стандартных и внешних сетей проекта и их идентификаторов можно получить с помощью методов [get_internal_networks](#mllib-lib-reference-get_internal_networks) и [get_external_networks](#mllib-lib-reference-get_external_networks).
 
@@ -352,31 +383,36 @@ MLPlatformVolumeIn(
 
 ```python
 MLPlatformNetworkIn(network_id="net-12345")
-```
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3fs_bucket`
 
-|`s3fs_bucket`
-
-(необязательный)
-|`str`
-|Имя бакета, который будет подключен к инстансу.
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя бакета, который будет подключен к инстансу.
 
 Если указано несуществующее имя бакета, будет создан новый бакет с указанным именем.
 
 Требования к имени нового бакета:
 
-- должно быть уникальным для сервиса {var(s3)} в целом (не только в рамках проекта);
+- должно быть уникальным для сервиса VK Object Storage в целом (не только в рамках проекта);
 - должно содержать от 4 до 63 символов;
 - может содержать только цифры, строчные латинские буквы и спецсимволы `.`, `-`;
-- должно начинаться и оканчиваться только строчными латинскими буквами или цифрами
-|===
+- должно начинаться и оканчиваться только строчными латинскими буквами или цифрами</p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-create_jupyter_hub-payloads]}
+### Возвращаемое значение {params[number=1.4.2;position=prefix;anchor=mllib-lib-reference-create_jupyter_hub-payloads]}
 
 Объект класса `VmDetailInfo` с информацией о созданном инстансе JupyterHub.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-create_jupyter_hub-signature]}
+### Сигнатура метода и пример использования {params[number=1.4.3;position=prefix;anchor=mllib-lib-reference-create_jupyter_hub-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 create_jupiter_hub(instance_name: str,
@@ -390,18 +426,21 @@ create_jupiter_hub(instance_name: str,
                    **kwargs
                   ) -> mlplatform_client.serializers.gateway.VmDetailInfo
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -474,60 +513,75 @@ create_jupiter_hub(instance_name: str,
    ```
 
    Сразу после вызова метода `create_jupyter_hub` инстанс находится в процессе создания, поэтому некоторые параметры не определены, например: доменное имя и IP-адрес.
+</details>
 
-{/cut}
-
-## {heading(attach_s3_bucket_to_jh)[id=mllib-lib-reference-attach_s3_bucket_to_jh]}
+## attach_s3_bucket_to_jh {params[number=1.5;position=prefix;anchor=mllib-lib-reference-attach_s3_bucket_to_jh]}
 
 Подключить бакет к инстансу JupyterHub.
 
-{note:info}
+<info>
+
+
 
 К одному инстансу можно подключить только один бакет.
 
-{/note}
+</info>
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-attach_s3_bucket_to_jh-arguments]}
+### Аргументы метода {params[number=1.5.1;position=prefix;anchor=mllib-lib-reference-attach_s3_bucket_to_jh-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jh_id`
 
-|`jh_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор инстанса JupyterHub.
 
-(обязательный)
-|`str`
-|Идентификатор инстанса JupyterHub.
+Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3fs_bucket`
 
-Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
-
-|`s3fs_bucket`
-
-(обязательный)
-|`str`
-|Имя бакета, который будет подключен к инстансу.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя бакета, который будет подключен к инстансу.
 
 Если указано несуществующее имя бакета, будет создан новый бакет с указанным именем.
 
 Требования к имени нового бакета:
 
-- должно быть уникальным для сервиса {var(s3)} в целом (не только в рамках проекта);
+- должно быть уникальным для сервиса VK Object Storage в целом (не только в рамках проекта);
 - должно содержать от 4 до 63 символов;
 - может содержать только цифры, строчные латинские буквы и спецсимволы `.`, `-`;
-- должно начинаться и оканчиваться только строчными латинскими буквами или цифрами
-|===
+- должно начинаться и оканчиваться только строчными латинскими буквами или цифрами</p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-attach_s3_bucket_to_jh-payloads]}
+### Возвращаемое значение {params[number=1.5.2;position=prefix;anchor=mllib-lib-reference-attach_s3_bucket_to_jh-payloads]}
 
 Возвращаемого значения нет.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-attach_s3_bucket_to_jh-signatures]}
+### Сигнатура метода и пример использования {params[number=1.5.3;position=prefix;anchor=mllib-lib-reference-attach_s3_bucket_to_jh-signatures]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 attach_s3_bucket_to_jh(
@@ -536,18 +590,21 @@ attach_s3_bucket_to_jh(
                        **kwargs
                       ) -> None
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -566,68 +623,82 @@ attach_s3_bucket_to_jh(
    ```
 
    Подключенный бакет будет доступен на инстансе JupyterHub с указанным идентификатором как папка `/shared/s3fs`.
+</details>
 
-{/cut}
-
-## {heading(create_mlflow)[id=mllib-lib-reference-create_mlflow]}
+## create_mlflow {params[number=1.6;position=prefix;anchor=mllib-lib-reference-create_mlflow]}
 
 Создать инстанс MLflow, подключенный к существующему инстансу JupyterHub.
 
-{note:info}
+<info>
+
+
 
 В рамках Cloud ML Platform инстанс MLflow используется для хранения ML-моделей и их параметров.
 
-{/note}
+</info>
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-create_mlflow-arguments]}
+### Аргументы метода {params[number=1.6.1;position=prefix;anchor=mllib-lib-reference-create_mlflow-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_name`
 
-|`instance_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя инстанса MLflow</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jh_id`
 
-(обязательный)
-|`str`
-|Имя инстанса MLflow
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор существующего инстанса JupyterHub, к которому будет подключен инстанс MLflow.
 
-|`jh_id`
+Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`domain_name`
 
-(обязательный)
-|`str`
-|Идентификатор существующего инстанса JupyterHub, к которому будет подключен инстанс MLflow.
-
-Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
-
-|`domain_name`
-
-(необязательный)
-|`str`
-|Доменное имя инстанса. Если не указано, будет создано автоматически.
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Доменное имя инстанса. Если не указано, будет создано автоматически.
 
 Требования к доменному имени:
 
 - максимальная длина — 63 символа;
 - может содержать только цифры, строчные латинские буквы и спецсимволы `.`, `-`;
-- не может начинаться и оканчиваться спецсимволом `-`
+- не может начинаться и оканчиваться спецсимволом `-`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`flavor`
 
-|`flavor`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор шаблона конфигурации для создания ВМ инстанса.
 
-(обязательный)
-|`str`
-|Идентификатор шаблона конфигурации для создания ВМ инстанса.
+Список шаблонов конфигурации и их идентификаторов можно получить с помощью метода [get_flavors](#mllib-lib-reference-get_flavors)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`volumes`
 
-Список шаблонов конфигурации и их идентификаторов можно получить с помощью метода [get_flavors](#mllib-lib-reference-get_flavors)
-
-|`volumes`
-
-(обязательный)
-|`List[MLPlatformVolumeIn]`
-|Список дисков инстанса.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`List[MLPlatformVolumeIn]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Список дисков инстанса.
 
 Каждый диск описывается объектом класса `MLPlatformVolumeIn` с полями:
 
@@ -635,11 +706,13 @@ attach_s3_bucket_to_jh(
 - `volume_type`: [тип диска](/ru/computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list). Допустимые значения — `VolumeType.ceph_ssd` и `VolumeType.high_iops`.
 - `availability_zone`: [зона доступности](/ru/start/concepts/architecture#architecture-az). Допустимые значения — `AvailabilityZone.GZ1` и `AvailabilityZone.MS1`.
 
-{note:warn}
+<warn>
+
+
 
 Поддерживаются инстансы MLflow только с одним диском.
 
-{/note}
+</warn>
 
 Пример описания диска:
 
@@ -648,13 +721,14 @@ MLPlatformVolumeIn(
     size=50,
     volume_type=VolumeType.ceph_ssd,
     availability_zone=AvailabilityZone.MS1)
-```
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`networks`
 
-|`networks`
-
-(обязательный)
-|`MLPlatformNetworkIn`
-|Сеть, к которой будет подключен инстанс. Должна совпадать с сетью инстанса JupyterHub, к которому будет подключен инстанс MLflow.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`MLPlatformNetworkIn`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сеть, к которой будет подключен инстанс. Должна совпадать с сетью инстанса JupyterHub, к которому будет подключен инстанс MLflow.
 
 Сеть описывается объектом класса `MLPlatformVolumeIn` с полем `network_id`, содержащим идентификатор сети. Списки стандартных и внешних сетей проекта и их идентификаторов можно получить с помощью методов [get_internal_networks](#mllib-lib-reference-get_internal_networks) и [get_external_networks](#mllib-lib-reference-get_external_networks).
 
@@ -662,32 +736,40 @@ MLPlatformVolumeIn(
 
 ```python
 MLPlatformNetworkIn(network_id="net-12345")
-```
-|`is_mlflow_demo_mode`
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`is_mlflow_demo_mode`
 
-(обязательный)
-|`bool`
-|Создание инстанса MLflow в деморежиме:
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`bool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создание инстанса MLflow в деморежиме:
 
 - `True` — инстанс будет создан в деморежиме. На ВМ инстанса будет создана локальная база данных SQLite.
 - `False` — инстанс будет создан в PRO-режиме. В сервисе [Cloud Databases](/ru/dbs/dbaas) будет создана база данных PostgreSQL, доступная на инстансе MLflow.
 
 Значение по умолчанию: `True`.
 
-{note:warn}
+<warn>
+
+
 
 Чтобы сохранить ML-модели и их результаты, рекомендуется использовать деморежим только для ознакомления с функциональностью
 
-{/note}
-|===
+</warn></p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-create_mlflow-payloads]}
+### Возвращаемое значение {params[number=1.6.2;position=prefix;anchor=mllib-lib-reference-create_mlflow-payloads]}
 
 Объект класса `VmDetailInfo` с информацией о созданном инстансе MLflow.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-create_mlflow-signature]}
+### Сигнатура метода и пример использования {params[number=1.6.3;position=prefix;anchor=mllib-lib-reference-create_mlflow-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 create_mlflow(instance_name: str,
@@ -700,18 +782,21 @@ create_mlflow(instance_name: str,
               **kwargs
              ) -> mlplatform_client.serializers.gateway.VmDetailInfo
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -782,80 +867,96 @@ create_mlflow(instance_name: str,
    ```
 
    Сразу после вызова метода `create_mlflow` инстанс находится в процессе создания, поэтому некоторые параметры не определены, например: доменное имя и IP-адрес.
+</details>
 
-{/cut}
-
-## {heading(create_deploy)[id=mllib-lib-reference-create_deploy]}
+## create_deploy {params[number=1.7;position=prefix;anchor=mllib-lib-reference-create_deploy]}
 
 Создать инстанс MLflow Deploy, подключенный к существующему инстансу MLflow или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone).
 
-{note:info}
+<info>
+
+
 
 В рамках Cloud ML Platform инстанс MLflow Deploy используется для развертывания на нем ML-моделей.
 
-{/note}
+</info>
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-create_deploy-arguments]}
+### Аргументы метода {params[number=1.7.1;position=prefix;anchor=mllib-lib-reference-create_deploy-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_name`
 
-|`instance_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя инстанса MLflow Deploy</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mlflow_id`
 
-(обязательный)
-|`str`
-|Имя инстанса MLflow Deploy
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор существующего инстанса MLflow или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), к которому будет подключен инстанс MLflow Deploy.
 
-|`mlflow_id`
+Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-(обязательный)
-|`str`
-|Идентификатор существующего инстанса MLflow или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), к которому будет подключен инстанс MLflow Deploy.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`domain_name`
 
-|`username`
-
-(обязательный)
-|`str`
-|Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone)
-
-|`password`
-
-(обязательный)
-|`str`
-|Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone)
-
-|`domain_name`
-
-(необязательный)
-|`str`
-|Доменное имя инстанса. Если не указано, будет создано автоматически.
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Доменное имя инстанса. Если не указано, будет создано автоматически.
 
 Требования к доменному имени:
 
 - максимальная длина — 63 символа;
 - может содержать только цифры, строчные латинские буквы и спецсимволы `.`, `-`;
-- не может начинаться и оканчиваться спецсимволом `-`
+- не может начинаться и оканчиваться спецсимволом `-`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`flavor`
 
-|`flavor`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор шаблона конфигурации для создания ВМ инстанса.
 
-(обязательный)
-|`str`
-|Идентификатор шаблона конфигурации для создания ВМ инстанса.
+Список шаблонов конфигурации и их идентификаторов можно получить с помощью метода [get_flavors](#mllib-lib-reference-get_flavors)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`volumes`
 
-Список шаблонов конфигурации и их идентификаторов можно получить с помощью метода [get_flavors](#mllib-lib-reference-get_flavors)
-
-|`volumes`
-
-(обязательный)
-|`List[MLPlatformVolumeIn]`
-|Список дисков инстанса.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`List[MLPlatformVolumeIn]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Список дисков инстанса.
 
 Каждый диск описывается объектом класса `MLPlatformVolumeIn` с полями:
 
@@ -863,11 +964,13 @@ create_mlflow(instance_name: str,
 - `volume_type`: [тип диска](/ru/computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list). Допустимые значения — `VolumeType.ceph_ssd` и `VolumeType.high_iops`.
 - `availability_zone`: [зона доступности](/ru/start/concepts/architecture#architecture-az). Допустимые значения — `AvailabilityZone.GZ1` и `AvailabilityZone.MS1`.
 
-{note:warn}
+<warn>
+
+
 
 Поддерживаются инстансы MLflow Deploy только с одним диском.
 
-{/note}
+</warn>
 
 Пример описания диска:
 
@@ -876,13 +979,14 @@ MLPlatformVolumeIn(
     size=50,
     volume_type=VolumeType.ceph_ssd,
     availability_zone=AvailabilityZone.MS1)
-```
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`networks`
 
-|`networks`
-
-(обязательный)
-|`MLPlatformNetworkIn`
-|Сеть, к которой будет подключен инстанс. Должна совпадать с сетью инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), к которому будет подключен инстанс MLflow Deploy.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`MLPlatformNetworkIn`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сеть, к которой будет подключен инстанс. Должна совпадать с сетью инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), к которому будет подключен инстанс MLflow Deploy.
 
 Сеть описывается объектом класса `MLPlatformVolumeIn` с полем `network_id`, содержащим идентификатор сети. Списки стандартных и внешних сетей проекта и их идентификаторов можно получить с помощью методов [get_internal_networks](#mllib-lib-reference-get_internal_networks) и [get_external_networks](#mllib-lib-reference-get_external_networks).
 
@@ -890,32 +994,40 @@ MLPlatformVolumeIn(
 
 ```python
 MLPlatformNetworkIn(network_id="net-12345")
-```
-|`is_mlflow_demo_mode`
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`is_mlflow_demo_mode`
 
-(обязательный)
-|`bool`
-|Создание инстанса MLflow Deploy в деморежиме:
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`bool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создание инстанса MLflow Deploy в деморежиме:
 
 - `True` — инстанс будет создан в деморежиме.
 - `False` — инстанс будет создан в PRO-режиме.
 
 Значение по умолчанию: `True`.
 
-{note:warn}
+<warn>
+
+
 
 Режим работы инстанса MLflow Deploy должен совпадать с режимом работы инстанса MLflow или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), к которому он будет подключен.
 
-{/note}
-|===
+</warn></p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-create_deploy-arguments-payloads]}
+### Возвращаемое значение {params[number=1.7.2;position=prefix;anchor=mllib-lib-reference-create_deploy-arguments-payloads]}
 
 Объект класса `VmDetailInfo` с информацией о созданном инстансе MLflow Deploy.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-create_deploy-arguments-signature]}
+### Сигнатура метода и пример использования {params[number=1.7.3;position=prefix;anchor=mllib-lib-reference-create_deploy-arguments-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 create_deploy(instance_name: str,
@@ -930,18 +1042,21 @@ create_deploy(instance_name: str,
               **kwargs
               ) -> mlplatform_client.serializers.gateway.VmDetailInfo
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -1015,43 +1130,47 @@ create_deploy(instance_name: str,
    ```
 
    Сразу после вызова метода `create_deploy` инстанс находится в процессе создания, поэтому некоторые параметры не определены, например: доменное имя и IP-адрес.
+</details>
 
-{/cut}
-
-## {heading(get_all_instances_info)[id=mllib-lib-reference-get_all_instances_info]}
+## get_all_instances_info {params[number=1.8;position=prefix;anchor=mllib-lib-reference-get_all_instances_info]}
 
 Получить список всех инстансов Cloud ML Platform: JupyterHub, MLflow и MLflow Deploy.
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-get_all_instances_info-arguments]}
+### Аргументы метода {params[number=1.8.1;position=prefix;anchor=mllib-lib-reference-get_all_instances_info-arguments]}
 
 Аргументов нет.
 
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-get_all_instances_info-payloads]}
+### Возвращаемое значение {params[number=1.8.2;position=prefix;anchor=mllib-lib-reference-get_all_instances_info-payloads]}
 
 Список объектов класса `VmDetailInfo` с информацией обо всех имеющихся в проекте инстансах JupyterHub, MLflow и MLflow Deploy.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-get_all_instances_info-signature]}
+### Сигнатура метода и пример использования {params[number=1.8.3;position=prefix;anchor=mllib-lib-reference-get_all_instances_info-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 get_all_instances_info(**kwargs
                       ) -> List[mlplatform_client.serializers.gateway.VmDetailInfo]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -1106,57 +1225,72 @@ get_all_instances_info(**kwargs
         cinder_id: d6ee2d16-ХХХХ],
     # конец фрагмента
     ```
+</details>
 
-{/cut}
-
-## {heading(get_instance_info)[id=mllib-lib-reference-get_instance_info]}
+## get_instance_info {params[number=1.9;position=prefix;anchor=mllib-lib-reference-get_instance_info]}
 
 Получить информацию об инстансе Cloud ML Platform (JupyterHub, MLflow, MLflow Deploy) по его идентификатору.
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-get_instance_info-arguments]}
+### Аргументы метода {params[number=1.9.1;position=prefix;anchor=mllib-lib-reference-get_instance_info-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_id`
 
-|`instance_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор инстанса Cloud ML Platform.
 
-(обязательный)
-|`str`
-|Идентификатор инстанса Cloud ML Platform.
+Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+</tbody>
+</table>
 
-Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
-|===
-
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-get_instance_info-payloads]}
+### Возвращаемое значение {params[number=1.9.2;position=prefix;anchor=mllib-lib-reference-get_instance_info-payloads]}
 
 Объект класса `VmDetailInfo` с информацией об инстансе Cloud ML Platform с указанным идентификатором.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-get_instance_info-signature]}
+### Сигнатура метода и пример использования {params[number=1.9.3;position=prefix;anchor=mllib-lib-reference-get_instance_info-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 get_instance_info(instance_id: str,
                   **kwargs
                  ) -> mlplatform_client.serializers.gateway.VmDetailInfo
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -1214,57 +1348,72 @@ get_instance_info(instance_id: str,
         availability_zone: MS1
         cinder_id: d6ee2d16-ХХХХ],
     ```
+</details>
 
-{/cut}
-
-## {heading(delete_instance)[id=mllib-lib-reference-delete_instance]}
+## delete_instance {params[number=1.10;position=prefix;anchor=mllib-lib-reference-delete_instance]}
 
 Удалить инстанс Cloud ML Platform (JupyterHub, MLflow или MLflow Deploy).
 
 Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-delete_instance-arguments]}
+### Аргументы метода {params[number=1.10.1;position=prefix;anchor=mllib-lib-reference-delete_instance-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_id`
 
-|`instance_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор инстанса Cloud ML Platform.
 
-(обязательный)
-|`str`
-|Идентификатор инстанса Cloud ML Platform.
+Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+</tbody>
+</table>
 
-Список всех инстансов Cloud ML Platform и их идентификаторов можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
-|===
-
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-delete_instance-payloads]}
+### Возвращаемое значение {params[number=1.10.2;position=prefix;anchor=mllib-lib-reference-delete_instance-payloads]}
 
 Возвращаемого значения нет.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-delete_instance-signature]}
+### Сигнатура метода и пример использования {params[number=1.10.3;position=prefix;anchor=mllib-lib-reference-delete_instance-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 delete_instance(instance_id: str,
                 **kwargs
                ) -> None
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Администратор`, если это еще не сделано.
@@ -1296,89 +1445,110 @@ delete_instance(instance_id: str,
    - список инстансов после удаления.
 
    В случае успеха во втором списке будет отсутствовать удаленный инстанс.
+</details>
 
-{/cut}
-
-## {heading(create_deployment)[id=mllib-lib-reference-create_deployment]}
+## create_deployment {params[number=1.11;position=prefix;anchor=mllib-lib-reference-create_deployment]}
 
 Создать развертывание удаленной ML-модели.
 
-{note:info}
+<info>
+
+
 
 Развертывание создается как Docker-контейнер с упакованной в нем ML-моделью, запущенный на инстансе MLflow Deploy. Доступ к контейнеру обеспечивается по REST API.
 
-{/note}
+</info>
 
 Необходимая роль токена: `Пользователь` или `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-create_deployment-arguments]}
+### Аргументы метода {params[number=1.11.1;position=prefix;anchor=mllib-lib-reference-create_deployment-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя инстанса MLflow Deploy, на котором будет развернута удаленная ML-модель.
 
-(обязательный)
-|`str`
-|Имя инстанса MLflow Deploy, на котором будет развернута удаленная ML-модель.
+Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя развертывания удаленной ML-модели</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_uri`
 
-|`deployment_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">URI ML-модели в хранилище артефактов инстанса MLflow</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-(обязательный)
-|`str`
-|Имя развертывания удаленной ML-модели
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-|`model_uri`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_username`
 
-(обязательный)
-|`str`
-|URI ML-модели в хранилище артефактов инстанса MLflow
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логин пользователя для доступа к методам удаленной ML-модели, т.е. к методам [predict_model](#mllib-lib-reference-predict_model) и [ping_model](#mllib-lib-reference-ping_model)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_password`
 
-|`username`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пароль пользователя для доступа к методам удаленной ML-модели</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`port_out`
 
-(обязательный)
-|`str`
-|Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`int`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Порт инстанса MLflow Deploy, через который будет доступна удаленная ML-модель.
 
-|`password`
+Если указано значение `None`, будет выбран первый свободный порт в диапазоне 62000–65000</p></td>
+</tr>
+</tbody>
+</table>
 
-(обязательный)
-|`str`
-|Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy
-
-|`model_username`
-
-(обязательный)
-|`str`
-|Логин пользователя для доступа к методам удаленной ML-модели, т.е. к методам [predict_model](#mllib-lib-reference-predict_model) и [ping_model](#mllib-lib-reference-ping_model)
-
-|`model_password`
-
-(обязательный)
-|`str`
-|Пароль пользователя для доступа к методам удаленной ML-модели
-
-|`port_out`
-
-(обязательный)
-|`int`
-|Порт инстанса MLflow Deploy, через который будет доступна удаленная ML-модель.
-
-Если указано значение `None`, будет выбран первый свободный порт в диапазоне 62000–65000
-|===
-
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-create_deployment-payloads]}
+### Возвращаемое значение {params[number=1.11.2;position=prefix;anchor=mllib-lib-reference-create_deployment-payloads]}
 
 Объект класса `DeployOut` с информацией о созданном развертывании ML-модели: его имени, статусе и других параметрах.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-create_deployment-signature]}
+### Сигнатура метода и пример использования {params[number=1.11.3;position=prefix;anchor=mllib-lib-reference-create_deployment-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 create_deployment(deploy_server_name: str,
@@ -1392,18 +1562,21 @@ create_deployment(deploy_server_name: str,
                   **kwargs
                  ) -> mlplatform_client.serializers.deployment.DeployOut
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Пользователь`, если это еще не сделано.
@@ -1456,51 +1629,65 @@ create_deployment(deploy_server_name: str,
    ```
 
    О подготовке к созданию развертывания — в разделе [Управление инстансом с помощью MLflow Client](../../deploymlflow/how-to-guides/manage-mlflow-client).
+</details>
 
-{/cut}
-
-## {heading(list_deployments)[id=mllib-lib-reference-list_deployments]}
+## list_deployments {params[number=1.12;position=prefix;anchor=mllib-lib-reference-list_deployments]}
 
 Получить список всех развертываний ML-моделей, доступных на инстансе MLflow Deploy.
 
 Необходимая роль токена: `Пользователь` или `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-list_deployments-arguments]}
+### Аргументы метода {params[number=1.12.1;position=prefix;anchor=mllib-lib-reference-list_deployments-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя инстанса MLflow Deploy.
 
-(обязательный)
-|`str`
-|Имя инстанса MLflow Deploy.
+Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-|`username`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy</p></td>
+</tr>
+</tbody>
+</table>
 
-(обязательный)
-|`str`
-|Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy
-
-|`password`
-
-(обязательный)
-|`str`
-|Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy
-|===
-
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-list_deployments-payloads]}
+### Возвращаемое значение {params[number=1.12.2;position=prefix;anchor=mllib-lib-reference-list_deployments-payloads]}
 
 Список объектов класса `DeployOut` с информацией о доступных на указанном инстансе развертываниях ML-моделей: их именах, статусах и других параметрах.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-list_deployments-signature]}
+### Сигнатура метода и пример использования {params[number=1.12.3;position=prefix;anchor=mllib-lib-reference-list_deployments-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 list_deployments(deploy_server_name: str,
@@ -1509,18 +1696,21 @@ list_deployments(deploy_server_name: str,
                  **kwargs
                 ) -> List[mlplatform_client.serializers.deployment.DeployOut]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Пользователь`, если это еще не сделано.
@@ -1566,59 +1756,74 @@ list_deployments(deploy_server_name: str,
    model_ref: 
    predict_ref: ]
    ```
+</details>
 
-{/cut}
-
-## {heading(get_deployment)[id=mllib-lib-reference-get_deployment]}
+## get_deployment {params[number=1.13;position=prefix;anchor=mllib-lib-reference-get_deployment]}
 
 Получить информацию о развертывании ML-модели по его имени.
 
 Необходимая роль токена: `Пользователь` или `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-get_deployment-arguments]}
+### Аргументы метода {params[number=1.13.1;position=prefix;anchor=mllib-lib-reference-get_deployment-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя инстанса MLflow Deploy.
 
-(обязательный)
-|`str`
-|Имя инстанса MLflow Deploy.
+Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя развертывания удаленной ML-модели.
 
-|`deployment_name`
+Список всех развертываний и их имен можно получить с помощью метода [list_deployments](#mllib-lib-reference-list_deployments)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-(обязательный)
-|`str`
-|Имя развертывания удаленной ML-модели.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-Список всех развертываний и их имен можно получить с помощью метода [list_deployments](#mllib-lib-reference-list_deployments)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy</p></td>
+</tr>
+</tbody>
+</table>
 
-|`username`
-
-(обязательный)
-|`str`
-|Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy
-
-|`password`
-
-(обязательный)
-|`str`
-|Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy
-|===
-
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-get_deployment-payloads]}
+### Возвращаемое значение {params[number=1.13.2;position=prefix;anchor=mllib-lib-reference-get_deployment-payloads]}
 
 Объект класса `DeployOut` с информацией об указанном развертывании ML-модели: его имени, статусе и других параметрах.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-get_deployment-signature]}
+### Сигнатура метода и пример использования {params[number=1.13.3;position=prefix;anchor=mllib-lib-reference-get_deployment-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 get_deployment(deploy_server_name: str,
@@ -1628,18 +1833,21 @@ get_deployment(deploy_server_name: str,
                **kwargs
               ) -> mlplatform_client.serializers.deployment.DeployOut
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Пользователь`, если это еще не сделано.
@@ -1686,59 +1894,74 @@ get_deployment(deploy_server_name: str,
    model_ref: https://jh-test-mlp-XXXX.ml.msk.vkcs.cloud/deploy/f27bd56d-XXXX/test_deployment_1
    predict_ref: https://jh-test-mlp-XXXX.ml.msk.vkcs.cloud/deploy/f27bd56d-XXXX/test_deployment_1/invocations
    ```
+</details>
 
-{/cut}
-
-## {heading(delete_deployment)[id=mllib-lib-reference-delete_deployment]}
+## delete_deployment {params[number=1.14;position=prefix;anchor=mllib-lib-reference-delete_deployment]}
 
 Удалить развертывание ML-модели.
 
 Необходимая роль токена: `Пользователь` или `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-delete_deployment-arguments]}
+### Аргументы метода {params[number=1.14.1;position=prefix;anchor=mllib-lib-reference-delete_deployment-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя инстанса MLflow Deploy.
 
-(обязательный)
-|`str`
-|Имя инстанса MLflow Deploy.
+Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя развертывания ML-модели.
 
-|`deployment_name`
+Список всех развертываний и их имен можно получить с помощью метода [list_deployments](#mllib-lib-reference-list_deployments)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-(обязательный)
-|`str`
-|Имя развертывания ML-модели.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-Список всех развертываний и их имен можно получить с помощью метода [list_deployments](#mllib-lib-reference-list_deployments)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy</p></td>
+</tr>
+</tbody>
+</table>
 
-|`username`
-
-(обязательный)
-|`str`
-|Логин администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy
-
-|`password`
-
-(обязательный)
-|`str`
-|Пароль администратора инстанса JupyterHub или [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone), с которым связан инстанс MLflow Deploy
-|===
-
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-delete_deployment-payloads]}
+### Возвращаемое значение {params[number=1.14.2;position=prefix;anchor=mllib-lib-reference-delete_deployment-payloads]}
 
 Возвращаемого значения нет.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-delete_deployment-signature]}
+### Сигнатура метода и пример использования {params[number=1.14.3;position=prefix;anchor=mllib-lib-reference-delete_deployment-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 delete_deployment(deploy_server_name: str,
@@ -1748,18 +1971,21 @@ delete_deployment(deploy_server_name: str,
                   **kwargs
                  ) -> None
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Пользователь`, если это еще не сделано.
@@ -1807,59 +2033,74 @@ delete_deployment(deploy_server_name: str,
    - список развертываний после удаления.
 
    В случае успеха во втором списке будет отсутствовать удаленное развертывание.
+</details>
 
-{/cut}
-
-## {heading(ping_model)[id=mllib-lib-reference-ping_model]}
+## ping_model {params[number=1.15;position=prefix;anchor=mllib-lib-reference-ping_model]}
 
 Проверить готовность удаленной ML-модели к работе.
 
 Необходимая роль токена: `Пользователь` или `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-ping_model-arguments]}
+### Аргументы метода {params[number=1.15.1;position=prefix;anchor=mllib-lib-reference-ping_model-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя инстанса MLflow Deploy, на котором развернута ML-модель.
 
-(обязательный)
-|`str`
-|Имя инстанса MLflow Deploy, на котором развернута ML-модель.
+Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя развертывания удаленной ML-модели.
 
-|`deployment_name`
+Список всех развертываний и их имен можно получить с помощью метода [list_deployments](#mllib-lib-reference-list_deployments)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_username`
 
-(обязательный)
-|`str`
-|Имя развертывания удаленной ML-модели.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логин пользователя для доступа к методам удаленной ML-модели, который был указан в вызове метода [create_deployment](#mllib-lib-reference-create_deployment)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_password`
 
-Список всех развертываний и их имен можно получить с помощью метода [list_deployments](#mllib-lib-reference-list_deployments)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пароль пользователя для доступа к методам удаленной ML-модели, который был указан в вызове метода [create_deployment](#mllib-lib-reference-create_deployment)</p></td>
+</tr>
+</tbody>
+</table>
 
-|`model_username`
-
-(обязательный)
-|`str`
-|Логин пользователя для доступа к методам удаленной ML-модели, который был указан в вызове метода [create_deployment](#mllib-lib-reference-create_deployment)
-
-|`model_password`
-
-(обязательный)
-|`str`
-|Пароль пользователя для доступа к методам удаленной ML-модели, который был указан в вызове метода [create_deployment](#mllib-lib-reference-create_deployment)
-|===
-
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-ping_model-payloads]}
+### Возвращаемое значение {params[number=1.15.2;position=prefix;anchor=mllib-lib-reference-ping_model-payloads]}
 
 Символ новой строки `\n`, если модель готова к работе.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-ping_model-signatures]}
+### Сигнатура метода и пример использования {params[number=1.15.3;position=prefix;anchor=mllib-lib-reference-ping_model-signatures]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 ping_model(deploy_server_name: str,
@@ -1869,18 +2110,21 @@ ping_model(deploy_server_name: str,
            **kwargs
           ) -> str
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Пользователь`, если это еще не сделано.
@@ -1914,65 +2158,81 @@ ping_model(deploy_server_name: str,
    В случае успеха будет выведена пустая строка.
 
    О подготовке к использованию ML-модели — в разделе [Управление инстансом с помощью MLflow Client](../../deploymlflow/how-to-guides/manage-mlflow-client).
+</details>
 
-{/cut}
-
-## {heading(predict_model)[id=mllib-lib-reference-predict_model]}
+## predict_model {params[number=1.16;position=prefix;anchor=mllib-lib-reference-predict_model]}
 
 Получить предсказание ML-модели для заданных входных данных.
 
 Необходимая роль токена: `Пользователь` или `Администратор`. [Подробнее о ролях токенов](../lib-authz).
 
-### {heading(Аргументы метода)[id=mllib-lib-reference-predict_model-arguments]}
+### Аргументы метода {params[number=1.16.1;position=prefix;anchor=mllib-lib-reference-predict_model-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`
 
-|`data`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Dict`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Входные данные для ML-модели</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-(обязательный)
-|`Dict`
-|Входные данные для ML-модели
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя инстанса MLflow Deploy, на котором развернута ML-модель.
 
-|`deploy_server_name`
+Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-(обязательный)
-|`str`
-|Имя инстанса MLflow Deploy, на котором развернута ML-модель.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя развертывания удаленной ML-модели.
 
-Список всех инстансов Cloud ML Platform и их имен можно получить с помощью метода [get_all_instances_info](#mllib-lib-reference-get_all_instances_info)
+Список всех развертываний и их имен можно получить с помощью метода [list_deployments](#mllib-lib-reference-list_deployments)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_username`
 
-|`deployment_name`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логин пользователя для доступа к методам удаленной ML-модели, который был указан в вызове метода [create_deployment](#mllib-lib-reference-create_deployment)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_password`
 
-(обязательный)
-|`str`
-|Имя развертывания удаленной ML-модели.
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пароль пользователя для доступа к методам удаленной ML-модели, который был указан в вызове метода [create_deployment](#mllib-lib-reference-create_deployment)</p></td>
+</tr>
+</tbody>
+</table>
 
-Список всех развертываний и их имен можно получить с помощью метода [list_deployments](#mllib-lib-reference-list_deployments)
-
-|`model_username`
-
-(обязательный)
-|`str`
-|Логин пользователя для доступа к методам удаленной ML-модели, который был указан в вызове метода [create_deployment](#mllib-lib-reference-create_deployment)
-
-|`model_password`
-
-(обязательный)
-|`str`
-|Пароль пользователя для доступа к методам удаленной ML-модели, который был указан в вызове метода [create_deployment](#mllib-lib-reference-create_deployment)
-|===
-
-### {heading(Возвращаемое значение)[id=mllib-lib-reference-predict_model-payloads]}
+### Возвращаемое значение {params[number=1.16.2;position=prefix;anchor=mllib-lib-reference-predict_model-payloads]}
 
 Предсказание ML-модели для заданных входных данных в формате `Dict[str, Any]`.
 
-### {heading(Сигнатура метода и пример использования)[id=mllib-lib-reference-predict_model-signature]}
+### Сигнатура метода и пример использования {params[number=1.16.3;position=prefix;anchor=mllib-lib-reference-predict_model-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 predict_model(data: Dict,
@@ -1983,18 +2243,21 @@ predict_model(data: Dict,
               **kwargs
              ) -> Dict[str, Any]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
 При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../lib-authz).
 
-{/note}
+</err>
 
 1. [Установите библиотеку](../lib-install), если это еще не сделано.
 1. [Создайте токен доступа](../lib-authz) с ролью `Пользователь`, если это еще не сделано.
@@ -2038,5 +2301,4 @@ predict_model(data: Dict,
    ```
 
    О подготовке к использованию ML-модели — в разделе [Управление инстансом с помощью MLflow Client](../../deploymlflow/how-to-guides/manage-mlflow-client).
-
-{/cut}
+</details>

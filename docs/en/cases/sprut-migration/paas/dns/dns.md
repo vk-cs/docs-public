@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 During network infrastructure migration, the Floating IP address and the load balancer IP address change, so after migrating the load balancer, you need to update the A-records of the public DNS:
 
@@ -13,6 +20,9 @@ During network infrastructure migration, the Floating IP address and the load ba
 1. In the **IP address** parameter, select the Floating IP address of SDN Sprut.
 1. Click the **Save changes** button.
 
-{note:info}
+<info>
+
+
 If your project uses an external DNS service, change the A-records in it.
-{/note}
+
+</info>

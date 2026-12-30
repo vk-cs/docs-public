@@ -1,7 +1,12 @@
-# {heading(Тұжырымдамалар)[id=s3-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=s3-concepts]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
-{var(s3)} объектілік қоймасының жұмыс істеу принциптері мен құрылымының толық сипаттамасы.
-{/ifdef}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage объектілік қоймасының жұмыс істеу принциптері мен құрылымының толық сипаттамасы.

@@ -1,24 +1,36 @@
-# {heading(Желілер мен ішкі желілер)[id=vnet-net]}
+# Желілер мен ішкі желілер {params[number=1;position=prefix;anchor=vnet-net]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұлттық желіден бөлек, сіз ішкі желілерді де жасай аласыз. Әдепкі бойынша жобада бірнеше ішкі желісі бар бір желі әлдеқашан жасалған. Желіні және ішкі желіні жасағаннан кейін олар жобаға тиесілі барлық виртуалды машиналар үшін бірден қолжетімді болады.
 
-{ifdef(public)}
-{note:warn}
+<warn>
+
+
 
 [Ортақ желілерді](/kz/networks/vnet/concepts/net-types) тек иесі болып табылатын жобадан басқаруға болады.
 
-{/note}
-{/ifdef}
+</warn>
 
-## {heading(Желілер мен ішкі желілер тізімін, сондай-ақ олар туралы ақпаратты қарау)[id=vnet-net-view]}
+## Желілер мен ішкі желілер тізімін, сондай-ақ олар туралы ақпаратты қарау {params[number=1.1;position=prefix;anchor=vnet-net-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Желі орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер → Желілер** бөліміне өтіңіз.
 
@@ -32,14 +44,15 @@
 
    Ол туралы толық ақпарат бар бет ашылады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторлана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторлана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Желілер тізімін және олардың идентификаторларын көру үшін пәрменді орындаңыз:
 
@@ -71,59 +84,66 @@
    openstack subnet show <ID_ПОДСЕТИ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Желі жасау {params[number=1.2;position=prefix;anchor=vnet-net-add]}
 
-## {heading(Желі жасау)[id=vnet-net-add]}
 
-{ifndef(public)}
-{note:warn}
-Әдепкі бойынша жеке кабинетте `vxlan` түріндегі желілер жасалады. Басқа түрдегі желілерді жасау үшін OpenStack CLI пайдаланыңыз.
-{/note}
-{/ifndef}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Желі орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер → Желілер** бөліміне өтіңіз.
 1. **Создать** түймесін басыңыз.
 1. Желі атауын орнатыңыз.
 1. SDN таңдаңыз: `Sprut` (әдепкі бойынша) немесе `Neutron`. Таңдау екі [SDN түрі](/kz/networks/vnet/concepts/sdn) де қосылған жобалар үшін қолжетімді.
 
-   {note:info}
+   <info>
+
+   
 
    VK Cloud-тағы SDN Neutron пайдаланудан шығарылуда және жаңа жобалар үшін қосылмайды. Сондай-ақ SDN Neutron `PA2` [қолжетімділік аймағында](/kz/start/concepts/architecture#architecture-az) қолданылмайды.
 
-   {/note}
+   
+
+   </info>
 
 1. (Қалауыңызша) Желідегі ВМ интернеттен қолжетімді болуы үшін **Доступ в интернет** опциясын қосыңыз. Интернетке қолжетімділік VPN және SNAT үшін міндетті.
-   {ifdef(public)}
-1. (Қалауыңызша) Желiге {linkto(../../concepts/ips-and-inet#vnet-ips-and-inet-shadow-port)[text=Shadow port]} қосу үшін **Доступ к сервисам {var(cloud)}** опциясын қосыңыз. Бұл опция Kubernetes кластерлерін интернетке қолжетімділігі жоқ жекеменшік желілерде орналастыруға мүмкіндік береді. Опция Shadow port жобаға қосылған және желі үшін интернетке қолжетімділік өшірілген жағдайда қолжетімді.
+1. (Қалауыңызша) Желiге [Shadow port](../../concepts/ips-and-inet#vnet-ips-and-inet-shadow-port) қосу үшін **Доступ к сервисам VK Cloud** опциясын қосыңыз. Бұл опция Kubernetes кластерлерін интернетке қолжетімділігі жоқ жекеменшік желілерде орналастыруға мүмкіндік береді. Опция Shadow port жобаға қосылған және желі үшін интернетке қолжетімділік өшірілген жағдайда қолжетімді.
 
-   {note:info}
+   <info>
+
+   
    Shadow port-ты жобаңызға қосу үшін [техникалық қолдауға](/kz/contacts) жүгініңіз.
-   {/note}
-   {/ifdef}
+   
 
-1. Тізімнен {linkto(../../concepts/router#vnet-router)[text=маршрутизаторды]} таңдаңыз. Егер **Доступ в интернет** опциясы қосылған болса, тізімде тек {linkto(../../concepts/net-types#vnet-net-types-external-net)[text=сыртқы желіге]} қосылған маршрутизаторлар ғана болады.
-1. Жекеменшік DNS үшін {ifdef(public)}{linkto(../../../dns/instructions/private-dns#dns-private-dns)[text=аймақты]}{/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../instructions/private-dns#vnet-private-dns)[text=аймақты]}{/ifdef} көрсетіңіз.
+   </info>
+   
+
+1. Тізімнен [маршрутизаторды](../../concepts/router#vnet-router) таңдаңыз. Егер **Доступ в интернет** опциясы қосылған болса, тізімде тек [сыртқы желіге](../../concepts/net-types#vnet-net-types-external-net) қосылған маршрутизаторлар ғана болады.
+1. Жекеменшік DNS үшін [аймақты](../../../dns/instructions/private-dns#dns-private-dns) көрсетіңіз.
 1. Әдепкі бойынша ішкі желі әлдеқашан жасалған, бірақ сіз тағы біреуін қоса аласыз. Егер ішкі желілерді кейін қосу керек болса, бұл қадамды өткізіп жіберіңіз.
 1. **Добавить сеть** түймесін басыңыз.
 
 Желі жасалғаннан кейін ол желілердің жалпы тізімінде пайда болады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторлана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторлана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пәрменді орындаңыз:
 
@@ -131,17 +151,21 @@
    openstack network create <ИМЯ_СЕТИ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Желіні өңдеу {params[number=1.3;position=prefix;anchor=vnet-net-edit]}
 
-## {heading(Желіні өңдеу)[id=vnet-net-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Желі орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер → Желілер** бөліміне өтіңіз.
 1. Бұлттық желінің атауын басыңыз.
@@ -149,16 +173,17 @@
 1. Қажетті өзгерістерді енгізіңіз.
 1. **Сохранить изменения** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторлана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторлана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-1. Өңделуі керек желінің {linkto(#vnet-net-view)[text=идентификаторын алыңыз]}.
+1. Өңделуі керек желінің [идентификаторын алыңыз](#vnet-net-view).
 
 1. Пәрмен анықтамасымен танысыңыз.
 
@@ -170,17 +195,25 @@
 
 1. Желiге қажетті баптауларды қолдану үшін пәрменді орындаңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack network set <ID_СЕТИ>      --name <НОВОЕ_ИМЯ_СЕТИ>      --dns-domain <НОВЫЙ_DNS-ДОМЕН>
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack network set <ID_СЕТИ> `
@@ -188,36 +221,54 @@
      --dns-domain <НОВЫЙ_DNS-ДОМЕН>
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Желіні жою {params[number=1.4;position=prefix;anchor=vnet-net-delete]}
 
-{/tabs}
+<warn>
 
-## {heading(Желіні жою)[id=vnet-net-delete]}
 
-{note:warn}
 Желімен бірге барлық ішкі желілер мен порттар жойылады.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{include(../../../../_includes/_delete_net.md)}
 
-{/tab}
 
-{tab(OpenStack CLI)}
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. Желі орналасқан жобаны таңдаңыз.
+1. **Виртуалды желілер → Желілер** бөліміне өтіңіз.
+1. Желіні келесі тәсілдердің бірімен жойыңыз:
+
+   - Желі үшін ![more-icon](../../../../assets/more-icon.svg "inline") белгішесін басып, ![trash-icon](../../../../assets/trash-icon.svg "inline") **Жою** тармағын таңдаңыз.
+   - Қажетті желіні жалауша арқылы таңдап, содан кейін кестенің үстіндегі ![trash-icon](../../../../assets/trash-icon.svg "inline") **Жою** батырмасын басыңыз.
+
+1. Жоюды растаңыз.
+
+</tabpanel>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторлана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторлана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-1. Жойылуы керек желінің {linkto(#vnet-net-view)[text=идентификаторын алыңыз]}.
+1. Жойылуы керек желінің [идентификаторын алыңыз](#vnet-net-view).
 
 1. Пәрменді орындаңыз:
 
@@ -225,17 +276,21 @@
    openstack network delete <ID_СЕТИ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Ішкі желіні жасау {params[number=1.5;position=prefix;anchor=vnet-net-subnet-add]}
 
-## {heading(Ішкі желіні жасау)[id=vnet-net-subnet-add]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Желі орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер → Желілер** бөліміне өтіңіз..
 1. Бұлттық желінің атауын басыңыз.
@@ -246,25 +301,30 @@
 1. DHCP IP-мекенжайлар пулын көрсетіңіз.
 1. (Қалауыңызша) Қажет болса, **Приватный DNS** опциясын өшіріңіз. Өшірілген жағдайда DNS серверлерін көрсетіңіз.
 
-   {note:info}
-   Ішкі желіні жасағаннан кейін {linkto(../../../dns/concepts/about#dns-about-private)[text=жеке DNS-серверлердің]} мекенжайларын тек жаңа ішкі желі құру арқылы ғана өзгертуге болады.
+   <info>
 
-   Қолмен көрсетілген DNS-серверлердің мекенжайларын OpenStack CLI көмегімен {linkto(#vnet-net-subnet-edit)[text=өңдеуге]} болады.
-   {/note}
+   
+   Ішкі желіні жасағаннан кейін [жеке DNS-серверлердің](../../../dns/concepts/about#dns-about-private) мекенжайларын тек жаңа ішкі желі құру арқылы ғана өзгертуге болады.
+
+   Қолмен көрсетілген DNS-серверлердің мекенжайларын OpenStack CLI көмегімен [өңдеуге](#vnet-net-subnet-edit) болады.
+   
+
+   </info>
 
 1. (Қалауыңызша) Статикалық маршруттарды көрсету үшін **Показать поле статических маршрутов** опциясын қосыңыз.
 1. **Создать подсеть** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторлана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторлана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-1. Ішкі желі жасалуы керек желінің {linkto(#vnet-net-view)[text=идентификаторын алыңыз]}.
+1. Ішкі желі жасалуы керек желінің [идентификаторын алыңыз](#vnet-net-view).
 
 1. Пәрмен анықтамасымен танысыңыз.
 
@@ -276,9 +336,14 @@
 
 1. Пәрменді орындаңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack subnet create <ИМЯ_ПОДСЕТИ> \
@@ -288,9 +353,12 @@
      --gateway <АДРЕС_ШЛЮЗА>
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack subnet create <ИМЯ_ПОДСЕТИ> `
@@ -300,21 +368,26 @@
      --gateway <АДРЕС_ШЛЮЗА>
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Ішкі желіні өңдеу {params[number=1.6;position=prefix;anchor=vnet-net-subnet-edit]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Ішкі желіні өңдеу)[id=vnet-net-subnet-edit]}
 
-{tabs}
 
-{tab(Жеке кабинет)}
-
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Желі орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер → Желілер** бөліміне өтіңіз.
 1. Ішкі желі орналасқан бұлттық желінің атауын басыңыз.
@@ -322,16 +395,17 @@
 1. Қажетті өзгерістерді енгізіңіз.
 1. **Сохранить** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторлана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторлана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-1. Өңделуі керек ішкі желінің {linkto(#vnet-net-view)[text=идентификаторын алыңыз]}.
+1. Өңделуі керек ішкі желінің [идентификаторын алыңыз](#vnet-net-view).
 
 1. Ішкі желіге қажетті баптауларды қолдану немесе олардан бас тарту үшін:
 
@@ -347,15 +421,24 @@
 
        Төменде DHCP үшін мекенжайлар пулын, DNS серверінің мекенжайын және статикалық маршрутты өзгерте отырып, ішкі желіні өңдеудің мысалы келтірілген.
 
-       {note:warn}
+       <warn>
+
+       
        DNS параметрлерін өзгерту PaaS қызметтерінде мәселелер тудыруы мүмкін.
-       {/note}
+       
+
+       </warn>
 
     1. Пәрменді орындаңыз:
 
-       {tabs}
-
-       {tab(Linux/macOS (bash, zsh))}
+       <tabs>
+       <tablist>
+       <tab>Linux/macOS (bash, zsh)</tab>
+       <tab>Windows (PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        openstack subnet <ДЕЙСТВИЕ> <ID_ПОДСЕТИ> \
@@ -363,9 +446,12 @@
          --dns-nameserver <АДРЕС_DNS> \
          --host-route destination=<АДРЕС_СЕТИ_НАЗНАЧЕНИЯ>,gateway=<АДРЕС_ШЛЮЗА>
        ```
-       {/tab}
-
-       {tab(Windows (PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        openstack subnet <ДЕЙСТВИЕ> <ID_ПОДСЕТИ> `
@@ -374,9 +460,10 @@
          --host-route destination=<АДРЕС_СЕТИ_НАЗНАЧЕНИЯ>,gateway=<АДРЕС_ШЛЮЗА>
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Мұнда:
 
@@ -388,38 +475,46 @@
         - `<АДРЕС_СЕТИ_НАЗНАЧЕНИЯ>` — статикалық маршруттың тағайындалу желісінің мекенжайы.
         - `<АДРЕС_ШЛЮЗА>` — статикалық маршрут шлюзінің мекенжайы.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Ішкі желіні жою {params[number=1.7;position=prefix;anchor=vnet-net-subnet-delete]}
 
-## {heading(Ішкі желіні жою)[id=vnet-net-subnet-delete]}
+<warn>
 
-{note:warn}
+
 Бұлттық желіде кемінде бір ішкі желі болуы керек.
 Ішкі желі жойылғаннан кейін оны қалпына келтіру мүмкін емес.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Желі орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер → Желілер** бөліміне өтіңіз.
 1. Ішкі желі орналасқан бұлттық желінің атауын басыңыз.
 1. Жойылуы керек ішкі желі үшін ![ ](../../../../assets/more-icon.svg "inline") басып, **Удалить подсеть** тармағын таңдаңыз.
 1. Ашылған терезеде **Подтвердить** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-    1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-    1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторлана аласыз]}.
+    1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+    1. Сіз OpenStack CLI-де [авторлана аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-1. Жойылуы керек ішкі желінің {linkto(#vnet-net-view)[text=идентификаторын алыңыз]}.
+1. Жойылуы керек ішкі желінің [идентификаторын алыңыз](#vnet-net-view).
 
 1. Пәрменді орындаңыз:
 
@@ -427,6 +522,5 @@
    openstack subnet delete <ID_ПОДСЕТИ>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

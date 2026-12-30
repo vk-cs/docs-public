@@ -1,19 +1,8 @@
 {
-  "title": "PostgreSQL кеңейтімдері",
-  "shortDescription": "Қолжетімді PostgreSQL кеңейтімдері мен олардың параметрлерінің тізімі",
-  "metaDescription": "VK Cloud-тағы Cloud Databases: қолжетімді PostgreSQL кеңейтімдері мен олардың параметрлерінің тізімі.",
-  "sectionTitle": "PostgreSQL кеңейтімдері",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "248678ea-e91f-46ef-ab01-804d1c981727"
+    "title": "PostgreSQL кеңейтімдері",
+    "shortDescription": "Қолжетімді PostgreSQL кеңейтімдері мен олардың параметрлерінің тізімі",
+    "metaDescription": "VK Cloud-тағы Cloud Databases: қолжетімді PostgreSQL кеңейтімдері мен олардың параметрлерінің тізімі.",
+    "sectionTitle": "PostgreSQL кеңейтімдері",
+    "icon": "",
+    "weight": 1
 }

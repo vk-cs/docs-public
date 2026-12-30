@@ -1,4 +1,4 @@
-# {heading(Работа с cert-manager с помощью Helm 3)[id=mk8s-case-certmanager-helm3]}
+# Работа с cert-manager с помощью Helm 3 {params[number=1;position=prefix;anchor=mk8s-case-certmanager-helm3]}
 
 С помощью инструмента [cert-manager](https://cert-manager.io/) можно управлять сертификатами в кластерах Kubernetes:
 
@@ -17,21 +17,24 @@
 
 Далее будет показано, как с помощью [Helm 3](https://helm.sh/) выполняются установка и обновление `cert-manager` в кластерах Kubernetes. Также будет выпущен самоподписанный сертификат для проверки работоспособности `cert-manager`.
 
-## {heading(Подготовительные шаги)[id=mk8s-case-certmanager-helm3-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-case-certmanager-helm3-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=managed]}
+
+
+
+1. [Создайте](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер актуальной версии, если это еще не сделано.
 
 1. Определите версию кластера.
 
-1. На хосте, с которого планируется подключаться к кластеру, {linkto(../../connect/kubectl#mk8s-kubectl)[text=установите и настройте]} `kubectl`, если это еще не сделано.
+1. На хосте, с которого планируется подключаться к кластеру, [установите и настройте](../../connect/kubectl#mk8s-kubectl) `kubectl`, если это еще не сделано.
 
-1. {linkto(../../connect/kubectl#mk8s-kubectl-check-connection)[text=Подключитесь]} к кластеру при помощи `kubectl`.
+1. [Подключитесь](../../connect/kubectl#mk8s-kubectl-check-connection) к кластеру при помощи `kubectl`.
 
 1. На хосте, с которого планируется подключаться к кластеру, [установите](https://helm.sh/docs/intro/install/) Helm версии 3.0.0 или выше, если утилита еще не установлена.
 
    Выберите для установки версию Helm, которая [совместима](https://helm.sh/docs/topics/version_skew/) с кластером.
 
-## {heading(1. Добавьте репозиторий и выберите версию для установки)[id=mk8s-case-certmanager-helm3-add-repo]}
+## 1. Добавьте репозиторий и выберите версию для установки {params[number=1.2;position=prefix;anchor=mk8s-case-certmanager-helm3-add-repo]}
 
 1. Добавьте репозиторий `cert-manager`:
 
@@ -55,13 +58,17 @@
 
    Таблица совместимости версий `cert-manager` и Kubernetes [приведена в официальной документации cert-manager](https://cert-manager.io/docs/installation/supported-releases/).
 
-   {note:info}
-   Далее будет устанавливаться `cert-manager` версии `1.11.3`, чтобы дополнительно продемонстрировать {linkto(#mk8s-case-certmanager-helm3-upd-cm)[text=обновление]} до версии `1.12.3`.
+   <info>
+
+   
+   Далее будет устанавливаться `cert-manager` версии `1.11.3`, чтобы дополнительно продемонстрировать [обновление](#mk8s-case-certmanager-helm3-upd-cm) до версии `1.12.3`.
 
    Вы можете выбрать любую подходящую вам версию. Скорректируйте приведенные ниже команды, чтобы они соответствовали выбранной версии.
-   {/note}
+   
 
-## {heading(2. Установите cert-manager)[id=mk8s-case-certmanager-helm3-install-cm]}
+   </info>
+
+## 2. Установите cert-manager {params[number=1.3;position=prefix;anchor=mk8s-case-certmanager-helm3-install-cm]}
 
 1. Установите Custom Resource Definitions (CRDs), необходимые для работы `cert-manager`.
 
@@ -77,9 +84,14 @@
 
    Эта команда установит релиз с именем `cert-manager` указанной версии в пространство имен (namespace) `cert-manager`. Если такого пространства в кластере не существует, то оно будет создано автоматически.
 
-   {tabs}
-
-   {tab(Linux (bash) / macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash) / macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm install cert-manager jetstack/cert-manager \
@@ -88,9 +100,12 @@
      --create-namespace
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm install cert-manager jetstack/cert-manager `
@@ -99,16 +114,19 @@
      --create-namespace
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    При успешном завершении установки в сообщении от Helm будет выведено:
 
    * `STATUS`: `deployed`;
    * `NOTES`: `cert-manager v1.11.3 has been deployed successfully!`.
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    ```text
    NAME: cert-manager
@@ -135,9 +153,10 @@
    https://cert-manager.io/docs/usage/ingress/
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(3. Проверьте работоспособность cert-manager)[id=mk8s-case-certmanager-helm3-check-cm]}
+## 3. Проверьте работоспособность cert-manager {params[number=1.4;position=prefix;anchor=mk8s-case-certmanager-helm3-check-cm]}
 
 1. Проверьте, что в пространстве имен `cert-manager` были успешно созданы необходимые поды, и что они находятся в состоянии `Running`:
 
@@ -145,7 +164,9 @@
    kubectl get pods -n cert-manager
    ```
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    ```text
    NAME                                       READY   STATUS    RESTARTS   AGE
@@ -154,13 +175,16 @@
    cert-manager-webhook-...                   1/1     Running   0          3m20s
    ```
 
-   {/cut}
+   
+   </details>
 
 1. В тестовых целях выпустите самоподписанный сертификат:
 
    1. Создайте файл манифеста:
 
-      {cut(cert-manager-test-resources.yaml)}
+      <details>
+      <summary>cert-manager-test-resources.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -189,7 +213,8 @@
           name: test-selfsigned
       ```
 
-      {/cut}
+      
+      </details>
 
       В этом манифесте описаны:
 
@@ -217,7 +242,9 @@
       * `CertificateRequest` в статусе `READY: True`;
       * `Secret`, содержащий в себе данные сертификата.
 
-      {cut(Пример вывода команды)}
+      <details>
+      <summary>Пример вывода команды</summary>
+
 
       ```text
       NAME                                     READY   AGE
@@ -232,7 +259,8 @@
       NAME                         TYPE                DATA   AGE
       secret/selfsigned-cert-tls   kubernetes.io/tls   3      39m
       ```
-      {/cut}
+      
+      </details>
 
    1. Проверьте статус сертификата:
 
@@ -245,7 +273,9 @@
       * Информация о статусе (`Status`) будет содержать строку `Certificate is up to date and has not expired`.
       * В списке событий (`Events`) будет событие c сообщением `The certificate has been successfully issued`.
 
-      {cut(Пример части вывода команды)}
+      <details>
+      <summary>Пример части вывода команды</summary>
+
 
       ```text
       ...
@@ -271,15 +301,19 @@
         Normal  Issuing    3m16s  cert-manager-certificates-issuing          The certificate has been successfully issued
       ```
 
-      {/cut}
+      
+      </details>
 
    Если сертификат был выпущен успешно, то `cert-manager` корректно установлен и работает.
 
-## {heading(4. (Опционально) Создайте резервную копию ресурсов cert-manager)[id=mk8s-case-certmanager-helm3-create-backup]}
+## 4. (Опционально) Создайте резервную копию ресурсов cert-manager {params[number=1.5;position=prefix;anchor=mk8s-case-certmanager-helm3-create-backup]}
 
-{note:info}
-Создание резервной копии [рекомендовано](https://cert-manager.io/docs/tutorials/backup) в целях безопасности перед {linkto(#mk8s-case-certmanager-helm3-upd-cm)[text=обновлением]} `cert-manager`.
-{/note}
+<info>
+
+
+Создание резервной копии [рекомендовано](https://cert-manager.io/docs/tutorials/backup) в целях безопасности перед [обновлением](#mk8s-case-certmanager-helm3-upd-cm) `cert-manager`.
+
+</info>
 
 Будет создана резервная копия ресурсов `Issuer`, `ClusterIssuer` и `Certificate`. В нее не входят:
 
@@ -287,15 +321,24 @@
 
 * Секреты, которые непосредственно хранят в себе данные сертификатов и в том числе содержат приватный ключ.
 
-  {note:warn}
+  <warn>
+
+  
   Если при восстановлении из резервной копии для ресурса `Cerificate` не будет найдено соответствующего секрета, то [сертификат будет перевыпущен](https://cert-manager.io/docs/tutorials/backup/#backing-up-cert-manager-resource-configuration).
-  {/note}
+  
+
+  </warn>
 
 Чтобы создать резервную копию, выполните команду:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash) / macOS (zsh)</tab>
+<tab>Windows (PowerShell)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash) / macOS (zsh))}
+
 
 ```console
 kubectl get -o yaml \
@@ -304,9 +347,10 @@ kubectl get -o yaml \
 > cert-manager-backup.yaml
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (PowerShell))}
+
 
 ```console
 kubectl get -o yaml `
@@ -315,13 +359,12 @@ kubectl get -o yaml `
 > cert-manager-backup.yaml
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 О продвинутом резервном копировании и восстановлении из резервной копии читайте в [официальной документации cert-manager](https://cert-manager.io/docs/tutorials/backup).
 
-## {heading(5. Обновите cert-manager)[id=mk8s-case-certmanager-helm3-upd-cm]}
+## 5. Обновите cert-manager {params[number=1.6;position=prefix;anchor=mk8s-case-certmanager-helm3-upd-cm]}
 
 1. Посмотрите версию установленного релиза `cert-manager`:
 
@@ -349,15 +392,19 @@ kubectl get -o yaml `
 
    Таблица совместимости версий `cert-manager` и Kubernetes [приведена в официальной документации cert-manager](https://cert-manager.io/docs/installation/supported-releases/).
 
-   {note:info}
+   <info>
+
+   
    Далее будет выполнено обновление с версии `1.11.3` на версию `1.12.3`.
 
    Если ранее была установлена другая версия `cert-manager`, выберите нужную версию для обновления с учетом рекомендаций выше.
-   {/note}
+   
+
+   </info>
 
 1. Обновите установленные в кластере CRDs.
 
-   Поскольку ранее эти CRDs были {linkto(#mk8s-case-certmanager-helm3-install-cm)[text=установлены вручную]}, обновите их также вручную перед обновлением самого `cert-manager`.
+   Поскольку ранее эти CRDs были [установлены вручную](#mk8s-case-certmanager-helm3-install-cm), обновите их также вручную перед обновлением самого `cert-manager`.
 
    ```console
    kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.12.3/cert-manager.crds.yaml
@@ -365,9 +412,14 @@ kubectl get -o yaml `
 
 1. Обновите релиз `cert-manager` до выбранной версии:
 
-   {tabs}
-
-   {tab(Linux (bash) / macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash) / macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm upgrade cert-manager jetstack/cert-manager \
@@ -375,9 +427,12 @@ kubectl get -o yaml `
      --namespace cert-manager
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm upgrade cert-manager jetstack/cert-manager `
@@ -385,9 +440,10 @@ kubectl get -o yaml `
      --namespace cert-manager
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    При успешном завершении обновления в сообщении от Helm будет выведено:
 
@@ -395,7 +451,9 @@ kubectl get -o yaml `
    * `STATUS`: `deployed`;
    * `NOTES`: `cert-manager v1.12.3 has been deployed successfully!`.
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    ```text
    Release "cert-manager" has been upgraded. Happy Helming!
@@ -423,9 +481,10 @@ kubectl get -o yaml `
    https://cert-manager.io/docs/usage/ingress/
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-case-certmanager-helm3-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.7;position=prefix;anchor=mk8s-case-certmanager-helm3-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если инструмент `cert-manager` и ресурсы Kubernetes, созданные для проверки его работы, вам больше не нужны, удалите их:
 
@@ -435,9 +494,13 @@ kubectl get -o yaml `
    kubectl delete -f cert-manager-test-resources.yaml
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Будет удалено пространство имен `cert-manager-test` со всем содержимым, включая дополнительные ресурсы, автоматически созданные `cert-manager`.
-   {/note}
+   
+
+   </warn>
 
 1. Удалите `cert-manager` и связанные с ним ресурсы:
 
@@ -467,4 +530,5 @@ kubectl get -o yaml `
       kubectl delete -f https://github.com/cert-manager/cert-manager/releases/download/v1.12.3/cert-manager.crds.yaml
       ```
 
-{include(/ru/_includes/_delete-test-cluster-short.md)}
+
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

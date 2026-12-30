@@ -1,8 +1,15 @@
-# {heading(Block storage disk performance)[id=iaas-volume-sla]}
+# Block storage disk performance {params[number=1;position=prefix;anchor=iaas-volume-sla]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-The {var(cloud)} data storage system uses disks of various types:
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+The VK Cloud data storage system uses disks of various types:
 
 - HDD;
 - SSD;
@@ -10,413 +17,558 @@ The {var(cloud)} data storage system uses disks of various types:
 - High-IOPS HA SSD;
 - Low Latency NVMe.
 
-For more information, see the section on {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=block storage disks]} in {var(cloud)}.
+For more information, see the section on [block storage disks](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types) in VK Cloud.
 
-The table shows the expected performance characteristics for each disk type. Quotas and limits on the number and size of disks are provided in the article {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Quotas and limits]}.
+The table shows the expected performance characteristics for each disk type. Quotas and limits on the number and size of disks are provided in the article [Quotas and limits](../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits).
 
-{note:info}
+<info>
+
+
 Latency values for all disk types are expected and provided for reference.
-{/note}
 
-[cols="2,1,1,1,1,1", options="header"]
-|===
-|Disk type<br/>(API name)
-|Read, IOPS<br/>min.—max.
-|Read,<br/>IOPS/GB
-|Write, IOPS <br/>min.—max.
-|Write,<br/>IOPS/GB
-|Latency, ms<br/>max.
+</info>
 
-|Network HDD disk<br/>(ceph-hdd)
-|300–2000
-|1
-|150–800
-|1
-|20
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Disk type<br/>(API name)</th>
+<th class="tableblock halign-left valign-top">Read, IOPS<br/>min.—max.</th>
+<th class="tableblock halign-left valign-top">Read,<br/>IOPS/GB</th>
+<th class="tableblock halign-left valign-top">Write, IOPS <br/>min.—max.</th>
+<th class="tableblock halign-left valign-top">Write,<br/>IOPS/GB</th>
+<th class="tableblock halign-left valign-top">Latency, ms<br/>max.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network HDD disk<br/>(ceph-hdd)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300–2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150–800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network SSD disk<br/>(ceph-ssd)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000–16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500–8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High-IOPS SSD<br/>(high-iops)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000–45000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000–30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High-IOPS HA SSD<br/>(high-iops-ha)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500–35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000–12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Low Latency NVMe<br/>(ef-nvme)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000–75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000–50000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.5</p></td>
+</tr>
+</tbody>
+</table>
 
-|Network SSD disk<br/>(ceph-ssd)
-|1000–16000
-|30
-|500–8000
-|15
-|3
+<info>
 
-|High-IOPS SSD<br/>(high-iops)
-|10000–45000
-|30
-|5000–30000
-|25
-|1
 
-|High-IOPS HA SSD<br/>(high-iops-ha)
-|7500–35000
-|25
-|2000–12000
-|15
-|1
-
-|Low Latency NVMe<br/>(ef-nvme)
-|10000–75000
-|75
-|5000–50000
-|35
-|0.5
-|===
-
-{note:info}
 Disk performance depends on its volume. In some cases, to increase the data processing speed, it is enough to increase the disk size.
-{/note}
 
-## {heading(Network HDD disk)[id=iaas-volume-sla-hdd]}
+</info>
+
+## Network HDD disk {params[number=1.1;position=prefix;anchor=iaas-volume-sla-hdd]}
 
 Below are the expected performance characteristics for network HDD disks of different volumes.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Size, GB
-|Read, IOPS<br/>bs=4k,<br/>iodepth=32
-|Read, MB/s<br/>bs=1M,<br/>iodepth=16
-|Write, IOPS<br/>bs=4k,<br/>iodepth=32
-|Write, MB/s<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Size, GB</th>
+<th class="tableblock halign-left valign-top">Read, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Read, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Write, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Write, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">31</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">125</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|300
-|38
-|150
-|19
+Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-test) parameters.
 
-|50
-|300
-|38
-|150
-|19
-
-|128
-|300
-|38
-|150
-|19
-
-|256
-|300
-|38
-|250
-|31
-
-|512
-|500
-|63
-|500
-|63
-
-|1024
-|1000
-|125
-|800
-|100
-
-|1540
-|1500
-|188
-|800
-|100
-
-|2048
-|2000
-|250
-|800
-|100
-|===
-
-Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=performance testing]} parameters.
-
-## {heading(Network SSD disk)[id=iaas-volume-sla-ssd]}
+## Network SSD disk {params[number=1.2;position=prefix;anchor=iaas-volume-sla-ssd]}
 
 Below are the expected performance characteristics for network SDD disks of different volumes.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Size, GB 
-|Read, IOPS<br/>bs=4k,<br/>iodepth=32 
-|Read, MB/s<br/>bs=1M,<br/>iodepth=16 
-|Write, IOPS<br/>bs=4k,<br/>iodepth=32 
-|Write, MB/s<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Size, GB</th>
+<th class="tableblock halign-left valign-top">Read, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Read, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Write, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Write, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">125</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">94</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|1000
-|125
-|500
-|63
+Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-test) parameters.
 
-|50
-|1500
-|188
-|750
-|94
-
-|128
-|3000
-|375
-|1500
-|188
-
-|256
-|7500
-|400
-|3750
-|400
-
-|512
-|15000
-|400
-|7500
-|400
-
-|1024
-|16000
-|400
-|8000
-|400
-
-|1540
-|16000
-|400
-|8000
-|400
-
-|2048
-|16000
-|400
-|8000
-|400
-|===
-
-Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=performance testing]} parameters.
-
-## {heading(High-IOPS SSD)[id=iaas-volume-sla-high-iops-ssd]}
+## High-IOPS SSD {params[number=1.3;position=prefix;anchor=iaas-volume-sla-high-iops-ssd]}
 
 Below are the expected performance characteristics for network High-IOPS SSD disks of different volumes.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Size, GB
-|Read, IOPS<br/>bs=4k,<br/>iodepth=32
-|Read, MB/s<br/>bs=1M,<br/>iodepth=16
-|Write, IOPS<br/>bs=4k,<br/>iodepth=32
-|Write, MB/s<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Size, GB</th>
+<th class="tableblock halign-left valign-top">Read, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Read, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Write, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Write, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">45000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">45000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|10000
-|500
-|5000
-|500
+Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-test) parameters.
 
-|50
-|10000
-|500
-|5000
-|500
-
-|128
-|10000
-|500
-|5000
-|500
-
-|256
-|10000
-|500
-|6250
-|500
-
-|512
-|15000
-|500
-|12500
-|500
-
-|1024
-|30000
-|500
-|25000
-|500
-
-|1540
-|45000
-|500
-|30000
-|500
-
-|2048
-|45000
-|500
-|30000
-|500
-|===
-
-Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=performance testing]} parameters.
-
-## {heading(High-IOPS HA SSD)[id=iaas-volume-sla-high-iops-ha-ssd]}
+## High-IOPS HA SSD {params[number=1.4;position=prefix;anchor=iaas-volume-sla-high-iops-ha-ssd]}
 
 Below are the expected performance characteristics for network High-IOPS HA SSD disks of different volumes.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Size, GB
-|Read, IOPS<br/>bs=4k,<br/>iodepth=32
-|Read, MB/s<br/>bs=1M,<br/>iodepth=16
-|Write, IOPS<br/>bs=4k,<br/>iodepth=32
-|Write, MB/s<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Size, GB</th>
+<th class="tableblock halign-left valign-top">Read, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Read, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Write, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Write, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|7500
-|375
-|2000
-|250
+Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-test) parameters.
 
-|50
-|7500
-|375
-|2000
-|250
-
-|128
-|7500
-|375
-|2000
-|250
-
-|256
-|7500
-|375
-|3750
-|300
-
-|512
-|12500
-|375
-|7500
-|300
-
-|1024
-|25000
-|375
-|12000
-|300
-
-|1540
-|35000
-|375
-|12000
-|300
-
-|2048
-|35000
-|375
-|12000
-|300
-|===
-
-Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=performance testing]} parameters.
-
-## {heading(Low Latency NVMe)[id=iaas-volume-sla-llnvme]}
+## Low Latency NVMe {params[number=1.5;position=prefix;anchor=iaas-volume-sla-llnvme]}
 
 Below are the detailed expected performance characteristics for local Low Latency NVMe disks of different volumes.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Size, GB
-|Read, IOPS<br/>bs=4k,<br/>iodepth=32
-|Read, MB/s<br/>bs=1M,<br/>iodepth=16
-|Write, IOPS<br/>bs=4k,<br/>iodepth=32
-|Write, MB/s<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Size, GB</th>
+<th class="tableblock halign-left valign-top">Read, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Read, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Write, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Write, MB/s<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">18750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">586</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">37500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1172</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">547</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|10000
-|500
-|5000
-|500
+Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-test) parameters.
 
-|50
-|10000
-|500
-|5000
-|500
-
-|128
-|10000
-|500
-|5000
-|500
-
-|256
-|18750
-|586
-|8750
-|500
-
-|512
-|37500
-|1172
-|17500
-|547
-
-|1024
-|75000
-|1200
-|35000
-|900
-
-|1540
-|75000
-|1200
-|50000
-|900
-
-|2048
-|75000
-|1200
-|50000
-|900
-|===
-
-Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=performance testing]} parameters.
-
-## {heading(Disk performance testing)[id=iaas-volume-sla-volume-test]}
+## Disk performance testing {params[number=1.6;position=prefix;anchor=iaas-volume-sla-volume-test]}
 
 1. Before testing, make sure that the following conditions are met:
 
-   - the disk is {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=non-bootable]};
+   - the disk is [non-bootable](../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace);
    - there is no load on the disk from the operating system.
 
    If these conditions are met, the expected IOPS measurement results are:
 
-   [cols="3,2", options="header"]
-   |===
-   |Test type
-   |Result, IOPS
-
-   |Read and write with 4 KB blocks in 32 threads
-   |Matches the target performance
-
-   |Read and write with 8 KB blocks in 32 threads
-   |At least 75% of the target performance
-
-   |Read and write with 16 KB blocks in 32 threads
-   |At least 50% of the target performance
-   |===
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 60%;">
+   <col style="width: 40%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Test type</th>
+   <th class="tableblock halign-left valign-top">Result, IOPS</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Read and write with 4 KB blocks in 32 threads</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Matches the target performance</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Read and write with 8 KB blocks in 32 threads</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">At least 75% of the target performance</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Read and write with 16 KB blocks in 32 threads</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">At least 50% of the target performance</p></td>
+   </tr>
+   </tbody>
+   </table>
 
 1. Test the disk.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Windows)}
+   
       
    To measure IOPS for reading and writing, use the DiskSpd or FIO utilities.
 
-   {note:info}
+   <info>
+
+   
    The measurement results obtained with DiskSpd and FIO may differ. DiskSpd is a utility created and recommended by Microsoft for testing disks in Windows OS.
-   {/note}
+   
+
+   </info>
 
    **DiskSpd**
 
@@ -463,13 +615,22 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
 
       - Random write test with 4 KB blocks:
 
-        {note:err}
-        Do not specify the name of a file with the needed data in the `filename` parameter! During write tests, the contents of this file will be overwritten.
-        {/note}
+        <err>
 
-        {tabs}
-         
-        {tab(PowerShell)}
+        
+        Do not specify the name of a file with the needed data in the `filename` parameter! During write tests, the contents of this file will be overwritten.
+        
+
+        </err>
+
+        <tabs>
+        <tablist>
+        <tab>PowerShell</tab>
+        <tab>Command prompt</tab>
+        </tablist>
+        <tabpanel>
+        
+        
                   
         ```console
         fio `
@@ -485,9 +646,12 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
            --filename=C:\Users\ADMIN\test
         ```
 
-        {/tab}
-         
-        {tab(Command prompt)}
+        
+        
+        </tabpanel>
+        <tabpanel>
+        
+        
          
         ```console
         fio ^
@@ -503,15 +667,21 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
            --filename=C:\Users\ADMIN\test
         ```
 
-        {/tab}
-
-        {/tabs}
+        
+        
+        </tabpanel>
+        </tabs>
 
       - Random read test with 4 KB blocks:
 
-        {tabs}
-         
-        {tab(PowerShell)}
+        <tabs>
+        <tablist>
+        <tab>PowerShell</tab>
+        <tab>Command prompt</tab>
+        </tablist>
+        <tabpanel>
+        
+        
                   
         ```console
         fio `
@@ -527,9 +697,12 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
            --filename=C:\Users\ADMIN\test
         ```
 
-        {/tab}
-         
-        {tab(Command prompt)}
+        
+        
+        </tabpanel>
+        <tabpanel>
+        
+        
          
         ```console
         fio ^
@@ -545,19 +718,27 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
            --filename=C:\Users\ADMIN\test
         ```
 
-        {/tab}
-         
-        {/tabs}
+        
+        
+        </tabpanel>
+        </tabs>
 
-   {/tab}
-
-   {tab(Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    To measure IOPS for reading and writing, use the FIO utility.
 
-   {note:info}
+   <info>
+
+   
    This method is applicable only for testing partitions with the `ext2`, `ext3`, `ext4`, or `xfs` file system.
-   {/note}
+   
+
+   </info>
 
    1. Update the package list:
 
@@ -582,9 +763,13 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
 
       - Random write test with 4 KB blocks:
 
-        {note:err}
+        <err>
+
+        
         Do not specify the name of a file with the needed data in the `filename` parameter! During write tests, the contents of this file will be overwritten.
-        {/note}
+        
+
+        </err>
 
         ```console
         fio \
@@ -618,9 +803,10 @@ Here `bs` and `iodepth` are the {linkto(#iaas-volume-sla-volume-test)[text=perfo
            --filename=/home/user/test
         ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. If, after meeting all the conditions, the test results do not match the specified values, contact [technical support](/en/contacts).
-1. After testing is completed and the results are processed, delete the large test files to free up disk space. Quotas and limits on the use of {var(cloud)} resources are provided in the article {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Quotas and limits]}.
+1. After testing is completed and the results are processed, delete the large test files to free up disk space. Quotas and limits on the use of VK Cloud resources are provided in the article [Quotas and limits](../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits).

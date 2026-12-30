@@ -1,6 +1,13 @@
-# {heading(Setting up identity federation via Keycloak)[id=iam-keycloak-fim]}
+# Setting up identity federation via Keycloak {params[number=1;position=prefix;anchor=iam-keycloak-fim]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 You can connect your Identity Provider (IdP) to VK Cloud. This will allow your employees to log in to VK Cloud without entering a login and password, using corporate authentication credentials from the identity provider. This mode is called identity federation.
 
@@ -8,9 +15,12 @@ To work in federation mode, the identity provider must support the SAML 2.0 stan
 
 The following describes how to set up identity federation for logging in to VK Cloud with [Keycloak](https://www.keycloak.org) as the identity provider.
 
-{note:info}
+<info>
+
+
 To set up login to the VK Cloud technical support portal using identity federation, see the [instructions](/en/access/iam/instructions/support-fim).
-{/note}
+
+</info>
 
 ## Preparation steps
 
@@ -23,7 +33,25 @@ To set up login to the VK Cloud technical support portal using identity federati
 
 ## 1. Create an identity federation in VK Cloud
 
-{include(/en/_includes/_create-fim.md)[tags=keycloak]}
+
+Only users with the project owner [role](/en/access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) can create VK Cloud identity federations.
+
+1. [Go to](https://cloud.vk.ru/account) your VK Cloud account.
+1. Go to the **Identity federation** section, **Federations** tab.
+1. Click **Create**.
+1. Click **Upload IdP metadata**.
+
+
+1. Add the XML file with the Keycloak metadata and click **Upload**.
+   
+
+1. Click **Download metadata** to save the XML file with the federation metadata. This file will later be used to create a relying party trust.
+
+The **Federations** tab will display the federation data:
+
+- URL for federated users to sign in to the VK Cloud management console, for example: `https://cloud.vk.ru/v1/federation/saml/54f0267b-31f6-XXXX-XXX-2a24c5f436fb/signin`.
+- Federation ID, for example: `54f0267b-31f6-XXXX-XXX-2a24c5f436fb`.
+
 
 ## 2. Configure Keycloak
 
@@ -68,13 +96,15 @@ To set up login to the VK Cloud technical support portal using identity federati
         * **SAML Attribute Name**: `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname`.
         * **SAML Attribute NameFormat**: `URI Reference`.
 
-## {heading(3. Configure the mapping of groups and roles in VK Cloud)[id=iam-keycloak-fim-groups-roles]}
+## 3. Configure the mapping of groups and roles in VK Cloud {params[number=1.1;position=prefix;anchor=iam-keycloak-fim-groups-roles]}
 
-{note:info}
+<info>
+
+
 
 Operations for configuring the mapping of groups and roles in VK Cloud are available only to the following [roles](/en/access/iam/concepts/roles-reference) of the management console: owner, superadministrator, and user administrator (IAM).
 
-{/note}
+</info>
 
 1. [Go to](https://cloud.vk.ru/account) your VK Cloud account.
 1. Go to the **Identity Federation** section.

@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document constitutes the "Application Marketplace" User Agreement (hereinafter — the "Service") and is an integral part of the VK Cloud Platform Terms of Use (hereinafter — the "Terms of Use"), posted on the Internet at [https://cloud.vk.ru/docs/ru/start/legal/archive/digital-cloud/legal-terms](/en/start/legal/archive/digital-cloud/legal-terms).
 

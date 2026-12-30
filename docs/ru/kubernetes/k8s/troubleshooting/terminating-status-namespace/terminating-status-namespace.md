@@ -1,12 +1,12 @@
-# {heading(Не получается удалить пространство имен)[id=k8s-terminating-status-namespace]}
+# Не получается удалить пространство имен {params[number=1;position=prefix;anchor=k8s-terminating-status-namespace]}
 
 Пространство имен не удаляется и остается в статусе `terminating`.
 
 Это может быть связано с тем, что процесс удаления завис или возникли проблемы при очистке ресурсов.
 
-### {heading(Решение)[id=k8s-terminating-status-namespace-solution]}
+### Решение {params[anchor=k8s-terminating-status-namespace-solution]}
 
-1. {linkto(../../connect/kubectl#k8s-kubectl)[text=Подключитесь к кластеру]} с помощью `kubectl`.
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
 
 1. Получите JSON-файл с описанием пространства имен.
    
@@ -35,17 +35,29 @@
    
    Примеры удаления с помощью файла `test.json`:
 
-   {tabs}
-   {tab(API-запрос)}
+   <tabs>
+   <tablist>
+   <tab>API-запрос</tab>
+   <tab>Команда kubectl replace</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```console
    curl -k -H "Content-Type: application/json" -X PUT --data-binary @test.json 127.0.0.1:8001/api/v1/namespaces/<НАЗВАНИЕ_ПРОСТРАНСТВА_ИМЕН>/finalize
    ```
-   {/tab}
-   {tab(Команда kubectl replace)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    Способ подходит, если вы используете общедоступный Kubernetes API.
 
    ```console
    kubectl replace --raw "/api/v1/namespaces//finalize" -f test.json
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

@@ -1,14 +1,8 @@
 {
-  "title": "Агент автоматического масштабирования не может пройти аутентификацию в OpenStack или API Kubernetes",
-  "shortDescription": "Что делать, если у агента автоматического масштабирования под в статусе CrashLoopBackOff, из-за чего он не может пройти аутентификацию в OpenStack или API Kubernetes",
-  "metaDescription": "Что делать, если у агента автоматического масштабирования под в статусе CrashLoopBackOff, из-за чего он не может пройти аутентификацию в OpenStack или API Kubernetes",
-  "sectionTitle": "Агент автоматического масштабирования не может пройти аутентификацию в OpenStack или API Kubernetes",
-  "icon": "",
-  "weight": 9,
-  "uuid": "372d5e8e-31e5-4850-ac14-532ee2ff30c0",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Агент автоматического масштабирования не может пройти аутентификацию в OpenStack или API Kubernetes",
+    "shortDescription": "Что делать, если у агента автоматического масштабирования под в статусе CrashLoopBackOff, из-за чего он не может пройти аутентификацию в OpenStack или API Kubernetes",
+    "metaDescription": "Что делать, если у агента автоматического масштабирования под в статусе CrashLoopBackOff, из-за чего он не может пройти аутентификацию в OpenStack или API Kubernetes",
+    "sectionTitle": "Агент автоматического масштабирования не может пройти аутентификацию в OpenStack или API Kubernetes",
+    "icon": "",
+    "weight": 9
 }

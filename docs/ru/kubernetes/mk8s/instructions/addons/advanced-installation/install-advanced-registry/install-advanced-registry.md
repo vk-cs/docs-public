@@ -1,8 +1,11 @@
-# {heading(Docker Registry)[id=mk8s-install-advanced-registry]}
+# Docker Registry {params[number=1;position=prefix;anchor=mk8s-install-advanced-registry]}
 
-## {heading(Подготовительные шаги)[id=mk8s-install-advanced-registry-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-registry-prepare]}
 
-{include(/ru/_includes/_addon-prep.md)}
+
+1. Ознакомьтесь с [системными требованиями](../../../../concepts/addons-and-settings/addons#k8s-addons-available) аддона, чтобы убедиться, что у вас достаточно ресурсов для его установки.
+
+1. (Опционально) [Выполните ручное масштабирование](../../../scale#k8s-instructions-scale-vertical-worker-nodes) групп worker-узлов или [настройте автоматическое масштабирование](../../../scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes).
 
 1. [Создайте](../../../../../../storage/s3/instructions/buckets/create-bucket) в VK Object Storage бакет, который будет использоваться для хранения Docker-образов.
 
@@ -15,12 +18,16 @@
 
 1. Добавьте ключ для доступа к этому бакету:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Объектное хранилище → Бакеты**.
    1. Нажмите на имя созданного бакета.
    1. Перейдите на вкладку **Ключи**.
@@ -29,9 +36,10 @@
    1. Прочие настройки оставьте без изменений.
    1. Нажмите кнопку **Создать**.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Запишите значения **Access Key ID** и **Secret Key**.
 
@@ -43,33 +51,45 @@
 
    Запишите вывод команды (в формате `<ЛОГИН>:<ЗАШИФРОВАННЫЙ_ПАРОЛЬ>`).
 
-1. {linkto(../../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add)[text=Добавьте]} Floating IP-адрес или {linkto(../../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-view)[text=найдите]} существующий непривязанный Floating IP-адрес.
+1. [Добавьте](../../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add) Floating IP-адрес или [найдите](../../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-view) существующий непривязанный Floating IP-адрес.
 
    Запишите этот IP-адрес. Он будет использоваться для доступа к реестру Docker.
 
-## {heading(Установка аддона)[id=mk8s-install-advanced-registry-install]}
+## Установка аддона {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-registry-install]}
 
-{note:warn}
-При установке аддона для него будет создан {linkto(../../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартный балансировщик нагрузки]}. Использование балансировщика {linkto(../../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифицируется]}.
-{/note}
+<warn>
 
-Для аддона {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-docker-registry)[text=Docker Registry]} доступно {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=несколько вариантов установки]}:
+
+При установке аддона для него будет создан [стандартный балансировщик нагрузки](../../../../../../networks/balancing/concepts/about#balancing-load-balancer-types). Использование балансировщика [тарифицируется](../../../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
+
+Для аддона [Docker Registry](../../../../concepts/addons-and-settings/addons#mk8s-addons-docker-registry) доступно [несколько вариантов установки](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features):
 
 - стандартная установка;
 - установка на выделенные worker-узлы.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Стандартная установка</tab>
+<tab>Установка на выделенные worker-узлы</tab>
+</tablist>
+<tabpanel>
 
-{tab(Стандартная установка)}
+
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
@@ -79,60 +99,73 @@
       - название приложения;
       - название пространства имен, куда будет установлен аддон.
 
-   1. Отредактируйте {linkto(#mk8s-install-advanced-registry-edit-code)[text=код настройки аддона]}.
+   1. Отредактируйте [код настройки аддона](#mk8s-install-advanced-registry-edit-code).
 
-      {note:warn}
+      <warn>
+
+      
       Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-      {/note}
+      
+
+      </warn>
 
    1. Нажмите кнопку **Установить аддон**.
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
    
-   <!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
    
-   {/tabs}
+   </tabpanel>
+   </tabs>
 
-1. {linkto(#mk8s-install-advanced-registry-connect)[text=Получите данные для доступа к реестру]}.
+1. [Получите данные для доступа к реестру](#mk8s-install-advanced-registry-connect).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Установка на выделенные worker-узлы)}
+
 
 1. Подготовьте выделенную группу worker-узлов для установки аддона, если это еще не сделано:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Найдите в списке нужный кластер.
 
    1. Убедитесь, что в кластере есть выделенная группа worker-узлов, на которых будут размещаться аддоны.
 
-      Если такой группы нет — {linkto(../../../manage-node-group#mk8s-manage-node-group-add-group)[text=добавьте ее]}.
+      Если такой группы нет — [добавьте ее](../../../manage-node-group#mk8s-manage-node-group-add-group).
 
-   1. {linkto(../../../manage-node-group#mk8s-manage-node-group-labels-taints)[text=Задайте]} для этой группы узлов, если это еще не сделано:
+   1. [Задайте](../../../manage-node-group#mk8s-manage-node-group-labels-taints) для этой группы узлов, если это еще не сделано:
 
       - **Метку (label)**: ключ `addonNodes`, значение `dedicated`.
       - **Ограничение (taint)**: эффект `NoSchedule`, ключ `addonNodes`, значение `dedicated`.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
@@ -142,13 +175,18 @@
       - название приложения;
       - название пространства имен, куда будет установлен аддон;
 
-   1. Отредактируйте {linkto(#mk8s-install-advanced-registry-edit-code)[text=код настройки аддона]}.
+   1. Отредактируйте [код настройки аддона](#mk8s-install-advanced-registry-edit-code).
 
    1. Задайте нужные исключения (tolerations) и селекторы узлов (nodeSelector) в коде настройки аддона:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Исключения</tab>
+      <tab>Селекторы узлов</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Исключения)}
+      
             
       ```yaml
       tolerations:
@@ -160,9 +198,12 @@
 
       Задайте это исключение для поля `tolerations`.
 
-      {/tab}
       
-      {tab(Селекторы узлов)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```yaml
       nodeSelector:
@@ -171,36 +212,42 @@
 
       Задайте этот селектор для поля `nodeSelector`.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
       Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-      {/note}
+      
+
+      </warn>
 
    1. Нажмите кнопку **Установить аддон**.
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
-
-   <!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-1. {linkto(#mk8s-install-advanced-registry-connect)[text=Получите данные для доступа к реестру]}.
+1. [Получите данные для доступа к реестру](#mk8s-install-advanced-registry-connect).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование кода настройки аддона при установке {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-registry-edit-code]}
 
-## {heading(Редактирование кода настройки аддона при установке)[id=mk8s-install-advanced-registry-edit-code]}
+<info>
 
-{note:info}
-- При редактировании кода настройки аддона воспользуйтесь сведениями, {linkto(#mk8s-install-advanced-registry-prepare)[text=полученными ранее]}.
+
+- При редактировании кода настройки аддона воспользуйтесь сведениями, [полученными ранее](#mk8s-install-advanced-registry-prepare).
 - Полный код настройки аддона вместе с описанием полей доступен на [GitHub](https://github.com/twuni/docker-registry.helm/blob/main/values.yaml).
-{/note}
+
+</info>
 
 Задайте:
 
@@ -235,9 +282,9 @@
      loadBalancerIP: <FLOATING_IP-АДРЕС>
    ```
 
-После редактирования кода {linkto(#mk8s-install-advanced-registry-install)[text=продолжите установку аддона]}.
+После редактирования кода [продолжите установку аддона](#mk8s-install-advanced-registry-install).
 
-## {heading(Подключение к реестру)[id=mk8s-install-advanced-registry-connect]}
+## Подключение к реестру {params[number=1.4;position=prefix;anchor=mk8s-install-advanced-registry-connect]}
 
 1. Запишите данные, которые использовались в коде настройки аддона при его установке:
 
@@ -245,4 +292,4 @@
    - Пароль.
    - IP-адрес реестра. URL реестра Docker будет иметь следующий вид: `<IP-АДРЕС>:5000`.
 
-1. {linkto(../../../../connect/docker-registry#mk8s-docker-registry)[text=Подключитесь]} к реестру Docker.
+1. [Подключитесь](../../../../connect/docker-registry#mk8s-docker-registry) к реестру Docker.

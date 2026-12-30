@@ -1,19 +1,8 @@
 {
-  "title": "Terraform анықтамалығы",
-  "shortDescription": "Terraform-ның негізгі командалары және манифесттер мысалдары",
-  "metaDescription": "Terraform-ның негізгі командалары және манифесттер мысалдары",
-  "sectionTitle": "Terraform анықтамалығы",
-  "icon": "",
-  "weight": 5,
-  "uuid": "7765e74c-eb74-45cb-a87d-ee2c47617abc",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Terraform анықтамалығы",
+    "shortDescription": "Terraform-ның негізгі командалары және манифесттер мысалдары",
+    "metaDescription": "Terraform-ның негізгі командалары және манифесттер мысалдары",
+    "sectionTitle": "Terraform анықтамалығы",
+    "icon": "",
+    "weight": 5
 }

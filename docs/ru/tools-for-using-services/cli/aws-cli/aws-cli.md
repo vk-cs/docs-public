@@ -1,23 +1,32 @@
-# {heading(Установка AWS CLI)[id=tools-cli-aws]}
+# Установка AWS CLI {params[number=1;position=prefix;anchor=tools-cli-aws]}
 
-Интерфейс командной строки AWS (AWS CLI) позволяет работать с сервисами {var(cloud)} через консоль.
+Интерфейс командной строки AWS (AWS CLI) позволяет работать с сервисами VK Cloud через консоль.
 
 AWS CLI доступен в двух версиях:
 
 - Версия 2.X — текущая общедоступная версия, предпочтительно использовать эту версию.
 - Версия 1.X — предыдущая версия, доступная для обеспечения обратной совместимости.
 
-{note:info}
-Сервис {var(s3)} поддерживает следующие версии AWS CLI: 1.36.40 или ниже, 2.22.35 или ниже.
-{/note}
+<info>
+
+
+Сервис VK Object Storage поддерживает следующие версии AWS CLI: 1.36.40 или ниже, 2.22.35 или ниже.
+
+</info>
 
 Полная информация о наборе команд и дополнительных настройках AWS CLI доступна на [сайте разработчика](https://docs.aws.amazon.com/cli/index.html).
 
-## {heading({counter(aws-cli)}. Установите клиент AWS)[id=aws-install]}
+## 1. Установите клиент AWS {params[number=1.1;position=prefix;anchor=aws-install]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>macOS</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux)}
+
 Требования:
 
 - 64-разрядная версия CentOS, Fedora, Ubuntu, Amazon Linux 1, Amazon Linux 2 and Linux ARM;
@@ -40,9 +49,10 @@ unzip awscliv2.zip
 sudo ./aws/install
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(macOS)}
+
 
 Требования:
 
@@ -59,9 +69,10 @@ sudo ./aws/install
 
 1. Следуйте инструкциям мастера установки.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 Требования:
 
@@ -78,11 +89,10 @@ sudo ./aws/install
 
 1. Следуйте инструкциям мастера установки. По умолчанию AWS CLI устанавливается в `C:\\Program Files\\Amazon\\AWSCLIV2`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(aws-cli)}. Проверьте установку AWS)[id=aws-check]}
+## 2. Проверьте установку AWS {params[number=1.2;position=prefix;anchor=aws-check]}
 
 Выполните команду в консоли:
 

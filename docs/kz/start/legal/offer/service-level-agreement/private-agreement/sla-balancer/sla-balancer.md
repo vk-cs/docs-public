@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Осы құжат (бұдан әрі — «Келісім») «Стандартты жүктеме баланстырушысы» Сервисінің Қызмет көрсету деңгейін (бұдан әрі — «Сервис») анықтайды және Договордың [
 ](/kz/start/legal/offer/service-level-agreement/common-agreement)Интернет желісінде орналасқан Жалпы қызмет көрсету деңгейі туралы келісімнің ажырамас бөлігі болып табылады: [https://cloud.vk.ru/docs/ru/start/legal/offer/service-level-agreement/common-agreement](/kz/start/legal/offer/service-level-agreement/common-agreement).

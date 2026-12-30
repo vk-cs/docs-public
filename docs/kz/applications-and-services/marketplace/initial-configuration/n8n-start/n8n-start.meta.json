@@ -1,14 +1,8 @@
 {
-  "title": "n8n орнату",
-  "shortDescription": "Жұмыс процестерін автоматтандыру үшін n8n орнату",
-  "metaDescription": "Marketplace VK Cloud: VK Cloud қосымшалар дүкенінен n8n жұмыс процестерін автоматтандыру платформасын орнату қадамдары.",
-  "sectionTitle": "n8n орнату",
-  "icon": "",
-  "weight": 12,
-  "uuid": "e5b83368-6322-4ad9-9e4d-1d12bd5fbc49",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "n8n орнату",
+    "shortDescription": "Жұмыс процестерін автоматтандыру үшін n8n орнату",
+    "metaDescription": "Marketplace VK Cloud: VK Cloud қосымшалар дүкенінен n8n жұмыс процестерін автоматтандыру платформасын орнату қадамдары.",
+    "sectionTitle": "n8n орнату",
+    "icon": "",
+    "weight": 12
 }

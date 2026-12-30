@@ -1,10 +1,10 @@
-# {heading(Агент автоматического масштабирования не может пройти аутентификацию в OpenStack или API Kubernetes)[id=k8s-ca-pod-crashes]}
+# Агент автоматического масштабирования не может пройти аутентификацию в OpenStack или API Kubernetes {params[number=1;position=prefix;anchor=k8s-ca-pod-crashes]}
 
-При попытке подключения к OpenStack или API Kubernetes под {linkto(../../concepts/cluster-autoscaler#k8s-cluster-autoscaler)[text=агента автоматического масштабирования (Cluster Autoscaler)]} находится в статусе `CrashLoopBackOff`, из-за чего не проходит аутентификация.
+При попытке подключения к OpenStack или API Kubernetes под [агента автоматического масштабирования (Cluster Autoscaler)](../../concepts/cluster-autoscaler#k8s-cluster-autoscaler) находится в статусе `CrashLoopBackOff`, из-за чего не проходит аутентификация.
 
 Проблема возникает, если в манифесте пода агента автоматического масштабирования не указаны параметры, требующиеся для аутентификации. Манифест создается автоматически, и отсутствие в нем параметров может быть вызвано различными причинами. Не изменяйте манифест самостоятельно, устраните проблему через техническую поддержку, передав детальную информацию о появляющихся ошибках.
 
-### {heading(Решение)[id=k8s-ca-pod-crashes-solution]}
+### Решение {params[anchor=k8s-ca-pod-crashes-solution]}
 
 1. Выведите логи пода агента автоматического масштабирования в пространстве имен `kube-system`:
 

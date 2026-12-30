@@ -1,19 +1,9 @@
 {
-  "title": "Подключение Grafana",
-  "shortDescription": "Как подключить сервис Grafana для визуализации собранных метрик мониторинга",
-  "metaDescription": "Как подключить сервис Grafana для визуализации собранных метрик мониторинга",
-  "sectionTitle": "Подключение Grafana",
-  "icon": "",
-  "weight": 4,
-  "isBeta": true,
-  "uuid": "38bbea90-7f3c-4a9c-9286-9b344b981d6a",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Подключение Grafana",
+    "shortDescription": "Как подключить сервис Grafana для визуализации собранных метрик мониторинга",
+    "metaDescription": "Как подключить сервис Grafana для визуализации собранных метрик мониторинга",
+    "sectionTitle": "Подключение Grafana",
+    "icon": "",
+    "weight": 4,
+    "isBeta": true
 }

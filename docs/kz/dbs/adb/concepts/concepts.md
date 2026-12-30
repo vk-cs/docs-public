@@ -1,5 +1,12 @@
-# {heading(Тұжырымдамалар)[id=adb-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=adb-concepts]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Үлкен көлемдегі деректерді сақтауға және өңдеуге арналған аналитикалық массивті-параллель ДҚБЖ туралы негізгі ақпарат.

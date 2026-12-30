@@ -1,2 +1,2 @@
-# {heading(Connecting to a web application)[id=captcha-connect-web]}
+# Connecting to a web application {params[number=1;position=prefix;anchor=captcha-connect-web]}
 

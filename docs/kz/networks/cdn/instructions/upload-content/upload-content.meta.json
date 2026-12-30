@@ -1,14 +1,8 @@
 {
-  "title": "CDN-ге контентті жүктеу",
-  "shortDescription": "Жеке кабинет арқылы CDN-ге контентті қалай жүктеуге болады",
-  "metaDescription": "CDN VK Cloud: жеке кабинет арқылы CDN-ге контентті жүктеу.",
-  "sectionTitle": "CDN-ге контентті жүктеу",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "ede467fa-f2eb-44fe-bfdd-0834152f7eac"
+    "title": "CDN-ге контентті жүктеу",
+    "shortDescription": "Жеке кабинет арқылы CDN-ге контентті қалай жүктеуге болады",
+    "metaDescription": "CDN VK Cloud: жеке кабинет арқылы CDN-ге контентті жүктеу.",
+    "sectionTitle": "CDN-ге контентті жүктеу",
+    "icon": "",
+    "weight": 3
 }

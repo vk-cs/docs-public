@@ -1,13 +1,16 @@
-# {heading(Образы)[id=iaas-image-vm]}
+# Образы {params[number=1;position=prefix;anchor=iaas-image-vm]}
 
 Конфигурация и данные виртуальной машины хранятся в виде одного или нескольких файлов. Эти файлы могут использоваться как образ для запуска ВМ в локальной среде или для создания новой ВМ.
 
-В {var(cloud)} можно {linkto(../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create)[text=создать образ]} на основе диска ВМ или {linkto(../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import)[text=загрузить файл образа]}. Полученный образ можно использовать для создания новой виртуальной машины.
+В VK Cloud можно [создать образ](../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create) на основе диска ВМ или [загрузить файл образа](../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import). Полученный образ можно использовать для создания новой виртуальной машины.
 
 Образ, источником которого является диск, позволяет создать копию виртуальной машины с установленной и настроенной операционной системой и приложениями.
 
 Образ, загруженный из файла, можно использовать для миграции ВМ или для создания виртуальной машины с вашей операционной системой.
 
-{note:info}
+<info>
+
+
 Cloud Servers поддерживает образы в формате RAW.
-{/note}
+
+</info>

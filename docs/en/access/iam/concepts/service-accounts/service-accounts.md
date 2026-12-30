@@ -17,32 +17,47 @@ You can perform the same actions [via API](/en/tools-for-using-services/api/api-
 
 Rights to manage the service accounts depending on the role in the project:
 
-[cols="1,1,1", options="header"]
-|===
-|Roles
-|Creating and deleting service accounts
-|Viewing the list and details of service accounts, downloading the OpenStack RC file
-
-|Project owner
-| ![](/ru/assets/check.svg "inline")
-| ![](/ru/assets/check.svg "inline")
-
-|Superadministrator
-| ![](/ru/assets/check.svg "inline")
-| ![](/ru/assets/check.svg "inline")
-
-|User access administrator
-| ![](/ru/assets/check.svg "inline")
-| ![](/ru/assets/check.svg "inline")
-
-|Project administrator
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/check.svg "inline")
-
-|Viewer
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/check.svg "inline")
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 33.3333%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Roles</th>
+<th class="tableblock halign-left valign-top">Creating and deleting service accounts</th>
+<th class="tableblock halign-left valign-top">Viewing the list and details of service accounts, downloading the OpenStack RC file</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Project owner</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Superadministrator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User access administrator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Project administrator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Viewer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
 The list of all service accounts in the project is available in the **Access Management** section of the management console, on the **Service Users** tab. This tab is displayed only for users with the role listed in the table above and a verified email and phone number.
 

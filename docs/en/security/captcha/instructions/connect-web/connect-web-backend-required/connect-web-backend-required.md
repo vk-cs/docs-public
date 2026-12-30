@@ -1,8 +1,15 @@
-# {heading(Displaying captcha upon backend request)[id=captcha-connect-web-backend-first]}
+# Displaying captcha upon backend request {params[number=1;position=prefix;anchor=captcha-connect-web-backend-first]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-1. {linkto(../connect-web-install#captcha-connect-web-install)[text=Install]} VK Капча SDK.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+1. [Install](../connect-web-install#captcha-connect-web-install) VK Капча SDK.
 
 1. Add the import of the `checkCaptchaError` function to the frontend:
 
@@ -14,7 +21,7 @@
 
 1. Pass the response to the `checkCaptchaError()` function. The function will parse the response and return a link to launch the captcha widget if a captcha was required.
 
-1. Display the captcha to the user. Use the SDK method {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-show)[text=captchaWidget.show()]}.
+1. Display the captcha to the user. Use the SDK method [captchaWidget.show()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-show).
 
    The method will return a promise object with the captcha completion result: a successful captcha completion token if the user passed the captcha, or an error if the user closed the captcha.
 

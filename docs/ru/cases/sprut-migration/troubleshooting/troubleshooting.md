@@ -16,6 +16,6 @@ OpenStack Terraform Provider работает только с именами г�
   1. При создании ВМ в манифесте укажите группу безопасности `default`. ВМ будет создана успешно, но при выполнении команды `terraform plan` вернется группа безопасности `default-sprut`, а state-файл не сможет обновиться. 
   1. Вручную измените в манифесте группу безопасности на `default-sprut`.
 
-- Полностью мигрируйте проект на SDN Sprut, затем отключите в проекте SDN Neutron через обращение в {linkto(../../../intro/onboarding/contact_support#onboarding-contact-support)[text=техническую поддержку]}.
+- Полностью мигрируйте проект на SDN Sprut, затем отключите в проекте SDN Neutron через обращение в [техническую поддержку](../../../intro/onboarding/contact_support#onboarding-contact-support).
 - Если виртуальные машины создаются редко, измените state-файл вручную. Укажите в state-файле `security group = "default-sprut"` и сохраните его.
 - Не используйте группы безопасности по умолчанию.

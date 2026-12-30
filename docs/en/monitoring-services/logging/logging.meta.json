@@ -1,15 +1,9 @@
 {
-  "title": "Cloud Logging",
-  "shortDescription": "Service for collecting and analyzing logs",
-  "metaDescription": "Cloud Logging: collecting, storing, and processing logs in the cloud",
-  "sectionTitle": "Cloud Logging",
-  "icon": "",
-  "weight": 1,
-  "isBeta": false,
-  "uuid": "1c03795e-ad55-4bbf-98d8-37c6c248d79d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cloud Logging",
+    "shortDescription": "Service for collecting and analyzing logs",
+    "metaDescription": "Cloud Logging: collecting, storing, and processing logs in the cloud",
+    "sectionTitle": "Cloud Logging",
+    "icon": "",
+    "weight": 1,
+    "isBeta": false
 }

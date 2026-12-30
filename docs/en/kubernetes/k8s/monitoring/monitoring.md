@@ -32,11 +32,15 @@ The following tools are available for monitoring the status of a Kubernetes clus
       kubectl -n prometheus-monitoring port-forward service/kube-prometheus-stack-grafana 8001:80
       ```
 
-      {note:warn}
+      <warn>
+
+      
 
       Do not close this session or you will lose access to the Grafana web interface.
 
-      {/note}
+      
+
+      </warn>
 
    1. From the output of the command identify the port opened by `kubectl` to access Grafana.
 

@@ -1,14 +1,8 @@
 {
-  "title": "Configuring Canary Deployment Ingress",
-  "shortDescription": "How to deploy a Kubernetes cluster in VK Cloud and set up Canary Deployment on it using Nginx Ingress Annotations",
-  "metaDescription": "",
-  "sectionTitle": "Configuring Canary Deployment Ingress",
-  "icon": "",
-  "weight": 7,
-  "uuid": "6f0a2aef-cf60-456d-92ec-d20dcf43c31d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Configuring Canary Deployment Ingress",
+    "shortDescription": "How to deploy a Kubernetes cluster in VK Cloud and set up Canary Deployment on it using Nginx Ingress Annotations",
+    "metaDescription": "",
+    "sectionTitle": "Configuring Canary Deployment Ingress",
+    "icon": "",
+    "weight": 7
 }

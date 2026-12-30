@@ -1,6 +1,13 @@
-# {heading(Аутентификация және авторизация)[id=mllib-lib-reference]}
+# Аутентификация және авторизация {params[number=1;position=prefix;anchor=mllib-lib-reference]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұл әдістер келесі операцияларды орындауға мүмкіндік береді:
 
@@ -9,17 +16,17 @@
 - MLflow Deploy инстанстарында ML-модельдерді өрістету және олардың жұмысқа қабілеттілігін тексеру.
 - ML-модельдердің болжамдарын алу.
 
-## {heading(get_flavors)[id=mllib-lib-reference-get_flavors]}
+## get_flavors {params[number=1.1;position=prefix;anchor=mllib-lib-reference-get_flavors]}
 
 JupyterHub, MLflow, MLflow Deploy инстанстарын жасауға қолжетімді барлық [ВМ конфигурация шаблондарының](/kz/computing/iaas/concepts/vm/flavor) тізімін алу.
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-get_flavors-arguments]}
+### Әдіс аргументтері {params[number=1.1.1;position=prefix;anchor=mllib-lib-reference-get_flavors-arguments]}
 
 Аргументтер жоқ.
 
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-get_flavors-payloads]}
+### Қайтарылатын мән {params[number=1.1.2;position=prefix;anchor=mllib-lib-reference-get_flavors-payloads]}
 
 Қолжетімді ВМ конфигурация шаблондарының тізімі. Тізімнің әрбір элементі келесі ақпаратты қамтиды:
 
@@ -29,26 +36,31 @@ JupyterHub, MLflow, MLflow Deploy инстанстарын жасауға қол
 - CPU ядроларының саны;
 - қосымша спецификациялар.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-get_flavors-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.1.3;position=prefix;anchor=mllib-lib-reference-get_flavors-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 get_flavors(**kwargs
            ) -> List[mlplatform_client.serializers.nova.NovaFlavor]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -100,43 +112,47 @@ production-ортада жұмыс істегенде токендерді аш�
         gpu_info: , 
     # конец фрагмента
    ```
+</details>
 
-{/cut}
-
-## {heading(get_internal_networks)[id=mllib-lib-reference-get_internal_networks]}
+## get_internal_networks {params[number=1.2;position=prefix;anchor=mllib-lib-reference-get_internal_networks]}
 
 Жобада қолжетімді барлық [стандартты желілердің](/kz/networks/vnet/concepts/net-types#vnet-net-types-standard-net) тізімін алу.
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-get_internal_networks-arguments]}
+### Әдіс аргументтері {params[number=1.2.1;position=prefix;anchor=mllib-lib-reference-get_internal_networks-arguments]}
 
 Аргументтер жоқ.
 
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-get_internal_networks-payloads]}
+### Қайтарылатын мән {params[number=1.2.2;position=prefix;anchor=mllib-lib-reference-get_internal_networks-payloads]}
 
 Жобаның стандартты желілерінің тізімі. Тізімнің әрбір элементі ID-ді, атауды, [SDN](/kz/networks/vnet/concepts/sdn) және желінің басқа параметрлерін қамтиды.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-get_internal_networks-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.2.3;position=prefix;anchor=mllib-lib-reference-get_internal_networks-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 get_internal_networks(**kwargs
                      ) -> List[mlplatform_client.serializers.gateway.NetworkOut]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -180,43 +196,47 @@ production-ортада жұмыс істегенде токендерді аш�
     external: False, 
     # конец фрагмента
    ```
+</details>
 
-{/cut}
-
-## {heading(get_external_networks)[id=mllib-lib-reference-get_external_networks]}
+## get_external_networks {params[number=1.3;position=prefix;anchor=mllib-lib-reference-get_external_networks]}
 
 Жобада қолжетімді барлық [сыртқы желілердің](/kz/networks/vnet/concepts/net-types#vnet-net-types-external-net) тізімін алу.
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-get_external_networks-arguments]}
+### Әдіс аргументтері {params[number=1.3.1;position=prefix;anchor=mllib-lib-reference-get_external_networks-arguments]}
 
 Аргументтер жоқ.
 
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-get_external_networks-payloads]}
+### Қайтарылатын мән {params[number=1.3.2;position=prefix;anchor=mllib-lib-reference-get_external_networks-payloads]}
 
 Жобаның сыртқы желілерінің тізімі. Тізімнің әрбір элементі ID-ді, атауды, [SDN](/kz/networks/vnet/concepts/sdn) және желінің басқа параметрлерін қамтиды.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-get_external_networks-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.3.3;position=prefix;anchor=mllib-lib-reference-get_external_networks-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 get_external_networks(**kwargs
                      ) -> List[mlplatform_client.serializers.gateway.NetworkOut]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -249,77 +269,92 @@ production-ортада жұмыс істегенде токендерді аш�
     sdn: neutron
     external: True]
    ```
+</details>
 
-{/cut}
-
-## {heading(create_jupyter_hub)[id=mllib-lib-reference-create_jupyter_hub]}
+## create_jupyter_hub {params[number=1.4;position=prefix;anchor=mllib-lib-reference-create_jupyter_hub]}
 
 JupyterHub инстансын жасау.
 
-{note:info}
+<info>
+
+
 
 Cloud ML Platform аясында JupyterHub инстансы ML-модельдерді әзірлеу және оқыту үшін пайдаланылады.
 
-{/note}
+</info>
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-create_jupyter_hub-arguments]}
+### Әдіс аргументтері {params[number=1.4.1;position=prefix;anchor=mllib-lib-reference-create_jupyter_hub-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_name`
 
-|`instance_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JupyterHub инстансының атауы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`domain_name`
 
-(міндетті)
-|`str`
-|JupyterHub инстансының атауы
-
-|`domain_name`
-
-(міндетті емес)
-|`str`
-|Инстанстың домендік атауы. Егер көрсетілмесе, автоматты түрде жасалады.
+(міндетті емес)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанстың домендік атауы. Егер көрсетілмесе, автоматты түрде жасалады.
 
 Домендік атауға қойылатын талаптар:
 
 - ең үлкен ұзындығы — 63 таңба;
 - тек цифрларды, кіші латын әріптерін және `.`, `-` арнайы таңбаларын қамтуы мүмкін;
-- `-` арнайы таңбасымен басталмауы және аяқталмауы тиіс
+- `-` арнайы таңбасымен басталмауы және аяқталмауы тиіс</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jh_admin_name`
 
-|`jh_admin_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс әкімшісінің логині</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jh_admin_password`
 
-(міндетті)
-|`str`
-|Инстанс әкімшісінің логині
-
-|`jh_admin_password`
-
-(міндетті)
-|`str`
-|Инстанс әкімшісінің құпиясөзі.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс әкімшісінің құпиясөзі.
 
 Құпиясөзге қойылатын талаптар:
 
 - кемінде 8 таңбадан тұруы тиіс;
-- тек цифрларды, `!`,`#`,`$`,`%`,`&`,`(`,`)`,`*`,`+`,`,`,`.`,`:`,`;`,`<`,`=`,`>`,`?`,`@`,`[`,`]`,`^`,`_`,`{`,<code>&#124;</code>,`}`,`~`,`-` арнайы таңбаларын, сондай-ақ бас және кіші латын әріптерін қамтуы мүмкін
+- тек цифрларды, `!`,`#`,`$`,`%`,`&`,`(`,`)`,`*`,`+`,`,`,`.`,`:`,`;`,`<`,`=`,`>`,`?`,`@`,`[`,`]`,`^`,`_`,`{`,<code>&#124;</code>,`}`,`~`,`-` арнайы таңбаларын, сондай-ақ бас және кіші латын әріптерін қамтуы мүмкін</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`flavor`
 
-|`flavor`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс ВМ-ын жасауға арналған конфигурация шаблонының идентификаторы.
 
-(міндетті)
-|`str`
-|Инстанс ВМ-ын жасауға арналған конфигурация шаблонының идентификаторы.
+Конфигурация шаблондарының тізімін және олардың идентификаторларын [get_flavors](#mllib-lib-reference-get_flavors) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`volumes`
 
-Конфигурация шаблондарының тізімін және олардың идентификаторларын [get_flavors](#mllib-lib-reference-get_flavors) әдісі арқылы алуға болады
-
-|`volumes`
-
-(міндетті)
-|`List[MLPlatformVolumeIn]`
-|Инстанс дискілерінің тізімі.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`List[MLPlatformVolumeIn]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс дискілерінің тізімі.
 
 Әрбір диск `MLPlatformVolumeIn` класының объектісімен сипатталады, оның өрістері:
 
@@ -327,11 +362,13 @@ Cloud ML Platform аясында JupyterHub инстансы ML-модельде
 - `volume_type`: [диск түрі](/kz/computing/iaas/concepts/data-storage/disk-types). Рұқсат етілген мәндер — `VolumeType.ceph_ssd` және `VolumeType.high_iops`.
 - `availability_zone`: [қолжетімділік аймағы](/kz/start/concepts/architecture#architecture-az). Рұқсат етілген мәндер — `AvailabilityZone.GZ1` және `AvailabilityZone.MS1`.
 
-{note:warn}
+<warn>
+
+
 
 Тек бір дискісі бар JupyterHub инстанстарына қолдау көрсетіледі.
 
-{/note}
+</warn>
 
 Диск сипаттамасының мысалы:
 
@@ -340,13 +377,14 @@ MLPlatformVolumeIn(
     size=50,
     volume_type=VolumeType.ceph_ssd,
     availability_zone=AvailabilityZone.MS1)
-```
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`networks`
 
-|`networks`
-
-(міндетті)
-|`MLPlatformNetworkIn`
-|Инстанс қосылатын желі.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`MLPlatformNetworkIn`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс қосылатын желі.
 
 Желі `network_id` өрісі бар `MLPlatformVolumeIn` класының объектісімен сипатталады, бұл өріс желі идентификаторын қамтиды. Жобаның стандартты және сыртқы желілерінің тізімдерін және олардың идентификаторларын [get_internal_networks](#mllib-lib-reference-get_internal_networks) және [get_external_networks](#mllib-lib-reference-get_external_networks) әдістері арқылы алуға болады.
 
@@ -354,31 +392,36 @@ MLPlatformVolumeIn(
 
 ```python
 MLPlatformNetworkIn(network_id="net-12345")
-```
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3fs_bucket`
 
-|`s3fs_bucket`
-
-(міндетті емес)
-|`str`
-|Инстансқа қосылатын бакет атауы.
+(міндетті емес)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстансқа қосылатын бакет атауы.
 
 Егер жоқ бакет атауы көрсетілсе, көрсетілген атаумен жаңа бакет жасалады.
 
 Жаңа бакет атауына қойылатын талаптар:
 
-- тұтастай алғанда {var(s3)} сервисі үшін бірегей болуы тиіс (тек жоба шегінде ғана емес);
+- тұтастай алғанда VK Object Storage сервисі үшін бірегей болуы тиіс (тек жоба шегінде ғана емес);
 - 4-тен 63-ке дейін таңбаны қамтуы тиіс;
 - тек цифрларды, кіші латын әріптерін және `.`, `-` арнайы таңбаларын қамтуы мүмкін;
-- тек кіші латын әріптерімен немесе цифрлармен басталып, солармен аяқталуы тиіс
-|===
+- тек кіші латын әріптерімен немесе цифрлармен басталып, солармен аяқталуы тиіс</p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-create_jupyter_hub-payloads]}
+### Қайтарылатын мән {params[number=1.4.2;position=prefix;anchor=mllib-lib-reference-create_jupyter_hub-payloads]}
 
 Жасалған JupyterHub инстансы туралы ақпараты бар `VmDetailInfo` класының объектісі.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-create_jupyter_hub-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.4.3;position=prefix;anchor=mllib-lib-reference-create_jupyter_hub-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 create_jupiter_hub(instance_name: str,
@@ -392,18 +435,21 @@ create_jupiter_hub(instance_name: str,
                    **kwargs
                   ) -> mlplatform_client.serializers.gateway.VmDetailInfo
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -476,60 +522,75 @@ production-ортада жұмыс істегенде токендерді аш�
    ```
 
    `create_jupyter_hub` әдісі шақырылғаннан кейін инстанс жасау процесінде болады, сондықтан кейбір параметрлер анықталмайды, мысалы: домендік атау және IP мекенжайы.
+</details>
 
-{/cut}
-
-## {heading(attach_s3_bucket_to_jh)[id=mllib-lib-reference-attach_s3_bucket_to_jh]}
+## attach_s3_bucket_to_jh {params[number=1.5;position=prefix;anchor=mllib-lib-reference-attach_s3_bucket_to_jh]}
 
 Бакетті JupyterHub инстансына қосу.
 
-{note:info}
+<info>
+
+
 
 Бір инстансқа тек бір бакетті ғана қосуға болады.
 
-{/note}
+</info>
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-attach_s3_bucket_to_jh-arguments]}
+### Әдіс аргументтері {params[number=1.5.1;position=prefix;anchor=mllib-lib-reference-attach_s3_bucket_to_jh-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jh_id`
 
-|`jh_id`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JupyterHub инстансының идентификаторы.
 
-(міндетті)
-|`str`
-|JupyterHub инстансының идентификаторы.
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3fs_bucket`
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
-
-|`s3fs_bucket`
-
-(міндетті)
-|`str`
-|Инстансқа қосылатын бакет атауы.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстансқа қосылатын бакет атауы.
 
 Егер жоқ бакет атауы көрсетілсе, көрсетілген атаумен жаңа бакет жасалады.
 
 Жаңа бакет атауына қойылатын талаптар:
 
-- тұтастай алғанда {var(s3)} сервисі үшін бірегей болуы тиіс (тек жоба шегінде ғана емес);
+- тұтастай алғанда VK Object Storage сервисі үшін бірегей болуы тиіс (тек жоба шегінде ғана емес);
 - 4-тен 63-ке дейін таңбаны қамтуы тиіс;
 - тек цифрларды, кіші латын әріптерін және `.`, `-` арнайы таңбаларын қамтуы мүмкін;
-- тек кіші латын әріптерімен немесе цифрлармен басталып, солармен аяқталуы тиіс
-|===
+- тек кіші латын әріптерімен немесе цифрлармен басталып, солармен аяқталуы тиіс</p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-attach_s3_bucket_to_jh-payloads]}
+### Қайтарылатын мән {params[number=1.5.2;position=prefix;anchor=mllib-lib-reference-attach_s3_bucket_to_jh-payloads]}
 
 Қайтарылатын мән жоқ.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-attach_s3_bucket_to_jh-signatures]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.5.3;position=prefix;anchor=mllib-lib-reference-attach_s3_bucket_to_jh-signatures]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 attach_s3_bucket_to_jh(
@@ -538,18 +599,21 @@ attach_s3_bucket_to_jh(
                        **kwargs
                       ) -> None
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -568,68 +632,82 @@ production-ортада жұмыс істегенде токендерді аш�
    ```
 
    Қосылған бакет көрсетілген идентификаторы бар JupyterHub инстансында `/shared/s3fs` бумасы ретінде қолжетімді болады.
+</details>
 
-{/cut}
-
-## {heading(create_mlflow)[id=mllib-lib-reference-create_mlflow]}
+## create_mlflow {params[number=1.6;position=prefix;anchor=mllib-lib-reference-create_mlflow]}
 
 Бар JupyterHub инстансына қосылған MLflow инстансын жасау.
 
-{note:info}
+<info>
+
+
 
 Cloud ML Platform аясында MLflow инстансы ML-модельдерді және олардың параметрлерін сақтау үшін пайдаланылады.
 
-{/note}
+</info>
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-create_mlflow-arguments]}
+### Әдіс аргументтері {params[number=1.6.1;position=prefix;anchor=mllib-lib-reference-create_mlflow-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_name`
 
-|`instance_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow инстансының атауы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jh_id`
 
-(міндетті)
-|`str`
-|MLflow инстансының атауы
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow инстансы қосылатын бар JupyterHub инстансының идентификаторы.
 
-|`jh_id`
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`domain_name`
 
-(міндетті)
-|`str`
-|MLflow инстансы қосылатын бар JupyterHub инстансының идентификаторы.
-
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
-
-|`domain_name`
-
-(міндетті емес)
-|`str`
-|Инстанстың домендік атауы. Егер көрсетілмесе, автоматты түрде жасалады.
+(міндетті емес)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанстың домендік атауы. Егер көрсетілмесе, автоматты түрде жасалады.
 
 Домендік атауға қойылатын талаптар:
 
 - ең үлкен ұзындығы — 63 таңба;
 - тек цифрларды, кіші латын әріптерін және `.`, `-` арнайы таңбаларын қамтуы мүмкін;
-- `-` арнайы таңбасымен басталмауы және аяқталмауы тиіс
+- `-` арнайы таңбасымен басталмауы және аяқталмауы тиіс</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`flavor`
 
-|`flavor`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс ВМ-ын жасауға арналған конфигурация шаблонының идентификаторы.
 
-(міндетті)
-|`str`
-|Инстанс ВМ-ын жасауға арналған конфигурация шаблонының идентификаторы.
+Конфигурация шаблондарының тізімін және олардың идентификаторларын [get_flavors](#mllib-lib-reference-get_flavors) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`volumes`
 
-Конфигурация шаблондарының тізімін және олардың идентификаторларын [get_flavors](#mllib-lib-reference-get_flavors) әдісі арқылы алуға болады
-
-|`volumes`
-
-(міндетті)
-|`List[MLPlatformVolumeIn]`
-|Инстанс дискілерінің тізімі.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`List[MLPlatformVolumeIn]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс дискілерінің тізімі.
 
 Әрбір диск `MLPlatformVolumeIn` класының объектісімен сипатталады, оның өрістері:
 
@@ -637,11 +715,13 @@ Cloud ML Platform-тың барлық инстанстарының тізімі�
 - `volume_type`: [диск түрі](/kz/computing/iaas/concepts/data-storage/disk-types). Рұқсат етілген мәндер — `VolumeType.ceph_ssd` және `VolumeType.high_iops`.
 - `availability_zone`: [қолжетімділік аймағы](/kz/start/concepts/architecture#architecture-az). Рұқсат етілген мәндер — `AvailabilityZone.GZ1` және `AvailabilityZone.MS1`.
 
-{note:warn}
+<warn>
+
+
 
 Тек бір дискісі бар MLflow инстанстарына қолдау көрсетіледі.
 
-{/note}
+</warn>
 
 Диск сипаттамасының мысалы:
 
@@ -650,13 +730,14 @@ MLPlatformVolumeIn(
     size=50,
     volume_type=VolumeType.ceph_ssd,
     availability_zone=AvailabilityZone.MS1)
-```
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`networks`
 
-|`networks`
-
-(міндетті)
-|`MLPlatformNetworkIn`
-|Инстанс қосылатын желі. Ол MLflow инстансы қосылатын JupyterHub инстансының желісімен сәйкес келуі тиіс.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`MLPlatformNetworkIn`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс қосылатын желі. Ол MLflow инстансы қосылатын JupyterHub инстансының желісімен сәйкес келуі тиіс.
 
 Желі `network_id` өрісі бар `MLPlatformVolumeIn` класының объектісімен сипатталады, бұл өріс желі идентификаторын қамтиды. Жобаның стандартты және сыртқы желілерінің тізімдерін және олардың идентификаторларын [get_internal_networks](#mllib-lib-reference-get_internal_networks) және [get_external_networks](#mllib-lib-reference-get_external_networks) әдістері арқылы алуға болады.
 
@@ -664,32 +745,40 @@ MLPlatformVolumeIn(
 
 ```python
 MLPlatformNetworkIn(network_id="net-12345")
-```
-|`is_mlflow_demo_mode`
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`is_mlflow_demo_mode`
 
-(міндетті)
-|`bool`
-|MLflow инстансын демо режимінде жасау:
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`bool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow инстансын демо режимінде жасау:
 
 - `True` — инстанс демо режимінде жасалады. Инстанс ВМ-ында жергілікті SQLite дерекқоры жасалады.
 - `False` — инстанс PRO режимінде жасалады. [Cloud Databases](/kz/dbs/dbaas) сервисінде MLflow инстансында қолжетімді PostgreSQL дерекқоры жасалады.
 
 Әдепкі мәні: `True`.
 
-{note:warn}
+<warn>
+
+
 
 ML-модельдерді және олардың нәтижелерін сақтау үшін демо режимін функционалмен танысу мақсатында ғана пайдалану ұсынылады
 
-{/note}
-|===
+</warn></p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-create_mlflow-payloads]}
+### Қайтарылатын мән {params[number=1.6.2;position=prefix;anchor=mllib-lib-reference-create_mlflow-payloads]}
 
 Жасалған MLflow инстансы туралы ақпараты бар `VmDetailInfo` класының объектісі.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-create_mlflow-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.6.3;position=prefix;anchor=mllib-lib-reference-create_mlflow-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 create_mlflow(instance_name: str,
@@ -702,18 +791,21 @@ create_mlflow(instance_name: str,
               **kwargs
              ) -> mlplatform_client.serializers.gateway.VmDetailInfo
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -784,80 +876,96 @@ production-ортада жұмыс істегенде токендерді аш�
    ```
 
    `create_mlflow` әдісі шақырылғаннан кейін инстанс жасау процесінде болады, сондықтан кейбір параметрлер анықталмайды, мысалы: домендік атау және IP мекенжайы.
+</details>
 
-{/cut}
-
-## {heading(create_deploy)[id=mllib-lib-reference-create_deploy]}
+## create_deploy {params[number=1.7;position=prefix;anchor=mllib-lib-reference-create_deploy]}
 
 Бар MLflow немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) инстансына қосылған MLflow Deploy инстансын жасау.
 
-{note:info}
+<info>
+
+
 
 Cloud ML Platform аясында MLflow Deploy инстансы онда ML-модельдерді өрістету үшін пайдаланылады.
 
-{/note}
+</info>
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-create_deploy-arguments]}
+### Әдіс аргументтері {params[number=1.7.1;position=prefix;anchor=mllib-lib-reference-create_deploy-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_name`
 
-|`instance_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансының атауы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mlflow_id`
 
-(міндетті)
-|`str`
-|MLflow Deploy инстансының атауы
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансы қосылатын бар MLflow немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) инстансының идентификаторы.
 
-|`mlflow_id`
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-(міндетті)
-|`str`
-|MLflow Deploy инстансы қосылатын бар MLflow немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) инстансының идентификаторы.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`domain_name`
 
-|`username`
-
-(міндетті)
-|`str`
-|JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині
-
-|`password`
-
-(міндетті)
-|`str`
-|JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі
-
-|`domain_name`
-
-(міндетті емес)
-|`str`
-|Инстанстың домендік атауы. Егер көрсетілмесе, автоматты түрде жасалады.
+(міндетті емес)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанстың домендік атауы. Егер көрсетілмесе, автоматты түрде жасалады.
 
 Домендік атауға қойылатын талаптар:
 
 - ең үлкен ұзындығы — 63 таңба;
 - тек цифрларды, кіші латын әріптерін және `.`, `-` арнайы таңбаларын қамтуы мүмкін;
-- `-` арнайы таңбасымен басталмауы және аяқталмауы тиіс
+- `-` арнайы таңбасымен басталмауы және аяқталмауы тиіс</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`flavor`
 
-|`flavor`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс ВМ-ын жасауға арналған конфигурация шаблонының идентификаторы.
 
-(міндетті)
-|`str`
-|Инстанс ВМ-ын жасауға арналған конфигурация шаблонының идентификаторы.
+Конфигурация шаблондарының тізімін және олардың идентификаторларын [get_flavors](#mllib-lib-reference-get_flavors) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`volumes`
 
-Конфигурация шаблондарының тізімін және олардың идентификаторларын [get_flavors](#mllib-lib-reference-get_flavors) әдісі арқылы алуға болады
-
-|`volumes`
-
-(міндетті)
-|`List[MLPlatformVolumeIn]`
-|Инстанс дискілерінің тізімі.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`List[MLPlatformVolumeIn]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс дискілерінің тізімі.
 
 Әрбір диск `MLPlatformVolumeIn` класының объектісімен сипатталады, оның өрістері:
 
@@ -865,11 +973,13 @@ Cloud ML Platform-тың барлық инстанстарының тізімі�
 - `volume_type`: [диск түрі](/kz/computing/iaas/concepts/data-storage/disk-types). Рұқсат етілген мәндер — `VolumeType.ceph_ssd` және `VolumeType.high_iops`.
 - `availability_zone`: [қолжетімділік аймағы](/kz/start/concepts/architecture#architecture-az). Рұқсат етілген мәндер — `AvailabilityZone.GZ1` және `AvailabilityZone.MS1`.
 
-{note:warn}
+<warn>
+
+
 
 Тек бір дискісі бар MLflow Deploy инстанстарына қолдау көрсетіледі.
 
-{/note}
+</warn>
 
 Диск сипаттамасының мысалы:
 
@@ -878,13 +988,14 @@ MLPlatformVolumeIn(
     size=50,
     volume_type=VolumeType.ceph_ssd,
     availability_zone=AvailabilityZone.MS1)
-```
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`networks`
 
-|`networks`
-
-(міндетті)
-|`MLPlatformNetworkIn`
-|Инстанс қосылатын желі. Ол MLflow Deploy инстансы қосылатын JupyterHub немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) инстансының желісімен сәйкес келуі тиіс.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`MLPlatformNetworkIn`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс қосылатын желі. Ол MLflow Deploy инстансы қосылатын JupyterHub немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) инстансының желісімен сәйкес келуі тиіс.
 
 Желі `network_id` өрісі бар `MLPlatformVolumeIn` класының объектісімен сипатталады, бұл өріс желі идентификаторын қамтиды. Жобаның стандартты және сыртқы желілерінің тізімдерін және олардың идентификаторларын [get_internal_networks](#mllib-lib-reference-get_internal_networks) және [get_external_networks](#mllib-lib-reference-get_external_networks) әдістері арқылы алуға болады.
 
@@ -892,32 +1003,40 @@ MLPlatformVolumeIn(
 
 ```python
 MLPlatformNetworkIn(network_id="net-12345")
-```
-|`is_mlflow_demo_mode`
+```</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`is_mlflow_demo_mode`
 
-(міндетті)
-|`bool`
-|MLflow Deploy инстансын демо режимінде жасау:
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`bool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансын демо режимінде жасау:
 
 - `True` — инстанс демо режимінде жасалады.
 - `False` — инстанс PRO режимінде жасалады.
 
 Әдепкі мәні: `True`.
 
-{note:warn}
+<warn>
+
+
 
 MLflow Deploy инстансының жұмыс режимі ол қосылатын MLflow немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) инстансының жұмыс режимімен сәйкес келуі тиіс.
 
-{/note}
-|===
+</warn></p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-create_deploy-arguments-payloads]}
+### Қайтарылатын мән {params[number=1.7.2;position=prefix;anchor=mllib-lib-reference-create_deploy-arguments-payloads]}
 
 Жасалған MLflow Deploy инстансы туралы ақпараты бар `VmDetailInfo` класының объектісі.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-create_deploy-arguments-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.7.3;position=prefix;anchor=mllib-lib-reference-create_deploy-arguments-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 create_deploy(instance_name: str,
@@ -932,18 +1051,21 @@ create_deploy(instance_name: str,
               **kwargs
               ) -> mlplatform_client.serializers.gateway.VmDetailInfo
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -1017,43 +1139,47 @@ production-ортада жұмыс істегенде токендерді аш�
    ```
 
    `create_deploy` әдісі шақырылғаннан кейін инстанс жасау процесінде болады, сондықтан кейбір параметрлер анықталмайды, мысалы: домендік атау және IP мекенжайы.
+</details>
 
-{/cut}
-
-## {heading(get_all_instances_info)[id=mllib-lib-reference-get_all_instances_info]}
+## get_all_instances_info {params[number=1.8;position=prefix;anchor=mllib-lib-reference-get_all_instances_info]}
 
 Cloud ML Platform-тың барлық инстанстарының тізімін алу: JupyterHub, MLflow және MLflow Deploy.
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-get_all_instances_info-arguments]}
+### Әдіс аргументтері {params[number=1.8.1;position=prefix;anchor=mllib-lib-reference-get_all_instances_info-arguments]}
 
 Аргументтер жоқ.
 
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-get_all_instances_info-payloads]}
+### Қайтарылатын мән {params[number=1.8.2;position=prefix;anchor=mllib-lib-reference-get_all_instances_info-payloads]}
 
 Жобада бар барлық JupyterHub, MLflow және MLflow Deploy инстанстары туралы ақпараты бар `VmDetailInfo` класы объектілерінің тізімі.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-get_all_instances_info-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.8.3;position=prefix;anchor=mllib-lib-reference-get_all_instances_info-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 get_all_instances_info(**kwargs
                       ) -> List[mlplatform_client.serializers.gateway.VmDetailInfo]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -1108,57 +1234,72 @@ production-ортада жұмыс істегенде токендерді аш�
         cinder_id: d6ee2d16-ХХХХ],
     # конец фрагмента
     ```
+</details>
 
-{/cut}
-
-## {heading(get_instance_info)[id=mllib-lib-reference-get_instance_info]}
+## get_instance_info {params[number=1.9;position=prefix;anchor=mllib-lib-reference-get_instance_info]}
 
 Cloud ML Platform (JupyterHub, MLflow, MLflow Deploy) инстансы туралы ақпаратты оның идентификаторы бойынша алу.
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-get_instance_info-arguments]}
+### Әдіс аргументтері {params[number=1.9.1;position=prefix;anchor=mllib-lib-reference-get_instance_info-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_id`
 
-|`instance_id`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud ML Platform инстансының идентификаторы.
 
-(міндетті)
-|`str`
-|Cloud ML Platform инстансының идентификаторы.
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+</tbody>
+</table>
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
-|===
-
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-get_instance_info-payloads]}
+### Қайтарылатын мән {params[number=1.9.2;position=prefix;anchor=mllib-lib-reference-get_instance_info-payloads]}
 
 Көрсетілген идентификаторы бар Cloud ML Platform инстансы туралы ақпараты бар `VmDetailInfo` класының объектісі.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-get_instance_info-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.9.3;position=prefix;anchor=mllib-lib-reference-get_instance_info-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 get_instance_info(instance_id: str,
                   **kwargs
                  ) -> mlplatform_client.serializers.gateway.VmDetailInfo
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -1216,57 +1357,72 @@ production-ортада жұмыс істегенде токендерді аш�
         availability_zone: MS1
         cinder_id: d6ee2d16-ХХХХ],
     ```
+</details>
 
-{/cut}
-
-## {heading(delete_instance)[id=mllib-lib-reference-delete_instance]}
+## delete_instance {params[number=1.10;position=prefix;anchor=mllib-lib-reference-delete_instance]}
 
 Cloud ML Platform инстансын жою (JupyterHub, MLflow немесе MLflow Deploy).
 
 Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-delete_instance-arguments]}
+### Әдіс аргументтері {params[number=1.10.1;position=prefix;anchor=mllib-lib-reference-delete_instance-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`instance_id`
 
-|`instance_id`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud ML Platform инстансының идентификаторы.
 
-(міндетті)
-|`str`
-|Cloud ML Platform инстансының идентификаторы.
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+</tbody>
+</table>
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың идентификаторларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
-|===
-
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-delete_instance-payloads]}
+### Қайтарылатын мән {params[number=1.10.2;position=prefix;anchor=mllib-lib-reference-delete_instance-payloads]}
 
 Қайтарылатын мән жоқ.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-delete_instance-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.10.3;position=prefix;anchor=mllib-lib-reference-delete_instance-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 delete_instance(instance_id: str,
                 **kwargs
                ) -> None
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Администратор` рөлін беріп, егер бұл әлі жасалмаса.
@@ -1298,89 +1454,110 @@ production-ортада жұмыс істегенде токендерді аш�
    - жойғаннан кейінгі инстанстар тізімі.
 
    Сәтті орындалса, екінші тізімде жойылған инстанс болмайды.
+</details>
 
-{/cut}
-
-## {heading(create_deployment)[id=mllib-lib-reference-create_deployment]}
+## create_deployment {params[number=1.11;position=prefix;anchor=mllib-lib-reference-create_deployment]}
 
 Қашықтағы ML-модельді өрістетуді жасау.
 
-{note:info}
+<info>
+
+
 
 Өрістету ішінде оралған ML-моделі бар Docker контейнері ретінде жасалады және MLflow Deploy инстансында іске қосылады. Контейнерге қолжеткізу REST API арқылы қамтамасыз етіледі.
 
-{/note}
+</info>
 
 Токеннің қажетті рөлі: `Пользователь` немесе `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-create_deployment-arguments]}
+### Әдіс аргументтері {params[number=1.11.1;position=prefix;anchor=mllib-lib-reference-create_deployment-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қашықтағы ML-модель өрістетілетін MLflow Deploy инстансының атауы.
 
-(міндетті)
-|`str`
-|Қашықтағы ML-модель өрістетілетін MLflow Deploy инстансының атауы.
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қашықтағы ML-модель өрістетуінің атауы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_uri`
 
-|`deployment_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow инстансының артефакттар қоймасындағы ML-модельдің URI-і</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-(міндетті)
-|`str`
-|Қашықтағы ML-модель өрістетуінің атауы
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-|`model_uri`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_username`
 
-(міндетті)
-|`str`
-|MLflow инстансының артефакттар қоймасындағы ML-модельдің URI-і
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қашықтағы ML-модель әдістеріне, яғни [predict_model](#mllib-lib-reference-predict_model) және [ping_model](#mllib-lib-reference-ping_model) әдістеріне қол жеткізуге арналған пайдаланушы логині</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_password`
 
-|`username`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы құпиясөзі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`port_out`
 
-(міндетті)
-|`str`
-|MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`int`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қашықтағы ML-модель қолжетімді болатын MLflow Deploy инстансының порты.
 
-|`password`
+Егер `None` мәні көрсетілсе, 62000–65000 диапазонындағы бірінші бос порт таңдалады</p></td>
+</tr>
+</tbody>
+</table>
 
-(міндетті)
-|`str`
-|MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі
-
-|`model_username`
-
-(міндетті)
-|`str`
-|Қашықтағы ML-модель әдістеріне, яғни [predict_model](#mllib-lib-reference-predict_model) және [ping_model](#mllib-lib-reference-ping_model) әдістеріне қол жеткізуге арналған пайдаланушы логині
-
-|`model_password`
-
-(міндетті)
-|`str`
-|Қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы құпиясөзі
-
-|`port_out`
-
-(міндетті)
-|`int`
-|Қашықтағы ML-модель қолжетімді болатын MLflow Deploy инстансының порты.
-
-Егер `None` мәні көрсетілсе, 62000–65000 диапазонындағы бірінші бос порт таңдалады
-|===
-
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-create_deployment-payloads]}
+### Қайтарылатын мән {params[number=1.11.2;position=prefix;anchor=mllib-lib-reference-create_deployment-payloads]}
 
 Жасалған ML-модель өрістетуі туралы ақпараты бар `DeployOut` класының объектісі: оның атауы, мәртебесі және басқа параметрлері.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-create_deployment-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.11.3;position=prefix;anchor=mllib-lib-reference-create_deployment-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 create_deployment(deploy_server_name: str,
@@ -1394,18 +1571,21 @@ create_deployment(deploy_server_name: str,
                   **kwargs
                  ) -> mlplatform_client.serializers.deployment.DeployOut
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Пользователь` рөлін беріп, егер бұл әлі жасалмаса.
@@ -1458,51 +1638,65 @@ production-ортада жұмыс істегенде токендерді аш�
    ```
 
    Өрістетуді жасауға дайындық туралы — [MLflow Client көмегімен инстансты басқару](../../deploymlflow/how-to-guides/manage-mlflow-client) бөлімінде.
+</details>
 
-{/cut}
-
-## {heading(list_deployments)[id=mllib-lib-reference-list_deployments]}
+## list_deployments {params[number=1.12;position=prefix;anchor=mllib-lib-reference-list_deployments]}
 
 MLflow Deploy инстансында қолжетімді барлық ML-модель өрістетулерінің тізімін алу.
 
 Токеннің қажетті рөлі: `Пользователь` немесе `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-list_deployments-arguments]}
+### Әдіс аргументтері {params[number=1.12.1;position=prefix;anchor=mllib-lib-reference-list_deployments-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансының атауы.
 
-(міндетті)
-|`str`
-|MLflow Deploy инстансының атауы.
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-|`username`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі</p></td>
+</tr>
+</tbody>
+</table>
 
-(міндетті)
-|`str`
-|MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині
-
-|`password`
-
-(міндетті)
-|`str`
-|MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі
-|===
-
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-list_deployments-payloads]}
+### Қайтарылатын мән {params[number=1.12.2;position=prefix;anchor=mllib-lib-reference-list_deployments-payloads]}
 
 Көрсетілген инстанста қолжетімді ML-модель өрістетулері туралы ақпараты бар `DeployOut` класы объектілерінің тізімі: олардың атаулары, мәртебелері және басқа параметрлері.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-list_deployments-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.12.3;position=prefix;anchor=mllib-lib-reference-list_deployments-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 list_deployments(deploy_server_name: str,
@@ -1511,18 +1705,21 @@ list_deployments(deploy_server_name: str,
                  **kwargs
                 ) -> List[mlplatform_client.serializers.deployment.DeployOut]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Пользователь` рөлін беріп, егер бұл әлі жасалмаса.
@@ -1568,59 +1765,74 @@ production-ортада жұмыс істегенде токендерді аш�
    model_ref: 
    predict_ref: ]
    ```
+</details>
 
-{/cut}
-
-## {heading(get_deployment)[id=mllib-lib-reference-get_deployment]}
+## get_deployment {params[number=1.13;position=prefix;anchor=mllib-lib-reference-get_deployment]}
 
 ML-модель өрістетуі туралы ақпаратты оның атауы бойынша алу.
 
 Токеннің қажетті рөлі: `Пользователь` немесе `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-get_deployment-arguments]}
+### Әдіс аргументтері {params[number=1.13.1;position=prefix;anchor=mllib-lib-reference-get_deployment-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансының атауы.
 
-(міндетті)
-|`str`
-|MLflow Deploy инстансының атауы.
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қашықтағы ML-модель өрістетуінің атауы.
 
-|`deployment_name`
+Барлық өрістетулердің тізімін және олардың атауларын [list_deployments](#mllib-lib-reference-list_deployments) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-(міндетті)
-|`str`
-|Қашықтағы ML-модель өрістетуінің атауы.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-Барлық өрістетулердің тізімін және олардың атауларын [list_deployments](#mllib-lib-reference-list_deployments) әдісі арқылы алуға болады
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі</p></td>
+</tr>
+</tbody>
+</table>
 
-|`username`
-
-(міндетті)
-|`str`
-|MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині
-
-|`password`
-
-(міндетті)
-|`str`
-|MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі
-|===
-
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-get_deployment-payloads]}
+### Қайтарылатын мән {params[number=1.13.2;position=prefix;anchor=mllib-lib-reference-get_deployment-payloads]}
 
 Көрсетілген ML-модель өрістетуі туралы ақпараты бар `DeployOut` класының объектісі: оның атауы, мәртебесі және басқа параметрлері.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-get_deployment-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.13.3;position=prefix;anchor=mllib-lib-reference-get_deployment-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 get_deployment(deploy_server_name: str,
@@ -1630,18 +1842,21 @@ get_deployment(deploy_server_name: str,
                **kwargs
               ) -> mlplatform_client.serializers.deployment.DeployOut
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Пользователь` рөлін беріп, егер бұл әлі жасалмаса.
@@ -1688,59 +1903,74 @@ production-ортада жұмыс істегенде токендерді аш�
    model_ref: https://jh-test-mlp-XXXX.ml.msk.vkcs.cloud/deploy/f27bd56d-XXXX/test_deployment_1
    predict_ref: https://jh-test-mlp-XXXX.ml.msk.vkcs.cloud/deploy/f27bd56d-XXXX/test_deployment_1/invocations
    ```
+</details>
 
-{/cut}
-
-## {heading(delete_deployment)[id=mllib-lib-reference-delete_deployment]}
+## delete_deployment {params[number=1.14;position=prefix;anchor=mllib-lib-reference-delete_deployment]}
 
 ML-модель өрістетуін жою.
 
 Токеннің қажетті рөлі: `Пользователь` немесе `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-delete_deployment-arguments]}
+### Әдіс аргументтері {params[number=1.14.1;position=prefix;anchor=mllib-lib-reference-delete_deployment-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансының атауы.
 
-(міндетті)
-|`str`
-|MLflow Deploy инстансының атауы.
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-модель өрістетуінің атауы.
 
-|`deployment_name`
+Барлық өрістетулердің тізімін және олардың атауларын [list_deployments](#mllib-lib-reference-list_deployments) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`
 
-(міндетті)
-|`str`
-|ML-модель өрістетуінің атауы.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`
 
-Барлық өрістетулердің тізімін және олардың атауларын [list_deployments](#mllib-lib-reference-list_deployments) әдісі арқылы алуға болады
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі</p></td>
+</tr>
+</tbody>
+</table>
 
-|`username`
-
-(міндетті)
-|`str`
-|MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің логині
-
-|`password`
-
-(міндетті)
-|`str`
-|MLflow Deploy инстансы байланыстырылған JupyterHub инстансы немесе [MLflow Standalone](../../concepts/mlflow-modes#mlplatform-standalone) әкімшісінің құпиясөзі
-|===
-
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-delete_deployment-payloads]}
+### Қайтарылатын мән {params[number=1.14.2;position=prefix;anchor=mllib-lib-reference-delete_deployment-payloads]}
 
 Қайтарылатын мән жоқ.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-delete_deployment-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.14.3;position=prefix;anchor=mllib-lib-reference-delete_deployment-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 delete_deployment(deploy_server_name: str,
@@ -1750,18 +1980,21 @@ delete_deployment(deploy_server_name: str,
                   **kwargs
                  ) -> None
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Пользователь` рөлін беріп, егер бұл әлі жасалмаса.
@@ -1809,59 +2042,74 @@ production-ортада жұмыс істегенде токендерді аш�
    - жойғаннан кейінгі өрістетулер тізімі.
 
    Сәтті орындалса, екінші тізімде жойылған өрістету болмайды.
+</details>
 
-{/cut}
-
-## {heading(ping_model)[id=mllib-lib-reference-ping_model]}
+## ping_model {params[number=1.15;position=prefix;anchor=mllib-lib-reference-ping_model]}
 
 Қашықтағы ML-модельдің жұмысқа дайындығын тексеру.
 
 Токеннің қажетті рөлі: `Пользователь` немесе `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-ping_model-arguments]}
+### Әдіс аргументтері {params[number=1.15.1;position=prefix;anchor=mllib-lib-reference-ping_model-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-|`deploy_server_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-модель өрістетілген MLflow Deploy инстансының атауы.
 
-(міндетті)
-|`str`
-|ML-модель өрістетілген MLflow Deploy инстансының атауы.
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қашықтағы ML-модель өрістетуінің атауы.
 
-|`deployment_name`
+Барлық өрістетулердің тізімін және олардың атауларын [list_deployments](#mllib-lib-reference-list_deployments) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_username`
 
-(міндетті)
-|`str`
-|Қашықтағы ML-модель өрістетуінің атауы.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[create_deployment](#mllib-lib-reference-create_deployment) әдісін шақырғанда көрсетілген қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы логині</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_password`
 
-Барлық өрістетулердің тізімін және олардың атауларын [list_deployments](#mllib-lib-reference-list_deployments) әдісі арқылы алуға болады
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[create_deployment](#mllib-lib-reference-create_deployment) әдісін шақырғанда көрсетілген қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы құпиясөзі</p></td>
+</tr>
+</tbody>
+</table>
 
-|`model_username`
-
-(міндетті)
-|`str`
-|[create_deployment](#mllib-lib-reference-create_deployment) әдісін шақырғанда көрсетілген қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы логині
-
-|`model_password`
-
-(міндетті)
-|`str`
-|[create_deployment](#mllib-lib-reference-create_deployment) әдісін шақырғанда көрсетілген қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы құпиясөзі
-|===
-
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-ping_model-payloads]}
+### Қайтарылатын мән {params[number=1.15.2;position=prefix;anchor=mllib-lib-reference-ping_model-payloads]}
 
 Егер модель жұмысқа дайын болса, жаңа жолдың `\n` символы.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-ping_model-signatures]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.15.3;position=prefix;anchor=mllib-lib-reference-ping_model-signatures]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 ping_model(deploy_server_name: str,
@@ -1871,18 +2119,21 @@ ping_model(deploy_server_name: str,
            **kwargs
           ) -> str
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Пользователь` рөлін беріп, егер бұл әлі жасалмаса.
@@ -1916,65 +2167,81 @@ production-ортада жұмыс істегенде токендерді аш�
    Сәтті орындалса, бос жол шығарылады.
 
    ML-модельді пайдалануға дайындық туралы — [MLflow Client көмегімен инстансты басқару](../../deploymlflow/how-to-guides/manage-mlflow-client) бөлімінде.
+</details>
 
-{/cut}
-
-## {heading(predict_model)[id=mllib-lib-reference-predict_model]}
+## predict_model {params[number=1.16;position=prefix;anchor=mllib-lib-reference-predict_model]}
 
 Берілген кіріс деректері үшін ML-модельдің болжамын алу.
 
 Токеннің қажетті рөлі: `Пользователь` немесе `Администратор`. [Токен рөлдері туралы толығырақ](../lib-authz).
 
-### {heading(Әдіс аргументтері)[id=mllib-lib-reference-predict_model-arguments]}
+### Әдіс аргументтері {params[number=1.16.1;position=prefix;anchor=mllib-lib-reference-predict_model-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`
 
-|`data`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Dict`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-модельге арналған кіріс деректері</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deploy_server_name`
 
-(міндетті)
-|`Dict`
-|ML-модельге арналған кіріс деректері
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ML-модель өрістетілген MLflow Deploy инстансының атауы.
 
-|`deploy_server_name`
+Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`deployment_name`
 
-(міндетті)
-|`str`
-|ML-модель өрістетілген MLflow Deploy инстансының атауы.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қашықтағы ML-модель өрістетуінің атауы.
 
-Cloud ML Platform-тың барлық инстанстарының тізімін және олардың атауларын [get_all_instances_info](#mllib-lib-reference-get_all_instances_info) әдісі арқылы алуға болады
+Барлық өрістетулердің тізімін және олардың атауларын [list_deployments](#mllib-lib-reference-list_deployments) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_username`
 
-|`deployment_name`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[create_deployment](#mllib-lib-reference-create_deployment) әдісін шақырғанда көрсетілген қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы логині</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`model_password`
 
-(міндетті)
-|`str`
-|Қашықтағы ML-модель өрістетуінің атауы.
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[create_deployment](#mllib-lib-reference-create_deployment) әдісін шақырғанда көрсетілген қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы құпиясөзі</p></td>
+</tr>
+</tbody>
+</table>
 
-Барлық өрістетулердің тізімін және олардың атауларын [list_deployments](#mllib-lib-reference-list_deployments) әдісі арқылы алуға болады
-
-|`model_username`
-
-(міндетті)
-|`str`
-|[create_deployment](#mllib-lib-reference-create_deployment) әдісін шақырғанда көрсетілген қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы логині
-
-|`model_password`
-
-(міндетті)
-|`str`
-|[create_deployment](#mllib-lib-reference-create_deployment) әдісін шақырғанда көрсетілген қашықтағы ML-модель әдістеріне қол жеткізуге арналған пайдаланушы құпиясөзі
-|===
-
-### {heading(Қайтарылатын мән)[id=mllib-lib-reference-predict_model-payloads]}
+### Қайтарылатын мән {params[number=1.16.2;position=prefix;anchor=mllib-lib-reference-predict_model-payloads]}
 
 Берілген кіріс деректері үшін `Dict[str, Any]` форматындағы ML-модель болжамы.
 
-### {heading(Әдіс сигнатурасы және пайдалану мысалы)[id=mllib-lib-reference-predict_model-signature]}
+### Әдіс сигнатурасы және пайдалану мысалы {params[number=1.16.3;position=prefix;anchor=mllib-lib-reference-predict_model-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 predict_model(data: Dict,
@@ -1985,18 +2252,21 @@ predict_model(data: Dict,
               **kwargs
              ) -> Dict[str, Any]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін рұқсат токенінің мәні Python скриптінің мысалында көрсетілген.
 
 production-ортада жұмыс істегенде токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../lib-authz).
 
-{/note}
+</err>
 
 1. [Кітапхананы орнатыңыз](../lib-install), егер бұл әлі жасалмаса.
 1. [Рұқсат токенін жасаңыз](../lib-authz), оған `Пользователь` рөлін беріп, егер бұл әлі жасалмаса.
@@ -2040,5 +2310,4 @@ production-ортада жұмыс істегенде токендерді аш�
    ```
 
    ML-модельді пайдалануға дайындық туралы — [MLflow Client көмегімен инстансты басқару](../../deploymlflow/how-to-guides/manage-mlflow-client) бөлімінде.
-
-{/cut}
+</details>

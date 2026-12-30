@@ -12,11 +12,15 @@ We recommend using the following best practices to ensure effective and stable o
      
      To combine the inserts, use the following formats: CSV, TSV, Parquet.
 
-     {note:warn}
+     <warn>
+
+     
 
      Using frequent small inserts can lead to unstable operation of the ClickHouse instance.
 
-     {/note}
+     
+
+     </warn>
      
 - Minimize or optimize JOIN operations.
 

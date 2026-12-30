@@ -1,14 +1,8 @@
 {
-  "title": "Практикалық нұсқаулықтар",
-  "shortDescription": "JupyterHub сервисін пайдалану мысалдары",
-  "metaDescription": "JupyterHub сервисін пайдалану мысалдары.",
-  "sectionTitle": "Практикалық нұсқаулықтар",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "d1802844-ab86-49f9-86fd-a90cb89d201a"
+    "title": "Практикалық нұсқаулықтар",
+    "shortDescription": "JupyterHub сервисін пайдалану мысалдары",
+    "metaDescription": "JupyterHub сервисін пайдалану мысалдары.",
+    "sectionTitle": "Практикалық нұсқаулықтар",
+    "icon": "",
+    "weight": 5
 }

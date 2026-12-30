@@ -1,10 +1,15 @@
 You can manage floating IP addresses: view, add and remove them from a project, as well as bind and unbind these IP addresses.
 
-## {heading(Viewing a list of floating IP addresses)[id=vnet-floating-ip-view]}
+## Viewing a list of floating IP addresses {params[anchor=vnet-floating-ip-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the necessary IP address is located.
@@ -12,9 +17,10 @@ You can manage floating IP addresses: view, add and remove them from a project, 
 
    A list of floating IP addresses will be displayed (**External IP** column).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -24,21 +30,27 @@ You can manage floating IP addresses: view, add and remove them from a project, 
    openstack floating ip list
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Adding floating IP address to the project {params[anchor=vnet-floating-ip-add]}
 
-## {heading(Adding floating IP address to the project)[id=vnet-floating-ip-add]}
+<warn>
 
-{note:warn}
+
 
 A floating IP address is randomly assigned from a shared pool.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the necessary IP address is located.
@@ -47,9 +59,10 @@ A floating IP address is randomly assigned from a shared pool.
 1. (Optional) Add a description.
 1. Click the **Add IP** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -59,15 +72,19 @@ A floating IP address is randomly assigned from a shared pool.
    openstack floating ip create ext-net
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing floating IP address description {params[anchor=vnet-floating-ip-edit]}
 
-## {heading(Editing floating IP address description)[id=vnet-floating-ip-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the necessary IP address is located.
@@ -76,9 +93,10 @@ A floating IP address is randomly assigned from a shared pool.
 1. Set the description.
 1. Click the **Save** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -90,66 +108,91 @@ A floating IP address is randomly assigned from a shared pool.
    openstack floating ip set <floating IP ID> --description "<new description>"
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Setting billing labels {params[anchor=vnet-floating-ip-labels]}
 
-{ifdef(public)}
-## {heading(Setting billing labels)[id=vnet-floating-ip-labels]}
 
-{include(/en/_includes/_billing-labels.md)[tags=description]}
+[Billing labels](/en/intro/billing/concepts/balance#billing-details-labels) are key/value pairs that help you analyze expenses by VK Cloud resources and split them into logical groups. The key provides the category by which you group expenses (for example, a project or environment), and the value provides for the indicator within this category. Labels are displayed in the [granular report](/en/intro/billing/concepts/balance#consumption-report) on resource consumption.
 
-{tabs}
-{tab(Management console)}
+You can only set labels for existing resources. A resource can have more than one label.
 
-1. [Go to](https://msk.cloud.vk.com/app/) your {var(cloud)} management console.
+
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
 1. Select the project where the required IP address is located.
 1. Go to **Virtual networks** → **IP addresses**.
 1. Go to the **Floating IP** tab.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required floating IP address and select **Add billing labels**.
 1. Assign a billing label to the floating IP address in one of the following ways:
 
-   {include(/en/_includes/_billing-labels.md)[tags=steps]}
+   
+   
+   - Add a new label: specify the label key and value and click the ![ ](/en/assets/plus-icon.svg "inline") icon.
+   - Use an existing label: enable the **Show created labels** option and select the labels you need.
+   
+   
 
 1. Click the **Add** button.
 
    The added label will be displayed in the **Billing labels** column in the floating IP address row.
 
-{/tab}
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
-## {heading(Bindind a floating IP address)[id=vnet-floating-ip-associate]}
+## Bindind a floating IP address {params[anchor=vnet-floating-ip-associate]}
 
-{note:warn}
-You can bind a floating IP address only to a port that is located in a subnet connected to a router with access to the same {linkto(../../../concepts/net-types#external_net)[text=external network]} to which the floating IP address belongs.
+<warn>
+
+
+You can bind a floating IP address only to a port that is located in a subnet connected to a router with access to the same [external network](../../../concepts/net-types#external_net) to which the floating IP address belongs.
 
 If the router has no access to an external network, you cannot bind the floating IP address.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the necessary IP address is located.
 1. Go to **Virtual networks** → **Floating IP**.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the floating IP address, for which the **Internal IP** column shows `Unbinded', and select **Bind IP**.
 
-   {note:info}
+   <info>
+
+   
 
    Unbound IP addresses also contain a link to the binding in the adjacent column.
 
    To bind a floating IP to another internal IP, first [unbind](#vnet-floating-ip-disassociate) it from the current one.
 
-   {/note}
+   
+
+   </info>
 
 1. From the drop-down list, select the OpenStack port with the internal IP address to which you are binding.
 1. Click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -161,19 +204,26 @@ If the router has no access to an external network, you cannot bind the floating
    openstack floating ip set <floating IP address ID> --port <port ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Unbinding floating IP address {params[anchor=vnet-floating-ip-disassociate]}
 
-## {heading(Unbinding floating IP address)[id=vnet-floating-ip-disassociate]}
+<warn>
 
-{note:warn}
-Existing floating IP addresses are billed even if they are not assigned to any port. If the unbound floating IP address is no longer needed, {linkto(#vnet-floating-ip-delete)[text=delete]} it.
-{/note}
 
-{tabs}
+Existing floating IP addresses are billed even if they are not assigned to any port. If the unbound floating IP address is no longer needed, [delete](#vnet-floating-ip-delete) it.
 
-{tab(Management console)}
+</warn>
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the necessary IP address is located.
@@ -181,9 +231,10 @@ Existing floating IP addresses are billed even if they are not assigned to any p
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the floating IP address that is bound to the internal IP and select **Unbind IP**.
 1. Click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -195,15 +246,19 @@ Existing floating IP addresses are billed even if they are not assigned to any p
    openstack floating ip unset <floating IP address ID> --port
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Removing floating IP address from the project {params[anchor=vnet-floating-ip-delete]}
 
-## {heading(Removing floating IP address from the project)[id=vnet-floating-ip-delete]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the necessary IP address is located.
@@ -211,9 +266,10 @@ Existing floating IP addresses are billed even if they are not assigned to any p
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required floating IP address and select **Remove IP from the project**. To remove multiple IPs at once, select them using the checkboxes and click **Remove IP from project**.
 1. Click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -225,6 +281,5 @@ Existing floating IP addresses are billed even if they are not assigned to any p
    openstack floating ip delete <floating IP address ID>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,22 +1,8 @@
 {
-  "title": "Практикалық нұсқаулықтар",
-  "shortDescription": "{var(cloud)} платформасында Terraform пайдалану мысалдары",
-  "metaDescription": "VK Cloud платформасында Terraform пайдалану.",
-  "sectionTitle": "Практикалық нұсқаулықтар",
-  "icon": "",
-  "weight": 2,
-  "uuid": "b94c90cb-ae39-4460-83d2-7881b05fac17",
-  "additionalUuids": [
-    "7eed1411-ffad-4888-90e6-1675ce7fd134"
-  ],
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Практикалық нұсқаулықтар",
+    "shortDescription": "VK Cloud платформасында Terraform пайдалану мысалдары",
+    "metaDescription": "VK Cloud платформасында Terraform пайдалану.",
+    "sectionTitle": "Практикалық нұсқаулықтар",
+    "icon": "",
+    "weight": 2
 }

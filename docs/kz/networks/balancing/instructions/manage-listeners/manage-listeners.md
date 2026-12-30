@@ -1,19 +1,30 @@
-# {heading(Тыңдаушыларды басқару)[id=balancing-manage-listeners]}
+# Тыңдаушыларды басқару {params[number=1;position=prefix;anchor=balancing-manage-listeners]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Балансировщиктің {linkto(../../concepts/about#balancing-load-balancer-objects)[text=тыңдаушыларын]} басқаруға болады: қарау, қосу, өңдеу, өшіру және жою.
 
-## {heading(Тыңдаушы туралы ақпаратты қарау)[id=balancing-manage-listeners-list]}
+<info>
 
-{tabs}
 
-{tab(OpenStack CLI)}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Балансировщиктің [тыңдаушыларын](../../concepts/about#balancing-load-balancer-objects) басқаруға болады: қарау, қосу, өңдеу, өшіру және жою.
+
+## Тыңдаушы туралы ақпаратты қарау {params[number=1.1;position=prefix;anchor=balancing-manage-listeners-list]}
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Тыңдаушылар тізімін шығарыңыз:
 
@@ -33,25 +44,29 @@
 
    - `protocol` және `protocol_port` — тыңдаушы қосылымдарды қабылдайтын протокол мен порт.
    - `default_pool_id` — әдепкі пулдың идентификаторы.
-   - `operating_status` — тыңдаушының {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=жұмыс күйінің статусы]}.
+   - `operating_status` — тыңдаушының [жұмыс күйінің статусы](../../concepts/lb-statuses#balancing-lb-statuses-operating).
    - `timeout_client_data` — клиенттің әрекетсіздік тайм-ауты, миллисекундпен.
    - `timeout_member_connect` — балансировщиктің бэкендпен қосылым орнату тайм-ауты, миллисекундпен.
    - `timeout_member_data` — бэкендтің әрекетсіздік тайм-ауты, миллисекундпен.
    - `timeout_tcp_inspect` — мазмұнды тексеру үшін қосымша TCP-пакеттерді күту уақыты, миллисекундпен.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Тыңдаушы жасау)[id=balancing-manage-listeners-add]}
+## Тыңдаушы жасау {params[number=1.2;position=prefix;anchor=balancing-manage-listeners-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Тыңдаушы жасалатын балансировщиктің идентификаторын анықтаңыз:
 
@@ -67,8 +82,14 @@
 
 1. Тыңдаушы жасаңыз:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer listener create \
@@ -85,8 +106,12 @@
        <БАЛАНСИРОВЩИК_ID>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer listener create `
@@ -103,19 +128,25 @@
        <БАЛАНСИРОВЩИК_ID>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {note:info}
+   <info>
+
+   
    `HTTP` және `TERMINATED_HTTPS` протоколдары үшін бэкендке `X-Forwarded-For` тақырыбын жіберуді қосуға болады. Ол үшін `--insert-headers X-Forwarded-For=true` аргументін қосыңыз.
-   {/note}
+   
+
+   </info>
 
    Мұндағы:
 
    - `<ТЫҢДАУШЫ_АТАУЫ>` — тыңдаушының атауы.
-   - `<ПРОТОКОЛ>` — балансировка протоколы. Мүмкін мәндер: `TCP`, `HTTP`, `HTTPS`, `TERMINATED_HTTPS`, `UDP`, `PROMETHEUS`. `PROMETHEUS` протоколы бар тыңдаушы {linkto(../../how-to-guides/lb-prometheus#balancing-lb-prometheus-listener)[text=балансировщикті мониторингілеу]} үшін пайдаланылады, оған пул тағайындалмайды.
+   - `<ПРОТОКОЛ>` — балансировка протоколы. Мүмкін мәндер: `TCP`, `HTTP`, `HTTPS`, `TERMINATED_HTTPS`, `UDP`, `PROMETHEUS`. `PROMETHEUS` протоколы бар тыңдаушы [балансировщикті мониторингілеу](../../how-to-guides/lb-prometheus#balancing-lb-prometheus-listener) үшін пайдаланылады, оған пул тағайындалмайды.
    - `<ПОРТ_НӨМІРІ>` — тыңдаушы қосылымдарды қабылдайтын порт.
-   - `<ПУЛ_ID>` — әдепкі пулдың идентификаторы. Аргументті көрсетпеуге және {linkto(#balancing-manage-listeners-edit)[text=пулды кейін тағайындауға]} болады.
+   - `<ПУЛ_ID>` — әдепкі пулдың идентификаторы. Аргументті көрсетпеуге және [пулды кейін тағайындауға](#balancing-manage-listeners-edit) болады.
    - `<СЕРТИФИКАТ>` — балансировщик SSL-қосылымды терминирлеу үшін пайдаланатын сертификатқа сілтеме. Аргумент тек `TERMINATED_HTTPS` протоколы үшін көрсетіледі, басқа протоколдар үшін оны командадан алып тастаңыз.
    - `<CIDR>` — қосылымдарға рұқсат етілген ішкі желілердің мекенжайлары. Бірнеше мән көрсету үшін `--allowed-cidr` аргументін қайталаңыз. Аргумент көрсетілмесе, қосылымдарға кез келген мекенжайдан рұқсат етіледі.
    - `<ТАЙМ-АУТ_1>` — сервердің әрекетсіздік тайм-ауты. Әдепкі бойынша — `50000`.
@@ -126,19 +157,23 @@
 
    Тайм-аут мәндері миллисекундпен беріледі.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Тыңдаушыны өңдеу)[id=balancing-manage-listeners-edit]}
+## Тыңдаушыны өңдеу {params[number=1.3;position=prefix;anchor=balancing-manage-listeners-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Тыңдаушының идентификаторын анықтаңыз:
 
@@ -148,8 +183,14 @@
 
 1. Тыңдаушы параметрлерін өзгертіңіз. Тек өзгерту қажет аргументтерді көрсетіңіз:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer listener set \
@@ -164,8 +205,12 @@
        <ТЫҢДАУШЫ_ID>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer listener set `
@@ -180,8 +225,10 @@
        <ТЫҢДАУШЫ_ID>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Мұндағы:
 
@@ -209,23 +256,30 @@
    openstack loadbalancer listener unset --allowed-cidrs <ТЫҢДАУШЫ_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Тыңдаушыны өшіру және қосу)[id=balancing-manage-listeners-state]}
+## Тыңдаушыны өшіру және қосу {params[number=1.4;position=prefix;anchor=balancing-manage-listeners-state]}
 
-{note:warn}
+<warn>
+
+
 Тыңдаушы өшірілгеннен кейін балансировщик оның портында қосылымдарды қабылдауды тоқтатады. Бұл сіздің сервисіңіздің қолжетімсіз болуына әкелмейтініне көз жеткізіңіз.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Тыңдаушының идентификаторын анықтаңыз:
 
@@ -247,23 +301,30 @@
    openstack loadbalancer listener set --enable <ТЫҢДАУШЫ_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Тыңдаушыны жою)[id=balancing-manage-listeners-delete]}
+## Тыңдаушыны жою {params[number=1.5;position=prefix;anchor=balancing-manage-listeners-delete]}
 
-{note:warn}
+<warn>
+
+
 Тыңдаушы жойылғаннан кейін балансировщик оның портында қосылымдарды қабылдауды тоқтатады. Тыңдаушы әдепкі бойынша пайдаланған пул жойылмайды.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Тыңдаушының идентификаторын анықтаңыз:
 
@@ -277,5 +338,5 @@
    openstack loadbalancer listener delete <ТЫҢДАУШЫ_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

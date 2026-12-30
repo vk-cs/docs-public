@@ -1,14 +1,8 @@
 {
-  "title": "Бейне-нұсқаулықтар",
-  "shortDescription": "ДҚ инстанстарын құру бойынша бейне форматындағы нұсқаулықтар",
-  "metaDescription": "Cloud Databases VK Cloud: PostgreSQL, MySQL, MongoDB, Redis, ClickHouse және OpenSearch дерекқор инстанстарын жайылту бойынша қадамдық бейне-нұсқаулықтар",
-  "sectionTitle": "Бейне-нұсқаулықтар",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "683120d7-5818-4c43-95d9-7fff4e5e49f1"
+    "title": "Бейне-нұсқаулықтар",
+    "shortDescription": "ДҚ инстанстарын құру бойынша бейне форматындағы нұсқаулықтар",
+    "metaDescription": "Cloud Databases VK Cloud: PostgreSQL, MySQL, MongoDB, Redis, ClickHouse және OpenSearch дерекқор инстанстарын жайылту бойынша қадамдық бейне-нұсқаулықтар",
+    "sectionTitle": "Бейне-нұсқаулықтар",
+    "icon": "",
+    "weight": 3
 }

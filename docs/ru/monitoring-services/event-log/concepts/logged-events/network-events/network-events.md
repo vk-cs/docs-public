@@ -1,491 +1,662 @@
-# {heading(События компонентов Neutron и Sprut)[id=event-log-network]}
-
-События, которые {linkto(../../../../../networks/vnet#vnet)[text=сервис виртуальных сетей]} передает в Cloud Audit:
-
-[cols="2,3", options="header"]
-|===
-|Событие
-|Описание
-
-|`create-subnet`
-|Создана подсеть
-
-|`update-subnet`
-|Обновлена подсеть
-
-|`delete-subnet`
-|Удалена подсеть
-
-|`create-firewall-group`
-|Создана группа файервола
-
-|`update-firewall-group`
-|Обновлена группа файервола
-
-|`delete-firewall-group`
-|Удалена группа файервола
-
-|`create-firewall-policy`
-|Создана политика файервола
-
-|`update-firewall-policy`
-|Обновлена политика файервола
-
-|`delete-firewall-policy`
-|Удалена политика файервола
-
-|`create-firewall-rule`
-|Создано правило файервола
-
-|`update-firewall-rule`
-|Обновлено правило файервола
-
-|`delete-firewall-rule`
-|Удалено правило файервола
-
-|`insert-rule-into-firewall-policy`
-|В политику файервола добавлено правило
-
-|`remove-rule-from-firewall-policy`
-|Из политики файервола удалено правило
-
-|`create-security-group`
-|Создана группа безопасности
-
-|`update-security-group`
-|Обновлена группа безопасности
-
-|`delete-security-group`
-|Удалена группа безопасности
-
-|`create-security-group-rule`
-|Создано правило группы безопасности
-
-|`delete-security-group-rule`
-|Удалено правило группы безопасности
-
-|`create-firewall`
-|Создан файервол
-
-|`update-firewall`
-|Обновлен файервол
-
-|`delete-firewall`
-|Удален файервол
-
-|`create-vlan-transparent-network`
-|Создана прозрачная VLAN-сеть
-
-|`create-load-balancer-pool`
-|Создан пул балансировщика нагрузки
-
-|`create-load-balancer-vip`
-|Создан виртуальный IP-адрес балансировщика нагрузки
-
-|`update-vip`
-|Обновлен виртуальный IP-адрес балансировщика нагрузки
-
-|`delete-vip`
-|Удален виртуальный IP-адрес балансировщика нагрузки
-
-|`create-load-balancer-member`
-|Создан объект балансировщика нагрузки
-
-|`update-member`
-|Обновлен объект балансировщика нагрузки
-
-|`delete-member`
-|Удален объект балансировщика нагрузки
-
-|`create-load-balancer-health-monitor`
-|Создан объект мониторинга балансировщика нагрузки
-
-|`associate-health-monitor-with-pool`
-|Объект мониторинга подключен к пулу
-
-|`disassociate-health-monitor-from-pool`
-|Объект мониторинга отключен от пула
-
-|`update-quota-for-project`
-|Обновлены квоты для проекта
-
-|`reset-quota-for-project`
-|Перезагружены квоты для проекта
-
-|`create-load-balancer`
-|Создан балансировщик нагрузки
-
-|`update-load-balancer`
-|Обновлен балансировщик нагрузки
-
-|`remove-load-balancer`
-|Удален балансировщик нагрузки
-
-|`create-listener`
-|Создан прослушиватель
-
-|`update-listener`
-|Обновлен прослушиватель
-
-|`remove-listener`
-|Удален прослушиватель
-
-|`create-pool`
-|Создан пул
-
-|`update-pool`
-|Обновлен пул
-
-|`remove-pool`
-|Удален пул
-
-|`add-member-to-pool`
-|В пул добавлен объект
-
-|`update-pool-member`
-|Обновлен объект пула
-
-|`remove-member-from-pool`
-|Из пула удален объект
-
-|`create-health-monitor`
-|Создан объект мониторинга
-
-|`update-health-monitor`
-|Обновлен объект мониторинга
-
-|`remove-health-monitor`
-|Удален объект мониторинга
-
-|`create-trunk`
-|Создана магистраль
-
-|`add-subports-to-trunk`
-|В магистраль добавлен субпорт
-
-|`delete-subports-from-trunk`
-|Из магистрали удален субпорт
-
-|`update-trunk`
-|Обновлена магистраль
-
-|`delete-trunk`
-|Удалена магистраль
-
-|`update-bandwidth-limit-rule`
-|Обновлено правило ограничения пропускной способности
-
-|`delete-bandwidth-limit-rule`
-|Удалено правило ограничения пропускной способности
-
-|`create-qos-policy`
-|Создана политика QoS
-
-|`update-qos-policy`
-|Обновлена политика QoS
-
-|`delete-qos-policy`
-|Удалена политика QoS
-
-|`create-dscp-marking-rule`
-|Создано DSCP-правило
-
-|`update-dscp-marking-rule`
-|Обновлено DSCP-правило
-
-|`delete-dscp-marking-rule`
-|Удалено DSCP-правило
-
-|`create-bandwidth-limit-rule`
-|Создано ограничение пропускной способности
-
-|`create-floating-ip`
-|Создан {linkto(../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адрес]}
-
-|`update-floating-ip`
-|Обновлен Floating IP-адрес
-
-|`delete-floating-ip`
-|Удален Floating IP-адрес
-
-|`create-flavor`
-|Создан шаблон конфигурации ВМ
-
-|`update-flavor`
-|Обновлен шаблон конфигурации ВМ
-
-|`delete-flavor`
-|Удален шаблон конфигурации ВМ
-
-|`associate-flavor-with-service-profile`
-|Шаблон конфигурации ВМ подключен к сервисной учетной записи
-
-|`disassociate-flavor`
-|Шаблон конфигурации ВМ отключен от сервисной учетной записи
-
-|`create-service-profile`
-|Создана сервисная учетная запись
-
-|`update-service-profile`
-|Обновлена сервисная учетная запись
-
-|`delete-service-profile`
-|Удалена сервисная учетная запись
-
-|`create-ike-policy`
-|Создана политика IKE
-
-|`update-ike-policy`
-|Обновлена политика IKE
-
-|`remove-ike-policy`
-|Удалена политика IKE
-
-|`create-ipsec-policy`
-|Создана политика IPsec
-
-|`update-ipsec-policy`
-|Обновлена политика IPsec
-
-|`remove-ipsec-policy`
-|Удалена политика IPsec
-
-|`create-ipsec-connection`
-|Создано IPsec-соединение
-
-|`update-ipsec-connection`
-|Обновлено IPsec-соединение
-
-|`remove-ipsec-connection`
-|Удалено IPsec-соединение
-
-|`create-vpn-endpoint-group`
-|Создана группа эндпоинтов VPN
-
-|`update-vpn-endpoint-group`
-|Обновлена группа эндпоинтов VPN
-
-|`remove-vpn-endpoint-group`
-|Удалена группа эндпоинтов VPN
-
-|`create-vpn-service`
-|Создан сервис VPN
-
-|`update-vpn-service`
-|Обновлен сервис VPN
-
-|`remove-vpn-service`
-|Удален сервис VPN
-
-|`create-segment`
-|Создан сегмент
-
-|`update-segment`
-|Обновлен сегмент
-
-|`delete-segment`
-|Удален сегмент
-
-|`create-router`
-|Создан маршрутизатор
-
-|`update-router`
-|Обновлен маршрутизатор
-
-|`delete-router`
-|Удален маршрутизатор
-
-|`add-interface-to-router`
-|Добавлен интерфейс маршрутизатора
-
-|`remove-interface-from-router`
-|Удален интерфейс маршрутизатора
-
-|`create-network`
-|Создана сеть
-
-|`update-network`
-|Обновлена сеть
-
-|`delete-network`
-|Удалена сеть
-
-|`add-tag`
-|Добавлен тег
-
-|`remove-tag`
-|Удален тег
-
-|`replace-all-tags`
-|Заменены все теги
-
-|`remove-all-tags`
-|Удалены все теги
-
-|`create-subnet-pool`
-|Создан пул подсети
-
-|`update-subnet-pool`
-|Обновлен пул подсети
-
-|`delete-subnet-pool`
-|Удален пул подсети
-
-|`create-port`
-|Создан порт
-
-|`update-port`
-|Обновлен порт
-
-|`delete-port`
-|Удален порт
-
-|`create-metering-label`
-|Создана метка измерения
-
-|`delete-metering-label`
-|Удалена метка измерения
-
-|`create-metering-label-rule`
-|Создано правило для метки измерения
-
-|`delete-metering-label-rule`
-|Удалено правило для метки измерения
-
-|`create-rbac-policy`
-|Создана политика RBAC (управление доступом на основе ролей)
-
-|`update-rbac-policy`
-|Обновлена политика RBAC
-
-|`delete-rbac-policy`
-|Удалена политика RBAC
-
-|`update-agent`
-|Обновлен сетевой агент
-
-|`delete-agent`
-|Удален сетевой агент
-
-|`create-agent-dhcp-network`
-|Добавлена сеть в DHCP-агент
-
-|`delete-agent-dhcp-network`
-|Удалена сеть из DHCP-агента
-
-<!-- direct_connect actions -->
-|`create-dc-router`
-|Создан {linkto(../../../../../networks/vnet/concepts/router#vnet-router-advanced)[text=продвинутый маршрутизатор]}
-
-|`update-dc-router`
-|Обновлен продвинутый маршрутизатор
-
-|`delete-dc-router`
-|Удален продвинутый маршрутизатор
-
-|`create-dc-interface`
-|Создан интерфейс продвинутого маршрутизатора
-
-|`update-dc-interface`
-|Обновлен интерфейс продвинутого маршрутизатора
-
-|`delete-dc-interface`
-|Удален интерфейс продвинутого маршрутизатора
-
-|`create-dc-bgp`
-|Создан {linkto(../../../../../networks/vnet/instructions/advanced-router/manage-bgp#vnet-manage-bgp-add)[text=BGP-ресурс]} на продвинутом маршрутизаторе
-
-|`update-dc-bgp`
-|Обновлен BGP-ресурс на продвинутом маршрутизаторе
-
-|`delete-dc-bgp`
-|Удален BGP-ресурс на продвинутом маршрутизаторе
-
-|`create-dc-static-route`
-|Создан статический маршрут через {linkto(../../../../../networks/directconnect#directconnect)[text=сеть Direct Connect]}
-
-|`update-dc-static-route`
-|Обновлен статический маршрут через сеть Direct Connect
-
-|`delete-dc-static-route`
-|Удален статический маршрут через сеть Direct Connect
-
-|`create-dc-bgp-neighbor`
-|Создано BGP-соседство для сети Direct Connect
-
-|`update-dc-bgp-neighbor`
-|Обновлено BGP-соседство для сети Direct Connect
-
-|`delete-dc-bgp-neighbor`
-|Удалено BGP-соседство для сети Direct Connect
-
-|`create-dc-bgp-static-announce`
-|Создан BGP-анонс статического маршрута
-
-|`update-dc-bgp-static-announce`
-|Обновлен BGP-анонс статического маршрута
-
-|`delete-dc-bgp-static-announce`
-|Удален BGP-анонс статического маршрута
-
-|`create-dc-vrrp`
-|Настроен протокол VRRP для сети Direct Connect
-
-|`update-dc-vrrp`
-|Обновлены настройки протокола VRRP для сети Direct Connect
-
-|`delete-dc-vrrp`
-|Удалены настройки протокола VRRP для сети Direct Connect
-
-|`create-dc-vrrp-interface`
-|Создан интерфейс, через который работает VRRP сети Direct Connect
-
-|`update-dc-vrrp-interface`
-|Обновлен интерфейс, через который работает VRRP сети Direct Connect
-
-|`delete-dc-vrrp-interface`
-|Удален интерфейс, через который работает VRRP сети Direct Connect
-
-|`create-dc-vrrp-address`
-|Создан виртуальный IP-адрес VRRP-протокола сети Direct Connect
-
-|`update-dc-vrrp-address`
-|Обновлен виртуальный IP-адрес VRRP-протокола сети Direct Connect
-
-|`delete-dc-vrrp-address`
-|Удален виртуальный IP-адрес VRRP-протокола сети Direct Connect
-
-|`create-dc-conntrack-helper`
-|Создан модуль отслеживания подключений (Conntrack Helper) для продвинутого маршрутизатора
-
-|`update-dc-conntrack-helper`
-|Обновлен модуль отслеживания подключений для продвинутого маршрутизатора
-
-|`delete-dc-conntrack-helper`
-|Удален модуль отслеживания подключений для продвинутого маршрутизатора
-
-|`create-dc-ip-port-forwarding`
-|Создано правило перенаправления портов для сети Direct Connect
-
-|`update-dc-ip-port-forwarding`
-|Обновлено правило перенаправления портов для сети Direct Connect
-
-|`delete-dc-ip-port-forwarding`
-|Удалено правило перенаправления портов для сети Direct Connect
-
-<!--  anycastips-->
-|`create-anycastips`
-|Создан {linkto(../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-anycast-ip)[text=Anycast IP-адрес]}
-
-|`update-anycastips`
-|Обновлен Anycast IP-адрес
-
-|`delete-anycastips`
-|Удален Anycast IP-адрес
-
-|`associate-anycastip`
-|Создана привязка для Anycast IP-адреса
-
-|`disassociate-anycastip`
-|Удалена привязка для Anycast IP-адреса
-|===
+# События компонентов Neutron и Sprut {params[number=1;position=prefix;anchor=event-log-network]}
+
+События, которые [сервис виртуальных сетей](../../../../../networks/vnet#vnet) передает в Cloud Audit:
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Событие</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-subnet`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана подсеть</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-subnet`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена подсеть</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-subnet`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена подсеть</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-firewall-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана группа файервола</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-firewall-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена группа файервола</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-firewall-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена группа файервола</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана политика файервола</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена политика файервола</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена политика файервола</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-firewall-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создано правило файервола</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-firewall-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлено правило файервола</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-firewall-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалено правило файервола</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`insert-rule-into-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">В политику файервола добавлено правило</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-rule-from-firewall-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Из политики файервола удалено правило</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-security-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана группа безопасности</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-security-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена группа безопасности</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-security-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена группа безопасности</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-security-group-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создано правило группы безопасности</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-security-group-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалено правило группы безопасности</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-firewall`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан файервол</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-firewall`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен файервол</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-firewall`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален файервол</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-vlan-transparent-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана прозрачная VLAN-сеть</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан пул балансировщика нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer-vip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан виртуальный IP-адрес балансировщика нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-vip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен виртуальный IP-адрес балансировщика нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-vip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален виртуальный IP-адрес балансировщика нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан объект балансировщика нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен объект балансировщика нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален объект балансировщика нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан объект мониторинга балансировщика нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`associate-health-monitor-with-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект мониторинга подключен к пулу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`disassociate-health-monitor-from-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект мониторинга отключен от пула</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-quota-for-project`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлены квоты для проекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`reset-quota-for-project`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Перезагружены квоты для проекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан балансировщик нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен балансировщик нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален балансировщик нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан прослушиватель</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен прослушиватель</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален прослушиватель</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан пул</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен пул</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален пул</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`add-member-to-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">В пул добавлен объект</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-pool-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен объект пула</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-member-from-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Из пула удален объект</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан объект мониторинга</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен объект мониторинга</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален объект мониторинга</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана магистраль</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`add-subports-to-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">В магистраль добавлен субпорт</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-subports-from-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Из магистрали удален субпорт</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена магистраль</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-trunk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена магистраль</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-bandwidth-limit-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлено правило ограничения пропускной способности</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-bandwidth-limit-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалено правило ограничения пропускной способности</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-qos-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана политика QoS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-qos-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена политика QoS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-qos-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена политика QoS</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dscp-marking-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создано DSCP-правило</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dscp-marking-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлено DSCP-правило</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dscp-marking-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалено DSCP-правило</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-bandwidth-limit-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создано ограничение пропускной способности</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-floating-ip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан [Floating IP-адрес](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-floating-ip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен Floating IP-адрес</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-floating-ip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален Floating IP-адрес</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан шаблон конфигурации ВМ</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен шаблон конфигурации ВМ</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален шаблон конфигурации ВМ</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`associate-flavor-with-service-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шаблон конфигурации ВМ подключен к сервисной учетной записи</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`disassociate-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шаблон конфигурации ВМ отключен от сервисной учетной записи</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-service-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана сервисная учетная запись</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-service-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена сервисная учетная запись</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-service-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена сервисная учетная запись</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-ike-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана политика IKE</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-ike-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена политика IKE</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-ike-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена политика IKE</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-ipsec-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана политика IPsec</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-ipsec-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена политика IPsec</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-ipsec-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена политика IPsec</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-ipsec-connection`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создано IPsec-соединение</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-ipsec-connection`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлено IPsec-соединение</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-ipsec-connection`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалено IPsec-соединение</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-vpn-endpoint-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана группа эндпоинтов VPN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-vpn-endpoint-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена группа эндпоинтов VPN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-vpn-endpoint-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена группа эндпоинтов VPN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-vpn-service`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан сервис VPN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-vpn-service`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен сервис VPN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-vpn-service`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален сервис VPN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-segment`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан сегмент</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-segment`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен сегмент</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-segment`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален сегмент</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан маршрутизатор</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен маршрутизатор</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален маршрутизатор</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`add-interface-to-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Добавлен интерфейс маршрутизатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-interface-from-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален интерфейс маршрутизатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана сеть</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена сеть</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена сеть</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`add-tag`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Добавлен тег</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-tag`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален тег</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`replace-all-tags`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Заменены все теги</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-all-tags`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалены все теги</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-subnet-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан пул подсети</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-subnet-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен пул подсети</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-subnet-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален пул подсети</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан порт</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен порт</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален порт</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-metering-label`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана метка измерения</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-metering-label`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена метка измерения</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-metering-label-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создано правило для метки измерения</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-metering-label-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалено правило для метки измерения</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-rbac-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана политика RBAC (управление доступом на основе ролей)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-rbac-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлена политика RBAC</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-rbac-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена политика RBAC</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-agent`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен сетевой агент</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-agent`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален сетевой агент</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-agent-dhcp-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Добавлена сеть в DHCP-агент</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-agent-dhcp-network`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена сеть из DHCP-агента
+
+<!-- direct_connect actions --></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан [продвинутый маршрутизатор](../../../../../networks/vnet/concepts/router#vnet-router-advanced)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен продвинутый маршрутизатор</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-router`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален продвинутый маршрутизатор</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан интерфейс продвинутого маршрутизатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен интерфейс продвинутого маршрутизатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален интерфейс продвинутого маршрутизатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-bgp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан [BGP-ресурс](../../../../../networks/vnet/instructions/advanced-router/manage-bgp#vnet-manage-bgp-add) на продвинутом маршрутизаторе</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-bgp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен BGP-ресурс на продвинутом маршрутизаторе</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-bgp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален BGP-ресурс на продвинутом маршрутизаторе</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-static-route`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан статический маршрут через [сеть Direct Connect](../../../../../networks/directconnect#directconnect)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-static-route`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен статический маршрут через сеть Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-static-route`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален статический маршрут через сеть Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-bgp-neighbor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создано BGP-соседство для сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-bgp-neighbor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлено BGP-соседство для сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-bgp-neighbor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалено BGP-соседство для сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-bgp-static-announce`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан BGP-анонс статического маршрута</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-bgp-static-announce`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен BGP-анонс статического маршрута</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-bgp-static-announce`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален BGP-анонс статического маршрута</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-vrrp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Настроен протокол VRRP для сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-vrrp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлены настройки протокола VRRP для сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-vrrp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалены настройки протокола VRRP для сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-vrrp-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан интерфейс, через который работает VRRP сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-vrrp-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен интерфейс, через который работает VRRP сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-vrrp-interface`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален интерфейс, через который работает VRRP сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-vrrp-address`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан виртуальный IP-адрес VRRP-протокола сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-vrrp-address`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен виртуальный IP-адрес VRRP-протокола сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-vrrp-address`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален виртуальный IP-адрес VRRP-протокола сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-conntrack-helper`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан модуль отслеживания подключений (Conntrack Helper) для продвинутого маршрутизатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-conntrack-helper`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен модуль отслеживания подключений для продвинутого маршрутизатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-conntrack-helper`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален модуль отслеживания подключений для продвинутого маршрутизатора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-dc-ip-port-forwarding`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создано правило перенаправления портов для сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-dc-ip-port-forwarding`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлено правило перенаправления портов для сети Direct Connect</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-dc-ip-port-forwarding`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалено правило перенаправления портов для сети Direct Connect
+
+<!--  anycastips--></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-anycastips`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создан [Anycast IP-адрес](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-anycast-ip)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-anycastips`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обновлен Anycast IP-адрес</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-anycastips`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удален Anycast IP-адрес</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`associate-anycastip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создана привязка для Anycast IP-адреса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`disassociate-anycastip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удалена привязка для Anycast IP-адреса</p></td>
+</tr>
+</tbody>
+</table>

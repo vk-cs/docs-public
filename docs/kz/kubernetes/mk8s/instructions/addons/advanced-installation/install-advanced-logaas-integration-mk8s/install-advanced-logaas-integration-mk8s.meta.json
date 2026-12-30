@@ -1,14 +1,8 @@
 {
-  "title": "Cloud Logging (logaas-integration) үшін Fluent Bit",
-  "shortDescription": "",
-  "metaDescription": "Managed Containers сервисінде Cloud Logging (logaas-integration) үшін Fluent Bit аддонын қалай орнатуға және баптауға болатынын біліңіз",
-  "sectionTitle": "Cloud Logging (logaas-integration) үшін Fluent Bit",
-  "icon": "",
-  "weight": 90,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "d079ab41-07c8-4e3a-aab4-29b6019cf0cd"
+    "title": "Cloud Logging (logaas-integration) үшін Fluent Bit",
+    "shortDescription": "",
+    "metaDescription": "Managed Containers сервисінде Cloud Logging (logaas-integration) үшін Fluent Bit аддонын қалай орнатуға және баптауға болатынын біліңіз",
+    "sectionTitle": "Cloud Logging (logaas-integration) үшін Fluent Bit",
+    "icon": "",
+    "weight": 90
 }

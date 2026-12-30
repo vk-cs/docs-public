@@ -6,11 +6,15 @@ Spark Connect allows to remotely connect to a Spark cluster and work with it via
 1. Select a project.
 1. [Create](../../instructions/create) a Spark cluster if it is not already done. Select **Virtual Machine Type** with at least 6 CPUs and 12 GB RAM.
 
-    {note:info}
+    <info>
+
+    
 
     You can also [create a cluster via Terraform](/en/tools-for-using-services/terraform/how-to-guides/spark/create).
 
-    {/note}
+    
+
+    </info>
 
 1. Save the domain name of the cluster for future use.
 1. Place the desired dataset in the VK Object Storage buckets tied to the cluster:
@@ -27,9 +31,14 @@ Spark Connect allows to remotely connect to a Spark cluster and work with it via
 
 Install PySpark and all package dependencies to work with Spark Connect in one of the ways:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Python</tab>
+<tab>Jupyter Notebook</tab>
+</tablist>
+<tabpanel>
 
-{tab(Python)}
+
 
 ```console
 pip3 install pyspark
@@ -40,9 +49,10 @@ pip3 install protobuf
 pip3 install grpcio-status
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Jupyter Notebook)}
+
 
 ```console
 %pip install pyspark
@@ -53,9 +63,8 @@ pip3 install grpcio-status
 %pip install grpcio-status
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## 2. Connect to cluster
 
@@ -82,11 +91,15 @@ To connect to a cluster and display the data loaded in the bucket, complete the 
 
     - `<ACCESS_TOKEN>` — access token to the ML Platform library created earlier.
 
-    {note:err}
+    <err>
+
+    
 
     For simplicity, the value of the access token is specified in the Python script example. When working in a production environment, do not operate tokens in the clear. Use environment variables, secret stores, or other tools to handle sensitive data. [Read more about tokens](/ru/ml/spark-to-k8s/ml-platform-library/authz "change-lang").
 
-    {/note}
+    
+
+    </err>
 
     - `<CLUSTER_DOMAIN_NAME>` — DNS name of the cluster, for example: `k8s-3d3b7fddd30040.ml.bizmrg.com`.
     - `<APPLICATION_NAME>` — the name of the application to be displayed in the cluster interface.
@@ -129,11 +142,15 @@ Other examples of remote work with Managed Spark cluster can be downloaded at [l
 
     - `<ACCESS_TOKEN>` — access token to the ML Platform library created earlier.
 
-    {note:err}
+    <err>
+
+    
 
     For simplicity, the value of the access token is specified in the Python script example. When working in a production environment, do not operate tokens in the clear. Use environment variables, secret stores, or other tools to handle sensitive data. [Read more about tokens](/ru/ml/spark-to-k8s/ml-platform-library/authz "change-lang").
 
-    {/note}
+    
+
+    </err>
 
     - `<CLUSTER_DOMAIN_NAME>` — DNS name of the cluster, for example: `k8s-3d3b7fddd30040.ml.bizmrg.com`.
     - `<APPLICATION_NAME>` — the name of the application to be displayed in the cluster interface.
@@ -176,11 +193,15 @@ This returns the dataframe that was created:
 
     - `<ACCESS_TOKEN>` — access token to the ML Platform library created earlier.
 
-    {note:err}
+    <err>
+
+    
 
     For simplicity, the value of the access token is specified in the Python script example. When working in a production environment, do not operate tokens in the clear. Use environment variables, secret stores, or other tools to handle sensitive data. [Read more about tokens](/ru/ml/spark-to-k8s/ml-platform-library/authz "change-lang").
 
-    {/note}
+    
+
+    </err>
 
     - `<CLUSTER_DOMAIN_NAME>` — DNS name of the cluster, for example: `k8s-3d3b7fddd30040.ml.bizmrg.com`.
     - `<APPLICATION_NAME>` — the name of the application to be displayed in the cluster interface.

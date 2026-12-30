@@ -1,3 +1,3 @@
-# {heading({var(cloud)} Partner Platform)[id=partner-platform]}
+# VK Cloud Partner Platform {params[number=1;position=prefix;anchor=partner-platform]}
 
-The {var(cloud)} Partner Platform is an interface through which partners can invite clients to {var(cloud)}, track their consumption, and manage client projects.
+The VK Cloud Partner Platform is an interface through which partners can invite clients to VK Cloud, track their consumption, and manage client projects.

@@ -1,6 +1,13 @@
-## {heading(Құрылымы)[id=saas_plan_structure]}
+## Құрылымы {params[anchor=saas_plan_structure]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 `plans` секциясында сервистің тарифтік жоспарларын келесідей құрылым бойынша сипаттаңыз:
 
@@ -21,70 +28,91 @@
 
 Мұнда:
 
-* `<PLAN_PARAMETERS>` — жоспардың параметрлері (көбірек білу — {linkto(#saas_plan_param)[text=%text]} бөлімінде).
-* `display` секциясы — нақты тарифтік жоспардың конфигурация шеберін сипаттайды (көбірек білу — {linkto(#saas_plan_display)[text=%text]} бөлімінде).
-* `billing` секциясы — жоспардың және оның опцияларының құнын сипаттайды (көбірек білу — {linkto(#saas_plan_billing)[text=%text]} бөлімінде).
-* `schemas` секциясы — жоспардың тарифтік опцияларын сипаттайды (көбірек білу — {linkto(#saas_plan_schema)[text=%text]} бөлімінде).
+* `<PLAN_PARAMETERS>` — жоспардың параметрлері (көбірек білу — [Тарифтік жоспардың параметрлері](#saas_plan_param) бөлімінде).
+* `display` секциясы — нақты тарифтік жоспардың конфигурация шеберін сипаттайды (көбірек білу — [display секциясы](#saas_plan_display) бөлімінде).
+* `billing` секциясы — жоспардың және оның опцияларының құнын сипаттайды (көбірек білу — [billing секциясы](#saas_plan_billing) бөлімінде).
+* `schemas` секциясы — жоспардың тарифтік опцияларын сипаттайды (көбірек білу — [schemas секциясы](#saas_plan_schema) бөлімінде).
 
-## {heading(Тарифтік жоспардың параметрлері)[id=saas_plan_param]}
+## Тарифтік жоспардың параметрлері {params[anchor=saas_plan_param]}
 
-Тарифтік жоспар үшін {linkto(#tab_plan_params)[text=%number кестеде]} келтірілген параметрлерді көрсетіңіз.
+Тарифтік жоспар үшін [2 кестеде](#tab_plan_params) келтірілген параметрлерді көрсетіңіз.
 
-{caption({counter(table)[id=numb_tab_plan_params]} кесте — Тарифтік жоспардың параметрлері)[align=right;position=above;id=tab_plan_params;number={const(numb_tab_plan_params)}]}
-[cols="2,4,2,1,2", options="header"]
-|===
-|Аты
-|Сипаттамасы
-|Форматы
-|Міндетті
-|Әдепкі мәні
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_plan_params" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">1 кесте — Тарифтік жоспардың параметрлері</div>
+<div class="pp-caption-block__content">
 
-|id
-|
-UUID4 генераторымен жасалған тарифтік жоспардың UUID4 идентификаторы (ID)
-|string (UUID4)
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|revision
-|
-Тарифтік жоспардың ревизиясы. Ревизия мен тарифтік жоспар ID-нің тіркесімі оның сервис ішіндегі бірегейлігін анықтайды. Қалған параметрлер тарифтік жоспардың нақты ревизиясының сипаттамаларын білдіреді
-|string, 255 таңбаға дейін
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|name
-|
-Дүкен интерфейсінде көрсетілмейтін тарифтік жоспардың техникалық атауы. Бос орындардың орнына астынғы сызық белгісін қолдана отырып, латын әріптерімен көрсетілуі тиіс
-|string, 255 таңбаға дейін
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|description
-|
-Дүкен интерфейсінде көрсетілетін тарифтік жоспардың атауы
-|string, 255 таңбаға дейін
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|free
-|
-Тарифтік жоспардың тегін екенін немесе екені емесін анықтайды
-|boolean
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|plan_updateable
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 36.3636%;">
+<col style="width: 18.1818%;">
+<col style="width: 9.0909%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аты</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+<th class="tableblock halign-left valign-top">Әдепкі мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">id</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+UUID4 генераторымен жасалған тарифтік жоспардың UUID4 идентификаторы (ID)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string (UUID4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Тарифтік жоспардың ревизиясы. Ревизия мен тарифтік жоспар ID-нің тіркесімі оның сервис ішіндегі бірегейлігін анықтайды. Қалған параметрлер тарифтік жоспардың нақты ревизиясының сипаттамаларын білдіреді</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, 255 таңбаға дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Дүкен интерфейсінде көрсетілмейтін тарифтік жоспардың техникалық атауы. Бос орындардың орнына астынғы сызық белгісін қолдана отырып, латын әріптерімен көрсетілуі тиіс</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, 255 таңбаға дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">description</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Дүкен интерфейсінде көрсетілетін тарифтік жоспардың атауы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, 255 таңбаға дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">free</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Тарифтік жоспардың тегін екенін немесе екені емесін анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">plan_updateable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Пайдаланушы сервисті жоймай-ақ бір тарифтік жоспардан екіншісіне өте алатынын анықтайды.
 
-Сервистің аттас параметрінде берілген мәнді қайта анықтайды
-|boolean
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|metadata
-|
+Сервистің аттас параметрінде берілген мәнді қайта анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">metadata</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Тарифтік жоспар қолжетімді болатын дүкеннің тесттік және ашық аттар кеңістіктерін анықтайды.
 
 Тесттік аттар кеңістігі `test_ns` кілтінде көрсетіледі.
@@ -93,22 +121,28 @@ UUID4 генераторымен жасалған тарифтік жоспар�
 
 Аттар кеңістіктерінің атауларын алу үшін [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) мекенжайына хат жіберіңіз.
 
-Егер аттар кеңістіктері көрсетілмесе, сервистің аттас параметрінде көрсетілген мәндер қолданылады (көбірек білу — {linkto(../saas_param#saas_param)[text=%text]} бөлімінде)
-|map, кілттері — string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+Егер аттар кеңістіктері көрсетілмесе, сервистің аттас параметрінде көрсетілген мәндер қолданылады (көбірек білу — [Сервистің параметрлері](../saas_param#saas_param) бөлімінде)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">map, кілттері — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-{note:err}
+</div>
+</div>
+
+<err>
+
+
 
 Тарифтік жоспардың ID және ревизия тіркесімі сервис аясында бірегей болуы тиіс. Егер осындай идентификаторы және ревизиясы бар жоспар бұл сервисте бұрыннан бар болса, тарифтік жоспар жаңартылмайды.
 
-{/note}
+</err>
 
-## {heading(display секциясы)[id=saas_plan_display]}
+## display секциясы {params[anchor=saas_plan_display]}
 
-`display` секциясында тарифтік жоспардың конфигурация шеберін (көбірек білу — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard)[text=%text]} бөлімінде) келесідей құрылым бойынша сипаттаңыз:
+`display` секциясында тарифтік жоспардың конфигурация шеберін (көбірек білу — [Тарифтік жоспар конфигурациясының шебері](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard) бөлімінде) келесідей құрылым бойынша сипаттаңыз:
 
 ```json
 "display": {
@@ -141,52 +175,77 @@ UUID4 генераторымен жасалған тарифтік жоспар�
 * `<GROUP_PARAMETERS>` — тарифтік опциялар тобының параметрлері.
 * `parameters` секциясы — бір топ аясындағы тарифтік опцияларды анықтайды.
 
-   {note:warn}
+   <warn>
+
+   
 
    Бір тарифтік опция тек бір ғана топта көрсетілуі мүмкін.
 
-   {/note}
+   
+
+   </warn>
 * `<OPTION_PARAMETERS>` — тарифтік опциялардың параметрлері.
 
 `display` секциясында тарифтік жоспардың конфигурация шеберінің барлық беттері, бірінші және соңғы беттерден басқа, сипатталады. Беттердің максималды саны — 5.
 
-Беттердің, топтардың және топтардағы тарифтік опциялардың параметрлері бірдей және олар {linkto(#tab_plan_params)[text=%number кестеде]} келтірілген.
+Беттердің, топтардың және топтардағы тарифтік опциялардың параметрлері бірдей және олар [2 кестеде](#tab_plan_params) келтірілген.
 
-{caption({counter(table)[id=numb_tab_plan_params]} кесте — Тарифтік жоспардың конфигурация шебері үшін беттердің, топтардың және тарифтік опциялардың параметрлері)[align=right;position=above;id=tab_plan_params;number={const(numb_tab_plan_params)}]}
-[cols="2,5,4,2", options="header"]
-|===
-|Аты
-|Сипаттамасы
-|Форматы
-|Міндетті
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_plan_params" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">2 кесте — Тарифтік жоспардың конфигурация шебері үшін беттердің, топтардың және тарифтік опциялардың параметрлері</div>
+<div class="pp-caption-block__content">
 
-|name
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 30.7692%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аты</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 JSON-файлдағы беттің, топтың немесе тарифтік опцияның атауы.
 
-{note:warn}
+<warn>
+
+
 
 Дүкеннің интерфейсінде тарифтік опциялар олардың `description` параметрінде (`plans.schemas` секциясы) берілген атаулармен көрсетіледі.
 
-{/note}
-|
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 string.
 
 Бет атауы — 32 таңбаға дейін.
 
-Топ атауы — 255 таңбаға дейін
-| ![](../../../../../../assets/check.svg "inline")
+Топ атауы — 255 таңбаға дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">index</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Беттің, беттегі топтың немесе топтағы тарифтік опцияның реттік нөмірі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|index
-|
-Беттің, беттегі топтың немесе топтағы тарифтік опцияның реттік нөмірі
-|
-integer
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
-{linkto(#pic_wizard_saas)[text=%number суретте]} келтірілген тарифтік жоспардың конфигурация шебері `display` секциясының келесідей мазмұнына сәйкес келеді:
+[1 суретте](#pic_wizard_saas) келтірілген тарифтік жоспардың конфигурация шебері `display` секциясының келесідей мазмұнына сәйкес келеді:
 
 ```json
 "display": {
@@ -223,19 +282,30 @@ integer
 }
 ```
 
-{caption({counter(pic)[id=numb_pic_wizard_saas]} сурет — Тарифтік жоспардың конфигурация шебері)[align=center;position=under;id=pic_wizard_saas;number={const(numb_pic_wizard_saas)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_wizard_saas" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/Wizard_SaaS.png)
-{/caption}
 
-Әдепкі бойынша тарифтік жоспардың конфигурация шеберінде `groups` тарифтік опцияларының барлық топтары көрсетіледі және бапталады. Топтың белгілі бір шарттар орындалғанда ғана көрсетілуі үшін `when` конструкциясын қолданыңыз. Конструкцияның сипаттамасы {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when)[text=%text]} бөлімінде берілген.
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">1 сурет — Тарифтік жоспардың конфигурация шебері</div>
+</div>
 
-{note:warn}
+Әдепкі бойынша тарифтік жоспардың конфигурация шеберінде `groups` тарифтік опцияларының барлық топтары көрсетіледі және бапталады. Топтың белгілі бір шарттар орындалғанда ғана көрсетілуі үшін `when` конструкциясын қолданыңыз. Конструкцияның сипаттамасы [when құрылымы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when) бөлімінде берілген.
+
+<warn>
+
+
 
 Брокер `when` конструкцияларында берілген шарттарды ескере отырып, сервистің инстансын жасауды қолдауы тиіс.
 
-{/note}
+</warn>
 
-{caption(JSON форматындағы `when` құрылымы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">JSON форматындағы `when` құрылымы</div>
+<div class="pp-caption-block__content">
+
 ```json
 {
   "when": {
@@ -259,16 +329,21 @@ integer
   ]
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 Мұнда:
 
 * `<OPTION>` — JSON-файлдағы тарифтік опцияның атауы.
 * `<VALUE>` — константаның мәні.
 
-`pages` секциясындағы `when` конструкциясы image-based қосымшалардағыдай қолданылады (көбірек білу — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when_in_pages)[text=%text]} бөлімінде).
+`pages` секциясындағы `when` конструкциясы image-based қосымшалардағыдай қолданылады (көбірек білу — [pages массивінде](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when_in_pages) бөлімінде).
 
-{caption(`pages` секциясындағы when конструкциясын қолдану мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`pages` секциясындағы when конструкциясын қолдану мысалы</div>
+<div class="pp-caption-block__content">
+
 ```json
 {
   "pages": [
@@ -300,7 +375,9 @@ integer
   ]
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 Жоғарыдағы мысалда high-frequency әдісі үшін бекап жасау жиілігі бапталады: егер `backup_method` тарифтік опциясының мәні `high-frequency` тең болса, тарифтік жоспардың конфигурация шеберінде `frequency_per_day` тарифтік опциясы бар `High-frequency бекап` тобын көрсету керек.
 
@@ -314,7 +391,7 @@ integer
 * `when` конструкциясында, өйткені тәуелділіктер иерархиясының бір деңгейі ғана қолдау көрсетіледі.
 * `parameters` бөлігінде, өйткені бір тарифтік опция тек бір ғана топта көрсетіле алады.
 
-## {heading(billing секциясы)[id=saas_plan_billing]}
+## billing секциясы {params[anchor=saas_plan_billing]}
 
 `billing` секциясында көрсетіледі:
 
@@ -328,15 +405,17 @@ integer
   * Сандық (`integer`, `number`). Алдын ала төлемді және кейінгі төлемді тарифтеу қолдау көрсетіледі.
   * Логикалық (`boolean`). Алдын ала төлемді тарифтеу қолдау көрсетіледі.
 
-Тарифтеу түрлері туралы толығырақ {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing)[text=%text]} бөлімінде сипатталған.
+Тарифтеу түрлері туралы толығырақ [Тарификация](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing) бөлімінде сипатталған.
 
-{note:warn}
+<warn>
+
+
 
 Бір тарифтік жоспар аясында бір типті тарифтеудің опцияларына рұқсат етіледі: алдын ала төлемді опциялары бар тарифтік жоспар немесе кейінгі төлемді опциялары бар тарифтік жоспар.
 
-{/note}
+</warn>
 
-Қолданылатын тарифтеу тәсілі тарифтік опциялардың `plans.schemas` секциясында сипатталған орнымен анықталады (көбірек білу — {linkto(#saas_plan_schema)[text=%text]} бөлімінде):
+Қолданылатын тарифтеу тәсілі тарифтік опциялардың `plans.schemas` секциясында сипатталған орнымен анықталады (көбірек білу — [schemas секциясы](#saas_plan_schema) бөлімінде):
 
 * Егер опциялар `service_instance.create` және `service_instance.update` секцияларында сипатталса, алдын ала төлемді тарифтеу қолданылады.
 * Егер опциялар `service_instance.resource_usages` секциясында сипатталса, кейінгі төлемді тарифтеу қолданылады.
@@ -379,21 +458,26 @@ integer
 * (Қалау бойынша) `options` секциясы — ақылы тарифтік опциялардың құнын сипаттайды.
 
   * `<OPTION>` — JSON-файлдағы тарифтік опцияның атауы.
-  * `<OPTION_BILLING>` — тарифтік опцияның құны және `integer` типті опция үшін өзгерту қадамының параметрлері. Тарифтік опцияның өзі (типі, мәннің баптаулары) {linkto(#saas_plan_schema)[text=%text]} секциясында сипатталады.
+  * `<OPTION_BILLING>` — тарифтік опцияның құны және `integer` типті опция үшін өзгерту қадамының параметрлері. Тарифтік опцияның өзі (типі, мәннің баптаулары) [schemas секциясы](#saas_plan_schema) секциясында сипатталады.
 
-{note:info}
+<info>
 
-Дүкенде сервисті тестілеу және отладкалау үшін берілетін бонустарды тиімді пайдалану үшін (көбірек білу — {linkto(../../saas_upload/saas_upload_testmarketplace#saas_upload_testmarketplace)[text=%text]} бөлімінде) тарифтік жоспардың және оның опцияларының тесттік құнын көрсетіңіз.
 
-{/note}
 
-### {heading(Пайдаланушы өзгерту қадамы бар integer типті тегін тарифтік опциясы бар billing секциясы)[id=option_int_step_free]}
+Дүкенде сервисті тестілеу және отладкалау үшін берілетін бонустарды тиімді пайдалану үшін (көбірек білу — [Дүкендегі қызметті тестілеу](../../saas_upload/saas_upload_testmarketplace#saas_upload_testmarketplace) бөлімінде) тарифтік жоспардың және оның опцияларының тесттік құнын көрсетіңіз.
 
-`<OPTION_BILLING>` ішіндегі `integer` типті тарифтік опцияның өзгерту қадамы image-based қосымша үшін берілген параметрлер сияқты сипатталады (көбірек білу — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]} бөлімінде).
+</info>
+
+### Пайдаланушы өзгерту қадамы бар integer типті тегін тарифтік опциясы бар billing секциясы {params[anchor=option_int_step_free]}
+
+`<OPTION_BILLING>` ішіндегі `integer` типті тарифтік опцияның өзгерту қадамы image-based қосымша үшін берілген параметрлер сияқты сипатталады (көбірек білу — [billing секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing) бөлімінде).
 
 Опцияның тегін болуы үшін `billing.options.<OPTION>.cost` параметрінде `0` көрсетіңіз.
 
-{caption(Қадамы бар `integer` типті тегін тарифтік опциясы бар жоспар үшін `billing` секциясын сипаттау мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Қадамы бар `integer` типті тегін тарифтік опциясы бар жоспар үшін `billing` секциясын сипаттау мысалы</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 2000,  // Тарифтік жоспардың құны
@@ -408,29 +492,52 @@ integer
   }
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 1, 2, 3 суреттерде жоғарыда сипатталған тарифтік жоспардың құны мен опциясының тарифтік жоспардың конфигурация шеберінде қалай көрсетілетіні келтірілген.
 
-{caption({counter(pic)[id=numb_pic_option_int_step_prepayed]} сурет — Өзгерту қадамы бар integer типті тегін опциясы бар тарифтік жоспар (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed;number={const(numb_pic_option_int_step_prepayed)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption({counter(pic)[id=numb_pic_option_int_step_free]} сурет — Өзгерту қадамы бар integer типті тегін опциясы бар тарифтік жоспар, опцияның мәні 1 қадамға ұлғайтылған (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_free;number={const(numb_pic_option_int_step_free)} ]}
-![pic1](../../../assets/Option_int_with_user_step_free_SaaS.png){params[width=90%]}
-{/caption}
+<img src="../../../assets/Option_int_with_user_step_prepayed4.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
-{caption({counter(pic)[id=numb_pic_option_int_step_free1]} сурет — Өзгерту қадамы бар integer типті тегін опциясы бар тарифтік жоспар, опцияның мәні 2 қадамға ұлғайтылған (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_free1;number={const(numb_pic_option_int_step_free1)} ]}
-![pic1](../../../assets/Option_int_with_user_step_free_SaaS1.png){params[width=90%]}
-{/caption}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">2 сурет — Өзгерту қадамы бар integer типті тегін опциясы бар тарифтік жоспар (base = 25, size = 100)</div>
+</div>
 
-### {heading(Өзгерту қадамы бар integer типті алдын ала төлемді тарифтік опциясы бар billing секциясы)[id=option_int_step_prepaid]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_free" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-`<OPTION_BILLING>` ішіндегі `integer` типті алдын ала төлемді тарифтік опцияның құны мен өзгерту қадамы image-based қосымша үшін берілген параметрлер сияқты сипатталады (көбірек білу — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]} бөлімінде).
+<img src="../../../assets/Option_int_with_user_step_free_SaaS.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">3 сурет — Өзгерту қадамы бар integer типті тегін опциясы бар тарифтік жоспар, опцияның мәні 1 қадамға ұлғайтылған (base = 25, size = 100)</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_free1" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_with_user_step_free_SaaS1.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">4 сурет — Өзгерту қадамы бар integer типті тегін опциясы бар тарифтік жоспар, опцияның мәні 2 қадамға ұлғайтылған (base = 25, size = 100)</div>
+</div>
+
+### Өзгерту қадамы бар integer типті алдын ала төлемді тарифтік опциясы бар billing секциясы {params[anchor=option_int_step_prepaid]}
+
+`<OPTION_BILLING>` ішіндегі `integer` типті алдын ала төлемді тарифтік опцияның құны мен өзгерту қадамы image-based қосымша үшін берілген параметрлер сияқты сипатталады (көбірек білу — [billing секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing) бөлімінде).
 
 Опцияның алдын ала төлемді болуы үшін 1 өзгерту қадамының құнын `billing.options.<OPTION>.cost` параметрінде көрсетіңіз.
 
-{caption(Өзгерту қадамы бар `integer` типті алдын ала төлемді тарифтік опциясы бар жоспар үшін `billing` секциясын сипаттау мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Өзгерту қадамы бар `integer` типті алдын ала төлемді тарифтік опциясы бар жоспар үшін `billing` секциясын сипаттау мысалы</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 2000, // Тарифтік жоспардың құны
@@ -445,27 +552,50 @@ integer
   }
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 4, 5, 6 суреттерде жоғарыда сипатталған тарифтік жоспардың құны мен опциясының тарифтік жоспардың конфигурация шеберінде қалай көрсетілетіні келтірілген.
 
-{caption({counter(pic)[id=numb_pic_option_int_step_prepayed4]} сурет — Өзгерту қадамы бар integer типті алдын ала төлемді опциясы бар тарифтік жоспар (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed4;number={const(numb_pic_option_int_step_prepayed4)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed4" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption({counter(pic)[id=numb_pic_option_int_step_prepayed1]} сурет — Өзгерту қадамы бар integer типті алдын ала төлемді опциясы бар тарифтік жоспар, опцияның мәні 1 қадамға ұлғайтылған (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed1;number={const(numb_pic_option_int_step_prepayed1)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed1.png){params[width=90%]}
-{/caption}
+<img src="../../../assets/Option_int_with_user_step_prepayed4.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
-{caption({counter(pic)[id=numb_pic_option_int_step_prepayed2]} сурет — Өзгерту қадамы бар integer типті алдын ала төлемді опциясы бар тарифтік жоспар, опцияның мәні 2 қадамға ұлғайтылған (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed2;number={const(numb_pic_option_int_step_prepayed2)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed2.png){params[width=90%]}
-{/caption}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">5 сурет — Өзгерту қадамы бар integer типті алдын ала төлемді опциясы бар тарифтік жоспар (base = 25, size = 100)</div>
+</div>
 
-### {heading(Биллинг секциясы алдын ала төлемді boolean қосқыш тарифтік опциясымен)[id=option_boolean]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed1" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_with_user_step_prepayed1.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">6 сурет — Өзгерту қадамы бар integer типті алдын ала төлемді опциясы бар тарифтік жоспар, опцияның мәні 1 қадамға ұлғайтылған (base = 25, size = 100)</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed2" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_with_user_step_prepayed2.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">7 сурет — Өзгерту қадамы бар integer типті алдын ала төлемді опциясы бар тарифтік жоспар, опцияның мәні 2 қадамға ұлғайтылған (base = 25, size = 100)</div>
+</div>
+
+### Биллинг секциясы алдын ала төлемді boolean қосқыш тарифтік опциясымен {params[anchor=option_boolean]}
 
 `boolean` қосқыш опциясы алдын ала төлемді болуы үшін, `billing.options.<OPTION>.cost` параметрінде құнын көрсетіңіз.
 
-{caption(Алдын ала төлемді `boolean` қосқыш тарифтік опциясы бар жоспар үшін `billing` секциясын сипаттау мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Алдын ала төлемді `boolean` қосқыш тарифтік опциясы бар жоспар үшін `billing` секциясын сипаттау мысалы</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 2000, // Тарифтік жоспардың құны
@@ -476,67 +606,104 @@ integer
   }
 }
 ```
-{/caption}
 
-{linkto(#pic_option_bool)[text=суретте %number]} жоғарыда сипатталған тарифтік жоспардың құны мен опциясының тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_bool]} — Алдын ала төлемді boolean қосқыш опциясы бар тарифтік жоспар)[align=center;position=under;id=pic_option_bool;number={const(numb_pic_option_bool)} ]}
-![pic1](../../../assets/option_bool_paid.png){params[width=90%]}
-{/caption}
+[суретте 8](#pic_option_bool) жоғарыда сипатталған тарифтік жоспардың құны мен опциясының тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні берілген.
 
-### {heading(Биллинг секциясы кейін төлемді сандық тарифтік опциясымен)[id=option_number]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-`integer` немесе `number` типті кейін төлемді опцияның құны `<OPTION_BILLING>` ішінде {linkto(#tab_option_number)[text=кестеде %number]} келтірілген параметрлермен сипатталады.
+<img src="../../../assets/option_bool_paid.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
-{caption(Кесте {counter(table)[id=numb_tab_option_number]} — Сандық кейін төлемді тарифтік опцияның параметрлері)[align=right;position=above;id=tab_option_number;number={const(numb_tab_option_number)}]}
-[cols="2,5,2,2", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Форматы
-|Міндетті
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 8 — Алдын ала төлемді boolean қосқыш опциясы бар тарифтік жоспар</div>
+</div>
 
-|cost
-|
+### Биллинг секциясы кейін төлемді сандық тарифтік опциясымен {params[anchor=option_number]}
+
+`integer` немесе `number` типті кейін төлемді опцияның құны `<OPTION_BILLING>` ішінде [кестеде 3](#tab_option_number) келтірілген параметрлермен сипатталады.
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_option_number" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Кесте 3 — Сандық кейін төлемді тарифтік опцияның параметрлері</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cost</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Тарифтік опцияның бірлігінің құнын анықтайды.
 
-{note:warn}
+<warn>
 
-Метрикаларды жинау pull-модель бойынша жүргізілсе, құн дүкенге есеп беру үшін брокер әдісінде көрсетілген `price` мәніне сәйкес болуы тиіс ( толығырақ — {linkto(../../saas_broker#saas_broker)[text=%text]} бөлімінде).
 
-{/note}
-|float64, >= 0
-| ![](../../../../../../assets/check.svg "inline")
 
-|unit
-|
-Опцияның өлшеу бірліктерін анықтайды
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
+Метрикаларды жинау pull-модель бойынша жүргізілсе, құн дүкенге есеп беру үшін брокер әдісінде көрсетілген `price` мәніне сәйкес болуы тиіс ( толығырақ — [SaaS-қосымшасына арналған брокер](../../saas_broker#saas_broker) бөлімінде).
 
-4+|`unit` секциясының параметрлері
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Опцияның өлшеу бірліктерін анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">`unit` секциясының параметрлері</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit.size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Опцияны тарифттеу қадамы. Мән `1` болуы тиіс</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit.measurement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Опцияның өлшеу бірліктерін анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, 255 таңбаға дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|unit.size
-|
-Опцияны тарифттеу қадамы. Мән `1` болуы тиіс
-|integer
-| ![](../../../../../../assets/check.svg "inline")
+</div>
+</div>
 
-|unit.measurement
-|
-Опцияның өлшеу бірліктерін анықтайды
-|string, 255 таңбаға дейін
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+<warn>
 
-{note:warn}
+
 
 Кейін төлемді тарифтік опциялар тек тегін тарифтік жоспарда болуы мүмкін.
 
-{/note}
+</warn>
 
-{caption(Кейін төлемді `storage` тарифтік опциясы бар жоспар үшін `billing` секциясын сипаттау мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Кейін төлемді `storage` тарифтік опциясы бар жоспар үшін `billing` секциясын сипаттау мысалы</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 0, // Тарифтік жоспардың құны
@@ -551,17 +718,25 @@ integer
   }
 }
 ```
-{/caption}
 
-Жоғарыдағы мысалда тарифтік жоспар тегін, `storage` тарифтік опциясының бірлігі 7 ақша бірлігіне тұрады ({linkto(#pic_option_postpaid)[text=сурет %number]}).
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_option_postpaid]} — Кейін төлемді опциясы бар тарифтік жоспар (billing.cost = 7, billing.unit.size = 1))[align=center;position=under;id=pic_option_postpaid;number={const(numb_pic_option_postpaid)} ]}
-![pic1](../../../assets/Option_postpayed_billing.png){params[width=70%]}
-{/caption}
+Жоғарыдағы мысалда тарифтік жоспар тегін, `storage` тарифтік опциясының бірлігі 7 ақша бірлігіне тұрады ([сурет 9](#pic_option_postpaid)).
 
-## {heading(schemas секциясы)[id=saas_plan_schema]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_postpaid" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-`schemas` секциясында нақты жоспардың тарифтік опцияларын сипаттаңыз (толығырақ — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)[text=%text]} бөлімінде) келесі құрылым бойынша:
+<img src="../../../assets/Option_postpayed_billing.png" alt="pic1" class="pp-img--align-left" width="70%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 9 — Кейін төлемді опциясы бар тарифтік жоспар (billing.cost = 7, billing.unit.size = 1)</div>
+</div>
+
+## schemas секциясы {params[anchor=saas_plan_schema]}
+
+`schemas` секциясында нақты жоспардың тарифтік опцияларын сипаттаңыз (толығырақ — [Тарифтік опциялардың түрлері](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types) бөлімінде) келесі құрылым бойынша:
 
 ```json
 "schemas": {
@@ -611,33 +786,42 @@ integer
    * `service_instance.update` секциясы — қызметтің тарифтік жоспарын жаңартқан кезде тарифтік жоспарды конфигурациялау шеберінде белсенді болатын тегін және алдын ала төлемді тарифтік опцияларды сипаттайды.
    * `service_instance.resource_usages` секциясы — кейін төлемді тарифтік опцияларды сипаттайды.
 
-   {note:warn}
+   <warn>
 
-   Барлық кейін төлемді тарифтік опциялар брокерде сипаталуы тиіс (толығырақ — {linkto(../../saas_broker#saas_broker)[text=%text]} бөлімінде).
+   
 
-   {/note}
+   Барлық кейін төлемді тарифтік опциялар брокерде сипаталуы тиіс (толығырақ — [SaaS-қосымшасына арналған брокер](../../saas_broker#saas_broker) бөлімінде).
+
+   
+
+   </warn>
 * `service_binding` секциясы — сервистік байланыстарды (service binding) жасауды сипаттайды.
 
-{note:warn}
+<warn>
+
+
 
 Бір тарифтік жоспар шеңберінде тек бір типті тарифттеуі бар опциялар болуы мүмкін. Сипатталуы мүмкін:
 
 * Тек `service_instance.create` және `service_instance.update` секциялары (екеуі де немесе тек біреуі).
 * Немесе тек `service_instance.resource_usages` секциясы.
 
-{/note}
+</warn>
 
 `schemas` ішіндегі барлық секциялар JSON-файлда жариялау үшін міндетті. Секциялар бос болуы мүмкін.
 
-Тарифтік опциялардың параметрлері JSON-схемалармен сипатталады. Ақылы опциялардың құны, сондай-ақ `integer` типті опция үшін өзгеру қадамы `plans.billing.options` секциясында сипатталады (толығырақ — {linkto(#saas_plan_billing)[text=%text]} бөлімінде).
+Тарифтік опциялардың параметрлері JSON-схемалармен сипатталады. Ақылы опциялардың құны, сондай-ақ `integer` типті опция үшін өзгеру қадамы `plans.billing.options` секциясында сипатталады (толығырақ — [billing секциясы](#saas_plan_billing) бөлімінде).
 
-SaaS-қосымшасы үшін `datasource` типінен басқа барлық типті тарифтік опциялар қолданылады (толығырақ — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)[text=%text]} бөлімінде). Тарифтік опциялар image-based қосымша үшінгі сияқты параметрлермен сипатталады (толығырақ — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)[text=%text]} бөлімінде). Опцияның құны {linkto(#saas_plan_billing)[text=%text]} секциясында сипатталады.
+SaaS-қосымшасы үшін `datasource` типінен басқа барлық типті тарифтік опциялар қолданылады (толығырақ — [Тарифтік опциялардың түрлері](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types) бөлімінде). Тарифтік опциялар image-based қосымша үшінгі сияқты параметрлермен сипатталады (толығырақ — [schema секциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema) бөлімінде). Опцияның құны [billing секциясы](#saas_plan_billing) секциясында сипатталады.
 
-Дүкеннің интерфейсінде опциялардың әртүрлі типтерінің көрсетілу мысалдарымен `schema` секциясын толтыру {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibopt_fill_in#IB_option_fill_in)[text=%text]} бөлімінде сипатталған.
+Дүкеннің интерфейсінде опциялардың әртүрлі типтерінің көрсетілу мысалдарымен `schema` секциясын толтыру [Tariftiқ опциялардың YAML-файлдарын толтыру](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibopt_fill_in#IB_option_fill_in) бөлімінде сипатталған.
 
 `JSON` форматындағы опциялардың әртүрлі типтерін сипаттау мысалдары төменде келтірілген.
 
-{caption(Тегін және алдын ала төлемді тарифтік опциялар үшін `schemas` секциясын сипаттау мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Тегін және алдын ала төлемді тарифтік опциялар үшін `schemas` секциясын сипаттау мысалы</div>
+<div class="pp-caption-block__content">
+
 ```json
 "schemas": {
             "service_instance": {
@@ -731,9 +915,14 @@ SaaS-қосымшасы үшін `datasource` типінен басқа барл
             }
 }
 ```
-{/caption}
 
-{caption(Кейін төлемді тарифтік опциялар үшін `schemas` секциясын сипаттау мысалы)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Кейін төлемді тарифтік опциялар үшін `schemas` секциясын сипаттау мысалы</div>
+<div class="pp-caption-block__content">
+
 ```json
 "schemas": {
             "service_instance": {
@@ -777,12 +966,16 @@ SaaS-қосымшасы үшін `datasource` типінен басқа барл
             }
           }
 ```
-{/caption}
 
-{note:warn}
+</div>
+</div>
 
-Метрикаларды жинау pull-модель бойынша жүргізілсе, JSON-файлдағы опция атауы дүкенге есеп беру үшін брокер әдісінде көрсетілген `kind` мәніне сәйкес болуы тиіс (толығырақ — {linkto(../../saas_broker#saas_broker)[text=%text]} бөлімінде).
+<warn>
 
-Метрикаларды жинау push-модель бойынша жүргізілсе, JSON-файлдағы опция атауы метрикаларды беру бойынша API-сұраныстағы `param` мәніне сәйкес болуы тиіс (толығырақ — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)[text=%text]} бөлімінде).
 
-{/note}
+
+Метрикаларды жинау pull-модель бойынша жүргізілсе, JSON-файлдағы опция атауы дүкенге есеп беру үшін брокер әдісінде көрсетілген `kind` мәніне сәйкес болуы тиіс (толығырақ — [SaaS-қосымшасына арналған брокер](../../saas_broker#saas_broker) бөлімінде).
+
+Метрикаларды жинау push-модель бойынша жүргізілсе, JSON-файлдағы опция атауы метрикаларды беру бойынша API-сұраныстағы `param` мәніне сәйкес болуы тиіс (толығырақ — [Кейін төлемді тарификацияның Push-моделі](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push) бөлімінде).
+
+</warn>

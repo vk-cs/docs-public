@@ -1,14 +1,8 @@
 {
-  "title": "GPU Operator",
-  "shortDescription": "",
-  "metaDescription": "Мұнда GPU Operator аддонын баптау және орнату сипатталған.",
-  "sectionTitle": "GPU Operator",
-  "icon": "",
-  "weight": 100,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2fff78be-6824-4170-b3d1-ff7fe8d02e1c"
+    "title": "GPU Operator",
+    "shortDescription": "",
+    "metaDescription": "Мұнда GPU Operator аддонын баптау және орнату сипатталған.",
+    "sectionTitle": "GPU Operator",
+    "icon": "",
+    "weight": 100
 }

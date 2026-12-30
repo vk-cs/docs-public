@@ -2,6 +2,9 @@ The service has CNCF certification and is compatible with the standard Kubernete
 
 [Second-generation](/en/kubernetes/mk8s/concepts/cluster-generations) (or managed) clusters are maintained and managed by the VK Cloud platform, minimizing the need for routine manual management by users.
 
-{note:warn}
+<warn>
+
+
 The functionality of clusters might vary depending on their generation. This section describes the capabilities of second-generation clusters only. Documentation for first-generation clusters is available in the [Managed Containers for first-generation clusters](/en/kubernetes/k8s) section.
-{/note}
+
+</warn>

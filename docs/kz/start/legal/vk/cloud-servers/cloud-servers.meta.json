@@ -1,25 +1,10 @@
 {
-  "title": "«Cloud Servers» сервисіне арналған пайдаланушы келісімі",
-  "shortDescription": "",
-  "metaDescription": "Осы құжат Сізбен пайдаланушы келісімін (бұдан әрі – «Келісім») жасау туралы ООО «ВК» (бұдан әрі – «Компания») ресми ұсынысы болып табылады",
-  "sectionTitle": "«Cloud Servers» сервисіне арналған пайдаланушы келісімі",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 10,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "dcb785a5-8e21-406b-a72e-496cdb060438"
+    "title": "«Cloud Servers» сервисіне арналған пайдаланушы келісімі",
+    "shortDescription": "",
+    "metaDescription": "Осы құжат Сізбен пайдаланушы келісімін (бұдан әрі – «Келісім») жасау туралы ООО «ВК» (бұдан әрі – «Компания») ресми ұсынысы болып табылады",
+    "sectionTitle": "«Cloud Servers» сервисіне арналған пайдаланушы келісімі",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 10
 }

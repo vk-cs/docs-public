@@ -1,6 +1,13 @@
-# {heading(Routers)[id=vnet-router]}
+# Routers {params[number=1;position=prefix;anchor=vnet-router]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 A router directs traffic between subnets, taking into account the network topology and the configured routing rules. In VK Cloud, routers provide:
 
@@ -8,11 +15,13 @@ A router directs traffic between subnets, taking into account the network topolo
 - access to external networks (including the internet);
 - integration with remote sites via VPN or dedicated channels.
 
-{note:info}
-[Security groups](/en/networks/vnet/concepts/traffic-limiting#secgroups) affect the ability to exchange traffic on top of routing rules. This article assumes that the security group lets all traffic through.
-{/note}
+<info>
 
-{ifdef(public)}
+
+[Security groups](/en/networks/vnet/concepts/traffic-limiting#secgroups) affect the ability to exchange traffic on top of routing rules. This article assumes that the security group lets all traffic through.
+
+</info>
+
 Types of routers in VK Cloud:
 
 - a standard router;
@@ -20,20 +29,21 @@ Types of routers in VK Cloud:
 
 Different types of routers can be used within a single VK Cloud subnet.
 
-{note:info}
+<info>
+
+
 An external IP address can be associated with virtual machines regardless of the router type used in their subnet.
-{/note}
 
-## {heading(Standard router)[id=vnet-router-standard]}
-{/ifdef}
+</info>
 
-A *standard router* is used to combine subnets within a project and to provide access to resources in a subnet from the internet. {ifdef(public)}Based on a standard router, you can create a VPN connection to remote networks for projects with [SDN Neutron](/en/networks/vnet/concepts/sdn#vnet-sdn-neutron).{/ifdef}
+## Standard router {params[number=1.1;position=prefix;anchor=vnet-router-standard]}
+
+A *standard router* is used to combine subnets within a project and to provide access to resources in a subnet from the internet. Based on a standard router, you can create a VPN connection to remote networks for projects with [SDN Neutron](/en/networks/vnet/concepts/sdn#vnet-sdn-neutron).
 
 Main functions:
 
 - Routing traffic between VK Cloud subnets.
 - Providing internet access.
-{ifdef(public)}
 - Basic VPN tunnel support for connecting to remote networks.
 
 Features:
@@ -60,9 +70,9 @@ Features:
 
     This allows you to create a secure channel for managing the VK Cloud infrastructure or transferring data between the company network and VK Cloud networks.
 
-## {heading(Advanced router)[id=vnet-router-advanced]}
+## Advanced router {params[number=1.2;position=prefix;anchor=vnet-router-advanced]}
 
-An *advanced router* is used for {linkto(../../../../networks/vnet/concepts/onpremise-connect#vnet-onpremise-connect)[text=integrating]} the cloud infrastructure with corporate networks, including via a dedicated channel and BGP routing. Based on an advanced router, you can build a distributed fault-tolerant infrastructure with communication channel redundancy.
+An *advanced router* is used for [integrating](../../../../networks/vnet/concepts/onpremise-connect#vnet-onpremise-connect) the cloud infrastructure with corporate networks, including via a dedicated channel and BGP routing. Based on an advanced router, you can build a distributed fault-tolerant infrastructure with communication channel redundancy.
 
 Main functions:
 
@@ -88,11 +98,13 @@ Also, the following [BGP timer](https://www.rfc-editor.org/rfc/rfc4271#page-90) 
 - Hold timer: 240 seconds.
 - Keepalive timer: 80 seconds (`hold timer` / `3`).
 
-{note:warn}
+<warn>
+
+
 A mismatch of these timer values between BGP routers does not affect the establishment of neighbor relationships between them.
-{/note}
+
+</warn>
 
 - **Supporting redundancy for fault tolerance.**
 
   Advanced routers support the VRRP protocol. Therefore, you can configure multiple routers in combination with VRRP to provide fault tolerance. If one or more routers fail, the remaining routers will continue to handle traffic that arrives at the IP address specified as the default gateway address when configuring VRRP.
-{/ifdef}

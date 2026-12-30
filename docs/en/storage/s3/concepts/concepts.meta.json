@@ -1,23 +1,8 @@
 {
-  "title": "Concepts",
-  "shortDescription": "The principles of functioning and the device of the VK Object Storage",
-  "metaDescription": "Detailed description of the principles of operation and device of the VK Object Storage",
-  "sectionTitle": "Concepts",
-  "icon": "",
-  "weight": 2,
-  "uuid": "d6a483e9-6d8c-42d5-88d4-fe7f26358f7c",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "Concepts",
+    "shortDescription": "The principles of functioning and the device of the VK Object Storage",
+    "metaDescription": "Detailed description of the principles of operation and device of the VK Object Storage",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 2
 }

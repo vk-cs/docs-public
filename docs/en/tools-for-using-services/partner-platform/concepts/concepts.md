@@ -1,3 +1,3 @@
-# {heading(Concepts)[id=partner-platform-concepts]}
+# Concepts {params[number=1;position=prefix;anchor=partner-platform-concepts]}
 
-Key concepts of the {var(cloud)} partner platform.
+Key concepts of the VK Cloud partner platform.

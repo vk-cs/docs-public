@@ -1,62 +1,88 @@
-# {heading(PostgreSQL кеңейтімдері)[id=dbaas-extensions-postgresql]}
+# PostgreSQL кеңейтімдері {params[number=1;position=prefix;anchor=dbaas-extensions-postgresql]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../../concepts/types/postgresql#dbaas-concepts-postgresql)[text=PostgreSQL]} үшін арнайы кеңейтімдер сипатталған. ДБ инстансын мониторингтеу үшін кеңейтімдер туралы {linkto(../node-exporter#dbaas-node-exporter)[text=node_exporter]} және {linkto(../zabbix#dbaas-zabbix)[text=zabbix]} бөлімдерінен оқыңыз.
 
-{note:info}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[PostgreSQL](../../concepts/types/postgresql#dbaas-concepts-postgresql) үшін арнайы кеңейтімдер сипатталған. ДБ инстансын мониторингтеу үшін кеңейтімдер туралы [node_exporter](../node-exporter#dbaas-node-exporter) және [zabbix](../zabbix#dbaas-zabbix) бөлімдерінен оқыңыз.
+
+<info>
+
+
 
 Орнатуға қолжетімді кеңейтімдер жиынтығы таңдалған PostgreSQL нұсқасына байланысты.
 
-{/note}
+</info>
 
-## {heading(JsQuery)[id=dbaas-extensions-postgresql-jsquery]}
+## JsQuery {params[number=1.1;position=prefix;anchor=dbaas-extensions-postgresql-jsquery]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tab(Кеңейтім сипаттамасы)}
+
 
 Кеңейтім [JsQuery](https://postgrespro.ru/products/extensions/jsquery) сұрау тілін ұсынады, ол PostgreSQL жүйесінің [jsonb](https://www.postgresql.org/docs/current/datatype-json.html) деректер түрін өңдеу мүмкіндіктерін кеңейтеді. Кеңейтім салынған объектілер мен массивтер бойынша іздеуді жеңілдетеді, индекстерді қолдайтын салыстыру операторларын пайдалануға мүмкіндік береді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтім параметрлері)}
+
 
 `database`: кеңейтім жұмыс істеуі тиіс дерекқорлар тізімі.
 
-{note:info}
+<info>
+
+
 
 Егер кеңейтім орнатылған болса, `database` параметрінен оған бұрын енгізілген дерекқорларды өшіруге болмайды, тек жаңаларын қосуға болады.
 
-{/note}
+</info>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## pgBadger {params[number=1.2;position=prefix;anchor=dbaas-extensions-postgresql-pgbadger]}
 
-## {heading(pgBadger)[id=dbaas-extensions-postgresql-pgbadger]}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Кеңейтім сипаттамасы)}
 
 [pgBadger](https://pgbadger.darold.net/) кеңейтімі PostgreSQL логтарын талдап, кейін SQL-сұраулар статистикасын, [Autovacuum](https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM) функциясының жұмысын және басқа деректерді қамтитын есептер құруға мүмкіндік береді. Мүмкіндіктері туралы толығырақ [кеңейтім құжаттамасынан](https://pgbadger.darold.net/documentation.html#FEATURE) оқыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтім параметрлері)}
+
 
 - `s3_bucket`: есептер сақталатын [VK Object Storage](../../../../storage/s3) бакетінің атауы. Міндетті параметр.
 
   Егер мұндай атаудағы бакет жоқ болса — [оны жасаңыз](../../../../storage/s3/instructions/buckets/create-bucket).
 
-  {note:warn}
+  <warn>
+
+  
 
   Бакетте әдепкі бойынша `public-read-write` ACL баптаулары болуы керек.
 
-  {/note}
+  
 
-  Белгілі бір ДҚ инстансы бойынша есептер инстанс идентификаторына сәйкес келетін атаудағы директорияда сақталады. Идентификаторды {linkto(../../instructions/manage-instance/postgresql#dbaas-postgresql-get-info)[text=ДҚ инстансы туралы ақпаратты қарап]} алуға болады.
+  </warn>
+
+  Белгілі бір ДҚ инстансы бойынша есептер инстанс идентификаторына сәйкес келетін атаудағы директорияда сақталады. Идентификаторды [ДҚ инстансы туралы ақпаратты қарап](../../instructions/manage-instance/postgresql#dbaas-postgresql-get-info) алуға болады.
 
 - `period`: есептерді жасау аралығы (сағатпен).
 
@@ -72,23 +98,28 @@
 
   Әдепкі мәні: `0` (ештеңені жоймау).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## PgBouncer {params[number=1.3;position=prefix;anchor=dbaas-extensions-postgresql-pgbouncer]}
 
-## {heading(PgBouncer)[id=dbaas-extensions-postgresql-pgbouncer]}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Кеңейтім сипаттамасы)}
 
 [PgBouncer](https://www.pgbouncer.org) теңгергіші ДҚ серверіне клиенттік қосылымдар пулын басқаратын прокси ретінде жұмыс істейді. Ол қосылымдарды қайта пайдаланып, серверге түсетін жүктемені азайтады және өнімділікті арттырады.
 Қолдау көрсетілетін үш режим: session, transaction, statement.
-Теңгергіш кеңейтімімен жұмыс туралы толығырақ {linkto(../../how-to-guides/tls-connect#dbaas-tls-connect)[text=PostgreSQL-ге қосылу үшін TLS-протоколын пайдалану]} бөлімінде берілген.
+Теңгергіш кеңейтімімен жұмыс туралы толығырақ [PostgreSQL-ге қосылу үшін TLS-протоколын пайдалану](../../how-to-guides/tls-connect#dbaas-tls-connect) бөлімінде берілген.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтім параметрлері)}
+
 
 - `pool_mode`: қосылымдарды басқару режимі.
   Мүмкін мәндер:
@@ -98,21 +129,26 @@
 - `max_client_conn`: теңгергішке шамадан тыс жүктеме түсудің алдын алу үшін клиенттік қосылымдар санының шегі.
 - `listen_port`: кіріс қосылымдарға арналған порт.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## pg_hint_plan {params[number=1.4;position=prefix;anchor=dbaas-extensions-postgresql-pghintplan]}
 
-## {heading(pg_hint_plan)[id=dbaas-extensions-postgresql-pghintplan]}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Кеңейтім сипаттамасы)}
 
 SQL-сұрау орындалған кезде PostgreSQL жоспарлағышы ең жақсы орындау жоспарын (execution plan) таңдауға тырысады. Таңдалған жоспар әрдайым оңтайлы бола бермейді, өйткені жоспарлағыш деректердің кейбір қасиеттерін, мысалы, бағандар арасындағы корреляцияларды ескермейді. [pg_hint_plan](https://github.com/ossc-db/pg_hint_plan) кеңейтімі PostgreSQL жоспарлағышына нұсқаулар (hints) беру арқылы сұрауды орындау жоспарларын түзетуге мүмкіндік береді. Нұсқаулар SQL-сұрауларға арнайы түрдегі комментарийлер немесе `hint_plan.hints` арнайы кестесіндегі жазбалар түрінде беріледі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтім параметрлері)}
+
 
 - `enable_hint_table`: `hint_plan.hints` кестесіндегі нұсқауларды пайдалануға рұқсат етілетінін анықтайды.
 
@@ -155,15 +191,19 @@ SQL-сұрау орындалған кезде PostgreSQL жоспарлағыш
 
   Әдепкі мәні: `info`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## pg_partman {params[number=1.5;position=prefix;anchor=dbaas-extensions-postgresql-pgpartman]}
 
-## {heading(pg_partman)[id=dbaas-extensions-postgresql-pgpartman]}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Кеңейтім сипаттамасы)}
 
 pg_partman кеңейтімі кестелерді партициялауды (partitioning) кеңейтілген түрде басқаруға арналған. Партициялаудың екі түрі қолданылады: `pg_partman` триггерлері негізіндегі және PostgreSQL-ге ендірілген функционал негізіндегі native түрі. Толығырақ [кеңейтім құжаттамасында](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md).
 
@@ -171,17 +211,22 @@ pg_partman кеңейтімі кестелерді партициялауды (p
 
 PostgreSQL-де native партициялау үшін құпиясөз орнатуға болатын `partman` пайдаланушысы жасалып, бапталады. `pg_partman` триггерлері негізіндегі партициялау үшін `postgres` пайдаланушысын қолдану қажет.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтім параметрлері)}
+
 
 - `database`: кеңейтім жұмыс істеуі тиіс дерекқорлар тізімі.
 
-  {note:info}
+  <info>
+
+  
 
   Егер кеңейтім орнатылған болса, `database` параметрінен оған бұрын енгізілген дерекқорларды өшіруге болмайды, тек жаңаларын қосуға болады.
 
-  {/note}
+  
+
+  </info>
 
 - `interval`: фондық процесс ([background worker](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md#background-worker), BGW) арқылы [run_maintenance()](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md#maintenance-functions) функциясын іске қосу аралығы (секундпен).
 
@@ -201,65 +246,82 @@ PostgreSQL-де native партициялау үшін құпиясөз орна
 
   Әдепкі мәні: `default`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## pg_stat_kcache {params[number=1.6;position=prefix;anchor=dbaas-extensions-postgresql-pgstatkcache]}
 
-## {heading(pg_stat_kcache)[id=dbaas-extensions-postgresql-pgstatkcache]}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Кеңейтім сипаттамасы)}
 
 [pg_stat_kcache](https://github.com/powa-team/pg_stat_kcache) кеңейтімі файлдық жүйе деңгейінде орындалған нақты оқу және жазу операциялары туралы статистиканы жинайды.
 
-{note:info}
+<info>
 
-Бұл кеңейтімнің жұмыс істеуі үшін {linkto(#dbaas-extensions-postgresql-pgstatstatements)[text=pg_stat_statements]} кеңейтімі қажет. Егер ол әлі орнатылмаған болса, орнату автоматты түрде орындалады.
 
-{/note}
 
-{/tab}
+Бұл кеңейтімнің жұмыс істеуі үшін [pg_stat_statements](#dbaas-extensions-postgresql-pgstatstatements) кеңейтімі қажет. Егер ол әлі орнатылмаған болса, орнату автоматты түрде орындалады.
 
-{tab(Кеңейтім параметрлері)}
+</info>
+
+</tabpanel>
+<tabpanel>
+
+
 
 `database`: кеңейтім жұмыс істеуі тиіс дерекқорлар тізімі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## pg_stat_statements {params[number=1.7;position=prefix;anchor=dbaas-extensions-postgresql-pgstatstatements]}
 
-## {heading(pg_stat_statements)[id=dbaas-extensions-postgresql-pgstatstatements]}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Кеңейтім сипаттамасы)}
 
 [pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html) кеңейтімі PostgreSQL серверінің барлық SQL-өрнектерді (SQL statements) жоспарлау және орындау статистикасын бақылауға мүмкіндік береді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтім параметрлері)}
+
 
 `database`: кеңейтім жұмыс істеуі тиіс дерекқорлар тізімі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## PostGIS {params[number=1.8;position=prefix;anchor=dbaas-extensions-postgresql-postgis]}
 
-## {heading(PostGIS)[id=dbaas-extensions-postgresql-postgis]}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Кеңейтім сипаттамасы)}
 
 [PostGIS](http://postgis.net/) кеңейтімі PostgreSQL жүйесіне географиялық объектілермен жұмыс істеу мүмкіндіктерін қосады. Кеңістіктік деректердің бірнеше типі іске асырылады, геодеректерді сақтау, индекстеу және өңдеу қолдау көрсетіледі.
 
-Кеңейтіммен жұмыс істеу туралы толығырақ {linkto(../../how-to-guides/using-postgis#dbaas-using-postgis)[text=PostgreSQL жүйесінде PostGIS кеңейтімін пайдалану]} бөлімінде.
+Кеңейтіммен жұмыс істеу туралы толығырақ [PostgreSQL жүйесінде PostGIS кеңейтімін пайдалану](../../how-to-guides/using-postgis#dbaas-using-postgis) бөлімінде.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтім параметрлері)}
+
 
 - `database`: кеңейтім жұмыс істеуі тиіс дерекқорлар тізімі.
 
@@ -267,7 +329,9 @@ PostgreSQL-де native партициялау үшін құпиясөз орна
 
   Әдепкі мәні: қолжетімді кеңейтімдердің ешқайсысы таңдалмаған.
 
-  {cut(Орнатуға қолжетімді кеңейтімдер)}
+  <details>
+  <summary>Орнатуға қолжетімді кеңейтімдер</summary>
+
 
   <!-- prettier-ignore -->
   | Атауы    |  Сипаттамасы |
@@ -278,23 +342,29 @@ PostgreSQL-де native партициялау үшін құпиясөз орна
   | [postgis_topology](https://postgis.net/docs/Topology.html)                                  | Топологиялық объектілерді басқаруға арналған деректер типтері мен функцияларды іске асырады |
   | [pgrouting](http://pgrouting.org/)                                                          | Геокеңістіктік маршруттауға арналған функционал қосады |
 
-  {/cut}
+  
+  </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## postgres_extensions {params[number=1.9;position=prefix;anchor=dbaas-extensions-postgresql-postgresextensions]}
 
-## {heading(postgres_extensions)[id=dbaas-extensions-postgresql-postgresextensions]}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Кеңейтім сипаттамасы)}
 
 Қосымша баптауды қажет етпейтін танымал PostgreSQL кеңейтімдерінің жиыны. Орнату үшін бір немесе бірнеше кеңейтімді таңдай аласыз, олар **Кеңейтім параметрлері** қойындысында тізілген.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтім параметрлері)}
+
 
 - `databases`: кеңейтім жұмыс істеуі тиіс дерекқорлар тізімі.
 
@@ -302,7 +372,9 @@ PostgreSQL-де native партициялау үшін құпиясөз орна
 
   Әдепкі мәні: тізімдегі барлық қолжетімді кеңейтімдер таңдалған.
 
-  {cut(Орнатуға қолжетімді кеңейтімдер)}
+  <details>
+  <summary>Орнатуға қолжетімді кеңейтімдер</summary>
+
 
   <!-- prettier-ignore -->
   | Атауы    |  Сипаттамасы |
@@ -317,7 +389,7 @@ PostgreSQL-де native партициялау үшін құпиясөз орна
   | [dblink](https://www.postgresql.org/docs/current/contrib-dblink-function.html)          | Ағымдағы сессиядан қашықтағы (remote) PostgreSQL дерекқорына SQL-сұрау орындауға мүмкіндік береді |
   | [dict_int](https://www.postgresql.org/docs/current/dict-int.html)                       | Толықмәтіндік іздеуге арналған қосымша сөздік шаблонының мысалын ұсынады. Сөздік бүтін сандарды (таңбалы және таңбасыз) индекстеуге мүмкіндік береді. Соның арқасында бірегей сөздер тізімі шектен тыс ұлғаймайды және іздеу жылдамдығы артады |
   | [dict_xsyn](https://www.postgresql.org/docs/current/dict-xsyn.html)                     | Толықмәтіндік іздеуге арналған қосымша сөздік шаблонының мысалын ұсынады. Сөздік сөздерді синонимдер топтарына ауыстырады, бұл олардың синонимдері бойынша іздеуге мүмкіндік береді |
-  | [earthdistance](https://www.postgresql.org/docs/current/earthdistance.html)             | Жер бетіндегі нүктелер арасындағы қашықтықты екі тәсілмен есептеуге мүмкіндік береді: [кубтар бойынша](https://postgrespro.ru/docs/postgresql/15/earthdistance#id-1.11.7.24.7) және [нүктелер бойынша](https://postgrespro.ru/docs/postgresql/15/earthdistance#id-1.11.7.24.8).<br><br>Есептеулер кезінде Жер мінсіз сфера деп есептеледі. Егер бұл тым дөрекі жуықтау болса, {linkto(#dbaas-extensions-postgresql-postgis)[text=PostGIS]} кеңейтімін пайдаланыңыз.<br><br>**Тәуелділіктер:** `cube` кеңейтімі. Егер ол орнатылмаған болса, орнату автоматты түрде орындалады |
+  | [earthdistance](https://www.postgresql.org/docs/current/earthdistance.html)             | Жер бетіндегі нүктелер арасындағы қашықтықты екі тәсілмен есептеуге мүмкіндік береді: [кубтар бойынша](https://postgrespro.ru/docs/postgresql/15/earthdistance#id-1.11.7.24.7) және [нүктелер бойынша](https://postgrespro.ru/docs/postgresql/15/earthdistance#id-1.11.7.24.8).<br><br>Есептеулер кезінде Жер мінсіз сфера деп есептеледі. Егер бұл тым дөрекі жуықтау болса, [PostGIS](#dbaas-extensions-postgresql-postgis) кеңейтімін пайдаланыңыз.<br><br>**Тәуелділіктер:** `cube` кеңейтімі. Егер ол орнатылмаған болса, орнату автоматты түрде орындалады |
   | [fuzzystrmatch](https://www.postgresql.org/docs/current/fuzzystrmatch.html)             | Жолдардың ұқсастық деңгейін және жолдар арасындағы қашықтықты анықтауға арналған функцияларды ұсынады |
   | [hstore](https://www.postgresql.org/docs/current/hstore.html)                           | Бір мән ішінде кілт/мән жолдары жұптарын сақтау үшін `hstore` деректер типін іске асырады |
   | [intarray](https://www.postgresql.org/docs/current/intarray.html)                       | `NULL` мәндері жоқ бүтін сандар массивтерімен жұмыс істеуге арналған функциялар мен операторларды ұсынады |
@@ -336,32 +408,39 @@ PostgreSQL-де native партициялау үшін құпиясөз орна
   | [uuid-ossp](https://www.postgresql.org/docs/current/uuid-ossp.html)                     | Стандартты алгоритмдерді пайдалана отырып, әмбебап бірегей идентификаторларды (UUIDs) генерациялауға арналған функцияларды ұсынады |
   | [xml2](https://www.postgresql.org/docs/current/xml2.html)                               | XML-пен жұмыс істеуге арналған функцияларды ұсынады. XPath сұрауларын және XSLT түрлендірулерін орындауға болады |
 
-  {/cut}
+  
+  </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## TimescaleDB {params[number=1.10;position=prefix;anchor=dbaas-extensions-postgresql-timescaledb]}
 
-## {heading(TimescaleDB)[id=dbaas-extensions-postgresql-timescaledb]}
+<tabs>
+<tablist>
+<tab>Кеңейтім сипаттамасы</tab>
+<tab>Кеңейтім параметрлері</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Кеңейтім сипаттамасы)}
 
 [TimescaleDB](https://docs.timescale.com/) кеңейтімі PostgreSQL жүйесіне уақыттық қатарлармен (time series) жұмыс істеуге арналған кеңейтілген мүмкіндіктерді қосады. Гиперкестелерде (hypertables) сақталатын уақыттық қатарлар деректерімен жұмыс істеу үшін PostgreSQL стандартты SQL синтаксисіне толық қолдау қамтамасыз етілген. Уақыттық қатарлар деректері бар гиперкестелерді уақыт және кеңістік бойынша автоматты түрде партициялау қолдау көрсетіледі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтім параметрлері)}
+
 
 `database`: кеңейтім жұмыс істеуі тиіс дерекқорлар тізімі.
 
-{note:info}
+<info>
+
+
 
 Егер кеңейтім орнатылған болса, `database` параметрінен оған бұрын енгізілген дерекқорларды өшіруге болмайды, тек жаңаларын қосуға болады.
 
-{/note}
+</info>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

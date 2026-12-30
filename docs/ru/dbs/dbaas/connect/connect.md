@@ -1,297 +1,212 @@
-# {heading(Подключение к БД)[id=dbaas-connect]}
+# Подключение к БД {params[number=1;position=prefix;anchor=dbaas-connect]}
 
-К БД развернутых в {var(cloud)} инстансов можно подключиться с помощью SDK.
+К БД развернутых в VK Cloud инстансов можно подключиться с помощью SDK.
 
-{ifndef(public)}
-Чтобы получить информацию для подключения:
 
-1. {linkto(../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]} в личный кабинет {var(cloud)}.
-1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
-1. В списке инстансов БД откройте настройки нужной БД, нажав на ее имя:
+## PostgreSQL {params[number=1.1;position=prefix;anchor=dbaas-connect-postgresql]}
 
-   * На вкладке **Информация** приведен внутренний и внешний IP-адрес.
-   * На вкладке **Пользователи** приведено название БД и имя ее пользователя.
 
-{note:info}
-Пароль пользователя БД задается при {linkto(../instructions/create#dbaas-create)[text=создании БД]}. Возможность восстановления пароля не предусмотрена.
-{/note}
-{/ifndef}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+<tab>ODBC</tab>
+</tablist>
+<tabpanel>
 
-{ifndef(private-pg, private-pg-pdf)}
-## {heading(PostgreSQL)[id=dbaas-connect-postgresql]}
-{/ifndef}
 
-{ifdef(private-pg, private-pg-pdf)}
-## {heading(PostgreSQL, Postgres Pro Standard, Postgres Pro Enterprise)[id=dbaas-connect-postgresql]}
-{/ifdef}
-
-{tabs}
-
-{tab(PHP)}
 
 1. Убедитесь, что [PHP](https://www.php.net/manual/ru/install.php) и [composer](https://getcomposer.org/doc/) установлены.
 1. [Установите](https://www.php.net/manual/ru/book.pgsql.php) библиотеку `php-pgsql`.
 1. Подключитесь к базе данных с помощью функции `pg_connect()`:
 
-   {ifdef(public)}
    ```php
    $conn = pg_connect("host=<IP-АДРЕС> dbname=<БД> user=<ПОЛЬЗОВАТЕЛЬ> password=<ПАРОЛЬ> sslmode=<РЕЖИМ_ПОДКЛЮЧЕНИЯ>");
    ```
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   ```php
-   $conn = pg_connect("host=<IP-АДРЕС> dbname=<БД> user=<ПОЛЬЗОВАТЕЛЬ> password=<ПАРОЛЬ>");
-   ```
-   {/ifndef}
 
    Здесь:
    
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-   {ifdef(public)}
-   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=Использование TLS-протокола для подключения к PostgreSQL]}.
-   {/ifdef}
+   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье [Использование TLS-протокола для подключения к PostgreSQL](../how-to-guides/tls-connect#dbaas-tls-connect).
+   
 
 Подробнее о подключении к PostgreSQL в PHP читайте в [документации](https://www.php.net/manual/ru/book.pgsql.php).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Убедитесь, что Python [установлен](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Установите](https://www.psycopg.org/docs/install.html#quick-install) модуль `psycopg`.
 1. Подключитесь к базе данных с помощью функции `connect()`:
 
-   {ifdef(public)}
    ```python
    import psycopg2
 
    conn = psycopg2.connect("host=<IP-АДРЕС> dbname=<БД> user=<ПОЛЬЗОВАТЕЛЬ> password=<ПАРОЛЬ> sslmode=<РЕЖИМ_ПОДКЛЮЧЕНИЯ>")
    ```
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   ```python
-   import psycopg2
-
-   conn = psycopg2.connect("host=<IP-АДРЕС> dbname=<БД> user=<ПОЛЬЗОВАТЕЛЬ> password=<ПАРОЛЬ>")
-   ```
-   {/ifndef}
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД;
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-   {ifdef(public)}
-   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=Использование TLS-протокола для подключения к PostgreSQL]}.
-   {/ifdef}
+   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье [Использование TLS-протокола для подключения к PostgreSQL](../how-to-guides/tls-connect#dbaas-tls-connect).
+   
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Убедитесь, что Ruby [установлен](https://www.ruby-lang.org/ru/documentation/installation/).
 1. [Установите](https://www.rubydoc.info/gems/pg#how-to-install) библиотеку `pg`.
 1. Подключитесь к БД с помощью функции `PGconn.connect()`:
 
-   {ifdef(public)}
    ```ruby
    require "pg"
 
    conn = PGconn.connect(:host => '<IP-АДРЕС>', :dbname => '<БД>', :user='<ПОЛЬЗОВАТЕЛЬ>', :password => '<ПАРОЛЬ>', :sslmode => '<РЕЖИМ_ПОДКЛЮЧЕНИЯ>')
    ```
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   ```ruby
-   require "pg"
-
-   conn = PGconn.connect(:host => '<IP-АДРЕС>', :dbname => '<БД>', :user='<ПОЛЬЗОВАТЕЛЬ>', :password => '<ПАРОЛЬ>')
-   ```
-   {/ifndef}
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-   {ifdef(public)}
-   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=Использование TLS-протокола для подключения к PostgreSQL]}.
-   {/ifdef}
+   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье [Использование TLS-протокола для подключения к PostgreSQL](../how-to-guides/tls-connect#dbaas-tls-connect).
+   
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. Убедитесь, что [Oracle Java](http://www.java.com/en/download/manual.jsp) или [OpenJDK](http://openjdk.java.net) установлены.
 1. [Установите](http://jdbc.postgresql.org/download/) JDBC-драйвер для PostgreSQL.
 1. Подключитесь к базе данных с помощью функции `DriverManager.getConnection()`:
 
-   {ifdef(public)}
    ```java
    import java.sql.*;
 
    Connection conn = DriverManager.getConnection("jdbc:postgresql://<IP-АДРЕС>/<БД>?sslmode=<РЕЖИМ_ПОДКЛЮЧЕНИЯ>", "<ПОЛЬЗОВАТЕЛЬ>", "<ПАРОЛЬ>");
    ```
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   ```java
-   Connection conn = DriverManager.getConnection("jdbc:postgresql://<IP-АДРЕС>/<БД>", "<ПОЛЬЗОВАТЕЛЬ>", "<ПАРОЛЬ>");
-   ```
-   {/ifndef}
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   * `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-   {ifdef(public)}
-   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=Использование TLS-протокола для подключения к PostgreSQL]}.
-   {/ifdef}
+   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье [Использование TLS-протокола для подключения к PostgreSQL](../how-to-guides/tls-connect#dbaas-tls-connect).
+   
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. Убедитесь, что Node.js [установлен](https://nodejs.org/ru/download).
 1. [Установите](https://node-postgres.com/) модули `node-postgres`.
 1. Подключитесь к базе данных с помощью функции `pg.Client()`:
 
-   {ifdef(public)}
    ```javascript
    var pg = require('pg');
    var conn = new pg.Client("postgres://<ПОЛЬЗОВАТЕЛЬ>:<ПАРОЛЬ>@<IP-АДРЕС>/<БД>?sslmode=<РЕЖИМ_ПОДКЛЮЧЕНИЯ>");
    ```
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   ```js
-   var pg = require('pg');
-   var conn = new pg.Client("postgres://<ПОЛЬЗОВАТЕЛЬ>:<ПАРОЛЬ>@<IP-АДРЕС>/<БД>");
-   ```
-   {/ifndef}
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-   {ifdef(public)}
-   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=Использование TLS-протокола для подключения к PostgreSQL]}.
-   {/ifdef}
+   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье [Использование TLS-протокола для подключения к PostgreSQL](../how-to-guides/tls-connect#dbaas-tls-connect).
+   
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ODBC)}
+
 
 1. [Установите](https://www.postgresql.org/ftp/odbc/versions/) драйвер ODBC.
 1. Подключитесь к базе данных:
 
-   {ifdef(public)}
    ```console
    Driver={PostgreSQL UNICODE}; Server="<IP-АДРЕС>"; Port=5432; Database="<БД>"; Uid="<ПОЛЬЗОВАТЕЛЬ>"; Pwd="<ПАРОЛЬ>"; Sslmode=<РЕЖИМ_ПОДКЛЮЧЕНИЯ>;
    ```
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   ```console
-   Driver={PostgreSQL UNICODE}; Server="<IP-АДРЕС>"; Port=5432; Database="<БД>"; Uid="<ПОЛЬЗОВАТЕЛЬ>"; Pwd="<ПАРОЛЬ>";
-   ```
-   {/ifndef}
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-   {ifdef(public)}
-   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье {linkto(../how-to-guides/tls-connect#dbaas-tls-connect)[text=Использование TLS-протокола для подключения к PostgreSQL]}.
-   {/ifdef} 
+   - `<РЕЖИМ_ПОДКЛЮЧЕНИЯ>` — параметр, определяющий режим подключения к БД. Для подключения с шифрованием трафика укажите значение `require`, для подключения без шифрования — `disable`. Подробнее в статье [Использование TLS-протокола для подключения к PostgreSQL](../how-to-guides/tls-connect#dbaas-tls-connect).
+    
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{ifndef(public)}
-{tab(Shell)}
+## MySQL {params[number=1.2;position=prefix;anchor=dbaas-connect-mysql]}
 
-```shell
-psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
-```
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+<tab>ODBC</tab>
+</tablist>
+<tabpanel>
 
-Здесь:
 
-* `<IP-АДРЕС>` — внутренний IP-адрес.
-* `<БД>` — название БД.
-* `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
-
-{/tab}
-{/ifndef}
-
-{/tabs}
-
-{ifdef(public)}
-## {heading(MySQL)[id=dbaas-connect-mysql]}
-
-{tabs}
-
-{tab(PHP)}
 
 1. Убедитесь, что [PHP](https://www.php.net/manual/ru/install.php) и [composer](https://getcomposer.org/doc/) установлены.
 1. [Установите](https://www.php.net/manual/ru/book.mysql.php) библиотеку `php-mysql`.
@@ -313,9 +228,10 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
 
 Подробнее о подключении к MySQL в PHP читайте в [документации](https://www.php.net/manual/ru/set.mysqlinfo.php).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Убедитесь, что Python [установлен](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Установите](https://dev.mysql.com/doc/connector-python/en/) модуль `mysql.connector`.
@@ -335,9 +251,10 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Убедитесь, что Ruby [установлен](https://www.ruby-lang.org/ru/documentation/installation/).
 1. [Установите](https://rubygems.org/gems/mysql2/versions/0.5.2) модуль `mysql2`.
@@ -357,9 +274,10 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. Установите [Oracle Java](http://www.java.com/en/download/manual.jsp) или [OpenJDK](http://openjdk.java.net).
 1. [Установите](http://dev.mysql.com/downloads/connector/j/) JDBC-драйвер для MySQL.
@@ -379,9 +297,10 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. Установите [Node.js](https://nodejs.org/ru/download).
 1. [Установите](https://github.com/mysqljs/mysql) модуль `mysql`.
@@ -406,9 +325,10 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ODBC)}
+
 
 1. [Установите](https://dev.mysql.com/downloads/connector/odbc/) драйвер ODBC.
 1. Подключитесь к базе данных:
@@ -425,21 +345,29 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Tarantool {params[number=1.3;position=prefix;anchor=dbaas-connect-tarantool]}
 
-{ifdef(public)}
-## {heading(Tarantool)[id=dbaas-connect-tarantool]}
+<info>
 
-{note:info}
+
 К БД Tarantool можно подключиться как гостевой пользователь.
-{/note}
 
-{tabs}
+</info>
 
-{tab(PHP)}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Java</tab>
+<tab>Shell</tab>
+<tab>Go</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Убедитесь, что [PHP](https://www.php.net/manual/ru/install.php) и [composer](https://getcomposer.org/doc/) установлены.
 1. [Установите](https://github.com/tarantool-php/client#installation) библиотеку `tarantool/client`.
@@ -460,9 +388,10 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
 
 Подробнее о подключении к Tarantool в PHP читайте в [документации](https://www.tarantool.io/ru/doc/latest/how-to/getting_started_php/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. [Установите](https://wiki.python.org/moin/BeginnersGuide/Download) Python.
 1. [Установите](https://github.com/tarantool/tarantool-python#download-and-install) модуль `tarantool`.
@@ -483,9 +412,10 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
 
 Подробнее о подключении к Tarantool в Python читайте в [документации](https://www.tarantool.io/ru/doc/latest/how-to/getting_started_python/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Java)}
+
 
 1. Установите [Oracle Java](http://www.java.com/en/download/manual.jsp) или [OpenJDK](http://openjdk.java.net).
 1. [Установите](https://github.com/tarantool/cartridge-java/) Java-коннектор `cartridge-java`.
@@ -504,9 +434,10 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Shell)}
+
 
 1. [Установите](https://www.tarantool.io/ru/download/os-installation/) Tarantool.
 1. Подключитесь к базе данных:
@@ -521,9 +452,10 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Go)}
+
 
 1. Убедитесь, что Go [установлен](https://go.dev/doc/install).
 1. [Установите](https://github.com/tarantool/go-tarantool#installation) библиотеку `go-tarantool`.
@@ -549,23 +481,29 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
 
 Подробнее о подключении к Tarantool в Go читайте в [документации](https://www.tarantool.io/ru/doc/latest/how-to/getting_started_go/).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## ClickHouse {params[number=1.4;position=prefix;anchor=dbaas-connect-clickhouse]}
 
-## {heading(ClickHouse)[id=dbaas-connect-clickhouse]}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+<tab>ODBC</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(PHP)}
 
 1. Убедитесь, что [PHP](https://www.php.net/manual/ru/install.php) и [composer](https://getcomposer.org/doc/) установлены.
 1. [Установите](https://www.php.net/manual/en/book.curl.php) `php-curl`.
 1. [Установите](https://github.com/smi2/phpClickHouse) модуль `smi2/phpclickhouse`.
 1. Подключитесь к базе данных:
 
-   {ifdef(public)}
    ```php
    require_once __DIR__ . '/vendor/autoload.php';
 
@@ -578,41 +516,24 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
    $db = new ClickHouseDB\Client($config);
    $db->database('<БД>');
    ```
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   ```php
-   composer require smi2/phpclickhouse
-
-   $config = [
-       'host' => '<IP-АДРЕС>',
-       'port' => '<ПОРТ>',
-       'username' => '<ПОЛЬЗОВАТЕЛЬ>',
-       'password' => '<ПАРОЛЬ>'
-   ];
-   $db = new ClickHouseDB\Client($config);
-   $db->database('<БД>');
-   ```
-   {/ifndef}
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОРТ>` — порт подключения, стандартный — `8123`.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Убедитесь, что Python [установлен](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Установите](https://clickhouse-driver.readthedocs.io/en/latest/api.html) драйвер `clickhouse-driver`.
@@ -626,59 +547,45 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Убедитесь, что Ruby [установлен](https://www.ruby-lang.org/ru/documentation/installation/).
 1. [Установите](https://github.com/shlima/click_house) драйвер `ClickHouse`.
 1. Подключитесь к базе данных с помощью класса `Connection`:
 
-   {ifdef(public)}
    ```ruby
    require "clickhouse"
 
    conn = Clickhouse::Connection.new(:url => '<IP-АДРЕС>', :database => '<БД>', :username => '<ПОЛЬЗОВАТЕЛЬ>', :password => '<ПАРОЛЬ>')
    ```
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   ```ruby
-   require "clickhouse"
-
-   conn = Clickhouse::Connection.new(:url => 'http://<IP-АДРЕС>:8123', :database => '<БД>', :username => '<ПОЛЬЗОВАТЕЛЬ>', :password => '<ПАРОЛЬ>')
-   ```
-   {/ifndef}
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. Убедитесь, что [Oracle Java](http://www.java.com/en/download/manual.jsp) или [OpenJDK](http://openjdk.java.net) установлен.
 1. [Установите](https://github.com/ClickHouse/clickhouse-java) JDBC-драйвер для ClickHouse.
@@ -694,22 +601,19 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОРТ>` — порт подключения, стандартный — `8123`.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. [Установите](https://nodejs.org/ru/download) Node.js.
 1. [Установите](https://clickhouse.com/docs/en/integrations/language-clients/nodejs) модуль `ClickHouse JS`.
@@ -731,22 +635,19 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОРТ>` — порт подключения, стандартный — `8123`.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ODBC)}
+
 
 1. [Установите](https://github.com/ClickHouse/clickhouse-odbc) ODBC-драйвер для ClickHouse.
 1. Подключитесь к базе данных:
@@ -759,45 +660,30 @@ psql -h <IP-АДРЕС> -p 5432 -d <БД> -U <ПОЛЬЗОВАТЕЛЬ> -W
 
    - `<ПУТЬ>` — путь до ODBC-драйвера ClickHouse.
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<БД>` — имя БД.
    - `<ПОРТ>` — порт подключения, стандартный — `8123`.
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{ifndef(public)}
-{tab(Shell)}
+## MongoDB {params[number=1.5;position=prefix;anchor=dbaas-connect-mongodb]}
 
-```shell
-clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <ПОЛЬЗОВАТЕЛЬ> --ask-password
-```
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>JDBC</tab>
+<tab>Node.js</tab>
+</tablist>
+<tabpanel>
 
-Здесь:
 
-* `<IP-АДРЕС>` — внутренний IP-адрес.
-* `<БД>` — название БД.
-* `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
-
-{/tab}
-{/ifndef}
-
-{/tabs}
-
-{ifdef(public)}
-## {heading(MongoDB)[id=dbaas-connect-mongodb]}
-
-{tabs}
-
-{tab(PHP)}
 
 1. Убедитесь, что [PHP](https://www.php.net/manual/ru/install.php) и [composer](https://getcomposer.org/doc/) установлены.
 1. [Установите](https://www.php.net/manual/en/mongodb.tutorial.library.php) PHP-библиотеку для MongoDB.
@@ -814,9 +700,10 @@ clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <�
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python)}
+
 
 1. Убедитесь, что Python [установлен](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Установите](https://www.mongodb.com/docs/drivers/pymongo/) драйвер `PyMongo`.
@@ -836,9 +723,10 @@ clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <�
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(JDBC)}
+
 
 1. Убедитесь, что [Oracle Java](http://www.java.com/en/download/manual.jsp) или [OpenJDK](http://openjdk.java.net) установлен.
 1. [Установите](https://www.mongodb.com/docs/atlas/data-federation/query/sql/drivers/jdbc/connect/) JDBC-драйвер для MongoDB.
@@ -859,9 +747,10 @@ clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <�
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Node.js)}
+
 
 1. [Установите](https://nodejs.org/ru/download) Node.js.
 1. [Установите](https://www.mongodb.com/docs/drivers/node/current/) драйвер для MongoDB.
@@ -885,22 +774,27 @@ clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <�
    - `<ПОЛЬЗОВАТЕЛЬ>` — имя пользователя БД.
    - `<ПАРОЛЬ>` — пароль пользователя БД.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Redis {params[number=1.6;position=prefix;anchor=dbaas-connect-redis]}
 
-## {heading(Redis)[id=dbaas-connect-redis]}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>Ruby</tab>
+<tab>Java</tab>
+<tab>Node.js</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(PHP)}
 
 1. Убедитесь, что [PHP](https://www.php.net/manual/ru/install.php) и [composer](https://getcomposer.org/doc/) установлены.
 1. [Установите](https://github.com/predis/predis) `predis`.
 1. Подключитесь к базе данных:
 
-   {ifdef(public)}
    ```php
    require_once __DIR__ . '/vendor/autoload.php';
 
@@ -908,29 +802,16 @@ clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <�
 
    $client = new Predis\Client('tcp://<IP-АДРЕС>');
    ```
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   ```php
-   require 'Predis/Autoloader.php';
 
-   Predis\Autoloader::register();
-
-   $client = new Predis\Client('tcp://<IP-АДРЕС>:6379');
-   ```
-   {/ifndef}
-
-   {ifdef(public)}
    Здесь — `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   Здесь `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Python)}
 
 1. Убедитесь, что Python [установлен](https://wiki.python.org/moin/BeginnersGuide/Download).
 1. [Установите](https://github.com/redis/redis-py) клиент `redis-py`.
@@ -944,21 +825,18 @@ clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <�
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<ПОРТ>` — порт подключения, стандартный — `6379`.
 
 Подробнее о подключении к Redis в Python читайте в [документации](https://redis.io/docs/clients/python/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ruby)}
+
 
 1. Убедитесь, что Ruby [установлен](https://www.ruby-lang.org/ru/documentation/installation/).
 1. [Установите](https://www.rubydoc.info/gems/redis) драйвер `redis-rb`.
@@ -972,19 +850,16 @@ clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <�
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<ПОРТ>` — порт подключения, стандартный — `6379`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Java)}
+
 
 1. Убедитесь, что [Oracle Java](http://www.java.com/en/download/manual.jsp) или [OpenJDK](http://openjdk.java.net) установлен.
 1. [Установите](https://github.com/redis/jedis) клиент `Jedis`.
@@ -996,17 +871,13 @@ clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <�
    Jedis jedis = new Jedis("<IP-АДРЕС>");
    ```
 
-   {ifdef(public)}
    Здесь `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   Здесь `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Node.js)}
 
 1. Убедитесь, что Node.js [установлен](https://nodejs.org/ru/download).
 1. [Установите](https://github.com/redis/node-redis) клиент `node-redis`.
@@ -1020,30 +891,13 @@ clickhouse-client --host <IP-АДРЕС> --database <БД> --port 9000 --user <�
 
    Здесь:
 
-   {ifdef(public)}
    - `<IP-АДРЕС>` — внешний IP-адрес инстанса БД.
-   {/ifdef}
+   
 
-   {ifndef(public)}
-   - `<IP-АДРЕС>` — внутренний IP-адрес.
-   {/ifndef}
 
    - `<ПОРТ>` — порт подключения, стандартный — `6379`.
 
 Подробнее о подключении к Redis в Node.js читайте в [документации](https://redis.io/docs/clients/nodejs/).
 
-{/tab}
-
-{ifndef(public)}
-{tab(Shell)}
-
-```shell
-redis-cli -h <IP-АДРЕС> -p 6379
-```
-
-Здесь `<IP-АДРЕС>` — внутренний IP-адрес.
-
-{/tab}
-{/ifndef}
-
-{/tabs}
+</tabpanel>
+</tabs>

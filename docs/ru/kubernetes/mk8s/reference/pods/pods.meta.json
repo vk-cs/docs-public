@@ -1,14 +1,8 @@
 {
-  "title": "Поды",
-  "shortDescription": "Общие сведения о подах в Kubernetes",
-  "metaDescription": "Основные понятия и объекты сервиса Managed Containers в VK Cloud. Узнайте, что такое поды и как они используются в Kubernetes",
-  "sectionTitle": "Поды",
-  "icon": "",
-  "weight": 1,
-  "uuid": "0a0eed62-1fc2-4d56-a518-85a5b27d42ec",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Поды",
+    "shortDescription": "Общие сведения о подах в Kubernetes",
+    "metaDescription": "Основные понятия и объекты сервиса Managed Containers в VK Cloud. Узнайте, что такое поды и как они используются в Kubernetes",
+    "sectionTitle": "Поды",
+    "icon": "",
+    "weight": 1
 }

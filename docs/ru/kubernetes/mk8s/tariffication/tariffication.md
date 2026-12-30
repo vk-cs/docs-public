@@ -1,10 +1,19 @@
-# {heading(Тарификация)[id=mk8s-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=mk8s-tariffication]}
 
-{include(/ru/_includes/_tariffication.md)[tags=pay]}
 
-{include(/ru/_includes/_tariffication.md)[tags=prices]}
+Тарификация производится по принципу «pay as you go»: плата взимается только за потребляемые ресурсы с точностью до минуты.
 
-{include(/ru/_includes/_tariffication.md)[tags=calculator]}
+
+
+
+
+Цены представлены в [настройках проекта](https://msk.cloud.vk.ru/app/project/prices) в соответствии с [прайс-листом](https://cloud.vk.ru/pricelist) или актуальными условиями договора. О том, как работают инструменты, связанные с оплатой сервисов VK Cloud, читайте в разделе [Биллинг](/ru/intro/billing#billing).
+
+
+
+
+
+Для расчета стоимости выбранной конфигурации сервисов воспользуйтесь [калькулятором](https://cloud.vk.ru/pricing/).
 
 Детализация расходов отображается отдельно для master-узлов и worker-узлов. 
 
@@ -15,16 +24,16 @@
 - При остановке кластера тарификация каждого узла прекращается, когда узел останавливается.
 - Тарификация кластера прекращается, когда начинается его удаление.
 
-## {heading(Тарифицируется)[id=mk8s-tariffication-yes]}
+## Тарифицируется {params[number=1.1;position=prefix;anchor=mk8s-tariffication-yes]}
 
 - CPU (vCPU) — за каждое ядро. 1 vCPU соответствует 1 физическому ядру сервера виртуализации.
 - Оперативная память (RAM) — за каждый 1 ГБ оперативной памяти.
-- Диски — за каждый 1 ГБ дискового пространства, цена зависит от {linkto(../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=типа диска]} (SSD, HDD, High-IOPS, Low Latency NVMe).
-- {linkto(../concepts/storage#mk8s-storage-pv-disks)[text=Постоянные тома (PV)]}.
-- {linkto(../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=Сервисные балансировщики нагрузки]}.
-- {linkto(../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адреса]}.
+- Диски — за каждый 1 ГБ дискового пространства, цена зависит от [типа диска](../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types) (SSD, HDD, High-IOPS, Low Latency NVMe).
+- [Постоянные тома (PV)](../concepts/storage#mk8s-storage-pv-disks).
+- [Сервисные балансировщики нагрузки](../../../networks/balancing/concepts/about#balancing-load-balancer-types).
+- [Floating IP-адреса](../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip).
 
-## {heading(Не тарифицируется)[id=mk8s-tariffication-no]}
+## Не тарифицируется {params[number=1.2;position=prefix;anchor=mk8s-tariffication-no]}
 
 - Входящий и исходящий трафик.
 - Мониторинг.

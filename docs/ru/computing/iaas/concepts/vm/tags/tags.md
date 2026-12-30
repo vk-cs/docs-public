@@ -1,8 +1,8 @@
-# {heading(Теги)[id=iaas-tags]}
+# Теги {params[number=1;position=prefix;anchor=iaas-tags]}
 
-Тег — строка, с помощью которой можно классифицировать виртуальные машины в {var(cloud)}. Теги позволяют группировать ВМ, например по окружению, команде или назначению, и быстрее находить нужные при {ifndef(private-cert)}{linkto(../../../../../computing/iaas/instructions/vm/vm-filter#iaas-vm-filter)[text=фильтрации]}{/ifndef}{ifdef(private-cert)}фильтрации{/ifdef}.
+Тег — строка, с помощью которой можно классифицировать виртуальные машины в VK Cloud. Теги позволяют группировать ВМ, например по окружению, команде или назначению, и быстрее находить нужные при [фильтрации](../../../../../computing/iaas/instructions/vm/vm-filter#iaas-vm-filter).
 
-Вы можете {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-tags)[text=присвоить]} тег виртуальной машине, указав его имя и цвет. В OpenStack CLI тег имеет формат `<ИМЯ>^<ЦВЕТ>`, например `env:prod^positive`. Цвет задается одним из следующих значений:
+Вы можете [присвоить](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-tags) тег виртуальной машине, указав его имя и цвет. В OpenStack CLI тег имеет формат `<ИМЯ>^<ЦВЕТ>`, например `env:prod^positive`. Цвет задается одним из следующих значений:
 
 - `validation` — фиолетовый;
 - `negative` — красный;

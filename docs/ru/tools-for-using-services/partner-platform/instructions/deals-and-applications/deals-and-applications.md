@@ -1,3 +1,3 @@
-# {heading(Сделки и заявки)[id=pp-deals-and-applications]}
+# Сделки и заявки {params[number=1;position=prefix;anchor=pp-deals-and-applications]}
 
 Операции по регистрации сделок, отслеживанию статуса открытых заявок на регистрацию и просмотру зарегистрированных сделок.

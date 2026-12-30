@@ -1,14 +1,24 @@
-# {heading(cryptsetup көмегімен дискіні шифрлау)[id=iaas-disk-encrypt]}
+# cryptsetup көмегімен дискіні шифрлау {params[number=1;position=prefix;anchor=iaas-disk-encrypt]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:warn}
-Дискіні шифрлау алдында {linkto(../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=ВМ резервтік көшірмесін жасаңыз]}.
-{/note}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
+Дискіні шифрлау алдында [ВМ резервтік көшірмесін жасаңыз](../../../../storage/backups/instructions/create-backup-copy#backup-copy-create).
+
+</warn>
 
 Виртуалды машинаның дискісін шифрлауды Linux үшін [cryptsetup](https://manpages.ubuntu.com/manpages/trusty/man8/cryptsetup.8.html) көмегімен конфигурациялаңыз.
 
-## {heading(Дайындық қадамдары)[id=iaas-disk-encrypt-preparatory-steps]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=iaas-disk-encrypt-preparatory-steps]}
 
 CentOS 7.9 басқаруындағы Linux тестілік виртуалды машинасын, сондай-ақ шифрланатын қосымша дискіні жасау үшін дайындық қадамдарын орындаңыз.
 
@@ -74,7 +84,7 @@ CentOS 7.9 басқаруындағы Linux тестілік виртуалды 
    lsblk
    ```
 
-## {heading(1. cryptsetup орнатыңыз)[id=iaas-disk-encrypt_install]}
+## 1. cryptsetup орнатыңыз {params[number=1.2;position=prefix;anchor=iaas-disk-encrypt_install]}
 
 Орнату үшін команданы орындаңыз:
 
@@ -82,11 +92,14 @@ CentOS 7.9 басқаруындағы Linux тестілік виртуалды 
 sudo yum install -y cryptsetup cryptsetup-reencrypt
 ```
 
-## {heading(2. Дискіні шифрлаңыз)[id=iaas-disk-encrypt_it]}
+## 2. Дискіні шифрлаңыз {params[number=1.3;position=prefix;anchor=iaas-disk-encrypt_it]}
 
-{note:err}
+<err>
+
+
 [Жүктеушіні баптауды](#iaas-disk-encrypt-param-edit) аяқтағанға дейін виртуалды машинаны қайта іске қосу ВМ-ге қолжетімділіктің жоғалуына әкеледі.
-{/note}
+
+</err>
 
 1. Дискіні [жүктелмейтін](../../instructions/volumes/volumes-manage#iaas-volumes-manage-changing-bootable-attribute) етіңіз.
 1. Дискіні пайдаланатын барлық процестерді тоқтатыңыз:
@@ -141,9 +154,13 @@ sudo yum install -y cryptsetup cryptsetup-reencrypt
    Verify passphrase:
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Құпия фразаны есте сақтаңыз. Онсыз дискіні дешифрлау және ВМ-ді пайдалану мүмкін емес.
-   {/note}
+   
+
+   </warn>
 
 1. Шифрлау процесінің аяқталуын күтіңіз:
 
@@ -201,11 +218,14 @@ sudo yum install -y cryptsetup cryptsetup-reencrypt
       exit
       ```
 
-## {heading(3. Жүктеуші параметрлерін өзгертіңіз)[id=iaas-disk-encrypt-param-edit]}
+## 3. Жүктеуші параметрлерін өзгертіңіз {params[number=1.4;position=prefix;anchor=iaas-disk-encrypt-param-edit]}
 
-{note:err}
+<err>
+
+
 Жүктеушіні баптауды аяқтағанға дейін виртуалды машинаны қайта іске қосу ВМ-ге қолжетімділіктің жоғалуына әкеледі.
-{/note}
+
+</err>
 
 Жүйе жүктелген кезде дискіні дешифрлауға арналған құпия фраза сұралатындай етіп жүктеушіні баптаңыз. Құпия фразаны енгізу үшін виртуалды машинаның [VNC-консолін](../../instructions/vm/vm-console#vm-console-vnc) пайдаланыңыз.
 
@@ -229,7 +249,7 @@ sudo yum install -y cryptsetup cryptsetup-reencrypt
 
 1. ВМ-ді қайта жүктеңіз.
 
-## {heading(4. ВМ-ге қол жеткізіңіз)[id=iaas-disk-encrypt-access]}
+## 4. ВМ-ге қол жеткізіңіз {params[number=1.5;position=prefix;anchor=iaas-disk-encrypt-access]}
 
 1. Виртуалды машинаның [VNC-консоліне](../../instructions/vm/vm-console#vm-console-vnc) өтіңіз. Операциялық жүйе жүктелген кезде консоль шығысында құпия фразаны енгізу сұрауы пайда болады:
 

@@ -1,14 +1,8 @@
 {
-  "title": "Managing spending",
-  "shortDescription": "How to top up the account, set spending limits, and view usage statistics",
-  "metaDescription": "Learn how to manage VK AI Space spending in VK Cloud: top up the billing account, configure limits, and view usage statistics.",
-  "sectionTitle": "Managing spending",
-  "icon": "",
-  "weight": 5,
-  "uuid": "419e8d3c-80b8-49ae-b44d-db07b42e7483",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Managing spending",
+    "shortDescription": "How to top up the account, set spending limits, and view usage statistics",
+    "metaDescription": "Learn how to manage VK AI Space spending in VK Cloud: top up the billing account, configure limits, and view usage statistics.",
+    "sectionTitle": "Managing spending",
+    "icon": "",
+    "weight": 5
 }

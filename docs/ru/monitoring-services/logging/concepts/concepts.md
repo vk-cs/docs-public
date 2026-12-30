@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=logging-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=logging-concepts]}
 
-{ifdef(public)}
 Раздел описывает возможности сервиса и язык для фильтрации логов.
-{/ifdef}

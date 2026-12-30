@@ -1,19 +1,8 @@
 {
-  "title": "PostgreSQL нұсқасын жаңарту",
-  "shortDescription": "Single, Master-Replica, Кластер конфигурацияларындағы инстанстарда PostgreSQL нұсқасын қалай жаңартуға болады",
-  "metaDescription": "Single, Master-Replica, Кластер конфигурацияларындағы инстанстарда PostgreSQL нұсқасын жаңарту.",
-  "sectionTitle": "PostgreSQL нұсқасын жаңарту",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "52034e29-d152-4094-874f-500de392ff75"
+    "title": "PostgreSQL нұсқасын жаңарту",
+    "shortDescription": "Single, Master-Replica, Кластер конфигурацияларындағы инстанстарда PostgreSQL нұсқасын қалай жаңартуға болады",
+    "metaDescription": "Single, Master-Replica, Кластер конфигурацияларындағы инстанстарда PostgreSQL нұсқасын жаңарту.",
+    "sectionTitle": "PostgreSQL нұсқасын жаңарту",
+    "icon": "",
+    "weight": 3
 }

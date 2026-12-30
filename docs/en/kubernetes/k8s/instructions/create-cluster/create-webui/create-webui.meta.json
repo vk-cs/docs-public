@@ -1,13 +1,7 @@
 {
-  "title": "Creating a cluster from management console",
-  "metaDescription": "Learn how to create a Kubernetes cluster using the Managed Containers service on the VK Cloud platform. Recommendations for choosing the cluster configuration depending on the tasks",
-  "sectionTitle": "Creating a cluster from management console",
-  "icon": "",
-  "weight": 1,
-  "uuid": "43cacb8f-b9de-4108-9011-85e2bc24335b",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Creating a cluster from management console",
+    "metaDescription": "Learn how to create a Kubernetes cluster using the Managed Containers service on the VK Cloud platform. Recommendations for choosing the cluster configuration depending on the tasks",
+    "sectionTitle": "Creating a cluster from management console",
+    "icon": "",
+    "weight": 1
 }

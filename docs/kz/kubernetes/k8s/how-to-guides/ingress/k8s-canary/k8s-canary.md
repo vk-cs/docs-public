@@ -1,13 +1,21 @@
-# {heading(Canary Deployment Ingress баптауы)[id=k8s-k8s-canary]}
+# Canary Deployment Ingress баптауы {params[number=1;position=prefix;anchor=k8s-k8s-canary]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұл мақала Kubernetes кластерін жайып орналастыруға және онда [Canary Deployment](https://kubernetes.github.io/ingress-nginx/user-guide/nginx-configuration/annotations/#canary) баптауға Nginx Ingress Annotations көмегімен көмектеседі: echo-сервер үшін Canary Deployment сценарийін орындауға және трафиктің конфигурациялық файлға сәйкес бөлінетініне көз жеткізуге мүмкіндік береді.
 
-## {heading(Дайындық қадамдары)[id=k8s-k8s-canary-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-k8s-canary-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
-1. `kubectl` көмегімен кластерге {linkto(../../../connect/kubectl#k8s-kubectl)[text=қосылыңыз]}.
+
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
+1. `kubectl` көмегімен кластерге [қосылыңыз](../../../connect/kubectl#k8s-kubectl).
 1. Тесттік қосымша жасаңыз:
 
    1. Жоба үшін жаңа аттар кеңістігін жасаңыз:
@@ -22,11 +30,13 @@
    kubectl apply -f https://raw.githubusercontent.com/kubernetes/ingress-nginx/master/docs/examples/http-svc.yaml -n echo-production
    ```
 
-## {heading(1. Ingress ресурсін жасаңыз)[id=k8s-k8s-canary-create-ingress]}
+## 1. Ingress ресурсін жасаңыз {params[number=1.2;position=prefix;anchor=k8s-k8s-canary-create-ingress]}
 
 1. `http-svc.ingress` манифест файлын келесі мазмұнмен жасаңыз:
 
-   {cut(http-svc.ingress)}
+   <details>
+   <summary>http-svc.ingress</summary>
+
 
    ```yaml
     apiVersion: extensions/v1beta1
@@ -45,7 +55,8 @@
               servicePort: 80
     ```
 
-   {/cut}
+   
+   </details>
 
 1. Манифесті кластерде қолданыңыз:
 
@@ -55,7 +66,7 @@
 
    Нәтижесінде қосымша жасалады және сервер `echo.com` адресінен келетін барлық сұрауларға жауап бере бастайды.
 
-## {heading(2. Жайып орналастырылған қосымшаның көшірмесін жасаңыз)[id=k8s-k8s-canary-create-copy-app]}
+## 2. Жайып орналастырылған қосымшаның көшірмесін жасаңыз {params[number=1.3;position=prefix;anchor=k8s-k8s-canary-create-copy-app]}
 
 1. Қосымша үшін аттар кеңістігінің Canary-нұсқасын жасаңыз:
 
@@ -71,7 +82,9 @@
 
 1. Ingress конфигурация файлының Canary-нұсқасын жасаңыз:
 
-   {cut(http-svc.ingress.canary)}
+   <details>
+   <summary>http-svc.ingress.canary</summary>
+
 
    ```yaml
    apiVersion: extensions/v1beta1
@@ -97,7 +110,8 @@
    - `nginx.ingress.kubernetes.io/canary: "true"` — Kubernetes бұл Ingress-ті дербес ретінде қарастырмайды және оны негізгі Ingress-пен байланыстыра отырып, Canary ретінде белгілейді.
    - `nginx.ingress.kubernetes.io/canary-weight: "10"` — барлық сұраулардың шамамен 10%-ы Canary-ге түседі.
 
-   {/cut}
+   
+   </details>
 
 1. Манифесті кластерде қолданыңыз:
 
@@ -105,9 +119,9 @@
    kubectl apply -f http-svc.ingress.canary -n echo-canary
    ```
 
-## {heading(3. Трафиктің бөлінуінің жұмысқа қабілеттілігін тексеріңіз)[id=k8s-k8s-canary-check-traffic]}
+## 3. Трафиктің бөлінуінің жұмысқа қабілеттілігін тексеріңіз {params[number=1.4;position=prefix;anchor=k8s-k8s-canary-check-traffic]}
 
-1. Kubernetes Dashboard көмегімен кластерге {linkto(../../../connect/k8s-dashboard#k8s-k8s-dashboard)[text=қосылыңыз]}.
+1. Kubernetes Dashboard көмегімен кластерге [қосылыңыз](../../../connect/k8s-dashboard#k8s-k8s-dashboard).
 1. **Namespaces** бөліміне өтіңіз.
 1. **Namespace** сүзгісін `All` мәніне ауыстырыңыз.
 1. Бүйірлік мәзірдің төменгі бөлігінде **Ingresses** таңдаңыз.
@@ -117,7 +131,9 @@
 1. `http-svc` үшін **Endpoints** бағанында бір IP-мекенжай көрсетілгеніне көз жеткізіңіз.
 1. Орнатылған конфигурацияға сәйкес сұраулардың бөлінуін `count.rb` скриптін орындап тексеріңіз:
 
-   {cut(count.rb)}
+   <details>
+   <summary>count.rb</summary>
+
 
    ```ruby
    counts = Hash.new(0)
@@ -128,7 +144,8 @@
    puts counts
    ```
 
-   {/cut}
+   
+   </details>
 
    ```console
    ruby count.rb
@@ -140,6 +157,11 @@
 {"echo-production"=>896, "echo-canary"=>104}
 ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-k8s-canary-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=k8s-k8s-canary-delete]}
 
-{include(/kz/_includes/_delete-test-cluster.md)}
+
+Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер сіз кластерді тестілеу мақсатында жасап, ол енді қажет болмаса:
+
+- [тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) оны кейінірек пайдалану үшін;
+- [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

@@ -1,73 +1,67 @@
-# {heading(Zabbix агент)[id=dbaas-zabbix]}
+# Zabbix агент {params[number=1;position=prefix;anchor=dbaas-zabbix]}
 
 Zabbix — это ПО для мониторинга приложений, серверов и сетевых устройств.
-{ifndef(public)}
-Zabbix-агент — расширение Zabbix, может быть развернуто для разных СУБД.
-{/ifndef}
 
-{ifdef(public)}
 Для мониторинга инстансов кластера баз данных можно использовать систему мониторинга Zabbix. Этот раздел не включает в себя информацию о разворачивании сервера мониторинга Zabbix. Он содержит информацию о дополнительно устанавливаемых компонентах, которые расширяют возможности сервера и агентов мониторинга. Предполагается, что вы самостоятельно установите и настроите клиентскую часть системы мониторинга Zabbix агента на инстансах кластера БД.
 
 Многочисленные предустановленные шаблоны, разработанные для Zabbix, позволяют получать информацию о состоянии множества сервисов. Решения совместимы с версиями Zabbix 3.4 и выше.
-{/ifdef}
 
-{ifdef(public)}
-## {heading(Пользовательские параметры)[id=dbaas-zabbix-user-params]}
-{/ifdef}
+## Пользовательские параметры {params[number=1.1;position=prefix;anchor=dbaas-zabbix-user-params]}
 
-{ifdef(private-pdf, private-pg-pdf)}
-{caption(Таблица {counter(table)[id=numb_tab_extension_zabbix_params]} — Параметры для расширения мониторинга Zabbix)[align=right;position=above;id=tab_extension_zabbix_params;number={const(numb_tab_extension_zabbix_params)}]}
-{/ifdef}
-[cols="2,1,4", options="header"]
-|===
-|Параметр
-|Значение по умолчанию
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение по умолчанию</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`server`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP-адрес или имя сервера мониторинга Zabbix. Обязательный параметр</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`listen_port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`10050`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Порт Zabbix-агента для пассивных проверок</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`server_port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`10051`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Порт Zabbix-сервера для активных проверок</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`b64_pkcs12_container`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файл в формате `PKS#12` без пароля, конвертированный в `base4`, содержащий сертификат удостоверяющего центра, закрытый ключ и сертификат Zabbix-агента</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`psk`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Секретный ключ (Pre Shared Key)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`zabbix_agent_version`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`3.4`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Версия Zabbix агента (возможные значения: `3.4` или `5.0`). Параметр доступен для PostgreSQL</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`hostname`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя хоста (с учетом регистра) для отображения на сервере Zabbix. Допустимые символы: латинские строчные, заглавные, цифры и символы: точка, пробел, нижнее подчеркивание, дефис. По умолчанию — имя ВМ инстанса СУБД. Не использовать для кластеров СУБД</p></td>
+</tr>
+</tbody>
+</table>
 
-|`server`
-| ![](../../../../assets/no.svg "inline")
-|IP-адрес или имя сервера мониторинга Zabbix. Обязательный параметр
 
-|`listen_port`
-|`10050`
-|Порт Zabbix-агента для пассивных проверок
-
-|`server_port`
-|`10051`
-|Порт Zabbix-сервера для активных проверок
-
-|`b64_pkcs12_container`
-| ![](../../../../assets/no.svg "inline")
-|Файл в формате `PKS#12` без пароля, конвертированный в `base4`, содержащий сертификат удостоверяющего центра, закрытый ключ и сертификат Zabbix-агента
-
-|`psk`
-| ![](../../../../assets/no.svg "inline")
-|Секретный ключ (Pre Shared Key)
-
-{ifndef(public)}
-|`active_refresh_interval`
-|`120`
-|Время обновления данных в секундах
-{/ifndef}
-
-|`zabbix_agent_version`
-|`3.4`
-|Версия Zabbix агента (возможные значения: `3.4` или `5.0`). Параметр доступен для PostgreSQL {ifdef(private-pg, private-pg-pdf)}и Postgres Pro{/ifdef}
-
-|`hostname`
-| ![](../../../../assets/no.svg "inline")
-|Имя хоста (с учетом регистра) для отображения на сервере Zabbix. Допустимые символы: латинские строчные, заглавные, цифры и символы: точка, пробел, нижнее подчеркивание, дефис. По умолчанию — имя ВМ инстанса СУБД. Не использовать для кластеров СУБД
-|===
-{ifdef(private-pdf, private-pg-pdf)}
-{/caption}
-{/ifdef}
-
-{ifndef(public)}
-Подробная информация о собираемых метриках для каждой СУБД и пример сценария подключения инстансов к серверу мониторинга приведены в [официальной документации](https://mcs.mail.ru/docs/dbs/dbaas/db-extensions/zabbix).
-{/ifndef}
-
-{ifdef(public)}
-## {heading(Мониторинг PostgreSQL)[id=dbaas-zabbix-postgresql-monitoring]}
+## Мониторинг PostgreSQL {params[number=1.2;position=prefix;anchor=dbaas-zabbix-postgresql-monitoring]}
 
 - server (обязательный параметр) — IP-адрес или имя  сервера мониторинга Zabbix.
 - listen_port (default: 10050) — порт Zabbix агента для пассивных проверок.
@@ -88,7 +82,7 @@ Zabbix-агент — расширение Zabbix, может быть разв�
 - PG.URI — tcp://127.0.0.1:5432;
 - PG.DB — postgres.
 
-## {heading(Мониторинг MySQL)[id=dbaas-zabbix-mysql-monitoring]}
+## Мониторинг MySQL {params[number=1.3;position=prefix;anchor=dbaas-zabbix-mysql-monitoring]}
 
 Установка расширения Zabbix Agent для MySQL позволяет собирать перечисленные ниже метрики:
 
@@ -108,13 +102,16 @@ Zabbix-агент — расширение Zabbix, может быть разв�
 
 Для начала использования [импортируйте](https://www.zabbix.com/documentation/current/ru/manual/xml_export_import/templates#%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82) [этот темплейт](https://raw.githubusercontent.com/sergiotocalini/mysbix/master/zbx3.4_template_db_mysql.xml).
 
-{note:warn}
+<warn>
+
+
 В некоторых версиях Zabbix сервер может быть уже установлен темплейт с таким же именем. Рекомендуем перед импортом изменить имя темплейта в xml файле на уникальное, чтобы избежать коллизий.
 
 При выборе версии агента v.5.0 используйте темплейт [Template DB MySQL by Zabbix agent](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent?at=refs%2Fheads%2Frelease%2F5.0) предустановленный на Zabbix сервер версии 5.0 и выше.
-{/note}
 
-## {heading(Мониторинг Galera)[id=dbaas-zabbix-galera-monitoring]}
+</warn>
+
+## Мониторинг Galera {params[number=1.4;position=prefix;anchor=dbaas-zabbix-galera-monitoring]}
 
 Для мониторинга Galera вместе с Zabbix агентом версии 3.4 устанавливаются компоненты темплейта [zabbix-galera-template](https://github.com/MogiePete/zabbix-galera-template), который позволяет собирать перечисленные ниже метрики:
 
@@ -127,7 +124,7 @@ Zabbix-агент — расширение Zabbix, может быть разв�
 
 Для начала использования [импортируйте](https://www.zabbix.com/documentation/current/ru/manual/xml_export_import/templates#%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82) [этот темплейт](https://raw.githubusercontent.com/MogiePete/zabbix-galera-template/master/App-Galera_Cluster.xml).
 
-## {heading(Мониторинг MongoDB)[id=dbaas-zabbix-mongodb-monitoring]}
+## Мониторинг MongoDB {params[number=1.5;position=prefix;anchor=dbaas-zabbix-mongodb-monitoring]}
 
 Установка расширения Zabbix агента для MongoDB позволяет собирать перечисленные ниже метрики:
 
@@ -146,7 +143,7 @@ Zabbix-агент — расширение Zabbix, может быть разв�
 
 При выборе Zabbix агента версии 5.0 будет установлен агент второго поколения, который поддерживает темплейт [Template DB MongoDB node by Zabbix Agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mongodb/template_db_mongodb.xml?at=refs%2Fheads%2Frelease%2F5.0) предустановленный на Zabbix server версии 5.0 и выше. Установите значение макроса “{$MONGODB.CONNSTRING}” равное “mcs_mongodb" для авторизации на наблюдаемом хосте.
 
-## {heading(Мониторинг ClickHouse)[id=dbaas-zabbix-clickhouse-monitoring]}
+## Мониторинг ClickHouse {params[number=1.6;position=prefix;anchor=dbaas-zabbix-clickhouse-monitoring]}
 
 Установка расширения Zabbix Agent для ClickHouse позволяет собирать перечисленные ниже метрики:
 
@@ -171,7 +168,7 @@ Zabbix-агент — расширение Zabbix, может быть разв�
 - zabbix_clickhouse_password — для использования значения в макросе “{$CLICKHOUSE.PASSWORD}”
 - mcs_user — для макроса {$CLICKHOUSE.USER}.
 
-## {heading(Мониторинг Redis)[id=dbaas-zabbix-redis-monitoring]}
+## Мониторинг Redis {params[number=1.7;position=prefix;anchor=dbaas-zabbix-redis-monitoring]}
 
 Установка расширения Zabbix агент для Redis позволяет собирать перечисленные ниже метрики:
 
@@ -190,17 +187,20 @@ Zabbix-агент — расширение Zabbix, может быть разв�
 
 При выборе Zabbix агента версии 5.0 будет установлен агент второго поколения, который поддерживает темплейт [Template DB Redis](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/redis?at=release/5.0) предустановленный на zabbix-server v5.0 и выше.
 
-## {heading(Пример сценария подключения инстансов к серверу мониторинга)[id=dbaas-zabbix-example-connection]}
+## Пример сценария подключения инстансов к серверу мониторинга {params[number=1.8;position=prefix;anchor=dbaas-zabbix-example-connection]}
 
 1. Обеспечьте сетевую связность инстанса и сервера мониторинга по портам для активных и пассивных проверок ([подробнее здесь](https://www.zabbix.com/documentation/current/ru/manual/appendix/items/activepassive)).
 1. Определитесь с методом шифрования передаваемых данных (без шифрования, TLS или PSK). При установке Zabbix агента вы можете выбрать оба метода защиты соединения, в таком случае в процессе эксплуатации способ шифрования можно будет изменять меняя конфигурацию подключения только на сервере ([подробнее здесь](https://www.zabbix.com/documentation/current/ru/manual/encryption)).
 1. Установите Zabbix агент на инстанс или все экземпляры кластера с желаемыми пользовательскими параметрами.
 1. Подключите инстансы к Zabbix серверу в разделе Configuration -> Hosts -> Create Hosts ([подробнее здесь](https://www.zabbix.com/documentation/5.4/ru/manual/config/hosts/host)).
 
-   {note:warn}
+   <warn>
+
+   
    Используйте короткое имя инстанса (hostname -s) для значения полей Host name, PSK identity (если используется PSK).
-   {/note}
+   
+
+   </warn>
 
 1. Назначьте темплейт(ы) мониторинга для инстанса или для группы в которую входит инстанс ([подробнее здесь](https://www.zabbix.com/documentation/5.4/ru/manual/config/templates/linking)).
 1. Через 10 минут убедитесь, что данные от агента поступают на сервер в разделе Monitoring -> Latest Data, отфильтровав содержимое по имени инстанса. Исторические сведения по метрикам вы можете просмотреть там же — в последней колонке.
-{/ifdef}

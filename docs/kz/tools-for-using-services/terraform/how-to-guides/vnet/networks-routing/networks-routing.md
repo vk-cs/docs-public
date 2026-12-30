@@ -1,6 +1,13 @@
-# {heading(Сы желілер арасындағы трафикті маршрутизациялау)[id=terraform-networks-routing]}
+# Сы желілер арасындағы трафикті маршрутизациялау {params[number=1;position=prefix;anchor=terraform-networks-routing]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Төменде Terraform көмегімен екі желі арасында маршрутизацияны баптау мысалы келтірілген.
 
@@ -13,17 +20,15 @@
 - Маршрутизаторларда виртуалды машинаның порты арқылы басқа subnet-ке апаратын статикалық маршруттар бапталған.
 - Әр subnet-те бір виртуалды машина жасалған. Жариялы желідегі виртуалды машинаның Floating IP-адресі бар.
 
-  Бұл машиналар {linkto(#terraform-networks-routing-check[text=желілер арасындағы маршрутизация баптауын тексеру үшін]} пайдаланылады): олардың арасындағы сәтті пинг дұрыс бапталғанын растайды.
+  Бұл машиналар [Квоталарды](#terraform-networks-routing-check[text=желілер арасындағы маршрутизация баптауын тексеру үшін]} пайдаланылады): олардың арасындағы сәтті пинг дұрыс бапталғанын растайды.
 
-![Мысал инфрақұрылымы](assets/infrastructure-scheme.png){params[noBorder=true]}
+<img src="assets/infrastructure-scheme.png" alt="Мысал инфрақұрылымы" class="pp-img--align-left pp-img-noBorder" />
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Бастамас бұрын)[id=terraform-networks-routing-prepare]}
+) тексеріңіз. Таңдалған [өңірде](../../../../account/concepts/regions#tools-account-concepts-regions) CDN-ресурсын жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі өңірлер үшін әр түрлі квоталар бапталған болуы мүмкін.
 
-1. {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірде]} CDN-ресурсын жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі өңірлер үшін әр түрлі квоталар бапталған болуы мүмкін.
-
-   Қажет болған жағдайда квоталарды {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=ұлғайтыңыз]}.
+   Қажет болған жағдайда квоталарды [ұлғайтыңыз](../../../../account/instructions/project-settings/quotas#project-increase-quota).
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#tools-cli-openstack) көз жеткізіңіз және жоба ішінде [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
@@ -62,9 +67,16 @@
 
    Қажет болған жағдайда айнымалылардың рұқсат етілген мәндерін нақтылап, олардың мәндерін түзетіңіз:
 
-   {tabs}
-
-   {tab(image_flavor)}
+   <tabs>
+   <tablist>
+   <tab>image_flavor</tab>
+   <tab>compute_flavor</tab>
+   <tab>key_pair_name</tab>
+   <tab>availability_zone_name</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    OpenStack CLI көмегімен:
 
@@ -72,9 +84,12 @@
    openstack image list
    ```
 
-   {/tab}
-
-   {tab(compute_flavor)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    OpenStack CLI көмегімен:
 
@@ -82,9 +97,12 @@
    openstack flavor list
    ```
 
-   {/tab}
-
-   {tab(key_pair_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    OpenStack CLI көмегімен:
 
@@ -92,17 +110,21 @@
    openstack keypair list
    ```
 
-   {/tab}
-
-   {tab(availability_zone_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    [Қолжетімділік аймақтарына](../../../../../start/concepts/architecture#architecture-az) арналған құжаттан.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading({counter(tf-routing)}. Базалық желілік инфрақұрылымды сипаттайтын файлдарды жасаңыз)[id=terraform-networks-routing-net-files]}
+## 1. Базалық желілік инфрақұрылымды сипаттайтын файлдарды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-networks-routing-net-files]}
 
 1. Terraform конфигурация файлын `common-public.tf` жасаңыз. Онда мыналар сипатталады:
 
@@ -165,7 +187,7 @@
    }
    ```
 
-## {heading({counter(tf-routing)}. Маршрутизатор рөлінде виртуалды машинаға арналған инфрақұрылымды сипаттайтын файлды жасаңыз)[id=terraform-networks-routing-infrastructure-file]}
+## 2. Маршрутизатор рөлінде виртуалды машинаға арналған инфрақұрылымды сипаттайтын файлды жасаңыз {params[number=1.3;position=prefix;anchor=terraform-networks-routing-infrastructure-file]}
 
 Terraform конфигурация файлын `main.tf` жасаңыз. Онда мыналар сипатталады:
 
@@ -280,7 +302,7 @@ resource "vkcs_compute_floatingip_associate" "fip-router" {
 }
 ```
 
-## {heading({counter(tf-routing)}. Тесттік виртуалды машиналарды сипаттайтын файлды жасаңыз)[id=terraform-networks-routing-vm-file]}
+## 3. Тесттік виртуалды машиналарды сипаттайтын файлды жасаңыз {params[number=1.4;position=prefix;anchor=terraform-networks-routing-vm-file]}
 
 Terraform конфигурация файлын `test-vms.tf` жасаңыз. Онда мыналар сипатталады:
 
@@ -289,7 +311,7 @@ Terraform конфигурация файлын `test-vms.tf` жасаңыз. О
   - жариялы subnet-те Floating адресі бар `common-instance-public`. Мұндай виртуалды машинаға интернеттен SSH арқылы қосуға болады.
   - жекеменшік subnet-те `common-instance-private`. Мұндай виртуалды машинаға басқа виртуалды машинаның ішінен SSH арқылы қосуға болады.
 
-  Бұл виртуалды машиналар {linkto(#terraform-networks-routing-check)[text=екі желі арасындағы маршрутизация жұмысын тексеру үшін]} пайдаланылатын болады.
+  Бұл виртуалды машиналар [екі желі арасындағы маршрутизация жұмысын тексеру үшін](#terraform-networks-routing-check) пайдаланылатын болады.
 
 - Виртуалды машиналардың IP-адрестері бар Terraform ([output](https://developer.hashicorp.com/terraform/language/values/outputs)) шығыстары.
 
@@ -381,7 +403,7 @@ output "common-instance-private-ip" {
 }
 ```
 
-## {heading({counter(tf-routing)}. Қажетті ресурстарды Terraform көмегімен жасаңыз)[id=terraform-networks-routing-create]}
+## 4. Қажетті ресурстарды Terraform көмегімен жасаңыз {params[number=1.5;position=prefix;anchor=terraform-networks-routing-create]}
 
 1. Жасалған Terraform конфигурация файлдарын бір директорияға орналастырыңыз:
 
@@ -415,11 +437,11 @@ output "common-instance-private-ip" {
    - `common-instance-public-ip`: жариялы subnet-тегі виртуалды машинаның IP-адресі.
    - `common-instance-public-floating-ip`: жариялы subnet-тегі виртуалды машинаның Floating IP-адресі.
 
-   Осы IP-адрестерді мысалдың жұмысын {linkto(#terraform-networks-routing-check)[text=тексеру кезінде]} пайдаланыңыз.
+   Осы IP-адрестерді мысалдың жұмысын [тексеру кезінде](#terraform-networks-routing-check) пайдаланыңыз.
 
-## {heading({counter(tf-routing)}. Мысалдың жұмысын тексеріңіз)[id=terraform-networks-routing-check]}
+## 5. Мысалдың жұмысын тексеріңіз {params[number=1.6;position=prefix;anchor=terraform-networks-routing-check]}
 
-1. `common-instance-public` виртуалды машинасына {linkto(../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=SSH арқылы қосылыңыз]}.
+1. `common-instance-public` виртуалды машинасына [SSH арқылы қосылыңыз](../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix).
 
    Қосу үшін пайдаланыңыз:
 
@@ -446,7 +468,7 @@ output "common-instance-private-ip" {
    rtt min/avg/max/mdev = 0.875/1.139/1.815/0.391 ms
    ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=terraform-networks-routing-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.7;position=prefix;anchor=terraform-networks-routing-delete]}
 
 Terraform көмегімен жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 

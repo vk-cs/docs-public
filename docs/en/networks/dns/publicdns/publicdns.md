@@ -19,31 +19,41 @@ To work with public DNS, configure [roles](/en/access/iam/concepts/rolesandpermi
 
 ## Viewing a list of DNS zones
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Go to **DNS** → **DNS zones**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
+
 
 Use the method `GET /v2/dns/` from the specification in [API documentation](/ru/tools-for-using-services/api/api-spec/network-api/api-dns "change-lang").
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Creating a zone
 
 DNS zone is a logical association of domain names of your resources, containing their resource records.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -53,11 +63,15 @@ DNS zone is a logical association of domain names of your resources, containing 
 
    - **DNS zone**: the name of the zone being created, for example, the domain that was previously purchased.
 
-     {note:info}
+     <info>
+
+     
 
      The DNS zone name must contain at least one dot, must not end with a dot or digits.
 
-     {/note}
+     
+
+     </info>
 
    - **Contact email**: the mail of the zone administrator.
    - **Time to expire**: the time (in seconds) after which the secondary NS server stops responding to requests for this zone if the primary NS server does not respond. The value must be greater than the sum in the fields **Time to refresh** and **Time to retry**.
@@ -68,27 +82,34 @@ DNS zone is a logical association of domain names of your resources, containing 
 1. Click the button **Add zone**.
 1. Contact the owner of the [specified](https://msk.cloud.vk.com/app/services/dns/list) domain to delegate zone management to VK Cloud DNS servers.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
+
 
 Use the method `POST /v2/dns/` from the specification in [API documentation](/ru/tools-for-using-services/api/api-spec/network-api/api-dns "change-lang").
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 For most providers, it is possible to delegate zone management independently. If you have any questions about how to do this, contact the owner of [specified](https://msk.cloud.vk.com/app/services/dns/list) domain.
 
-{/note}
+</info>
 
 ## Editing a zone
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -96,15 +117,15 @@ For most providers, it is possible to delegate zone management independently. If
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required zone and select **Edit**.
 1. Make the changes and click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
+
 
 Use the method `PUT /v2/dns/<dns-uuid>` from the specification in [API documentation](/ru/tools-for-using-services/api/api-spec/network-api/api-dns "change-lang").
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Creating a subzone
 
@@ -115,27 +136,36 @@ A subzone can be created:
 - In the same project where the main zone is located. This approach is used to separate the resource records of the subzone from the records of the main zone.
 - From a third-party DNS provider.
 
-{note:warn}
+<warn>
+
+
 
 You cannot create a sub-zone for a zone in another project.
 
-{/note}
+</warn>
 
 To create a subzone in the VK Cloud project, [create](#adding_resource_records) two NS resource records with the name of the subzone, re-delegating the subzone to the VK Cloud DNS servers.
 
-{note:info}
+<info>
+
+
 
 If you want to create a subzone from a third-party provider, then the created NS records will have to point to the DNS servers of the third-party provider.
 
-{/note}
+</info>
 
 After creating NS records, you can create a zone for a delegated subdomain.
 
 ## Deleting a zone
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: if necessary, you can delete several zones at once by selecting them using the checkboxes.
 
@@ -145,17 +175,17 @@ This is a group operation: if necessary, you can delete several zones at once by
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required zone and select **Delete**.
 1. Confirm the action.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
+
 
 Use the method `DELETE /v2/dns/<dns-uuid>` from the specification in [API documentation](/ru/tools-for-using-services/api/api-spec/network-api/api-dns "change-lang").
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Adding resource records)[id=adding_resource_records]}
+## Adding resource records {params[anchor=adding_resource_records]}
 
 A resource record is a DNS record of a domain in the domain name system. With their help, you determine where to send requests that come to domain names, as well as provide additional information about the domain.
 
@@ -171,9 +201,14 @@ VK Cloud supports resource record types:
 
 To add a resource record:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -182,7 +217,9 @@ To add a resource record:
 1. Click the button **Add record**.
 1. Fill in the fields depending on the value **Record type**:
 
-   {cut(CNAME)}
+   <details>
+   <summary>CNAME</summary>
+
 
    - **Name** (the alias being added):
 
@@ -195,8 +232,11 @@ To add a resource record:
 
    Example: you need to create a CNAME record `www.example.com` pointing to `example.com`. To do this, enter `www` in the **Name** field, and in the **Value** — `example.com`.
 
-   {/cut}
-   {cut(A)}
+   
+   </details>
+   <details>
+   <summary>A</summary>
+
 
    - **Name**:
 
@@ -207,8 +247,11 @@ To add a resource record:
    - **Time to live (TTL)**: cache lifetime in seconds.
    - **IP address**: IP address (IPv4). Select from the list of existing VMs or specify a new one.
 
-   {/cut}
-   {cut(MX)}
+   
+   </details>
+   <details>
+   <summary>MX</summary>
+
 
    - **Name**:
 
@@ -219,8 +262,11 @@ To add a resource record:
    - **Time to live (TTL)**: cache lifetime in seconds.
    - **Value**: FQDN is the address of the mail server. The maximum length is 255 characters. Must consist of two or more subdomains. The maximum length of a subdomain is 63 characters. Only numbers, Latin letters, special characters `.` and `-` are allowed.
 
-   {/cut}
-   {cut(AAAA)}
+   
+   </details>
+   <details>
+   <summary>AAAA</summary>
+
 
    - **Name**:
 
@@ -231,8 +277,11 @@ To add a resource record:
    - **Time to live (TTL)**: cache lifetime in seconds.
    - **IP address**: IP address (IPv6).
 
-   {/cut}
-   {cut(SRV)}
+   
+   </details>
+   <details>
+   <summary>SRV</summary>
+
 
    - **Name**:
 
@@ -248,8 +297,11 @@ To add a resource record:
    - **Time to live (TTL)**: cache lifetime in seconds.
    - **Host**: FQDN of the host hosting the service. The maximum length is 255 characters. Must consist of two or more subdomains. The maximum length of a subdomain is 63 characters. Only numbers, Latin letters, special characters `.` and `-` are allowed.
 
-   {/cut}
-   {cut(TXT)}
+   
+   </details>
+   <details>
+   <summary>TXT</summary>
+
 
    - **Name**:
 
@@ -260,8 +312,11 @@ To add a resource record:
    - **Time to live (TTL)**: cache lifetime in seconds.
    - **Value**: the text value of the resource record.
 
-   {/cut}
-   {cut(NS)}
+   
+   </details>
+   <details>
+   <summary>NS</summary>
+
 
    - **Name**:
 
@@ -271,25 +326,31 @@ To add a resource record:
    - **Time to live (TTL)**: cache lifetime in seconds.
    - **Value**: the address of the NS server, for example, `ns1.mcs.mail.ru` or `ns2.mcs.mail.ru`.
 
-   {/cut}
+   
+   </details>
 
 1. Click the button **Add record**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
+
 
 Use the methods from the specification in [API documentation](/ru/tools-for-using-services/api/api-spec/network-api/api-dns "change-lang").
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Editing resource records
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -298,21 +359,26 @@ Use the methods from the specification in [API documentation](/ru/tools-for-usin
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required entry and select **Edit**.
 1. Make the changes and click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
+
 
 Use the methods from the specification in [API documentation](/ru/tools-for-using-services/api/api-spec/network-api/api-dns "change-lang").
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Deleting resource records
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: if necessary, you can delete several records at once by selecting them using the checkboxes.
 
@@ -323,12 +389,12 @@ This is a group operation: if necessary, you can delete several records at once 
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required entry and select **Delete**.
 1. Confirm the action.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
+
 
 Use the methods from the specification in [API documentation](/ru/tools-for-using-services/api/api-spec/network-api/api-dns "change-lang").
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

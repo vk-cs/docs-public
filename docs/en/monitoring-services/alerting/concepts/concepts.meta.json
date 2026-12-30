@@ -1,14 +1,8 @@
 {
-  "title": "Concepts",
-  "shortDescription": "Description of the operating principles and architecture of the service",
-  "metaDescription": "Description of the Cloud Alerting service: how it works, possible configurations, how it is implemented in VK Cloud, and what limitations apply.",
-  "sectionTitle": "Concepts",
-  "icon": "",
-  "weight": 1,
-  "uuid": "71474e06-c7c5-4c89-b537-1fb87171b954",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Concepts",
+    "shortDescription": "Description of the operating principles and architecture of the service",
+    "metaDescription": "Description of the Cloud Alerting service: how it works, possible configurations, how it is implemented in VK Cloud, and what limitations apply.",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 1
 }

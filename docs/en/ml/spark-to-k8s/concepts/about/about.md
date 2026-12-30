@@ -21,4 +21,4 @@ Managed Spark — a solution based on [Apache Spark Operator](https://github.com
 
 ## Interaction of service components
 
-![Managed Spark components interacion](./assets/componets_scheme.png){params[noBorder=true]}
+<img src="./assets/componets_scheme.png" alt="Managed Spark components interacion" class="pp-img--align-left pp-img-noBorder" />

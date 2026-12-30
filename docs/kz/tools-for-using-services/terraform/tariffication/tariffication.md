@@ -1,5 +1,12 @@
-# {heading(Тарификация)[id=tools-terraform-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=tools-terraform-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Terraform тарификацияға жатпайды. Terraform көмегімен жасалатын ресурстар үшін төлейсіз.

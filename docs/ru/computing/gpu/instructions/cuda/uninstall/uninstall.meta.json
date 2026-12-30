@@ -1,14 +1,8 @@
 {
-  "title": "Удаление компонентов CUDA",
-  "sectionTitle": "Удаление компонентов CUDA",
-  "shortDescription": "Как правильно удалить компоненты CUDA в ОС Linux",
-  "metaDescription": "Пошаговая инструкция по удалению компонентов CUDA на виртуальных машинах с GPU от VK Cloud на ОС Linux.",
-  "icon": "",
-  "weight": 2,
-  "uuid": "0b70985e-2f97-4256-98f3-5eaa33b52515",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Удаление компонентов CUDA",
+    "sectionTitle": "Удаление компонентов CUDA",
+    "shortDescription": "Как правильно удалить компоненты CUDA в ОС Linux",
+    "metaDescription": "Пошаговая инструкция по удалению компонентов CUDA на виртуальных машинах с GPU от VK Cloud на ОС Linux.",
+    "icon": "",
+    "weight": 2
 }

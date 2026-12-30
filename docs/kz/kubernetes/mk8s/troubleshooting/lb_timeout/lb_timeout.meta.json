@@ -1,14 +1,8 @@
 {
-  "title": "Жүктеме теңгергішіндегі байланыс үзілуі",
-  "shortDescription": "Егер LoadBalancer түріндегі Kubernetes сервисінде байланыс үзілуі орын алса, не істеу керек",
-  "metaDescription": "Егер LoadBalancer түріндегі Kubernetes сервисінде байланыс үзілуі орын алса, не істеу керек",
-  "sectionTitle": "Жүктеме теңгергішіндегі байланыс үзілуі",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "26d3f5ac-3975-4d0d-87d4-a473c748db03"
+    "title": "Жүктеме теңгергішіндегі байланыс үзілуі",
+    "shortDescription": "Егер LoadBalancer түріндегі Kubernetes сервисінде байланыс үзілуі орын алса, не істеу керек",
+    "metaDescription": "Егер LoadBalancer түріндегі Kubernetes сервисінде байланыс үзілуі орын алса, не істеу керек",
+    "sectionTitle": "Жүктеме теңгергішіндегі байланыс үзілуі",
+    "icon": "",
+    "weight": 5
 }

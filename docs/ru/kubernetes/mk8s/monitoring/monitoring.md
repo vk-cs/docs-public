@@ -1,46 +1,46 @@
-# {heading(Мониторинг кластера)[id=mk8s-monitoring]}
+# Мониторинг кластера {params[number=1;position=prefix;anchor=mk8s-monitoring]}
 
 Для отслеживания состояния кластера Kubernetes доступны следующие инструменты:
 
-- {linkto(#mk8s-monitoring-dashboard)[text=Предустановленный дашборд]} в личном кабинете, который создается автоматически для каждого кластера и показывает состояние его ресурсов.
+- [Предустановленный дашборд](#mk8s-monitoring-dashboard) в личном кабинете, который создается автоматически для каждого кластера и показывает состояние его ресурсов.
 
-- {linkto(../concepts/addons-and-settings/addons#mk8s-addons-kube-prometheus-stack)[text=Аддон мониторинга Kube Prometheus Stack]}.
+- [Аддон мониторинга Kube Prometheus Stack](../concepts/addons-and-settings/addons#mk8s-addons-kube-prometheus-stack).
 
-  Аддон позволяет просматривать метрики ресурсов Kubernetes вплоть до отдельных подов, использовать алерты с оповещениями о превышении пороговых значений метрик и {linkto(#mk8s-monitoring-forecast-consumption)[text=прогнозировать]} потребление ресурсов кластера. Прогнозирование доступно в аддоне {linkto(../concepts/versions/components#mk8s-components-addons)[text=версии]} `68.3.3`.
+  Аддон позволяет просматривать метрики ресурсов Kubernetes вплоть до отдельных подов, использовать алерты с оповещениями о превышении пороговых значений метрик и [прогнозировать](#mk8s-monitoring-forecast-consumption) потребление ресурсов кластера. Прогнозирование доступно в аддоне [версии](../concepts/versions/components#mk8s-components-addons) `68.3.3`.
 
-- Инструменты, встроенные в {linkto(#mk8s-monitoring-headlamp)[text=Headlamp]} — графический интерфейс (GUI) для управления кластерами Kubernetes.
+- Инструменты, встроенные в [Headlamp](#mk8s-monitoring-headlamp) — графический интерфейс (GUI) для управления кластерами Kubernetes.
 
   Они обеспечивают базовые возможности мониторинга, позволяя посмотреть информацию о ресурсах кластера.
 
-## {heading(Дашборд состояния кластера)[id=mk8s-monitoring-dashboard]}
+## Дашборд состояния кластера {params[number=1.1;position=prefix;anchor=mk8s-monitoring-dashboard]}
 
-Для каждого кластера автоматически создается дашборд на базе {linkto(/ru/monitoring-services/monitoring#monitoring)[text=Cloud Monitoring]}. Он показывает состояние ресурсов кластера, динамику их использования и основных потребителей ресурсов. Данные берутся из метрик узлов, контейнеров и сети, которые собираются автоматически.
+Для каждого кластера автоматически создается дашборд на базе [Cloud Monitoring](/ru/monitoring-services/monitoring#monitoring). Он показывает состояние ресурсов кластера, динамику их использования и основных потребителей ресурсов. Данные берутся из метрик узлов, контейнеров и сети, которые собираются автоматически.
 
-Дашборд {linkto(../instructions/manage-cluster#mk8s-manage-cluster-view-state)[text=доступен]} в личном кабинете на странице каждого кластера. На основе показателей дашборда можно {linkto(/ru/monitoring-services/alerting/instructions/triggers#alerting-triggers-add)[text=настроить]} алерты в Cloud Monitoring.
+Дашборд [доступен](../instructions/manage-cluster#mk8s-manage-cluster-view-state) в личном кабинете на странице каждого кластера. На основе показателей дашборда можно [настроить](/ru/monitoring-services/alerting/instructions/triggers#alerting-triggers-add) алерты в Cloud Monitoring.
 
 Показатели состояния кластера на дашборде можно условно разделить на три группы:
 
 - Здоровье кластера — ключевые показатели, по которым можно оценить, хватает ли кластеру ресурсов:
 
    - Использование CPU и памяти кластера — фактическое потребление ресурсов (usage) всеми нагрузками. Близкие к максимуму значения означают, что запас вычислительных ресурсов на узлах почти исчерпан.
-   - Заполнение запросов CPU и памяти — доля {linkto(../concepts/flavors#mk8s-flavors-available-node-resources)[text=доступных вычислительных ресурсов на узле]} (allocatable), зарезервированная запросами подов. При высоком значении планировщик не сможет разместить новые поды, даже если фактическое потребление невысокое. Чтобы исправить это, попробуйте решения из раздела {linkto(../troubleshooting/pods-pending#mk8s-pods-pending)[text=%text]}.
+   - Заполнение запросов CPU и памяти — доля [доступных вычислительных ресурсов на узле](../concepts/flavors#mk8s-flavors-available-node-resources) (allocatable), зарезервированная запросами подов. При высоком значении планировщик не сможет разместить новые поды, даже если фактическое потребление невысокое. Чтобы исправить это, попробуйте решения из раздела [Поды кластера находятся в состоянии Pending слишком долго](../troubleshooting/pods-pending#mk8s-pods-pending).
 
 - Ресурсы кластера — показатели динамики использования ресурсов:
 
-   - Динамика CPU и памяти — сравнение фактического потребления с {linkto(../reference/resource-limiting#mk8s-resource-limiting)[text=запросами и лимитами ресурсов]} (requests и limits), а также с долей доступных вычислительных ресурсов на узле.
+   - Динамика CPU и памяти — сравнение фактического потребления с [запросами и лимитами ресурсов](../reference/resource-limiting#mk8s-resource-limiting) (requests и limits), а также с долей доступных вычислительных ресурсов на узле.
    - Утилизация узлов — использование CPU, памяти и файловой системы по каждому узлу. Помогает найти перегруженные узлы и неравномерное распределение нагрузки.
    - Сетевой трафик узлов — входящий и исходящий трафик по каждому узлу. Позволяет заметить аномальные всплески сетевой нагрузки.
 
 - Потребители ресурсов и риски — контейнеры, которые потребляют больше всего ресурсов или близки к их исчерпанию:
 
-   - Контейнеры с наибольшим потреблением ресурсов. Для таких контейнеров {linkto(../concepts/addons-and-settings/settings#mk8s-settings-requests-and-limits)[text=проверьте]}, что запросы и лимиты ресурсов соответствуют реальной нагрузке. Если они не заданы, применяются значения по умолчанию.
+   - Контейнеры с наибольшим потреблением ресурсов. Для таких контейнеров [проверьте](../concepts/addons-and-settings/settings#mk8s-settings-requests-and-limits), что запросы и лимиты ресурсов соответствуют реальной нагрузке. Если они не заданы, применяются значения по умолчанию.
    - Контейнеры, близкие к лимиту памяти. При превышении лимита ядро Linux завершает процесс контейнера из-за нехватки памяти, после чего контейнер может перезапуститься. Контейнеры без заданного лимита в список не входят.
 
-## {heading(Подключение к Grafana для просмотра метрик кластера)[id=mk8s-monitoring-connect-grafana]}
+## Подключение к Grafana для просмотра метрик кластера {params[number=1.2;position=prefix;anchor=mk8s-monitoring-connect-grafana]}
 
-1. {linkto(../instructions/addons/manage-addons#mk8s-manage-addons-view)[text=Убедитесь]}, что аддон мониторинга (`kube-prometheus-stack`) {linkto(../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring)[text=установлен]} в кластере.
+1. [Убедитесь](../instructions/addons/manage-addons#mk8s-manage-addons-view), что аддон мониторинга (`kube-prometheus-stack`) [установлен](../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring) в кластере.
 
-1. {linkto(../connect/kubectl#mk8s-kubectl-check-connection)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
+1. [Убедитесь](../connect/kubectl#mk8s-kubectl-check-connection), что вы можете подключиться к кластеру с помощью `kubectl`.
 
 1. Получите доступ к веб-интерфейсу Grafana:
 
@@ -58,9 +58,13 @@
       kubectl -n prometheus-monitoring port-forward service/<ИМЯ_СЕРВИСА_GRAFANA> 8001:80
       ```
 
-      {note:warn}
+      <warn>
+
+      
       Не закрывайте эту сессию, иначе доступ к веб-интерфейсу Grafana пропадет.
-      {/note}
+      
+
+      </warn>
 
    1. По выводу команды определите порт, открытый `kubectl` для доступа к Grafana.
 
@@ -79,7 +83,7 @@
 
       Появится страница входа в Grafana.
 
-1. Выполните вход в Grafana. В зависимости от того, с какими параметрами был {linkto(../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring)[text=установлен]} аддон, используйте:
+1. Выполните вход в Grafana. В зависимости от того, с какими параметрами был [установлен](../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring) аддон, используйте:
 
    - Логин `admin` и временный пароль. Пароль необходимо будет сменить после первого входа.
    - Логин `admin` и постоянный пароль из секрета Kubernetes.
@@ -88,32 +92,39 @@
 
 Подробнее о работе с Grafana в [официальной документации](https://grafana.com/docs/grafana/latest/).
 
-## {heading(Прогнозирование потребления ресурсов кластера)[id=mk8s-monitoring-forecast-consumption]}
+## Прогнозирование потребления ресурсов кластера {params[number=1.3;position=prefix;anchor=mk8s-monitoring-forecast-consumption]}
 
 В аддон мониторинга `kube-prometheus-stack` версии `68.3.3` встроены алерты для отправки оповещений, если через заданное время прогнозируется исчерпание определенных ресурсов кластера. Этот аддон также предоставляет дашборды в Grafana, на которых отображаются текущие прогнозы потребления ресурсов.
 
 Аддон строит прогнозы [методом линейной регрессии](https://prometheus.io/docs/prometheus/latest/querying/functions/#predict_linear): по значениям метрики, собранным с заданным интервалом в пределах заданного периода, строится линейная функция; прогноз вычисляется как ее значение в будущем через заданное время. Полученное значение выражается в процентах от максимальной емкости ресурса на объекте Kubernetes.
 
-{note:warn}
-Прогнозирование не выполняется для объектов master-узлов.
-{/note}
+<warn>
 
-1. {linkto(../instructions/addons/manage-addons#mk8s-manage-addons-view)[text=Убедитесь]}, что в кластере {linkto(../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring)[text=установлена]} версия аддона мониторинга `kube-prometheus-stack` `68.3.3`.
-1. {linkto(../instructions/addons/manage-addons#mk8s-manage-addons-edit-code)[text=Перейдите]} на страницу редактирования кода аддона `kube-prometheus-stack` и убедитесь, что параметр `grafana.alerts.enabled` в коде равен `true`. Это значение присваивается параметру при установке аддона.
+
+Прогнозирование не выполняется для объектов master-узлов.
+
+</warn>
+
+1. [Убедитесь](../instructions/addons/manage-addons#mk8s-manage-addons-view), что в кластере [установлена](../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring) версия аддона мониторинга `kube-prometheus-stack` `68.3.3`.
+1. [Перейдите](../instructions/addons/manage-addons#mk8s-manage-addons-edit-code) на страницу редактирования кода аддона `kube-prometheus-stack` и убедитесь, что параметр `grafana.alerts.enabled` в коде равен `true`. Это значение присваивается параметру при установке аддона.
 1. Если этот параметр был изменен на `false`, исправьте на `true` и сохраните обновленные настройки.
 
-   {note:warn}
-   При отключенном параметре `grafana.alerts.enabled` или других изменениях в коде аддона, несовместимых с настройками по умолчанию, отправка оповещений об исчерпании ресурсов не гарантируется.
-   {/note}
+   <warn>
 
-1. {linkto(#mk8s-monitoring-connect-grafana)[text=Войдите]} в Grafana.
+   
+   При отключенном параметре `grafana.alerts.enabled` или других изменениях в коде аддона, несовместимых с настройками по умолчанию, отправка оповещений об исчерпании ресурсов не гарантируется.
+   
+
+   </warn>
+
+1. [Войдите](#mk8s-monitoring-connect-grafana) в Grafana.
 1. В боковом меню перейдите в раздел **Dashboards**.
-1. В списке дашбордов в разделе **{var(cloud)}** откройте дашборд **K8s Resources Prediction**.
+1. В списке дашбордов в разделе **VK Cloud** откройте дашборд **K8s Resources Prediction**.
 1. Просмотрите доступные прогнозы потребления ресурсов:
 
    - **CPU Leaders**: прогноз потребления CPU worker-узлами.
    - **Memory Leaders**: прогноз потребления RAM worker-узлами.
-   - **Persistent Volume Leaders**: прогноз потребления места на постоянном томе ({linkto(../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)[text=PV]}).
+   - **Persistent Volume Leaders**: прогноз потребления места на постоянном томе ([PV](../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)).
    - **Inode Leaders**: прогноз потребления индексных дескрипторов (inode) на постоянном томе.
 
 1. (Опционально) Настройте удобное для вас отображение прогнозов с помощью управляющих элементов Grafana.
@@ -123,7 +134,7 @@
    - **Forecast horizon**: интервал между моментом в будущем, для которого рассчитывается прогноз, и текущим моментом.
 
 1. В боковом меню перейдите в раздел **Alerting** → **Alert rules**.
-1. В блоке **Grafana** раскройте папку **{var(cloud)} > K8s Resources Prediction** и просмотрите встроенные алерты исчерпания ресурсов:
+1. В блоке **Grafana** раскройте папку **VK Cloud > K8s Resources Prediction** и просмотрите встроенные алерты исчерпания ресурсов:
 
    - **K8sNodeCpuPrediction**: на worker-узле нет свободных CPU.
    - **K8sNodeMemoryPrediction**: на worker-узле нет свободной памяти RAM.
@@ -174,7 +185,7 @@
 - просматривать текущие прогнозы и сравнивать их с динамикой потребления, представленной на стандартных дашбордах Grafana;
 - по результатам сравнения уточнять параметры прогнозирования и создавать собственные алерты.
 
-## {heading(Использование Headlamp)[id=mk8s-monitoring-headlamp]}
+## Использование Headlamp {params[number=1.4;position=prefix;anchor=mk8s-monitoring-headlamp]}
 
-1. {linkto(../connect/headlamp#mk8s-headlamp)[text=Установите Headlamp и подключитесь к кластеру с его помощью]}.
+1. [Установите Headlamp и подключитесь к кластеру с его помощью](../connect/headlamp#mk8s-headlamp).
 1. Перейдите в нужный кластер и просмотрите разделы **Обзор** и **События**, чтобы получить общие данные о его ресурсах и событиях.

@@ -19,11 +19,15 @@ These settings are set when [creating a cluster](/en/kubernetes/k8s/instructions
 
     - **Disk type**: [storage type](/en/kubernetes/k8s/concepts/storage#storage_types) to be used by nodes.
 
-      {note:warn}
+      <warn>
+
+      
 
       The disk type you select affects the performance of the cluster. It is recommended to use `SSD` or `High-IOPS` disk type for clusters that run in a production environment or in high load environments.
 
-      {/note}
+      
+
+      </warn>
 
     - **Disk size**: the larger the disk size, the better its performance in some disk operations.
 

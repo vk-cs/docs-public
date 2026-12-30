@@ -1,19 +1,8 @@
 {
-  "title": "Желі түрлері",
-  "shortDescription": "Сервисте жұмыс істеуге болатын желі түрлері",
-  "metaDescription": "VK Cloud виртуалды желілері: сервисте жұмыс істеуге болатын желі түрлері.",
-  "sectionTitle": "Желі түрлері",
-  "icon": "",
-  "weight": 7,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private_pg",
-      "private_cert",
-      "private_pdf",
-      "private_pg_pdf"
-    ]
-  },
-  "uuid": "a3698b4c-f16a-49f4-b676-5e1338f9b67b"
+    "title": "Желі түрлері",
+    "shortDescription": "Сервисте жұмыс істеуге болатын желі түрлері",
+    "metaDescription": "VK Cloud виртуалды желілері: сервисте жұмыс істеуге болатын желі түрлері.",
+    "sectionTitle": "Желі түрлері",
+    "icon": "",
+    "weight": 7
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Kube Prometheus Stack аддонын жаңарту",
-  "shortDescription": "Нұсқалары арасында үлкен айырмашылық болғанда аддонды қолмен қалай жаңартуға болады",
-  "metaDescription": "Нұсқалары арасында үлкен айырмашылық болғанда аддонды қолмен қалай жаңартуға болады.",
-  "sectionTitle": "Kube Prometheus Stack аддонын жаңарту",
-  "icon": "",
-  "weight": 15,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "f035921b-4884-4d8f-94d7-945f4b433893"
+    "title": "Kube Prometheus Stack аддонын жаңарту",
+    "shortDescription": "Нұсқалары арасында үлкен айырмашылық болғанда аддонды қолмен қалай жаңартуға болады",
+    "metaDescription": "Нұсқалары арасында үлкен айырмашылық болғанда аддонды қолмен қалай жаңартуға болады.",
+    "sectionTitle": "Kube Prometheus Stack аддонын жаңарту",
+    "icon": "",
+    "weight": 15
 }

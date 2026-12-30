@@ -1,18 +1,33 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Image-based қолданбаңызды бұлт платформасының Marketplace-ке жүктеу үшін алдымен қолданбаңыздың инстансы орнатылатын ВМ бейнесін дайындап, оны VK Cloud платформасына жүктеу қажет. Төменде мұны Packer көмегімен немесе VK Cloud жеке кабинетінің мүмкіндіктерін қолдану арқылы жасау жолы көрсетілген.
 
 Бейне жасаудың ұсынылатын тәсілі — Packer көмегімен жасау.
 
-{note:warn}
+<warn>
+
+
 
 Сервисті Marketplace-те жарияламас бұрын image-based қолданбаңыздың бейнесі VK Cloud-та [жарияланады](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_upload/ibservice_upload_publish_image). Пайдаланушылар Marketplace арқылы қосқан қолданбаңыздың инстанстары жариялы бейне негізінде орналастырылады. Бейне деректері жалпыға қолжетімді болады.
 
-{/note}
+</warn>
 
-{tabs}
-{tab(Packer көмегімен жасау)}
+<tabs>
+<tablist>
+<tab>Packer көмегімен жасау</tab>
+<tab>Жеке кабинет арқылы жасау</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Packer орнатыңыз:
 
@@ -29,33 +44,48 @@ Image-based қолданбаңызды бұлт платформасының Mar
 
    Бұлт платформаларымен жұмыс істеуді қолдайтын кейбір ОС-тердің бейнерлеріне сілтемелер [OpenStack ресми сайтында](https://docs.openstack.org/image-guide/obtain-images.html) орналастырылған.
 
-   {note:info}
+   <info>
+
+   
 
    Базалық бейнені бұлт платформасына өзіңіз жүктемеу үшін VK Cloud-қа бұрыннан жүктелген бейнерді қолданыңыз. Қолжетімді ОС бейнерлерінің тізімі [target_os аргументі](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os) бөліміндегі кестеде берілген. Бұл жағдайда бірден packer-файлын жасауға өтіңіз.
 
-   {/note}
+   
+
+   </info>
 
 1. Базалық бейнені `RAW` пішіміне түрлендіріңіз:
 
    1. Локалды компьютерге [qemu-img](https://www.qemu.org/docs/master/tools/qemu-img.html) утилитасын орнатыңыз:
 
-      {tabs}
-      {tab(RHEL негізіндегі бейнерлер үшін (CentOS, AlmaLinux, Rocky Linux))}
+      <tabs>
+      <tablist>
+      <tab>RHEL негізіндегі бейнерлер үшін (CentOS, AlmaLinux, Rocky Linux)</tab>
+      <tab>Debian негізіндегі бейнерлер үшін (Ubuntu)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       sudo yum install qemu-img
       ```
 
-      {/tab}
-
-      {tab(Debian негізіндегі бейнерлер үшін (Ubuntu))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       sudo apt install qemu-utils
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Файлды түрлендіруді команданың көмегімен іске қосыңыз:
 
@@ -98,7 +128,9 @@ Image-based қолданбаңызды бұлт платформасының Mar
    1. `<ОС_АТЫ>.pkr.hcl` атауымен packer-файлын жасаңыз. Мысалы, `altlinux.pkr.hcl`.
    1. Файлда бейне жасалатын ВМ-ның конфигурациясын сипаттаңыз. Конфигурациялық файлдың синтаксисінің сипаттамасы — [Packer ресми сайтында](https://developer.hashicorp.com/packer/docs/templates/hcl_templates).
 
-      {cut(Alt Linux P9 ОС-ті бар және Ansible плейбукынан image-based қолданба орналастырылатын ВМ конфигурациясының мысалы)}
+      <details>
+      <summary>Alt Linux P9 ОС-ті бар және Ansible плейбукынан image-based қолданба орналастырылатын ВМ конфигурациясының мысалы</summary>
+
       ```console
       # Желінің ID-сі
       variable "network_id" {
@@ -156,13 +188,18 @@ Image-based қолданбаңызды бұлт платформасының Mar
         }
       }
       ```
-      {/cut}
+      
+      </details>
 
-      {note:info}
+      <info>
+
+      
 
       Метрикаларды Cloud Monitoring сервисіне жіберу қажет болса, ВМ конфигурациясында [мониторинг агентін орнатуды](/kz/tools-for-using-services/vendor-account/manage-apps/ib_cloud_monitoring) сипаттаңыз.
 
-      {/note}
+      
+
+      </info>
 
       Конфигурациядағы `ssh_username` және `user` аргументтерінде көрсетілетін ОС пайдаланушысының аты операциялық жүйеге байланысты. Аттардың тізімі [Linux ВМ-ға қосу](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-nix) бөлімінде берілген.
 
@@ -206,9 +243,10 @@ Image-based қолданбаңызды бұлт платформасының Mar
 
    1. VK Cloud жеке кабинетінде **Бұлттық есептеулер** → **Бейнер** қойыншасына өтіп, бейнер тізімінде сервистің ВМ бейнесі пайда болғанын тексеріңіз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Жеке кабинет арқылы жасау)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. ВМ жасаңыз:
@@ -217,11 +255,15 @@ Image-based қолданбаңызды бұлт платформасының Mar
    1. **Қосу** батырмасын басыңыз.
    1. ВМ жасау формасында виртуалды машинаның параметрлерін орнатыңыз.
 
-      {note:warn}
+      <warn>
+
+      
 
       ОС [сервистің ВМ бейнесіне қойылатын талаптарға](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/image_based#image_based_req_image) сәйкес болуы тиіс.
 
-      {/note}
+      
+
+      </warn>
 
    1. ВМ жасауды растаңыз.
 
@@ -254,8 +296,14 @@ Image-based қолданбаңызды бұлт платформасының Mar
 
 1. ВМ-ны сезімтал деректерден келесі командалардың көмегімен тазалаңыз:
 
-   {tabs}
-   {tab(RHEL ОС үшін (CentOS, AlmaLinux, Rocky Linux))}
+   <tabs>
+   <tablist>
+   <tab>RHEL ОС үшін (CentOS, AlmaLinux, Rocky Linux)</tab>
+   <tab>Debian ОС үшін (Ubuntu)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
       ```console
       # cloud-init логтарды тазалау
@@ -289,8 +337,12 @@ Image-based қолданбаңызды бұлт платформасының Mar
       $ sudo sync
       ```
 
-   {/tab}
-   {tab(Debian ОС үшін (Ubuntu))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
       ```console
       # cloud-init логтарды тазалау
@@ -323,8 +375,10 @@ Image-based қолданбаңызды бұлт платформасының Mar
       $ sudo sync
       ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. ВМ-ны тоқтатыңыз:
 
@@ -344,5 +398,5 @@ Image-based қолданбаңызды бұлт платформасының Mar
    1. Бейне үшін атау көрсетіңіз.
    1. Бейне жасауды растаңыз. Жасалған сервистің ВМ бейнесінің ID-сі осы бейненің жолында көрсетіледі.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

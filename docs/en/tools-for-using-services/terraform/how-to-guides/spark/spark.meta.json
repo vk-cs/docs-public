@@ -1,14 +1,8 @@
 {
-  "title": "Managed Spark",
-  "shortDescription": "How to use Terraform for managing Managed Spark service",
-  "metaDescription": "Working with Managed Spark using Terraform",
-  "sectionTitle": "Managed Spark",
-  "icon": "",
-  "weight": 80,
-  "uuid": "0f7b601d-9c0f-4955-9512-404d97eb539b",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Managed Spark",
+    "shortDescription": "How to use Terraform for managing Managed Spark service",
+    "metaDescription": "Working with Managed Spark using Terraform",
+    "sectionTitle": "Managed Spark",
+    "icon": "",
+    "weight": 80
 }

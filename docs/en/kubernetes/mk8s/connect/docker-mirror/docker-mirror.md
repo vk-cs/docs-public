@@ -1,33 +1,51 @@
-# {heading(Setting up a Docker mirror)[id=mk8s-docker-mirror]}
+# Setting up a Docker mirror {params[number=1;position=prefix;anchor=mk8s-docker-mirror]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:warn}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<warn>
+
+
 Use third-party Docker Hub mirrors with caution. Mirror owners may substitute image content during download.
 
-The {var(cloud)} team is working on providing an official hub.docker.com mirror.
-{/note}
+The VK Cloud team is working on providing an official hub.docker.com mirror.
+
+</warn>
 
 To configure Docker Hub:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Private registry with the Docker Registry addon</tab>
+<tab>Daemonset for Managed Containers</tab>
+</tablist>
+<tabpanel>
 
-{tab(Private registry with the Docker Registry addon)}
 
-  1. {linkto(../../../k8s/instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry)[text=Install the]} Docker Registry addon, if this has not been done yet.
+
+  1. [Install the](../../../k8s/instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry) Docker Registry addon, if this has not been done yet.
   1. Download the required image to your local computer. To do this, run the command:
 
       ```console
       docker pull mirror.gcr.io/<IMAGE_NAME>
       ```
   
-  1. {linkto(../../../mk8s/quick-start#mk8s-quick-start-upload-to-registry)[text=Upload]} the downloaded image to the private repository.
+  1. [Upload](../../../mk8s/quick-start#mk8s-quick-start-upload-to-registry) the downloaded image to the private repository.
 
-  {/tab}
+  
 
-{tab(Daemonset for Managed Containers)}
+</tabpanel>
+<tabpanel>
 
-  Use the mirror in the [CRI-O](https://cri-o.io/) configuration on the cluster worker nodes. To do this, apply the following manifest in the cluster {linkto(../kubectl#mk8s-kubectl)[text=using kubectl]} or in the {linkto(../../instructions/manage-resources#mk8s-manage-resources)[text=management console]}:
+
+
+  Use the mirror in the [CRI-O](https://cri-o.io/) configuration on the cluster worker nodes. To do this, apply the following manifest in the cluster [using kubectl](../kubectl#mk8s-kubectl) or in the [management console](../../instructions/manage-resources#mk8s-manage-resources):
 
   ```yaml
 
@@ -116,6 +134,7 @@ To configure Docker Hub:
             name: registries-conf-d
   ```
 
-  {/tab}
+  
 
-{/tabs}
+</tabpanel>
+</tabs>

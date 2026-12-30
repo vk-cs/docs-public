@@ -1,46 +1,72 @@
-# {heading(Файл display.yaml)[id=ib_display]}
+# Файл display.yaml {params[number=1;position=prefix;anchor=ib_display]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-To describe {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard)[text=%text]}, specify the parameters listed in {linkto(#tab_plans)[text=table %number]} in the `plans/<PLAN_NAME>/display.yaml` file.
 
-{caption(Таблица {counter(table)[id=numb_tab_plans]} — Параметры файла plans/<PLAN_NAME>/display.yaml)[align=right;position=above;id=tab_plans;number={const(numb_tab_plans)}]}
-[cols="2,5,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
+<info>
 
-|pages
-|
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+To describe [Tariff plan configuration wizard](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard), specify the parameters listed in [table 1](#tab_plans) in the `plans/<PLAN_NAME>/display.yaml` file.
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_plans" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 1 — Параметры файла plans/<PLAN_NAME>/display.yaml</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pages</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Описывает все страницы мастера конфигурации тарифного плана, кроме первой и последней.
 
-Если параметр не указан, то мастер конфигурации будет состоять только из автоматически формируемых страниц
-|Массив (подробнее — в разделе {linkto(../ib_display#IBdisplay_pages)[text=%text]})
-|
-Нет
-
-|entities
-|
+Если параметр не указан, то мастер конфигурации будет состоять только из автоматически формируемых страниц</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Массив (подробнее — в разделе [Массив pages](../ib_display#IBdisplay_pages))</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Нет</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">entities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Описывает элементы инфраструктуры облачной платформы, чтобы в мастере конфигурации тарифного плана отображался расчет их стоимости:
 
 * ВМ.
 * Балансировщики нагрузки.
 * Внешние IP-адреса.
 
-Стоимость рассчитывается автоматически в соответствии с тарифами облачной платформы
-|Массив (подробнее — в разделе {linkto(../ib_display#IBdisplay_entities)[text=%text]})
-|
-Да
-|===
-{/caption}
+Стоимость рассчитывается автоматически в соответствии с тарифами облачной платформы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Массив (подробнее — в разделе [Массив entities](../ib_display#IBdisplay_entities))</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Да</p></td>
+</tr>
+</tbody>
+</table>
 
-## {heading(Массив pages)[id=IBdisplay_pages]}
+</div>
+</div>
 
-По умолчанию в мастере конфигурации тарифного плана отображаются и настраиваются все группы тарифных опций `groups`. Чтобы настроить отображение групп в зависимости от условий, используйте конструкцию `when` (подробнее — в разделе {linkto(../ib_display#IBdisplay_when)[text=%text]}).
+## Массив pages {params[number=1.1;position=prefix;anchor=IBdisplay_pages]}
 
-Чтобы описать страницы мастера конфигурации тарифного плана ({linkto(#pic_wizard_ib_page)[text=рисунок %number]}):
+По умолчанию в мастере конфигурации тарифного плана отображаются и настраиваются все группы тарифных опций `groups`. Чтобы настроить отображение групп в зависимости от условий, используйте конструкцию `when` (подробнее — в разделе [Конструкция when](../ib_display#IBdisplay_when)).
+
+Чтобы описать страницы мастера конфигурации тарифного плана ([рисунок 1](#pic_wizard_ib_page)):
 
 1. В файле `plans/<PLAN_NAME>/display.yaml` укажите массив `pages`.
 1. В `pages` задайте:
@@ -57,18 +83,31 @@ To describe {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/conc
 
    В интерфейсе магазина тарифные опции будут отображаться с именами, заданными в секции `schema` в их YAML-файлах.
 
-   {note:warn}
+   <warn>
+
+   
 
    Одна и та же тарифная опция может быть указана только в одной группе.
 
-   {/note}
+   
+
+   </warn>
 1. Опишите последующие страницы мастера конфигурации тарифного плана таким же образом. Максимальное количество страниц — 5.
 
-{caption(Рисунок {counter(pic)[id=numb_pic_wizard_ib_page]} — Мастер конфигурации тарифного плана)[align=center;position=under;id=pic_wizard_ib_page;number={const(numb_pic_wizard_ib_page)} ]}
-![pic1](../../../assets/Wizard_IB_page.png)
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_wizard_ib_page" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption(Пример описания страницы **Настройки сервиса** мастера конфигурации тарифного плана)[align=left;position=above]}
+![pic1](../../../assets/Wizard_IB_page.png)
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 1 — Мастер конфигурации тарифного плана</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания страницы **Настройки сервиса** мастера конфигурации тарифного плана</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 pages:
 - name: Настройки сервиса # Имя страницы
@@ -84,17 +123,21 @@ pages:
     - name: volume_size
     - name: volume_type
 ```
-{/caption}
 
-{note:warn}
+</div>
+</div>
+
+<warn>
+
+
 
 Все тарифные опции плана должны быть указаны в файле `plans/<PLAN_NAME>/display.yaml`.
 
-{/note}
+</warn>
 
-## {heading(Массив entities)[id=IBdisplay_entities]}
+## Массив entities {params[number=1.2;position=prefix;anchor=IBdisplay_entities]}
 
-По умолчанию в мастере конфигурации тарифного плана рассчитывается стоимость всех элементов инфраструктуры, описанных в массиве `entities`. Чтобы настроить отображение стоимости инфраструктуры в зависимости от условий, используйте конструкцию `when` (подробнее — в разделе {linkto(../ib_display#IBdisplay_when)[text=%text]}).
+По умолчанию в мастере конфигурации тарифного плана рассчитывается стоимость всех элементов инфраструктуры, описанных в массиве `entities`. Чтобы настроить отображение стоимости инфраструктуры в зависимости от условий, используйте конструкцию `when` (подробнее — в разделе [Конструкция when](../ib_display#IBdisplay_when)).
 
 Тип элемента инфраструктуры определяется в параметре `entities.entity`:
 
@@ -102,15 +145,17 @@ pages:
 * `load_balancing` — балансировщик нагрузки.
 * `floating_ip` — внешний IP-адрес.
 
-{note:warn}
+<warn>
+
+
 
 Манифесты Terraform должны содержать описание элементов инфраструктуры из `entities`.
 
-{/note}
+</warn>
 
-### {heading(ВМ)[id=IBdisplay_vm]}
+### ВМ {params[number=1.2.1;position=prefix;anchor=IBdisplay_vm]}
 
-Чтобы в мастере конфигурации тарифного плана рассчитывалась стоимость ВМ ({linkto(#pic_wizard_ib_price)[text=рисунок %number]}):
+Чтобы в мастере конфигурации тарифного плана рассчитывалась стоимость ВМ ([рисунок 2](#pic_wizard_ib_price)):
 
 1. В файле `plans/<PLAN_NAME>/display.yaml` укажите массив `entities`.
 1. В `entities` задайте следующие параметры:
@@ -148,11 +193,20 @@ pages:
 
          Чтобы размер диска определялся значением тарифной опции, укажите параметр `size.param` и имя соответствующего YAML-файла тарифной опции.
 
-{caption(Рисунок {counter(pic)[id=numb_pic_wizard_ib_price]} — Мастер конфигурации тарифного плана. Информация о стоимости инфраструктуры)[align=center;position=under;id=pic_wizard_ib_price;number={const(numb_pic_wizard_ib_price)} ]}
-![pic1](../../../assets/Wizard_IB_price.png)
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_wizard_ib_price" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption(Пример описания ВМ для мастера конфигурации тарифного плана)[align=left;position=above]}
+![pic1](../../../assets/Wizard_IB_price.png)
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 2 — Мастер конфигурации тарифного плана. Информация о стоимости инфраструктуры</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания ВМ для мастера конфигурации тарифного плана</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 entities:
   - entity: vm
@@ -171,15 +225,19 @@ entities:
         size:
           param: data_size
 ```
-{/caption}
 
-{note:warn}
+</div>
+</div>
+
+<warn>
+
+
 
 Если в конфигурации инфраструктуры сервиса используется тарифная опция типа `datasource`, описывающая тип диска, то при описании ВМ массив `disks` обязательно должен быть заполнен.
 
-{/note}
+</warn>
 
-### {heading(Балансировщик нагрузки)[id=IBdisplay_lb]}
+### Балансировщик нагрузки {params[number=1.2.2;position=prefix;anchor=IBdisplay_lb]}
 
 Чтобы в мастере конфигурации тарифного плана рассчитывалась стоимость балансировщика нагрузки:
 
@@ -193,16 +251,21 @@ entities:
 
       Чтобы количество балансировщиков нагрузки определялось значением тарифной опции, укажите параметр `count.param` и имя соответствующего YAML-файла.
 
-{caption(Пример описания балансировщика нагрузки для мастера конфигурации тарифного плана)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания балансировщика нагрузки для мастера конфигурации тарифного плана</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 entities:
   - entity: load_balancing
     count:
       param: number_balancing # Имя YAML-файла тарифной опции
 ```
-{/caption}
 
-### {heading(Внешний IP-адрес)[id=IBdisplay_floating_ip]}
+</div>
+</div>
+
+### Внешний IP-адрес {params[number=1.2.3;position=prefix;anchor=IBdisplay_floating_ip]}
 
 Чтобы в мастере конфигурации тарифного плана рассчитывалась стоимость внешнего IP-адреса:
 
@@ -216,16 +279,21 @@ entities:
 
       Чтобы количество внешних IP-адресов определялось значением тарифной опции, укажите параметр `count.param` и имя соответствующего YAML-файла.
 
-{caption(Пример описания внешнего IP-адреса для мастера конфигурации тарифного плана)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания внешнего IP-адреса для мастера конфигурации тарифного плана</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 entities:
   - entity: floating_ip
     count:
       const: 1
 ```
-{/caption}
 
-## {heading(Конструкция when)[id=IBdisplay_when]}
+</div>
+</div>
+
+## Конструкция when {params[number=1.3;position=prefix;anchor=IBdisplay_when]}
 
 Конструкция `when` управляет условным ветвлением. Она включает:
 
@@ -241,7 +309,10 @@ entities:
 
    В `key` можно задать одно значение, в `values` — одно или несколько.
 
-{caption(Структура `when` в формате YAML)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Структура `when` в формате YAML</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 when:
   in: # Или not_in
@@ -252,28 +323,34 @@ when:
       - param: <OPTION>
       ...
 ```
-{/caption}
+
+</div>
+</div>
 
 Здесь:
 
 * `<OPTION>` — имя YAML-файла тарифной опции.
 * `<VALUE>` — значение константы.
 
-{note:warn}
+<warn>
+
+
 
 Ресурсы в манифестах Terraform должны быть описаны с учетом условий, заданных в конструкциях `when`.
 
-{/note}
+</warn>
 
-### {heading(В массиве pages)[id=IBdisplay_when_in_pages]}
+### В массиве pages {params[number=1.3.1;position=prefix;anchor=IBdisplay_when_in_pages]}
 
 В массиве `pages` в конструкции `when` задается условие, определяющее отображать или нет группу тарифных опций.
 
-{note:warn}
+<warn>
+
+
 
 Поддерживается только первый уровень иерархии в зависимостях между группами. Если в группе указана конструкция `when`, тарифные опции этой группы (указанные в `parameters`) нельзя использовать в конструкции `when` в других группах.
 
-{/note}
+</warn>
 
 При использовании конструкции `when` страница с группами тарифных опций будет скрыта, если выполняются следующие условия:
 
@@ -282,7 +359,10 @@ when:
 
 Одна и та же тарифная опция может использоваться в конструкциях `when` в разных группах. В зависимости от значения тарифной опции будут отображаться те или иные группы.
 
-{caption(Пример использования конструкции `when` в массиве `pages`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример использования конструкции `when` в массиве `pages`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 pages:
 - name: Настройки бекапа # Имя страницы
@@ -297,7 +377,9 @@ pages:
         values:
           - const: high-frequency
 ```
-{/caption}
+
+</div>
+</div>
 
 В примере выше настраивается частота создания бекапов для метода high-frequency: если значение тарифной опции `backup_method` равно `high-frequency`, в мастере конфигурации тарифного плана отображать группу `High-frequency бекап` с тарифной опцией `frequency_per_day`.
 
@@ -311,11 +393,14 @@ pages:
 * В конструкции `when`, потому что поддерживается один уровень иерархии зависимостей.
 * В `parameters`, потому что одна тарифная опция может быть указана только в одной группе.
 
-### {heading(В массиве entities)[id=IBdisplay_when_in_entities]}
+### В массиве entities {params[number=1.3.2;position=prefix;anchor=IBdisplay_when_in_entities]}
 
 В массиве `entities` в конструкции `when` задается условие, добавлять или нет стоимость элемента, описанного в `entities`, в стоимость инфраструктуры инстанса сервиса. Стоимость отображается в мастере конфигурации тарифного плана.
 
-{caption(Пример использования конструкции `when` в массиве `entities`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример использования конструкции `when` в массиве `entities`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 entities:
   - entity: vm
@@ -336,10 +421,18 @@ entities:
         size:
           const: 500 # Размер диска
 ```
-{/caption}
 
-В примере выше приведена настройка отображения стоимости ВМ для ПО Алькаир: если значение тарифной опции `need_install_alkair_software` равно `true`, в мастере конфигурации тарифного плана отображать стоимость ВМ, описанной в `entities.entity` ({linkto(#pic_alkair_included)[text=рисунок %number]}).
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_alkair_included]} — Тарифная опция включена, стоимость ВМ для ПО Алькаир учитывается в стоимости инфраструктуры)[align=center;position=under;id=pic_alkair_included;number={const(numb_pic_alkair_included)} ]}
+В примере выше приведена настройка отображения стоимости ВМ для ПО Алькаир: если значение тарифной опции `need_install_alkair_software` равно `true`, в мастере конфигурации тарифного плана отображать стоимость ВМ, описанной в `entities.entity` ([рисунок 3](#pic_alkair_included)).
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_alkair_included" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/when_entities.png)
-{/caption}
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 3 — Тарифная опция включена, стоимость ВМ для ПО Алькаир учитывается в стоимости инфраструктуры</div>
+</div>

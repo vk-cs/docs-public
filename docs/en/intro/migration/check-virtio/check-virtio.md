@@ -31,8 +31,14 @@ To migrate a virtual machine to VK Cloud, its OS must have VirtIO drivers instal
 
    1. If any of the six kernel configuration parameters are set to `m`, check whether the corresponding drivers are installed as separate kernel modules:
 
-      {tabs}
-      {tab(Debian/Ubuntu)}
+      <tabs>
+      <tablist>
+      <tab>Debian/Ubuntu</tab>
+      <tab>CentOS/Fedora</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       Run the command:
 
@@ -44,8 +50,12 @@ To migrate a virtual machine to VK Cloud, its OS must have VirtIO drivers instal
 
       If all the required drivers are already installed, skip the remaining steps in the instructions.
 
-      {/tab}
-      {tab(CentOS/Fedora)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Run the command:
 
@@ -57,13 +67,21 @@ To migrate a virtual machine to VK Cloud, its OS must have VirtIO drivers instal
 
       If all the required drivers are already installed, skip the remaining steps in the instructions.
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. If the check shows that the required VirtIO drivers are not installed as separate kernel modules:
 
-      {tabs}
-      {tab(Debian/Ubuntu)}
+      <tabs>
+      <tablist>
+      <tab>Debian/Ubuntu</tab>
+      <tab>CentOS/Fedora</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       1. Install the VirtIO drivers by running the command:
 
@@ -81,8 +99,12 @@ To migrate a virtual machine to VK Cloud, its OS must have VirtIO drivers instal
 
          For all VirtIO drivers installed as separate kernel modules, the response from both commands must contain the names of the modules corresponding to those drivers: `virtio_net.ko`, `virtio_blk.ko`, `virtio_pci.ko`, or `virtiofs.ko`.
 
-      {/tab}
-      {tab(CentOS/Fedora)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       1. Create a backup copy of the `initramfs` file and install the VirtIO drivers by running the commands:
 
@@ -106,5 +128,7 @@ To migrate a virtual machine to VK Cloud, its OS must have VirtIO drivers instal
 
          For all VirtIO drivers installed as separate kernel modules, the response from both commands must contain the names of the modules corresponding to those drivers: `virtio_net.ko.xz`, `virtio_blk.ko.xz`, `virtio_pci.ko.xz`, or `virtiofs.ko.xz`.
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>

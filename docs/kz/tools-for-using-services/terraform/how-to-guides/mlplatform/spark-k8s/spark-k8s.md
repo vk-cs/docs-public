@@ -1,8 +1,15 @@
-# {heading(Spark кластерін құру)[id=terraform-spark-k8s]}
+# Spark кластерін құру {params[number=1;position=prefix;anchor=terraform-spark-k8s]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Мақалада {var(cloud)} платформасында Terraform көмегімен Spark кластерін құру мысалы келтірілген.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Мақалада VK Cloud платформасында Terraform көмегімен Spark кластерін құру мысалы келтірілген.
 
 Кластерді құру кезінде мыналар пайдаланылады:
 
@@ -14,16 +21,16 @@
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Кластерді құрмас бұрын)[id=terraform-spark-k8s-prepare]}
+## Кластерді құрмас бұрын {params[number=1.1;position=prefix;anchor=terraform-spark-k8s-prepare]}
 
-1. {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірде]} CDN-ресурсын құруға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі өңірлер үшін әр түрлі квоталар орнатылуы мүмкін.
+1. [Квоталарды](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) тексеріңіз. Таңдалған [өңірде](../../../../account/concepts/regions#tools-account-concepts-regions) CDN-ресурсын құруға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі өңірлер үшін әр түрлі квоталар орнатылуы мүмкін.
 
-   Қажет болған жағдайда квоталарды {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болған жағдайда квоталарды [арттырыңыз](../../../../account/instructions/project-settings/quotas#project-increase-quota).
 
-1. Егер бұрын жасалмаса, {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және провайдерді теңшеңіз]}.
-1. `vkcs_provider.tf` файлында провайдердің нұсқасы 0.7.0 немесе одан жоғары көрсетілгеніне көз жеткізіңіз. Провайдердің нұсқасы төмен болса, оны {linkto(../../../quick-start#terraform-quick-start-update)[text=жаңартыңыз]}.
+1. Егер бұрын жасалмаса, [Terraform орнатыңыз және провайдерді теңшеңіз](../../../quick-start#terraform-quick-start).
+1. `vkcs_provider.tf` файлында провайдердің нұсқасы 0.7.0 немесе одан жоғары көрсетілгеніне көз жеткізіңіз. Провайдердің нұсқасы төмен болса, оны [жаңартыңыз](../../../quick-start#terraform-quick-start-update).
 
-## {heading({counter(tf-spark)}. Кластердің сипаттамасы бар файлды жасаңыз)[id=terraform-spark-k8s-cluster-file]}
+## 1. Кластердің сипаттамасы бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-spark-k8s-cluster-file]}
 
 Төмендегі мысалда кластер келесі конфигурацияда құрылады:
 
@@ -78,51 +85,63 @@ resource "vkcs_mlplatform_spark_k8s" "spark_k8s" {
 
 - `network_id` — кластер орналастырылатын желінің идентификаторы. Кластер бар желіде немесе жаңа желіде орналастырылуы мүмкін. Идентификаторды манифестте көрсетуге, деректер көзінен немесе ресурстан алуға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `network_id = vkcs_networking_network.default.id`: кластер `vkcs_networking_network` ресурсы арқылы жасалатын жаңа желіде орналастырылады. Ресур кейінірек құрылады.
   - `network_id = data.vkcs_networking_network.default.id`: кластер бар желіде орналастырылады, оның идентификаторы `vkcs_networking_network` деректер көзінен алынады. Деректер көзі кейінірек құрылады.
-  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: кластер бар желіде орналастырылады. {var(cloud)} жеке кабинетіндегі {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=желілер тізімінен]} немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
+  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: кластер бар желіде орналастырылады. VK Cloud жеке кабинетіндегі [желілер тізімінен](../../../../../networks/vnet/instructions/net#vnet-net-view) немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
 - `flavor_id` — ВМ түрінің идентификаторы. Идентификаторды манифестте жазуға немесе деректер көзінен алуға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `flavor_id = data.vkcs_compute_flavor.basic.id`: идентификатор кейінірек құрылатын `vkcs_compute_flavor` деректер көзінен алынады.
-  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI]} арқылы алынған идентификатор көрсетіледі.
+  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: [OpenStack CLI](../../../../cli/openstack-cli#tools-cli-openstack) арқылы алынған идентификатор көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
 - `registry_id` — Spark тапсырмаларын іске қосу кезінде пайдаланылатын бейнелері бар Docker реестрінің идентификаторы. Жаңа реестр жасауға немесе бар реестрді пайдалануға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `registry_id = vkcs_mlplatform_k8s_registry.k8s_registry.id`: жаңа Docker реестрі жасалып, кластердің құрамына кірмейтін және бөлек тарификаланатын бөлінген K8S Docker Registry виртуалды машинасына орналастырылады. Идентификатор `vkcs_mlplatform_k8s_registry` ресурсын құрғаннан кейін алынады. Ресурс кейінірек құрылады.
   - `registry_id = "a57e9e91-yyyy-yyyy-yyyy-fedc7ac78c33"`: бар K8S Docker Registry реестрінің идентификаторы көрсетіледі. K8S Docker Registry инстансының идентификаторын білу үшін:
 
-    1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+    1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
     1. Кластерді құру қажет жобаны таңдаңыз.
     1. **ML Platform** → **Spark в k8s** бөліміне өтіңіз.
     1. **Инстанстар** қойындысына өтіңіз.
     1. Қажетті инстанстың атауын басыңыз.
 
-  {/cut}
+  
+  </details>
 
 - `ip_pool` — кластердің IP-адрестер пулы үшін сыртқы желінің идентификаторы.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `ip_pool = data.vkcs_networking_network.extnet.id`: идентификатор кластердің желілік инфрақұрылымының сипаттамасында көрсетілетін `vkcs_networking_network` деректер көзінен алынады.
-  - `ip_pool = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: {var(cloud)} жеке кабинетіндегі {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=желілер тізімінен]} немесе Openstack CLI арқылы алынған сыртқы желінің идентификаторы көрсетіледі.
+  - `ip_pool = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: VK Cloud жеке кабинетіндегі [желілер тізімінен](../../../../../networks/vnet/instructions/net#vnet-net-view) немесе Openstack CLI арқылы алынған сыртқы желінің идентификаторы көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
 - `spark_configuration` — [Spark конфигурациясына](https://github.com/kubeflow/spark-operator/blob/master/docs/user-guide.md#specifying-spark-configuration) жауап беретін қасиеттердің (properties) тізімі.
-- `environment_variables` — {linkto(../../../../../ml/spark-to-k8s/instructions/create#mlspark-instructions-create)[text=Spark үшін орта айнымалыларының]} тізімі.
+- `environment_variables` — [Spark үшін орта айнымалыларының](../../../../../ml/spark-to-k8s/instructions/create#mlspark-instructions-create) тізімі.
 
-## {heading({counter(tf-spark)}. K8S Docker Registry инстансының сипаттамасы бар файлды жасаңыз)[id=terraform-spark-k8s-instance-file]}
+## 2. K8S Docker Registry инстансының сипаттамасы бар файлды жасаңыз {params[number=1.3;position=prefix;anchor=terraform-spark-k8s-instance-file]}
 
 K8S Docker Registry инстансының сипаттамасы бар Terraform конфигурация файлын `registry.tf` жасаңыз:
 
@@ -149,33 +168,42 @@ resource "vkcs_mlplatform_k8s_registry" "k8s_registry" {
 
 - `flavor_id` — ВМ түрінің идентификаторы. Идентификаторды манифестте жазуға немесе деректер көзінен алуға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `flavor_id = data.vkcs_compute_flavor.basic.id`: идентификатор кейінірек құрылатын `vkcs_compute_flavor` деректер көзінен алынады.
-  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI]} арқылы алынған идентификатор көрсетіледі.
+  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: [OpenStack CLI](../../../../cli/openstack-cli#tools-cli-openstack) арқылы алынған идентификатор көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
 - `network_id` — инстанс орналастырылатын желінің идентификаторы. Инстанс бар желіде немесе жаңа желіде орналастырылуы мүмкін. Идентификаторды манифестте көрсетуге, деректер көзінен немесе ресурстан алуға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `network_id = vkcs_networking_network.default.id`: инстанс `vkcs_networking_network` ресурсы арқылы жасалатын жаңа желіде орналастырылады. Ресурс кейінірек құрылады.
   - `network_id = data.vkcs_networking_network.default.id`: инстанс бар желіде орналастырылады, оның идентификаторы `vkcs_networking_network` деректер көзінен алынады. Деректер көзі кейінірек құрылады.
-  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс бар желіде орналастырылады. {var(cloud)} жеке кабинетіндегі {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=желілер тізімінен]} немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
+  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс бар желіде орналастырылады. VK Cloud жеке кабинетіндегі [желілер тізімінен](../../../../../networks/vnet/instructions/net#vnet-net-view) немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
 - `ip_pool` — кластердің IP-адрестер пулы үшін сыртқы желінің идентификаторы.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `ip_pool = data.vkcs_networking_network.extnet.id`: идентификатор кластердің желілік инфрақұрылымының сипаттамасында көрсетілетін `vkcs_networking_network` деректер көзінен алынады.
-  - `ip_pool = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: {var(cloud)} жеке кабинетіндегі {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=желілер тізімінен]} немесе Openstack CLI арқылы алынған сыртқы желінің идентификаторы көрсетіледі.
+  - `ip_pool = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: VK Cloud жеке кабинетіндегі [желілер тізімінен](../../../../../networks/vnet/instructions/net#vnet-net-view) немесе Openstack CLI арқылы алынған сыртқы желінің идентификаторы көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
-## {heading({counter(tf-spark)}. (Міндетті емес) ВМ түрі үшін деректер көзінің сипаттамасы бар файлды жасаңыз)[id=terraform-spark-k8s-vm-file]}
+## 3. (Міндетті емес) ВМ түрі үшін деректер көзінің сипаттамасы бар файлды жасаңыз {params[number=1.4;position=prefix;anchor=terraform-spark-k8s-vm-file]}
 
 Қажетті ВМ түрінің сипаттамасы бар Terraform конфигурация файлын `flavor.tf` жасаңыз:
 
@@ -187,13 +215,18 @@ data "vkcs_compute_flavor" "basic" {
 
 Файлда көрсетілген ВМ түрі Terraform жобасыңызда инстанстарды құру үшін пайдаланылады.
 
-## {heading({counter(tf-spark)}. (Міндетті емес) Кластер үшін желілік инфрақұрылымның сипаттамасы бар файлды жасаңыз)[id=terraform-spark-k8s-infrastructure-file]}
+## 4. (Міндетті емес) Кластер үшін желілік инфрақұрылымның сипаттамасы бар файлды жасаңыз {params[number=1.5;position=prefix;anchor=terraform-spark-k8s-infrastructure-file]}
 
 Кластер үшін желілік инфрақұрылымның сипаттамасы бар Terraform конфигурация файлын `network.tf` жасаңыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Бар желінің сипаттамасы</tab>
+<tab>Жаңа желі құру</tab>
+</tablist>
+<tabpanel>
 
-{tab(Бар желінің сипаттамасы)}
+
 
 Жобада бар желі үшін деректер көзінің сипаттамасының мысалы:
 
@@ -203,9 +236,11 @@ data "vkcs_networking_network" "default" {
   sdn = "neutron"
 }
 ```
-{/tab}
 
-{tab(Жаңа желі құру)}
+</tabpanel>
+<tabpanel>
+
+
 
 ```hcl
 
@@ -242,11 +277,10 @@ resource "vkcs_networking_router_interface" "app" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(tf-spark)}. Қажетті ресурстарды Terraform көмегімен жасаңыз)[id=terraform-spark-k8s-create]}
+## 5. Қажетті ресурстарды Terraform көмегімен жасаңыз {params[number=1.6;position=prefix;anchor=terraform-spark-k8s-create]}
 
 1. Terraform конфигурация файлдарын бір директорияға орналастырыңыз:
 
@@ -273,14 +307,14 @@ resource "vkcs_networking_router_interface" "app" {
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading({counter(tf-spark)}. Конфигурацияның қолданылуын тексеріңіз)[id=terraform-spark-k8s-check]}
+## 6. Конфигурацияның қолданылуын тексеріңіз {params[number=1.7;position=prefix;anchor=terraform-spark-k8s-check]}
 
 Spark кластері сәтті құрылғанына көз жеткізіңіз:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз. Spark кластерінің құрылғаны және белсенді екеніне көз жеткізіңіз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=terraform-spark-k8s-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=terraform-spark-k8s-delete]}
 
 Terraform көмегімен жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 

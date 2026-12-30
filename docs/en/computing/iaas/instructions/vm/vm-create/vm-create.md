@@ -2,17 +2,24 @@ In Cloud Servers, you can create virtual machines through your management consol
 
 The VK Cloud team has prepared images of several operating systems. A list of prepared images is available in the management console [when creating a new VM](https://msk.cloud.vk.com/app/en/services/infra/servers/add). You can also [import](/en/computing/iaas/instructions/images/images-manage#iaas-images-manage-import) your own OS image.
 
-{note:info}
+<info>
+
+
 
 The VM settings available for configuration may vary depending on the operating system.
 
-{/note}
+</info>
 
 To create VM:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Verify that the account balance is positive and there are enough [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits) to create the virtual machine configuration you need.
@@ -47,11 +54,15 @@ To create VM:
       
       - **SDN**: select a [virtual network management system](/en/networks/vnet/concepts/architecture#sdns_used). For new accounts, Sprut is used by default and changing this setting is not available.
 
-         {note:info}
+         <info>
+
+         
 
          Resources created in networks of different SDNs will be accessible to each other only when using [floating IPs](/en/networks/vnet/concepts/ips-and-inet#floating-ip).
 
-         {/note}
+         
+
+         </info>
 
       - **Subnet address**: specify CIDR using the pattern `XXX.XXX.XXX.XXX/XX`. For example `10.0.0.0/24`.
 
@@ -70,19 +81,27 @@ To create VM:
    - (Optional) **Assign external IP**: enable this option to assign a new or existing [Floating IP](/en/networks/vnet/concepts/ips-and-inet#floating-ip) to the VM.
 
       
-      {note:info}
+      <info>
+
+      
 
       The option is enabled and automatically configured the IP address if the VM is located on an [external network](/en/networks/vnet/concepts/net-types#external_net) (ext-net).
 
-      {/note}
+      
+
+      </info>
 
    - (Optional) **Link a domain to an external IP**: enable the option and specify a domain to link the FQDN to the external IP. An [A-record](/en/networks/dns/publicdns#adding_resource_records) for the selected IP will be added to the DNS. The option is available if the **Assign external IP** option is enabled.
 
-      {note:warn}
+      <warn>
+
+      
 
       You cannot link an external IP to a domain that matches the CNAME record of the DNS zone. In this case, the VM will be created, but the A-record will not be added.
 
-      {/note}
+      
+
+      </warn>
 
    - **Enable monitoring**: enable to install an agent to send metrics to the [monitoring service](/en/monitoring-services/monitoring/concepts).
    - **Enable logging**: turn on to install an agent to send records to the [logging service](../../../../../monitoring-services/logging/concepts).
@@ -98,11 +117,15 @@ To create VM:
       - **Keep monthly full backups**: specify how many months to keep the backup copy.
       - **Keep yearly full backups**: specify how many years to keep the backup copy.
 
-      {note:info}
+      <info>
+
+      
 
       If the **Enable GFS** option is disabled, only the most recent backups will be stored. The number is specified in the **Maximum number of full backups** field. Once the specified limit is reached, older backups will be deleted automatically.
 
-      {/note}
+      
+
+      </info>
 
    - **Enable incremental backups**: enable this option to create a full backup once a week. Incremental backups will be created on all other days of the week.
    - **Backup schedule**: select the days of the week and time for the backup. When specifying the time, use the GMT+03:00 time zone.
@@ -118,9 +141,10 @@ To create VM:
 1. Click the **Create** button.
 1. Wait for the VM to be created. This process may take some time. When the creation is completed, a page with VM characteristics and connection instructions will open.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Get ready to work with the OpenStack CLI:
 
@@ -217,11 +241,15 @@ To create VM:
                            --availability-zone MS1
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    If the `--network` option specifies an external network (`ext-net`), add the `--use-config-drive` option to the VM creation command.
 
-   {/note}
+   
+
+   </warn>
 
    After creating a VM, information about it will be displayed. Find the `adminPass` field and save its value. You will need it to sign in to the server via the VNC console.
 
@@ -233,15 +261,16 @@ To create VM:
 
    The created machine should appear in the list of available VMs and have the status `ACTIVE`.
 
-{note:info}
+<info>
+
+
 
 Some features of creating a VM via the CLI:
 
 - If you do not specify an availability zone, a random one will be selected.
 - If you do not specify a disk, an “ephemeral disk” will be created (with restrictions).
 
-{/note}
+</info>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

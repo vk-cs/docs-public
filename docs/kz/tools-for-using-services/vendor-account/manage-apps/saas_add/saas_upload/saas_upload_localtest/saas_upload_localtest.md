@@ -1,6 +1,13 @@
-# {heading(Брокерді жергілікті тестілеу)[id=saas_upload_localtest]}
+# Брокерді жергілікті тестілеу {params[number=1;position=prefix;anchor=saas_upload_localtest]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Брокерді жергілікті тестілеңіз.
 
@@ -14,11 +21,15 @@
    * `BROKER_USERNAME` — брокермен қызметаралық өзара әрекеттесу үшін дүкеннің аты.
    * `BROKER_PASSWORD` — брокермен қызметаралық өзара әрекеттесу үшін дүкеннің құпиясөзі.
 
-   {note:err}
+   <err>
+
+   
 
    `BROKER_USERNAME` айнымалосының мәні `username` мәніне, ал `BROKER_PASSWORD` мәні — брокерді тіркеу туралы өтініште көрсетілген `password` мәніне сәйкес болуы тиіс.
 
-   {/note}
+   
+
+   </err>
 1. Брокер каталогындағы `.env` файлында брокердің БД-на кіру үшін айнымалылардың мәндерін көрсетіңіз.
 1. Python-жинақтарды орнату үшін команданы орындаңыз:
 
@@ -32,24 +43,41 @@
    $ gunicorn app.main:app --log-file - --workers ${UVICORN_WORKERS:-1} --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:${BROKER_PORT:-8000} --timeout ${WORKER_TIMEOUT:-90}
    ```
 
-   {caption(Брокерді іске қосу командасына жауап мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Брокерді іске қосу командасына жауап мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```console
    INFO:     Started server process [34934]
    INFO:     Waiting for application startup.
    INFO:     Application startup complete.
    INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
-   Брокер орнатылғаннан кейін `http://0.0.0.0:8000/docs` мекенжайы бойынша swagger UI редакторында API қолжетімді болады ({linkto(#pic_saas_swagger_broker)[text=сурет %number]}, {linkto(#pic_saas_swagger_resourceusage)[text=сурет %number]}).
+   Брокер орнатылғаннан кейін `http://0.0.0.0:8000/docs` мекенжайы бойынша swagger UI редакторында API қолжетімді болады ([сурет 1](#pic_saas_swagger_broker), [сурет 2](#pic_saas_swagger_resourceusage)).
 
-   {caption(Сурет {counter(pic)[id=numb_pic_saas_swagger_broker]} — swagger UI API мысалы)[align=center;position=under;id=pic_saas_swagger_broker;number={const(numb_pic_saas_swagger_broker)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_saas_swagger_broker" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/SaaS_swagger_broker.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Сурет 1 — swagger UI API мысалы</div>
+   </div>
 
-   {caption(Сурет {counter(pic)[id=numb_pic_saas_swagger_resourceusage]} — постаплатtarifi опцияларына арналған сұраулары бар swagger UI API мысалы)[align=center;position=under;id=pic_saas_swagger_resourceusage;number={const(numb_pic_saas_swagger_resourceusage)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_saas_swagger_resourceusage" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/SaaS_swagger_resourceusage.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Сурет 2 — постаплатtarifi опцияларына арналған сұраулары бар swagger UI API мысалы</div>
+   </div>
 1. swagger UI API-нде сипатталған сұрауларды орындаңыз.
 
    Сұрауларда мыналарды пайдаланыңыз:

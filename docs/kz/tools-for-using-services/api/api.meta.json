@@ -1,19 +1,8 @@
 {
-  "title": "API",
-  "shortDescription": "{var(cloud)} қызметтерін API арқылы басқару. Қосылу ерекшеліктері және эндпоинттердің сипаттамасы",
-  "metaDescription": "VK Cloud қызметтерін API арқылы басқару. Қосылу ерекшеліктері және эндпоинттердің сипаттамасы",
-  "sectionTitle": "API",
-  "icon": "",
-  "weight": 6,
-  "uuid": "35bf307f-d896-4c37-9267-8fc7d90c3587",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "API",
+    "shortDescription": "VK Cloud қызметтерін API арқылы басқару. Қосылу ерекшеліктері және эндпоинттердің сипаттамасы",
+    "metaDescription": "VK Cloud қызметтерін API арқылы басқару. Қосылу ерекшеліктері және эндпоинттердің сипаттамасы",
+    "sectionTitle": "API",
+    "icon": "",
+    "weight": 6
 }

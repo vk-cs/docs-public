@@ -1,4 +1,4 @@
-# {heading(Не работает резервное копирование ВМ)[id=backup-vm-backup-unavailable]}
+# Не работает резервное копирование ВМ {params[number=1;position=prefix;anchor=backup-vm-backup-unavailable]}
 
 Невозможно создать резервную копию ВМ:
 
@@ -10,11 +10,16 @@
 - На ВМ нет метаданных, необходимых для резервного копирования. Пример: ВМ создана из загруженного образа или смигрирована с помощью Хайстекс.
 - Возникает высокая нагрузка на дисковую подсистему в момент снятия резервной копии.
 
-### {heading(Решение)[id=backup-vm-backup-unavailable-solution]}
+### Решение {params[anchor=backup-vm-backup-unavailable-solution]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>ВМ не нагружена и может быть пересоздана</tab>
+<tab>ВМ нагружена и не может быть пересоздана</tab>
+</tablist>
+<tabpanel>
 
-{tab(ВМ не нагружена и может быть пересоздана)}
+
 
 1. Добавьте образу ВМ метаданные:
 
@@ -25,31 +30,41 @@
 1. Пересоздайте ВМ из образа.
 1. Установите на ВМ гостевой агент QEMU (пакет `qemu-guest-agent`):
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu, Debian</tab>
+   <tab>CentOS</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Ubuntu, Debian)}
+   
          
    ```console
    apt-get install qemu-guest-agent
    ```
    
-   {/tab}
    
-   {tab(CentOS)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
       
    ```console
    yum install qemu-guest-agent
    ```
    
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Проверьте, что резервное копирование ВМ работает. Если проблема сохраняется, обратитесь в [техническую поддержку](/ru/contacts).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ВМ нагружена и не может быть пересоздана)}
+
 
 1. Добавьте диску ВМ метаданные:
 
@@ -74,26 +89,34 @@
 
 1. Установите на ВМ гостевой агент QEMU (пакет `qemu-guest-agent`):
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu, Debian</tab>
+   <tab>CentOS</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Ubuntu, Debian)}
+   
          
    ```console
    apt-get install qemu-guest-agent
    ```
-   {/tab}
    
-   {tab(CentOS)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
       
    ```console
    yum install qemu-guest-agent
    ```
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Проверьте, что резервное копирование ВМ работает. Если проблема сохраняется, обратитесь в [техническую поддержку](/ru/contacts).
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

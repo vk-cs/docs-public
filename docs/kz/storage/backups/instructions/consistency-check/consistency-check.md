@@ -1,33 +1,49 @@
-# {heading(Резервтік көшірменің деректер тұтастығын тексеру)[id=backup-consistency]}
+# Резервтік көшірменің деректер тұтастығын тексеру {params[number=1;position=prefix;anchor=backup-consistency]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-1. {ifdef(public)}[{var(cloud)} жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+1. [VK Cloud жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Cloud Backup → Резервтік көшірмелеу** бөліміне өтіңіз.
 1. Қажетті резервтік көшірмелер тізімін ашыңыз.
 
-   {tabs}
-
-   {tab(Автоматты жасалған)}
+   <tabs>
+   <tablist>
+   <tab>Автоматты жасалған</tab>
+   <tab>Қолмен жасалған</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. **Автоматты** қойындысына өтіңіз.
     1. Қажетті жоспардың атауын басыңыз немесе қажетті жоспар үшін ![ ](../../../../assets/more-icon.svg "inline") басып, **Резервтік көшірмелерді көру** тармағын таңдаңыз.
     1. Қажетті инстанс үшін оның атауын немесе ![ ](../../../../assets/right-arrow-icon.svg "inline") белгісін басыңыз.
 
-   {/tab}
-
-   {tab(Қолмен жасалған)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. **Қолмен** қойындысына өтіңіз.
     1. Тізімнен қажетті инстансты тауып алыңыз.
     1. Қажетті инстанс үшін **Қалпына келтіру нүктелері** бағанындағы сілтемені басыңыз.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Тізімнен қажетті резервтік көшірмені тауып, оның **Тұтастық** бағанындағы **Тексеру** түймесін басыңыз.
 1. Тексеру нәтижесін күтіңіз:
 
-   - `Расталды` — көшірмеде қате жоқ және оны қауіпсіз {linkto(../restore-from-backup#backup-restore)[text=қалпына келтіруге]} болады.
-   - `Расталмады` — көшірмеде қателер немесе келіспейтін деректер табылды. Жаңа резервтік көшірме жасаңыз — {linkto(../create-backup-plan#backup-plan-create)[text=автоматты түрде]} немесе {linkto(../create-backup-copy#backup-copy-create)[text=қолмен]}.
+   - `Расталды` — тұтастықты тексеру сәтті өтті.
+   - `Расталмады` — тексеру қатені анықтады. Жаңа резервтік көшірме жасаңыз — [автоматты түрде](../create-backup-plan#backup-plan-create) немесе [қолмен](../create-backup-copy#backup-copy-create).

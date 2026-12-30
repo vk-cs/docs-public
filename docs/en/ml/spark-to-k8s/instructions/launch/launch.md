@@ -2,7 +2,9 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
 
 1. [Authenticate](/ru/ml/spark-to-k8s/ml-platform-library/authz "change-lang") in the Cloud ML Platform library.
 
-    {cut(Python script example)}
+    <details>
+    <summary>Python script example</summary>
+
 
     ```python
     from mlplatform_client import MLPlatform
@@ -11,7 +13,8 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
     mlp = MLPlatform(REFRESH_TOKEN)
     ```
 
-    {/cut}
+    
+    </details>
 
 1. Create a `job_manifest` manifest which describes the job using one of the following methods:
 
@@ -20,16 +23,22 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
 
 1. (Optional) [Create](/en/storage/s3/instructions/buckets/create-bucket) additional buckets for storing files or dependencies.
 
-    {note:info}
+    <info>
+
+    
 
     By default, the Managed Spark cluster has access to a bucket whose name is specified in the `s3_bucket_name` parameter. You can retrieve this name using the [get_clusters](/ru/ml/spark-to-k8s/ml-platform-library/library-reference/clusters#get_clusters "change-lang") method or in the **ML Platform → Spark in k8s** section of the VK Cloud management console on the Managed Spark cluster properties page.
 
-    {/note}
+    
+
+    </info>
 
 1. (Optional) [Grant](/ru/ml/spark-to-k8s/instructions/buckets "change-lang") the Managed Spark cluster access to the additionally created buckets.
 1. (Optional) [Upload](/en/storage/s3/instructions/objects/upload-object) the necessary files and dependencies for the Spark job execution into the buckets.
 
-    {cut(Python script example)}
+    <details>
+    <summary>Python script example</summary>
+
 
     ```python
     job_manifest.set_jars([f"s3a://<BUCKET_NAME>/spark-files/test.jar"])
@@ -37,13 +46,16 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
     job_manifest.add_pyfiles([f"s3a://<BUCKET_NAME>/spark-files/python_file.py"])
     ```
 
-    {/cut}
+    
+    </details>
 
 1. (Optional) Configure the `job_manifest` manifest according to the job requirements:
 
     - Create variables.
 
-      {cut(Python script example)}
+      <details>
+      <summary>Python script example</summary>
+
 
       ```python
       # Get a list of Managed Spark clusters
@@ -66,37 +78,50 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
 
       ```
 
-      {/cut}
+      
+      </details>
 
     - Modify Spark executor settings.
 
-      {cut(Python script example)}
+      <details>
+      <summary>Python script example</summary>
+
 
       ```python
       job_manifest.set_executor_settings(
         {"instances": 2, "cores": 2, "memory": "1024m"})
       ```
 
-      {/cut}
+      
+      </details>
 
     - Modify Spark driver settings.
 
-      {cut(Python script example)}
+      <details>
+      <summary>Python script example</summary>
+
 
       ```python
       job_manifest.set_driver_settings(
         {"coreLimit": "100m", "cores": 2, "memory": "1024m"})
       ```
 
-      {/cut}
+      
+      </details>
 
     More examples of manifest configuration are provided in the description of the [get_default_manifest](/ru/ml/spark-to-k8s/ml-platform-library/library-reference/spark-jobs#get_default_manifest_additional_info "change-lang") method.
 
 1. Submit the Spark job to the cluster using the [spark_submit_job](/ru/ml/spark-to-k8s/ml-platform-library/library-reference/spark-jobs/#spark_submit_job "change-lang") method. To specify the path to the application code file, use one of the following ways:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Local file</tab>
+    <tab>File in Docker image</tab>
+    <tab>File in bucket</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Local file)}
+    
         
     Specify the local path to the Python application file in the `pycode_file_path` argument of the `spark_submit_job` method.
 
@@ -106,9 +131,12 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest, pycode_file_path="<APPLICATION_NAME>.py")
     ```
 
-    {/tab}
     
-    {tab(File in Docker image)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     Specify the path to the application file embedded in the Docker image of the Managed Spark cluster in the `main_app_file` field of the application manifest.
 
@@ -119,17 +147,26 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
     
-    {tab(File in bucket)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     Specify the path to the application file uploaded to the bucket in the `main_app_file` field of the application manifest.
 
     Example scripts for different languages:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Scala</tab>
+    <tab>Java</tab>
+    <tab>Python</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Scala)}
+    
         
     ```scala
     job_manifest.spec_type = "Scala"
@@ -139,9 +176,12 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
-
-    {tab(Java)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```java
     job_manifest.spec_type = "Java"
@@ -151,9 +191,12 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
     
-    {tab(Python)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```python
     job_manifest.main_app_file = f"s3a://{BUCKET_NAME}/spark-files/<APPLICATION_NAME>.py"
@@ -161,18 +204,22 @@ To launch a job in a [created](/en/ml/spark-to-k8s/instructions/create) Managed 
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
     Here, `spark-files` is the bucket directory where the application code files were previously uploaded.
 
-    {/tab}
     
-    {/tabs}
+    
+    </tabpanel>
+    </tabs>
 
-{note:info}
+<info>
+
+
 
 Detailed examples of running Spark jobs are provided in the [Basic Spark Job Operations](../../how-to-guides/submit-basic-job-pi) and [Advanced Spark Job Operations](../../how-to-guides/submit-advanced-job-clickhouse) sections.
 
-{/note}
+</info>

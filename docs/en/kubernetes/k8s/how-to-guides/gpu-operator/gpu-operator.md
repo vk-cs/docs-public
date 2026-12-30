@@ -19,21 +19,25 @@ This article shows how to create a cluster with a GPU node and test its operatio
    - In the **Number of nodes** parameter, leave the `1` value.
    - Specify the other parameters at your choice or leave the default ones.
      
-    {note:err}
+    <err>
+
+    
 
     In the **Number of nodes** and **Maximum number of nodes** parameters, do not specify a value greater than the number of GPUs you have. This may lead to the cluster not working.
 
-    {/note}
+    
+
+    </err>
 
    As an example, the `my-kubernetes-cluster` cluster will be created with the `my-kubernetes-cluster-gpu-group-0` node on a template with a GPU. If you use other names, make appropriate corrections in the commands.
 
 1. [Connect](/en/kubernetes/k8s/connect/kubectl) to the cluster via kubectl.
 
-## {counter(gpu)}. Install GPU Operator add-on
+## 1. Install GPU Operator add-on
 
 Follow the [installation instructions](/en/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-gpu-operator).
 
-## {counter(gpu)}. Test cluster
+## 2. Test cluster
 
 To test the GPU node, a CUDA sample will be run that sums two vectors.
 
@@ -55,11 +59,15 @@ To test the GPU node, a CUDA sample will be run that sums two vectors.
    ```   
    Here the `nvidia.com/gpu: 1` parameter defines the number of GPU resources requested from the corresponding vendor (in this case — `nvidia.com`). For more information on resources and limits, see the [official Kubernetes documentation](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/).
 
-   {note:warn}
+   <warn>
+
+   
 
    You must specify the `nvidia.com/gpu: 1` parameter for each pod.
 
-   {/note}
+   
+
+   </warn>
 
 1. Upload the file to the cluster and run the pod:
 
@@ -104,15 +112,19 @@ To test the GPU node, a CUDA sample will be run that sums two vectors.
    pod "cuda-vectoradd" deleted
    ```
 
-## {counter(gpu)}. Split GPU using MPS technology
+## 3. Split GPU using MPS technology
 
 1. [Add](/en/kubernetes/k8s/instructions/addons/manage-addons#editing_addon_code) the [NVIDIA device plugin](https://github.com/NVIDIA/k8s-device-plugin/tree/v0.17.0?tab=readme-ov-file#with-cuda-mps) configuration to GPU Operator add-on code:
 
-   {note:warn}
+   <warn>
+
+   
 
    Please keep the indents when editing the code, otherwise the add-on will not be edited or will not work correctly.
 
-   {/note}
+   
+
+   </warn>
 
    ```yaml
       config:
@@ -177,11 +189,15 @@ To test the GPU node, a CUDA sample will be run that sums two vectors.
    kubectl label node my-kubernetes-cluster-gpu-group-0 nvidia.com/device-plugin.config=mps-on
    ```
 
-   {note:info}
+   <info>
+
+   
 
    You can [add a label](/en/kubernetes/k8s/instructions/manage-node-group#labels_taints) for all nodes in a group via your management console.
 
-   {/note}
+   
+
+   </info>
 
 1. Wait a few minutes for the settings to apply, then check them:
 
@@ -204,7 +220,7 @@ To test the GPU node, a CUDA sample will be run that sums two vectors.
 
    Here the `nvidia.com/gpu:4` parameter indicates that the GPU is divided into 4 parts.
 
-## {counter(gpu)}. Split GPU using MIG technology
+## 4. Split GPU using MIG technology
 
 1. Add a label to the node with the GPU that will disable MPS splitting of the GPU:
 
@@ -284,4 +300,8 @@ To test the GPU node, a CUDA sample will be run that sums two vectors.
 
 ## Delete unused resources
 
-{include(/en/_includes/_delete-test-cluster.md)}
+
+A running cluster consumes computing resources and is charged accordingly. If you created it for testing purposes and no longer need it:
+
+- [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) it to use it later.
+- [Delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

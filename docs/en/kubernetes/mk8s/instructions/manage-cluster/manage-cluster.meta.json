@@ -1,14 +1,8 @@
 {
-  "title": "Managing cluster",
-  "shortDescription": "How to manage a Kubernetes cluster using a management console or Terraform",
-  "metaDescription": "",
-  "sectionTitle": "Managing cluster",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "0fbce778-d039-4b5d-a379-3c9562e45bb0"
+    "title": "Managing cluster",
+    "shortDescription": "How to manage a Kubernetes cluster using a management console or Terraform",
+    "metaDescription": "",
+    "sectionTitle": "Managing cluster",
+    "icon": "",
+    "weight": 2
 }

@@ -1,23 +1,8 @@
 {
-  "title": "Қолданбалар дүкені сервистерін баптау",
-  "shortDescription": "Жобада сервистерді өрістету және олармен жұмысты бастау",
-  "metaDescription": "Marketplace VK Cloud: жобада сервистерді өрістету және бастапқы баптау",
-  "sectionTitle": "Қолданбалар дүкені сервистерін баптау",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "e5c1545e-f852-4288-9d67-8b52cd8c155e"
+    "title": "Қолданбалар дүкені сервистерін баптау",
+    "shortDescription": "Жобада сервистерді өрістету және олармен жұмысты бастау",
+    "metaDescription": "Marketplace VK Cloud: жобада сервистерді өрістету және бастапқы баптау",
+    "sectionTitle": "Қолданбалар дүкені сервистерін баптау",
+    "icon": "",
+    "weight": 2
 }

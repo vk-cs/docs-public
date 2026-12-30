@@ -1,14 +1,25 @@
-# {heading(Қуатты басқару)[id=bare-metal-power]}
+# Қуатты басқару {params[number=1;position=prefix;anchor=bare-metal-power]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Қосу)[id=bare-metal-power-turn-on]}
 
-{tabs}
+<info>
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Қосу {params[number=1.1;position=prefix;anchor=bare-metal-power-turn-on]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Бұлтты есептеулер → Bare Metal** бөліміне өтіңіз.
 1. Сервердің `Өшірілген` күйінде екеніне көз жеткізіңіз.
 1. Серверді төмендегі тәсілдердің бірімен қосыңыз:
@@ -23,23 +34,28 @@
      1. Bare Metal серверлері тізімінде қажетті сервердің атауын басыңыз.
      1. Сервер бетінде **Қосу** түймесін басып, әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Өшіру {params[number=1.2;position=prefix;anchor=bare-metal-power-turn-off]}
 
-## {heading(Өшіру)[id=bare-metal-power-turn-off]}
+<info>
 
-{note:info}
+
 
 Серверді жеке кабинет арқылы өшірген кезде операциялық жүйенің жұмысын дұрыс аяқтауға (graceful shutdown) әрекет жасалады. Егер әрекет сәтсіз болса, сервер қуат арқылы өшіріледі (power cycling).
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Бұлтты есептеулер → Bare Metal** бөліміне өтіңіз.
 1. Сервердің `Қосылған` күйінде екеніне көз жеткізіңіз.
 1. Серверді төмендегі тәсілдердің бірімен өшіріңіз:
@@ -54,23 +70,28 @@
      1. Bare Metal серверлері тізімінде қажетті сервердің атауын басыңыз.
      1. Сервер бетінде **Өшіру** түймесін басып, әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Қайта жүктеу {params[number=1.3;position=prefix;anchor=bare-metal-power-reboot]}
 
-## {heading(Қайта жүктеу)[id=bare-metal-power-reboot]}
+<info>
 
-{note:info}
+
 
 Серверді жеке кабинет арқылы қайта жүктеген кезде операциялық жүйенің жұмысын дұрыс аяқтауға (graceful shutdown) әрекет жасалады. Егер әрекет сәтсіз болса, мәжбүрлі қайта іске қосу орындалады, бұл қуатты өшіру және қосуды (power cycling) білдіреді.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Бұлтты есептеулер → Bare Metal** бөліміне өтіңіз.
 1. Сервердің `Қосылған` күйінде екеніне көз жеткізіңіз.
 1. Серверді төмендегі тәсілдердің бірімен қайта жүктеңіз:
@@ -85,6 +106,5 @@
      1. Bare Metal серверлері тізімінде қажетті сервердің атауын басыңыз.
      1. Сервер бетінде **Қайта жүктеу** түймесін басып, әрекетті растаңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

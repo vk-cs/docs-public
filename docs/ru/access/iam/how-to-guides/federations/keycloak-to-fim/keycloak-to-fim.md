@@ -1,4 +1,4 @@
-# {heading(Настройка федерации удостоверений через Keycloak)[id=iam-keycloak-fim]}
+# Настройка федерации удостоверений через Keycloak {params[number=1;position=prefix;anchor=iam-keycloak-fim]}
 
 К VK Cloud можно подключить ваш поставщик удостоверений (Identity Provider, IdP). Это позволит вашим сотрудникам заходить в VK Cloud без ввода логина и пароля, используя корпоративные аутентификационные данные поставщика удостоверений. Такой режим называется федерация удостоверений.
 
@@ -6,9 +6,12 @@
 
 Далее будет показана настройка федерации удостоверений для входа в VK Cloud c [Keycloak](https://www.keycloak.org) в качестве поставщика удостоверений.
 
-{note:info}
+<info>
+
+
 Чтобы настроить вход на портал технической поддержки VK Cloud с помощью федерации удостоверений, ознакомьтесь с [инструкцией](/ru/access/iam/instructions/support-fim).
-{/note}
+
+</info>
 
 ## Подготовительные шаги
 
@@ -21,7 +24,24 @@
 
 ## 1. Создайте федерацию удостоверений в VK Cloud
 
-{include(/ru/_includes/_create-fim.md)[tags=keycloak]}
+
+Создавать федерации удостоверений VK Cloud могут только пользователи с [ролью](/ru/access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) владельца проекта.
+
+1. [Перейдите](https://cloud.vk.ru/account) в аккаунт VK Cloud.
+1. Перейдите в раздел **Федерация удостоверений** на вкладку **Федерации**.
+1. Нажмите кнопку **Создать**.
+1. Нажмите кнопку **Загрузить метаданные IdP**.
+
+
+1. Добавьте XML-файл с метаданными Keycloak и нажмите кнопку **Загрузить**.
+   
+
+1. Нажмите кнопку **Скачать метаданные**, чтобы сохранить XML-файл с метаданными федерации. Далее этот файл будет использован для создания отношения доверия с проверяющей стороной (relying party trust).
+
+На вкладке **Федерации** появятся данные федерации:
+
+- URL для входа федеративных пользователей в личный кабинет VK Cloud, например: `https://cloud.vk.ru/v1/federation/saml/54f0267b-31f6-XXXX-XXX-2a24c5f436fb/signin`.
+- ID федерации, например: `54f0267b-31f6-XXXX-XXX-2a24c5f436fb`.
 
 ## 2. Настройте Keycloak
 
@@ -66,13 +86,15 @@
         * **SAML Attribute Name**: `http://schemas.xmlsoap.org/ws/2005/05/identity/claims/surname`.
         * **SAML Attribute NameFormat**: `URI Reference`.
 
-## {heading(3. Настройте связь групп и ролей в VK Cloud)[id=iam-keycloak-fim-groups-roles]}
+## 3. Настройте связь групп и ролей в VK Cloud {params[number=1.1;position=prefix;anchor=iam-keycloak-fim-groups-roles]}
 
-{note:info}
+<info>
+
+
 
 Операции по настройке связи групп и ролей в VK Cloud доступны только следующим [ролям](/ru/access/iam/concepts/roles-reference) личного кабинета: владельцу, суперадминистратору и администратору пользователей (IAM).
 
-{/note}
+</info>
 
 1. [Перейдите](https://cloud.vk.ru/account) в аккаунт VK Cloud.
 1. Перейдите в раздел **Федерация удостоверений**.

@@ -1,14 +1,8 @@
 {
-  "title": "Қызметті қосу",
-  "shortDescription": "Қызметті қосу жөніндегі нұсқаулық",
-  "metaDescription": "Қызметті қосу жөніндегі нұсқаулық",
-  "sectionTitle": "Қызметті қосу",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "bc7e75ad-c42a-4fcf-9d29-7940110058f1"
+    "title": "Қызметті қосу",
+    "shortDescription": "Қызметті қосу жөніндегі нұсқаулық",
+    "metaDescription": "Қызметті қосу жөніндегі нұсқаулық",
+    "sectionTitle": "Қызметті қосу",
+    "icon": "",
+    "weight": 1
 }

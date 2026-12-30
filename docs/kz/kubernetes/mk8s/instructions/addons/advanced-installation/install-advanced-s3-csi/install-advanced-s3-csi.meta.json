@@ -1,14 +1,8 @@
 {
-  "title": "Container Storage Interface (CSI) S3 үшін",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud-тағы Managed Containers сервисі: Container Storage Interface (CSI) S3 үшін аддонын баптау және орнату.",
-  "sectionTitle": "Container Storage Interface (CSI) S3 үшін",
-  "icon": "",
-  "weight": 40,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "cdb12113-9197-4cd2-a64e-82d8a97a5b04"
+    "title": "Container Storage Interface (CSI) S3 үшін",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud-тағы Managed Containers сервисі: Container Storage Interface (CSI) S3 үшін аддонын баптау және орнату.",
+    "sectionTitle": "Container Storage Interface (CSI) S3 үшін",
+    "icon": "",
+    "weight": 40
 }

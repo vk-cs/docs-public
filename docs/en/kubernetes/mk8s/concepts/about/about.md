@@ -1,4 +1,4 @@
-## {heading(What the service can do)[id=mk8s-about-purpose]}
+## What the service can do {params[anchor=mk8s-about-purpose]}
 
 The container service allows you to create Kubernetes clusters and run various services and applications in them. All the usual Kubernetes tools are available, e.g:
 
@@ -15,13 +15,15 @@ The container service allows you to create Kubernetes clusters and run various s
   - Creating event-triggered data handlers.
   - Integration of Kubernetes clusters and data with other [VK Cloud machine learning platform services](/en/ml).
 
-{note:info}
+<info>
+
+
 
 VK Cloud's Kubernetes distribution has been certified [Certified Kubernetes - Hosted](https://www.cncf.io/certification/software-conformance/#logos) by CNCF ([Cloud Native Computing Foundation](https://www.cncf.io/)). This means that the distribution has been tested for reliability and standards compliance, it meets all functional requirements of the community and is compatible with the standard [Kubernetes API](https://kubernetes.io/ru/docs/concepts/overview/kubernetes-api/). VK Cloud is the only cloud provider in Russia that has achieved this certification.
 
-{/note}
+</info>
 
-## {heading(Service features)[id=mk8s-about-features]}
+## Service features {params[anchor=mk8s-about-features]}
 
 - Managing [clusters](/en/kubernetes/mk8s/instructions/manage-cluster) and [groups of nodes](/en/kubernetes/mk8s/instructions/manage-node-group) using the VK Cloud management console and VK Cloud own Terraform provider.
 
@@ -60,7 +62,7 @@ VK Cloud's Kubernetes distribution has been certified [Certified Kubernetes - Ho
   - dashboards showing current resource consumption forecasts on cluster nodes
   - alerts that send notifications if the add-on forecasts that specific resources will run out within a given time
 
-## {heading(What's next)[id=mk8s-about-next-steps]}
+## What's next {params[anchor=mk8s-about-next-steps]}
 
 - [Get to know the service architecture](/en/kubernetes/mk8s/concepts/architecture).
 - [Get to know the network structure in the cluster](/en/kubernetes/mk8s/concepts/network).

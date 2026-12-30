@@ -1,13 +1,20 @@
-# {heading(Тарифтелуі)[id=cdn-tariffication]}
+# Тарифтелуі {params[number=1;position=prefix;anchor=cdn-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Тарифтелуі туралы)[id=cdn-tariffication-about]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Тарифтелуі туралы {params[number=1.1;position=prefix;anchor=cdn-tariffication-about]}
 
 Тарифтелу «pay as you go» қағидаты бойынша жүргізіледі: ақы тек тұтынылған ресурстар үшін алынады.
 
-Қызмет құны [прайс-парақта](https://cloud.vk.kz/pricelist) көрсетілген. {var(cloud)} сервистерінің төлеміне қатысты құралдардың қалай жұмыс істейтіні туралы [Биллинг](../../../intro/billing) бөлімінен оқыңыз.
+Қызмет құны [прайс-парақта](https://cloud.vk.kz/pricelist) көрсетілген. VK Cloud сервистерінің төлеміне қатысты құралдардың қалай жұмыс істейтіні туралы [Биллинг](../../../intro/billing) бөлімінен оқыңыз.
 
-## {heading(Тарификацияланады)[id=cdn-tariffication-charged]}
+## Тарификацияланады {params[number=1.2;position=prefix;anchor=cdn-tariffication-charged]}
 
 CDN кэштеу серверлеріне кіретін және шығатын трафик.

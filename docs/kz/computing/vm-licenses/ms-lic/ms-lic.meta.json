@@ -1,13 +1,7 @@
 {
-  "title": "Microsoft",
-  "shortDescription": "Microsoft компаниясы өнімдерінің лицензиялары",
-  "metaDescription": "VK Cloud виртуалды машиналарында пайдаланылатын Microsoft өнімдерін лицензиялау",
-  "sectionTitle": "Microsoft",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "d7124689-0864-4efd-80fc-e3cbe756bf30"
+    "title": "Microsoft",
+    "shortDescription": "Microsoft компаниясы өнімдерінің лицензиялары",
+    "metaDescription": "VK Cloud виртуалды машиналарында пайдаланылатын Microsoft өнімдерін лицензиялау",
+    "sectionTitle": "Microsoft",
+    "weight": 0
 }

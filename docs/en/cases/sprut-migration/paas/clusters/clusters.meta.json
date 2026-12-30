@@ -1,14 +1,8 @@
 {
-  "title": "Cluster migration",
-  "shortDescription": "How to migrate Kubernetes clusters to SDN Sprut",
-  "metaDescription": "How to migrate Kubernetes clusters to SDN Sprut",
-  "sectionTitle": "Cluster migration",
-  "icon": "",
-  "weight": 5,
-  "uuid": "ba605a52-b7f8-4287-814f-5d41c2b8f792",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cluster migration",
+    "shortDescription": "How to migrate Kubernetes clusters to SDN Sprut",
+    "metaDescription": "How to migrate Kubernetes clusters to SDN Sprut",
+    "sectionTitle": "Cluster migration",
+    "icon": "",
+    "weight": 5
 }

@@ -1,4 +1,4 @@
-## {heading(About tariffication)[id=marketplace-tariffication-about]}
+## About tariffication {params[anchor=marketplace-tariffication-about]}
 
 The cost of using the service instance depends on the selected tariff plan and options. It is reflected in the [service configuration wizard](../instructions/pr-instance-add) and consists of two parts:
 
@@ -9,9 +9,14 @@ The total cost will be displayed at the last step of connecting the service.
 
 There are two types of tariff plans available for charging services:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Prepaid</tab>
+<tab>Postpaid</tab>
+</tablist>
+<tabpanel>
 
-{tab(Prepaid)}
+
 
 - The cost is fixed.
 - Payment is debited once in the reporting period on the date of activation of the service.
@@ -21,9 +26,10 @@ If there are not enough funds when debiting, the instance status changes:
 - If a free promo tariff is available for an instance, the instance is forcibly transferred to it.
 - If a free promo tariff is not available for an instance, the instance is blocked for use until funds are replenished.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Postpaid)}
+
 
 - The cost is calculated based on the amount of service resources actually used (for example, the amount of storage used).
 - The frequency and day of debiting depend on the specific service.
@@ -36,17 +42,18 @@ If there are not enough funds when debiting, the instance status changes:
    - If the balance remains positive after debiting, the period is reset to zero, a notification is received about the need for [manual activation](../instructions/pr-instance-manage#marketplace-pr-instance-manage-active) for the service instance.
    - If there are not enough funds, after the expiration of the period, the service instance is deleted without the possibility of recovery.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 For information on how to pay for the use of the service instance, see the section [Billing](/en/intro/billing).
 
-{/note}
+</info>
 
-## {heading(Charged)[id=marketplace-tariffication-yes]}
+## Charged {params[anchor=marketplace-tariffication-yes]}
 
 For SaaS and image-based services:
 
@@ -56,7 +63,7 @@ For SaaS and image-based services:
 
 For image-based services, VK Cloud virtual resources deployed to maintain the service infrastructure are charged: VMs, disks, networks, routers. The full list of required resources is available when [connecting](../instructions/pr-instance-add) the service instance.
 
-## {heading(Not charged)[id=marketplace-tariffication-no]}
+## Not charged {params[anchor=marketplace-tariffication-no]}
 
 - Use of the management console of any of the vendor's services.
 - Performing basic operations with the service instance: restart, delete.

@@ -1,14 +1,8 @@
 {
-  "title": "Scaling cluster nodes",
-  "shortDescription": "How can the cluster adapt to the demands of the workload",
-  "metaDescription": "How the cluster can adapt to the demands of the workload.",
-  "sectionTitle": "Scaling cluster nodes",
-  "icon": "",
-  "weight": 9,
-  "uuid": "19cc448f-598e-4092-b0f3-0f9222305133",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Scaling cluster nodes",
+    "shortDescription": "How can the cluster adapt to the demands of the workload",
+    "metaDescription": "How the cluster can adapt to the demands of the workload.",
+    "sectionTitle": "Scaling cluster nodes",
+    "icon": "",
+    "weight": 9
 }

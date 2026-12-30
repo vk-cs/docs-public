@@ -2,25 +2,32 @@ You can manage [advanced routers](../../../concepts/router#vnet-router-advanced)
 
 Advanced routers are only available with [SDN Sprut](../../../concepts/architecture#sdns_used). To find out which SDN is used in your project or to connect another, contact [technical support](mailto:support@mcs.mail.ru).
 
-## {heading(View a list of advanced routers)[id=vnet-manage-advanced-routers-list]}
+## View a list of advanced routers {params[anchor=vnet-manage-advanced-routers-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud networks** → **Routers**. A list of routers will be displayed. For advanced routers, the **Router Type** column indicates `Advanced`.
 1. Click the name of the router you need. A page will open with detailed information about it. You can [edit](#vnet-manage-advanced-routers-edit) router parameters on this page .
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Adding an advanced router {params[anchor=vnet-manage-advanced-routers-add]}
 
-## {heading(Adding an advanced router)[id=vnet-manage-advanced-routers-add]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud networks** → **Routers**.
@@ -33,21 +40,28 @@ Advanced routers are only available with [SDN Sprut](../../../concepts/architect
    - **Description**: an optional field.
    - **SNAT**: enable the option if you need to convert private IP addresses into public ones for access from the project network to the Internet. When you [add the router interface](../manage-interfaces#adding_interfaces_of_advanced_router) directed to an external network, SNAT is enabled automatically.
 
-      {note:warn}
+      <warn>
+
+      
       SNAT is active only if the router is connected to an external network.
-      {/note}
+      
+
+      </warn>
 
 1. Click the **Add** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing an advanced router {params[anchor=vnet-manage-advanced-routers-edit]}
 
-## {heading(Editing an advanced router)[id=vnet-manage-advanced-routers-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud networks** → **Routers**.
@@ -62,23 +76,34 @@ Advanced routers are only available with [SDN Sprut](../../../concepts/architect
    - Edit the description of the router.
    - Enable or disable **SNAT**. Enabling the option allows you to convert private IP addresses into public ones for access from the project network to the Internet. When you [add the router interface](../manage-interfaces#adding_interfaces_of_advanced_router) directed to an external network, SNAT is enabled automatically.
 
-      {note:warn}
+      <warn>
+
+      
       SNAT is active only if the router is connected to an external network.
-      {/note}
+      
+
+      </warn>
 
 1. Click the **Save** button to complete the editing.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Viewing an advanced router statistics {params[anchor=vnet-manage-advanced-routers-statistic]}
 
-## {heading(Viewing an advanced router statistics)[id=vnet-manage-advanced-routers-statistic]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Statistics** tab.
 
@@ -92,19 +117,26 @@ The tab provides statistical information on the advanced router:
 - Information about BGP sessions: session status, neighbor name, incoming and outgoing BGP announcements, date and time of the last change in the BGP session.
 - Information about static routes: destination network, intermediate node and status.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Viewing a VPN information)[id=vnet-manage-advanced-routers-vpn-info]}
+## Viewing a VPN information {params[anchor=vnet-manage-advanced-routers-vpn-info]}
 
 You can find out information about VPN tunnels that use the advanced router.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **VPN** tab.
 
@@ -112,10 +144,9 @@ The tab displays statistical information on the VPN tunnels connected to the adv
 
 To find out the detailed information about a VPN tunnel, click its name. The [VPN settings page](../../vpn) will open.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Deleting an advanced router)[id=vnet-manage-advanced-routers-delete]}
+## Deleting an advanced router {params[anchor=vnet-manage-advanced-routers-delete]}
 
 You can delete an advanced router in the same way as [a standard router](../../router#vnet-router-delete).

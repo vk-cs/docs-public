@@ -1,12 +1,12 @@
-# {heading(Донастройка проекта для ЮЛ)[id=billing-corporate]}
+# Донастройка проекта для ЮЛ {params[number=1;position=prefix;anchor=billing-corporate]}
 
-## {heading(Настройка документооборота)[id=billing-corporate-setup]}
+## Настройка документооборота {params[number=1.1;position=prefix;anchor=billing-corporate-setup]}
 
-Контрагент, который работает с {var(cloud)} как юридическое лицо, ежемесячно получает от {var(cloud)} пакет {linkto(../../concepts/report#billing-report)[text=отчетных документов]} по своим проектам. Документооборот ведется по {linkto(../../concepts/report#billing-report-edm)[text=ЭДО]} или в бумажном виде, если работа по ЭДО невозможна.
+Контрагент, который работает с VK Cloud как юридическое лицо, ежемесячно получает от VK Cloud пакет [отчетных документов](../../concepts/report#billing-report) по своим проектам. Документооборот ведется по [ЭДО](../../concepts/report#billing-report-edm) или в бумажном виде, если работа по ЭДО невозможна.
 
-Чтобы настроить документооборот с {var(cloud)}:
+Чтобы настроить документооборот с VK Cloud:
 
-1. Напишите в отдел документооборота {var(cloud)} на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
+1. Напишите в отдел документооборота VK Cloud на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 1. Сообщите:
 
    - полное название организации и ее реквизиты;
@@ -14,13 +14,13 @@
    - формат ведения документооборота (ЭДО или бумажный);
    - ФИО и телефон контактного лица.
 
-## {heading(Заключение индивидуального договора)[id=billing-corporate-individual_contract]}
+## Заключение индивидуального договора {params[number=1.2;position=prefix;anchor=billing-corporate-individual_contract]}
 
-ЮЛ и ИП по умолчанию работают с {var(cloud)} на основании договоров [публичной оферты](/ru/start/legal/offer/offer-agreement). Есть возможность перейти на индивидуальный {linkto(../../concepts/physical-corporate#billing-physical-corporate-agreement-type)[text=тип договора]} с {var(cloud)}.
+ЮЛ и ИП по умолчанию работают с VK Cloud на основании договоров [публичной оферты](/ru/start/legal/offer/offer-agreement). Есть возможность перейти на индивидуальный [тип договора](../../concepts/physical-corporate#billing-physical-corporate-agreement-type) с VK Cloud.
 
 Чтобы заключить индивидуальный договор:
 
-1. Напишите в отдел по работе с клиентами {var(cloud)} на почту [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru).
+1. Напишите в отдел по работе с клиентами VK Cloud на почту [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru).
 1. Сообщите:
 
    - полное название и реквизиты организации или ИП;
@@ -28,26 +28,29 @@
 
 С вами свяжется менеджер для уточнения желаемых условий договора.
 
-Если вы заключите индивидуальный договор, в личном кабинете {var(cloud)} отобразятся данные о вашей компании, указанные при оформлении договора. Эти данные вносятся менеджером {var(cloud)} и не могут быть {linkto(#billing-corporate-company-edit)[text=изменены]} через личный кабинет.
+Если вы заключите индивидуальный договор, в личном кабинете VK Cloud отобразятся данные о вашей компании, указанные при оформлении договора. Эти данные вносятся менеджером VK Cloud и не могут быть [изменены](#billing-corporate-company-edit) через личный кабинет.
 
-## {heading(Дорегистрация ЮЛ и ИП)[id=billing-corporate-registration-complete]}
+## Дорегистрация ЮЛ и ИП {params[number=1.3;position=prefix;anchor=billing-corporate-registration-complete]}
 
-После {linkto(../../../../intro/onboarding/account#onboarding-account)[text=регистрации]} в {var(cloud)} вы можете зайти в настройки проекта и пройти дорегистрацию ЮЛ и ИП, указав ваши реквизиты. Если вы прошли дорегистрацию для одного из проектов, остальные проекты, привязанные к вашему аккаунту, унаследуют дорегистрацию.
+После [регистрации](../../../../intro/onboarding/account#onboarding-account) в VK Cloud вы можете зайти в настройки проекта и пройти дорегистрацию ЮЛ и ИП, указав ваши реквизиты. Если вы прошли дорегистрацию для одного из проектов, остальные проекты, привязанные к вашему аккаунту, унаследуют дорегистрацию.
 
-{note:info}
-Заполнение реквизитов в личном кабинете доступно только в {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва и только российским ЮЛ и ИП.
-{/note}
+<info>
 
-Если организация работает с {var(cloud)} по {linkto(../../concepts/physical-corporate#billing-physical-corporate-prepay)[text=предоплате]}, после дорегистрации вы сможете {linkto(../bill-generation#billing-bill-generation)[text=формировать и выгружать]} из личного кабинета авансовые счета.
+
+Заполнение реквизитов в личном кабинете доступно только в [регионе](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва и только российским ЮЛ и ИП.
+
+</info>
+
+Если организация работает с VK Cloud по [предоплате](../../concepts/physical-corporate#billing-physical-corporate-prepay), после дорегистрации вы сможете [формировать и выгружать](../bill-generation#billing-bill-generation) из личного кабинета авансовые счета.
 
 Чтобы пройти дорегистрацию:
 
-1. [Перейдите](https://cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Откройте настройки проекта одним из способов:
 
    - На главной странице в карточке **Заполните данные о компании** нажмите кнопку **Заполнить**.
    - В шапке личного кабинета нажмите на имя пользователя и выберите пункт **Настройки проекта**.
-   - Перейдите к {linkto(../payment#billing-payment-balance-charge)[text=пополнению баланса]} и нажмите кнопку **Добавить данные**.
+   - Перейдите к [пополнению баланса](../payment#billing-payment-balance-charge) и нажмите кнопку **Добавить данные**.
 
 1. На открывшейся вкладке **Общая информация** нажмите кнопку **Добавить**.
 1. В открывшемся окне введите ИНН организации в одноименное поле.
@@ -59,32 +62,43 @@
 
    Если эти поля были предзаполнены после ввода ИНН, вы можете их отредактировать при необходимости.
 
-   {note:info}
-   Если с организацией ведется {linkto(../../concepts/report#billing-report-originals-delivering)[text=бумажный документооборот]}, перед отправкой документов {var(cloud)} всегда уточняет, на какой адрес их направлять.
-   {/note}
+   <info>
+
+   
+   Если с организацией ведется [бумажный документооборот](../../concepts/report#billing-report-originals-delivering), перед отправкой документов VK Cloud всегда уточняет, на какой адрес их направлять.
+   
+
+   </info>
 
 1. Нажмите кнопку **Сохранить**.
 
-## {heading(Изменение данных о компании)[id=billing-corporate-company-edit]}
+## Изменение данных о компании {params[number=1.4;position=prefix;anchor=billing-corporate-company-edit]}
 
-{note:info}
-Вы не сможете отредактировать данные о компании, если они были внесены при {linkto(#billing-corporate-individual_contract)[text=заключении индивидуального договора]}. Если вам необходимо изменить эти данные, обратитесь к менеджеру {var(cloud)} или на почту [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru).
-{/note}
+<info>
 
-Если вы прошли {linkto(#billing-corporate-registration-complete)[text=дорегистрацию]}, но хотите изменить данные о компании, вы можете сделать это на странице настроек проекта:
 
-1. [Перейдите](https://cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+Вы не сможете отредактировать данные о компании, если они были внесены при [заключении индивидуального договора](#billing-corporate-individual_contract). Если вам необходимо изменить эти данные, обратитесь к менеджеру VK Cloud или на почту [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru).
+
+</info>
+
+Если вы прошли [дорегистрацию](#billing-corporate-registration-complete), но хотите изменить данные о компании, вы можете сделать это на странице настроек проекта:
+
+1. [Перейдите](https://cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Откройте настройки проекта одним из способов:
 
    - На главной странице в карточке **Заполните данные о компании** нажмите кнопку **Заполнить**.
    - В шапке личного кабинета нажмите на имя пользователя и выберите пункт **Настройки проекта**.
-   - Перейдите к {linkto(../payment#billing-payment-balance-charge)[text=пополнению баланса]} и нажмите на значок !["Редактировать"](../../../../assets/pencil-icon.svg "inline").
+   - Перейдите к [пополнению баланса](../payment#billing-payment-balance-charge) и нажмите на значок !["Редактировать"](../../../../assets/pencil-icon.svg "inline").
 
 1. На открывшейся вкладке **Общая информация** нажмите кнопку **Редактировать**.
 1. Измените нужные данные и нажмите кнопку **Следующий шаг**.
 
-   {note:info}
+   <info>
+
+   
    При редактировании ИНН новые данные вводятся сразу поверх старых. Удалять прежнее значение не требуется.
-   {/note}
+   
+
+   </info>
 
 1. Измените адрес компании и нажмите кнопку **Сохранить**.

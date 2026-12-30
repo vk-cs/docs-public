@@ -1,14 +1,13 @@
-# {heading(Балансировщик возвращает ошибку 504 Gateway Timeout)[id=balancing-balancer-timeout]}
-
-{ifdef(public)}Наблюдаются проблемы с балансировщиком нагрузки {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартного типа]}. {/ifdef}Балансировщик возвращает ошибку `504 Gateway Timeout`. 
+# Балансировщик возвращает ошибку 504 Gateway Timeout {params[number=1;position=prefix;anchor=balancing-balancer-timeout]}
+Наблюдаются проблемы с балансировщиком нагрузки [стандартного типа](../../../../networks/balancing/concepts/about#balancing-load-balancer-types). Балансировщик возвращает ошибку `504 Gateway Timeout`. 
 
 Проблема возникает при плохой связи, когда на балансировщике срабатывают тайм-ауты. Задержка в ответе на запрос, вызывающая ошибку, — примерно 60 секунд.
 
-### {heading(Решение)[id=balancing-balancer-timeout-solving]}
+### Решение {params[anchor=balancing-balancer-timeout-solving]}
 
 Увеличьте тайм-ауты балансировщика:
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Получите список прослушивателей (listener) балансировщика нагрузки:
 
    ```console

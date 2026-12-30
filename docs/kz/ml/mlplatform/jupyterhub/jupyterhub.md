@@ -1,6 +1,13 @@
-# {heading(JupyterHub)[id=mlplatform-jupyterhub]}
+# JupyterHub {params[number=1;position=prefix;anchor=mlplatform-jupyterhub]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 JupyterHub сервисі деректермен эксперименттер жүргізуге арналған ортаны ұсынады. Құрамында танымал кітапханалар жиынтығы және GPU үшін алдын ала бапталған орта бар. Көптеген пайдаланушының бір уақытта жұмыс істеуін қолдайды.
 

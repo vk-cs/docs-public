@@ -1,14 +1,8 @@
 {
-  "title": "Access management",
-  "shortDescription": "How the Kubernetes cluster access role model works in the Managed Containers service",
-  "metaDescription": "",
-  "sectionTitle": "Access management",
-  "icon": "",
-  "weight": 13,
-  "uuid": "5e2f7148-41a2-45fe-830f-b5a7acaa20ae",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Access management",
+    "shortDescription": "How the Kubernetes cluster access role model works in the Managed Containers service",
+    "metaDescription": "",
+    "sectionTitle": "Access management",
+    "icon": "",
+    "weight": 13
 }

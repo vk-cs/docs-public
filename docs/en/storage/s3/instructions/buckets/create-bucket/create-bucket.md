@@ -16,15 +16,22 @@ There are several types of buckets that differ in both the purpose and the amoun
 
 You can create a bucket both in the VK Cloud Panel and using the AWS CLI.
 
-{note:warn}
+<warn>
+
+
 
 There is a limit on the number of buckets in one project, for more information, see the article [Quotas and limits](/en/tools-for-using-services/account/concepts/quotasandlimits).
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud panel</tab>
+<tab>S3 CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(VK Cloud panel)}
+
 
 ## Creation via VK Cloud Panel
 
@@ -34,7 +41,9 @@ To create it, you should:
 2. Click the **Add** button.
 3. Select the type of bucket to be created and enter a DNS-compatible name.
 
-{note:warn}
+<warn>
+
+
 
 The bucket name must meet the conditions:
 
@@ -53,11 +62,12 @@ It is recommended to avoid using personal information, such as the project numbe
 
 After creating a bucket, its name cannot be changed.
 
-{/note}
+</warn>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(S3 CLI)}
+
 
 ## Creation via AWS CLI
 
@@ -104,6 +114,5 @@ make_bucket: <make_bucket_name>
 
 A bucket with the appropriate storage type will be created. You can change its type in the VK Cloud panel.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

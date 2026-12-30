@@ -1,14 +1,23 @@
-# {heading(Service testing in the marketplace)[id=saas_upload_testmarketplace]}
+# Service testing in the marketplace {params[number=1;position=prefix;anchor=saas_upload_testmarketplace]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Before publication, the service is available in the test namespaces of the marketplace specified in the `metadata` parameter in the service configuration.
 
-{note:info}
+<info>
+
+
 
 A grant is provided for testing the service in the marketplace. To receive a grant, send an email to [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com). The grant will be credited to the bonus account of the cloud platform project.
 
-{/note}
+</info>
 
 To check how the service will function in the cloud platform, test the service in the test namespace of the marketplace:
 
@@ -28,11 +37,15 @@ To check how the service will function in the cloud platform, test the service i
 
 1. Test the main user scenarios of the service.
 1. Delete the service instance.
-1. If necessary, make changes to the service configuration (for more details, see the section {linkto(../../../saas_update#saas_update)[text=%text]}).
+1. If necessary, make changes to the service configuration (for more details, see the section [Updating a SaaS application](../../../saas_update#saas_update)).
 
-   {note:warn}
+   <warn>
+
+   
 
    If test values for the service cost were set in the service configuration for the duration of testing and debugging, edit them.
 
-   {/note}
+   
+
+   </warn>
 1. If changes were made to the service configuration during testing, make sure that the service revision has been updated.

@@ -1,127 +1,205 @@
-# {heading(Қолмен резервтік көшірме жасау)[id=backup-copy-create]}
+# Қолмен резервтік көшірме жасау {params[number=1;position=prefix;anchor=backup-copy-create]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../create-backup-plan#backup-plan-create)[text=Автоматты резервтік көшірмелеуден]} бөлек, {var(cloud)} жеке кабинетінде резервтік көшірмелерді қолмен жасауға болады:
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Автоматты резервтік көшірмелеуден](../create-backup-plan#backup-plan-create) бөлек, VK Cloud жеке кабинетінде резервтік көшірмелерді қолмен жасауға болады:
 
 - Cloud Backup қызметінің бетінде;
-  {ifdef(public)}
 - инстанс бетінде: виртуалды машина, деректер қоры немесе аналитикалық деректер қоры;
 - қызметтер каталогінде (тек виртуалды машиналар үшін).
-  {/ifdef}
-  {ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-- инстанс бетінде: виртуалды машина немесе деректер қоры.
-  {/ifdef}
-  {ifdef(private-cert)}
-- виртуалды машина бетінде.
-  {/ifdef}
+  
 
 Деректерді жоғалту қаупі бар операцияларға дейін резервтік көшірмелерді жасау үшін қолмен режимді пайдаланыңыз.
 
-{note:info}
-Резервтік көшірмелер {ifdef(public)}{var(s3)} объектілік қоймасында автоматты түрде жасалған бакеттерде {linkto(../../../s3/concepts/about#s3-concepts-about)[text=сақтау класы]} `BackupBucket`{/ifdef}{ifndef(public)}(немесе баптауларға байланысты өзге) сақталады{/ifndef}.
-{/note}
+<info>
 
-## {heading(Cloud Backup қызметі арқылы резервтік көшірме жасау)[id=backup-copy-create-via-service]}
 
-{tabs}
+Резервтік көшірмелер VK Object Storage объектілік қоймасында автоматты түрде жасалған бакеттерде [сақтау класы](../../../s3/concepts/about#s3-concepts-about) `BackupBucket`.
 
-{tab(Жеке кабинет)}
+</info>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+## Cloud Backup қызметі арқылы резервтік көшірме жасау {params[number=1.1;position=prefix;anchor=backup-copy-create-via-service]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Cloud Backup → Резервтік көшірмелеу** бөліміне өтіңіз.
 1. **Қолмен** қойындысына өтіңіз.
 1. **Бэкап жасау** немесе **Қосу** түймесін басыңыз.
 1. Ашылған терезеде резервтік көшірменің параметрлерін көрсетіңіз:
 
-   1. Көшірілетін ресурс түрін таңдаңыз: `Виртуалды машина`{ifndef(private-cert)}, `Деректер қоры`{/ifndef}{ifdef(public)}, `Аналитикалық деректер қоры`{/ifdef}.
+   1. Көшірілетін ресурс түрін таңдаңыз: `Виртуалды машина`, `Деректер қоры`, `Аналитикалық деректер қоры`.
    1. Қолжетімді инстанстар тізімінен инстансты таңдаңыз.
    1. (Қалауыңыз бойынша) Виртуалды машина үшін оның резервтік көшірмесіне сақтау қажет дискілерді таңдаңыз. Әдепкі бойынша ВМ-ға жалғанған барлық дискілер сақталады.
 
-      {include(../../../../_includes/_backup_plan_create_change.md)[tags=restore]}
+      
+      
+      
+      
+      <warn>
+
+      
+      
+      Егер резервтік көшірмеде жүктеу дискісі сақталмаса, мұндай көшірмеден ВМ-ды қалпына келтіру мүмкін болмайды.
+      
+      
+
+      </warn>
+      
+      
+      
+      
 
    1. (Қалауыңыз бойынша) Түсініктеме қосыңыз.
-      {ifdef(public)}
    1. (Қалауыңыз бойынша) Виртуалды машина үшін резервтік көшірмені жоюдан блоктау орнатыңыз:
 
-      {include(../../../../_includes/_backup_plan_create_change.md)[tags=lock_manual_backup]}
-      {/ifdef}
+      
+      
+      
+      1. **Жойылмайтын бэкаптарды қосу** опциясын қосыңыз.
+      1. Бұғаттау түрін таңдаңыз: `Сақтау мерзімі` ([уақытша бұғаттау](/kz/storage/backups/concepts/blocked-backup#temporary_lock)) немесе `Мерзімсіз сақтау` ([мерзімсіз бұғаттау](/kz/storage/backups/concepts/blocked-backup#legal-hold-lock)).
+      1. Уақытша бұғаттау үшін:
+      
+         - Резервтік көшірмелерді күнмен сақтау мерзімін таңдаңыз.
+         - Қорғау режимін таңдаңыз: `Абсолютті қорғау` ([COMPLIANCE режимі](/kz/storage/backups/concepts/blocked-backup#compliance-lock)) немесе `Айналып өту мүмкіндігімен` ([GOVERNANCE режимі](/kz/storage/backups/concepts/blocked-backup#governance-lock)).
+      
+      
+      
+      
+      
+      
 1. **Бэкап жасау** түймесін басыңыз.
-1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және оның зақымдалмағанын қауіпсіз қалпына келтіруге болатынын {linkto(../consistency-check#backup-consistency)[text=тексеріңіз]}.
+1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және резервтік көшірменің [тұтастығын тексеруді іске қосыңыз](../consistency-check#backup-consistency).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Инстанс беті арқылы резервтік көшірме жасау {params[number=1.2;position=prefix;anchor=backup-copy-create-via-instance]}
 
-## {heading(Инстанс беті арқылы резервтік көшірме жасау)[id=backup-copy-create-via-instance]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті нысанның резервтік көшірмесін инстанс беті арқылы жасаңыз:
 
-   {ifndef(private-cert)}
-   {tabs}
-
-   {tab(Виртуалды машина)}
-   {/ifndef}
+   <tabs>
+   <tablist>
+   <tab>Виртуалды машина</tab>
+   <tab>Деректер қоры</tab>
+   <tab>Аналитикалық деректер қоры</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
 
    1. **Бұлттық есептеулер → Виртуалды машиналар** бөліміне өтіңіз.
    1. Қажетті ВМ үшін ![ ](../../../../assets/more-icon.svg "inline") түймесін басып, **Бэкап жасау** таңдаңыз.
    1. (Қалауыңыз бойынша) Түсініктеме қосыңыз.
    1. (Қалауыңыз бойынша) ВМ-ға жалғанған дискілердің оның резервтік көшірмесіне сақталуы қажеттерін таңдаңыз. Әдепкі бойынша барлық дискілер сақталады.
 
-      {include(../../../../_includes/_backup_plan_create_change.md)[tags=restore]}
-      {ifdef(public)}
+      
+      
+      
+      
+      <warn>
+
+      
+      
+      Егер резервтік көшірмеде жүктеу дискісі сақталмаса, мұндай көшірмеден ВМ-ды қалпына келтіру мүмкін болмайды.
+      
+      
+
+      </warn>
+      
+      
+      
+      
    1. (Қалауыңыз бойынша) Виртуалды машина үшін резервтік көшірмені жоюдан блоктау орнатыңыз:
 
-      {include(../../../../_includes/_backup_plan_create_change.md)[tags=lock_manual_backup]}
-      {/ifdef}
+      
+      
+      
+      1. **Жойылмайтын бэкаптарды қосу** опциясын қосыңыз.
+      1. Бұғаттау түрін таңдаңыз: `Сақтау мерзімі` ([уақытша бұғаттау](/kz/storage/backups/concepts/blocked-backup#temporary_lock)) немесе `Мерзімсіз сақтау` ([мерзімсіз бұғаттау](/kz/storage/backups/concepts/blocked-backup#legal-hold-lock)).
+      1. Уақытша бұғаттау үшін:
+      
+         - Резервтік көшірмелерді күнмен сақтау мерзімін таңдаңыз.
+         - Қорғау режимін таңдаңыз: `Абсолютті қорғау` ([COMPLIANCE режимі](/kz/storage/backups/concepts/blocked-backup#compliance-lock)) немесе `Айналып өту мүмкіндігімен` ([GOVERNANCE режимі](/kz/storage/backups/concepts/blocked-backup#governance-lock)).
+      
+      
+      
+      
+      
+      
    1. **Бэкап жасау** түймесін басыңыз.
-   1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және оның зақымдалмағанын қауіпсіз қалпына келтіруге болатынын {linkto(../consistency-check#backup-consistency)[text=тексеріңіз]}.
+   1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және резервтік көшірменің [тұтастығын тексеруді іске қосыңыз](../consistency-check#backup-consistency).
 
-   {ifndef(private-cert)}
-   {/tab}
-   {tab(Деректер қоры)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. **Деректер қорлары → Деректер қорының инстанстары** бөліміне өтіңіз.
    1. Қажетті ДҚ инстансы үшін ![ ](../../../../assets/more-icon.svg "inline") түймесін басып, **Бэкап жасау** таңдаңыз.
    1. (Қалауыңыз бойынша) Түсініктеме қосыңыз.
    1. **Бэкап жасау** түймесін басыңыз.
-   1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және оның зақымдалмағанын қауіпсіз қалпына келтіруге болатынын {linkto(../consistency-check#backup-consistency)[text=тексеріңіз]}.
+   1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және резервтік көшірменің [тұтастығын тексеруді іске қосыңыз](../consistency-check#backup-consistency).
 
-   {/tab}
-   {/ifndef}
-   {ifdef(public)}
-   {tab(Аналитикалық деректер қоры)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. **Аналитикалық деректер қорлары → АДҚ инстанстары** бөліміне өтіңіз.
    1. Қажетті АДҚ инстансы үшін ![ ](../../../../assets/more-icon.svg "inline") түймесін басып, **Бэкап жасау** таңдаңыз.
    1. (Қалауыңыз бойынша) Түсініктеме қосыңыз.
    1. **Бэкап жасау** түймесін басыңыз.
-   1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және оның зақымдалмағанын қауіпсіз қалпына келтіруге болатынын {linkto(../consistency-check#backup-consistency)[text=тексеріңіз]}.
+   1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және резервтік көшірменің [тұтастығын тексеруді іске қосыңыз](../consistency-check#backup-consistency).
 
-   {/tab}
-   {/ifdef}
-   {ifndef(private-cert)}
-   {/tabs}
-   {/ifndef}
+   
+   
+   </tabpanel>
+   </tabs>
+   
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{ifdef(public)}
+## Виртуалды машинаның резервтік көшірмесін қызметтер каталогі арқылы жасау {params[number=1.3;position=prefix;anchor=backup-copy-create-via-catalog]}
 
-## {heading(Виртуалды машинаның резервтік көшірмесін қызметтер каталогі арқылы жасау)[id=backup-copy-create-via-catalog]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Басты бетте **Барлық мүмкіндіктер** түймесін басыңыз.
 1. **Барлық шешімдер → Бұлттық есептеулер** бөлімінде қажетті қызмет карточкасында сәйкес түймені басыңыз.
 1. Ашылған терезеде резервтік көшірменің параметрлерін көрсетіңіз:
@@ -130,9 +208,7 @@
    1. (Қалауыңыз бойынша) Түсініктеме қосыңыз.
 
 1. **Бэкап жасау** түймесін басыңыз.
-1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және оның зақымдалмағанын қауіпсіз қалпына келтіруге болатынын {linkto(../consistency-check#backup-consistency)[text=тексеріңіз]}.
+1. (Қалауыңыз бойынша) Көшірме жасалғанын күтіңіз және резервтік көшірменің [тұтастығын тексеруді іске қосыңыз](../consistency-check#backup-consistency).
 
-{/tab}
-
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>

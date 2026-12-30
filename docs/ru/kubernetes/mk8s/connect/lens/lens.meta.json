@@ -1,14 +1,8 @@
 {
-  "title": "Подключение к кластеру с помощью Lens",
-  "shortDescription": "",
-  "metaDescription": "Как подключиться к кластеру Kubernetes с помощью Lens",
-  "sectionTitle": "Подключение к кластеру с помощью Lens",
-  "icon": "",
-  "weight": 3,
-  "uuid": "0af6581d-495f-41b8-89d8-6cf5729e9b75",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Подключение к кластеру с помощью Lens",
+    "shortDescription": "",
+    "metaDescription": "Как подключиться к кластеру Kubernetes с помощью Lens",
+    "sectionTitle": "Подключение к кластеру с помощью Lens",
+    "icon": "",
+    "weight": 3
 }

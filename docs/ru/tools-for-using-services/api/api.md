@@ -1,3 +1,3 @@
-# {heading(API)[id=tools-api]}
+# API {params[number=1;position=prefix;anchor=tools-api]}
 
-Управление сервисами {var(cloud)} через API. Особенности подключения и описание эндпоинтов
+Управление сервисами VK Cloud через API. Особенности подключения и описание эндпоинтов

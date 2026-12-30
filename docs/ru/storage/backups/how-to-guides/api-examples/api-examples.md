@@ -1,12 +1,12 @@
-# {heading(Примеры использования API)[id=backup-api-examples]}
+# Примеры использования API {params[number=1;position=prefix;anchor=backup-api-examples]}
 
-Далее приведены некоторые примеры использования {linkto(../../../../tools-for-using-services/api/api-spec/backup-api#api-spec-karboii)[text=API Karboii]} от {var(cloud)}.
+Далее приведены некоторые примеры использования [API Karboii](../../../../tools-for-using-services/api/api-spec/backup-api#api-spec-karboii) от VK Cloud.
 
 Чтобы выполнить приведенные примеры:
 
-1. Убедитесь, что {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable)[text=активирован]} доступ по API.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token)[text=Получите токен доступа]} `X-Subject-Token`.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints)[text=Узнайте]} эндпоинт для сервиса Karboii.
+1. Убедитесь, что [активирован](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable) доступ по API.
+1. [Получите токен доступа](../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token) `X-Subject-Token`.
+1. [Узнайте](../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints) эндпоинт для сервиса Karboii.
 
 В примерах запросов будут использоваться:
 
@@ -34,7 +34,7 @@
   +-----------------------------+-----------------------------------------------------------+
   ```
 
-## {heading(Получить список созданных планов резервного копирования)[id=backup-api-examples-get-plan]}
+## Получить список созданных планов резервного копирования {params[number=1.1;position=prefix;anchor=backup-api-examples-get-plan]}
 
 Пример запроса:
 
@@ -45,7 +45,9 @@ curl -X GET \
 https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans
 ```
 
-{cut(Пример ответа)}
+<details>
+<summary>Пример ответа</summary>
+
 
 ```json
 {
@@ -67,18 +69,17 @@ https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans
     ]
 }
 ```
+</details>
 
-{/cut}
-
-## {heading(Создать новый план резервного копирования для ВМ)[id=backup-api-examples-create-plan]}
+## Создать новый план резервного копирования для ВМ {params[number=1.2;position=prefix;anchor=backup-api-examples-create-plan]}
 
 Чтобы создать план резервного копирования:
 
-1. {linkto(#backup-api-examples-get-provider-id)[text=Получите идентификатор]} сервиса (`provider_id`), который обеспечивает резервное копирование.
-1. {linkto(#backup-api-examples-post-plan)[text=Создайте объект]} `plan`, в котором задаются основные настройки плана резервного копирования.
-1. {linkto(#backup-api-examples-post-trigger)[text=Создайте триггер]}, задающий расписание запусков резервного копирования.
+1. [Получите идентификатор](#backup-api-examples-get-provider-id) сервиса (`provider_id`), который обеспечивает резервное копирование.
+1. [Создайте объект](#backup-api-examples-post-plan) `plan`, в котором задаются основные настройки плана резервного копирования.
+1. [Создайте триггер](#backup-api-examples-post-trigger), задающий расписание запусков резервного копирования.
 
-### {heading({counter(backup-api)}. Получить идентификатор провайдера)[id=backup-api-examples-get-provider-id]}
+### 1. Получить идентификатор провайдера {params[number=1.2.1;position=prefix;anchor=backup-api-examples-get-provider-id]}
 
 Пример запроса:
 
@@ -89,7 +90,9 @@ curl -X GET \
     https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/providers
 ```
 
-{cut(Пример ответа)}
+<details>
+<summary>Пример ответа</summary>
+
 
 ```json
 {
@@ -103,10 +106,9 @@ curl -X GET \
     ]
 }
 ```
+</details>
 
-{/cut}
-
-### {heading({counter(backup-api)}. Создать план резервного копирования)[id=backup-api-examples-post-plan]}
+### 2. Создать план резервного копирования {params[number=1.2.2;position=prefix;anchor=backup-api-examples-post-plan]}
 
 Будет использоваться `provider_id` = `37997f75-0637-XXXX-bf7e-49ff2ff11fa5`, поскольку создается план для виртуальной машины, а не инстанса БД.
 
@@ -135,7 +137,9 @@ curl -X POST \
         https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans
 ```
 
-{cut(Пример ответа)}
+<details>
+<summary>Пример ответа</summary>
+
 
 ```json
 {
@@ -156,10 +160,9 @@ curl -X POST \
     }
 }
 ```
+</details>
 
-{/cut}
-
-### {heading({counter(backup-api)}. Создать триггер)[id=backup-api-examples-post-trigger]}
+### 3. Создать триггер {params[number=1.2.3;position=prefix;anchor=backup-api-examples-post-trigger]}
 
 Пример запроса:
 
@@ -182,7 +185,9 @@ curl -s -X POST \
     https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/triggers
 ```
 
-{cut(Пример ответа)}
+<details>
+<summary>Пример ответа</summary>
+
 
 ```json
 {
@@ -199,5 +204,4 @@ curl -s -X POST \
     }
 }
 ```
-
-{/cut}
+</details>

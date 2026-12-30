@@ -1,14 +1,8 @@
 {
-  "title": "Кластерді жаңарту",
-  "shortDescription": "Kubernetes кластерін жеке кабинет немесе Terraform арқылы қалай жаңартуға болады",
-  "metaDescription": "Kubernetes кластері және оның түйіндері үшін қолжетімді операциялар. Kubernetes кластерін VK Cloud жеке кабинетінде немесе Terraform арқылы қалай жаңартуға болатынын біліңіз",
-  "sectionTitle": "Кластерді жаңарту",
-  "icon": "",
-  "weight": 10,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "012555f6-33bb-4bbe-8c58-a239783c7fe8"
+    "title": "Кластерді жаңарту",
+    "shortDescription": "Kubernetes кластерін жеке кабинет немесе Terraform арқылы қалай жаңартуға болады",
+    "metaDescription": "Kubernetes кластері және оның түйіндері үшін қолжетімді операциялар. Kubernetes кластерін VK Cloud жеке кабинетінде немесе Terraform арқылы қалай жаңартуға болатынын біліңіз",
+    "sectionTitle": "Кластерді жаңарту",
+    "icon": "",
+    "weight": 10
 }

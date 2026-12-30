@@ -1,14 +1,8 @@
 {
-  "title": "Gatekeeper орнату",
-  "shortDescription": "Gatekeeper контроллерін қалай орнатуға болады",
-  "metaDescription": "Gatekeeper контроллерін қалай орнатуға, жұмысқа қабілеттілігін тексеруге және жоюға болатынын біліңіз. Kubernetes кластерінде Gatekeeper пайдалану мысалдары",
-  "sectionTitle": "Gatekeeper орнату",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "ff23e667-0bea-4e6a-97c7-38c5e5db94d7"
+    "title": "Gatekeeper орнату",
+    "shortDescription": "Gatekeeper контроллерін қалай орнатуға болады",
+    "metaDescription": "Gatekeeper контроллерін қалай орнатуға, жұмысқа қабілеттілігін тексеруге және жоюға болатынын біліңіз. Kubernetes кластерінде Gatekeeper пайдалану мысалдары",
+    "sectionTitle": "Gatekeeper орнату",
+    "icon": "",
+    "weight": 2
 }

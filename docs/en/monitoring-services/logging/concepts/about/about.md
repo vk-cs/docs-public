@@ -1,6 +1,6 @@
 ## Service Description
 
-Cloud Logging is a service for managing logs from user applications running on VMs and within the {var(cloud)} cloud. It provides a unified cloud interface for collecting, storing, reading, displaying, and processing logs.
+Cloud Logging is a service for managing logs from user applications running on VMs and within the VK Cloud cloud. It provides a unified cloud interface for collecting, storing, reading, displaying, and processing logs.
 
 The service centralizes logs from the entire product system into a single dashboard, stores records, and enables convenient searching and management. It also aids in monitoring application performance and facilitates debugging when necessary.
 

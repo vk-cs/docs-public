@@ -1,6 +1,13 @@
-# {heading(Content caching)[id=cdn-cache]}
+# Content caching {params[number=1;position=prefix;anchor=cdn-cache]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Content caching is the main advantage of using a CDN. How long a CDN server can store a copy of your content in its cache before requesting a fresh copy from the origin server is determined by the TTL (Time To Live) parameter. By changing the value of this parameter, you can control the balance between performance and data freshness:
 

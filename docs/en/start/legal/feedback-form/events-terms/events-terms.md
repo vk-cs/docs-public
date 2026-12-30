@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This Agreement on the provision of services for organizing participation in events, available on the Internet at: [https://cloud.vk.ru/docs/ru/start/legal/feedback-form/events-terms](/en/start/legal/feedback-form/events-terms) (hereinafter referred to as the "Agreement") governs the relations between Digital Cloud LLC (PSRN 1197746546568, Russia, 125167, Moscow, inner urban district of the Khoroshyovsky Municipal District, Leningradsky Prospekt, 39, bldg. 80, premises 1/9), hereinafter referred to as the "Company", and you, hereinafter referred to as the "Event Participant" / "Participant" (jointly referred to as the Parties, and individually as a Party), in the course of the Company's provision of the services listed in this Agreement, including but not limited to services for organizing the participation of attendees in events held by the Company and hosting such events (hereinafter referred to as the "Services").
 
@@ -65,19 +72,28 @@ The Participant may opt out of receiving the above notifications and messages, i
 
 5.4. The paragraph below provides more detailed information about the data that the Company collects and processes when the Participant registers on the Website to participate in an event and/or provides during the event, as well as about the purposes of data collection and processing ("Purposes"). The Participant gives the Company consent to process the specified data and information for the term of this Agreement for the purpose of providing Services under this Agreement.
 
-[cols="1,1", options="header"]
-|===
-
-| Information collected
-| Purposes of processing
-
-|1\) Account data that the Participant provides when filling out the Application for participation in an event on the Website for the purpose of receiving Services, namely: last name, first name, phone number, email address, place of work (name of the organization and position).
-|Performance of this Agreement, provision of Services for organizing registration and participation in events, sending messages reminding of an upcoming event (as part of the provision of Services) in which the Participant takes part, issuing event passes (if applicable), improving the quality of the Services provided.
-
-|2\) Email address and phone number
-|Sending email messages containing materials related to the provision of Services
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Information collected</th>
+<th class="tableblock halign-left valign-top"> Purposes of processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1\) Account data that the Participant provides when filling out the Application for participation in an event on the Website for the purpose of receiving Services, namely: last name, first name, phone number, email address, place of work (name of the organization and position).</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Performance of this Agreement, provision of Services for organizing registration and participation in events, sending messages reminding of an upcoming event (as part of the provision of Services) in which the Participant takes part, issuing event passes (if applicable), improving the quality of the Services provided.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2\) Email address and phone number</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Sending email messages containing materials related to the provision of Services</p></td>
+</tr>
+</tbody>
+</table>
 
 5.5. In addition to the information collected by the Company that is minimally necessary for the provision of Services, as specified in clause 5.4 of this Agreement, the Participant may independently provide other additional information. The Company does not intend to process such other information provided by the Participant.
 

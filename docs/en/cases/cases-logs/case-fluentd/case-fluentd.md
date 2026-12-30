@@ -5,11 +5,13 @@ It is inconvenient to write logs to containers because:
 - data generated in containerized applications exist as long as the container exists. When the docker container is restarted, data, including application logs, is deleted;
 - logs cannot be rotated in a container since rotation is an additional process in addition to the logged one, and more than one process cannot be started in one container.
 
-{note:info}
+<info>
+
+
 
 Log rotation is the process of processing, cleaning, archiving, and sending logs using utilities.
 
-{/note}
+</info>
 
 To access the logs of containerized applications in Kubernetes, Docker containers must transfer their logs to standard output streams (stdout) and errors (stderr). By default, Docker logging driver writes logs to a JSON file on the node, from where they can be obtained using the command:
 
@@ -17,11 +19,13 @@ To access the logs of containerized applications in Kubernetes, Docker container
 kubectl logs pod_name
 ```
 
-{note:info}
+<info>
+
+
 
 Docker logging driver is a log collection mechanism built into the Docker engine and supports many [log rotation tools](https://docs.docker.com/config/containers/logging/configure /).
 
-{/note}
+</info>
 
 When the Kubernetes orchestrator manages the lifecycle of Docker containers, pods with containers are often and unpredictably created, reloaded and deleted. If the settings of the Docker logging driver allow this, you can access the last logs of the pod before the reboot using the --previous argument:
 
@@ -35,7 +39,7 @@ Therefore, to work with application logs in Kubernetes, a system is needed to co
 
 ## The scheme of the logging system in the Kubernetes cluster:
 
-![The scheme of the logging system in the Kubernetes cluster](assets/1579529210340-1579529210340.png){params[width=70%; height=70%; noBorder=true]}
+<img src="assets/1579529210340-1579529210340.png" alt="The scheme of the logging system in the Kubernetes cluster" class="pp-img--align-left pp-img-noBorder" width="70%" height="70%" />
 
 Depending on the amount of information required in Elasticsearch processing, you can choose different ways to install the EFK stack:
 
@@ -54,11 +58,13 @@ We organize a centralized logging system for Kubernetes.
 kubectl create ns kube-logging
 ```
 
-{note:info}
+<info>
+
+
 
 When installing from helm, you will need to set the storage-class for the application.
 
-{/note}
+</info>
 
 2. Find out the storage class available in the Kubernetes cluster:
 

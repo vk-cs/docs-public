@@ -1,4 +1,4 @@
-# {heading(JupyterHub)[id=mlplatform-jupyterhub]}
+# JupyterHub {params[number=1;position=prefix;anchor=mlplatform-jupyterhub]}
 
 Сервис JupyterHub предоставляет среду для проведения экспериментов с данными. Содержит набор популярных библиотек и преднастроенное окружение для GPU. Поддерживает одновременную работу множества пользователей.
 

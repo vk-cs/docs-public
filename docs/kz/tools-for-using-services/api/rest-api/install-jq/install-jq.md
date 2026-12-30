@@ -1,20 +1,30 @@
-# {heading(jq орнату)[id=rest-api-jq]}
+# jq орнату {params[number=1;position=prefix;anchor=rest-api-jq]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 JSON пішіндегі деректерді шығаруды сүзгілеу үшін [jq](https://jqlang.github.io/jq/) утилитасын пайдаланыңыз. Ол платформадан алынатын API және OpenStack деректеріне қолданылады.
 
 jq жүйеңізде алдын ала орнатылуы керек.
 
-{cut(Пішімделмеген JSON мысалы)}
+<details>
+<summary>Пішімделмеген JSON мысалы</summary>
+
 
   ```json
   {"status":200,"body":{"object_labels":[{"status":0,"name":"file","labels":[{"eng":"Close-up","rus":"Крупный план","eng_categories":[],"rus_categories":[],"prob":0.4843,"coord":[165,0,834,477]},{"eng":"Macro Photography","rus":"Макросъемка","eng_categories":[],"rus_categories":[],"prob":0.5021,"coord":[165,0,834,477]},{"eng":"Plant","rus":"Растение","eng_categories":["Plants"],"rus_categories":["Растения"],"prob":0.827,"coord":[165,0,834,668]},{"eng":"Leaf","rus":"Листок","eng_categories":[],"rus_categories":[],"prob":0.6623,"coord":[165,0,834,573]}]}],"scene_labels":[{"status":0,"name":"file","labels":[{"eng":"Rice Paddy","rus":"Рисовое поле","eng_categories":[],"rus_categories":[],"prob":0.6255}]}]},"htmlencoded":false,"last_modified":0}
   ```
+</details>
 
-{/cut}
+<details>
+<summary>jq пайдаланған JSON мысалы</summary>
 
-{cut(jq пайдаланған JSON мысалы)}
 
   ```json
       {
@@ -104,22 +114,29 @@ jq жүйеңізде алдын ала орнатылуы керек.
       "last_modified": 0
       }
   ```
+</details>
 
-{/cut}
+## Орнату {params[number=1.1;position=prefix;anchor=rest-api-jq-install]}
 
-## {heading(Орнату)[id=rest-api-jq-install]}
+<tabs>
+<tablist>
+<tab>Debian/Ubuntu</tab>
+<tab>RHEL/CentOS 7/8</tab>
+<tab>Windows</tab>
+<tab>Mac OS</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Debian/Ubuntu)}
 
 ```console
 sudo apt-get install jq
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(RHEL/CentOS 7/8)}
+
 
 ```console
 yum install epel-release -y
@@ -127,9 +144,10 @@ yum update -y
 yum install jq -y
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 1. Ол әлі орнатылмаған болса, [Chocolatey](https://chocolatey.org) пакеттер менеджерін [орнатыңыз](https://community.chocolatey.org/courses/installation/installing).
 1. PowerShell ашып, мына команданы орындаңыз:
@@ -138,9 +156,10 @@ yum install jq -y
    choco install jq -y
    ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Mac OS)}
+
 
 Өзіңізге ыңғайлы пакеттер менеджерін пайдаланыңыз:
 
@@ -162,13 +181,12 @@ yum install jq -y
   port install jq
   ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Пайдалану мысалы {params[number=1.2;position=prefix;anchor=rest-api-jq-example]}
 
-## {heading(Пайдалану мысалы)[id=rest-api-jq-example]}
-
-Karboii API арқылы пішімделген JSON түрінде жоспарлардың {linkto(../../../../storage/backups/how-to-guides/api-examples#backup-api-examples-get-plan)[text=тізімін алу]}.
+Karboii API арқылы пішімделген JSON түрінде жоспарлардың [тізімін алу](../../../../storage/backups/how-to-guides/api-examples#backup-api-examples-get-plan).
 
 Команда:
 
@@ -176,7 +194,9 @@ Karboii API арқылы пішімделген JSON түрінде жоспар
 curl -X GET -H "Accept: application/json" -H "X-Auth-Token: <token>" "https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans" | jq "."
 ```
 
-{cut(Команданы орындау нәтижесі)}
+<details>
+<summary>Команданы орындау нәтижесі</summary>
+
 
   ```json
       {
@@ -232,9 +252,11 @@ curl -X GET -H "Accept: application/json" -H "X-Auth-Token: <token>" "https://mc
         ]
       }
   ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 Утилитаның синтаксисі мен пайдаланылуы туралы толық ақпарат [ресми құжаттамада](https://jqlang.github.io/jq/manual/) берілген.
-{/note}
+
+</info>

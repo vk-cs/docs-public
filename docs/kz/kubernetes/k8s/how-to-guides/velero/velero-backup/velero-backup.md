@@ -1,26 +1,36 @@
-# {heading(Қолмен резервтік көшіру)[id=k8s-velero-backup]}
+# Қолмен резервтік көшіру {params[number=1;position=prefix;anchor=k8s-velero-backup]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Velero](https://velero.io/docs/main/) құралын кластер деректерінің резервтік көшірмелерін қолмен жасау және оларды қалпына келтіру үшін пайдаланыңыз.
 
-## {heading(Дайындық қадамдары)[id=k8s-velero-backup-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-velero-backup-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
+
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
 
    `ME1` қолжетімділік аймағында бір немесе бірнеше worker-түйіндер тобын орналастырыңыз. Кластердің қалған параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
-1. {linkto(../../../connect/kubectl#k8s-kubectl)[text=Көз жеткізіңіз]}, `kubectl` көмегімен кластерге қосыла алатыныңызға.
-1. {linkto(../../../install-tools/velero#k8s-velero)[text=Орнатып, баптаңыз]} Velero, егер бұл әлі жасалмаса.
-1. {linkto(/kz/tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Орнатыңыз]} OpenStack CLI, егер бұл әлі жасалмаса. Оның көмегімен бұлтта авторизациялана алатыныңызға көз жеткізіңіз.
+1. [Көз жеткізіңіз](../../../connect/kubectl#k8s-kubectl), `kubectl` көмегімен кластерге қосыла алатыныңызға.
+1. [Орнатып, баптаңыз](../../../install-tools/velero#k8s-velero) Velero, егер бұл әлі жасалмаса.
+1. [Орнатыңыз](/kz/tools-for-using-services/cli/openstack-cli#tools-cli-openstack) OpenStack CLI, егер бұл әлі жасалмаса. Оның көмегімен бұлтта авторизациялана алатыныңызға көз жеткізіңіз.
 
-## {heading(1. Қосымшаны жасаңыз)[id=k8s-velero-backup-create-app]}
+## 1. Қосымшаны жасаңыз {params[number=1.2;position=prefix;anchor=k8s-velero-backup-create-app]}
 
 Резервтік көшірмені жасау және одан қалпына келтірумен танысу үшін `coffee` демо-қосымшасын жасаңыз. Бұл қосымшаға тұрақты том (persistent volume) қосылады.
 
-1. Манифест файлын{ifdef(public)} worker-түйіндер тобыңыз орналасқан қолжетімділік аймағындағы {linkto(../../../concepts/storage#k8s-storage-storage-classes)[text=сақтау класын]} көрсете отырып{/ifdef} жасаңыз:
+1. Манифест файлын worker-түйіндер тобыңыз орналасқан қолжетімділік аймағындағы [сақтау класын](../../../concepts/storage#k8s-storage-storage-classes) көрсете отырып жасаңыз:
 
-   {cut(coffee.yaml)}
+   <details>
+   <summary>coffee.yaml</summary>
+
 
    ```yaml
    apiVersion: v1
@@ -99,7 +109,8 @@
        app: coffee
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Манифест негізінде қажетті Kubernetes ресурстарын жасаңыз:
 
@@ -171,7 +182,7 @@
    The coffee pod says Hello World to everyone! This file is located on the dynamically claimed Cinder ReadWriteOnce persistent volume.
    ```
 
-## {heading(2. Қосымшаның резервтік көшірмесін жасаңыз)[id=k8s-velero-backup-create]}
+## 2. Қосымшаның резервтік көшірмесін жасаңыз {params[number=1.3;position=prefix;anchor=k8s-velero-backup-create]}
 
 1. Қосымшаның жұмысына қажетті ресурстар орналасқан `example-app` аттар кеңістігінің толық қолмен резервтік көшірмесін жасаңыз:
 
@@ -185,20 +196,24 @@
    velero backup describe coffee-backup
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    Әдепкі бойынша резервтік көшірменің өмір сүру уақыты – 720 сағат. Осы уақыт өткеннен кейін резервтік көшірме жойылады.
 
-   {/note}
+   
+
+   </warn>
 
 1. (Опционалды) Резервтік көшіру операциясының логтарын қараңыз:
 
    ```console
    velero backup logs coffee-backup
    ```
-1. (Опционалды) {linkto(../../../how-to-guides/velero/backup-schedule#k8s-backup-schedule)[text=Баптаңыз]} резервтік көшірмелерді автоматты түрде жасау кестесін.
+1. (Опционалды) [Баптаңыз](../../../how-to-guides/velero/backup-schedule#k8s-backup-schedule) резервтік көшірмелерді автоматты түрде жасау кестесін.
 
-## {heading(3. Қосымшаны резервтік көшірмеден қалпына келтіріңіз)[id=k8s-velero-backup-restore]}
+## 3. Қосымшаны резервтік көшірмеден қалпына келтіріңіз {params[number=1.4;position=prefix;anchor=k8s-velero-backup-restore]}
 
 1. Қосымшаның істен шығуын имитациялаңыз. Ол үшін қосымшаның жұмысына қажетті ресурстар орналасқан `example-app` аттар кеңістігін жойыңыз:
 
@@ -214,8 +229,8 @@
 
    Команда деректерді резервтік көшіру орындалған сол кластерге қалпына келтіреді. Егер деректерді жаңа кластерге қалпына келтіру қажет болса:
 
-   1. {linkto(../../../instructions/create-cluster/create-webui#k8s-create-webui)[text=Жасаңыз]} кластер.
-   1. {linkto(../../../install-tools/velero#k8s-velero)[text=Орнатыңыз Velero]} кластерге.
+   1. [Жасаңыз](../../../instructions/create-cluster/create-webui#k8s-create-webui) кластер.
+   1. [Орнатыңыз Velero](../../../install-tools/velero#k8s-velero) кластерге.
    1. Жоғарыда келтірілген команданы орындаңыз.
 
 1. Жүктеме теңгергішіне жария IP-мекенжай тағайындалғанша күтіңіз.
@@ -240,15 +255,20 @@
    The coffee pod says Hello World to everyone! This file is located on the dynamically claimed Cinder ReadWriteOnce persistent volume.
    ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-velero-backup-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=k8s-velero-backup-delete]}
 
 Жұмыс істеп тұрған кластер тарифтеледі және есептеу ресурстарын тұтынады. Егер Velero құралы мен оның көмегімен резервтік көшіруді тексеру үшін жасалған Kubernetes ресурстары енді қажет болмаса, оларды жойыңыз:
 
 1. Жасалған `example-app` аттар кеңістігін және онымен байланысты ресурстарды, сондай-ақ жасалған резервтік көшірмені жойыңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete ns example-app
@@ -256,18 +276,22 @@
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete ns example-app; `
    velero backup delete coffee-backup
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Velero-ны жойыңыз:
 
@@ -275,8 +299,10 @@
    velero uninstall
    ```
 
-1. {linkto(/kz/storage/s3/instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=Жойыңыз]} Velero пайдаланған бакеттен резервтік көшірмелерді.
+1. [Жойыңыз](/kz/storage/s3/instructions/objects/manage-object#s3-instructions-manage-object-delete) Velero пайдаланған бакеттен резервтік көшірмелерді.
 
-   Қажет болса, сондай-ақ {linkto(/kz/storage/s3/instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=бакеттің өзін де жойыңыз]}.
+   Қажет болса, сондай-ақ [бакеттің өзін де жойыңыз](/kz/storage/s3/instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

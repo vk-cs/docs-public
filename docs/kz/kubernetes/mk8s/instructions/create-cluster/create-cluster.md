@@ -1,5 +1,12 @@
-# {heading(Кластер құру)[id=mk8s-create-cluster]}
+# Кластер құру {params[number=1;position=prefix;anchor=mk8s-create-cluster]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes кластерін құрудың әртүрлі тәсілдері.

@@ -29,21 +29,28 @@ Below is an example of installing the free versions of GitLab and GitLab Runner 
      - public IP address: assigned, further will be used `185.185.185.185`;
      - security groups: `default`, `gitlab`.
 
-   {note:info}
+   <info>
+
+   
 
    When creating a VM running Ubuntu, a user is automatically created with the `ubuntu` name and full rights to use `sudo`.
 
-   {/note}
+   
+
+   </info>
 
 1. (Optional) Assign a domain name to the VM to use for accessing GitLab. Do it in one of the following ways:
 
    - If you have a domain, add your VM to it.
    - If you do not have a domain, use, for example, [NoIP](https://www.noip.com/) — one of the services that provides dynamic DNS. For this, install a dynamic update client on the VM. More details in the [NoIP service documentation](https://www.noip.com/support/knowledgebase/installing-the-linux-dynamic-update-client-on-ubuntu).
 
-    {cut(What is the purpose of assigning a domain name?)}
+    <details>
+    <summary>What is the purpose of assigning a domain name?</summary>
+
         You can install GitLab on a VM that does not have a domain name. During installation, self-signed SSL certificates will be automatically issued for connecting to GitLab over HTTPS. However, you will not be able to issue a public SSL certificate for GitLab. As a result, when opening the authorization page of your GitLab server, users will see the warning: “The connection is not secure.”.
 
-    {/cut}
+    
+    </details>
 
 1. [Connect](/en/computing/iaas/instructions/vm/vm-connect/vm-connect-nix) to the `OA-Ubuntu-docker` VM via SSH.
 1. Check the status of your operating system firewall and disable it if it is active:
@@ -53,11 +60,15 @@ Below is an example of installing the free versions of GitLab and GitLab Runner 
     sudo ufw disable
     ```
 
-    {note:info}
+    <info>
+
+    
 
     There is no need for the operating system firewall, since the [VK Cloud security groups](/en/networks/vnet/concepts/traffic-limiting) control the incoming and outbound traffic on the VM.
 
-    {/note}
+    
+
+    </info>
 
 1. [Install and configure Docker](/en/cases/cases-docker-ce/docker-ce-u18).
 1. Install the [Docker Compose](https://docs.docker.com/compose/) plugin:
@@ -100,11 +111,15 @@ For access via SSH, GitLab by default uses port `22`, which is reserved by the o
 
 1. Replace the line `#Port 22` with `Port 35242`.
 
-    {note:info}
+    <info>
+
+    
 
     The number `35242` is used as an example. If you are going to use a different number, open it for SSH connections in the VM security groups settings. More details in the [Security groups](/en/networks/vnet/instructions/secgroups) section.
 
-    {/note}
+    
+
+    </info>
 
 1. Save the file and exit the editor by pressing CTRL+O and then CTRL+X.
 
@@ -150,7 +165,9 @@ For access via SSH, GitLab by default uses port `22`, which is reserved by the o
 
 1. Copy the following content into the editor window, replacing `185.185.185.185` with the external IP address of the VM or its fully qualified domain name:
 
-    {cut(Content of the docker-compose.yml file)}
+    <details>
+    <summary>Content of the docker-compose.yml file</summary>
+
 
       ```yaml
       version: '3.7'
@@ -185,13 +202,18 @@ For access via SSH, GitLab by default uses port `22`, which is reserved by the o
             - CI_SERVER_URL=https://185.185.185.185/ci
       ```
 
-    {/cut}
+    
+    </details>
 
-    {note:info}
+    <info>
+
+    
 
     If necessary, specify additional settings below the `# Add…` comment line. The configuration parameters for the Docker Compose plugin are described in the [official Docker documentation](https://docs.docker.com/compose/compose-file/03-compose-file/).
 
-    {/note}
+    
+
+    </info>
 
 1. Save the file and exit the editor by pressing CTRL+O and then CTRL+X.
 1. Launch the Docker Compose plugin:
@@ -200,7 +222,9 @@ For access via SSH, GitLab by default uses port `22`, which is reserved by the o
     sudo docker compose up -d
     ```
 
-    {cut(Output upon successful operation)}
+    <details>
+    <summary>Output upon successful operation</summary>
+
 
       ```txt
       [+] Running 13/13
@@ -222,7 +246,8 @@ For access via SSH, GitLab by default uses port `22`, which is reserved by the o
       ✔ Container gitlab         Started                                     49.4s
       ✔ Container gitlab-runner  Started                                     49.4s
       ```
-    {/cut}  
+    
+    </details>  
 
 ## 3. Check the status of your GitLab container
 

@@ -1,14 +1,8 @@
 {
-  "title": "Cluster Autoscaler is unable to authenticate in OpenStack or Kubernetes API",
-  "shortDescription": "What to do if the Cluster Autoscaler pod has the CrashLoopBackOff status, causing it to fail authentication in OpenStack or the Kubernetes API",
-  "metaDescription": "What to do if the Cluster Autoscaler pod has the CrashLoopBackOff status, causing it to fail authentication in OpenStack or the Kubernetes API",
-  "sectionTitle": "Cluster Autoscaler is unable to authenticate in OpenStack or Kubernetes API",
-  "icon": "",
-  "weight": 9,
-  "uuid": "a73cec27-4ee0-4431-a908-14a5b5418606",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cluster Autoscaler is unable to authenticate in OpenStack or Kubernetes API",
+    "shortDescription": "What to do if the Cluster Autoscaler pod has the CrashLoopBackOff status, causing it to fail authentication in OpenStack or the Kubernetes API",
+    "metaDescription": "What to do if the Cluster Autoscaler pod has the CrashLoopBackOff status, causing it to fail authentication in OpenStack or the Kubernetes API",
+    "sectionTitle": "Cluster Autoscaler is unable to authenticate in OpenStack or Kubernetes API",
+    "icon": "",
+    "weight": 9
 }

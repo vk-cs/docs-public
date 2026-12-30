@@ -1,1 +1,1 @@
-# {heading(Пошаговые инструкции)[id=bare-metal-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=bare-metal-instructions]}

@@ -5,7 +5,7 @@
 - через [пакет cloud-init](https://cloudinit.readthedocs.io/en/latest);
 - через [агент Marketplace](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/ib_image_agent).
 
-## {heading(Выполнение скриптов через Cloud-init)[id=tf_script_userdata]}
+## Выполнение скриптов через Cloud-init {params[anchor=tf_script_userdata]}
 
 ### Возможности способа
 
@@ -24,7 +24,7 @@ Cloud-init позволяет настроить очередность выпо
 
 В [справочнике по провайдеру VK CS Infra (iVK CS)](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#user_script) приведен пример описания скриптов в ресурсе `ivkcs_user_data` манифеста Terraform.
 
-## {heading(Выполнение скриптов через агент Marketplace)[id=tf_script_agentexec]}
+## Выполнение скриптов через агент Marketplace {params[anchor=tf_script_agentexec]}
 
 ### Возможности способа
 
@@ -60,8 +60,10 @@ Cloud-init позволяет настроить очередность выпо
 
 В разделе [Манифест Terraform](../tf-manifest) приведен пример манифеста с применением скриптов в ресурсе `ivkcs_agent_exec`.
 
-{note:info}
+<info>
+
+
 
 Ресурсы и источники данных описаны в [справочнике по провайдеру VK CS Infra (iVK CS)](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs).
 
-{/note}
+</info>

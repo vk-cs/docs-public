@@ -1,5 +1,12 @@
-# {heading(Тұжырымдамалар)[id=dbaas-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=dbaas-concepts]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Cloud дерекқорлар сервисінің жұмыс істеу қағидаттары мен құрылысының толық сипаттамасы.

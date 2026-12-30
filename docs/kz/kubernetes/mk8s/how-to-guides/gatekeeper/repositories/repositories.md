@@ -1,31 +1,41 @@
-# {heading(Рұқсат етілген репозиторийлерді баптау)[id=mk8s-repositories]}
+# Рұқсат етілген репозиторийлерді баптау {params[number=1;position=prefix;anchor=mk8s-repositories]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../../../reference/gatekeeper#mk8s-gatekeeper)[text=Gatekeeper]} көмегімен образдарды жүктеу үшін тек рұқсат етілген репозиторийлерді пайдалануды талап ететін шектеуді орнатуға болады. Мысалы, бұл шектеу компания саясаттары образдарды тек сенімді репозиторийлерден жүктеуді талап етсе, кластер операторлары тексерілмеген көзден сенімсіз қолданбаны кездейсоқ іске қоспауы үшін пайдалы болуы мүмкін.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Gatekeeper](../../../reference/gatekeeper#mk8s-gatekeeper) көмегімен образдарды жүктеу үшін тек рұқсат етілген репозиторийлерді пайдалануды талап ететін шектеуді орнатуға болады. Мысалы, бұл шектеу компания саясаттары образдарды тек сенімді репозиторийлерден жүктеуді талап етсе, кластер операторлары тексерілмеген көзден сенімсіз қолданбаны кездейсоқ іске қоспауы үшін пайдалы болуы мүмкін.
 
 Gatekeeper жұмысын көрсету үшін мыналар жасалады:
 
 * Шектеу үлгісі және оған сәйкес келетін шектеу. Ол образдарды тек Docker Hub репозиторийінен жүктеуге рұқсат береді.
 * Шектеудің жұмысын тексеруге арналған бірнеше Kubernetes ресурсы.
 
-{note:info}
+<info>
 
-VK Cloud Kubernetes кластерлерінің 1.23 және одан жоғары нұсқаларында қажетті {linkto(../../../concepts/security-policies#mk8s-security-policies-allowed-repos)[text=қауіпсіздік саясатын]} жеке кабинет арқылы {linkto(../../../instructions/manage-security#mk8s-manage-security-add-policy)[text=жасауға]} болады.
+
+
+VK Cloud Kubernetes кластерлерінің 1.23 және одан жоғары нұсқаларында қажетті [қауіпсіздік саясатын](../../../concepts/security-policies#mk8s-security-policies-allowed-repos) жеке кабинет арқылы [жасауға](../../../instructions/manage-security#mk8s-manage-security-add-policy) болады.
 
 Бұл жағдайда Gatekeeper ресурстарымен тікелей жұмыс істеу міндетті емес.
 
-{/note}
+</info>
 
-## {heading(Дайындық қадамдары)[id=mk8s-repositories-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-repositories-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
+
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
 
    Кластер параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
-1. {linkto(../../../connect/kubectl#mk8s-kubectl)[text=`kubectl` көмегімен кластерге қосыла алатыныңызға көз жеткізіңіз]}.
+1. [`kubectl` көмегімен кластерге қосыла алатыныңызға көз жеткізіңіз](../../../connect/kubectl#mk8s-kubectl).
 
-## {heading(Репозиторийлерді тексеретін шектеуді жасаңыз)[id=mk8s-repositories-create-constraint]}
+## Репозиторийлерді тексеретін шектеуді жасаңыз {params[number=1.2;position=prefix;anchor=mk8s-repositories-create-constraint]}
 
 1. Шектеу үлгісін жасаңыз:
 
@@ -43,7 +53,9 @@ VK Cloud Kubernetes кластерлерінің 1.23 және одан жоға
 
    1. Бұрын жасалған үлгі негізінде шектеу манифесін жасаңыз:
 
-      {cut(constraint.yaml)}
+      <details>
+      <summary>constraint.yaml</summary>
+
 
       ```yaml
       apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -62,7 +74,8 @@ VK Cloud Kubernetes кластерлерінің 1.23 және одан жоға
             - "docker.io/"
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Шектеу манифесі негізінде шектеуді жасаңыз:
 
@@ -88,13 +101,20 @@ VK Cloud Kubernetes кластерлерінің 1.23 және одан жоға
 
 1. Бірнеше pod жасап көру арқылы шектеудің жұмысын тексеріңіз:
 
-   {tabs}
-
-   {tab(Шектеуге сай келетін pod)}
+   <tabs>
+   <tablist>
+   <tab>Шектеуге сай келетін pod</tab>
+   <tab>Шектеуге сай келмейтін pod</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Pod үшін манифест жасаңыз:
 
-      {cut(example-allowed.yaml)}
+      <details>
+      <summary>example-allowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -107,7 +127,8 @@ VK Cloud Kubernetes кластерлерінің 1.23 және одан жоға
             image: docker.io/jitesoft/nginx:latest
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Манифес негізінде pod жасап көріңіз:
 
@@ -130,13 +151,18 @@ VK Cloud Kubernetes кластерлерінің 1.23 және одан жоға
       allowed-pod   1/1     Running   ...        ...
       ```
 
-   {/tab}
-
-   {tab(Шектеуге сай келмейтін pod)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Pod үшін манифест жасаңыз:
 
-      {cut(example-disallowed.yaml)}
+      <details>
+      <summary>example-disallowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -149,7 +175,8 @@ VK Cloud Kubernetes кластерлерінің 1.23 және одан жоға
             image: quay.io/jitesoft/nginx:latest
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Манифес негізінде pod жасап көріңіз:
 
@@ -175,19 +202,25 @@ VK Cloud Kubernetes кластерлерінің 1.23 және одан жоға
       Error from server (NotFound): pods "disallowed-pod" not found
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Қолданылмайтын ресурстарды жойыңыз)[id=mk8s-repositories-delete]}
+## Қолданылмайтын ресурстарды жойыңыз {params[number=1.3;position=prefix;anchor=mk8s-repositories-delete]}
 
 Жұмыс істеп тұрған кластер тарифтеледі және есептеу ресурстарын тұтынады. Егер шектеудің жұмысын тексеру үшін жасалған Kubernetes ресурстары енді қажет болмаса, оларды жойыңыз:
 
 1. Жасалған `allowed-pod` pod-ын, шектеу үлгісін және шектеудің өзін жойыңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete pod allowed-pod
@@ -196,9 +229,12 @@ VK Cloud Kubernetes кластерлерінің 1.23 және одан жоға
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete pod allowed-pod; `
@@ -206,8 +242,11 @@ VK Cloud Kubernetes кластерлерінің 1.23 және одан жоға
    kubectl delete constrainttemplate.templates.gatekeeper.sh/k8sallowedrepos
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

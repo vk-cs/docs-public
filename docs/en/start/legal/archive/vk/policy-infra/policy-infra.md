@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is the official offer of LLC "VK" (hereinafter — the "Company") to conclude a user agreement (hereinafter — the "Agreement") with you (hereinafter — the "Customer") on the provision of services granting access to the Infra virtual infrastructure Service within the "VK Cloud" Platform (hereinafter — the "Platform"), on the terms set out in this Agreement, which is available on the Internet at: [https://cloud.vk.ru/docs/en/start/legal/archive/vk/policy-infra](/en/start/legal/archive/vk/policy-infra).
 

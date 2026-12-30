@@ -1,25 +1,38 @@
-# {heading(Kube Prometheus Stack)[id=mk8s-install-advanced-monitoring]}
+# Kube Prometheus Stack {params[number=1;position=prefix;anchor=mk8s-install-advanced-monitoring]}
 
-## {heading(Подготовительные шаги)[id=mk8s-install-advanced-monitoring-prep]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-monitoring-prep]}
 
-{include(/ru/_includes/_addon-prep.md)}
 
-## {heading(Установка аддона)[id=mk8s-install-advanced-monitoring-install]}
+1. Ознакомьтесь с [системными требованиями](../../../../concepts/addons-and-settings/addons#k8s-addons-available) аддона, чтобы убедиться, что у вас достаточно ресурсов для его установки.
 
-Для аддона {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-kube-prometheus-stack)[text=Kube Prometheus Stack]} доступно {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=несколько вариантов установки]}.
+1. (Опционально) [Выполните ручное масштабирование](../../../scale#k8s-instructions-scale-vertical-worker-nodes) групп worker-узлов или [настройте автоматическое масштабирование](../../../scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes).
 
-{tabs}
+## Установка аддона {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-monitoring-install]}
 
-{tab(Стандартная установка)}
+Для аддона [Kube Prometheus Stack](../../../../concepts/addons-and-settings/addons#mk8s-addons-kube-prometheus-stack) доступно [несколько вариантов установки](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features).
+
+<tabs>
+<tablist>
+<tab>Стандартная установка</tab>
+<tab>Установка на выделенные worker-узлы</tab>
+<tab>Быстрая установка</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Личный кабинет)}
-
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
@@ -28,60 +41,76 @@
 
       - название приложения;
       - название пространства имен, куда будет установлен аддон;
-      - {linkto(#mk8s-install-advanced-monitoring-edit-code)[text=код настройки аддона]} (например, для установки временного пароля веб-интерфейса Grafana).
+      - [код настройки аддона](#mk8s-install-advanced-monitoring-edit-code) (например, для установки временного пароля веб-интерфейса Grafana).
 
-        {note:warn}
+        <warn>
+
+        
         Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-        {/note}
+        
+
+        </warn>
 
    1. Нажмите кнопку **Установить аддон**.
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
    
-   <!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
    
-   {/tabs}
+   </tabpanel>
+   </tabs>
 
-{include(/ru/_includes/_mk8s_kube_prometheus_stack_optional.md)}
 
-{/tab}
+1. (Опционально) [Измените размер диска Prometheus](#mk8s-install-advanced-monitoring-disk-change).
+1. (Опционально) [Получите пароль для Grafana из секрета Kubernetes](#mk8s-install-advanced-monitoring-get-password).
+1. (Опционально) [Подключитесь к веб-интерфейсу Grafana](../../../../connect/addons-ui#mk8s-addons-ui-web-ui), входящему в состав аддона Kube Prometheus Stack.
 
-{tab(Установка на выделенные worker-узлы)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Подготовьте выделенную группу worker-узлов для установки аддона, если это еще не сделано:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Найдите в списке нужный кластер.
 
    1. Убедитесь, что в кластере есть выделенная группа worker-узлов, на которых будут размещаться аддоны.
 
-      Если такой группы нет — {linkto(../../../manage-node-group#mk8s-manage-node-group-add-group)[text=добавьте ее]}.
+      Если такой группы нет — [добавьте ее](../../../manage-node-group#mk8s-manage-node-group-add-group).
 
-   1. {linkto(../../../manage-node-group#mk8s-manage-node-group-labels-taints)[text=Задайте]} для этой группы узлов, если это еще не сделано:
+   1. [Задайте](../../../manage-node-group#mk8s-manage-node-group-labels-taints) для этой группы узлов, если это еще не сделано:
 
       - **Метку (label)**: ключ `addonNodes`, значение `dedicated`.
       - **Ограничение (taint)**: эффект `NoSchedule`, ключ `addonNodes`, значение `dedicated`.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
@@ -90,13 +119,18 @@
 
       - название приложения;
       - название пространства имен, куда будет установлен аддон;
-      - {linkto(#mk8s-install-advanced-monitoring-edit-code)[text=код настройки аддона]} (например, для установки временного пароля веб-интерфейса Grafana).
+      - [код настройки аддона](#mk8s-install-advanced-monitoring-edit-code) (например, для установки временного пароля веб-интерфейса Grafana).
 
    1. Задайте нужные исключения (tolerations) и селекторы узлов (nodeSelector) в коде настройки аддона:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Исключения</tab>
+      <tab>Селекторы узлов</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Исключения)}
+      
             
       ```yaml
       tolerations:
@@ -115,9 +149,12 @@
       - `prometheus.prometheusSpec.tolerations`;
       - `kube-state-metrics.tolerations`.
 
-      {/tab}
       
-      {tab(Селекторы узлов)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```yaml
       nodeSelector:
@@ -133,44 +170,59 @@
       - `prometheus.prometheusSpec.nodeSelector`;
       - `kube-state-metrics.nodeSelector`.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
       Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-      {/note}
+      
+
+      </warn>
 
    1. Нажмите кнопку **Установить аддон**.
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
    
-   <!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
    
-   {/tabs}
+   </tabpanel>
+   </tabs>
 
-{include(/ru/_includes/_mk8s_kube_prometheus_stack_optional.md)}
 
-{/tab}
+1. (Опционально) [Измените размер диска Prometheus](#mk8s-install-advanced-monitoring-disk-change).
+1. (Опционально) [Получите пароль для Grafana из секрета Kubernetes](#mk8s-install-advanced-monitoring-get-password).
+1. (Опционально) [Подключитесь к веб-интерфейсу Grafana](../../../../connect/addons-ui#mk8s-addons-ui-web-ui), входящему в состав аддона Kube Prometheus Stack.
 
-{tab(Быстрая установка)}
+</tabpanel>
+<tabpanel>
 
-{note:info}
+
+
+<info>
+
+
 При быстрой установке код настройки аддона не редактируется. Будет создан секрет Kubernetes, содержащий постоянный пароль для входа в веб-интерфейс Grafana.
 
 Если это вам не подходит, выполните **стандартную установку** или **установку на выделенные worker-узлы**.
-{/note}
+
+</info>
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
@@ -184,23 +236,24 @@
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
    
-   <!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
    
-   {/tabs}
+   </tabpanel>
+   </tabs>
 
-{include(/ru/_includes/_mk8s_kube_prometheus_stack_optional.md)}
 
-{/tab}
+1. (Опционально) [Измените размер диска Prometheus](#mk8s-install-advanced-monitoring-disk-change).
+1. (Опционально) [Получите пароль для Grafana из секрета Kubernetes](#mk8s-install-advanced-monitoring-get-password).
+1. (Опционально) [Подключитесь к веб-интерфейсу Grafana](../../../../connect/addons-ui#mk8s-addons-ui-web-ui), входящему в состав аддона Kube Prometheus Stack.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Редактирование кода настройки аддона при установке)[id=mk8s-install-advanced-monitoring-edit-code]}
+## Редактирование кода настройки аддона при установке {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-monitoring-edit-code]}
 
 Редактирование кода аддона применимо для стандартной установки и установки на выделенные worker-узлы. Полный код настройки аддона вместе с описанием полей доступен на [GitHub](https://github.com/prometheus-community/helm-charts/blob/main/charts/kube-prometheus-stack/values.yaml).
 
-### {heading(Установка временного пароля для веб-интерфейса Grafana)[id=mk8s-install-advanced-monitoring-temp-password]}
+### Установка временного пароля для веб-интерфейса Grafana {params[number=1.3.1;position=prefix;anchor=mk8s-install-advanced-monitoring-temp-password]}
 
 При установке аддона с параметрами по умолчанию будет создан секрет Kubernetes, содержащий постоянный пароль для входа в веб-интерфейс Grafana.
 
@@ -213,22 +266,26 @@ grafana:
 
 Значение этого поля действует только при установке аддона. Если изменить его у уже установленного аддона, секрет Kubernetes обновится, но пароль для входа в Grafana не изменится: пользователь `admin` хранится в базе Grafana на PVC и не перезаписывается при обновлении. В этом случае пароль из секрета может не подойти для входа.
 
-Чтобы сменить пароль на уже установленном аддоне, {linkto(#mk8s-install-advanced-monitoring-reset-password)[text=задайте]} новый пароль с помощью команды сброса или {linkto(#mk8s-install-advanced-monitoring-reinstall)[text=переустановите]} аддон с удалением PVC Grafana.
+Чтобы сменить пароль на уже установленном аддоне, [задайте](#mk8s-install-advanced-monitoring-reset-password) новый пароль с помощью команды сброса или [переустановите](#mk8s-install-advanced-monitoring-reinstall) аддон с удалением PVC Grafana.
 
-После редактирования кода {linkto(#mk8s-install-advanced-monitoring-install)[text=продолжите установку аддона]}.
+После редактирования кода [продолжите установку аддона](#mk8s-install-advanced-monitoring-install).
 
-## {heading(Дополнительные действия с аддоном)[id=mk8s-install-advanced-monitoring-additional]}
+## Дополнительные действия с аддоном {params[number=1.4;position=prefix;anchor=mk8s-install-advanced-monitoring-additional]}
 
-### {heading(Изменение размера диска Prometheus)[id=mk8s-install-advanced-monitoring-disk-change]}
+### Изменение размера диска Prometheus {params[number=1.4.1;position=prefix;anchor=mk8s-install-advanced-monitoring-disk-change]}
 
 На диске Prometheus хранятся данные мониторинга кластера. Если для них недостаточно места, или вы хотите увеличить производительность диска Prometheus, увеличьте размер диска.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Аддоны**.
@@ -236,19 +293,23 @@ grafana:
 1. Задайте нужный размер диска. Операция работает только в сторону увеличения.
 1. Нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Получение пароля для Grafana из секрета Kubernetes)[id=mk8s-install-advanced-monitoring-get-password]}
+### Получение пароля для Grafana из секрета Kubernetes {params[number=1.4.2;position=prefix;anchor=mk8s-install-advanced-monitoring-get-password]}
 
 Если аддон был установлен без указания временного пароля, значение пароля для входа в веб-интерфейс Grafana можно получить из секрета Kubernetes. Если после установки аддона значение `grafana.adminPassword` изменялось, пароль в секрете может не совпадать с паролем для входа в Grafana.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Headlamp</tab>
+<tab>kubectl</tab>
+</tablist>
+<tabpanel>
 
-{tab(Headlamp)}
 
-1. {linkto(../../../../connect/headlamp#mk8s-headlamp)[text=Подключитесь к кластеру]} с помощью Headlamp, если он установлен.
+
+1. [Подключитесь к кластеру](../../../../connect/headlamp#mk8s-headlamp) с помощью Headlamp, если он установлен.
 1. Перейдите в раздел меню **Конфигурация → Секреты**.
 1. Найдите в списке секрет Grafana и нажмите на его имя. 
 
@@ -258,11 +319,12 @@ grafana:
    
    Будет отображен пароль.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(kubectl)}
 
-1. {linkto(../../../../connect/kubectl#mk8s-kubectl-check-connection)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
+
+1. [Убедитесь](../../../../connect/kubectl#mk8s-kubectl-check-connection), что вы можете подключиться к кластеру с помощью `kubectl`.
 
 1. Узнайте имя секрета Grafana:
 
@@ -276,37 +338,45 @@ grafana:
 
 1. Получите пароль для входа в Grafana из секрета Kubernetes:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Windows (PowerShell))}
+   
       
    ```console
    $ENCODED = kubectl -n <ПРОСТРАНСТВО_ИМЕН> get secret <ИМЯ_СЕКРЕТА_GRAFANA> -o jsonpath='{.data.admin-password}'; `
    [System.Text.Encoding]::Utf8.GetString([System.Convert]::FromBase64String($ENCODED)) | Write-Output
    ```
 
-   {/tab}
    
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    kubectl -n <ПРОСТРАНСТВО_ИМЕН> get secret <ИМЯ_СЕКРЕТА_GRAFANA> -o jsonpath='{.data.admin-password}' | base64 --decode
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Здесь:
 
    - `<ПРОСТРАНСТВО_ИМЕН>` — пространство имен, в котором установлен аддон.
    - `<ИМЯ_СЕКРЕТА_GRAFANA>` — имя секрета из вывода предыдущей команды.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Сброс пароля для Grafana)[id=mk8s-install-advanced-monitoring-reset-password]}
+### Сброс пароля для Grafana {params[number=1.4.3;position=prefix;anchor=mk8s-install-advanced-monitoring-reset-password]}
 
 Если пароль для входа в веб-интерфейс Grafana утерян или не подходит (например, пароль в секрете Kubernetes не совпадает с фактическим), вы можете задать новый пароль.
 
@@ -332,15 +402,18 @@ grafana:
 
    Если пароль успешно сброшен, в выводе команды будет сообщение `Admin password changed successfully ✔`.
 
-### {heading(Переустановка аддона с удалением PVC Grafana)[id=mk8s-install-advanced-monitoring-reinstall]}
+### Переустановка аддона с удалением PVC Grafana {params[number=1.4.4;position=prefix;anchor=mk8s-install-advanced-monitoring-reinstall]}
 
 Этот способ позволяет задать пароль Grafana через поле `grafana.adminPassword` в коде настройки аддона.
 
-{note:warn}
-Вместе с PVC Grafana будут удалены данные, которые хранятся в базе Grafana: пользовательские дашборды, источники данных и другие настройки, внесенные через веб-интерфейс.
-{/note}
+<warn>
 
-1. {linkto(../../manage-addons#mk8s-manage-addons-delete)[text=Удалите аддон]} `kube-prometheus-stack`.
+
+Вместе с PVC Grafana будут удалены данные, которые хранятся в базе Grafana: пользовательские дашборды, источники данных и другие настройки, внесенные через веб-интерфейс.
+
+</warn>
+
+1. [Удалите аддон](../../manage-addons#mk8s-manage-addons-delete) `kube-prometheus-stack`.
 1. Проверьте, остался ли PVC Grafana:
 
    ```console
@@ -360,4 +433,4 @@ grafana:
    - `<ПРОСТРАНСТВО_ИМЕН>` — пространство имен, в котором был установлен аддон.
    - `<ИМЯ_PVC_GRAFANA>` — имя PVC из вывода предыдущей команды.
 
-1. Установите аддон заново и {linkto(#mk8s-install-advanced-monitoring-temp-password)[text=задайте нужный пароль]} в коде настройки.
+1. Установите аддон заново и [задайте нужный пароль](#mk8s-install-advanced-monitoring-temp-password) в коде настройки.

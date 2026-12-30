@@ -1,4 +1,4 @@
-# {heading(Быстрый старт)[id=ai-space-quick-start]}
+# Быстрый старт {params[number=1;position=prefix;anchor=ai-space-quick-start]}
 
 Быстрый старт поможет вам начать работу с сервисом и познакомиться с его возможностями.
 
@@ -12,59 +12,74 @@
 1. Выпустите API-ключ.
 1. Отправите первый запрос через API.
 
-{note:warn}
-Для первого запроса через API нужно будет оплатить счет банковским переводом. Запросы оплачиваются с лицевого счета в VK AI Space, кошелек {var(cloud)} не используется.
-{/note}
+<warn>
 
-## {heading(1. Подключитесь к VK AI Space)[id=ai-space-quick-start-open]}
 
-{note:info}
-Если VK AI Space уже используется в вашей компании, подключать сервис повторно не нужно. Попросите администратора организации {linkto(../instructions/users/org-users#ai-space-instructions-users-invite)[text=пригласить вас]} и {linkto(../instructions/connect#ai-space-instructions-connect-invite)[text=войдите по приглашению]}.
-{/note}
+Для первого запроса через API нужно будет оплатить счет банковским переводом. Запросы оплачиваются с лицевого счета в VK AI Space, кошелек VK Cloud не используется.
+
+</warn>
+
+## 1. Подключитесь к VK AI Space {params[number=1.1;position=prefix;anchor=ai-space-quick-start-open]}
+
+<info>
+
+
+Если VK AI Space уже используется в вашей компании, подключать сервис повторно не нужно. Попросите администратора организации [пригласить вас](../instructions/users/org-users#ai-space-instructions-users-invite) и [войдите по приглашению](../instructions/connect#ai-space-instructions-connect-invite).
+
+</info>
 
 1. Обратитесь к персональному менеджеру, чтобы начать работу с VK AI Space.
 
-   Если у вас есть аккаунт {var(cloud)}, менеджер откроет доступ к VK AI Space в личном кабинете.
+   Если у вас есть аккаунт VK Cloud, менеджер откроет доступ к VK AI Space в личном кабинете.
 
-   Если аккаунта {var(cloud)} нет, менеджер пришлет ссылку для подключения к VK AI Space.
+   Если аккаунта VK Cloud нет, менеджер пришлет ссылку для подключения к VK AI Space.
 
 1. Выполните вход в VK AI Space:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Через личный кабинет)}
-
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. Перейдите в раздел **AI Space**.
    1. В карточке каталога моделей нажмите кнопку **Перейти**.
    1. Выполните вход через VK Tech ID.
 
-   {/tab}
-
-   {tab(По ссылке)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Перейдите по ссылке VK AI Space, которую прислал персональный менеджер.
    1. В окне авторизации введите почту.
    1. Введите одноразовый пароль из письма, которое придет на указанную почту.
    1. Задайте новый пароль. Используйте его при следующих входах в VK AI Space.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 При первом входе откроется страница **Настройте организацию**.
 
-## {heading(2. Создайте организацию в VK AI Space)[id=ai-space-quick-start-organization]}
+## 2. Создайте организацию в VK AI Space {params[number=1.2;position=prefix;anchor=ai-space-quick-start-organization]}
 
 1. На странице **Настройте организацию** укажите название организации. Это может быть название компании, отдела или команды.
 1. Ознакомьтесь с условиями использования VK AI Space и примите их.
 1. Нажмите кнопку **Продолжить**.
 
-Сервис создаст {linkto(../concepts/organization#ai-space-concepts-organization-org)[text=организацию]}, ее {linkto(../concepts/billing#ai-space-concepts-billing)[text=лицевой счет]} и первый {linkto(../concepts/organization#ai-space-concepts-organization-project)[text=проект]}. Вы станете {linkto(../concepts/roles#ai-space-concepts-roles-org-owner)[text=владельцем организации]} и {linkto(../concepts/roles#ai-space-concepts-roles-project-owner)[text=владельцем]} этого проекта. Других пользователей можно {linkto(../instructions/users/org-users#ai-space-instructions-users-invite)[text=пригласить в организацию]} позже.
+Сервис создаст [организацию](../concepts/organization#ai-space-concepts-organization-org), ее [лицевой счет](../concepts/billing#ai-space-concepts-billing) и первый [проект](../concepts/organization#ai-space-concepts-organization-project). Вы станете [владельцем организации](../concepts/roles#ai-space-concepts-roles-org-owner) и [владельцем](../concepts/roles#ai-space-concepts-roles-project-owner) этого проекта. Других пользователей можно [пригласить в организацию](../instructions/users/org-users#ai-space-instructions-users-invite) позже.
 
-## {heading(3. Пополните лицевой счет организации)[id=ai-space-quick-start-balance]}
+## 3. Пополните лицевой счет организации {params[number=1.3;position=prefix;anchor=ai-space-quick-start-balance]}
 
-Запросы к моделям оплачиваются с {linkto(../concepts/billing#ai-space-concepts-billing)[text=лицевого счета]} организации. Он отделен от кошелька {var(cloud)} и пополняется банковским переводом от юридического лица или ИП — компании-плательщика. Сначала укажите реквизиты этой компании, затем запросите счет на оплату.
+Запросы к моделям оплачиваются с [лицевого счета](../concepts/billing#ai-space-concepts-billing) организации. Он отделен от кошелька VK Cloud и пополняется банковским переводом от юридического лица или ИП — компании-плательщика. Сначала укажите реквизиты этой компании, затем запросите счет на оплату.
 
 1. Нажмите на название проекта в шапке страницы и выберите пункт **Настройки организации**.
 1. Перейдите в раздел **Общее**.
@@ -86,9 +101,9 @@
 
 Менеджер свяжется с вами, уточнит детали и выставит счет. После оплаты счета на лицевой счет зачисляется сумма без НДС. До этого момента операция находится в статусе `Ожидает`, а использование моделей недоступно.
 
-## {heading(4. Задайте лимиты расходов)[id=ai-space-quick-start-limits]}
+## 4. Задайте лимиты расходов {params[number=1.4;position=prefix;anchor=ai-space-quick-start-limits]}
 
-{linkto(../concepts/billing#ai-space-concepts-balance-control)[text=Лимит расходов]} — сумма в рублях, которую можно потратить на запросы к моделям за сутки, неделю или месяц. Когда лимит исчерпан, новые запросы отклоняются до конца периода. Лимит защищает от случайных трат. Например, если скрипт с ошибкой отправляет запросы в цикле.
+[Лимит расходов](../concepts/billing#ai-space-concepts-balance-control) — сумма в рублях, которую можно потратить на запросы к моделям за сутки, неделю или месяц. Когда лимит исчерпан, новые запросы отклоняются до конца периода. Лимит защищает от случайных трат. Например, если скрипт с ошибкой отправляет запросы в цикле.
 
 1. Перейдите в раздел **Общее**.
 1. Перейдите на вкладку **Лимиты**.
@@ -103,11 +118,11 @@
 
 1. Сохраните изменения.
 
-Когда в организации появятся другие проекты и пользователи, им можно {linkto(../instructions/billing/limits#ai-space-instructions-billing-limits)[text=задать отдельные лимиты]}.
+Когда в организации появятся другие проекты и пользователи, им можно [задать отдельные лимиты](../instructions/billing/limits#ai-space-instructions-billing-limits).
 
-## {heading(5. Выберите модель)[id=ai-space-quick-start-model]}
+## 5. Выберите модель {params[number=1.5;position=prefix;anchor=ai-space-quick-start-model]}
 
-В {linkto(../concepts/models#ai-space-concepts-models)[text=каталоге]} VK AI Space собраны модели разных провайдеров. Они различаются задачами, которые решают лучше всего, размером контекста и ценой. Для первого запроса подойдет любая недорогая текстовая модель.
+В [каталоге](../concepts/models#ai-space-concepts-models) VK AI Space собраны модели разных провайдеров. Они различаются задачами, которые решают лучше всего, размером контекста и ценой. Для первого запроса подойдет любая недорогая текстовая модель.
 
 1. Нажмите на название проекта в шапке страницы и в списке **Проекты** выберите проект, созданный вместе с организацией.
 1. В разделе **Модели** перейдите на вкладку **Парк моделей**.
@@ -122,21 +137,44 @@
 
       Чтобы задать свои условия, нажмите кнопку **Фильтры**. Если вы знаете название модели, введите его в поле **Поиск**.
 
-   1. Нажмите на название модели и просмотрите {linkto(../concepts/models#ai-space-concepts-models-card)[text=информацию]} по ней: цену за 1 млн токенов, размер контекста и бенчмарки.
-   1. (Опционально) {linkto(../instructions/models/test#ai-space-instructions-models-test)[text=Протестируйте модель]} с разными настройками или {linkto(../instructions/models/comparison#ai-space-instructions-models-comparison)[text=сравните несколько моделей]} и выберите подходящую.
+   1. Нажмите на название модели и просмотрите [информацию](../concepts/models#ai-space-concepts-models-card) по ней: цену за 1 млн токенов, размер контекста и бенчмарки.
+   1. (Опционально) [Протестируйте модель](../instructions/models/test#ai-space-instructions-models-test) с разными настройками или [сравните несколько моделей](../instructions/models/comparison#ai-space-instructions-models-comparison) и выберите подходящую.
 
-## {heading(6. Выпустите API-ключ)[id=ai-space-quick-start-key]}
+## 6. Выпустите API-ключ {params[number=1.6;position=prefix;anchor=ai-space-quick-start-key]}
 
-Чтобы обращаться к модели, выпустите {linkto(../concepts/api-keys#ai-space-concepts-api-keys)[text=API-ключ]}.
+Чтобы обращаться к модели, выпустите [API-ключ](../concepts/api-keys#ai-space-concepts-api-keys).
 
 1. На странице модели откройте вкладку **API**.
 1. В блоке **API-ключ AI Space** нажмите кнопку **Создать ключ**.
 1. Выберите личный ключ.
 1. Задайте параметры:
 
-{include(../_includes/_api-keys.md)[tags=create-form]}
 
-## {heading(7. Скопируйте и отправьте первый запрос)[id=ai-space-quick-start-api]}
+   - **Название**: оставьте предложенное название или укажите свое.
+
+     Требование к названию: от 2 до 100 символов, буквы, цифры, точка и знаки `!`, `_`, `(`, `)`, `-`, `[`, `]`, `@`, без пробелов.
+
+   - (Опционально) **Редактировать дополнительные настройки**: при включении задайте параметры:
+
+     - **Описание**: укажите, для чего ключ.
+     - **Срок действия**: выберите дату. По умолчанию срок — 1 год, максимум — 100 лет.
+
+1. Нажмите кнопку **Создать**.
+1. Скопируйте ключ.
+
+   <warn>
+
+   
+   Сгенерированный API-ключ отображается один раз.
+   Сохраните его в надежном месте.
+   
+
+   </warn>
+
+1. Нажмите кнопку **Закрыть**.
+
+
+## 7. Скопируйте и отправьте первый запрос {params[number=1.7;position=prefix;anchor=ai-space-quick-start-api]}
 
 1. На странице модели на вкладке **API** в области **Запрос к модели** выберите язык запроса cURL.
 1. Скопируйте запрос.
@@ -171,16 +209,16 @@
 
 Модель проанализирует запрос и вернет ответ.
 
-После успешного запроса {linkto(../instructions/billing/statistics#ai-space-instructions-billing-statistics-personal)[text=посмотрите личную статистику]}. В ней видно, сколько токенов израсходовал запрос и сколько он стоил. По этим данным можно оценить расходы на похожие запросы и скорректировать лимиты.
+После успешного запроса [посмотрите личную статистику](../instructions/billing/statistics#ai-space-instructions-billing-statistics-personal). В ней видно, сколько токенов израсходовал запрос и сколько он стоил. По этим данным можно оценить расходы на похожие запросы и скорректировать лимиты.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=ai-space-quick-start-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=ai-space-quick-start-delete]}
 
-С созданным API-ключом можно отправлять {linkto(../tariffication#ai-space-tariffication)[text=платные запросы]} к моделям, пока не истечет срок его действия. Чтобы контролировать использование сервиса:
+С созданным API-ключом можно отправлять [платные запросы](../tariffication#ai-space-tariffication) к моделям, пока не истечет срок его действия. Чтобы контролировать использование сервиса:
 
-- {linkto(../instructions/access/personal-keys#ai-space-instructions-access-personal-keys-disable)[text=Временно отключите]} ключ, чтобы использовать его позже, или {linkto(../instructions/access/personal-keys#ai-space-instructions-access-personal-keys-delete)[text=удалите]} его навсегда.
-- {linkto(../instructions/billing/limits#ai-space-instructions-billing-limits-org)[text=Скорректируйте лимиты расходов]} организации.
+- [Временно отключите](../instructions/access/personal-keys#ai-space-instructions-access-personal-keys-disable) ключ, чтобы использовать его позже, или [удалите](../instructions/access/personal-keys#ai-space-instructions-access-personal-keys-delete) его навсегда.
+- [Скорректируйте лимиты расходов](../instructions/billing/limits#ai-space-instructions-billing-limits-org) организации.
 
-## {heading(Что дальше?)[id=ai-space-quick-start-next]}
+## Что дальше? {params[number=1.9;position=prefix;anchor=ai-space-quick-start-next]}
 
-- {linkto(../concepts/about#ai-space-concepts-about)[text=Познакомьтесь с концепциями]} сервиса VK AI Space.
-- {linkto(../instructions#ai-space-instructions)[text=Познакомьтесь с пошаговыми инструкциями]} по подключению сервиса, работе с организацией, моделями и API-ключами.
+- [Познакомьтесь с концепциями](../concepts/about#ai-space-concepts-about) сервиса VK AI Space.
+- [Познакомьтесь с пошаговыми инструкциями](../instructions#ai-space-instructions) по подключению сервиса, работе с организацией, моделями и API-ключами.

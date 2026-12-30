@@ -1,19 +1,8 @@
 {
-  "title": "Zabbix агенті",
-  "shortDescription": "Zabbix мониторинг агентінің функционалдығы мен параметрлері",
-  "metaDescription": "Zabbix агентін өрістету. Zabbix — қолданбаларды, серверлерді және желілік құрылғыларды мониторингтеуге арналған БҚ. Көптеген алдын ала орнатылған шаблондар мү",
-  "sectionTitle": "Zabbix агенті",
-  "icon": "",
-  "weight": 8,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "6cad2fbd-c1a2-4df8-8cbf-92821e627ed6"
+    "title": "Zabbix агенті",
+    "shortDescription": "Zabbix мониторинг агентінің функционалдығы мен параметрлері",
+    "metaDescription": "Zabbix агентін өрістету. Zabbix — қолданбаларды, серверлерді және желілік құрылғыларды мониторингтеуге арналған БҚ. Көптеген алдын ала орнатылған шаблондар мү",
+    "sectionTitle": "Zabbix агенті",
+    "icon": "",
+    "weight": 8
 }

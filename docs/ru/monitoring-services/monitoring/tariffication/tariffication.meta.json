@@ -1,14 +1,8 @@
 {
-  "title": "Тарификация",
-  "shortDescription": "Стоимость сервиса и особенности его тарификации",
-  "metaDescription": "Стоимость сервиса Cloud Monitoring и особенности его тарификации.",
-  "sectionTitle": "Тарификация",
-  "icon": "",
-  "weight": 4,
-  "uuid": "1edce488-a8ae-4ec9-aa2f-9abaecac796e",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Тарификация",
+    "shortDescription": "Стоимость сервиса и особенности его тарификации",
+    "metaDescription": "Стоимость сервиса Cloud Monitoring и особенности его тарификации.",
+    "sectionTitle": "Тарификация",
+    "icon": "",
+    "weight": 4
 }

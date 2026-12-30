@@ -1,14 +1,8 @@
 {
-  "title": "Загрузка image-based приложения на Marketplace",
-  "shortDescription": "Компоненты системы загрузки image-based приложения на Marketplace и схема их взаимодействия",
-  "metaDescription": "Краткое описание компонентов платформы VK Cloud, участвующих в загрузке image-based приложения на Marketplace. Их функции в процессе загрузки и схема взаимодействия.",
-  "sectionTitle": "Загрузка image-based приложения на Marketplace",
-  "isBeta": true,
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "46fd8892-ba9d-4689-b0b7-e5a83f0b3145"
+    "title": "Загрузка image-based приложения на Marketplace",
+    "shortDescription": "Компоненты системы загрузки image-based приложения на Marketplace и схема их взаимодействия",
+    "metaDescription": "Краткое описание компонентов платформы VK Cloud, участвующих в загрузке image-based приложения на Marketplace. Их функции в процессе загрузки и схема взаимодействия.",
+    "sectionTitle": "Загрузка image-based приложения на Marketplace",
+    "isBeta": true,
+    "weight": 3
 }

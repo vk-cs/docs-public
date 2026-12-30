@@ -1,21 +1,21 @@
-# {heading(Models)[id=ai-space-concepts-models]}
+# Models {params[number=1;position=prefix;anchor=ai-space-concepts-models]}
 
 A model in VK AI Space is a machine learning algorithm available in a project for processing requests. Models can hold conversations, process documents, search for answers in a knowledge base, and work with images.
 
 Models run on the VK AI Space side. Users test models in the service interface and connect them to their applications through the API.
 
-The set of models is the same for the entire {linkto(../organization#ai-space-concepts-organization)[text=organization]}. The same models are available in all projects at the same price.
+The set of models is the same for the entire [organization](../organization#ai-space-concepts-organization). The same models are available in all projects at the same price.
 
-## {heading(Model types)[id=ai-space-concepts-models-types]}
+## Model types {params[number=1.1;position=prefix;anchor=ai-space-concepts-models-types]}
 
 The model type determines which tasks it is suited for. VK AI Space offers:
 
 - Text models — generate and analyze text: they hold conversations, answer questions, and follow instructions.
 - Multimodal models — analyze not only text but also images and videos: they recognize text in scans, describe photos, and answer questions about screenshots. A multimodal model returns the analysis results as text.
 
-## {heading(Additional model capabilities)[id=ai-space-concepts-models-capabilities]}
+## Additional model capabilities {params[number=1.2;position=prefix;anchor=ai-space-concepts-models-capabilities]}
 
-Models of the same type can support different additional capabilities. Unlike {linkto(#ai-space-concepts-models-card)[text=characteristics]}, a capability cannot be measured. A model either supports it or does not.
+Models of the same type can support different additional capabilities. Unlike [characteristics](#ai-space-concepts-models-card), a capability cannot be measured. A model either supports it or does not.
 
 VK AI Space offers models with the following capabilities:
 
@@ -23,7 +23,7 @@ VK AI Space offers models with the following capabilities:
 - Structured output — the model returns a response strictly following a given JSON schema. This is useful for integrations and automatic response processing.
 - Reasoning — the model analyzes the task before answering and identifies intermediate steps. Such models handle calculations and complex questions better, but usually take longer to respond and consume more tokens.
 
-## {heading(Model characteristics)[id=ai-space-concepts-models-card]}
+## Model characteristics {params[number=1.3;position=prefix;anchor=ai-space-concepts-models-card]}
 
 To choose a model for your task, compare its characteristics:
 
@@ -41,11 +41,11 @@ To choose a model for your task, compare its characteristics:
   - Code — the model's ability to write code and work with tools in real projects. The average result in the LiveCodeBench and SWE-bench Verified tests is used for evaluation.
   - Knowledge — the model's knowledge in various fields and its ability to solve tasks in Russian. The average result in the MMLU-Pro and MERA tests is used for evaluation.
 
-  Benchmarks help you compare models with each other, but they do not replace testing on your data. Before connecting a model to an application, {linkto(../../instructions/models/comparison#ai-space-instructions-models-comparison)[text=compare]} several models on typical requests.
+  Benchmarks help you compare models with each other, but they do not replace testing on your data. Before connecting a model to an application, [compare](../../instructions/models/comparison#ai-space-instructions-models-comparison) several models on typical requests.
 
 - Price — the cost of 1 million input, output, and cached tokens.
 
-## {heading(Generation parameters)[id=ai-space-concepts-models-parameters]}
+## Generation parameters {params[number=1.4;position=prefix;anchor=ai-space-concepts-models-parameters]}
 
 Generation parameters affect what the model's response will be:
 
@@ -58,23 +58,23 @@ Models may not support some of these parameters.
 
 Define the task and the behavior rules for the model using a system prompt — an instruction that is passed along with each request.
 
-## {heading(Request to the model)[id=ai-space-concepts-models-request]}
+## Request to the model {params[number=1.5;position=prefix;anchor=ai-space-concepts-models-request]}
 
 The VK AI Space API is compatible with the OpenAI API. You can use the OpenAI SDK and HTTP clients for requests. The base URL is the same for all models. To select a model, specify it in the `model` parameter.
 
-The request is executed with an {linkto(../api-keys#ai-space-concepts-api-keys)[text=API key]}:
+The request is executed with an [API key](../api-keys#ai-space-concepts-api-keys):
 
 - A personal key acts on behalf of its creator and with the creator's permissions in all projects the creator is a member of.
-- A {linkto(../organization#ai-space-concepts-organization-users)[text=virtual user]} key acts with the permissions and spending limits of the virtual user within the virtual user's project.
+- A [virtual user](../organization#ai-space-concepts-organization-users) key acts with the permissions and spending limits of the virtual user within the virtual user's project.
 
 In an API request, the response type is set by the `stream` parameter. The model's response can be:
 
 - regular (`stream: false`) — delivered in full as a single message;
 - streaming (`stream: true`) — delivered to the client in parts as it is generated.
 
-If any of the applicable {linkto(../billing#ai-space-concepts-balance-control)[text=spending limits]} is exhausted, the request will be rejected.
+If any of the applicable [spending limits](../billing#ai-space-concepts-balance-control) is exhausted, the request will be rejected.
 
-## {heading(Cost)[id=ai-space-concepts-models-cost]}
+## Cost {params[number=1.6;position=prefix;anchor=ai-space-concepts-models-cost]}
 
 Each model has its own price. The price is specified per 1 million tokens and differs for the following types of tokens:
 
@@ -84,4 +84,4 @@ Each model has its own price. The price is specified per 1 million tokens and di
 
 Some models are available free of charge.
 
-The cost of a request is calculated based on the model price and the actual number of tokens and is deducted from the {linkto(../billing#ai-space-concepts-billing)[text=organization's billing account]}. A request that the model returned an error for is not billed. If a streaming response is interrupted, the cost of the actually received part of the response is deducted.
+The cost of a request is calculated based on the model price and the actual number of tokens and is deducted from the [organization's billing account](../billing#ai-space-concepts-billing). A request that the model returned an error for is not billed. If a streaming response is interrupted, the cost of the actually received part of the response is deducted.

@@ -1,19 +1,8 @@
 {
-  "title": "Тұжырымдамалар",
-  "shortDescription": "Cloud Backup қызметінің жұмыс істеу принциптері",
-  "metaDescription": "VK Cloud платформасындағы Cloud Backup қызметінің жұмыс істеу принциптерінің сипаттамасы.",
-  "sectionTitle": "Тұжырымдамалар",
-  "icon": "",
-  "weight": 0,
-  "uuid": "75406afc-6c81-4b7c-9cc8-ad15489b9222",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Тұжырымдамалар",
+    "shortDescription": "Cloud Backup қызметінің жұмыс істеу принциптері",
+    "metaDescription": "VK Cloud платформасындағы Cloud Backup қызметінің жұмыс істеу принциптерінің сипаттамасы.",
+    "sectionTitle": "Тұжырымдамалар",
+    "icon": "",
+    "weight": 1
 }

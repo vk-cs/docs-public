@@ -1,17 +1,8 @@
 {
-  "title": "ДБ инстансін жасау",
-  "shortDescription": "ДБ инстансін қалай орнату және оған пайдаланушыларды қосу",
-  "metaDescription": "Cloud Databases: VK Cloud жүйесінде Terraform көмегімен ДБ инстансін қалай жасау",
-  "sectionTitle": "ДБ инстансін жасау",
-  "icon": "",
-  "weight": 1,
-  "uuid": "05965f87-b66c-4650-b368-a0355f7a353d",
-  "additionalUuids": [
-    "c6332d21-771e-4916-a8b5-2496ac480960"
-  ],
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "ДБ инстансін жасау",
+    "shortDescription": "ДБ инстансін қалай орнату және оған пайдаланушыларды қосу",
+    "metaDescription": "Cloud Databases: VK Cloud жүйесінде Terraform көмегімен ДБ инстансін қалай жасау",
+    "sectionTitle": "ДБ инстансін жасау",
+    "icon": "",
+    "weight": 1
 }

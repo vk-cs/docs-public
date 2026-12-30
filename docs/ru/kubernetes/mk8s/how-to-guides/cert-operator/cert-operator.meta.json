@@ -1,14 +1,8 @@
 {
-  "title": "Использование cert-operator",
-  "shortDescription": "Как использовать cert-operator для переноса CA-сертификата реестра на worker-узлы",
-  "metaDescription": "Как использовать аддон cert-operator в Managed Containers: создание объекта RegistryCertificate, перенос CA-сертификата реестра на worker-узлы и проверка статуса",
-  "sectionTitle": "Использование cert-operator",
-  "icon": "",
-  "weight": 16,
-  "uuid": "1808c396-e304-4053-a2ce-c9679881e9d5",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Использование cert-operator",
+    "shortDescription": "Как использовать cert-operator для переноса CA-сертификата реестра на worker-узлы",
+    "metaDescription": "Как использовать аддон cert-operator в Managed Containers: создание объекта RegistryCertificate, перенос CA-сертификата реестра на worker-узлы и проверка статуса",
+    "sectionTitle": "Использование cert-operator",
+    "icon": "",
+    "weight": 16
 }

@@ -1,16 +1,22 @@
 To restrict access to data, you can add users to a DB instance and assign them access rights to specific databases created on that instance. For all DBMS types except Redis, the first user for a DB instance is created when this instance is [added](../create).
 
-{note:warn}
+<warn>
+
+
 
 On Redis 6 instances, only user [creation](#add_user) and [deletion](#delete_user) is supported. For Redis 5, no user management operations are available.
 
-{/note}
+</warn>
 
 ## View list of users
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required DB instance is located.
@@ -20,17 +26,20 @@ On Redis 6 instances, only user [creation](#add_user) and [deletion](#delete_use
 
 The list of users and the databases available to them will be displayed.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Add user)[id=add_user]}
+## Add user {params[anchor=add_user]}
 
 When a user is added, the databases available to him are assigned. In these databases, the user will have a full set of permissions.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required DB instance is located.
@@ -70,17 +79,20 @@ When a user is added, the databases available to him are assigned. In these data
 1. Select from the list the databases that will be available to the user.
 1. Click the **Create user** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Change list of available databases
 
 You can change the list of instance databases available to a user.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required DB instance is located.
@@ -93,15 +105,18 @@ You can change the list of instance databases available to a user.
 
 Once a new database is assigned, the user has full permissions on it.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Change user password {params[anchor=change_user_password]}
 
-## {heading(Change user password)[id=change_user_password]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required DB instance is located.
@@ -110,9 +125,14 @@ Once a new database is assigned, the user has full permissions on it.
 
     What you do next depends on whether there is the **Change password** option in the menu. For some DBMS types and configurations, the user password can only be changed on the page of the required instance.
 
-    {tabs}
-
-    {tab(The option is present)}
+    <tabs>
+    <tablist>
+    <tab>The option is present</tab>
+    <tab>There is no such option</tab>
+    </tablist>
+    <tabpanel>
+    
+    
         
       1. Select **Change password**.
       1. In the window that opens, select the required user from the list.
@@ -126,9 +146,12 @@ Once a new database is assigned, the user has full permissions on it.
 
       1. Click the **Change password** button.
 
-    {/tab}
-
-    {tab(There is no such option)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
       1. Click on the name of the required DB instance.
       1. On the instance page, go to the **Users** tab.
@@ -143,19 +166,23 @@ Once a new database is assigned, the user has full permissions on it.
 
       1. Click the **Set password** button.
 
-    {/tab}
+    
+    
+    </tabpanel>
+    </tabs>
 
-    {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Delete user {params[anchor=delete_user]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Delete user)[id=delete_user]}
 
-{tabs}
-
-{tab(Management console)}
 
 This is a group operation: if necessary, you can delete several users at once by selecting them with checkboxes.
 
@@ -167,6 +194,5 @@ This is a group operation: if necessary, you can delete several users at once by
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required user and select **Delete user**.
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

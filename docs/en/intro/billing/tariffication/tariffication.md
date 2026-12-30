@@ -12,8 +12,10 @@ Available operations:
 
 The total cost will be displayed in the line **Final calculation**.
 
-{note:warn}
+<warn>
+
+
 
 Amounts less than a kopeck are rounded up to one kopeck, including when calculating the total cost for [detailed reports](../instructions/detail) and [accounting documents](../concepts/report).
 
-{/note}
+</warn>

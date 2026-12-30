@@ -1,26 +1,45 @@
-# {heading(Cert-operator)[id=mk8s-install-advanced-cert-operator]}
+# Cert-operator {params[number=1;position=prefix;anchor=mk8s-install-advanced-cert-operator]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дайындық қадамдары)[id=mk8s-install-advanced-cert-operator-prep]}
 
-{include(/kz/_includes/_addon-prep.md)}
+<info>
 
-## {heading(Аддонды орнату)[id=mk8s-install-advanced-cert-operator-install]}
 
-{linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator)[text=cert-operator]} аддоны кластердің әр worker-түйінінде бір подты іске қосады және оларда CA-сертификаттарды синхрондайды. {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=Стандартты және жылдам орнату]} қолжетімді.
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tabs}
+</info>
 
-{tab(Стандартты орнату)}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-cert-operator-prep]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-cert-operator-install]}
+
+[cert-operator](../../../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator) аддоны кластердің әр worker-түйінінде бір подты іске қосады және оларда CA-сертификаттарды синхрондайды. [Стандартты және жылдам орнату](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features) қолжетімді.
+
+<tabs>
+<tablist>
+<tab>Стандартты орнату</tab>
+<tab>Жылдам орнату</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+    1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атауын басыңыз.
@@ -31,37 +50,50 @@
         - таңдалған нұсқаны;
         - қолданба атауын;
         - аддон орнатылатын атаулар кеңістігінің атауын (әдепкіде `cert-operator`);
-        - {linkto(#mk8s-install-advanced-cert-operator-edit-code)[text=аддонды баптау кодын]}.
+        - [аддонды баптау кодын](#mk8s-install-advanced-cert-operator-edit-code).
 
-          {note:warn}
+          <warn>
+
+          
           Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-          {/note}
+          
+
+          </warn>
 
     1. **Аддонды орнату** батырмасын басыңыз.
 
        Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. (Қосымша) [cert-operator-мен жұмыс істеу жөніндегі практикалық нұсқаулықпен танысыңыз](../../../../how-to-guides/cert-operator#mk8s-cert-operator).
 
-1. (Қосымша) {linkto(../../../../how-to-guides/cert-operator#mk8s-cert-operator)[text=cert-operator-мен жұмыс істеу жөніндегі практикалық нұсқаулықпен танысыңыз]}.
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Жылдам орнату)}
 
-{note:info}
+<info>
+
+
 Жылдам орнату кезінде аддонды баптау коды өңделмейді.
-{/note}
+
+</info>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+    1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атауын басыңыз.
@@ -77,17 +109,17 @@
 
        Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. (Қосымша) [cert-operator-мен жұмыс істеу жөніндегі практикалық нұсқаулықпен танысыңыз](../../../../how-to-guides/cert-operator#mk8s-cert-operator).
 
-1. (Қосымша) {linkto(../../../../how-to-guides/cert-operator#mk8s-cert-operator)[text=cert-operator-мен жұмыс істеу жөніндегі практикалық нұсқаулықпен танысыңыз]}.
+</tabpanel>
+</tabs>
 
-{/tab}
-
-{/tabs}
-
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=mk8s-install-advanced-cert-operator-edit-code]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-cert-operator-edit-code]}
 
 Аддон кодын өңдеу тек стандартты орнатуға қолданылады.
 

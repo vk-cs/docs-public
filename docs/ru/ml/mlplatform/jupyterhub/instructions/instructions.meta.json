@@ -1,14 +1,8 @@
 {
-  "title": "Пошаговые инструкции",
-  "shortDescription": "Создание инстанса JupyterHub и управление им",
-  "metaDescription": "Создание инстанса JupyterHub и управление им",
-  "sectionTitle": "Пошаговые инструкции",
-  "icon": "",
-  "weight": 4,
-  "uuid": "84b3d46e-a1a8-4668-ad1b-e51c6d450d41",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Пошаговые инструкции",
+    "shortDescription": "Создание инстанса JupyterHub и управление им",
+    "metaDescription": "Создание инстанса JupyterHub и управление им",
+    "sectionTitle": "Пошаговые инструкции",
+    "icon": "",
+    "weight": 4
 }

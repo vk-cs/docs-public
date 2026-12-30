@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Monitoring allows you to track the state of a service instance on a VM, for example, to check the service's health after scripts are executed during deployment. The Marketplace agent periodically receives a `health check` (data on the availability of the service instance) and passes the result to the configuration management service. If the service did not start after the scripts were executed, the agent will not receive a `health check` and the service deployment will fail.
 

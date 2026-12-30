@@ -1,8 +1,15 @@
-# {heading(Кэшттеу)[id=cdn-caching]}
+# Кэшттеу {params[number=1;position=prefix;anchor=cdn-caching]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(CDN-ресурстарда кэшттеуді баптау)[id=cdn-caching-cdn-resource]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## CDN-ресурстарда кэшттеуді баптау {params[number=1.1;position=prefix;anchor=cdn-caching-cdn-resource]}
 
 Баптау CDN-ресурсының кэшінде контентті сақтау параметрлерін орнатуға мүмкіндік береді. Уақыт аяқталғанда, CDN-ресурс файлды көзде тексереді:
 
@@ -11,27 +18,45 @@
 
 CDN-ресурста кэшттеуді баптау үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Өтіңіз](https://mcs.mail.ru/app/) в VK Cloud жеке кабинетіне.
+1. Қажетті CDN-ресурс орналасқан жобаны таңдаңыз.
+1. **CDN → CDN-ресурсы** бөліміне өтіңіз.
+1. Тізімнен қажетті дербес доменнің атауын басыңыз.
+
 
 1. **Кэшттеу** қойындысына өтіңіз.
 1. **CDN-де кэшттеу** опциясын қосыңыз.
 1. Баптау нұсқасын таңдаңыз:
 
-   {tabs}
-
-   {tab(Настройка источника)}
+   <tabs>
+   <tablist>
+   <tab>Настройка источника</tab>
+   <tab>Задать настройки</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
       CDN-ресурс контентті көзде Cache-Control тақырыбында берілген уақыт бойы кэштейді.
 
       Егер көзде Cache-Control көрсетілмесе, әдепкі уақыт (4 күн) пайдаланылады. Бұл уақытты өзгерту үшін **Әдепкі кэш өмір сүру уақыты** тізімінен мәнді таңдаңыз. Таңдалған мән 200, 201, 204, 206, 301, 302, 303, 304, 307, 308 кодтары бар жауаптар үшін қолданылады. Қалған кодтары бар жауаптар кэштелмейді.
 
-   {/tab}
-
-   {tab(Задать настройки)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
       CDN-ресурс контентті оның баптауларында берілген уақыт бойы кэштейді:
 
@@ -42,17 +67,23 @@ CDN-ресурста кэшттеуді баптау үшін:
          1. Жауап кодын таңдаңыз. Барлық жауаптар үшін `any` мәнін таңдаңыз.
          1. Осы жауап үшін кэшттеу уақытын таңдаңыз.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. **Өзгерістерді сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- CDN-ресурсын жасау кезінде [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/` пайдаланыңыз.
+
+- Бар CDN-ресурсы үшін [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}` пайдаланыңыз.
+
 
 Сұрау денесіндегі `options` блогында `edge_cache_settings` параметрлерін көрсетіңіз.
 
@@ -86,53 +117,76 @@ curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/ex
 - 100 коды бар жауаптар үшін контент 1 сағатқа кэштеледі;
 - 404 коды бар жауаптар үшін контент кэштелмейді.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Браузерде кэшттеуді баптау)[id=cdn-caching-browser]}
+## Браузерде кэшттеуді баптау {params[number=1.2;position=prefix;anchor=cdn-caching-browser]}
 
 Баптау соңғы пайдаланушылардың браузерлерінің кэшінде контентті сақтау параметрлерін орнатуға мүмкіндік береді.
 
 Пайдаланушы браузерінде кэшттеуді баптау үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Өтіңіз](https://mcs.mail.ru/app/) в VK Cloud жеке кабинетіне.
+1. Қажетті CDN-ресурс орналасқан жобаны таңдаңыз.
+1. **CDN → CDN-ресурсы** бөліміне өтіңіз.
+1. Тізімнен қажетті дербес доменнің атауын басыңыз.
+
 
 1. **Кэшттеу** қойындысына өтіңіз.
 1. **Браузерде кэшттеу** опциясын қосыңыз.
 1. Баптау нұсқасын таңдаңыз:
 
-   {tabs}
-
-   {tab(Настройка источника)}
+   <tabs>
+   <tablist>
+   <tab>Настройка источника</tab>
+   <tab>Задать настройки</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
       Пайдаланушының браузері контентті көзде Cache-Control тақырыбында берілген уақыт бойы кэштейді.
 
       Егер көзде Cache-Control көрсетілмесе, онда контент браузерде кэштелмейді.
 
-   {/tab}
-
-   {tab(Задать настройки)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
       Пайдаланушы браузерлері үшін кэшттеу баптаулары CDN-ресурсының баптауларында орнатылады.
 
       Кэштің өмір сүру уақытын көрсетіңіз. Егер көзде кэшттеу тақырыптары бапталмаған болса, мән 200, 201, 204, 206, 301, 302, 303, 304, 307, 308 кодтары бар жауаптар үшін қолданылады. Қалған кодтары бар жауаптар кэштелмейді.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. **Өзгерістерді сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- CDN-ресурсын жасау кезінде [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/` пайдаланыңыз.
+
+- Бар CDN-ресурсы үшін [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}` пайдаланыңыз.
+
 
 Сұрау денесіндегі `options` блогында `browser_cache_settings` параметрлерін көрсетіңіз.
 
@@ -156,31 +210,45 @@ curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/ex
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Кэшттеу кезінде Set-Cookie тақырыбын елемеу)[id=cdn-caching-ignore-set-cookie]}
+## Кэшттеу кезінде Set-Cookie тақырыбын елемеу {params[number=1.3;position=prefix;anchor=cdn-caching-ignore-set-cookie]}
 
 Бірдей файлды алу үшін CDN-серверге жіберілетін сұрауларда файлға дейін бірдей жол болуы мүмкін, бірақ HTTP-тақырыбындағы `Set-Cookie` мәндері әртүрлі болуы мүмкін. Әдепкі бойынша CDN-ресурс мұндай сұрауларды әртүрлі деп санайды және оларды көз серверіне қайта бағыттайды. Бұл деректерді беру жылдамдығын төмендетеді. `Set-Cookie` тақырыбын елемеу CDN-ресурсқа көзге сұрау жібермей, өзінің кэшін пайдалануға мүмкіндік береді.
 
 CDN-ресурс HTTP-сұрауларда `Set-Cookie` тақырыптарын елемеуі үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Өтіңіз](https://mcs.mail.ru/app/) в VK Cloud жеке кабинетіне.
+1. Қажетті CDN-ресурс орналасқан жобаны таңдаңыз.
+1. **CDN → CDN-ресурсы** бөліміне өтіңіз.
+1. Тізімнен қажетті дербес доменнің атауын басыңыз.
+
 
 1. **Кэшттеу** қойындысына өтіңіз.
 1. **Set-Cookie елемеу** опциясын қосыңыз.
 1. **Өзгерістерді сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- CDN-ресурсын жасау кезінде [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/` пайдаланыңыз.
+
+- Бар CDN-ресурсы үшін [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}` пайдаланыңыз.
+
 
 Сұрау денесіндегі `options` блогында `ignore_cookie` параметрлерін көрсетіңіз.
 
@@ -204,21 +272,30 @@ curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/ex
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Кэшттеу кезінде сұрау параметрлерін елемеу)[id=cdn-caching-ignore-parameters]}
+## Кэшттеу кезінде сұрау параметрлерін елемеу {params[number=1.4;position=prefix;anchor=cdn-caching-ignore-parameters]}
 
 Бірдей файлды алу үшін CDN-серверге жіберілетін сұрауларда файлға дейін бірдей жол болуы мүмкін, бірақ query-параметрлері әртүрлі болуы мүмкін. Әдепкі бойынша CDN-ресурс мұндай сұрауларды әртүрлі деп санайды және оларды көз серверіне қайта бағыттайды. Бұл деректерді беру жылдамдығын төмендетеді. Барлық немесе кейбір параметрлерді елемеу CDN-ресурсқа көзге сұрау жібермей, өзінің кэшін пайдалануға мүмкіндік береді.
 
 CDN-ресурс HTTP-сұраулардағы параметрлерді елемеуі үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Өтіңіз](https://mcs.mail.ru/app/) в VK Cloud жеке кабинетіне.
+1. Қажетті CDN-ресурс орналасқан жобаны таңдаңыз.
+1. **CDN → CDN-ресурсы** бөліміне өтіңіз.
+1. Тізімнен қажетті дербес доменнің атауын басыңыз.
+
 
 1. **Кэшттеу** қойындысына өтіңіз.
 1. **Сұрау параметрлерін елемеу** опциясын қосыңыз.
@@ -231,11 +308,16 @@ CDN-ресурс HTTP-сұраулардағы параметрлерді еле
 1. **Мыналардан басқасының бәрін елемеу** және **Тек мыналарды елемеу** түрлері үшін параметрлерді көрсетіңіз. Әр параметрді жаңа жолдан жазыңыз.
 1. **Өзгерістерді сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- CDN-ресурсын жасау кезінде [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/` пайдаланыңыз.
+
+- Бар CDN-ресурсы үшін [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}` пайдаланыңыз.
+
 
 Сұрау денесіндегі `options` блогында келесі параметрлерді көрсетіңіз:
 
@@ -243,7 +325,9 @@ CDN-ресурс HTTP-сұраулардағы параметрлерді еле
 - көрсетілген параметрлерді елемеу үшін — `ignoreQueryString` (`value`=`false`), `query_params_blacklist`;
 - көрсетілгендерден басқа барлық параметрлерді елемеу үшін — `ignoreQueryString` (`value`=`false`), `query_params_whitelist`.
 
-{cut(HTTP-сұрауларда барлық query-параметрлерді елемеуге CDN-ресурсты баптауға арналған сұрау үлгісі)}
+<details>
+<summary>HTTP-сұрауларда барлық query-параметрлерді елемеуге CDN-ресурсты баптауға арналған сұрау үлгісі</summary>
+
 
 ```json
 curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/examplef8f67/resources/175281'\
@@ -262,9 +346,10 @@ curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/ex
     }
 }'
 ```
+</details>
+<details>
+<summary>HTTP-сұрауларда көрсетілген query-параметрлерді елемеуге CDN-ресурсты баптауға арналған сұрау үлгісі</summary>
 
-{/cut}
-{cut(HTTP-сұрауларда көрсетілген query-параметрлерді елемеуге CDN-ресурсты баптауға арналған сұрау үлгісі)}
 
 ```json
 curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/examplef8f67/resources/175281'\
@@ -290,9 +375,10 @@ curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/ex
     }
 }'
 ```
+</details>
+<details>
+<summary>Көрсетілгендерден басқа барлық query-параметрлерді HTTP-сұрауларда елемеуге CDN-ресурсты баптауға арналған сұрау үлгісі</summary>
 
-{/cut}
-{cut(Көрсетілгендерден басқа барлық query-параметрлерді HTTP-сұрауларда елемеуге CDN-ресурсты баптауға арналған сұрау үлгісі)}
 
 ```json
 curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/examplef8f67/resources/175281'\
@@ -318,9 +404,7 @@ curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/ex
     }
 }'
 ```
+</details>
 
-{/cut}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

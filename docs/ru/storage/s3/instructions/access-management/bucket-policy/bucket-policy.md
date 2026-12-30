@@ -1,56 +1,43 @@
-# {heading(Политика доступа)[id=s3-instructions-bucket-policy]}
+# Политика доступа {params[number=1;position=prefix;anchor=s3-instructions-bucket-policy]}
 
-{var(s3)} позволяет настраивать доступ к {linkto(../../../concepts/about#s3-concepts-about-bucket)[text=бакету]} и {linkto(../../../concepts/about#s3-concepts-about-object)[text=объектам]} с помощью {linkto(../../../concepts/access/bucket-policy#s3-concepts-bucket-policy)[text=политики доступа]}.
+VK Object Storage позволяет настраивать доступ к [бакету](../../../concepts/about#s3-concepts-about-bucket) и [объектам](../../../concepts/about#s3-concepts-about-object) с помощью [политики доступа](../../../concepts/access/bucket-policy#s3-concepts-bucket-policy).
 
-{note:info}
-Чтобы управлять политиками доступа бакета с помощью Terraform, сначала {linkto(#s3-instructions-bucket-policy-enable-and-disable)[text=включите политики доступа]} в личном кабинете.
-{/note}
+<info>
 
-## {heading(Включение и отключение политики доступа)[id=s3-instructions-bucket-policy-enable-and-disable]}
 
-{ifdef(public)}
+Чтобы управлять политиками доступа бакета с помощью Terraform, сначала [включите политики доступа](#s3-instructions-bucket-policy-enable-and-disable) в личном кабинете.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+</info>
 
-{/ifdef}
+## Включение и отключение политики доступа {params[number=1.1;position=prefix;anchor=s3-instructions-bucket-policy-enable-and-disable]}
 
-{ifdef(s3,s3-pdf)}
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{/ifdef}
 
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите ![more-icon](../../../assets/more-icon.svg "inline") для нужного бакета и выберите пункт **Настройки**.
 1. Перейдите во вкладку **Политики доступа**.
 1. Нажмите кнопку **Редактировать Bucket Policy**.
 1. Включите или отключите политики доступа.
 
-## {heading(Включение и отключение ACL)[id=s3-instructions-bucket-acl-enable-and-disable]}
+## Включение и отключение ACL {params[number=1.2;position=prefix;anchor=s3-instructions-bucket-acl-enable-and-disable]}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
-
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Нажмите ![more-icon](../../../assets/more-icon.svg "inline") для нужного бакета и выберите пункт **Настройки**.
 1. Перейдите во вкладку **Политики доступа**.
 1. Нажмите кнопку **Редактировать Ownership control ACL**.
 1. Включите или выключите опцию **Списки управления доступом (ACL)**.
 
-## {heading(Запрос текущей конфигурации политики доступа)[id=s3-instructions-bucket-policy-view]}
+## Запрос текущей конфигурации политики доступа {params[number=1.3;position=prefix;anchor=s3-instructions-bucket-policy-view]}
 
-1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
+1. Установите и настройте [AWS CLI](../../../connect/s3-cli#s3-connect-cli), если он еще не установлен.
 1. Получите конфигурацию с помощью команды:
 
    ```console
@@ -64,27 +51,25 @@
    Здесь:
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, для которого необходимо получить конфигурацию политики доступа.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto({@root}/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](/ru/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}.
-     {/ifdef}
+     
 
-## {heading(Установка новой конфигурации политики доступа)[id=s3-instructions-bucket-policy-setup]}
+## Установка новой конфигурации политики доступа {params[number=1.4;position=prefix;anchor=s3-instructions-bucket-policy-setup]}
 
-{note:warn}
+<warn>
 
-Установка новой {linkto(../../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config)[text=конфигурации]} перезаписывает существующую. Чтобы изменить параметры уже существующей конфигурации, {linkto(#s3-instructions-bucket-policy-edit)[text=отредактируйте]} ее.
 
-{/note}
 
-1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
+Установка новой [конфигурации](../../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config) перезаписывает существующую. Чтобы изменить параметры уже существующей конфигурации, [отредактируйте](#s3-instructions-bucket-policy-edit) ее.
+
+</warn>
+
+1. Установите и настройте [AWS CLI](../../../connect/s3-cli#s3-connect-cli), если он еще не установлен.
 1. Создайте новый файл конфигурации `<КОНФИГУРАЦИЯ>.json`.
-1. В файле укажите {linkto(../../../concepts/access/bucket-policy#s3-concepts-bucket-policy-config)[text=конфигурацию]} политики доступа.
+1. В файле укажите [конфигурацию](../../../concepts/access/bucket-policy#s3-concepts-bucket-policy-config) политики доступа.
 1. Загрузите новую конфигурацию с помощью команды:
 
    ```console
@@ -97,20 +82,16 @@
    Здесь:
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, для которого необходимо установить конфигурацию политики доступа.
-     {ifdef(public)}
    - `<КОНФИГУРАЦИЯ>` — имя файла конфигурации политики доступа в формате JSON.
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto({@root}/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](/ru/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}.
-     {/ifdef}
+     
 
-## {heading(Редактирование конфигурации политики доступа)[id=s3-instructions-bucket-policy-edit]}
+## Редактирование конфигурации политики доступа {params[number=1.5;position=prefix;anchor=s3-instructions-bucket-policy-edit]}
 
-1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
+1. Установите и настройте [AWS CLI](../../../connect/s3-cli#s3-connect-cli), если он еще не установлен.
 1. Сохраните конфигурацию локально в файл `<КОНФИГУРАЦИЯ>.json` с помощью команды:
 
    ```console
@@ -125,18 +106,14 @@
    Здесь:
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, для которого необходимо отредактировать конфигурацию политики доступа.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto({@root}/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](/ru/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}.
-     {/ifdef}
+     
    - `<КОНФИГУРАЦИЯ>` — имя файла конфигурации политики доступа в формате JSON.
 
-1. Внесите необходимые изменения в файл `<КОНФИГУРАЦИЯ>.json`. При необходимости задайте другие параметры {linkto(../../../concepts/access/bucket-policy#s3-concepts-bucket-policy-config)[text=конфигурации]}.
+1. Внесите необходимые изменения в файл `<КОНФИГУРАЦИЯ>.json`. При необходимости задайте другие параметры [конфигурации](../../../concepts/access/bucket-policy#s3-concepts-bucket-policy-config).
 1. Установите новую конфигурацию:
 
    ```shell
@@ -150,19 +127,15 @@
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, для которого необходимо установить конфигурацию политики доступа.
    - `<КОНФИГУРАЦИЯ>` — имя файла конфигурации политики доступа в формате JSON.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto({@root}/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](/ru/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}.
-     {/ifdef}
+     
 
-## {heading(Удаление конфигурации политики доступа)[id=s3-instructions-bucket-policy-delete]}
+## Удаление конфигурации политики доступа {params[number=1.6;position=prefix;anchor=s3-instructions-bucket-policy-delete]}
 
-1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
+1. Установите и настройте [AWS CLI](../../../connect/s3-cli#s3-connect-cli), если он еще не установлен.
 1. Удалите конфигурацию с помощью команды:
 
    ```shell
@@ -174,12 +147,8 @@
    Здесь:
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, для которого необходимо удалить конфигурацию политики доступа.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto({@root}/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](/ru/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}.
-     {/ifdef}
+     

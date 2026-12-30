@@ -1,20 +1,35 @@
-# {heading(DNS-зоны)[id=dns-global-balancer]}
+# DNS-зоны {params[number=1;position=prefix;anchor=dns-global-balancer]}
 
-{note:info}
-Для получения доступа к {linkto(../../../../../networks/dns/concepts/global-balancer#dns-global-balancer)[text=DNS-балансировке]} обратитесь в [техническую поддержку](/ru/contacts).
-{/note}
+<info>
 
-## {heading(Просмотр списка групп балансировки)[id=dns-global-balancer-list]}
 
-{include(../../../../../_includes/_global-balancer.md)}
+Для получения доступа к [DNS-балансировке](../../../../../networks/dns/concepts/global-balancer#dns-global-balancer) обратитесь в [техническую поддержку](/ru/contacts).
 
-## {heading(Создание группы балансировки)[id=dns-global-balancer-add]}
+</info>
 
-{include(../../../../../_includes/_global-balancer.md)}
+## Просмотр списка групп балансировки {params[number=1.1;position=prefix;anchor=dns-global-balancer-list]}
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. Перейдите в раздел **DNS** → **DNS-зоны**.
+1. Нажмите на имя нужной DNS-зоны.
+1. Перейдите на вкладку **Группы балансировки**.
+
+
+## Создание группы балансировки {params[number=1.2;position=prefix;anchor=dns-global-balancer-add]}
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. Перейдите в раздел **DNS** → **DNS-зоны**.
+1. Нажмите на имя нужной DNS-зоны.
+1. Перейдите на вкладку **Группы балансировки**.
+
 
 1. Нажмите кнопку **Добавить группу**.
 1. Нажмите **Настроить** в блоке **Параметры группы**.
-1. Укажите название группы и выберите {linkto(../../../../../networks/dns/concepts/global-balancer#dns-global-balancer)[text=алгоритм балансировки]}.
+1. Укажите название группы и выберите [алгоритм балансировки](../../../../../networks/dns/concepts/global-balancer#dns-global-balancer).
 1. Нажмите **Настроить** в блоке **Параметры группы**.
 1. Нажмите **Добавить A-записи**.
 1. В открывшемся окне отметьте нужные записи и нажмите кнопку **Готово**.
@@ -23,9 +38,15 @@
    - **Вес**: чем больше значение, тем больше запросов передается на сервер. Актуально только для алгоритмов Weighted Round Robin и Failover group.
    - **Тип мониторинга**: выберите метод проверки доступности.
    
-     {tabs}
-
-     {tab(HTTP/HTTPS)}
+     <tabs>
+     <tablist>
+     <tab>HTTP/HTTPS</tab>
+     <tab>ICMP</tab>
+     <tab>TCP</tab>
+     </tablist>
+     <tabpanel>
+     
+     
       
      Проверка доступности по протоколам HTTP/HTTPS:
       
@@ -34,21 +55,28 @@
      - **Порт**: TCP-порт, по которому происходит подключение пользователей к вашему приложению.
      - **Ожидаемый код ответа**: код ответа, который должен вернуться от сервера в случае успешной проверки.
 
-     {/tab}
-
-     {tab(ICMP)}
+     
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
 
      Проверка доступности по протоколу ICMP.
    
-     {/tab}
-
-     {tab(TCP)}
+     
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
       
      Проверка доступности по протоколу TCP. Укажите **TCP порт**, по которому происходит подключение пользователей к вашему приложению.
 
-     {/tab}
-
-     {/tabs}
+     
+     
+     </tabpanel>
+     </tabs>
       
    - **Интервал между запросами**: время в секундах, которое должно пройти перед отправкой следующего запроса проверки.
    - **Время ожидания**: время в секундах, в течение которого сервис будет ожидать ответа от сервера.
@@ -56,19 +84,31 @@
 
 1. Нажмите кнопку **Сохранить**.
 
-## {heading(Редактирование группы балансировки)[id=dns-global-balancer-edit]}
+## Редактирование группы балансировки {params[number=1.3;position=prefix;anchor=dns-global-balancer-edit]}
 
-{include(../../../../../_includes/_global-balancer.md)}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. Перейдите в раздел **DNS** → **DNS-зоны**.
+1. Нажмите на имя нужной DNS-зоны.
+1. Перейдите на вкладку **Группы балансировки**.
+
 
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для группы балансировки и выберите **Редактировать**.
-1. Отредактируйте {linkto(#dns-global-balancer-add)[text=параметры группы или записей]}.
+1. Отредактируйте [параметры группы или записей](#dns-global-balancer-add).
 1. Нажмите кнопку **Сохранить**.
 
-## {heading(Удаление группы балансировки)[id=dns-global-balancer-delete]}
+## Удаление группы балансировки {params[number=1.4;position=prefix;anchor=dns-global-balancer-delete]}
 
 Это групповая операция: при необходимости можно удалить сразу несколько групп, выбрав их с помощью флажков.
 
-{include(../../../../../_includes/_global-balancer.md)}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. Перейдите в раздел **DNS** → **DNS-зоны**.
+1. Нажмите на имя нужной DNS-зоны.
+1. Перейдите на вкладку **Группы балансировки**.
+
 
 1. Удалите группу балансировки одним из способов: 
 

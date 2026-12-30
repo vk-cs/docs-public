@@ -1,5 +1,12 @@
-# {heading(Клиенттерді және олардың жобаларын басқару)[id=partner-platform-client-management]}
+# Клиенттерді және олардың жобаларын басқару {params[number=1;position=prefix;anchor=partner-platform-client-management]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} серіктестік платформасында клиенттерді және олардың жобаларын басқару операциялары.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud серіктестік платформасында клиенттерді және олардың жобаларын басқару операциялары.

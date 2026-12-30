@@ -1,19 +1,8 @@
 {
-  "title": "Трафикті шектеу",
-  "shortDescription": "IP Source Guard және қауіпсіздік топтарының көмегімен желілік трафикті қалай шектеуге болады",
-  "metaDescription": "VK Cloud ішіндегі Cloud Network сервисі. IP Source Guard пайдалану. Қауіпсіздік топтарының көмегімен желілік трафикті қалай шектеуге болады",
-  "sectionTitle": "Трафикті шектеу",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private_pg",
-      "private_cert",
-      "private_pdf",
-      "private_pg_pdf"
-    ]
-  },
-  "uuid": "316eb3bf-564c-45ef-8bbb-67c10139ad69"
+    "title": "Трафикті шектеу",
+    "shortDescription": "IP Source Guard және қауіпсіздік топтарының көмегімен желілік трафикті қалай шектеуге болады",
+    "metaDescription": "VK Cloud ішіндегі Cloud Network сервисі. IP Source Guard пайдалану. Қауіпсіздік топтарының көмегімен желілік трафикті қалай шектеуге болады",
+    "sectionTitle": "Трафикті шектеу",
+    "icon": "",
+    "weight": 4
 }

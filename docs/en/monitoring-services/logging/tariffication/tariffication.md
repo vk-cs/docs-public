@@ -1,5 +1,12 @@
-# {heading(Tariffication)[id=logging-tariffication]}
+# Tariffication {params[number=1;position=prefix;anchor=logging-tariffication]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The Cloud Logging service usage is not charged.

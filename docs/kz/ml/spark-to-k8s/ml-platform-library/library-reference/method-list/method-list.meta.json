@@ -1,14 +1,8 @@
 {
-  "title": "Қолжетімді әдістер тізімі",
-  "shortDescription": "",
-  "metaDescription": "Managed Spark үшін Cloud ML Platform кітапханасы әдістерінің толық тізімі.",
-  "sectionTitle": "Қолжетімді әдістер тізімі",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "7e010124-b7da-478a-81bb-699785ed5572"
+    "title": "Қолжетімді әдістер тізімі",
+    "shortDescription": "",
+    "metaDescription": "Managed Spark үшін Cloud ML Platform кітапханасы әдістерінің толық тізімі.",
+    "sectionTitle": "Қолжетімді әдістер тізімі",
+    "icon": "",
+    "weight": 1
 }

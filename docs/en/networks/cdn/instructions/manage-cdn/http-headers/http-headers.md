@@ -4,11 +4,24 @@ The **Add request titles** option allows you to set custom HTTP headers that the
 
 To add an HTTP header to a request:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **HTTP-headers** tab.
 1. Enable the **Add request titles** option.
@@ -20,11 +33,15 @@ To add an HTTP header to a request:
 1. (Optional) Click ![trash-icon](/en/assets/trash-icon.svg "inline") to delete a request header.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `staticRequestHeaders` parameter in the `options` block of a request body:
 
@@ -57,9 +74,8 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Adding response headers
 
@@ -67,11 +83,24 @@ The **Add response titles** option allows you to set custom HTTP headers that th
 
 To add an HTTP header to a response:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **HTTP-headers** tab.
 1. Enable the **Add response titles** option.
@@ -83,11 +112,15 @@ To add an HTTP header to a response:
 1. (Optional) Click ![trash-icon](/en/assets/trash-icon.svg "inline") to delete a response header.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `staticHeaders` parameter in the `options` block of a request body:
 
@@ -120,9 +153,8 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Enabling CORS headers support
 
@@ -130,11 +162,24 @@ The [Cross-Origin Resource Sharing (CORS)](/ru/storage/s3/concepts/access/s3-cor
 
 To configure the Access-Control-Allow-Origin HTTP header:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **HTTP-headers** tab.
 1. Enable the **HTTP header Access-Control-Allow-Origin** option.
@@ -151,11 +196,15 @@ To configure the Access-Control-Allow-Origin HTTP header:
         The requesting domain will be sent in the response header.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `cors` parameter in the `options` block of a request body:
 
@@ -186,9 +235,8 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Configuring Allowed HTTP Methods
 
@@ -196,22 +244,39 @@ The **Allowed HTTP Methods** option enables control over permitted HTTP request 
 
 To configure the allowed methods:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **HTTP-headers** tab.
 1. Enable the **Allowed HTTP Methods** tab.
 1. Select the methods that CDN resource has to process.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `allowedHttpMethods` parameter in the `options` block of a request body:
 
@@ -241,8 +306,7 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 If the origin server does not recognize the specified method, a response with the code 501 (Not Implemented) will be returned. If the origin server knows the method but it is not permitted on the CDN resource, a response with the code 405 (Method Not Allowed) will be returned.

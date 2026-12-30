@@ -1,14 +1,8 @@
 {
-  "title": "Vertical Pod Autoscaler пайдалану",
-  "shortDescription": "Updater компоненті бар Vertical Pod Autoscaler аддонын Recreate режимінде қалай пайдалану керек",
-  "metaDescription": "Kubernetes-та Updater компоненті бар VPA аддонын Recreate режимінде пайдалану жөніндегі нұсқаулық. Дайындық, Deployment жасау, VPA баптау, тестілеу және нәтижелерді талдау. Манифесттер, kubectl командалары, метрикалар мен мониторинг бойынша ұсынымдар мысалдары",
-  "sectionTitle": "Vertical Pod Autoscaler пайдалану",
-  "icon": "",
-  "weight": 14,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2b1cdb47-265d-4be8-b635-1f763f3c777d"
+    "title": "Vertical Pod Autoscaler пайдалану",
+    "shortDescription": "Updater компоненті бар Vertical Pod Autoscaler аддонын Recreate режимінде қалай пайдалану керек",
+    "metaDescription": "Kubernetes-та Updater компоненті бар VPA аддонын Recreate режимінде пайдалану жөніндегі нұсқаулық. Дайындық, Deployment жасау, VPA баптау, тестілеу және нәтижелерді талдау. Манифесттер, kubectl командалары, метрикалар мен мониторинг бойынша ұсынымдар мысалдары",
+    "sectionTitle": "Vertical Pod Autoscaler пайдалану",
+    "icon": "",
+    "weight": 14
 }

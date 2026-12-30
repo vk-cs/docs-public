@@ -1,3 +1,3 @@
-# {heading(Управление проектами)[id=vk-cloud-account-project-settings]}
+# Управление проектами {params[number=1;position=prefix;anchor=vk-cloud-account-project-settings]}
 
-Операции по управлению проектами {var(cloud)}.
+Операции по управлению проектами VK Cloud.

@@ -1,16 +1,33 @@
-{include(/en/_includes/_placeholder.md)}
+
+When the cluster runs out of resources, the [autoscaler](/en/kubernetes/mk8s/concepts/cluster-autoscaler) creates a new node and adds it to the cluster. This takes 4–7 minutes, during which time your application may be overloaded with traffic.
+
+To reduce scaling time, set up overprovisioning. This will reserve resources on nodes to be available for high-priority tasks.
+
+<details>
+<summary>Overprovisioning mechanism</summary>
+
+
+1. A [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) is created with a low priority.
+1. Standby pods are automatically started, using the resources on the nodes.
+1. When high-priority pods appear, they evict low-priority pods from the nodes.
+1. The autoscaler requests additional nodes to handle the evicted low-priority pods.
+</details>
+
 
 This article will show how to set up overprovisioning resources for cluster scaling to the cluster configuration. In this example, the setting will be described in a separate file and applied using `kubectl`.
 
-{note:info}
+<info>
+
+
 
 If you use Helm, Kustomize or other configuration managers, the sequence of actions and commands for applying the settings will be different.
 
-{/note}
+</info>
 
-## {heading(Before you start )[id=prepare]}
+## Before you start  {params[anchor=prepare]}
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 1. [Install and configure](/en/kubernetes/mk8s/connect/kubectl) `kubectl`, if you have not done it already.
 1. [Connect](/en/kubernetes/mk8s/connect/kubectl#check_connection) to the cluster using `kubectl`.
 1. Prepare the CPU and RAM data of the scaling node:
@@ -31,7 +48,7 @@ If you use Helm, Kustomize or other configuration managers, the sequence of acti
 
        The response will return a detailed description of the node. In the `Allocatable` parameter, find the values of `cpu` and `memory`. Save these values. This example uses `cpu: 940m` and `memory: 1454740Ki`.
 
-## {heading({counter(placeholder)}. Configure adding empty pod to cluster)[id=set]}
+## 1. Configure adding empty pod to cluster {params[anchor=set]}
 
 1. Create a `placeholder.yaml` file on your computer.
 1. Add the following content to it and save:
@@ -92,7 +109,7 @@ If you use Helm, Kustomize or other configuration managers, the sequence of acti
 
    If the command is successful, the response will confirm the creation of `PriorityClass` and `Deployment`.
 
-## {heading({counter(placeholder)}. Check settings are applied)[id=check]}
+## 2. Check settings are applied {params[anchor=check]}
 
 1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the cluster you need is located.
@@ -101,6 +118,10 @@ If you use Helm, Kustomize or other configuration managers, the sequence of acti
 1. Go to the **Cluster resources** tab.
 1. Expand the **Pods** list and make sure that the `overprovisioning` pod with the `Running` status is added to the list.
 
-## {heading(Delete unused resources)[id=delete]}
+## Delete unused resources {params[anchor=delete]}
 
-{include(/en/_includes/_delete-test-cluster.md)}
+
+A running cluster consumes computing resources and is charged accordingly. If you created it for testing purposes and no longer need it:
+
+- [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) it to use it later.
+- [Delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

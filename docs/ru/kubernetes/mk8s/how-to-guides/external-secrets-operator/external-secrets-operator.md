@@ -1,19 +1,22 @@
-# {heading(Использование External Secrets Operator)[id=mk8s-external-secrets-operator]}
+# Использование External Secrets Operator {params[number=1;position=prefix;anchor=mk8s-external-secrets-operator]}
 
-Используйте аддон {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-eso)[text=External Secrets Operator]}, чтобы настроить синхронизацию с секретами Kubernetes, которые хранятся в {linkto(../../../../security/secret-manager/concepts/about#sm-about)[text=менеджере секретов {var(cloud)}]}. 
+Используйте аддон [External Secrets Operator](../../concepts/addons-and-settings/addons#mk8s-addons-eso), чтобы настроить синхронизацию с секретами Kubernetes, которые хранятся в [менеджере секретов VK Cloud](../../../../security/secret-manager/concepts/about#sm-about). 
 
-## {heading(Подготовительные шаги)[id=mk8s-eso-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-eso-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=managed]}
-1. {linkto(../../connect/kubectl#mk8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-eso#mk8s-install-advanced-eso)[text=Установите аддон External Secrets Operator]}, если это еще не сделано.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=Включите доступ по API]}, если это еще не сделано.
 
-## {heading({counter(eso)}. Создайте секрет в менеджере секретов)[id=mk8s-eso-kms]}
 
-{linkto(../../../../security/secret-manager/instructions/manage-secret#sm-manage-create)[text=Создайте]} секрет в менеджере секретов {var(cloud)} и добавьте в него произвольные ключи. Далее для примера используется секрет с идентификатором `external-secret`.
 
-## {heading({counter(eso)}. Создайте секрет Kubernetes)[id=mk8s-eso-create]}
+1. [Создайте](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер актуальной версии, если это еще не сделано.
+1. [Убедитесь](../../connect/kubectl#mk8s-kubectl), что вы можете подключиться к кластеру с помощью `kubectl`.
+1. [Установите аддон External Secrets Operator](../../instructions/addons/advanced-installation/install-advanced-eso#mk8s-install-advanced-eso), если это еще не сделано.
+1. [Включите доступ по API](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate), если это еще не сделано.
+
+## 1. Создайте секрет в менеджере секретов {params[number=1.2;position=prefix;anchor=mk8s-eso-kms]}
+
+[Создайте](../../../../security/secret-manager/instructions/manage-secret#sm-manage-create) секрет в менеджере секретов VK Cloud и добавьте в него произвольные ключи. Далее для примера используется секрет с идентификатором `external-secret`.
+
+## 2. Создайте секрет Kubernetes {params[number=1.3;position=prefix;anchor=mk8s-eso-create]}
 
 1. Создайте пространство имен `external-secrets-operator`, если это еще не сделано:
 
@@ -21,7 +24,7 @@
    kubectl create namespace external-secrets-operator
    ```
    
-1. Создайте манифест `password.yaml`, который будет хранить пароль для доступа к менеджеру секретов {var(cloud)}:
+1. Создайте манифест `password.yaml`, который будет хранить пароль для доступа к менеджеру секретов VK Cloud:
 
    ```yaml
    apiVersion: v1
@@ -34,7 +37,7 @@
      password: <ПАРОЛЬ_ОТ_ЛК>
    ```
    
-   Здесь `<ПАРОЛЬ_ОТ_ЛК>` — пароль от вашего личного кабинета {var(cloud)} в кодировке base64. 
+   Здесь `<ПАРОЛЬ_ОТ_ЛК>` — пароль от вашего личного кабинета VK Cloud в кодировке base64. 
 
 1. Примените созданный манифест в кластере:
 
@@ -42,7 +45,7 @@
    kubectl apply -f password.yaml
    ```
 
-## {heading({counter(eso)}. Создайте SecretStore)[id=mk8s-eso-store]}
+## 3. Создайте SecretStore {params[number=1.4;position=prefix;anchor=mk8s-eso-store]}
 
 1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Нажмите на имя пользователя в шапке страницы и выберите **Настройки проекта**.
@@ -52,7 +55,7 @@
    - **User Domain Name**;
    - **Username**.
 
-1. Создайте манифест `secretstore.yaml` — объект типа `SecretStore`, который описывает, как подключиться к менеджеру секретов {var(cloud)}:
+1. Создайте манифест `secretstore.yaml` — объект типа `SecretStore`, который описывает, как подключиться к менеджеру секретов VK Cloud:
 
    ```yaml
    apiVersion: external-secrets.io/v1
@@ -76,7 +79,7 @@
    Здесь:
 
    - `<PROJECT_ID>`, `<USER_DOMAIN_NAME>` и `<USERNAME>` — значения, которые вы скопировали из настроек проекта. 
-   - `<BASE_URL>` — адрес в зависимости от {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региона]}:
+   - `<BASE_URL>` — адрес в зависимости от [региона](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
       - `https://msk.cloud.vk.ru` для региона Москва;
       - `https://kz.cloud.vk.kz` для региона Казахстан.
 
@@ -86,7 +89,7 @@
    kubectl apply -f secretstore.yaml
    ```
 
-## {heading({counter(eso)}. Создайте ExternalSecret)[id=mk8s-eso-external]}
+## 4. Создайте ExternalSecret {params[number=1.5;position=prefix;anchor=mk8s-eso-external]}
    
 1. Создайте манифест `externalsecret.yaml` — объект типа `ExternalSecret`, который описывает, из какого `SecretStore` загружать секрет и как его обновлять:
 
@@ -114,10 +117,10 @@
    Здесь:
 
    - `<ИМЯ_КЛЮЧА_В_СЕКРЕТЕ>` — имя ключа в создаваемом секрете Kubernetes. Пример: `password`.
-   - `<ID_СЕКРЕТА>` — идентификатор секрета, который вы [создали](#mk8s-eso-kms) ранее в менеджере секретов {var(cloud)}. Обязательно передавать в двойных кавычках: `""`.
-   - `<КЛЮЧ_СЕКРЕТА>` — ключ в секрете в менеджере секретов {var(cloud)}, значение которого необходимо синхронизировать с секретом Kubernetes.
+   - `<ID_СЕКРЕТА>` — идентификатор секрета, который вы [создали](#mk8s-eso-kms) ранее в менеджере секретов VK Cloud. Обязательно передавать в двойных кавычках: `""`.
+   - `<КЛЮЧ_СЕКРЕТА>` — ключ в секрете в менеджере секретов VK Cloud, значение которого необходимо синхронизировать с секретом Kubernetes.
    
-   Например, в менеджере секретов {var(cloud)} с идентификатором `external-secret` хранятся такие пары значений: `key1: value1`, `key2: value2`, `key3: value3`. Если вы хотите, чтобы в секрете Kubernetes обновлялось значение `value2`, в поле `property` укажите `key2`:
+   Например, в менеджере секретов VK Cloud с идентификатором `external-secret` хранятся такие пары значений: `key1: value1`, `key2: value2`, `key3: value3`. Если вы хотите, чтобы в секрете Kubernetes обновлялось значение `value2`, в поле `property` укажите `key2`:
 
    ```yaml
    key: external-secret
@@ -130,11 +133,11 @@
    kubectl apply -f externalsecret.yaml
    ```
 
-В Kubernetes будет создан новый объект типа `Secret` с именем `external-secret`. Аддон будет каждые пять минут проверять значение указанного поля в секрете в менеджере секретов {var(cloud)}. Если значение изменится, аддон автоматически обновит его в секрете Kubernetes. 
+В Kubernetes будет создан новый объект типа `Secret` с именем `external-secret`. Аддон будет каждые пять минут проверять значение указанного поля в секрете в менеджере секретов VK Cloud. Если значение изменится, аддон автоматически обновит его в секрете Kubernetes. 
 
-## {heading({counter(eso)}. Создайте ExternalSecret для синхронизации всех ключей секрета)[id=mk8s-eso-secrets-all]}
+## 5. Создайте ExternalSecret для синхронизации всех ключей секрета {params[number=1.6;position=prefix;anchor=mk8s-eso-secrets-all]}
 
-1. Создайте манифест `externalsecretall.yaml`. С его помощью вы сможете синхронизовать все пары значений из секрета, который вы создали в менеджере секретов {var(cloud)}.
+1. Создайте манифест `externalsecretall.yaml`. С его помощью вы сможете синхронизовать все пары значений из секрета, который вы создали в менеджере секретов VK Cloud.
 
    ```yaml
    apiVersion: external-secrets.io/v1
@@ -161,9 +164,9 @@
    kubectl apply -f externalsecretall.yaml
    ```
 
-В Kubernetes будет создан новый объект типа `Secret` с именем `external-secret-all`. Аддон будет каждые пять минут проверять значение всех ключей секрета в менеджере секретов {var(cloud)}. Если их значения изменятся, аддон автоматически обновит их в секрете Kubernetes.
+В Kubernetes будет создан новый объект типа `Secret` с именем `external-secret-all`. Аддон будет каждые пять минут проверять значение всех ключей секрета в менеджере секретов VK Cloud. Если их значения изменятся, аддон автоматически обновит их в секрете Kubernetes.
 
-## {heading({counter(eso)}. Проверьте работу аддона)[id=mk8s-eso-check]}
+## 6. Проверьте работу аддона {params[number=1.7;position=prefix;anchor=mk8s-eso-check]}
 
 1. Убедитесь, что External Secrets Operator синхронизировал секреты, выполнив команду:
 
@@ -188,7 +191,7 @@
    kubectl -n external-secrets-operator get secret external-secret-all -o yaml
    ``` 
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-eso-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=mk8s-eso-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы аддона External Secrets Operator, вам больше не нужны, удалите их:
 
@@ -198,4 +201,5 @@
    kubectl delete namespace external-secrets-operator
    ```
 
-{include(/ru/_includes/_delete-test-cluster-short.md)}
+
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

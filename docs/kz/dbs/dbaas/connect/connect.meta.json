@@ -1,19 +1,8 @@
 {
-  "title": "БД-ге қосылу",
-  "shortDescription": "SDK көмегімен БД-ге қалай қосылуға болады",
-  "metaDescription": "SDK көмегімен VK Cloud дерекқорларына қосылу.",
-  "sectionTitle": "БД-ге қосылу",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "ae92711b-5b71-4147-9505-641268b2f5b0"
+    "title": "БД-ге қосылу",
+    "shortDescription": "SDK көмегімен БД-ге қалай қосылуға болады",
+    "metaDescription": "SDK көмегімен VK Cloud дерекқорларына қосылу.",
+    "sectionTitle": "БД-ге қосылу",
+    "icon": "",
+    "weight": 3
 }

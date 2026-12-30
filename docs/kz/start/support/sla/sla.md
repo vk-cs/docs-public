@@ -1,12 +1,19 @@
-# {heading(Техникалық қолдау SLA)[id=support-sla]}
+# Техникалық қолдау SLA {params[number=1;position=prefix;anchor=support-sla]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Бұл құжат {var(cloud)} платформасының пайдаланушылары үшін техникалық қолдау қызметін көрсету параметрлерінің мақсатты мәндерін айқындайды.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Бұл құжат VK Cloud платформасының пайдаланушылары үшін техникалық қолдау қызметін көрсету параметрлерінің мақсатты мәндерін айқындайды.
 
 Терминдер [терминдер мен анықтамалар тізіміне](/kz/start/legal/offer/terms) сәйкес қолданылады.
 
-## {heading(Қызметтің сипаттамасы мен параметрлері)[id=support-sla-params]}
+## Қызметтің сипаттамасы мен параметрлері {params[number=1.1;position=prefix;anchor=support-sla-params]}
 
 Техникалық қолдау [Техникалық қызмет көрсету регламентіне](/kz/start/legal/offer/maintenance-regulations) сәйкес көрсетіледі.
 
@@ -14,42 +21,68 @@
 
 Қызмет көрсету параметрлері:
 
-[cols="2,1", options="header"]
-|===
-| Қызмет параметрі
-| Мақсатты мән
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 66.6666%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Қызмет параметрі</th>
+<th class="tableblock halign-left valign-top"> Мақсатты мән</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Қызмет көрсету режимі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 24x7x365</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Өтінішке реакция жасау уақыты</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 60 минуттан аспайды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Есепті кезең ішінде тапсырыс беруші атынан тіркелген өтініштердің жалпы саны</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Шектелмеген</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тапсырыс беруші атынан өтініштерді тіркеуге уәкілетті байланыс тұлғаларының саны</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Шектелмеген</p></td>
+</tr>
+</tbody>
+</table>
 
-| Қызмет көрсету режимі
-| 24x7x365
+### Өтініштерді шешудің статистикалық мерзімдері {params[number=1.1.1;position=prefix;anchor=support-sla-stats]}
 
-| Өтінішке реакция жасау уақыты
-| 60 минуттан аспайды
-
-| Есепті кезең ішінде тапсырыс беруші атынан тіркелген өтініштердің жалпы саны
-| Шектелмеген
-
-| Тапсырыс беруші атынан өтініштерді тіркеуге уәкілетті байланыс тұлғаларының саны
-| Шектелмеген
-|===
-
-### {heading(Өтініштерді шешудің статистикалық мерзімдері)[id=support-sla-stats]}
-
-[cols="1,3", options="header"]
-|===
-| Басымдық
-| Шешудің статистикалық мерзімі
-
-| Дағдарыстық
-| Өтініштердің 95%-ы бойынша жұмыстар 2 сағаттан аз уақытта аяқталады
-
-| Жоғары
-| Өтініштердің 95%-ы бойынша жұмыстар 12 сағаттан аз уақытта аяқталады
-
-| Орташа
-| Өтініштердің 95%-ы бойынша жұмыстар 24 сағаттан аз уақытта аяқталады
-
-| Төмен
-| Өтініштердің 95%-ы бойынша жұмыстар 48 сағаттан аз уақытта аяқталады
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Басымдық</th>
+<th class="tableblock halign-left valign-top"> Шешудің статистикалық мерзімі</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Дағдарыстық</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Өтініштердің 95%-ы бойынша жұмыстар 2 сағаттан аз уақытта аяқталады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Жоғары</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Өтініштердің 95%-ы бойынша жұмыстар 12 сағаттан аз уақытта аяқталады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Орташа</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Өтініштердің 95%-ы бойынша жұмыстар 24 сағаттан аз уақытта аяқталады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Төмен</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Өтініштердің 95%-ы бойынша жұмыстар 48 сағаттан аз уақытта аяқталады</p></td>
+</tr>
+</tbody>
+</table>
 
 Уақыт астрономиялық сағатпен көрсетілген.

@@ -1,40 +1,47 @@
-# {heading(Обновление Kube Prometheus Stack)[id=mk8s-update-monitoring-addon]}
+# Обновление Kube Prometheus Stack {params[number=1;position=prefix;anchor=mk8s-update-monitoring-addon]}
 
-В кластерах Kubernetes, которые вы создаете в сервисе Managed Containers, доступно {linkto(../../concepts/versions/components#mk8s-components)[text=несколько версий]} аддона {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-kube-prometheus-stack)[text=Kube Prometheus Stack]}. Обновление этого аддона средствами {var(cloud)} недоступно, но можно обновить аддон вручную.
+В кластерах Kubernetes, которые вы создаете в сервисе Managed Containers, доступно [несколько версий](../../concepts/versions/components#mk8s-components) аддона [Kube Prometheus Stack](../../concepts/addons-and-settings/addons#mk8s-addons-kube-prometheus-stack). Обновление этого аддона средствами VK Cloud недоступно, но можно обновить аддон вручную.
 
 Для обновления аддона Kube Prometheus Stack с версии `36.2.0` на версию `54.2.2` необходимо удалить текущую версию аддона и затем установить новую версию. Поэтому процесс обновления включает в себя подготовку окружения текущей версии аддона, чтобы сохранить его и затем переиспользовать с новой версией аддона.
 
-{note:warn}
+<warn>
+
+
 Далее предполагается, что аддон установлен в пространство имен (например, `kube-prometheus-stack`), которое содержит только те ресурсы Kubernetes, которые относятся к аддону.
 
 Если в пространстве имен есть и другие ресурсы Kubernetes, скорректируйте команды и скрипт так, чтобы они не затрагивали не относящиеся к аддону ресурсы.
-{/note}
 
-## {heading(Подготовительные шаги)[id=mk8s-update-monitoring-addon-prepare]}
+</warn>
+
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-update-monitoring-addon-prepare]}
 
 1. Если в сервисе Managed Containers у вас уже есть существующий кластер Kubernetes с аддоном Kube Prometheus Stack, который нужно обновить, пропустите этот шаг.
 
    В противном случае создайте тестовый кластер, в котором будет выполняться обновление аддона:
 
-   1. {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=Создайте]} кластер Kubernetes версии `1.26.5`.
+   1. [Создайте](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер Kubernetes версии `1.26.5`.
 
       При создании кластера выберите опцию **Назначить внешний IP**. Прочие параметры кластера выберите на свое усмотрение.
 
-   1. {linkto(../../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring)[text=Установите в кластер]} аддон Kube Prometheus Stack версии `36.2.0`.
+   1. [Установите в кластер](../../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring) аддон Kube Prometheus Stack версии `36.2.0`.
 
       Выполните **быструю установку** аддона (без редактирования кода настройки аддона).
 
-1. {linkto(../../connect/kubectl#mk8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
+1. [Убедитесь](../../connect/kubectl#mk8s-kubectl), что вы можете подключиться к кластеру с помощью `kubectl`.
 
-   Для подключения используйте файл конфигурации кластера (kubeconfig), загруженный из личного кабинета {var(cloud)}.
+   Для подключения используйте файл конфигурации кластера (kubeconfig), загруженный из личного кабинета VK Cloud.
 
-1. Проверьте, что аддон доступен и работает. Для этого {linkto(../../monitoring#mk8s-monitoring-connect-grafana)[text=получите доступ к веб-интерфейсу Grafana]}.
+1. Проверьте, что аддон доступен и работает. Для этого [получите доступ к веб-интерфейсу Grafana](../../monitoring#mk8s-monitoring-connect-grafana).
 
-   {note:warn}
+   <warn>
+
+   
    Запишите пароль для доступа к Grafana, даже если он хранится в виде секрета Kubernetes. В процессе обновления аддона пространство имен, где размещены аддон и секрет, будет удалено вместе со всем содержимым.
-   {/note}
+   
 
-1. {linkto(../../install-tools/helm#mk8s-helm)[text=Установите]} Helm версии 3.0.0 или выше, если утилита еще не установлена.
+   </warn>
+
+1. [Установите](../../install-tools/helm#mk8s-helm) Helm версии 3.0.0 или выше, если утилита еще не установлена.
 
    Выберите для установки версию Helm, которая [совместима](https://helm.sh/docs/topics/version_skew/) с кластером.
 
@@ -42,29 +49,38 @@
 
    Путь к вашим файлам kubeconfig может отличаться от примера ниже.
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export KUBECONFIG="/home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml"
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    $Env:KUBECONFIG="C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml"
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## 1. Получите информацию, необходимую для обновления аддона {params[number=1.2;position=prefix;anchor=mk8s-update-monitoring-addon-get-info]}
 
-## {heading(1. Получите информацию, необходимую для обновления аддона)[id=mk8s-update-monitoring-addon-get-info]}
-
-1. {linkto(../../instructions/addons/manage-addons#mk8s-manage-addons)[text=Перейдите в режим редактирования кода настройки аддона]}.
+1. [Перейдите в режим редактирования кода настройки аддона](../../instructions/addons/manage-addons#mk8s-manage-addons).
 
    Не изменяйте код настройки аддона.
 
@@ -84,9 +100,14 @@
 
    Значения ваших переменных могут отличаться от примера ниже.
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export CHART_NAME="<НАЗВАНИЕ_ПРИЛОЖЕНИЯ>"
@@ -94,20 +115,24 @@
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    $CHART_NAME="<НАЗВАНИЕ_ПРИЛОЖЕНИЯ>"
    $NAMESPACE="prometheus-monitoring"
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-1. Получите информацию о используемых аддоном {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)[text=Persistent Volume Claims (PVCs) и постоянных томах (persistent volumes, PVs)]}. Они используются для хранения собираемых метрик, а также других данных, необходимых для работы аддона.
+1. Получите информацию о используемых аддоном [Persistent Volume Claims (PVCs) и постоянных томах (persistent volumes, PVs)](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs). Они используются для хранения собираемых метрик, а также других данных, необходимых для работы аддона.
 
    ```console
    kubectl -n $NAMESPACE get pvc
@@ -115,7 +140,9 @@
 
    В выводе команды будет содержаться список PVCs (`NAME`) и соответствующих им PVs (`VOLUMES`) с указанием размера томов (`CAPACITY`). Запишите эту информацию, она понадобится позднее. Название PVC для Grafana начинается с названия приложения (в примере ниже — `kube-prometheus-stack`).
 
-   {cut(Пример частичного вывода команды)}
+   <details>
+   <summary>Пример частичного вывода команды</summary>
+
 
    ```text
    NAME                                                                             STATUS   VOLUME                                     CAPACITY   ...
@@ -124,11 +151,12 @@
    prometheus-prometheus-prometheus-db-prometheus-prometheus-prometheus-0           Bound    pvc-ZZZZZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZZZZZZZZZ   10Gi       ... 
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(2. Подготовьте окружение аддона к обновлению)[id=mk8s-update-monitoring-addon-prepare-env]}
+## 2. Подготовьте окружение аддона к обновлению {params[number=1.3;position=prefix;anchor=mk8s-update-monitoring-addon-prepare-env]}
 
-Тома для аддона по умолчанию создаются с применением {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)[text=политики освобождения]} `Retain`, если в код настройки аддона не было внесено изменений, связанных с классом хранения. Поэтому, если просто удалить аддон, то постоянные тома с данными будут удалены. Это приведет к потере накопленных за время работы аддона метрик, а также других данных, необходимых для работы аддона.
+Тома для аддона по умолчанию создаются с применением [политики освобождения](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs) `Retain`, если в код настройки аддона не было внесено изменений, связанных с классом хранения. Поэтому, если просто удалить аддон, то постоянные тома с данными будут удалены. Это приведет к потере накопленных за время работы аддона метрик, а также других данных, необходимых для работы аддона.
 
 Кроме того, следующие ресурсы Kubernetes, которые также используются аддоном, могут препятствовать установке новой версии аддона:
 
@@ -137,13 +165,20 @@
 
 Перед обновлением аддона защитите от удаления постоянные тома, которые он использует, а также удалите упомянутые ресурсы Kubernetes одним из приведенных ниже способов.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Готовый bash-скрипт для Linux</tab>
+<tab>Отдельные команды для Linux/macOS/Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Готовый bash-скрипт для Linux)}
+
 
 1. Создайте файл с кодом скрипта:
 
-   {cut(prepare-for-addon-update.sh)}
+   <details>
+   <summary>prepare-for-addon-update.sh</summary>
+
 
    ```console
    #!/bin/sh
@@ -278,7 +313,8 @@
    echo "Completed!"
    ```
 
-   {/cut}
+   
+   </details>
 
    Скрипт выполняет следующие действия:
 
@@ -307,10 +343,12 @@
    - `-k`: путь к файлу kubeconfig. Значение по умолчанию извлекается из переменной среды окружения `$KUBECONFIG`, если она задана.
    - `-c`: название контекста kubeconfig, который нужно использовать при работе с кластером. Значение по умолчанию: пустая строка.
    - `-n`: название пространства имен, в котором установлен аддон. Значение по умолчанию: `prometheus-monitoring`.
-   - `-r`: название приложения (Helm-релиза), с которым установлен аддон. Значение по умолчанию: `kube-prometheus-stack` — это название Helm-чарта. При установке через личный кабинет название приложения по умолчанию имеет вид `addon-<ХЕШ>`, поэтому {linkto(#mk8s-update-monitoring-addon-get-info)[text=проверьте фактическое название]} и укажите его явно.
+   - `-r`: название приложения (Helm-релиза), с которым установлен аддон. Значение по умолчанию: `kube-prometheus-stack` — это название Helm-чарта. При установке через личный кабинет название приложения по умолчанию имеет вид `addon-<ХЕШ>`, поэтому [проверьте фактическое название](#mk8s-update-monitoring-addon-get-info) и укажите его явно.
    - `-d`: значение аргумента [--dry-run](https://kubernetes.io/docs/reference/generated/kubectl/kubectl-commands) для `kubectl`. Значение по умолчанию: `none`. Используйте `server` или `client` для тестового запуска скрипта: в кластер не будет внесено никаких изменений.
 
-   {cut(Пример вывода справки)}
+   <details>
+   <summary>Пример вывода справки</summary>
+
 
    ```text
    Usage:
@@ -322,15 +360,20 @@
    -d dry run              "none". [none, server,client]
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Выполните скрипт.
 
-   {note:warn}
+   <warn>
+
+   
    При выполнении скрипта с явно (параметр `-n`) или неявно заданным пространством имен `prometheus-monitoring` это пространство имен будет удалено.
 
    При выполнении скрипта для другого пространства имен оно удалено не будет.
-   {/note}
+   
+
+   </warn>
 
    Выполните команду, указав нужные значения после флагов. Если вас устраивает значение параметра по умолчанию, то параметр можно опустить.
 
@@ -356,7 +399,9 @@
    Completed!
    ```
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    ```text
    Settings retain policy for the prometheus PVs...
@@ -388,11 +433,13 @@
    Completed!
    ```
 
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Отдельные команды для Linux/macOS/Windows)}
+
 
 1. Получите список PVs, которые используются аддоном через PVCs в пространстве имен аддона:
 
@@ -400,7 +447,7 @@
    kubectl get pv -o jsonpath='{range .items[?(@.spec.claimRef.namespace=="'"${NAMESPACE}"'")]}{.metadata.name}{"\n"}{end}'
    ```
 
-   Список PVs должен совпадать со списком PVs, {linkto(#mk8s-update-monitoring-addon-get-info)[text=полученным ранее]}.
+   Список PVs должен совпадать со списком PVs, [полученным ранее](#mk8s-update-monitoring-addon-get-info).
 
 1. Пропатчите эти PVs так, чтобы они использовали политику освобождения `Retain`. Это необходимо для того, чтобы эти тома не были удалены при удалении текущей версии аддона.
 
@@ -416,7 +463,9 @@
    kubectl get pv
    ```
 
-   {cut(Пример частичного вывода команды)}
+   <details>
+   <summary>Пример частичного вывода команды</summary>
+
 
    ```text
    NAME                                       CAPACITY   ...   RECLAIM POLICY   STATUS  CLAIM    ...
@@ -425,7 +474,8 @@
    pvc-ZZZZZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZZZZZZZZZ   10Gi       ...   Retain           Bound   prometheus-monitoring/prometheus-prometheus-prometheus-db-prometheus-prometheus-prometheus-0 ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Удалите Helm-чарт (chart) текущей версии аддона. Это необходимо для того, чтобы успешно удалить наборы PVCs и CRDs, которые используются аддоном.
 
@@ -439,7 +489,7 @@
    kubectl -n $NAMESPACE get pvc
    ```
 
-   Итоговый список может отличаться от {linkto(#mk8s-update-monitoring-addon-get-info)[text=полученного ранее]}: часть PVCs была удалена при удалении Helm-чарта.
+   Итоговый список может отличаться от [полученного ранее](#mk8s-update-monitoring-addon-get-info): часть PVCs была удалена при удалении Helm-чарта.
 
 1. Удалите PVCs, которые использовались аддоном. Это нужно, чтобы можно было отвязать PVs от PVCs и потом переиспользовать эти PVs с новой версией аддона.
 
@@ -463,7 +513,9 @@
    kubectl get pv
    ```
 
-   {cut(Пример частичного вывода команды)}
+   <details>
+   <summary>Пример частичного вывода команды</summary>
+
 
    ```text
    NAME                                       CAPACITY   ...   RECLAIM POLICY   STATUS      ...
@@ -472,7 +524,8 @@
    pvc-ZZZZZZZZ-ZZZZ-ZZZZ-ZZZZ-ZZZZZZZZZZZZ   10Gi       ...   Retain           Available   ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Получите список CRDs, с которыми работал аддон:
 
@@ -494,24 +547,29 @@
    kubectl delete ns $NAMESPACE
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## 3. Обновите аддон на новую версию {params[number=1.4;position=prefix;anchor=mk8s-update-monitoring-addon-update]}
 
-## {heading(3. Обновите аддон на новую версию)[id=mk8s-update-monitoring-addon-update]}
-
-1. {linkto(../../instructions/addons/manage-addons#mk8s-manage-addons-delete)[text=Удалите текущую версию аддона]}, пользуясь интерфейсами {var(cloud)}.
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring)[text=Установите в кластер]} аддон Kube Prometheus Stack версии `54.2.2`.
+1. [Удалите текущую версию аддона](../../instructions/addons/manage-addons#mk8s-manage-addons-delete), пользуясь интерфейсами VK Cloud.
+1. [Установите в кластер](../../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring) аддон Kube Prometheus Stack версии `54.2.2`.
 
    Выполните **стандартную установку** следующим образом:
 
    1. Задайте те же названия приложения и пространства имен, которые использовались при установке аддона предыдущей версии.
 
-   1. Изучите код настройки аддона предыдущей версии, {linkto(#mk8s-update-monitoring-addon-get-info)[text=полученный ранее]}. Найдите фрагменты кода, которые отвечают за настройку хранилища для следующих компонентов аддона:
+   1. Изучите код настройки аддона предыдущей версии, [полученный ранее](#mk8s-update-monitoring-addon-get-info). Найдите фрагменты кода, которые отвечают за настройку хранилища для следующих компонентов аддона:
 
-      {tabs}
-
-      {tab(Grafana)}
+      <tabs>
+      <tablist>
+      <tab>Grafana</tab>
+      <tab>Alert Manager</tab>
+      <tab>Prometheus</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```yaml
       grafana:
@@ -528,9 +586,12 @@
         ...
       ```
 
-      {/tab}
-
-      {tab(Alert Manager)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```yaml
       alertmanager:
@@ -552,9 +613,12 @@
                     storage: 1Gi
       ```
 
-      {/tab}
-
-      {tab(Prometheus)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```yaml
       prometheus:
@@ -576,9 +640,10 @@
                     storage: 10Gi
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Изучите код настройки новой версии аддона, которую планируется установить.
 
@@ -588,28 +653,36 @@
 
       Если вы указали пароль для доступа к Grafana в поле `grafana.adminPassword` при установке аддона предыдущей версии, указывать его повторно не нужно. Новая версия аддона будет использовать прежние PVs в качестве хранилища, поэтому пароль останется прежним. Установка новой версии аддона не поменяет пароль для доступа к Grafana, даже если оставить это поле пустым: будет сгенерирован секрет с паролем для Grafana, но он не будет использован.
 
-      {note:warn}
+      <warn>
+
+      
       Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-      {/note}
+      
+
+      </warn>
 
    1. Установите аддон.
 
       Процесс установки может занять длительное время. Дождитесь его завершения.
 
-1. Получите информацию о используемых аддоном {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)[text=Persistent Volume Claims (PVCs) и постоянных томах (persistent volumes, PVs)]}:
+1. Получите информацию о используемых аддоном [Persistent Volume Claims (PVCs) и постоянных томах (persistent volumes, PVs)](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs):
 
    ```console
    kubectl -n $NAMESPACE get pvc
    ```
 
-   Вывод команды должен быть аналогичен выводу команды, которая {linkto(#mk8s-update-monitoring-addon-get-info)[text=выполнялась ранее]} для аддона предыдущей версии. Так, PVC `alertmanager...` должен быть связан с тем же PV, который использовался Alert Manager ранее. Для Prometheus и Grafana — аналогично.
+   Вывод команды должен быть аналогичен выводу команды, которая [выполнялась ранее](#mk8s-update-monitoring-addon-get-info) для аддона предыдущей версии. Так, PVC `alertmanager...` должен быть связан с тем же PV, который использовался Alert Manager ранее. Для Prometheus и Grafana — аналогично.
 
-## {heading(4. Проверьте работоспособность аддона после обновления)[id=mk8s-update-monitoring-addon-check]}
+## 4. Проверьте работоспособность аддона после обновления {params[number=1.5;position=prefix;anchor=mk8s-update-monitoring-addon-check]}
 
-{linkto(../../monitoring#mk8s-monitoring-connect-grafana)[text=Получите доступ к веб-интерфейсу Grafana]}. Для подключения используйте тот же пароль, который использовался с аддоном предыдущей версии. Если вы забыли пароль от Grafana, {linkto(../../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-reset-password)[text=сбросьте его]}.
+[Получите доступ к веб-интерфейсу Grafana](../../monitoring#mk8s-monitoring-connect-grafana). Для подключения используйте тот же пароль, который использовался с аддоном предыдущей версии. Если вы забыли пароль от Grafana, [сбросьте его](../../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-reset-password).
 
 Успешное подключение к Grafana свидетельствует об успешном обновлении аддона.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-update-monitoring-addon-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=mk8s-update-monitoring-addon-delete]}
 
-{include(/ru/_includes/_delete-test-cluster.md)}
+
+Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если вы создали кластер в тестовых целях и он вам больше не нужен:
+
+- [остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) его, чтобы воспользоваться им позже;
+- [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

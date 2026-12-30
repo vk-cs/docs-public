@@ -1,5 +1,12 @@
-# {heading(Kubernetes анықтамалығы)[id=mk8s-reference]}
+# Kubernetes анықтамалығы {params[number=1;position=prefix;anchor=mk8s-reference]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes-тің негізгі ұғымдары мен объектілерін сипаттайтын анықтамалық. Толығырақ ақпаратты [Kubernetes ресми құжаттамасынан](https://kubernetes.io/docs/home/) табуға болады.

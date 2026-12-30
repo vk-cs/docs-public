@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Осы зерттеуге (тестілеуге) қатысу туралы келісім (бұдан әрі — Келісім) Интернет желісінде [https://cloud.vk.com/docs/kz/start/legal/digital-cloud/research-agreement](/kz/start/legal/digital-cloud/research-agreement) мекенжайы бойынша (бұдан әрі — сілтеме) орналастырылады, [https://cloud.vk.com/uxlab/research_form/](https://cloud.vk.com/uxlab/research_form/) сілтемесі бойынша форма бетінде қолжетімді және тек «Цифровое Облако» ЖШҚ атынан көрсетілген сілтеме алдын ала берілген тұлғалармен ғана жасалады.
 

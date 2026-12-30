@@ -2,13 +2,13 @@ You can connect to the Docker registry if the appropriate [add-on](/en/kubernete
 
 When [installing](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-registry) an add-on, a standard load balancer with a floating IP address is created for it. Therefore, you can connect to the Docker registry from any host that has Internet access.
 
-## {heading(Before you begin)[id=mk8s-docker-registry-before-work]}
+## Before you begin {params[anchor=mk8s-docker-registry-before-work]}
 
 1. [Make sure](/en/kubernetes/mk8s/instructions/addons/manage-addons#viewing_addons) that the Docker registry add-on (`docker-registry`) is installed in the cluster.
 1. [Make sure](/en/kubernetes/mk8s/connect/kubectl#check_connection) that you can connect to the cluster using `kubectl`.
 1. [Get the data](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry-connect) to access the Docker registry.
 
-## {heading(Connecting to the Docker Registry)[id=mk8s-docker-registry-connect]}
+## Connecting to the Docker Registry {params[anchor=mk8s-docker-registry-connect]}
 
 On the host from which you plan to connect to the registry:
 
@@ -38,9 +38,15 @@ On the host from which you plan to connect to the registry:
 
    1. Restart the Docker Engine.
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux</tab>
+      <tab>Windows</tab>
+      <tab>macOS</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux)}
+      
 
       - For the server version of the Docker Engine, run one of the commands to restart:
 
@@ -54,21 +60,28 @@ On the host from which you plan to connect to the registry:
 
       - For Docker Desktop, use [GUI](https://docs.docker.com/desktop/settings/linux/#docker-engine).
 
-      {/tab}
-
-      {tab(Windows)}
-
-      Use [GUI](https://docs.docker.com/desktop/settings/mac/#docker-engine) Docker Desktop.
-
-      {/tab}
-
-      {tab(macOS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Use [GUI](https://docs.docker.com/desktop/settings/mac/#docker-engine) Docker Desktop.
 
-      {/tab}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
-      {/tabs}
+      Use [GUI](https://docs.docker.com/desktop/settings/mac/#docker-engine) Docker Desktop.
+
+      
+      
+      </tabpanel>
+      </tabs>
 
 1. Sign in into the registry:
 
@@ -82,7 +95,7 @@ Now you can do any operations with the registry, for example, to push Docker ima
 
 Read more about registry operations in [official Docker documentation](https://docs.docker.com/desktop/).
 
-## {heading(Using Docker registry in Kubernetes cluster)[id=mk8s-docker-registry-using]}
+## Using Docker registry in Kubernetes cluster {params[anchor=mk8s-docker-registry-using]}
 
 In order to deploy workloads in a cluster using images from the Docker registry:
 
@@ -90,15 +103,24 @@ In order to deploy workloads in a cluster using images from the Docker registry:
 
    If the `--namespace` parameter is not provided, then the secret will be created in the default namespace (`default`).
 
-   {note:warn}
+   <warn>
+
+   
 
    The secret must reside in the same namespace the workload is planned to be deployed in.
 
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Linux (bash) / macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash) / macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl create secret docker-registry k8s-registry-creds \ 
@@ -108,9 +130,12 @@ In order to deploy workloads in a cluster using images from the Docker registry:
      --namespace=<NAMESPACE>
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl create secret docker-registry k8s-registry-creds ` 
@@ -120,9 +145,10 @@ In order to deploy workloads in a cluster using images from the Docker registry:
      --namespace=<NAMESPACE>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Specify in the workload manifest:
 
@@ -134,9 +160,19 @@ In order to deploy workloads in a cluster using images from the Docker registry:
 
    Examples of manifests:
 
-   {tabs}
-
-   {tab(Pod)}
+   <tabs>
+   <tablist>
+   <tab>Pod</tab>
+   <tab>Deployment</tab>
+   <tab>ReplicaSet</tab>
+   <tab>StatefulSet</tab>
+   <tab>DaemonSet</tab>
+   <tab>Job</tab>
+   <tab>CronJob</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: v1
@@ -151,9 +187,12 @@ In order to deploy workloads in a cluster using images from the Docker registry:
        image: <DOCKER_REGISTRY_IP_ADDRESS>:5000/<IMAGE_DIRECTORY>/<IMAGE_NAME>:<TAG>
    ```
 
-   {/tab}
-
-   {tab(Deployment)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -171,9 +210,12 @@ In order to deploy workloads in a cluster using images from the Docker registry:
 
    ```
 
-   {/tab}
-
-   {tab(ReplicaSet)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -190,9 +232,12 @@ In order to deploy workloads in a cluster using images from the Docker registry:
            image: <DOCKER_REGISTRY_IP_ADDRESS>:5000/<IMAGE_DIRECTORY>/<IMAGE_NAME>:<TAG>
    ```
 
-   {/tab}
-
-   {tab(StatefulSet)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -209,9 +254,12 @@ In order to deploy workloads in a cluster using images from the Docker registry:
            image: <DOCKER_REGISTRY_IP_ADDRESS>:5000/<IMAGE_DIRECTORY>/<IMAGE_NAME>:<TAG>
    ```
 
-   {/tab}
-
-   {tab(DaemonSet)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -228,9 +276,12 @@ In order to deploy workloads in a cluster using images from the Docker registry:
            image: <DOCKER_REGISTRY_IP_ADDRESS>:5000/<IMAGE_DIRECTORY>/<IMAGE_NAME>:<TAG>
    ```
 
-   {/tab}
-
-   {tab(Job)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: batch/v1
@@ -247,9 +298,12 @@ In order to deploy workloads in a cluster using images from the Docker registry:
            image: <DOCKER_REGISTRY_IP_ADDRESS>:5000/<IMAGE_DIRECTORY>/<IMAGE_NAME>:<TAG>
    ```
 
-   {/tab}
-
-   {tab(CronJob)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: batch/v1
@@ -268,6 +322,7 @@ In order to deploy workloads in a cluster using images from the Docker registry:
                image: <DOCKER_REGISTRY_IP_ADDRESS>:5000/<IMAGE_DIRECTORY>/<IMAGE_NAME>:<TAG>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

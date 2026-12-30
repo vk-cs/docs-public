@@ -1,44 +1,60 @@
-# {heading(ДБ инстансын жасау)[id=terraform-create-db-instance]}
+# ДБ инстансын жасау {params[number=1;position=prefix;anchor=terraform-create-db-instance]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мақалада Terraform көмегімен әртүрлі баптаулары бар ДБ инстанстарын жасау мысалдары келтірілген.
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Дайындық қадамдары)[id=terraform-create-db-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=terraform-create-db-prepare]}
 
-1. {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірде]} CDN-ресурсын жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әртүрлі өңірлер үшін әртүрлі квоталар бапталуы мүмкін.
+1. [Квоталарды](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) тексеріңіз. Таңдалған [өңірде](../../../../account/concepts/regions#tools-account-concepts-regions) CDN-ресурсын жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әртүрлі өңірлер үшін әртүрлі квоталар бапталуы мүмкін.
 
-   Қажет болса, квоталарды {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болса, квоталарды [арттырыңыз](../../../../account/instructions/project-settings/quotas#project-increase-quota).
 
-1. Әлі жасалмаса, {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және провайдерді баптаңыз]}.
+1. Әлі жасалмаса, [Terraform орнатыңыз және провайдерді баптаңыз](../../../quick-start#terraform-quick-start).
 
    Провайдер баптауларын Terraform конфигурация файлына `provider.tf` қойыңыз.
 
-## {heading({counter(tf-db)}. ДБ инстансының сипаттамасы бар файлды жасаңыз)[id=terraform-create-db-file]}
+## 1. ДБ инстансының сипаттамасы бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-create-db-file]}
 
 Төмендегі барлық мысалдарда ДБ инстанстары келесі қасиеттерімен жасалады:
 
-- {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=Өңір]}: әдепкі (жобаның өңірімен сәйкес).
+- [Өңір](../../../../account/concepts/regions#tools-account-concepts-regions): әдепкі (жобаның өңірімен сәйкес).
 - [Қолжетімділік аймағы](../../../../../start/concepts/architecture#architecture-az): әдепкі (Москва өңірі үшін — `ME1`).
 - СУБД түрі және нұсқасы: MySQL 8.0.
-- ДБ инстансының {linkto(../../../../../dbs/dbaas/concepts/work-configs#dbaas-work-configs)[text=конфигурациясы]}: **Single**.
+- ДБ инстансының [конфигурациясы](../../../../../dbs/dbaas/concepts/work-configs#dbaas-work-configs): **Single**.
 - Сыртқы IP-мекенжайы: тағайындалған.
 
-{note:warn}
-MySQL немесе PostgreSQL ДБ инстанстарын **Кластер** {linkto(../../../../../dbs/dbaas/concepts/work-configs#dbaas-work-configs)[text=конфигурациясында]} жасағанда {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=қызметтік жүктемені теңгеруші]} жасалады.
+<warn>
 
-Теңгерушіні пайдалану {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеленеді]}.
-{/note}
+
+MySQL немесе PostgreSQL ДБ инстанстарын **Кластер** [конфигурациясында](../../../../../dbs/dbaas/concepts/work-configs#dbaas-work-configs) жасағанда [қызметтік жүктемені теңгеруші](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) жасалады.
+
+Теңгерушіні пайдалану [тарифтеленеді](../../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
 
 Кластерді жасау мысалдарының бірін таңдап, қажетті мазмұны бар Terraform `main.tf` конфигурация файлын жасаңыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Қосымша баптауларсыз</tab>
+<tab>Кеңейтумен</tab>
+<tab>ДБ және пайдаланушымен</tab>
+</tablist>
+<tabpanel>
 
-{tab(Қосымша баптауларсыз)}
 
-Инстанс ВМ-інің {linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=конфигурация үлгісі]} `db-instance-flavor` айнымалысы арқылы беріледі.
+
+Инстанс ВМ-інің [конфигурация үлгісі](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) `db-instance-flavor` айнымалысы арқылы беріледі.
 
 ```hcl
 variable "db-instance-flavor" {
@@ -97,9 +113,10 @@ resource "vkcs_db_instance" "db-instance" {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Кеңейтумен)}
+
 
 Кеңейтулерді қосуды `vkcs_db_instance` ресурсының `capabilities` баптауы атқарады.
 
@@ -165,9 +182,10 @@ resource "vkcs_db_instance" "db-instance" {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ДБ және пайдаланушымен)}
+
 
 Деректер базалары мен пайдаланушыларды қосуды сәйкесінше `vkcs_db_database` және `vkcs_db_user` ресурстары атқарады.
 
@@ -180,7 +198,9 @@ variable "db_user_password" {
 }
 ```
 
-{cut(sensitive = true параметрі бар айнымалыға мәнді қалай орнатуға болады?)}
+<details>
+<summary>sensitive = true параметрі бар айнымалыға мәнді қалай орнатуға болады?</summary>
+
 
 Құпиясөзді орнатудың бір тәсілін пайдаланыңыз:
 
@@ -194,40 +214,55 @@ variable "db_user_password" {
 
 - Terraform-мен жұмыс істеуді жоспарлайтын қоршам сессиясында мәнді `TF_VAR` префиксі бар орта айнымалысы арқылы орнатыңыз:
 
-  {tabs}
-
-  {tab(Linux, macOS)}
+  <tabs>
+  <tablist>
+  <tab>Linux, macOS</tab>
+  <tab>Windows (cmd)</tab>
+  <tab>Windows (PowerShell)</tab>
+  </tablist>
+  <tabpanel>
+  
+  
 
   ```console
   export TF_VAR_db_user_password=YOUR_DB_PASSWORD
   ```
-  {/tab}
-
-  {tab(Windows (cmd))}
+  
+  
+  </tabpanel>
+  <tabpanel>
+  
+  
 
   ```console
   set TF_VAR_db_user_password=YOUR_DB_PASSWORD
   ```
 
-  {/tab}
-
-  {tab(Windows (PowerShell))}
+  
+  
+  </tabpanel>
+  <tabpanel>
+  
+  
 
   ```console
   $Env:TF_VAR_db_user_password = "YOUR_DB_PASSWORD"
   ```
 
-  {/tab}
-
-  {/tabs}
+  
+  
+  </tabpanel>
+  </tabs>
 
   Конфигурацияны қолданғанда құпиясөздің мәні ортадан автоматты түрде жүктеледі.
 
-{note:info}
-Құпиясөздің мәні орнатылмаса, конфигурацияны қолданғанда Terraform оны консольге енгізуді талап етеді.
-{/note}
+<info>
 
-{/cut}
+
+Құпиясөздің мәні орнатылмаса, конфигурацияны қолданғанда Terraform оны консольге енгізуді талап етеді.
+
+</info>
+</details>
 
 ДБ мен пайдаланушы қосылған конфигурация файлы:
 
@@ -306,11 +341,10 @@ resource "vkcs_db_user" "db-user" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(tf-db)}. Ресурстарды Terraform көмегімен жасаңыз)[id=terraform-create-db-resource]}
+## 2. Ресурстарды Terraform көмегімен жасаңыз {params[number=1.3;position=prefix;anchor=terraform-create-db-resource]}
 
 1. Terraform конфигурация файлдарын `terraform.rc`, `vkcs_provider.tf`, `main.tf` және `secret.tfvars` (жасалған болса) бір каталогқа қойыңыз.
 1. Осы каталогқа өтіңіз.
@@ -332,17 +366,17 @@ resource "vkcs_db_user" "db-user" {
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading({counter(tf-db)}. Конфигурацияның қолданылуын тексеріңіз)[id=terraform-create-db-check]}
+## 3. Конфигурацияның қолданылуын тексеріңіз {params[number=1.4;position=prefix;anchor=terraform-create-db-check]}
 
-{var(cloud)} жеке кабинетінің **Деректер базалары** → **Деректер базаларының инстанстары** бөліміне [өтіңіз](https://kz.cloud.vk.kz/app/). Конфигурацияда сипатталған барлық объектілер сәтті жасалғанына көз жеткізіңіз:
+VK Cloud жеке кабинетінің **Деректер базалары** → **Деректер базаларының инстанстары** бөліміне [өтіңіз](https://kz.cloud.vk.kz/app/). Конфигурацияда сипатталған барлық объектілер сәтті жасалғанына көз жеткізіңіз:
 
-- {linkto(../../../../../dbs/dbaas/instructions/manage-instance/mysql#dbaas-mysql-get-info)[text=ДБ инстансы]}.
+- [ДБ инстансы](../../../../../dbs/dbaas/instructions/manage-instance/mysql#dbaas-mysql-get-info).
 - Инстанс үшін сыртқы IP-мекенжай — инстанс бетінде көрсетіледі.
 - linkto(../../../../../dbs/dbaas/instructions/managing-extensions#dbaas-managing-extensions)[text=Prometheus Node exporter]}{ кеңейтімі (орнатылған болса) — инстанс бетінің **Кеңейтулер** қойыншасында көрсетіледі.
 - Инстанстағы ДБ (жасалған болса) — инстанс бетінің **Деректер базалары тізімі** қойыншасында көрсетіледі.
-- {linkto(../../../../../dbs/dbaas/instructions/users#dbaas-users-list)[text=ДБ пайдаланушысы]} (жасалған болса) — инстанс бетінің **Пайдаланушылар** қойыншасында көрсетіледі.
+- [ДБ пайдаланушысы](../../../../../dbs/dbaas/instructions/users#dbaas-users-list) (жасалған болса) — инстанс бетінің **Пайдаланушылар** қойыншасында көрсетіледі.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=terraform-create-db-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=terraform-create-db-delete]}
 
 Осы сценарийде жасалған кейбір объектілер ресурстарды тұтынады. Олар сізге енді қажет болмаса, жойыңыз:
 

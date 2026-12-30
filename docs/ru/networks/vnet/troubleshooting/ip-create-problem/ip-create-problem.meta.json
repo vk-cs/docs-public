@@ -1,14 +1,8 @@
 {
-  "title": "Ограничена выдача Floating IP-адресов в конкретной подсети",
-  "shortDescription": "Что делать, если не добавляется Floating IP-адрес из конкретной подсети",
-  "metaDescription": "Что делать, если не добавляется Floating IP-адрес из конкретной подсети",
-  "sectionTitle": "Ограничена выдача Floating IP-адресов в конкретной подсети",
-  "icon": "",
-  "weight": 9,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "c7e80af4-3bb4-4c4b-8e6b-859e1eca079d"
+    "title": "Ограничена выдача Floating IP-адресов в конкретной подсети",
+    "shortDescription": "Что делать, если не добавляется Floating IP-адрес из конкретной подсети",
+    "metaDescription": "Что делать, если не добавляется Floating IP-адрес из конкретной подсети",
+    "sectionTitle": "Ограничена выдача Floating IP-адресов в конкретной подсети",
+    "icon": "",
+    "weight": 9
 }

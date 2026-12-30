@@ -1,14 +1,8 @@
 {
-  "title": "Кластердегі желі",
-  "shortDescription": "Kubernetes кластерлерінің VK Cloud желілік сервистерімен интеграциясы",
-  "metaDescription": "Kubernetes кластерлерінің VK Cloud желілік сервистерімен интеграциясы. Kubernetes кластеріндегі желілік инфрақұрылым нысандары, жүктеме теңгергіштері, Ingress-контроллер",
-  "sectionTitle": "Кластердегі желі",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "a26afe24-7e19-49b8-9a0b-dd134e743075"
+    "title": "Кластердегі желі",
+    "shortDescription": "Kubernetes кластерлерінің VK Cloud желілік сервистерімен интеграциясы",
+    "metaDescription": "Kubernetes кластерлерінің VK Cloud желілік сервистерімен интеграциясы. Kubernetes кластеріндегі желілік инфрақұрылым нысандары, жүктеме теңгергіштері, Ingress-контроллер",
+    "sectionTitle": "Кластердегі желі",
+    "icon": "",
+    "weight": 6
 }

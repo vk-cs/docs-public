@@ -1,72 +1,100 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 `ivkcs_cert` ресурсы виртуалды машиналарда SSL-сертификаттарды автоматты түрде жасауға және басқаруға арналған.
 
 ## Ресурс аргументтері
 
-[cols="3,6,2,2,2", options="header"]
-|===
-|Аты
-|Сипаттамасы
-|Форматы
-|Міндетті
-|Мән өзгергенде ресурсты қайта жасау
-
-|`uuid`
-|image-based қосымшаның инстансының UUID-і
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|`domain`
-|Сертификат шығарылатын доменнің FQDN-і
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|`path_cert`
-|Сертификат пен кілт файлдары сақталатын каталогқа жол
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|`renewal_hook_path`
-|Сертификат әр жаңартылғаннан кейін орындалатын bash-скриптке жол
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|`cert_files_owner`
-|Сертификат пен кілт файлдарының иесі
-|string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|`cert_files_group`
-|Сертификат пен кілт файлдарының тобы
-|string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|`timeouts.create`
-|Сертификатты жасау тайм-ауты. Тайм-аут біткеннен кейін процесс қатеге байланысты аяқталады
-|string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|`timeouts.update`
-|Сертификатты жаңарту тайм-ауты. Тайм-аут біткеннен кейін процесс қатеге байланысты аяқталады
-|string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|`timeouts.update`
-|Сертификатты жою тайм-ауты. Пайдаланушы өз қосымша инстансын жойған сәттен бастап есептеледі. Тайм-аут біткеннен кейін процесс қатеге байланысты аяқталады
-|string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3333%;">
+<col style="width: 13.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аты</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+<th class="tableblock halign-left valign-top">Мән өзгергенде ресурсты қайта жасау</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`uuid`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">image-based қосымшаның инстансының UUID-і</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`domain`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификат шығарылатын доменнің FQDN-і</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`path_cert`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификат пен кілт файлдары сақталатын каталогқа жол</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`renewal_hook_path`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификат әр жаңартылғаннан кейін орындалатын bash-скриптке жол</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cert_files_owner`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификат пен кілт файлдарының иесі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cert_files_group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификат пен кілт файлдарының тобы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`timeouts.create`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификатты жасау тайм-ауты. Тайм-аут біткеннен кейін процесс қатеге байланысты аяқталады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`timeouts.update`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификатты жаңарту тайм-ауты. Тайм-аут біткеннен кейін процесс қатеге байланысты аяқталады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`timeouts.update`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификатты жою тайм-ауты. Пайдаланушы өз қосымша инстансын жойған сәттен бастап есептеледі. Тайм-аут біткеннен кейін процесс қатеге байланысты аяқталады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
 `renewal_hook_path` аргументінде көрсетілген скрипт сертификат әр жаңартылғаннан кейін орындалады:
 
@@ -94,24 +122,37 @@ fi
 
 ## Қайтарылатын атрибуттар
 
-[cols="1,3,1", options="header"]
-|===
-|Аты
-|Сипаттамасы
-|Форматы
-
-|`id`
-|Сертификаттың бірегей идентификаторы
-|string
-
-|`cert`
-|Сертификаттың мазмұны (құпия деректер)
-|string
-
-|`key`
-|Жеке кілт (құпия деректер)
-|string
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 60%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аты</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификаттың бірегей идентификаторы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cert`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификаттың мазмұны (құпия деректер)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жеке кілт (құпия деректер)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+</tr>
+</tbody>
+</table>
 
 ## Ресурсты пайдалану мысалдары
 

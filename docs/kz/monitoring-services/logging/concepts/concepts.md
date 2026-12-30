@@ -1,7 +1,12 @@
-# {heading(Тұжырымдамалар)[id=logging-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=logging-concepts]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Бөлімде сервистің мүмкіндіктері мен логтарды сүзуге арналған тіл сипатталған.
-{/ifdef}

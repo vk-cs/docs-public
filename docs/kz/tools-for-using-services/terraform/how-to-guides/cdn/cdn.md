@@ -1,6 +1,13 @@
-# {heading(Spark кластерін құру)[id=terraform-cdn]}
+# Spark кластерін құру {params[number=1;position=prefix;anchor=terraform-cdn]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мақалада Terraform көмегімен CDN-ресурс пен дереккөздерді құру және баптау, дереккөздің шилдингін қосу және SSL-сертификат қосудың мысалы келтірілген.
 
@@ -21,29 +28,109 @@
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-{cut(Мысал ресурстарын құруда пайдаланылатын Terraform манифестінің толық мәтіні)}
+<details>
+<summary>Мысал ресурстарын құруда пайдаланылатын Terraform манифестінің толық мәтіні</summary>
 
-{include(../../../../_includes/_cdn_tf.md)}
 
-{/cut}
 
-## {heading(Дайындық қадамдары)[id=terraform-cdn-prepare]}
+```hcl
+# Create an origin group
+resource "vkcs_cdn_origin_group" "origin_group" {
+  name = "tfexample-origin-group"
+  origins = [
+    {
+      source = "origin1.vk.kz"
+    },
+    {
+      source = "origin2.vk.kz",
+      backup = true
+    },
+    {
+      source = "origin3.vk.kz",
+      enabled = false
+    }
+  ]
+  use_next = true
+}
 
-1. Қызметтің жұмыс істеу қағидаттарымен танысу үшін {linkto(../../../../networks/cdn/concepts#cdn-concepts)[text={var(cloud)} CDN құжаттамасы]}мен танысыңыз.
+# Add shielding
+data "vkcs_cdn_shielding_pop" "pop" {
+  city = "Moscow-Megafon"
+}
 
-1. {linkto(../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірде]} CDN-ресурсын құруға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әртүрлі өңірлерде әртүрлі квоталар бапталуы мүмкін.
+# Add your own SSL-certificate
+resource "vkcs_cdn_ssl_certificate" "certificate" {
+  name        = "tfexample-ssl-certificate"
+  certificate = file("${path.module}/certificate.pem")
+  private_key = file("${path.module}/private-key.key")
+}
 
-   Қажет болған жағдайда квоталарды {linkto(../../../account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
+# Create a CDN resource
+resource "vkcs_cdn_resource" "resource" {
+  cname        = cdn.example.com
+  origin_group = vkcs_cdn_origin_group.origin_group.id
+  active       = true
+  options = {
+    edge_cache_settings = {
+      value = "10m"
+    }
+    forward_host_header = true
+  }
+  origin_protocol = "http, https"
 
-1. Егер әлі жасалмаса, {linkto(../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және провайдерді баптаңыз]}.
+  shielding = {
+    enabled = true
+    pop_id  = data.vkcs_cdn_shielding_pop.pop.id
+  }
 
-## {heading(1. Дереккөздер тобының сипаттамасы бар файлды құрыңыз)[id=terraform-cdn-file]}
+  ssl_certificate = {
+    type = "own"
+    id   = vkcs_cdn_ssl_certificate.certificate.id
+  }
+}
+```
+</details>
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=terraform-cdn-prepare]}
+
+1. Қызметтің жұмыс істеу қағидаттарымен танысу үшін [VK Cloud CDN құжаттамасы](../../../../networks/cdn/concepts#cdn-concepts)мен танысыңыз.
+
+1. [Квоталарды](../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) тексеріңіз. Таңдалған [өңірде](../../../account/concepts/regions#tools-account-concepts-regions) CDN-ресурсын құруға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әртүрлі өңірлерде әртүрлі квоталар бапталуы мүмкін.
+
+   Қажет болған жағдайда квоталарды [арттырыңыз](../../../account/instructions/project-settings/quotas#project-increase-quota).
+
+1. Егер әлі жасалмаса, [Terraform орнатыңыз және провайдерді баптаңыз](../../quick-start#terraform-quick-start).
+
+## 1. Дереккөздер тобының сипаттамасы бар файлды құрыңыз {params[number=1.2;position=prefix;anchor=terraform-cdn-file]}
 
 Дереккөздер тобы контентті орналастыруға және жеткізуге жауап беретін ішкі серверлерді басқарады. CDN-ресурсі үшін топ құрып, оған кемінде бір дереккөз қосу қажет. Сенімділік пен ақауға төзімділікті арттыру үшін топқа бірнеше дереккөз қосыңыз.
 
 Terraform конфигурация файлын `cdn.tf` құрып, оған мына мазмұнды қосыңыз:
 
-{include(../../../../_includes/_cdn_tf.md)[tags=origin]}
+
+```hcl
+# Create an origin group
+resource "vkcs_cdn_origin_group" "origin_group" {
+  name = "tfexample-origin-group"
+  origins = [
+    {
+      source = "origin1.vk.kz"
+    },
+    {
+      source = "origin2.vk.kz",
+      backup = true
+    },
+    {
+      source = "origin3.vk.kz",
+      enabled = false
+    }
+  ]
+  use_next = true
+}
+
+
+
+```
 
 Мұнда:
 
@@ -55,21 +142,21 @@ Terraform конфигурация файлын `cdn.tf` құрып, оған м
   - `enabled = true` немесе параметр көрсетілмеген — дереккөз қосулы;
   - `enabled = false` — дереккөз өшірулі.
 
-- `backup` — резервтік {linkto(../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups)[text=дереккөз түрі]} белгісі (дереккөз деңгейінде орнатылады):
+- `backup` — резервтік [дереккөз түрі](../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups) белгісі (дереккөз деңгейінде орнатылады):
 
   - `backup = true` — дереккөз резервтік болып табылады;
   - `backup = false` немесе параметр көрсетілмеген — дереккөз белсенді болып табылады.
 
-- `use_next` — {linkto(../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups)[text=тізімдегі келесі дереккөзді]} пайдалану (бүкіл топ деңгейінде орнатылады):
+- `use_next` — [тізімдегі келесі дереккөзді](../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups) пайдалану (бүкіл топ деңгейінде орнатылады):
 
   - `use_next = true` — CDN-сервер контентті бірінші белсенді дереккөзден сұрайды. 4XX немесе 5XX диапазонындағы HTTP-статусымен жауап алған жағдайда CDN-сервер тізім бойымен төмен қарай жылжып, қалған дереккөздерден контентті сұрайды, олардың түріне қарамастан.
   - `use_next = false` немесе параметр көрсетілмеген — CDN-сервер алдымен белсенді дереккөздердің бірінен контентті сұрайды. Белсенді дереккөзден 5XX диапазонындағы HTTP-статусымен жауап келсе, CDN-сервер резервтік дереккөздердің бірінен контентті сұрайды. Белсенді немесе резервтік дереккөзден 4XX диапазонындағы HTTP-статусымен жауап келген жағдайда CDN-сервер тұтынушыға қатені қайтарады.
 
-## {heading(2. (Міндетті емес) Жобаға шилдингті қосыңыз)[id=terraform-cdn-shielding]}
+## 2. (Міндетті емес) Жобаға шилдингті қосыңыз {params[number=1.3;position=prefix;anchor=terraform-cdn-shielding]}
 
 Дереккөздің шилдингі дереккөзді жоғары жүктемелерден қорғауға мүмкіндік береді. Бұл үшін пайдаланушылардың барлық сұрауларын жинайтын және қажетті контент өзінің кешінде болмаса, оларды дереккөзге біртіндеп жіберетін прекеш-сервер қолданылады.
 
-Егер шилдингті пайдалануды жоспарламасаңыз, {linkto(#terraform-cdn-ssl)[text=SSL-сертификат қосуға]} өтіңіз.
+Егер шилдингті пайдалануды жоспарламасаңыз, [SSL-сертификат қосуға](#terraform-cdn-ssl) өтіңіз.
 
 CDN-ресурсінің конфигурациясына шилдингті қосу үшін қолжетімді прекеш-серверлердің тізімін алып, контент тұтынушыларына жақынын таңдаңыз.
 
@@ -119,19 +206,41 @@ CDN-ресурсінің конфигурациясына шилдингті қ�
 
 1. Прекеш-сервердің қатысу нүктесін таңдап, оның деректерін CDN-ресурсінің конфигурация файлына қосыңыз. Бұл үшін `cdn.tf` файлын ашып, оған мына мазмұнды қосыңыз:
 
-   {include(../../../../_includes/_cdn_tf.md)[tags=shielding]}
+   
+   ```hcl
+   
+   # Add shielding
+   data "vkcs_cdn_shielding_pop" "pop" {
+     city = "Moscow-Megafon"
+   }
+   
+   
+   
+   ```
 
-## {heading(3. (Міндетті емес) Жобаға SSL-сертификатты қосыңыз)[id=terraform-cdn-ssl]}
+## 3. (Міндетті емес) Жобаға SSL-сертификатты қосыңыз {params[number=1.4;position=prefix;anchor=terraform-cdn-ssl]}
 
 HTTPS протоколы арқылы контент жеткізгенде SSL-сертификаттар қолданылады. Өз SSL-сертификатыңызды қоса аласыз, [Let's Encrypt](https://letsencrypt.org/ru/) тегін сертификатын пайдалана аласыз немесе SSL-сертификатын мүлде пайдаланбасаңыз, контент HTTP протоколы арқылы жеткізіледі.
 
-Егер Let's Encrypt сертификатын пайдалануды немесе SSL-сертификатын мүлде пайдаланбауды жоспарласаңыз, {linkto(#terraform-cdn-cdn)[text=CDN-ресурсін қосуға]} өтіңіз.
+Егер Let's Encrypt сертификатын пайдалануды немесе SSL-сертификатын мүлде пайдаланбауды жоспарласаңыз, [CDN-ресурсін қосуға](#terraform-cdn-cdn) өтіңіз.
 
 1. `certificate.pem` ашық бөлімі және `private-key.key` жабық бөлімі бар SSL-сертификатыңыздың файлдарын ресурстарды құратын директорияға орналастырыңыз.
 1. Файлдарда сертификаттың барлық жолдары бар екенін тексеріңіз.
 1. `cdn.tf` файлын ашып, оған мына мазмұнды қосыңыз:
 
-   {include(../../../../_includes/_cdn_tf.md)[tags=ssl]}
+   
+   ```hcl
+   
+   
+   # Add your own SSL-certificate
+   resource "vkcs_cdn_ssl_certificate" "certificate" {
+     name        = "tfexample-ssl-certificate"
+     certificate = file("${path.module}/certificate.pem")
+     private_key = file("${path.module}/private-key.key")
+   }
+   
+   
+   ```
 
    Мұнда:
 
@@ -141,11 +250,39 @@ HTTPS протоколы арқылы контент жеткізгенде SSL-
 
    Үш параметрдің бәрі міндетті.
 
-## {heading(4. CDN-ресурсінің сипаттамасын қосыңыз)[id=terraform-cdn-cdn]}
+## 4. CDN-ресурсінің сипаттамасын қосыңыз {params[number=1.5;position=prefix;anchor=terraform-cdn-cdn]}
 
 `cdn.tf` файлын ашып, оған мына мазмұнды қосыңыз:
 
-{include(../../../../_includes/_cdn_tf.md)[tags=cdn]}
+
+```hcl
+
+
+
+# Create a CDN resource
+resource "vkcs_cdn_resource" "resource" {
+  cname        = cdn.example.com
+  origin_group = vkcs_cdn_origin_group.origin_group.id
+  active       = true
+  options = {
+    edge_cache_settings = {
+      value = "10m"
+    }
+    forward_host_header = true
+  }
+  origin_protocol = "http, https"
+
+  shielding = {
+    enabled = true
+    pop_id  = data.vkcs_cdn_shielding_pop.pop.id
+  }
+
+  ssl_certificate = {
+    type = "own"
+    id   = vkcs_cdn_ssl_certificate.certificate.id
+  }
+}
+```
 
 Мұнда:
 
@@ -155,13 +292,16 @@ HTTPS протоколы арқылы контент жеткізгенде SSL-
 
 - `origin_group` — CDN-ресурсі үшін дереккөздер тобының идентификаторы. Идентификаторды конфигурациялық файлда көрсетуге, деректер көзінен немесе ресурс ішінен алуға болады. Міндетті параметр.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
     - `origin_group = vkcs_cdn_origin_group.origin_group.id`: дереккөздер тобының идентификаторы `vkcs_cdn_origin_group` ресурсы құрылғаннан кейін алынады.
     - `origin_group = data.vkcs_cdn_origin_group.origin_group.id`: топтың идентификаторы `vkcs_cdn_origin_group` деректер көзінен алынады.
-    - `origin_group = "266524"`: {var(cloud)} жеке кабинетіндегі {linkto(../../../../networks/cdn/instructions/manage-origin-groups#cdn-manage-origin-groups-list)[text=дереккөздер тобының тізімінен]} алынған идентификатор көрсетілген.
+    - `origin_group = "266524"`: VK Cloud жеке кабинетіндегі [дереккөздер тобының тізімінен](../../../../networks/cdn/instructions/manage-origin-groups#cdn-manage-origin-groups-list) алынған идентификатор көрсетілген.
 
-  {/cut}
+  
+  </details>
 
 - `active` — ресурстің қолжетімділігі:
 
@@ -192,7 +332,7 @@ HTTPS протоколы арқылы контент жеткізгенде SSL-
 
   - `id` — CDN-ресурсіне байланыстырылған SSL-сертификатының идентификаторы. Идентификатор `type = "own"` болған жағдайда көрсетілуі тиіс. Келтірілген `cdn.tf` файлында идентификатор бұрын қосылған `vkcs_cdn_ssl_certificate` ресурсынан алынады.
 
-## {heading(5. Қажетті ресурстарды Terraform көмегімен құрыңыз)[id=terraform-cdn-resource]}
+## 5. Қажетті ресурстарды Terraform көмегімен құрыңыз {params[number=1.6;position=prefix;anchor=terraform-cdn-resource]}
 
 1. Terraform конфигурация файлдарын SSL-сертификатының файлдарымен бір директорияға орналастырыңыз:
 
@@ -216,16 +356,16 @@ HTTPS протоколы арқылы контент жеткізгенде SSL-
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading(Конфигурацияның қолданылуын тексеріңіз)[id=terraform-cdn-check]}
+## Конфигурацияның қолданылуын тексеріңіз {params[number=1.7;position=prefix;anchor=terraform-cdn-check]}
 
 Ресурстар сәтті құрылғанына көз жеткізіңіз:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **CDN** → **CDN-ресурстары** бөліміне өтіңіз. CDN-ресурсі құрылғанына көз жеткізіңіз.
 1. **CDN** → **Дереккөздер топтары** бөліміне өтіңіз. Дереккөздер топтары құрылғанына көз жеткізіңіз.
 1. **CDN** → **SSL-сертификаттар** бөліміне өтіңіз. SSL-сертификаты жобаға қосылғанына көз жеткізіңіз.
 
-## {heading(Пайдаланылмайтын ресурстарды өшіріңіз)[id=terraform-cdn-delete]}
+## Пайдаланылмайтын ресурстарды өшіріңіз {params[number=1.8;position=prefix;anchor=terraform-cdn-delete]}
 
 Егер Terraform көмегімен құрылған ресурстар енді қажет болмаса, оларды өшіріңіз:
 

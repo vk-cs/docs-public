@@ -1,0 +1,8 @@
+{
+    "title": "Access management",
+    "shortDescription": "How access rights are distributed among project members in the certificate manager using IAM",
+    "metaDescription": "Learn how access is differentiated among project members in the VK Cloud certificate manager using IAM: the impact of basic roles on access to the service and separate permissions for reading and modifying records.",
+    "sectionTitle": "Access management",
+    "icon": "",
+    "weight": 2
+}

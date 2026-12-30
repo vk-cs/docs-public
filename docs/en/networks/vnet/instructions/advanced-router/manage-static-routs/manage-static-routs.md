@@ -1,10 +1,18 @@
 ## Adding a static route
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Open the **Static routes** tab.
 1. Click the **Add static route** button.
@@ -14,19 +22,26 @@
 1. (Optional) Add a route description.
 1. Click the **Add** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Deleting a static route
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: you can delete several routes at once by selecting them using the checkboxes.
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Open the **Static routes** tab.
 1. Delete the route in one of the following ways:
@@ -35,6 +50,5 @@ This is a group operation: you can delete several routes at once by selecting th
     - Set the checkbox for the required route, then click the **Delete** button above the table.
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,25 +1,41 @@
-# {heading(AWS CLI installation)[id=tools-cli-aws]}
+# AWS CLI installation {params[number=1;position=prefix;anchor=tools-cli-aws]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-The AWS Command Line Interface (AWS CLI) allows you to work with {var(cloud)} services via the console.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+The AWS Command Line Interface (AWS CLI) allows you to work with VK Cloud services via the console.
 
 AWS CLI is available in two versions:
 
 - Version 2.X — the current generally available version, it is preferable to use this version.
 - Version 1.X — the previous version, available for backward compatibility.
 
-{note:info}
-The {var(s3)} service supports the following AWS CLI versions: 1.36.40 or lower, 2.22.35 or lower.
-{/note}
+<info>
+
+
+The VK Object Storage service supports the following AWS CLI versions: 1.36.40 or lower, 2.22.35 or lower.
+
+</info>
 
 Full information about the set of commands and additional AWS CLI settings is available on the [developer website](https://docs.aws.amazon.com/cli/index.html).
 
-## {heading({counter(aws-cli)}. Install the AWS client)[id=aws-install]}
+## 1. Install the AWS client {params[number=1.1;position=prefix;anchor=aws-install]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>macOS</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux)}
+
 Requirements:
 
 - 64-bit version of CentOS, Fedora, Ubuntu, Amazon Linux 1, Amazon Linux 2 and Linux ARM;
@@ -42,9 +58,10 @@ unzip awscliv2.zip
 sudo ./aws/install
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(macOS)}
+
 
 Requirements:
 
@@ -61,9 +78,10 @@ Installation:
 
 1. Follow the installation wizard instructions.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 Requirements:
 
@@ -80,11 +98,10 @@ Installation:
 
 1. Follow the installation wizard instructions. By default, AWS CLI is installed to `C:\\Program Files\\Amazon\\AWSCLIV2`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(aws-cli)}. Check the AWS installation)[id=aws-check]}
+## 2. Check the AWS installation {params[number=1.2;position=prefix;anchor=aws-check]}
 
 Run the command in the console:
 

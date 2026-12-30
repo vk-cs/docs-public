@@ -9,7 +9,7 @@ The Managed Containers service supports two generations of Kubernetes clusters:
    - Reducing security risks and minimizing errors.
    - Advanced built-in monitoring based on the [VK Cloud monitoring](/en/monitoring-services/monitoring) service.
 
-## {heading(Service projects)[id=service-projects]}
+## Service projects {params[anchor=service-projects]}
 
 Second-generation clusters are managed by the VK Cloud platform through service projects. A service project is an isolated environment that restricts user access to managing cluster system components, simplifying and automating their work with Kubernetes.
 
@@ -22,13 +22,15 @@ Service projects host the following:
 
 Ports, as well as standard load balancers and their IP addresses, are hosted in user projects.
 
-{note:warn}
+<warn>
+
+
 
 Any actions with ports will lead to unstable cluster operation.
 
-{/note}
+</warn>
 
-## {heading(System clusters)[id=system-clusters]}
+## System clusters {params[anchor=system-clusters]}
 
 In service projects, second-generation clusters that you create are deployed in and managed by system clusters as follows:
 

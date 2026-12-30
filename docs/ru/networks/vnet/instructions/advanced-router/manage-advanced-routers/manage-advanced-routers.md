@@ -1,65 +1,79 @@
-# {heading(Управление продвинутыми маршрутизаторами)[id=vnet-manage-advanced-routers]}
+# Управление продвинутыми маршрутизаторами {params[number=1;position=prefix;anchor=vnet-manage-advanced-routers]}
 
-Вы можете управлять {linkto(../../../../../networks/vnet/concepts/router#vnet-router-advanced)[text=продвинутыми маршрутизаторами]}: просматривать, редактировать и удалять их.
+Вы можете управлять [продвинутыми маршрутизаторами](../../../../../networks/vnet/concepts/router#vnet-router-advanced): просматривать, редактировать и удалять их.
 
-Продвинутые маршрутизаторы доступны только на проектах с {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=SDN Sprut]}. Чтобы узнать, какая SDN используется на вашем проекте или подключить другую, обратитесь в [техническую поддержку](/ru/contacts).
+Продвинутые маршрутизаторы доступны только на проектах с [SDN Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn). Чтобы узнать, какая SDN используется на вашем проекте или подключить другую, обратитесь в [техническую поддержку](/ru/contacts).
 
-## {heading(Просмотр списка продвинутых маршрутизаторов)[id=vnet-manage-advanced-routers-list]}
+## Просмотр списка продвинутых маршрутизаторов {params[number=1.1;position=prefix;anchor=vnet-manage-advanced-routers-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 
    Будет отображен список маршрутизаторов. Для продвинутых маршрутизаторов в столбце **Тип роутера** указано `Продвинутый`.
 
 1. Нажмите на название нужного маршрутизатора.
 
-   Откроется страница с подробной информацией о нем. На этой странице можно также {linkto(#vnet-manage-advanced-routers-edit)[text=редактировать]} параметры маршрутизатора.
+   Откроется страница с подробной информацией о нем. На этой странице можно также [редактировать](#vnet-manage-advanced-routers-edit) параметры маршрутизатора.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Добавление продвинутого маршрутизатора {params[number=1.2;position=prefix;anchor=vnet-manage-advanced-routers-add]}
 
-## {heading(Добавление продвинутого маршрутизатора)[id=vnet-manage-advanced-routers-add]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Нажмите кнопку **Добавить маршрутизатор**.
 1. В поле **Тип маршрутизатора** выберите `Продвинутый`. Если этого поля нет, SDN Sprut не подключена к вашему проекту. Обратитесь в [техническую поддержку](/ru/contacts), чтобы подключить SDN Sprut с возможностью добавления продвинутых маршрутизаторов.
 1. Задайте параметры маршрутизатора:
 
    - **Название**. Допустимы только цифры, латинские буквы, пробелы и спецсимволы: `?`, `!`, `~`, `@`, `#`, `$`, `%`, `^`, `"`, `&`, `_`, `-`, `+`, `*`, `=`, `;`, `:`, `,`, `.`, `/`, `\`, `|`, `` ` ``, `[`, `]`, `{`, `}`, `(`, `)`, `<`, `>`.
-   - **Зона доступности**: выберите нужную {linkto(../../../../../start/concepts/architecture#architecture-az)[text=зону доступности]} из списка.
+   - **Зона доступности**: выберите нужную [зону доступности](../../../../../start/concepts/architecture#architecture-az) из списка.
    - **Описание**: необязательное поле.
-   - **SNAT**: включите опцию, чтобы транслировать приватные IP-адреса в публичные для доступа из сети проекта в интернет. При {linkto(../manage-interfaces#vnet-manage-interfaces-add)[text=добавлении маршрутизатору интерфейса]}, направленного во внешнюю сеть, SNAT включается автоматически.
+   - **SNAT**: включите опцию, чтобы транслировать приватные IP-адреса в публичные для доступа из сети проекта в интернет. При [добавлении маршрутизатору интерфейса](../manage-interfaces#vnet-manage-interfaces-add), направленного во внешнюю сеть, SNAT включается автоматически.
 
-     {note:warn}
+     <warn>
+
+     
      SNAT будет работать, только если маршрутизатор подключен к внешней сети.
-     {/note}
+     
+
+     </warn>
 
 1. Нажмите кнопку **Добавить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование продвинутого маршрутизатора {params[number=1.3;position=prefix;anchor=vnet-manage-advanced-routers-edit]}
 
-## {heading(Редактирование продвинутого маршрутизатора)[id=vnet-manage-advanced-routers-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Откройте окно редактирования маршрутизатора одним из способов:
 
@@ -70,25 +84,36 @@
 
    - Измените название маршрутизатора.
    - Измените описание маршрутизатора.
-   - Включите или отключите **SNAT**. Включение опции позволяет транслировать приватные IP-адреса в публичные для доступа из сети проекта в интернет. При {linkto(../manage-interfaces#vnet-manage-interfaces-add)[text=добавлении маршрутизатору интерфейса]}, направленного во внешнюю сеть, SNAT включается автоматически.
+   - Включите или отключите **SNAT**. Включение опции позволяет транслировать приватные IP-адреса в публичные для доступа из сети проекта в интернет. При [добавлении маршрутизатору интерфейса](../manage-interfaces#vnet-manage-interfaces-add), направленного во внешнюю сеть, SNAT включается автоматически.
 
-     {note:warn}
+     <warn>
+
+     
      SNAT будет работать, только если маршрутизатор подключен к внешней сети.
-     {/note}
+     
+
+     </warn>
 
 1. После редактирования маршрутизатора нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Просмотр статистики продвинутого маршрутизатора {params[number=1.4;position=prefix;anchor=vnet-manage-advanced-routers-statistic]}
 
-## {heading(Просмотр статистики продвинутого маршрутизатора)[id=vnet-manage-advanced-routers-statistic]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open_advanced_router.md)}
+
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud и выберите проект.
+1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
+1. Нажмите на название нужного маршрутизатора.
+
 
 1. Перейдите на вкладку **Статистика**.
 
@@ -102,30 +127,36 @@
 - Информация по BGP-сессиям: состояние сессии, имя соседа, входящие и исходящие BGP-анонсы, дата и время последнего изменения BGP-сессии.
 - Информация по статическим маршрутам: сеть назначения, промежуточный узел и состояние.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Просмотр VPN)[id=vnet-manage-advanced-routers-vpn-info]}
+## Просмотр VPN {params[number=1.5;position=prefix;anchor=vnet-manage-advanced-routers-vpn-info]}
 
 Вы можете просмотреть информацию по VPN-туннелям, в которых используется этот продвинутый маршрутизатор.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open_advanced_router.md)}
+
+
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud и выберите проект.
+1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
+1. Нажмите на название нужного маршрутизатора.
+
 
 1. Перейдите на вкладку **VPN**.
 
    На вкладке отображается информация по VPN, подключенным к маршрутизатору.
 
-   Чтобы посмотреть более подробную информацию о VPN-туннеле, нажмите на его название. Будет открыта {linkto(../../vpn#vnet-vpn)[text=страница просмотра параметров VPN]}.
+   Чтобы посмотреть более подробную информацию о VPN-туннеле, нажмите на его название. Будет открыта [страница просмотра параметров VPN](../../vpn#vnet-vpn).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление продвинутого маршрутизатора {params[number=1.6;position=prefix;anchor=vnet-manage-advanced-routers-delete]}
 
-## {heading(Удаление продвинутого маршрутизатора)[id=vnet-manage-advanced-routers-delete]}
-
-Процедура аналогична {linkto(../../router#vnet-router-delete)[text=удалению стандартного маршрутизатора]}.
+Процедура аналогична [удалению стандартного маршрутизатора](../../router#vnet-router-delete).

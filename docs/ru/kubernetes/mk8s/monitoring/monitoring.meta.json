@@ -1,14 +1,8 @@
 {
-  "title": "Мониторинг кластера",
-  "shortDescription": "Как отслеживать состояние кластера Kubernetes",
-  "metaDescription": "Managed Containers: мониторинг кластера Kubernetes, отслеживание состояния кластера, использование Grafana и Prometheus",
-  "sectionTitle": "Мониторинг кластера",
-  "icon": "",
-  "weight": 6,
-  "uuid": "093a2949-0d5b-4914-8a43-8a0ca1040400",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Мониторинг кластера",
+    "shortDescription": "Как отслеживать состояние кластера Kubernetes",
+    "metaDescription": "Managed Containers: мониторинг кластера Kubernetes, отслеживание состояния кластера, использование Grafana и Prometheus",
+    "sectionTitle": "Мониторинг кластера",
+    "icon": "",
+    "weight": 6
 }

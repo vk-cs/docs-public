@@ -1,183 +1,232 @@
-# {heading(Биллинг физических и юридических лиц)[id=billing-physical-corporate]}
+# Биллинг физических и юридических лиц {params[number=1;position=prefix;anchor=billing-physical-corporate]}
 
-Эта статья описывает схемы работы и возможности, которые доступны в {var(cloud)} физическим и юридическим лицам (включая индивидуальных предпринимателей).
+Эта статья описывает схемы работы и возможности, которые доступны в VK Cloud физическим и юридическим лицам (включая индивидуальных предпринимателей).
 
-По умолчанию в новых проектах применяется схема работы для физических лиц. Эта схема не подразумевает получения бухгалтерских {linkto(../report#billing-report-legal-entities)[text=отчетных документов]} от {var(cloud)}.
+По умолчанию в новых проектах применяется схема работы для физических лиц. Эта схема не подразумевает получения бухгалтерских [отчетных документов](../report#billing-report-legal-entities) от VK Cloud.
 
 Для удобства юридических лиц (ЮЛ) и индивидуальных предпринимателей (ИП) реализованы возможности, которые позволяют получать отчетные документы, оптимизируют ведение документооборота и помогают более удобно оплачивать сервисы. Эти опции нужно дополнительно подключать и настраивать в проекте.
 
-Организации и ИП могут работать с {var(cloud)} как физические или юридические лица, по их выбору.
+Организации и ИП могут работать с VK Cloud как физические или юридические лица, по их выбору.
 
-{note:info}
-Если вы планируете работать с {var(cloud)} как юридическое лицо или ИП, пройдите {linkto(#billing-physical-corporate-legal-entities-registration-complete)[text=дорегистрацию]} ЮЛ в личном кабинете.
-{/note}
+<info>
 
-## {heading(Схема оплаты)[id=billing-physical-corporate-payment-scheme]}
 
-### {heading(Предоплата)[id=billing-physical-corporate-prepay]}
+Если вы планируете работать с VK Cloud как юридическое лицо или ИП, пройдите [дорегистрацию](#billing-physical-corporate-legal-entities-registration-complete) ЮЛ в личном кабинете.
 
-Пользователь заранее {linkto(../../instructions/payment#billing-payment-balance-charge)[text=пополняет]} баланс проекта на определенную сумму. Внесенные средства поступают на лицевой счет проекта, откуда потом расходуются на оплату сервисов. Если проект уходит в минус, он автоматически {linkto(../../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze)[text=замораживается]} до тех пор, пока баланс лицевого счета не станет положительным.
+</info>
 
-{tabs}
+## Схема оплаты {params[number=1.1;position=prefix;anchor=billing-physical-corporate-payment-scheme]}
 
-{tab(Физические лица)}
+### Предоплата {params[number=1.1.1;position=prefix;anchor=billing-physical-corporate-prepay]}
 
-Физические лица работают с {var(cloud)} только по предоплате.
+Пользователь заранее [пополняет](../../instructions/payment#billing-payment-balance-charge) баланс проекта на определенную сумму. Внесенные средства поступают на лицевой счет проекта, откуда потом расходуются на оплату сервисов. Если проект уходит в минус, он автоматически [замораживается](../../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze) до тех пор, пока баланс лицевого счета не станет положительным.
 
-{/tab}
+<tabs>
+<tablist>
+<tab>Физические лица</tab>
+<tab>Юридические лица и ИП</tab>
+</tablist>
+<tabpanel>
 
-{tab(Юридические лица и ИП)}
+
+
+Физические лица работают с VK Cloud только по предоплате.
+
+</tabpanel>
+<tabpanel>
+
+
 
 Юридические лица и ИП по умолчанию работают по предоплате, но им доступна и работа по постоплате.
 
-При работе по предоплате юридическому лицу из {linkto(../report#billing-report-legal-entities)[text=отчетных документов]} предоставляется только универсальный передаточный документ (УПД). Другие документы опциональны.
+При работе по предоплате юридическому лицу из [отчетных документов](../report#billing-report-legal-entities) предоставляется только универсальный передаточный документ (УПД). Другие документы опциональны.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Постоплата)[id=billing-physical-corporate-postpay]}
+### Постоплата {params[number=1.1.2;position=prefix;anchor=billing-physical-corporate-postpay]}
 
 Пользователю раз в месяц выставляется счет за использование сервисов.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Физические лица</tab>
+<tab>Юридические лица и ИП</tab>
+</tablist>
+<tabpanel>
 
-{tab(Физические лица)}
+
 
 Физическим лицам работа по постоплате недоступна.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Юридические лица и ИП)}
 
-Работа по постоплате доступна, если заключить с {var(cloud)} {linkto(#billing-physical-corporate-agreement-type)[text=индивидуальный договор]}, в котором зафиксирована эта схема. По умолчанию юридические лица и ИП работают по предоплате.
 
-При работе по постоплате юридическому лицу и ИП в качестве {linkto(../report#billing-report-legal-entities)[text=отчетных документов]} предоставляются универсальный передаточный документ (УПД) и счет на оплату. Другие документы опциональны. Вы можете {linkto(/ru/intro/billing/instructions/closing-docs#billing-closing-docs)[text=скачать]} отчетные документы в личном кабинете VK Cloud.
+Работа по постоплате доступна, если заключить с VK Cloud [индивидуальный договор](#billing-physical-corporate-agreement-type), в котором зафиксирована эта схема. По умолчанию юридические лица и ИП работают по предоплате.
 
-{/tab}
+При работе по постоплате юридическому лицу и ИП в качестве [отчетных документов](../report#billing-report-legal-entities) предоставляются универсальный передаточный документ (УПД) и счет на оплату. Другие документы опциональны. Вы можете [скачать](/ru/intro/billing/instructions/closing-docs#billing-closing-docs) отчетные документы в личном кабинете VK Cloud.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Тип договора)[id=billing-physical-corporate-agreement-type]}
+## Тип договора {params[number=1.2;position=prefix;anchor=billing-physical-corporate-agreement-type]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Физические лица</tab>
+<tab>Юридические лица и ИП</tab>
+</tablist>
+<tabpanel>
 
-{tab(Физические лица)}
 
-Физические лица работают с {var(cloud)} по [договорам публичной оферты](/ru/start/legal) соответствующих сервисов. Со стороны {var(cloud)} договоры публичной оферты заключаются:
 
-- для проектов в {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва — от имени ООО «ВК», зарегистрированного в РФ;
+Физические лица работают с VK Cloud по [договорам публичной оферты](/ru/start/legal) соответствующих сервисов. Со стороны VK Cloud договоры публичной оферты заключаются:
+
+- для проектов в [регионе](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва — от имени ООО «ВК», зарегистрированного в РФ;
 - для проектов в регионе Казахстан — от имени ТОО «QazCloud», зарегистрированного в Казахстане.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Юридические лица и ИП)}
 
-ЮЛ и ИП работают с {var(cloud)} либо на основании договоров [публичной оферты](/ru/start/legal) соответствующих сервисов, либо по индивидуальному договору.
 
-По всем вопросам, связанным с договорами, пишите в отдел документооборота {var(cloud)} на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
+ЮЛ и ИП работают с VK Cloud либо на основании договоров [публичной оферты](/ru/start/legal) соответствующих сервисов, либо по индивидуальному договору.
 
-### {heading(Договоры публичной оферты)[id=billing-physical-corporate-offer]}
+По всем вопросам, связанным с договорами, пишите в отдел документооборота VK Cloud на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 
-По умолчанию все пользователи работают по договорам публичной оферты. Со стороны {var(cloud)} договоры публичной оферты заключаются:
+### Договоры публичной оферты {params[number=1.2.1;position=prefix;anchor=billing-physical-corporate-offer]}
+
+По умолчанию все пользователи работают по договорам публичной оферты. Со стороны VK Cloud договоры публичной оферты заключаются:
 
 - для проектов в регионе Москва — от имени ООО «ВК», зарегистрированного в РФ;
 - для проектов в регионе Казахстан — от имени ТОО «QazCloud», зарегистрированного в Казахстане.
 
-### {heading(Индивидуальный договор)[id=billing-physical-corporate-individual]}
+### Индивидуальный договор {params[number=1.2.2;position=prefix;anchor=billing-physical-corporate-individual]}
 
-Если ваше ЮЛ или ИП не является резидентом страны, соответствующей региону проекта, или вам необходимы более гибкие условия договора — например, {linkto(#billing-physical-corporate-payment-scheme)[text=постоплатная]} схема расчетов, — {linkto(../../../../intro/billing/instructions/corporate#billing-corporate-setup)[text=заключите индивидуальный договор]} c {var(cloud)}.
+Если ваше ЮЛ или ИП не является резидентом страны, соответствующей региону проекта, или вам необходимы более гибкие условия договора — например, [постоплатная](#billing-physical-corporate-payment-scheme) схема расчетов, — [заключите индивидуальный договор](../../../../intro/billing/instructions/corporate#billing-corporate-setup) c VK Cloud.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Рекомендованные способы оплаты {params[number=1.3;position=prefix;anchor=billing-physical-corporate-payment-methods]}
 
-## {heading(Рекомендованные способы оплаты)[id=billing-physical-corporate-payment-methods]}
+И физическим, и юридическим лицам, включая ИП, доступны все [способы оплаты](../../concepts/payment-methods#billing-payment-methods) в соответствующем регионе, но одни из них более удобны для физических, другие — для юридических лиц.
 
-И физическим, и юридическим лицам, включая ИП, доступны все {linkto(../../concepts/payment-methods#billing-payment-methods)[text=способы оплаты]} в соответствующем регионе, но одни из них более удобны для физических, другие — для юридических лиц.
+<tabs>
+<tablist>
+<tab>Физические лица</tab>
+<tab>Юридические лица и ИП</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Физические лица)}
 
 Привязанная к проекту банковская карта  — наиболее удобный способ оплаты. Преимущества этого способа:
 
-- можно настроить {linkto(../../instructions/add-card#billing-add-card-refill)[text=автопополнение]} баланса;
+- можно настроить [автопополнение](../../instructions/add-card#billing-add-card-refill) баланса;
 - при пополнении вручную не нужно каждый раз вводить реквизиты карты.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Юридические лица и ИП)}
 
-Рекомендуется оплачивать сервисы банковским переводом, так как только такие платежи могут быть отражены в {linkto(../report#billing-report-edm)[text=отчетных документах]}.
 
-{note:info}
-Юридические лица и ИП тоже могут пополнять баланс проекта с банковской карты — например, если нужно экстренно зачислить средства, чтобы избежать заморозки проекта. Списания по платежам с банковских карт не включаются в {linkto(../report#billing-report-documents-composition)[text=закрывающие документы для юридических лиц]}: УПД, акт сверки взаиморасчетов.
-{/note}
+Рекомендуется оплачивать сервисы банковским переводом, так как только такие платежи могут быть отражены в [отчетных документах](../report#billing-report-edm).
 
-{/tab}
+<info>
 
-{/tabs}
 
-## {heading(Дорегистрация юридических лиц)[id=billing-physical-corporate-legal-entities-registration-complete]}
+Юридические лица и ИП тоже могут пополнять баланс проекта с банковской карты — например, если нужно экстренно зачислить средства, чтобы избежать заморозки проекта. Списания по платежам с банковских карт не включаются в [закрывающие документы для юридических лиц](../report#billing-report-documents-composition): УПД, акт сверки взаиморасчетов.
 
-Под {linkto(../../instructions/corporate#billing-corporate)[text=закрывающими документами для юридических лиц]} понимается сохранение реквизитов юридического лица или ИП в настройках проекта в личном кабинете. Вручную указывать реквизиты не нужно, они заполняются автоматически после ввода ИНН.
+</info>
 
-После дорегистрации те организации, которые работают по {linkto(#billing-physical-corporate-payment-scheme)[text=предоплате]}, могут выгружать {linkto(../../instructions/bill-generation#billing-bill-generation)[text=счета на оплату]} с полными реквизитами из личного кабинета. Организации, работающие по постоплате, получают счета на оплату от {var(cloud)} в конце отчетного периода, а также могут {linkto(../../instructions/closing-docs#billing-closing-docs)[text=скачивать]} их в личном кабинете {var(cloud)}.
+</tabpanel>
+</tabs>
 
-## {heading(ЭДО)[id=billing-physical-corporate-edm]}
+## Дорегистрация юридических лиц {params[number=1.4;position=prefix;anchor=billing-physical-corporate-legal-entities-registration-complete]}
 
-{tabs}
+Под [закрывающими документами для юридических лиц](../../instructions/corporate#billing-corporate) понимается сохранение реквизитов юридического лица или ИП в настройках проекта в личном кабинете. Вручную указывать реквизиты не нужно, они заполняются автоматически после ввода ИНН.
 
-{tab(Физические лица)}
+После дорегистрации те организации, которые работают по [предоплате](#billing-physical-corporate-payment-scheme), могут выгружать [счета на оплату](../../instructions/bill-generation#billing-bill-generation) с полными реквизитами из личного кабинета. Организации, работающие по постоплате, получают счета на оплату от VK Cloud в конце отчетного периода, а также могут [скачивать](../../instructions/closing-docs#billing-closing-docs) их в личном кабинете VK Cloud.
 
-Физическим лицам работа с {var(cloud)} через системы электронного документооборота (ЭДО) недоступна.
+## ЭДО {params[number=1.5;position=prefix;anchor=billing-physical-corporate-edm]}
 
-{/tab}
+<tabs>
+<tablist>
+<tab>Физические лица</tab>
+<tab>Юридические лица и ИП</tab>
+</tablist>
+<tabpanel>
 
-{tab(Юридические лица и ИП)}
 
-Организации и ИП, которые работают с {var(cloud)} через систему {linkto(../report#billing-report-edm)[text=электронного документооборота (ЭДО)]}, получают от {var(cloud)} {linkto(../report#billing-report)[text=отчетные документы]} в электронном виде.
 
-Организации и ИП, которые работают не по ЭДО, получают {linkto(../report#billing-report-originals-delivering)[text=оригиналы отчетных документов]} на свой почтовый адрес.
+Физическим лицам работа с VK Cloud через системы электронного документооборота (ЭДО) недоступна.
+
+</tabpanel>
+<tabpanel>
+
+
+
+Организации и ИП, которые работают с VK Cloud через систему [электронного документооборота (ЭДО)](../report#billing-report-edm), получают от VK Cloud [отчетные документы](../report#billing-report) в электронном виде.
+
+Организации и ИП, которые работают не по ЭДО, получают [оригиналы отчетных документов](../report#billing-report-originals-delivering) на свой почтовый адрес.
 
 По умолчанию ЭДО не подключен.
 
-{note:info}
-Работа по ЭДО доступна только организациям-резидентам РФ и ИП, которые работают в {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва.
-{/note}
+<info>
 
-{/tab}
 
-{/tabs}
+Работа по ЭДО доступна только организациям-резидентам РФ и ИП, которые работают в [регионе](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва.
 
-## {heading(Различия для физических и юридических лиц)[id=billing-physical-corporate-differences]}
+</info>
 
-[cols="1,2,2", options="header"]
-|===
-| 
-|Физические лица 
-|Юридические лица и ИП
+</tabpanel>
+</tabs>
 
-|Схема оплаты 
-|Предоплата 
-|Предоплата или постоплата
+## Различия для физических и юридических лиц {params[number=1.6;position=prefix;anchor=billing-physical-corporate-differences]}
 
-|Тип договора 
-|Договоры публичной оферты 
-|Договоры публичной оферты или индивидуальный договор
-
-|Рекомендованный<br>способ оплаты 
-|Карта, привязанная к проекту 
-|Банковский перевод
-
-|Дорегистрация 
-|![](../../../../assets/no.svg "inline") 
-|Опциональна
-
-|Подключение к ЭДО 
-|![](../../../../assets/no.svg "inline") 
-|Опционально
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Физические лица</th>
+<th class="tableblock halign-left valign-top">Юридические лица и ИП</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Схема оплаты</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Предоплата</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Предоплата или постоплата</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тип договора</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Договоры публичной оферты</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Договоры публичной оферты или индивидуальный договор</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Рекомендованный<br>способ оплаты</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Карта, привязанная к проекту</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Банковский перевод</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Дорегистрация</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Опциональна</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Подключение к ЭДО</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Опционально</p></td>
+</tr>
+</tbody>
+</table>
 
 Значок ![](../../../../assets/no.svg "inline") означает, что опция недоступна или не релевантна.

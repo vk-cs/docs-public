@@ -1,14 +1,26 @@
-# {heading(Security groups)[id=vnet-secgroups]}
+# Security groups {params[number=1;position=prefix;anchor=vnet-secgroups]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 A security group is a set of custom traffic rules that can be assigned to instances ports.
 
-## {heading(Viewing list of security groups and information about them)[id=vnet-secgroups-view]}
+## Viewing list of security groups and information about them {params[number=1.1;position=prefix;anchor=vnet-secgroups-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -20,9 +32,10 @@ A list of security groups will be displayed.
 
 A page with detailed information about it will open.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli). Also check that you can sign in the OpenStack CLI.
 
@@ -44,21 +57,27 @@ openstack security group show <security group ID>
 openstack security group rule list --long <security group ID>
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating security group {params[number=1.2;position=prefix;anchor=vnet-secgroups-add]}
 
-## {heading(Creating security group)[id=vnet-secgroups-add]}
+<warn>
 
-{note:warn}
+
 
 A security group ID is displayed in not all platform services. Create groups with unique names to make it easy to identify them later.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -68,9 +87,10 @@ A security group ID is displayed in not all platform services. Create groups wit
 1. Add a description.
 1. Click **Create Group**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli). Also check that you can sign in the OpenStack CLI.
 
@@ -92,15 +112,19 @@ openstack security group show <group ID>
 openstack security group create --description <group description> <new group name>
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing name and description of security group {params[number=1.3;position=prefix;anchor=vnet-secgroups-edit]}
 
-## {heading(Editing name and description of security group)[id=vnet-secgroups-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -115,9 +139,10 @@ Edit the name and (if necessary) the description of the security group.
 
 1. Click the **Save** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli). Also check that you can sign in the OpenStack CLI.
 
@@ -127,17 +152,21 @@ Edit the name and (if necessary) the description of the security group.
 openstack security group set --description <description> --name <name> <group ID>
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Adding rule)[id=vnet-secgroups-add-rule]}
+## Adding rule {params[number=1.4;position=prefix;anchor=vnet-secgroups-add-rule]}
 
 A security group rule is a set of parameters that define the conditions for traffic to pass through. Rules are combined into groups, which in turn apply to instance ports.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -149,39 +178,53 @@ A security group rule is a set of parameters that define the conditions for traf
 1. Specify the port through which traffic will be allowed.
 1. In the **Remote address** section, specify the address for which the selected type of traffic will be allowed:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>All IP addresses</tab>
+   <tab>IP-address range</tab>
+   <tab>Security group</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(All IP addresses)}
+   
    
    The rule will allow traffic for all IP addresses.
    
-   {/tab}
    
-   {tab(IP-address range)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
       
    The rule will allow traffic only for the specified IP address:
 
       1. In the box that appears, enter the IP address of the node or subnet with a mask in the `0.0.0.0/0` format.
       1. (Optional) To allow traffic for your device, click **Use my IP**.
    
-   {/tab}
    
-   {tab(Security group)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
       
    The rule will allow traffic exchange with nodes that have the specified security group assigned.
 
    In the box that appears, select the security group.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
    
 1. (Optional) Click **Add description** and in the box that appears, describe the new rule.
 1. Click **Save rule**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli). Also check that you can sign in the OpenStack CLI.
 
@@ -210,15 +253,19 @@ Available arguments for the rule creation command:
 - `--egress` - apply the rule for outgoing traffic.
 - `--ethertype` - EtherType value (IPv4, IPv6).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting rule {params[number=1.5;position=prefix;anchor=vnet-secgroups-delete-rule]}
 
-## {heading(Deleting rule)[id=vnet-secgroups-delete-rule]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -228,9 +275,10 @@ Available arguments for the rule creation command:
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the rule you want to delete and select **Delete** button.
 1. Press the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli). Also check that you can sign in the OpenStack CLI.
 
@@ -246,17 +294,21 @@ openstack security group rule show <rule ID>
 openstack security group rule delete <rule ID>
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Assigning rule group to instance)[id=vnet-secgroups-instance-add-sg]}
+## Assigning rule group to instance {params[number=1.6;position=prefix;anchor=vnet-secgroups-instance-add-sg]}
 
 To apply a rule set to a virtual machine, the security group that contains the rule set must be applied to the virtual machine.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -266,9 +318,10 @@ To apply a rule set to a virtual machine, the security group that contains the r
 1. Select the instances to which the group will be added.
 1. Click **Add Rule Group**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli). Also check that you can sign in the OpenStack CLI.
 
@@ -278,19 +331,43 @@ To apply a rule set to a virtual machine, the security group that contains the r
 openstack server add security group <instance ID> <security group ID>
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Assigning a security group to a port {params[number=1.7;position=prefix;anchor=vnet-secgroups-port-set-sg]}
 
-## {heading(Assigning a security group to a port)[id=vnet-secgroups-port-set-sg]}
 
-{include(/en/_includes/_sg-port-set.md)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Detaching group from instance)[id=vnet-secgroups-instance-remove-sg]}
 
-{tabs}
 
-{tab(Management console)}
+1. Make sure the OpenStack client [is installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), and [authenticate](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. [Get the name or ID](../../../../networks/vnet/instructions/ports#vnet-ports-view) of the desired port.
+1. [Get the name or ID](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view) of the desired security group.
+1. Assign the security group to the port:
+
+   ```console
+   openstack port set --security-group <GROUP_NAME_OR_ID> <PORT_NAME_OR_ID>
+   ```
+
+</tabpanel>
+</tabs>
+
+
+## Detaching group from instance {params[number=1.8;position=prefix;anchor=vnet-secgroups-instance-remove-sg]}
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -300,9 +377,10 @@ openstack server add security group <instance ID> <security group ID>
 1. Click the trash can icon.
 1. Press the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli). Also check that you can sign in the OpenStack CLI.
 
@@ -312,25 +390,76 @@ openstack server add security group <instance ID> <security group ID>
 openstack server remove security group <instance ID> <security group ID>
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Unassigning a security group from a port {params[number=1.9;position=prefix;anchor=vnet-secgroups-port-unset-sg]}
 
-## {heading(Unassigning a security group from a port)[id=vnet-secgroups-port-unset-sg]}
 
-{include(/en/_includes/_sg-port-unset.md)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Deleting security group)[id=vnet-secgroups-delete]}
 
-{tabs}
 
-{tab(Management console)}
+1. Make sure the OpenStack client [is installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), and [authenticate](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. [Get the name or ID](../../../../networks/vnet/instructions/ports#vnet-ports-view) of the desired port.
+1. [Get the name or ID](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view) of the desired security group.
+1. Detach from the port:
 
-{note:warn}
+   <tabs>
+   <tablist>
+   <tab>One security group</tab>
+   <tab>All security groups</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   openstack port unset --security-group <GROUP_NAME_OR_ID> <PORT_NAME_OR_ID>
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   openstack port set --no-security-group <PORT_NAME_OR_ID>
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>
+
+</tabpanel>
+</tabs>
+
+
+## Deleting security group {params[number=1.10;position=prefix;anchor=vnet-secgroups-delete]}
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+<warn>
+
+
 
 A group cannot be removed as long as there are ports that use this group. Also, the `default` security group and other preset groups cannot be removed.
 
-{/note}
+</warn>
 
 This is a group operation: if necessary, you can delete several security groups at once by selecting them using the checkboxes.
 
@@ -339,9 +468,10 @@ This is a group operation: if necessary, you can delete several security groups 
 1. Go to **Virtual networks** → **Firewall settings**.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the security group you want to delete and select **Delete** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli). Also check that you can sign in the OpenStack CLI.
 
@@ -351,6 +481,5 @@ This is a group operation: if necessary, you can delete several security groups 
 openstack security group delete <security group ID>
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

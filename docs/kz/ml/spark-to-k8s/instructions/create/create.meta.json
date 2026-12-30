@@ -1,14 +1,8 @@
 {
-  "title": "Spark кластерін құру",
-  "shortDescription": "VK Cloud-та Spark кластерін қалай өрістету керек",
-  "metaDescription": "Spark VK Cloud: жаңа кластерді құру.",
-  "sectionTitle": "Spark кластерін құру",
-  "icon": "",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "629a80fe-9532-49de-ab70-1f751aeebb6d"
+    "title": "Spark кластерін құру",
+    "shortDescription": "VK Cloud-та Spark кластерін қалай өрістету керек",
+    "metaDescription": "Spark VK Cloud: жаңа кластерді құру.",
+    "sectionTitle": "Spark кластерін құру",
+    "icon": "",
+    "weight": 0
 }

@@ -1,15 +1,15 @@
-# {heading(Настройка публичного доступа через продвинутый маршрутизатор)[id=bare-metal-configure-public-access]}
+# Настройка публичного доступа через продвинутый маршрутизатор {params[number=1;position=prefix;anchor=bare-metal-configure-public-access]}
 
-Настроить доступ к серверу Bare Metal через IP-адрес {linkto(../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net)[text=внешней сети]} можно с помощью {linkto(../../../../networks/vnet/concepts/router#vnet-router-advanced)[text=продвинутых маршрутизаторов]}.
+Настроить доступ к серверу Bare Metal через IP-адрес [внешней сети](../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net) можно с помощью [продвинутых маршрутизаторов](../../../../networks/vnet/concepts/router#vnet-router-advanced).
 
-## {heading(Подготовительные шаги)[id=bare-metal-router-preparatory-steps]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=bare-metal-router-preparatory-steps]}
 
-1. Если у вас нет сервера Bare Metal, {linkto(../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order)[text=закажите]} его.
-1. {linkto(../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=Создайте]} продвинутый маршрутизатор.
+1. Если у вас нет сервера Bare Metal, [закажите](../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-order) его.
+1. [Создайте](../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add) продвинутый маршрутизатор.
 
-## {heading({counter(TOC)}. Получите информацию о сети сервера)[id=bare-metal-router-get-info]}
+## 1. Получите информацию о сети сервера {params[number=1.2;position=prefix;anchor=bare-metal-router-get-info]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **Серверы**.
 1. В списке серверов Bare Metal нажмите на имя нужного сервера.
 1. Перейдите на вкладку **Сеть**.
@@ -21,9 +21,9 @@
    - CIDR: `10.0.0.0/24`;
    - IP-адрес: `10.0.0.2`.
 
-## {heading({counter(TOC)}. Настройте продвинутый маршрутизатор)[id=bare-metal-router-settings]}
+## 2. Настройте продвинутый маршрутизатор {params[number=1.3;position=prefix;anchor=bare-metal-router-settings]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Нажмите на название нужного маршрутизатора.
 1. Перейдите на вкладку **Интерфейсы**.
@@ -41,7 +41,7 @@
 
    1. Нажмите **Добавить интерфейс**.
    1. Введите имя интерфейса.
-   1. Выберите любую подсеть из {linkto(../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net)[text=внешней сети]} `internet`.
+   1. Выберите любую подсеть из [внешней сети](../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net) `internet`.
    1. Нажмите **Добавить**.
    1. Запишите внешний IP-адрес добавленного интерфейса.
 
@@ -57,37 +57,46 @@
    1. В качестве **IP после трансляции** укажите внутренний IP-адрес сервера Bare Metal `10.0.0.2`.
    1. Нажмите **Добавить**.
 
-## {heading({counter(TOC)}. Настройте доступ по паролю)[id=bare-metal-router-assets]}
+## 3. Настройте доступ по паролю {params[number=1.4;position=prefix;anchor=bare-metal-router-assets]}
 
 Настройте доступ по паролю, если это еще не сделано:
 
-1. {linkto(../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix)[text=Подключитесь]} к серверу Bare Metal по SSH с помощью внутреннего IP-адреса.
+1. [Подключитесь](../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix) к серверу Bare Metal по SSH с помощью внутреннего IP-адреса.
 
-   Для выполнения этого шага понадобится создать промежуточный хост в виде {linkto(../../../../computing/iaas/concepts/vm#iaas-concepts-vm)[text=виртуальной машины]} с {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адресом]}.
+   Для выполнения этого шага понадобится создать промежуточный хост в виде [виртуальной машины](../../../../computing/iaas/concepts/vm#iaas-concepts-vm) с [Floating IP-адресом](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip).
 
 1. Если вы пользуетесь учетной записью `root`, создайте отдельного пользователя с группой `sudo`:
 
-   {tabs}
-    
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>CentOS/RHEL/AlmaLinux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```shell
    sudo useradd -m <ИМЯ_ПОЛЬЗОВАТЕЛЯ> \
    sudo usermod -aG sudo <ИМЯ_ПОЛЬЗОВАТЕЛЯ>
    ```
 
-   {/tab}
-
-   {tab(CentOS/RHEL/AlmaLinux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```shell
    sudo useradd -m <ИМЯ_ПОЛЬЗОВАТЕЛЯ> \
    sudo usermod -aG wheel <ИМЯ_ПОЛЬЗОВАТЕЛЯ>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Установите пароль:
 
@@ -95,13 +104,17 @@
    sudo passwd <ИМЯ_ПОЛЬЗОВАТЕЛЯ>
    ```
 
-   Здесь `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя вашей учетной записи. Если ОС устанавливалась из образов {var(cloud)}, можно использовать имя {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=учетной записи по умолчанию]}.
+   Здесь `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя вашей учетной записи. Если ОС устанавливалась из образов VK Cloud, можно использовать имя [учетной записи по умолчанию](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account).
 
-   {note:info}
+   <info>
+
+   
 
    Заданный пароль может быть использован только для доступа через VNC-консоль. Подключение по SSH по-прежнему выполняется только через ключевую пару.
 
-   {/note}
+   
+
+   </info>
 
 1. Завершите SSH-сессию:
 
@@ -109,9 +122,9 @@
    quit
    ```
 
-## {heading({counter(TOC)}. Настройте сеть в ОС)[id=bare-metal-router-settings-os]}
+## 4. Настройте сеть в ОС {params[number=1.5;position=prefix;anchor=bare-metal-router-settings-os]}
 
-1. {linkto(../../../../computing/bare-metal/connect/console#bare-metal-console)[text=Подключитесь]} к серверу через VNC-консоль.
+1. [Подключитесь](../../../../computing/bare-metal/connect/console#bare-metal-console) к серверу через VNC-консоль.
 1. Введите имя пользователя и нажмите ENTER.
 1. Введите пароль.
 
@@ -156,20 +169,24 @@
       sudo ip route add default via 10.0.0.3 dev eth0
       ```
 
-   {note:info}
+   <info>
+
+   
 
    Измененный маршрут сохраняется до перезагрузки сервера. После перезагрузки настройку сети нужно будет выполнить повторно.
 
-   Чтобы маршрут не сбрасывался, {linkto(../../../../computing/iaas/how-to-guides/interface-settings-check#iaas-interface-settings-check)[text=настройте]} конфигурацию сетевого интерфейса в ОС, используя параметры сети, полученные на первом шаге. Для шлюза укажите IP-адрес, присвоенный внутреннему интерфейсу.
+   Чтобы маршрут не сбрасывался, [настройте](../../../../computing/iaas/how-to-guides/interface-settings-check#iaas-interface-settings-check) конфигурацию сетевого интерфейса в ОС, используя параметры сети, полученные на первом шаге. Для шлюза укажите IP-адрес, присвоенный внутреннему интерфейсу.
 
-   {/note}
+   
 
-1. {linkto(../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix)[text=Подключитесь]} к серверу по SSH по внешнему адресу.
+   </info>
 
-## {heading(Удалите неиспользуемые ресурсы)[id=bare-metal-router-clean-up]}
+1. [Подключитесь](../../../../computing/bare-metal/connect/connect-nix#bare-metal-connect-nix) к серверу по SSH по внешнему адресу.
+
+## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=bare-metal-router-clean-up]}
 
 Созданные ресурсы тарифицируются и потребляют вычислительные ресурсы. Если они вам больше не нужны:
 
-- {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Остановите]} промежуточный хост, чтобы воспользоваться им позже, или {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=удалите]} его навсегда.
-- {linkto(../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete)[text=Откажитесь]} от аренды сервера Bare Metal.
-- {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Удалите Floating IP-адрес]}, назначенный промежуточному хосту. Присутствующие в проекте Floating IP-адреса тарифицируются, даже если не привязаны к какому-либо сервису.
+- [Остановите](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) промежуточный хост, чтобы воспользоваться им позже, или [удалите](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) его навсегда.
+- [Откажитесь](../../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete) от аренды сервера Bare Metal.
+- [Удалите Floating IP-адрес](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete), назначенный промежуточному хосту. Присутствующие в проекте Floating IP-адреса тарифицируются, даже если не привязаны к какому-либо сервису.

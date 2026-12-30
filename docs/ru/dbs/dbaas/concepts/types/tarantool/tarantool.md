@@ -1,4 +1,4 @@
-# {heading(Tarantool)[id=dbaas-concepts-tarantool]}
+# Tarantool {params[number=1;position=prefix;anchor=dbaas-concepts-tarantool]}
 
 [Tarantool](https://www.tarantool.io/ru/) — это платформа in-memory вычислений, включающая в себя СУБД NoSQL-типа и встроенный Lua-сервер приложений.
 
@@ -25,7 +25,7 @@ Tarantool хорошо подходит для задач создания:
 
 Для конфигурации Enterprise используется [Tarantool Enterprise Edition](https://www.tarantool.io/ru/enterprise_doc/), для конфигурации Data Grid — система интеграции данных [Tarantool Data Grid](https://www.tarantool.io/ru/datagrid/).
 
-## {heading(Что дальше)[id=dbaas-concepts-tarantool-whats-next]}
+## Что дальше {params[number=1.1;position=prefix;anchor=dbaas-concepts-tarantool-whats-next]}
 
-- {linkto(../../../instructions/create#dbaas-create)[text=Создайте]} инстанс СУБД.
-- {linkto(../../../connect#dbaas-connect)[text=Подключитесь]} к СУБД.
+- [Создайте](../../../instructions/create#dbaas-create) инстанс СУБД.
+- [Подключитесь](../../../connect#dbaas-connect) к СУБД.

@@ -1,48 +1,54 @@
-# {heading(Microsoft)[id=vm-licenses-microsoft]}
+# Microsoft {params[number=1;position=prefix;anchor=vm-licenses-microsoft]}
 
-Платформа {var(cloud)} позволяет создавать виртуальные машины с предустановленными лицензионными копиями операционных систем Microsoft Windows Server, а также использовать дополнительные программные продукты Microsoft — полный перечень доступен в [прайс-листе](https://cloud.vk.ru/pricelist).
+Платформа VK Cloud позволяет создавать виртуальные машины с предустановленными лицензионными копиями операционных систем Microsoft Windows Server, а также использовать дополнительные программные продукты Microsoft — полный перечень доступен в [прайс-листе](https://cloud.vk.ru/pricelist).
 
-{note:warn}
-{var(cloud)} предоставляет ПО Microsoft по лицензионному соглашению Service Provider License Agreement (SPLA). В рамках этого соглашения ПО Microsoft можно эксплуатировать только на виртуальных машинах в облаке {var(cloud)}. Использование собственных лицензий (BYOL) не поддерживается.
-{/note}
+<warn>
 
-## {heading(Условия использования)[id=vm-licenses-microsoft-use-conditions]}
+
+VK Cloud предоставляет ПО Microsoft по лицензионному соглашению Service Provider License Agreement (SPLA). В рамках этого соглашения ПО Microsoft можно эксплуатировать только на виртуальных машинах в облаке VK Cloud. Использование собственных лицензий (BYOL) не поддерживается.
+
+</warn>
+
+## Условия использования {params[number=1.1;position=prefix;anchor=vm-licenses-microsoft-use-conditions]}
 
 При возникновении вопросов по лицензированию и прав на использование ПО Microsoft обратитесь к своему юридическому отделу или торговым представителям Microsoft.
 
 Используя данный продукт, вы соглашаетесь с условиями использования следующих продуктов: [Microsoft](https://www.microsoft.com/licensing/docs/view/Services-Provider-Use-Rights-SPUR?lang=1).
 
-## {heading(Цена)[id=vm-licenses-microsoft-price]}
+## Цена {params[number=1.2;position=prefix;anchor=vm-licenses-microsoft-price]}
 
 Цену за месяц использования ПО можно узнать:
 
 - в [прайс-листе](https://cloud.vk.ru/pricelist);
-- при {linkto(../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создании]} виртуальной машины (ВМ);
+- при [создании](../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) виртуальной машины (ВМ);
 - в [настройках проекта](https://msk.cloud.vk.ru/app/project/) на вкладке **Цены**.
 - в разделе **Баланс** [личного кабинета](https://msk.cloud.vk.ru/app/services/billing).
 
-## {heading(Требования к ВМ для автоматической активации лицензий)[id=vm-licenses-microsoft-requirements]}
+## Требования к ВМ для автоматической активации лицензий {params[number=1.3;position=prefix;anchor=vm-licenses-microsoft-requirements]}
 
-Для автоматической активации лицензий на продукты Microsoft Windows Server и Microsoft Office, приобретенные у {var(cloud)}:
+Для автоматической активации лицензий на продукты Microsoft Windows Server и Microsoft Office, приобретенные у VK Cloud:
 
-- ВМ должна быть доступна через интернет. Если доступ осуществляется не по IP-адресу, предоставленному {var(cloud)}, необходимо сообщить IP-адрес виртуальной машины в обратитесь в [техническую поддержку](/ru/contacts).
+- ВМ должна быть доступна через интернет. Если доступ осуществляется не по IP-адресу, предоставленному VK Cloud, необходимо сообщить IP-адрес виртуальной машины в обратитесь в [техническую поддержку](/ru/contacts).
 - На ВМ должен быть открыт порт TCP 1688.
 
 Поскольку ВМ с ОС Windows регулярно продлевает свою активацию, необходимо обеспечить связь ВМ с сервером активации в течение всего срока существования ВМ.
 
-## {heading(Windows Server)[id=vm-licenses-microsoft-windows-server]}
+## Windows Server {params[number=1.4;position=prefix;anchor=vm-licenses-microsoft-windows-server]}
 
-При создании ВМ с ОС Microsoft Windows автоматически разворачивается лицензионная копия ОС выбранной редакции. Лицензия будет активирована автоматически при включении ВМ, если соблюдены {linkto(#vm-licenses-microsoft-requirements)[text=требования к ВМ]}.
+При создании ВМ с ОС Microsoft Windows автоматически разворачивается лицензионная копия ОС выбранной редакции. Лицензия будет активирована автоматически при включении ВМ, если соблюдены [требования к ВМ](#vm-licenses-microsoft-requirements).
 
-Доступные редакции Microsoft Windows Server отображаются в раскрывающемся списке **Операционная система** при создании ВМ через [личный кабинет](https://msk.cloud.vk.ru/app/services/infra/servers/add) {var(cloud)}.
+Доступные редакции Microsoft Windows Server отображаются в раскрывающемся списке **Операционная система** при создании ВМ через [личный кабинет](https://msk.cloud.vk.ru/app/services/infra/servers/add) VK Cloud.
 
 Каждые 2 vCPU виртуальной машины с ОС Windows требуют использования одной лицензии. Например, при создании ВМ с 5 vCPU понадобится 3 лицензии Windows Server. При изменении типа виртуальной машины количество лицензий будет изменено в соответствии с количеством виртуальных ядер измененной конфигурации.
 
-{note:info}
-Оплата лицензий не требует дополнительных действий и будет списываться автоматически в соответствии с конфигурацией созданной виртуальной машины.
-{/note}
+<info>
 
-## {heading(Remote Desktop Services)[id=vm-licenses-microsoft-rds]}
+
+Оплата лицензий не требует дополнительных действий и будет списываться автоматически в соответствии с конфигурацией созданной виртуальной машины.
+
+</info>
+
+## Remote Desktop Services {params[number=1.5;position=prefix;anchor=vm-licenses-microsoft-rds]}
 
 По умолчанию после установки ОС Windows Server доступно только два одновременных подключения к виртуальной машине (консоль и RDP).
 
@@ -58,13 +64,16 @@
 
 Если RDS-сервер входит в домен Active Directory, доступны оба типа лицензии.
 
-Лицензия потребуется для каждого пользователя ОС, который подключается с использованием протокола удаленных рабочих столов (RDP). Активация сервиса удаленных рабочих столов полностью замещает доступное по умолчанию подключение по RDP. Для активации лицензий клиентского доступа {linkto(../../../computing/iaas/instructions/vm/vm-lic-manage#iaas-vm-lic-manage)[text=воспользуйтесь инструкцией]}.
+Лицензия потребуется для каждого пользователя ОС, который подключается с использованием протокола удаленных рабочих столов (RDP). Активация сервиса удаленных рабочих столов полностью замещает доступное по умолчанию подключение по RDP. Для активации лицензий клиентского доступа [воспользуйтесь инструкцией](../../../computing/iaas/instructions/vm/vm-lic-manage#iaas-vm-lic-manage).
 
-{note:warn}
-Лицензии на Remote Desktop Services могут быть предоставлены только на лицензионную копию операционной системы MS Windows, приобретенную в {var(cloud)}.
-{/note}
+<warn>
 
-## {heading(SQL Server)[id=vm-licenses-microsoft-sql]}
+
+Лицензии на Remote Desktop Services могут быть предоставлены только на лицензионную копию операционной системы MS Windows, приобретенную в VK Cloud.
+
+</warn>
+
+## SQL Server {params[number=1.6;position=prefix;anchor=vm-licenses-microsoft-sql]}
 
 Система управления базами данных SQL Server доступна для установки в виде готового образа с предустановленной копией SQL Server. Сообщите в [техническую поддержку](/ru/contacts) идентификатор ВМ, на которой он используется.
 

@@ -1,22 +1,8 @@
 {
-  "title": "Резервное копирование по стратегии GFS",
-  "shortDescription": "Стратегия долгосрочного хранения резервных копий GFS",
-  "metaDescription": "Резервное копирование по стратегии GFS (Grandfather-Father-Son) в Cloud Backup: принцип работы и правила долгосрочного хранения резервных копий.",
-  "sectionTitle": "Резервное копирование по стратегии GFS",
-  "icon": "",
-  "weight": 3,
-  "additionalUuids": [
-    "32918039-cfc5-49f5-9300-a6b2422af0f5"
-  ],
-  "uuid": "b7a9313e-012d-40a1-9b6c-0ab9f5ad614a",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Резервное копирование по стратегии GFS",
+    "shortDescription": "Стратегия долгосрочного хранения резервных копий GFS",
+    "metaDescription": "Узнайте, как работает резервное копирование по стратегии GFS (Grandfather-Father-Son) в Cloud Backup: принцип работы и правила долгосрочного хранения резервных копий.",
+    "sectionTitle": "Резервное копирование по стратегии GFS",
+    "icon": "",
+    "weight": 4
 }

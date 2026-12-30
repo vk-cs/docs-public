@@ -1,8 +1,8 @@
-# {heading(Структура сервисного пакета)[id=ib_structure]}
+# Структура сервисного пакета {params[number=1;position=prefix;anchor=ib_structure]}
 
 Структура файлов сервисного пакета определяется версией генератора JSON-файла. Генератор преобразует файлы из сервисного пакета в JSON-файл, который необходим брокеру для интеграции image-based приложения с магазином. Версия генератора указывается в файле `version.yaml`.
 
-## {heading(Генератор JSON-файла 0.0.1)[id=ib_structure_file]}
+## Генератор JSON-файла 0.0.1 {params[number=1.1;position=prefix;anchor=ib_structure_file]}
 
 Чтобы создать файловую структуру для генератора JSON-файла 0.0.1:
 
@@ -19,7 +19,7 @@
    * Файл `service.yaml` — описывает параметры сервиса и его тарифные планы.
    * Директория `images` — содержит файл с изображением иконки сервиса в магазине.
 
-      * Файл с расширением `png` или `svg`, использующийся как иконка сервиса (подробнее — в разделе {linkto(../../service_description#service_description_icon)[text=%text]}). Имя файла используется в параметре `icon` при заполнении файла `service.yaml`.
+      * Файл с расширением `png` или `svg`, использующийся как иконка сервиса (подробнее — в разделе [Иконка](../../service_description#service_description_icon)). Имя файла используется в параметре `icon` при заполнении файла `service.yaml`.
 
          Размер файла должен не должен превышать 1 МБ. Размер изображения должен быть не менее 62×62 пикселя.
 
@@ -38,13 +38,17 @@
             * Файл `deploy.tf` — манифест, описывающий инфраструктуру и процесс развертывания конкретного тарифного плана сервиса в облачной платформе.
             * Файл `settings.yaml` (опционально) — настройки выполнения манифеста.
 
-{note:warn}
+<warn>
+
+
 
 Для имен файлов и директорий используйте латинские буквы и знаки нижнего подчеркивания в качестве разделителей. В именах не рекомендуется использовать пробелы.
 
-{/note}
+</warn>
 
-{cut(Структура файлов сервисного пакета для генератора JSON-файла 0.0.1)}
+<details>
+<summary>Структура файлов сервисного пакета для генератора JSON-файла 0.0.1</summary>
+
 
 ```text
 image_based_service
@@ -70,16 +74,20 @@ image_based_service
 ├── service.yaml
 └── version.yaml
 ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 
 Настройки Terraform, размещаемые в директории `deployment`, вместо одного файла `deploy.tf` могут быть описаны в нескольких манифестах `.tf`.
 
-{/note}
+</info>
 
-{caption(Пример содержимого директории `deployment` с несколькими манифестами `.tf`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример содержимого директории `deployment` с несколькими манифестами `.tf`</div>
+<div class="pp-caption-block__content">
+
 ```text
 image_based_service/plans/free/deployment
 │
@@ -90,4 +98,6 @@ image_based_service/plans/free/deployment
 ├── secgroup.tf
 └── variables.tf
 ```
-{/caption}
+
+</div>
+</div>

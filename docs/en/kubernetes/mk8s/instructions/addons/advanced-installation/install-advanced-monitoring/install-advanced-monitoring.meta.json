@@ -1,14 +1,8 @@
 {
-  "title": "Kube Prometheus Stack",
-  "shortDescription": "",
-  "metaDescription": "Configuring and installing an add-on with monitoring tools",
-  "sectionTitle": "Kube Prometheus Stack",
-  "icon": "",
-  "weight": 160,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "696e52a1-e291-4393-a34e-fd93d0eecf54"
+    "title": "Kube Prometheus Stack",
+    "shortDescription": "",
+    "metaDescription": "Configuring and installing an add-on with monitoring tools",
+    "sectionTitle": "Kube Prometheus Stack",
+    "icon": "",
+    "weight": 160
 }

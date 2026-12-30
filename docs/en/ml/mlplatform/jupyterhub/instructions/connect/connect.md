@@ -1,8 +1,12 @@
 1. [Create a user](../manage#create-users) for the instance or ask the instance owner to create and provide you with user credentials.
 
-    {note:err}
+    <err>
+
+    
     Do not run an instance under an administrator account. If the administrator places the instance in an inoperative state, the instance cannot be restored.
-    {/note}
+    
+
+    </err>
 
 1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **ML Platform** → **Instances**.

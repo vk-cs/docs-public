@@ -1,14 +1,8 @@
 {
-  "title": "Cloud ML Platform кітапханасы",
-  "shortDescription": "Кітапханамен жұмыс істеу туралы ақпарат және Managed Spark үшін қолданылатын әдістер анықтамалығы",
-  "metaDescription": "Cloud ML Platform Python кітапханасының құжаттамасы (Managed Spark үшін).",
-  "sectionTitle": "Cloud ML Platform кітапханасы",
-  "icon": "",
-  "weight": 50,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "a817ba5d-6e63-4ab6-baf7-3f5163a1b862"
+    "title": "Cloud ML Platform кітапханасы",
+    "shortDescription": "Кітапханамен жұмыс істеу туралы ақпарат және Managed Spark үшін қолданылатын әдістер анықтамалығы",
+    "metaDescription": "Cloud ML Platform Python кітапханасының құжаттамасы (Managed Spark үшін).",
+    "sectionTitle": "Cloud ML Platform кітапханасы",
+    "icon": "",
+    "weight": 50
 }

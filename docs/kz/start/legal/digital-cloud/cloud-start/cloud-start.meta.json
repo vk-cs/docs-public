@@ -1,25 +1,10 @@
 {
-  "title": "«Облачный апгрейд» акциясының ережелері",
-  "shortDescription": "",
-  "metaDescription": "«Облачный апгрейд» акциясының ережелері",
-  "sectionTitle": "«Облачный апгрейд» акциясының ережелері",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 20,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "77004bc8-7956-4806-b56d-187d21f8a009"
+    "title": "«Облачный апгрейд» акциясының ережелері",
+    "shortDescription": "",
+    "metaDescription": "«Облачный апгрейд» акциясының ережелері",
+    "sectionTitle": "«Облачный апгрейд» акциясының ережелері",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 20
 }

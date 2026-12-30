@@ -1,6 +1,6 @@
-# {heading(Загрузка аудитных логов в SIEM ArcSight и поиск событий)[id=audit-logs-arcsight]}
+# Загрузка аудитных логов в SIEM ArcSight и поиск событий {params[number=1;position=prefix;anchor=audit-logs-arcsight]}
 
-С помощью сервиса Cloud Audit и {var(s3)} можно настроить передачу аудитных логов платформы {var(cloud)} в SIEM-систему ArcSight для соответствия требованиям политик безопасности (PCI DSS, GDPR, 152-ФЗ). Сервис Cloud Audit собирает события безопасности от облачных сервисов и виртуальных машин {var(cloud)} — как управляющего слоя (кто создал бакет, кто изменил настройки), так и слоя данных — и передает их в ArcSight в формате CEF (Common Event Format).
+С помощью сервиса Cloud Audit и VK Object Storage можно настроить передачу аудитных логов платформы VK Cloud в SIEM-систему ArcSight для соответствия требованиям политик безопасности (PCI DSS, GDPR, 152-ФЗ). Сервис Cloud Audit собирает события безопасности от облачных сервисов и виртуальных машин VK Cloud — как управляющего слоя (кто создал бакет, кто изменил настройки), так и слоя данных — и передает их в ArcSight в формате CEF (Common Event Format).
 
 Для примера далее используются следующие данные:
 
@@ -11,42 +11,50 @@
 - Тестовый адрес пользователя: `admin@example.com`
 - Тестовый IP-адрес пользователя: `203.0.113.50`
 
-## {heading(Подготовительные шаги)[id=audit-logs-arcsight-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=audit-logs-arcsight-prepare]}
 
-1. {linkto(../../../../access/iam/instructions/access-manage#iam-access-manage-view-user)[text=Убедитесь]}, что у вас есть доступ к личному кабинету {var(cloud)} с одной из {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic)[text=базовых ролей]}: `Владелец проекта`, `Суперадминистратор`, `Администратор проекта` или `Наблюдатель`.
+1. [Убедитесь](../../../../access/iam/instructions/access-manage#iam-access-manage-view-user), что у вас есть доступ к личному кабинету VK Cloud с одной из [базовых ролей](../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic): `Владелец проекта`, `Суперадминистратор`, `Администратор проекта` или `Наблюдатель`.
 
-1. Создайте аккаунт для сервиса {var(s3)}, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
+   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
    1. Задайте имя аккаунта.
    1. Нажмите кнопку **Создать**.
    1. В открывшемся окне скопируйте и сохраните идентификатор ключа доступа (**Access Key ID**) и секретный ключ (**Secret Key**).
 
-      {note:warn}
+      <warn>
+
+      
       После закрытия окна восстановить секретный ключ будет невозможно. Если ключ утерян, создайте новый.
-      {/note}
+      
 
-1. Убедитесь, что SIEM-система ArcSight развернута и доступна для сетевого подключения со стороны {var(cloud)}.
-1. Откройте порт вашей SIEM-системы на прием сообщений от {var(cloud)}. Подробнее о необходимых настройках в официальной документации ArcSight.
+      </warn>
 
-   {note:warn}
+1. Убедитесь, что SIEM-система ArcSight развернута и доступна для сетевого подключения со стороны VK Cloud.
+1. Откройте порт вашей SIEM-системы на прием сообщений от VK Cloud. Подробнее о необходимых настройках в официальной документации ArcSight.
+
+   <warn>
+
+   
    Для использования шифрования данных при передаче подготовьте TLS-ключ в формате PEM от вашего провайдера. Он потребуется при настройке подключения с протоколом `TCP over TLS`.
-   {/note}
+   
 
-1. (Опционально) {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Создайте]} бакет в {var(s3)}, если требуется хранить архив аудитных логов. Для обеспечения неизменяемости логов включите {linkto(../../concepts/objects-lock#s3-concepts-object-lock)[text=блокировку объектов]} в строгом режиме (`COMPLIANCE`).
+   </warn>
 
-## {heading(1. Создайте SIEM-подключение в личном кабинете)[id=audit-logs-arcsight-create-connection]}
+1. (Опционально) [Создайте](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) бакет в VK Object Storage, если требуется хранить архив аудитных логов. Для обеспечения неизменяемости логов включите [блокировку объектов](../../concepts/objects-lock#s3-concepts-object-lock) в строгом режиме (`COMPLIANCE`).
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+## 1. Создайте SIEM-подключение в личном кабинете {params[number=1.2;position=prefix;anchor=audit-logs-arcsight-create-connection]}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Мониторинг → Журнал событий**.
 1. Нажмите кнопку **Настройки** и перейдите на вкладку **SIEM**.
 1. Нажмите кнопку **Создать подключение**.
 1. Укажите параметры подключения:
 
    - **Название**: `ArcSight-Production`.
-   - **Точка подключения**: `192.168.1.100:514` — IP-адрес вашей SIEM-системы ArcSight и порт, открытый для приема сообщений от {var(cloud)}.
+   - **Точка подключения**: `192.168.1.100:514` — IP-адрес вашей SIEM-системы ArcSight и порт, открытый для приема сообщений от VK Cloud.
    - **Протокол передачи данных**: выберите `TCP over TLS` для шифрования передаваемых данных.
    - **Ключ для TLS**: вставьте значение ключа для TLS от вашего провайдера в формате PEM.
    - **Формат сообщения**: выберите `CEF (Common Event Format)` — стандартный формат для передачи событий безопасности в SIEM-системы, включая ArcSight. Альтернативно доступен формат `RAW (Syslog RFC5424)`.
@@ -55,33 +63,40 @@
 
    - **Отключено** — получать информацию обо всех событиях.
    - **Системные фильтры** — выбрать события по параметрам **Статус** или **Источник**. Доступные значения: `Отсылать только выбранное`, `Отсылать все кроме`.
-   - **Свой запрос** — создать фильтр с помощью {linkto(../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language)[text=языка поисковых запросов]}.
+   - **Свой запрос** — создать фильтр с помощью [языка поисковых запросов](../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language).
 
 1. Нажмите кнопку **Создать**.
 1. Дождитесь окончания проверки подключения и нажмите кнопку **Активировать**.
 
-   {note:info}
-   Активным может быть только одно SIEM-подключение. Если активировать новое подключение, предыдущее будет остановлено. Вы сможете {linkto(../../../../monitoring-services/event-log/instructions/siem-integration#event-log-activate-siem-connection)[text=активировать]} остановленное подключение позднее.
-   {/note}
+   <info>
 
-## {heading(2. Настройте прием событий в ArcSight)[id=audit-logs-arcsight-configure-arcsight]}
+   
+   Активным может быть только одно SIEM-подключение. Если активировать новое подключение, предыдущее будет остановлено. Вы сможете [активировать](../../../../monitoring-services/event-log/instructions/siem-integration#event-log-activate-siem-connection) остановленное подключение позднее.
+   
 
-После активации подключения в {var(cloud)} события начнут поступать в ArcSight в формате CEF через протокол TCP over TLS.
+   </info>
+
+## 2. Настройте прием событий в ArcSight {params[number=1.3;position=prefix;anchor=audit-logs-arcsight-configure-arcsight]}
+
+После активации подключения в VK Cloud события начнут поступать в ArcSight в формате CEF через протокол TCP over TLS.
 
 Для приема событий в ArcSight настройте SmartConnector (или аналогичный приемник) на прослушивание TCP-трафика в формате CEF на порту `514`. Конкретные шаги зависят от версии ArcSight и описаны в документации Micro Focus.
 
-{note:warn}
-Убедитесь, что сетевые правила (firewall, security groups) разрешают входящий TCP-трафик на порт `514` от IP-адресов {var(cloud)}.
-{/note}
+<warn>
 
-## {heading(3. Настройте фильтрацию событий для передачи в ArcSight)[id=audit-logs-arcsight-filter]}
+
+Убедитесь, что сетевые правила (firewall, security groups) разрешают входящий TCP-трафик на порт `514` от IP-адресов VK Cloud.
+
+</warn>
+
+## 3. Настройте фильтрацию событий для передачи в ArcSight {params[number=1.4;position=prefix;anchor=audit-logs-arcsight-filter]}
 
 Чтобы сократить объем передаваемых данных и получать в ArcSight только события, релевантные требованиям комплаенса, настройте фильтрацию с помощью языка поисковых запросов Cloud Audit.
 
 1. Перейдите в раздел **Мониторинг → Журнал событий**.
 1. Нажмите кнопку **Настройки** и перейдите на вкладку **SIEM**.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для подключения `ArcSight-Production` и выберите пункт **Настроить**.
-1. В разделе **Тип фильтрации** выберите **Свой запрос** и укажите фильтр. Например, чтобы передавать только события, связанные с {var(s3)} и критические события:
+1. В разделе **Тип фильтрации** выберите **Свой запрос** и укажите фильтр. Например, чтобы передавать только события, связанные с VK Object Storage и критические события:
 
    ```sql
    resource.type: "s3" OR severity >= WARNING
@@ -107,9 +122,9 @@
 1. Нажмите кнопку **Сохранить изменения**.
 1. Дождитесь окончания проверки подключения и нажмите кнопку **Активировать**.
 
-## {heading(4. Выполните поиск подозрительной активности в журнале событий)[id=audit-logs-arcsight-search]}
+## 4. Выполните поиск подозрительной активности в журнале событий {params[number=1.5;position=prefix;anchor=audit-logs-arcsight-search]}
 
-Сервис Cloud Audit предоставляет {linkto(../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language)[text=язык поисковых запросов]} для поиска подозрительной активности в журнале событий. Используйте поисковые запросы в личном кабинете {var(cloud)} для расследования инцидентов, выявленных в ArcSight, или для самостоятельного анализа.
+Сервис Cloud Audit предоставляет [язык поисковых запросов](../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language) для поиска подозрительной активности в журнале событий. Используйте поисковые запросы в личном кабинете VK Cloud для расследования инцидентов, выявленных в ArcSight, или для самостоятельного анализа.
 
 1. Перейдите в раздел **Мониторинг → Журнал событий**.
 1. Нажмите кнопку **Поиск и фильтры**.
@@ -117,77 +132,88 @@
 
 Примеры поисковых запросов для выявления подозрительной активности:
 
-{cut(Доступ с нового IP-адреса)}
+<details>
+<summary>Доступ с нового IP-адреса</summary>
+
 
 Найдите все события от пользователя `admin@example.com`, выполненные с IP-адреса, отличного от ожидаемого `203.0.113.50`:
 
 ```sql
 subject.metadata.email: "admin@example.com" AND subject.address <> "203.0.113.50"
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Критические события и ошибки</summary>
 
-{cut(Критические события и ошибки)}
 
 Найдите все критические события и события с ошибками за определенный период:
 
 ```sql
 severity >= ERROR AND timestamp >= "2025-01-01T00:00:00Z"
 ```
+</details>
 
-{/cut}
+<details>
+<summary>События конкретного сервиса</summary>
 
-{cut(События конкретного сервиса)}
 
 Найдите все события, связанные с конкретным сервисом, например IAM:
 
 ```sql
 source.id=iam AND (subject.address="203.0.113.50" OR status.code=500)
 ```
+</details>
 
-{/cut}
+<details>
+<summary>События на конкретном ресурсе</summary>
 
-{cut(События на конкретном ресурсе)}
 
 Найдите все события, произошедшие на объекте с идентификатором `2278584446` с указанного IP-адреса:
 
 ```sql
 timestamp > "2025-06-02T15:04:05Z03:00" AND source.address="203.0.113.50" AND resource.metadata.stream_id="2278584446"
 ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
-Подробное описание параметров фильтрации, операторов сравнения и логических операторов приведено в {linkto(../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language)[text=документации языка поисковых запросов]}.
-{/note}
 
-## {heading(5. Экспортируйте события для отчетности)[id=audit-logs-arcsight-export]}
+Подробное описание параметров фильтрации, операторов сравнения и логических операторов приведено в [документации языка поисковых запросов](../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language).
+
+</info>
+
+## 5. Экспортируйте события для отчетности {params[number=1.6;position=prefix;anchor=audit-logs-arcsight-export]}
 
 Для предоставления отчетов по соблюдению стандартов безопасности выгрузите отфильтрованные события из журнала.
 
 1. Перейдите в раздел **Мониторинг → Журнал событий**.
-1. {linkto(../../../../monitoring-services/event-log/instructions/view-event-log#event-log-filter)[text=Настройте]} содержание списка с помощью поискового запроса и фильтров.
+1. [Настройте](../../../../monitoring-services/event-log/instructions/view-event-log#event-log-filter) содержание списка с помощью поискового запроса и фильтров.
 1. (Опционально) Отсортируйте список по времени регистрации события.
 1. Нажмите кнопку **Скачать**.
 
    Будет скачан файл формата TSV. Записи в файле будут располагаться в порядке, который определяется применением поискового запроса, фильтров и сортировки.
 
-   {note:warn}
+   <warn>
+
+   
    Максимальное количество записей в сохраненном файле — 1000.
-   {/note}
+   
 
-## {heading(6. Проверьте работоспособность)[id=audit-logs-arcsight-check]}
+   </warn>
 
-1. Выполните любое действие в {var(cloud)} — например, {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=создайте]} тестовый бакет или {linkto(../../instructions/objects/upload-object#s3-instructions-upload-object)[text=загрузите]} объект в существующий бакет.
+## 6. Проверьте работоспособность {params[number=1.7;position=prefix;anchor=audit-logs-arcsight-check]}
+
+1. Выполните любое действие в VK Cloud — например, [создайте](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) тестовый бакет или [загрузите](../../instructions/objects/upload-object#s3-instructions-upload-object) объект в существующий бакет.
 
 1. Перейдите в раздел **Мониторинг → Журнал событий** и убедитесь, что новое событие появилось в журнале.
 1. Проверьте, что событие поступило в ArcSight: откройте консоль ArcSight ESM и найдите соответствующую запись в формате CEF.
 1. Убедитесь, что параметры события (IP-адрес пользователя, тип действия, время) корректно отображаются в ArcSight.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=audit-logs-arcsight-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=audit-logs-arcsight-delete]}
 
-Созданные ресурсы {linkto(../../tariffication#s3-tariffication)[text=тарифицируются]}. Если они вам больше не нужны:
+Созданные ресурсы [тарифицируются](../../tariffication#s3-tariffication). Если они вам больше не нужны:
 
-1. {linkto(../../../../monitoring-services/event-log/instructions/siem-integration#event-log-delete-siem-connection)[text=Удалите SIEM-подключение]} `ArcSight-Production`, если оно больше не требуется.
+1. [Удалите SIEM-подключение](../../../../monitoring-services/event-log/instructions/siem-integration#event-log-delete-siem-connection) `ArcSight-Production`, если оно больше не требуется.
 
-1. Если для хранения архивных логов создавался бакет в {var(s3)}, {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=удалите бакет]}. Перед удалением убедитесь, что хранящиеся в нем данные больше не нужны.
+1. Если для хранения архивных логов создавался бакет в VK Object Storage, [удалите бакет](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete). Перед удалением убедитесь, что хранящиеся в нем данные больше не нужны.

@@ -1,32 +1,42 @@
-# {heading(Жеке кабинетте кластер жасау)[id=k8s-create-webui]}
+# Жеке кабинетте кластер жасау {params[number=1;position=prefix;anchor=k8s-create-webui]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Kubernetes кластерін жеке кабинет арқылы ғана емес, сонымен қатар {linkto(../create-terraform#k8s-create-terraform)[text=Terraform]} көмегімен де жасауға болады.
 
-Кластерді жасаған кезде ол үшін {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=сервистік жүктеме балансындағыш]} жасалады. Балансындағышты пайдалану {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеленеді]}.
+<info>
 
-{note:warn}
-{linkto(../../../concepts/cluster-generations#k8s-cluster-generations)[text=Бірінші буын]} кластерлерін жеке кабинеттен жасау жаңа пайдаланушылар үшін өшірілген және тек [техникалық қолдау көрсету](/kz/contacts) арқылы сұраныс бойынша қолжетімді. Әдепкі бойынша [қолжетімді](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2) тек екінші буын кластерлері: олар жақсартылған өнімділік пен тұрақтылықпен ерекшеленеді.
-{/note}
 
-## {heading(Кластерді құру алдында)[id=k8s-create-webui-prepare]}
+Жасанды интеллект көмегімен аударылған мақала.
 
-1. Кластерді құру жоспарланып отырған {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймақ]} үшін қолжетімді ресурстармен және {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-k8s)[text=квоталармен]} танысыңыз. Әртүрлі аймақтар үшін әртүрлі квоталар бапталған болуы мүмкін.
+</info>
 
-   Қажет болса, квоталарды {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=ұлғайтыңыз]}.
+Kubernetes кластерін жеке кабинет арқылы ғана емес, сонымен қатар [Terraform](../create-terraform#k8s-create-terraform) көмегімен де жасауға болады.
+
+Кластерді жасаған кезде ол үшін [сервистік жүктеме балансындағыш](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) жасалады. Балансындағышты пайдалану [тарифтеленеді](../../../../../networks/vnet/tariffication#vnet-tariffication).
+
+<warn>
+
+
+[Бірінші буын](../../../concepts/cluster-generations#k8s-cluster-generations) кластерлерін жеке кабинеттен жасау жаңа пайдаланушылар үшін өшірілген және тек [техникалық қолдау көрсету](/kz/contacts) арқылы сұраныс бойынша қолжетімді. Әдепкі бойынша [қолжетімді](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2) тек екінші буын кластерлері: олар жақсартылған өнімділік пен тұрақтылықпен ерекшеленеді.
+
+</warn>
+
+## Кластерді құру алдында {params[number=1.1;position=prefix;anchor=k8s-create-webui-prepare]}
+
+1. Кластерді құру жоспарланып отырған [аймақ](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) үшін қолжетімді ресурстармен және [квоталармен](../../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-k8s) танысыңыз. Әртүрлі аймақтар үшін әртүрлі квоталар бапталған болуы мүмкін.
+
+   Қажет болса, квоталарды [ұлғайтыңыз](../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota).
 
 1. Кластер құру шеберін іске қосыңыз:
 
    1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
-   1. Кластер орналастырылатын {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=жобаны]} таңдаңыз.
+   1. Кластер орналастырылатын [жобаны](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) таңдаңыз.
    1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
    1. **Қосу** батырмасын немесе егер жобада әлі бірде-бір кластер жасалмаса, **Кластер құру** батырмасын басыңыз.
    1. **Алдыңғы буын** опциясын таңдап, **Жалғастыру** батырмасын басыңыз.
 
-## {heading(Кластерді баптаңыз)[id=k8s-create-webui-config]}
+## Кластерді баптаңыз {params[number=1.2;position=prefix;anchor=k8s-create-webui-config]}
 
-1. **Конфигурация** блогында кластер үшін {linkto(../../../concepts/versions/version-support#k8s-version-support)[text=Kubernetes нұсқасын]} көрсетіңіз.
+1. **Конфигурация** блогында кластер үшін [Kubernetes нұсқасын](../../../concepts/versions/version-support#k8s-version-support) көрсетіңіз.
 
 1. **Мастер түйіндер** блогындағы **Баптау** батырмасын басып, кластердің негізгі баптауларын көрсетіңіз:
 
@@ -34,42 +44,50 @@ Kubernetes кластерін жеке кабинет арқылы ғана ем
 
    - **Кластер түрі**:
 
-       - **Стандартты**: кластердің барлық master-түйіндері бір {linkto(../../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік аймағында]} орналасады. Істен шығуға төзімділік аймақ деңгейінде қамтамасыз етіледі.
+       - **Стандартты**: кластердің барлық master-түйіндері бір [қолжетімділік аймағында](../../../../../start/concepts/architecture#architecture-az) орналасады. Істен шығуға төзімділік аймақ деңгейінде қамтамасыз етіледі.
        - **Істен шығуға төзімді**: кластердің master-түйіндері үш қолжетімділік аймағының әрқайсысында орналасады, бұл аймақтардың бірі істен шыққан жағдайда басқаруды сақтауға мүмкіндік береді. Master-түйіндердің жалпы саны — 3 немесе 5.
 
    - **Master түйіндерінің саны**: қаншалықты істен шығуға төзімді кластер құрғыңыз келетініне байланысты `1`, `3` немесе `5` таңдаңыз. Үш немесе бес master-түйіні бар кластерлерді құру ұсынылады, себебі бір түйін кластердің master-түйіндер деңгейінде істен шығуға төзімділігін қамтамасыз етпейді. Істен шығуға төзімді кластерлер үшін `3` мәні автоматты түрде таңдалады, бірақ оны `5`-ке дейін арттыруға болады.
 
-      Топологиялар және кластердің ықтимал конфигурациялары туралы толығырақ {linkto(../../../concepts/architecture#k8s-architecture-topology)[text=Сервис архитектурасы]} бөлімінен қараңыз.
+      Топологиялар және кластердің ықтимал конфигурациялары туралы толығырақ [Сервис архитектурасы](../../../concepts/architecture#k8s-architecture-topology) бөлімінен қараңыз.
 
-   - **Қолжетімділік аймағы**: түйіндер үшін {linkto(../../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік аймағын]} таңдаңыз. Істен шығуға төзімді кластерлер үшін барлық үш қолжетімділік аймағы автоматты түрде таңдалады, таңдауды өзгерту мүмкін емес.
+   - **Қолжетімділік аймағы**: түйіндер үшін [қолжетімділік аймағын](../../../../../start/concepts/architecture#architecture-az) таңдаңыз. Істен шығуға төзімді кластерлер үшін барлық үш қолжетімділік аймағы автоматты түрде таңдалады, таңдауды өзгерту мүмкін емес.
 
-     {note:info}
+     <info>
 
-     `PA2` қолжетімділік аймағын тек {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut)[text=SDN Sprut]} пайдаланатын жобалар үшін таңдауға болады.
+     
 
-     {/note}
+     `PA2` қолжетімділік аймағын тек [SDN Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut) пайдаланатын жобалар үшін таңдауға болады.
 
-   - **Виртуалды машина санаты**: ВМ алдын ала орнатылған конфигурацияларының {linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-concepts-vm-flavor)[text=санатын]} таңдаңыз.
+     
 
-   - **Master виртуалды машинасының түрі**: master-түйіндерге арналған {linkto(../../../concepts/flavors#k8s-flavors-vm-flavor)[text=виртуалды машина шаблоны]}.
+     </info>
 
-      Жоғары өнімді CPU-лары бар шаблондар қолдау қызметіне сұрау бойынша қолжетімді. Толығырақ {linkto(../../../concepts/flavors#k8s-flavors-vm-flavor)[text=Қолжетімді есептеу ресурстары]} бөлімінде.
+   - **Виртуалды машина санаты**: ВМ алдын ала орнатылған конфигурацияларының [санатын](../../../../../computing/iaas/concepts/vm/flavor#iaas-concepts-vm-flavor) таңдаңыз.
 
-   - **Master дискінің түрі**: түйіндер пайдаланатын {linkto(../../../concepts/storage#k8s-storage-supported-storage-types)[text=сақтау түрі]}. Таңдалған диск түрі кластердің өнімділігіне әсер етеді.
+   - **Master виртуалды машинасының түрі**: master-түйіндерге арналған [виртуалды машина шаблоны](../../../concepts/flavors#k8s-flavors-vm-flavor).
+
+      Жоғары өнімді CPU-лары бар шаблондар қолдау қызметіне сұрау бойынша қолжетімді. Толығырақ [Қолжетімді есептеу ресурстары](../../../concepts/flavors#k8s-flavors-vm-flavor) бөлімінде.
+
+   - **Master дискінің түрі**: түйіндер пайдаланатын [сақтау түрі](../../../concepts/storage#k8s-storage-supported-storage-types). Таңдалған диск түрі кластердің өнімділігіне әсер етеді.
 
    - **Master түйініндегі диск өлшемі**: диск өлшемі неғұрлым үлкен болса, кейбір дискілік операцияларда оның өнімділігі соғұрлым жоғары болады.
 
 1. **Желі және баптаулар** блогындағы **Баптау** батырмасын басып, желі баптауларын көрсетіңіз:
 
-   - **Желі**: кластердің master- және worker-түйіндері орналастырылатын желі мен ішкі желіні таңдаңыз. Егер қажетті желі мен ішкі желі тізімде болмаса, оларды {linkto(../../../../../networks/vnet/instructions/net#vnet-net-add)[text=құрыңыз]}.
+   - **Желі**: кластердің master- және worker-түйіндері орналастырылатын желі мен ішкі желіні таңдаңыз. Егер қажетті желі мен ішкі желі тізімде болмаса, оларды [құрыңыз](../../../../../networks/vnet/instructions/net#vnet-net-add).
 
-      {note:info}
+      <info>
 
-     Интернетке қолжетімсіз кластер құру үшін қосылған {linkto(../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-shadow-port)[text=Shadow port]} бар желіні тізімнен таңдаңыз.
+      
 
-      {/note}
+     Интернетке қолжетімсіз кластер құру үшін қосылған [Shadow port](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-shadow-port) бар желіні тізімнен таңдаңыз.
 
-   - **Load Balancer желісін пайдалану**: кластер жасайтын жүктеме теңгергіштері таңдалған желідегі бөлек ішкі желіні пайдалануы үшін осы опцияны қосыңыз. Егер қажетті ішкі желі тізімде болмаса, оны {linkto(../../../../../networks/vnet/instructions/net#vnet-net-subnet-add)[text=құрыңыз]}.
+      
+
+      </info>
+
+   - **Load Balancer желісін пайдалану**: кластер жасайтын жүктеме теңгергіштері таңдалған желідегі бөлек ішкі желіні пайдалануы үшін осы опцияны қосыңыз. Егер қажетті ішкі желі тізімде болмаса, оны [құрыңыз](../../../../../networks/vnet/instructions/net#vnet-net-subnet-add).
 
       Әдепкі бойынша опция өшірулі, ал жүктеме теңгергіштері кластер түйіндерімен бірдей ішкі желіні пайдаланады.
 
@@ -91,17 +109,21 @@ Kubernetes кластерін жеке кабинет арқылы ғана ем
 
      Көрсетілген мекенжай кластердің барлық түйіндеріне, оның ішінде кластер құрылғаннан кейін қосатын түйіндеріңізге де таралады. Түпнұсқалықты тексеруді өшіру туралы толығырақ [Docker ресми құжаттамасынан](http://docs.docker.com/reference/cli/dockerd/#insecure-registries) қараңыз.
 
-     {note:warn}
+     <warn>
+
+     
      Сенімділігіне күмәнданатын тізілімдердің мекенжайларын қоспаңыз, бұл қосылым қауіпсіздігін төмендетеді.
-     {/note}
+     
+
+     </warn>
 
    - **Мониторингті қосу**: кластерге метрикаларды жинау агентін орнату үшін осы опцияны қосыңыз.
 
-     Әдепкі бойынша опция қосулы және {linkto(../../../../../monitoring-services/monitoring/instructions/mon-setup-new#monitoring-mon-setup-new)[text=VK Cloud Мониторинг сервисін пайдаланып]}, кластер күйін бақылауға мүмкіндік береді.
+     Әдепкі бойынша опция қосулы және [VK Cloud Мониторинг сервисін пайдаланып](../../../../../monitoring-services/monitoring/instructions/mon-setup-new#monitoring-mon-setup-new), кластер күйін бақылауға мүмкіндік береді.
 
-1. **Түйіндер топтары** блогындағы **Баптау** батырмасын басып, worker-түйіндер тобы үшін {linkto(../../helpers/node-group-settings#k8s-node-group-settings)[text=баптауларды]} көрсетіңіз.
+1. **Түйіндер топтары** блогындағы **Баптау** батырмасын басып, worker-түйіндер тобы үшін [баптауларды](../../helpers/node-group-settings#k8s-node-group-settings) көрсетіңіз.
 
-   1. (Опционалды) **Түйіндер тобын қосу** батырмасын басып, тағы бір немесе бірнеше worker-түйіндер тобын қосыңыз және оларды {linkto(../../helpers/node-group-settings#k8s-node-group-settings)[text=баптаңыз]}.
+   1. (Опционалды) **Түйіндер тобын қосу** батырмасын басып, тағы бір немесе бірнеше worker-түйіндер тобын қосыңыз және оларды [баптаңыз](../../helpers/node-group-settings#k8s-node-group-settings).
 
    1. (Опционалды) Сәйкес топтағы **Түйіндер тобын жою** батырмасын басып, қажет емес түйіндер топтарын жойыңыз.
 
@@ -109,10 +131,10 @@ Kubernetes кластерін жеке кабинет арқылы ғана ем
 
    Kubernetes кластерін құру басталады. Бұл процесс кластер өлшеміне байланысты ұзақ уақыт алуы мүмкін.
 
-   Кластер құрылғаннан кейін `<ИМЯ_КЛАСТЕРА>_kubeconfig.yaml` пішіміндегі атауы бар оның [конфигурациялық файлы](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) (kubeconfig) автоматты түрде жүктеледі. Бұл файл кластерге {linkto(../../../connect#k8s-connect)[text=қосылу]} үшін қажет болады.
+   Кластер құрылғаннан кейін `<ИМЯ_КЛАСТЕРА>_kubeconfig.yaml` пішіміндегі атауы бар оның [конфигурациялық файлы](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) (kubeconfig) автоматты түрде жүктеледі. Бұл файл кластерге [қосылу](../../../connect#k8s-connect) үшін қажет болады.
 
-## {heading(Келесі не?)[id=k8s-create-webui-what-next]}
+## Келесі не? {params[number=1.3;position=prefix;anchor=k8s-create-webui-what-next]}
 
-- Кластерге қосылу жоспарланып отырған хостта {linkto(../../../connect#k8s-connect)[text=ортаны баптаңыз]}.
-- Кластерді {linkto(../../../how-to-guides#k8s-how-to-guides)[text=пайдалану сценарийлерімен танысыңыз]}.
-- Managed Containers сервисінің {linkto(../../../concepts#k8s-concepts)[text=тұжырымдамаларымен танысыңыз]}.
+- Кластерге қосылу жоспарланып отырған хостта [ортаны баптаңыз](../../../connect#k8s-connect).
+- Кластерді [пайдалану сценарийлерімен танысыңыз](../../../how-to-guides#k8s-how-to-guides).
+- Managed Containers сервисінің [тұжырымдамаларымен танысыңыз](../../../concepts#k8s-concepts).

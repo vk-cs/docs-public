@@ -1,19 +1,28 @@
-# {heading(Скачивание копии через личный кабинет)[id=backup-download-lk]}
+# Скачивание копии через личный кабинет {params[number=1;position=prefix;anchor=backup-download-lk]}
 
-Резервные копии диска ВМ можно скачать не только через личный кабинет, но и с помощью {linkto(../download-backup-cli-api#backup-download-cli-api)[text=OpenStack CLI и API]}.
+Резервные копии диска ВМ можно скачать не только через личный кабинет, но и с помощью [OpenStack CLI и API](../download-backup-cli-api#backup-download-cli-api).
 
-{note:err}
+<err>
+
+
 Не удаляйте копию из Cloud Backup после скачивания.
-{/note}
 
-## {heading({counter(backup-download-lk)}. Скачайте файлы копий)[id=backup-download-lk-download]}
+</err>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+## 1. Скачайте файлы копий {params[number=1.1;position=prefix;anchor=backup-download-lk-download]}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Cloud Backup → Резервное копирование**.
 1. Откройте нужный список резервных копий и определите копии для скачивания.
 
-   {tabs}
-   {tab(Созданные автоматически)}
+   <tabs>
+   <tablist>
+   <tab>Созданные автоматически</tab>
+   <tab>Созданные вручную</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Перейдите на вкладку **Автоматическое**.
    1. Нажмите на название нужного плана или нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного плана и выберите пункт **Просмотр резервных копий**.
@@ -25,21 +34,27 @@
       - Полные копии (суффикс `_full`) — достаточно скачать эту копию.
       - Инкрементальные копии (суффикс `_incremental`) — скачайте всю цепочку копий: базовую полную копию и все инкрементальные копии после нее до нужной.
 
-   {/tab}
-   {tab(Созданные вручную)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Перейдите на вкладку **Ручное**.
    1. Найдите нужный инстанс в списке.
    1. Нажмите на ссылку в столбце **Точки восстановления** для нужного инстанса.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной копии и выберите **Скачать архив**.
 
 1. Скачайте все пять файлов для каждой копии.
 
-   В имени каждого файла указан один и тот же ID копии — UUID резервной копии в сервисе Cinder. По нему можно {linkto(../download-backup-cli-api#backup-download-cli-api-get-ids)[text=узнать размер исходного диска]} через OpenStack CLI. Различается только тип файла:
+   В имени каждого файла указан один и тот же ID копии — UUID резервной копии в сервисе Cinder. По нему можно [узнать размер исходного диска](../download-backup-cli-api#backup-download-cli-api-get-ids) через OpenStack CLI. Различается только тип файла:
    
    - `content`,
    - `object_segments`,
@@ -47,17 +62,20 @@
    - `sha_list`, 
    - `volume_metadata`. 
    
-   Подробнее в разделе {linkto(../../../concepts/download-features#backup-download-features)[text=%text]}.
+   Подробнее в разделе [Перенос резервных копий дисков ВМ вне VK Cloud](../../../concepts/download-features#backup-download-features).
 
 1. Дождитесь окончания скачивания.
 
 1. Если у нужной ВМ несколько дисков, повторите шаги для копий каждого диска.
 
-{note:warn}
-Если кнопка скачивания недоступна или скачивание прервалось и повторная попытка не помогает, попробуйте {linkto(../download-backup-cli-api#backup-download-cli-api)[text=скачать копию через OpenStack CLI и API]} или обратитесь в [техническую поддержку](/ru/contacts).
-{/note}
+<warn>
 
-## {heading({counter(backup-download-lk)}. Подготовьте файлы к проверке)[id=backup-download-lk-prepare-files]}
+
+Если кнопка скачивания недоступна или скачивание прервалось и повторная попытка не помогает, попробуйте [скачать копию через OpenStack CLI и API](../download-backup-cli-api#backup-download-cli-api) или обратитесь в [техническую поддержку](/ru/contacts).
+
+</warn>
+
+## 2. Подготовьте файлы к проверке {params[number=1.2;position=prefix;anchor=backup-download-lk-prepare-files]}
 
 1. Переместите файлы каждой копии в отдельную папку. 
 
@@ -75,6 +93,48 @@
 
    В списке резервных копий в столбце **Объем** указан размер копии, а не диска, поэтому он для сборки не подойдет.
 
-## {heading({counter(backup-download-lk)}. Проверьте скачанные файлы)[id=backup-download-lk-check]}
+## 3. Проверьте скачанные файлы {params[number=1.3;position=prefix;anchor=backup-download-lk-check]}
 
-{include(/ru/_includes/_backup-download-check.md)[tags=check]}
+
+
+1. Убедитесь, что в папке каждой копии находятся все пять файлов (`content`, `object_segments`, `volume_segments`, `sha_list` и `volume_metadata`), выполнив команду:
+
+   ```console
+   ls -l ./<ПАПКА_КОПИИ>/
+   ```
+
+   Здесь `<ПАПКА_КОПИИ>` — папка, в которой находятся файлы копии.
+
+1. Если файл `content` скачан частями (`content1`, `content2` и так далее), склейте их с натуральной сортировкой:
+
+   ```console
+   cat $(ls ./<ПАПКА_КОПИИ>/content[0-9]* | sort -V) > ./<ПАПКА_КОПИИ>/content
+   ```
+
+   Здесь `<ПАПКА_КОПИИ>` — папка, в которой находятся файлы копии.
+
+   <warn>
+
+   
+   Не используйте обычную сортировку `sort` без параметра `-V`: она перемешает части файла и повредит данные диска.
+   
+
+   </warn>
+
+1. Убедитесь, что файл `content` скачан полностью. Для этого в файле `object_segments` возьмите последний элемент и сравните сумму `object_offset` и `object_length` с размером файла `content`:
+
+   ```console
+   python3 -I - <<'EOF'
+   import json, os
+   d = "./<ПАПКА_КОПИИ>"
+   seg = json.load(open(os.path.join(d, "object_segments")))
+   last = seg[-1]
+   print("по карте:", last["object_offset"] + last["object_length"],
+         "файл:", os.path.getsize(os.path.join(d, "content")))
+   EOF
+   ```
+
+   Здесь `<ПАПКА_КОПИИ>` — папка, в которой находятся файлы копии.
+
+   Если числа не совпадают, файл скачан не полностью — скачайте копию заново.
+

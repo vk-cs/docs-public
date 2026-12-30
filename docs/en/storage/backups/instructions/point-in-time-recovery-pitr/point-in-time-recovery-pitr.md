@@ -1,21 +1,29 @@
-{note:warn}
+# Point-in-time recovery (PITR) {params[number=1;position=prefix;anchor=backup-pitr]}
+
+<warn>
+
+
 
 The PITR function is only available for databases running PostgreSQL.
 
-{/note}
+</warn>
 
-## Creating schedule
+## Creating schedule {params[number=1.1;position=prefix;anchor=backup-pitr-create]}
 
 When creating a PITR schedule, DBMS logs will be copied.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
 1. Go to the **Point-in-time recovery** tab.
-1. Click **Add**.
+1. Click **Add schedule**.
 1. In the window that opens, specify:
 
    1. **Schedule Name**: specify a name for the schedule being created.
@@ -26,15 +34,18 @@ When creating a PITR schedule, DBMS logs will be copied.
 
 1. Click **Save schedule**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing existing schedule {params[number=1.2;position=prefix;anchor=backup-pitr-edit]}
 
-## Editing existing schedule
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
@@ -42,15 +53,18 @@ When creating a PITR schedule, DBMS logs will be copied.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required schedule and select **Edit schedule**.
 1. Make the necessary changes and click **Save schedule**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Viewing backups created within schedule {params[number=1.3;position=prefix;anchor=backup-pitr-view]}
 
-## Viewing backups created within schedule
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
@@ -59,15 +73,18 @@ When creating a PITR schedule, DBMS logs will be copied.
 
 A list of backups for the selected schedule will be displayed.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating database instance from backup {params[number=1.4;position=prefix;anchor=backup-pitr-restore]}
 
-## Creating database instance from backup
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
@@ -76,15 +93,18 @@ A list of backups for the selected schedule will be displayed.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required backup and select **Restore from backup**.
 1. In the **Create instance** step, specify the necessary parameters for the [database being created](/en/dbs/dbaas/instructions/create) and click the **Next step** button.
 
-   {note:warn}
+   <warn>
+
+   
    The instance you create may require more disk space than the backup copy size because Cloud Backup uses data compression.
 
    Specify a disk size for the instance equal to the size of the original instance that was backed up. If it is unknown, specify the disk size 2–3 times larger than the size of backup copy.
-   {/note}
+   
+
+   </warn>
 
 1. (Optional) Specify the date and time of the required backup in the field of the same name. If you leave this field empty, the most recently created backup will be selected automatically.
 1. Click **Create database**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

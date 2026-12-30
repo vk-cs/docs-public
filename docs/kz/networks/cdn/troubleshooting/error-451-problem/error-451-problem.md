@@ -1,6 +1,13 @@
-# {heading(CDN қолданғандағы 451 қатесі)[id=cdn-error-451-problem]}
+# CDN қолданғандағы 451 қатесі {params[number=1;position=prefix;anchor=cdn-error-451-problem]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 CDN-ресурс `451 Unavailable For Legal Reasons` қатесін қайтарып отыр.
 
@@ -8,13 +15,13 @@ CDN қолданғанда бұл қатенің пайда болуының н�
 
 - Реттеуші органдардың шешімімен блокировка. Көзінің (origin) домені немесе IP-мекенжайы тыйым салынған сайттар тізіліміне енгізілген.
 - CDN-ресурстың блокировкасы. CDN-сервердің домені немесе IP-мекенжайы блокировкаланған.
-- Сервисті пайдалану ережелерін бұзу. Сайттағы контент {var(cloud)} CDN сервисін пайдалану ережелерін бұзады.
+- Сервисті пайдалану ережелерін бұзу. Сайттағы контент VK Cloud CDN сервисін пайдалану ережелерін бұзады.
 
-### {heading(Шешім)[id=cdn-error-451-problem-solution]}
+### Шешім {params[anchor=cdn-error-451-problem-solution]}
 
 CDN-ресурстың баптауларын тексеріңіз:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **CDN** → **CDN-ресурстар** бөліміне өтіңіз.
 1. Проблемалы CDN-ресурсты ашып, мынаны тексеріңіз:

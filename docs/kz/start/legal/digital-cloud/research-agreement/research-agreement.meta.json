@@ -1,25 +1,10 @@
 {
-  "title": "Зерттеуге (тестілеуге) қатысу туралы келісім",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud тарапынан зерттеуге (тестілеуге) қатысу туралы келісім",
-  "sectionTitle": "Зерттеуге (тестілеуге) қатысу туралы келісім",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 15,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "b9c8ad81-61ad-43ca-81ac-fe1fcc934540"
+    "title": "Зерттеуге (тестілеуге) қатысу туралы келісім",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud тарапынан зерттеуге (тестілеуге) қатысу туралы келісім",
+    "sectionTitle": "Зерттеуге (тестілеуге) қатысу туралы келісім",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 15
 }

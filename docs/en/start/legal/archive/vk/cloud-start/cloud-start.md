@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The "Cloud Start" Program (hereinafter — the **"Program"**) has been developed by VK Limited Liability Company (OGRN: 1027739850962) (hereinafter — the **"Organizer"**) and is intended to attract and retain on the "VK Cloud" Platform companies (legal entities or individual entrepreneurs) developing digital products and services.
 

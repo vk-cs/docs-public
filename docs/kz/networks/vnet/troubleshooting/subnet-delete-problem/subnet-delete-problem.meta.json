@@ -1,15 +1,8 @@
 {
-  "title": "Ішкі желіні жою мүмкін емес",
-  "shortDescription": "Ішкі желіні жою кезінде «One or more ports have an IP allocation from this subnet» қатесі туындаса не істеу керек",
-  "metaDescription": "Ішкі желіні жою кезінде «One or more ports have an IP allocation from this subnet» қатесі туындаса не істеу керек",
-  "sectionTitle": "Ішкі желіні жою мүмкін емес",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private"
-    ]
-  },
-  "uuid": "782e9e9e-c339-4991-a0ed-1591395aeb87"
+    "title": "Ішкі желіні жою мүмкін емес",
+    "shortDescription": "Ішкі желіні жою кезінде «One or more ports have an IP allocation from this subnet» қатесі туындаса не істеу керек",
+    "metaDescription": "Ішкі желіні жою кезінде «One or more ports have an IP allocation from this subnet» қатесі туындаса не істеу керек",
+    "sectionTitle": "Ішкі желіні жою мүмкін емес",
+    "icon": "",
+    "weight": 1
 }

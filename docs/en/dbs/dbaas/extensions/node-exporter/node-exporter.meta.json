@@ -1,22 +1,7 @@
 {
-  "title": "Node Exporter",
-  "shortDescription": "",
-  "metaDescription": "Description Extensions increase database functionality and can be installed at any time.\nPrometheus is a central server designed to coll",
-  "sectionTitle": "Node Exporter",
-  "icon": "",
-  "uuid": "fda46cf0-2c4d-408f-875a-5b8578ffff4e",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "Node Exporter",
+    "shortDescription": "",
+    "metaDescription": "Description Extensions increase database functionality and can be installed at any time.\nPrometheus is a central server designed to coll",
+    "sectionTitle": "Node Exporter",
+    "icon": ""
 }

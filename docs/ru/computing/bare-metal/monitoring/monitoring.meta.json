@@ -1,14 +1,8 @@
 {
-  "title": "Мониторинг",
-  "shortDescription": "Мониторинг серверов Bare Metal через Cloud Monitoring",
-  "metaDescription": "Мониторинг серверов Bare Metal на платформе VK Cloud: просмотр системных метрик CPU, памяти, дисков и сети в личном кабинете, готовые дашборды Cloud Monitoring, создание собственных графиков и проверка работы агента мониторинга telegraf.",
-  "sectionTitle": "Мониторинг",
-  "icon": "",
-  "weight": 7,
-  "uuid": "2374f8d1-79ed-40cd-9130-bc517e568d9d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Мониторинг",
+    "shortDescription": "Мониторинг серверов Bare Metal через Cloud Monitoring",
+    "metaDescription": "Мониторинг серверов Bare Metal на платформе VK Cloud: просмотр системных метрик CPU, памяти, дисков и сети в личном кабинете, готовые дашборды Cloud Monitoring, создание собственных графиков и проверка работы агента мониторинга telegraf.",
+    "sectionTitle": "Мониторинг",
+    "icon": "",
+    "weight": 7
 }

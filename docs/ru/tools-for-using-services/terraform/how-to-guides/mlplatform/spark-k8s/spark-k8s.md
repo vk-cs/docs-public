@@ -1,6 +1,6 @@
-# {heading(Создание кластера Spark)[id=terraform-spark-k8s]}
+# Создание кластера Spark {params[number=1;position=prefix;anchor=terraform-spark-k8s]}
 
-В статье приведен пример создания кластера Spark на платформе {var(cloud)} при помощи Terraform.
+В статье приведен пример создания кластера Spark на платформе VK Cloud при помощи Terraform.
 
 При создании кластера используются:
 
@@ -12,16 +12,16 @@
 
 Полное описание параметров — в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Перед созданием кластера)[id=terraform-spark-k8s-prepare]}
+## Перед созданием кластера {params[number=1.1;position=prefix;anchor=terraform-spark-k8s-prepare]}
 
-1. Проверьте {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоты]}. Убедитесь, что в выбранном {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=регионе]} достаточно ресурсов для создания CDN-ресурса. Для разных регионов могут быть настроены разные квоты.
+1. Проверьте [квоты](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits). Убедитесь, что в выбранном [регионе](../../../../account/concepts/regions#tools-account-concepts-regions) достаточно ресурсов для создания CDN-ресурса. Для разных регионов могут быть настроены разные квоты.
 
-   При необходимости {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
+   При необходимости [увеличьте](../../../../account/instructions/project-settings/quotas#project-increase-quota) квоты.
 
-1. {linkto(../../../quick-start#terraform-quick-start)[text=Установите Terraform и настройте провайдер]}, если этого еще не сделано.
-1. Убедитесь, что в файле `vkcs_provider.tf` указана версия провайдера 0.7.0 или выше. Если версия провайдера ниже, {linkto(../../../quick-start#terraform-quick-start-update)[text=обновите провайдер]}.
+1. [Установите Terraform и настройте провайдер](../../../quick-start#terraform-quick-start), если этого еще не сделано.
+1. Убедитесь, что в файле `vkcs_provider.tf` указана версия провайдера 0.7.0 или выше. Если версия провайдера ниже, [обновите провайдер](../../../quick-start#terraform-quick-start-update).
 
-## {heading({counter(tf-spark)}. Создайте файл с описанием кластера)[id=terraform-spark-k8s-cluster-file]}
+## 1. Создайте файл с описанием кластера {params[number=1.2;position=prefix;anchor=terraform-spark-k8s-cluster-file]}
 
 В примере ниже кластер создается в следующей конфигурации:
 
@@ -76,51 +76,63 @@ resource "vkcs_mlplatform_spark_k8s" "spark_k8s" {
 
 - `network_id` — идентификатор сети, в которой будет размещен кластер. Кластер может быть размещен в существующей сети или в новой. Идентификатор можно указать в манифесте, получить из источника данных или ресурса.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `network_id = vkcs_networking_network.default.id`: кластер будет размещен в новой сети, которая будет создана ресурсом `vkcs_networking_network`. Ресурс будет сформирован далее.
   - `network_id = data.vkcs_networking_network.default.id`: кластер будет размещен в существующей сети, ее идентификатор берется из источника данных `vkcs_networking_network`. Источник будет сформирован далее.
-  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: кластер будет размещен в существующей сети. Указывается ее идентификатор, полученный из {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=списка сетей]} в личном кабинете {var(cloud)} или через Openstack CLI.
+  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: кластер будет размещен в существующей сети. Указывается ее идентификатор, полученный из [списка сетей](../../../../../networks/vnet/instructions/net#vnet-net-view) в личном кабинете VK Cloud или через Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
 - `flavor_id` — идентификатор типа ВМ. Идентификатор можно прописать в манифесте или получить из источника данных.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `flavor_id = data.vkcs_compute_flavor.basic.id`: идентификатор берется из источника данных `vkcs_compute_flavor`, который будет сформирован далее.
-  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: указывается идентификатор, полученный через {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI]}.
+  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: указывается идентификатор, полученный через [OpenStack CLI](../../../../cli/openstack-cli#tools-cli-openstack).
 
-  {/cut}
+  
+  </details>
 
 - `registry_id` — идентификатор реестра Docker, образы из которого будут использоваться при запуске заданий Spark. Можно создать новый реестр или использовать существующий.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `registry_id = vkcs_mlplatform_k8s_registry.k8s_registry.id`: будет создан новый реестр Docker и размещен на выделенной виртуальной машине K8S Docker Registry, которая не входит в состав кластера и тарифицируется отдельно. Идентификатор будет получен после создания ресурса `vkcs_mlplatform_k8s_registry`. Ресурс будет сформирован далее.
   - `registry_id = "a57e9e91-yyyy-yyyy-yyyy-fedc7ac78c33"`: указывается идентификатор существующего реестра K8S Docker Registry. Чтобы узнать идентификатор инстанса K8S Docker Registry:
   
-    1. [Перейдите](https://cloud.vk.ru/app) в личный кабинет {var(cloud)}.
-    1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где нужно создать кластер.
+    1. [Перейдите](https://cloud.vk.ru/app) в личный кабинет VK Cloud.
+    1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где нужно создать кластер.
     1. Перейдите в раздел **ML Platform** → **Spark в k8s**.
     1. Перейдите на вкладку **Инстансы**.
     1. Нажмите на название нужного инстанса.
   
-  {/cut}
+  
+  </details>
 
 - `ip_pool` — идентификатор внешней сети для пула IP-адресов кластера.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `ip_pool = data.vkcs_networking_network.extnet.id`: идентификатор берется из источника данных `vkcs_networking_network`, который будет указан в описании сетевой инфраструктуры кластера.
-  - `ip_pool = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: указывается идентификатор внешней сети, полученный из {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=списка сетей]} в личном кабинете {var(cloud)} или через Openstack CLI.
+  - `ip_pool = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: указывается идентификатор внешней сети, полученный из [списка сетей](../../../../../networks/vnet/instructions/net#vnet-net-view) в личном кабинете VK Cloud или через Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
 - `spark_configuration` — перечень свойств (properties), отвечающих за [конфигурацию Spark](https://github.com/kubeflow/spark-operator/blob/master/docs/user-guide.md#specifying-spark-configuration).
-- `environment_variables` — перечень {linkto(../../../../../ml/spark-to-k8s/instructions/create#mlspark-instructions-create)[text=переменных среды окружения для Spark]}.
+- `environment_variables` — перечень [переменных среды окружения для Spark](../../../../../ml/spark-to-k8s/instructions/create#mlspark-instructions-create).
 
-## {heading({counter(tf-spark)}. Создайте файл с описанием инстанса K8S Docker Registry)[id=terraform-spark-k8s-instance-file]}
+## 2. Создайте файл с описанием инстанса K8S Docker Registry {params[number=1.3;position=prefix;anchor=terraform-spark-k8s-instance-file]}
 
 Создайте файл конфигурации Terraform `registry.tf` c описанием инстанса K8S Docker Registry:
 
@@ -147,33 +159,42 @@ resource "vkcs_mlplatform_k8s_registry" "k8s_registry" {
 
 - `flavor_id` — идентификатор типа ВМ. Идентификатор можно прописать в манифесте или получить из источника данных.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `flavor_id = data.vkcs_compute_flavor.basic.id`: идентификатор берется из источника данных `vkcs_compute_flavor`, который будет сформирован далее.
-  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: указывается идентификатор, полученный через {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI]}.
+  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: указывается идентификатор, полученный через [OpenStack CLI](../../../../cli/openstack-cli#tools-cli-openstack).
 
-  {/cut}
+  
+  </details>
 
 - `network_id` — идентификатор сети, в которой будет размещен инстанс. Инстанс может быть размещен в существующей сети или в новой. Идентификатор можно указать в манифесте, получить из источника данных или ресурса.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `network_id = vkcs_networking_network.default.id`: инстанс будет размещен в новой сети, которая будет создана ресурсом `vkcs_networking_network`. Ресурс будет сформирован далее.
   - `network_id = data.vkcs_networking_network.default.id`: инстанс будет размещен в существующей сети, ее идентификатор берется из источника данных `vkcs_networking_network`. Источник будет сформирован далее.
-  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс будет размещен в существующей сети. Указывается ее идентификатор, полученный из {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=списка сетей]} в личном кабинете {var(cloud)} или через Openstack CLI.
+  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс будет размещен в существующей сети. Указывается ее идентификатор, полученный из [списка сетей](../../../../../networks/vnet/instructions/net#vnet-net-view) в личном кабинете VK Cloud или через Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
 - `ip_pool` — идентификатор внешней сети для пула IP-адресов кластера.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `ip_pool = data.vkcs_networking_network.extnet.id`: идентификатор берется из источника данных `vkcs_networking_network`, который будет указан в описании сетевой инфраструктуры кластера.
-  - `ip_pool = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: указывается идентификатор внешней сети, полученный из {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=списка сетей]} в личном кабинете {var(cloud)} или через Openstack CLI.
+  - `ip_pool = "bb76507d-aaaa-aaaa-aaaa-2bca1a4c4cfc"`: указывается идентификатор внешней сети, полученный из [списка сетей](../../../../../networks/vnet/instructions/net#vnet-net-view) в личном кабинете VK Cloud или через Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
-## {heading({counter(tf-spark)}. (Опционально) Создайте файл с описанием источника данных для типа ВМ)[id=terraform-spark-k8s-vm-file]}
+## 3. (Опционально) Создайте файл с описанием источника данных для типа ВМ {params[number=1.4;position=prefix;anchor=terraform-spark-k8s-vm-file]}
 
 Создайте файл конфигурации Terraform `flavor.tf` c описанием нужного типа ВМ:
 
@@ -185,13 +206,18 @@ data "vkcs_compute_flavor" "basic" {
 
 Указанный в файле тип ВМ будет использоваться для создания инстансов в вашем проекте Terraform.
 
-## {heading({counter(tf-spark)}. (Опционально) Создайте файл с описанием сетевой инфраструктуры для кластера)[id=terraform-spark-k8s-infrastructure-file]}
+## 4. (Опционально) Создайте файл с описанием сетевой инфраструктуры для кластера {params[number=1.5;position=prefix;anchor=terraform-spark-k8s-infrastructure-file]}
 
 Создайте файл конфигурации Terraform `network.tf` с описанием сетевой инфраструктуры для кластера:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Описание существующей сети</tab>
+<tab>Создание новой сети</tab>
+</tablist>
+<tabpanel>
 
-{tab(Описание существующей сети)}
+
 
 Пример описания источника данных для существующей в проекте сети:
 
@@ -201,9 +227,11 @@ data "vkcs_networking_network" "default" {
   sdn = "neutron"
 }
 ```
-{/tab}
 
-{tab(Создание новой сети)}
+</tabpanel>
+<tabpanel>
+
+
 
 ```hcl
 # Create networks
@@ -238,11 +266,10 @@ resource "vkcs_networking_router_interface" "app" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(tf-spark)}. Создайте необходимые ресурсы с помощью Terraform)[id=terraform-spark-k8s-create]}
+## 5. Создайте необходимые ресурсы с помощью Terraform {params[number=1.6;position=prefix;anchor=terraform-spark-k8s-create]}
 
 1. Поместите файлы конфигурации Terraform в одну директорию:
   
@@ -269,14 +296,14 @@ resource "vkcs_networking_router_interface" "app" {
 
 1. Дождитесь завершения операции.
 
-## {heading({counter(tf-spark)}. Проверьте применение конфигурации)[id=terraform-spark-k8s-check]}
+## 6. Проверьте применение конфигурации {params[number=1.7;position=prefix;anchor=terraform-spark-k8s-check]}
 
 Убедитесь, что кластер Spark был успешно создан:
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **ML Platform** → **Инстансы**. Убедитесь, что кластер Spark создан и активен.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=terraform-spark-k8s-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=terraform-spark-k8s-delete]}
 
 Если созданные с помощью Terraform ресурсы больше не нужны, удалите их:
 

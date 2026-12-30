@@ -1,19 +1,24 @@
-# {heading(Теңгерімдеуші 504 Gateway Timeout қатесін қайтарады)[id=balancing-balancer-timeout]}
+# Теңгерімдеуші 504 Gateway Timeout қатесін қайтарады {params[number=1;position=prefix;anchor=balancing-balancer-timeout]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
-Жүктеме {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты түрдегі]} теңгерімдеушісімен мәселелер байқалады. 
-{/ifdef}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Жүктеме [стандартты түрдегі](../../../../networks/balancing/concepts/about#balancing-load-balancer-types) теңгерімдеушісімен мәселелер байқалады. 
 Теңгерімдеуші `504 Gateway Timeout` қатесін қайтарады. 
 
 Мәселе байланыс нашар болған кезде, теңгерімдеушіде тайм-ауттар іске қосылғанда туындайды. Қатені тудыратын сұрауға жауаптың кідірісі — шамамен 60 секунд.
 
-### {heading(Шешім)[id=balancing-balancer-timeout-solving]}
+### Шешім {params[anchor=balancing-balancer-timeout-solving]}
 
 Теңгерімдеушінің тайм-ауттарын арттырыңыз:
 
-1. {ifdef(public)}OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.{/ifdef}{ifdef(private,private_pg)}OpenStack CLI-ге қосылыңыз.{/ifdef}
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Жүктеме теңгерімдеушісінің listener тізімін алыңыз:
 

@@ -1,16 +1,26 @@
-# {heading(Настройка HTTP-заголовков)[id=cdn-http-headers]}
+# Настройка HTTP-заголовков {params[number=1;position=prefix;anchor=cdn-http-headers]}
 
-## {heading(Добавление заголовков запросов)[id=cdn-http-headers-add-request]}
+## Добавление заголовков запросов {params[number=1.1;position=prefix;anchor=cdn-http-headers-add-request]}
 
 Опция **Добавление заголовков запросов** позволяет задать собственные HTTP-заголовки, которые CDN-сервер добавит в запрос к серверу-источнику.
 
 Чтобы добавить HTTP-заголовок в запрос:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **HTTP-заголовки**.
 1. Включите опцию **Добавление заголовков запросов**.
@@ -23,11 +33,16 @@
 1. (Опционально) Нажмите кнопку ![trash-icon](../../../../../assets/trash-icon.svg "inline"), чтобы удалить заголовок запроса.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `staticRequestHeaders`:
 
@@ -60,21 +75,30 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Добавление заголовков ответов)[id=cdn-http-headers-add-response]}
+## Добавление заголовков ответов {params[number=1.2;position=prefix;anchor=cdn-http-headers-add-response]}
 
 Опция **Добавление заголовков ответов** позволяет задать собственные HTTP-заголовки, которые CDN-сервер добавит в ответ на запрос.
 
 Чтобы добавить HTTP-заголовок в ответ:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **HTTP-заголовки**.
 1. Включите опцию **Добавление заголовков ответов**.
@@ -87,11 +111,16 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 1. (Опционально) Нажмите кнопку ![Удалить](../../../../../assets/delete-icon.svg "inline"), чтобы удалить заголовок запроса.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `staticHeaders`:
 
@@ -124,21 +153,30 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Поддержка заголовков CORS {params[number=1.3;position=prefix;anchor=cdn-http-headers-cors]}
 
-## {heading(Поддержка заголовков CORS)[id=cdn-http-headers-cors]}
-
-Механизм {linkto(../../../../../storage/s3/concepts/access/s3-cors#s3-concepts-cors)[text=Cross-Origin Resource Sharing (CORS)]} использует заголовок ответа Access-Control-Allow-Origin, чтобы браузер пользователя получал разрешения на доступ к ресурсам, которые находятся на доменах, отличных от исходного.
+Механизм [Cross-Origin Resource Sharing (CORS)](../../../../../storage/s3/concepts/access/s3-cors#s3-concepts-cors) использует заголовок ответа Access-Control-Allow-Origin, чтобы браузер пользователя получал разрешения на доступ к ресурсам, которые находятся на доменах, отличных от исходного.
 
 Чтобы настроить HTTP-заголовок Access-Control-Allow-Origin:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **HTTP-заголовки**.
 1. Включите опцию **HTTP-заголовок Access-Control-Allow-Origin**.
@@ -156,11 +194,16 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `cors`:
 
@@ -191,32 +234,46 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Настройка разрешенных HTTP-методов)[id=cdn-security-allowed-http]}
+## Настройка разрешенных HTTP-методов {params[number=1.4;position=prefix;anchor=cdn-security-allowed-http]}
 
 Опция **Разрешенные HTTP-методы** позволяет управлять разрешенными HTTP-методами запросов к CDN-ресурсу. По умолчанию разрешены методы: `GET`, `HEAD`. Чтобы разрешить методы `OPTIONS`, `DELETE`, `POST`, `PUT`, `PATCH`, обратитесь в [техническую поддержку](/ru/contacts).
 
 Чтобы настроить разрешенные методы:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **HTTP-заголовки**.
 1. Включите опцию **Разрешенные HTTP-методы**.
 1. Выберите методы, которые CDN-ресурс должен обрабатывать.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `allowedHttpMethods`:
 
@@ -246,8 +303,7 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Если сервер не распознал указанный метод, вернется ответ с кодом 501 (Not Implemented). Если серверу метод известен, но он не разрешен на CDN-ресурсе, вернется ответ с кодом 405 (Method Not Allowed).

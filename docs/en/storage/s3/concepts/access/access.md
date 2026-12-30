@@ -1,5 +1,3 @@
-# {heading(Access management)[id=s3-concepts-access]}
+# Access management {params[number=1;position=prefix;anchor=s3-concepts-access]}
 
-{ifdef(public)}
-The {var(s3)} service supports various approaches to managing user access to buckets and objects.
-{/ifdef}
+The VK Object Storage service supports various approaches to managing user access to buckets and objects.

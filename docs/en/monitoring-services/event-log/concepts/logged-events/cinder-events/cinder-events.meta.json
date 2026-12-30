@@ -1,14 +1,8 @@
 {
-  "title": "Cinder component events",
-  "shortDescription": "Events that the service of disk and snapshot management reports to Cloud Audit",
-  "metaDescription": "Events that the service of disk and snapshot management reports to Cloud Audit",
-  "sectionTitle": "Cinder component events",
-  "icon": "",
-  "weight": 5,
-  "uuid": "90856031-d88a-45a2-8653-3fbc051fd396",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cinder component events",
+    "shortDescription": "Events that the service of disk and snapshot management reports to Cloud Audit",
+    "metaDescription": "Events that the service of disk and snapshot management reports to Cloud Audit",
+    "sectionTitle": "Cinder component events",
+    "icon": "",
+    "weight": 5
 }

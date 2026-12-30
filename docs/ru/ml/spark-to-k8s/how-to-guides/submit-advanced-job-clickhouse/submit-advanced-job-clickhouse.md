@@ -1,26 +1,30 @@
-# {heading(Продвинутая работа с заданиями Spark)[id=mlspark-htg-advanced]}
+# Продвинутая работа с заданиями Spark {params[number=1;position=prefix;anchor=mlspark-htg-advanced]}
 
 Задания Spark можно отправлять на кластер разными способами:
 
-- Для приложений Spark, у которых нет зависимостей, достаточно передать код приложения в манифесте задания. Этот подход показан {linkto(../submit-basic-job-pi#mlspark-htg-basic)[text=на примере вычисления числа π]}.
+- Для приложений Spark, у которых нет зависимостей, достаточно передать код приложения в манифесте задания. Этот подход показан [на примере вычисления числа π](../submit-basic-job-pi#mlspark-htg-basic).
 - Для приложений Spark, которые требуют дополнительные артефакты для своей работы, необходимо вручную добавить нужные артефакты в бакет [VK Object Storage](/ru/storage/s3) и отредактировать манифест задания. Этот подход будет показан далее.
 
 Для примера будет использоваться приложение, которое выполняет SQL-запрос к ClickHouse, развернутому в виде инстанса [Cloud Databases](/ru/dbs/dbaas).
 
-## {heading(Подготовительные шаги)[id=mlspark-htg-advanced-prerequirements]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mlspark-htg-advanced-prerequirements]}
 
-1. {linkto(../../ml-platform-library/install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор`, если это еще не сделано. Этот токен нужен для работы с библиотекой.
+1. [Установите библиотеку](../../ml-platform-library/install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../ml-platform-library/authz#mlspark-library-authz) с ролью `Администратор`, если это еще не сделано. Этот токен нужен для работы с библиотекой.
 
-   {note:err}
+   <err>
+
+   
 
    Для простоты значение токена указано в примерах скриптов Python.
 
    При работе в production-среде не размещайте токен в скриптах в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными.
 
-   {/note}
+   
 
-1. {linkto(../../instructions/create#mlspark-instructions-create)[text=Создайте]} кластер Managed Spark.
+   </err>
+
+1. [Создайте](../../instructions/create#mlspark-instructions-create) кластер Managed Spark.
 
    Параметры кластера выберите на свое усмотрение.
 
@@ -51,13 +55,13 @@
 
 1. Узнайте IP-адрес, назначенный созданному инстансу ClickHouse:
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится инстанс БД.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится инстанс БД.
    1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
    1. Нажмите на имя инстанса и перейдите на вкладку **Информация**.
    1. Запишите внешний IP-адрес инстанса.
 
-## {heading(1. Создайте файл с кодом приложения Spark)[id=mlspark-htg-advanced-create-spark-file]}
+## 1. Создайте файл с кодом приложения Spark {params[number=1.2;position=prefix;anchor=mlspark-htg-advanced-create-spark-file]}
 
 Создайте файл `query-clickhouse.py` со следующим содержимым:
 
@@ -103,9 +107,9 @@ spark.stop()
 
 Все упомянутые переменные среды окружения [будут заданы позднее](#mlspark-htg-advanced-send-to-cluster) при отправке задания Spark на кластер.
 
-## {heading(2. Загрузите необходимые файлы в бакет)[id=mlspark-htg-advanced-upload-to-bucket]}
+## 2. Загрузите необходимые файлы в бакет {params[number=1.3;position=prefix;anchor=mlspark-htg-advanced-upload-to-bucket]}
 
-1. Определите имя бакета {var(s3)}, который используется кластером:
+1. Определите имя бакета VK Object Storage, который используется кластером:
 
    1. Получите информацию о кластерах Spark в проекте, выполнив скрипт:
 
@@ -123,7 +127,7 @@ spark.stop()
    1. Найдите необходимую информацию:
 
       - идентификатор кластера (содержится в поле `id`);
-      - имя бакета {var(s3)} (содержится в поле `s3_bucket_name`).
+      - имя бакета VK Object Storage (содержится в поле `s3_bucket_name`).
 
 1. [Загрузите](/ru/storage/s3/instructions/objects/upload-object#s3-instructions-upload-object-standard) файлы в директорию `spark-files` этого бакета:
 
@@ -134,15 +138,19 @@ spark.stop()
 
      При необходимости загрузите другую версию драйвера из [репозитория Maven](https://repo1.maven.org/maven2/com/clickhouse/clickhouse-jdbc/). В этом случае в приведенном ниже скрипте замените версию драйвера на нужную.
 
-   {note:warn}
+   <warn>
+
+   
 
    При загрузке файлов не изменяйте выбранный по умолчанию ACL (`private`).
 
-   {/note}
+   
+
+   </warn>
 
 При отправке задания Spark будут указаны пути к файлам, загруженным в бакет. Кластер Managed Spark уже имеет доступ к объектам из этого бакета, дополнительные настройки не нужны.
 
-## {heading(3. Отправьте задание Spark на кластер)[id=mlspark-htg-advanced-send-to-cluster]}
+## 3. Отправьте задание Spark на кластер {params[number=1.4;position=prefix;anchor=mlspark-htg-advanced-send-to-cluster]}
 
 1. Создайте файл `clickhouse-secret.yaml` со следующим содержимым:
 
@@ -211,7 +219,7 @@ spark.stop()
 
    Также в манифест добавлены значения [необходимых переменных среды окружения](#mlspark-htg-advanced-create-spark-file). Переменные `CH_USER` и `CH_PASSWORD` используются для аутентификации в ClickHouse, поэтому их значения извлекаются из секрета Kubernetes `clickhouse-secret`. Этот секрет был предварительно создан из файла `clickhouse-secret.yaml`.
 
-## {heading(4. Отслеживайте состояние задания Spark)[id=mlspark-htg-advanced-check-jobs]}
+## 4. Отслеживайте состояние задания Spark {params[number=1.5;position=prefix;anchor=mlspark-htg-advanced-check-jobs]}
 
 1. Убедитесь, что в логах задания появился результат выполнения SQL-запроса к ClickHouse. Если результат не появился, запустите скрипт для получения логов еще раз: могут быть выведены промежуточные логи работы на момент, когда задание еще не завершилось.
 
@@ -228,7 +236,9 @@ spark.stop()
    print(logs)
    ```
 
-   {cut(Пример части вывода при успешном выполнении задания)}
+   <details>
+   <summary>Пример части вывода при успешном выполнении задания</summary>
+
 
    ```text
    ...
@@ -265,7 +275,8 @@ spark.stop()
    ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. (Опционально) Получите информацию о событиях в кластере. Она позволяет узнать текущее состояние кластера и заданий, например при поиске проблем.
 
@@ -281,7 +292,7 @@ spark.stop()
    print(events)
    ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mlspark-htg-advanced-delete-unused-resources]}
+## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=mlspark-htg-advanced-delete-unused-resources]}
 
 Если созданные ресурсы вам больше не нужны, удалите их:
 

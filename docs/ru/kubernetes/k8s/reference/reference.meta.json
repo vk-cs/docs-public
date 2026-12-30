@@ -1,18 +1,8 @@
 {
-  "title": "Справочник Kubernetes",
-  "shortDescription": "Основные понятия и объекты Kubernetes, примеры взаимодействия с ними",
-  "metaDescription": "Основные понятия и объекты сервиса Managed Containers на платформе VK Cloud. Принципы работы и примеры взаимодействия с ними",
-  "sectionTitle": "Справочник Kubernetes",
-  "icon": "",
-  "weight": 8,
-  "uuid": "1fd56110-a935-43d9-8c17-b6b62b77337c",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Справочник Kubernetes",
+    "shortDescription": "Основные понятия и объекты Kubernetes, примеры взаимодействия с ними",
+    "metaDescription": "Основные понятия и объекты сервиса Managed Containers на платформе VK Cloud. Принципы работы и примеры взаимодействия с ними",
+    "sectionTitle": "Справочник Kubernetes",
+    "icon": "",
+    "weight": 8
 }

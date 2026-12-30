@@ -1,11 +1,18 @@
-# {heading(Клиентті шақыру)[id=partner-platform-invite-client]}
+# Клиентті шақыру {params[number=1;position=prefix;anchor=partner-platform-invite-client]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Клиентті шақыру)[id=pp-invite-client-invite]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Клиентті шақыру {params[number=1.1;position=prefix;anchor=pp-invite-client-invite]}
 
 1. VK Tech серіктесінің жеке кабинетіне [өтіңіз](https://partners.tech.vk.ru).
-1. Басты бетте {var(cloud)} карточкасындағы **Серіктес кабинеті** түймесін басыңыз.
+1. Басты бетте VK Cloud карточкасындағы **Серіктес кабинеті** түймесін басыңыз.
 1. Клиент қосу формасын мына тәсілдердің бірімен ашыңыз:
 
    - Басты бетте **Клиент қосу** түймесін басыңыз.
@@ -18,24 +25,24 @@
    - **Телефон**: клиенттің телефоны. Қажет болған жағдайда толтырылады.
    - **Идентификатор**: клиенттің бірегей идентификаторы. Оны, мысалы, клиенттерді тіркеейтін CRM-жүйеңізден ала аласыз.
 
-1. {linkto(../../../../start/partners/cooperation-models#partners-cooperation-models-payment-methods)[text=Төлем моделін]} тізімнен таңдаңыз: алдын ала төлем немесе кейін төлем. Кейін серіктестің жеке кабинетінде {linkto(../client-management/payment-method#pp-payment-method)[text=төлем моделін өзгерте аласыз]}.
+1. [Төлем моделін](../../../../start/partners/cooperation-models#partners-cooperation-models-payment-methods) тізімнен таңдаңыз: алдын ала төлем немесе кейін төлем. Кейін серіктестің жеке кабинетінде [төлем моделін өзгерте аласыз](../client-management/payment-method#pp-payment-method).
 1. (White Label серіктестері үшін) Клиент телефон нөмірін растамай-ақ қызметтерді пайдалана алсын десеңіз, **Бұлтты есептеулер** қызметін қосыңыз.
 1. **Қосу** түймесін басыңыз.
 
-Көрсетілген поштаға шақыру жіберіледі. Серіктестік жобамен байланысу үшін клиент {linkto(../accept-invitation#partner-platform-accept-invitation)[text=шақыруды қабылдауы]} қажет.
+Көрсетілген поштаға шақыру жіберіледі. Серіктестік жобамен байланысу үшін клиент [шақыруды қабылдауы](../accept-invitation#partner-platform-accept-invitation) қажет.
 
-Клиент үшін құрылған жобада базалық {linkto(../../../account/concepts/quotasandlimits#account-quotasandlimits-quotas)[text=квоталар]} қолданылады, оларды {linkto(../client-management/manage-project#pp-manage-project-quota)[text=арттыруға]} болады.
+Клиент үшін құрылған жобада базалық [квоталар](../../../account/concepts/quotasandlimits#account-quotasandlimits-quotas) қолданылады, оларды [арттыруға](../client-management/manage-project#pp-manage-project-quota) болады.
 
-## {heading(Шақыруларды басқару)[id=pp-invite-client-control]}
+## Шақыруларды басқару {params[number=1.2;position=prefix;anchor=pp-invite-client-control]}
 
-### {heading(Шақыруды қайта жіберу)[id=pp-invite-client-again]}
+### Шақыруды қайта жіберу {params[number=1.2.1;position=prefix;anchor=pp-invite-client-again]}
 
 1. Серіктестің жеке кабинетіне [өтіңіз](https://partners.tech.vk.ru).
 1. **Клиенттер** бөліміне өтіңіз.
 1. **Шақырулар** қойыншасына өтіңіз.
 1. Қажетті шақыру үшін ![ ](../../../../assets/more-icon.svg "inline") түймесін басып, **Инвайтты тағы бір рет жіберу** тармағын таңдаңыз.
 
-### {heading(Шақыруды жою)[id=pp-invite-client-delete]}
+### Шақыруды жою {params[number=1.2.2;position=prefix;anchor=pp-invite-client-delete]}
 
 1. Серіктестің жеке кабинетіне [өтіңіз](https://partners.tech.vk.ru).
 1. **Клиенттер** бөліміне өтіңіз.

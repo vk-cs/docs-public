@@ -1,4 +1,4 @@
-# {heading(AI consultant {var(cloud)})[id=support-bot]}
+# AI consultant VK Cloud {params[number=1;position=prefix;anchor=support-bot]}
 
 VK Tech Support is a bot in MAX and Telegram that allows you to manage technical support requests. Using the bot, you can:
 
@@ -11,34 +11,67 @@ VK Tech Support is a bot in MAX and Telegram that allows you to manage technical
 
 To use these features, register with the chat bot.
 
-## {heading(Registration in the chat bot)[id=support-bot-reg]}
+## Registration in the chat bot {params[number=1.1;position=prefix;anchor=support-bot-reg]}
 
 1. Go to the [VK Tech technical support portal](https://support.mcs.mail.ru/).
 1. Sign in with the username and password received upon registration on the portal.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>MAX</tab>
+</tablist>
+<tabpanel>
 
-{tab(MAX)}
 
-{include(../../../../_includes/_max-support-bot.md)[tags=registration_max_bot]}
 
-{/tab}
 
-{/tabs}
+1. In the left side menu, select **Registration in the chat bot**.
+1. Specify the phone number linked to your MAX account. When entering the number, use the format: `+7XXXXXXXXXXX`.
+1. Check the **I agree to use the portal data via the MAX bot** option and click **Register**.
 
-## {heading(Creating a technical support request)[id=support-bot-creatе-request]}
+    A successful registration message will be displayed.
 
-{tabs}
+1. Open MAX and enter `@vk_tech_support_bot` in the search bar.
+1. Go to the **VK Tech Support** bot page.
+1. To start a dialog with the bot, click **Start** or enter the `/start` command in the input field.
+1. On the right in the input field, click the button to send the bot your phone number.
+1. Confirm sending the number.
 
-{tab(MAX)}
+    The bot will send a PIN code to the email linked to your account.
 
-{include(../../../../_includes/_max-support-bot.md)[tags=create_request_max_bot]}
+1. Specify the received PIN code in the chat with the bot.
 
-{/tab}
+    Registration is complete.
+   
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Managing requests)[id=support-bot-manage-request]}
+## Creating a technical support request {params[number=1.2;position=prefix;anchor=support-bot-creatе-request]}
+
+<tabs>
+<tablist>
+<tab>MAX</tab>
+</tablist>
+<tabpanel>
+
+
+
+
+
+1. On the **VK Tech Support** bot page in MAX, select **New request** from the menu or enter the `/new` command in the input field.
+1. Select the desired product from the list of available ones.
+1. Briefly describe the issue (no more than 60 characters). This text will be used as the request title.
+1. Describe the issue in detail.
+1. Send the bot a file, photo, or video to be attached to the request, or select the **Leave empty** option.
+1. To confirm the request creation, enter `Yes` in the input field.
+
+    The bot will register the request on the VK Tech technical support portal and display its number and content in the chat.
+
+</tabpanel>
+</tabs>
+
+## Managing requests {params[number=1.3;position=prefix;anchor=support-bot-manage-request]}
 
 Using the bot, you can work with requests and interact with technical support.
 
@@ -57,46 +90,59 @@ Using the bot, you can work with requests and interact with technical support.
 
 Once a request is completed, a notification will arrive in the chat. The bot will offer options for your next action:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Rate the completion</tab>
+<tab>Return to work</tab>
+<tab>View the request</tab>
+</tablist>
+<tabpanel>
 
-{tab(Rate the completion)}
+
 
 1. Select **Rate the completion**.
 1. Rate your satisfaction with the request completion on a five-point scale.
 1. (Optional) Write a comment.
 
-{note:info}
+<info>
+
+
 
 After the rating is submitted, the request will automatically change to the **Closed** status, and work on it will be stopped.
 
-{/note}
+</info>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Return to work)}
+
 
 1. Select **Return to work**.
 1. Select the **Yes** option.
 1. In the text field that opens, write the reason for the return.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(View the request)}
+
 
 1. Select **View the request**.
 1. Review the information about the request.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Using the technical support chat bot in a group)[id=support-bot-use]}
+## Using the technical support chat bot in a group {params[number=1.4;position=prefix;anchor=support-bot-use]}
 
 You can add the chat bot to any group in MAX or Telegram. This allows you to quickly create technical support requests directly from messages in the group.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>MAX</tab>
+</tablist>
+<tabpanel>
 
-{tab(MAX)}
+
 
 1. Go to the desired group in MAX.
 1. Open the list of group members and add the VK Tech Support bot to it.
@@ -116,19 +162,20 @@ You can add the chat bot to any group in MAX or Telegram. This allows you to qui
 
    The bot connection and configuration for use in the group are complete.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Create technical support requests in the group in one of the following ways:
 
 - Describe the issue in a message (at least 10 characters) and include a mention of the bot: `@vk_tech_support_bot`.
 - Reply to a message describing the issue — your own or another group member's — and include a mention of the bot: `@vk_tech_support_bot`.
 
-{note:info}
+<info>
+
+
 
 Only group members who have registered with the technical support chat bot can create requests. Other members will be prompted by the bot to register when attempting to create a request.
 
-{/note}
+</info>
 
 When the status of created requests changes, the bot will send notifications to the group and to the personal messages of the request author.

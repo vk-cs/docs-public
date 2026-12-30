@@ -1,23 +1,8 @@
 {
-  "title": "VK Cloud терминологиясы мен архитектурасы",
-  "shortDescription": "VK Cloud платформасының негізгі терминологиясы мен жұмыс істеу қағидаттарының сипаттамасы",
-  "metaDescription": "VK Cloud платформасының негізгі терминологиясы мен жұмыс істеу қағидаттарының сипаттамасы",
-  "sectionTitle": "VK Cloud терминологиясы мен архитектурасы",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "09191a19-9461-40b2-95d1-330c7e6b5c86"
+    "title": "VK Cloud терминологиясы мен архитектурасы",
+    "shortDescription": "VK Cloud платформасының негізгі терминологиясы мен жұмыс істеу қағидаттарының сипаттамасы",
+    "metaDescription": "VK Cloud платформасының негізгі терминологиясы мен жұмыс істеу қағидаттарының сипаттамасы",
+    "sectionTitle": "VK Cloud терминологиясы мен архитектурасы",
+    "icon": "",
+    "weight": 1
 }

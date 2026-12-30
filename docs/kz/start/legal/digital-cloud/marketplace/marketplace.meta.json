@@ -1,25 +1,10 @@
 {
-  "title": "«Қосымшалар дүкені» Пайдаланушылық келісімі",
-  "shortDescription": "",
-  "metaDescription": "Негізгі келісімдер, жария оферталар, шарттар жасасу және шоттар ұсыну үшін деректемелер. «Қосымшалар дүкені» Пайдаланушылық келісімі",
-  "sectionTitle": "«Қосымшалар дүкені» Пайдаланушылық келісімі",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 11,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "99867e51-1b0d-4010-b91c-1e9dccc537b0"
+    "title": "«Қосымшалар дүкені» Пайдаланушылық келісімі",
+    "shortDescription": "",
+    "metaDescription": "Негізгі келісімдер, жария оферталар, шарттар жасасу және шоттар ұсыну үшін деректемелер. «Қосымшалар дүкені» Пайдаланушылық келісімі",
+    "sectionTitle": "«Қосымшалар дүкені» Пайдаланушылық келісімі",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 11
 }

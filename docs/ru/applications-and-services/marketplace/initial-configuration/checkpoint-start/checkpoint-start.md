@@ -1,11 +1,13 @@
-# {heading(Развертывание Check Point CloudGuard Network)[id=marketplace-checkpoint-start]}
+# Развертывание Check Point CloudGuard Network {params[number=1;position=prefix;anchor=marketplace-checkpoint-start]}
 
 Вы можете защитить свою инфраструктуру от возможных веб-угроз с помощью сервиса Check Point CloudGuard Network. Этот сервис представляет собой комплексное решение для усовершенствованного предотвращения угроз и защиты сети в облаке любого типа. Сервис Check Point CloudGuard Network включает в себя:
 
 - Security Gateway BYOL — виртуальный шлюз (файервол нового поколения);
 - Security Management BYOL — сервер управления сервисом.
 
-{cut(Принцип работы сервиса)}
+<details>
+<summary>Принцип работы сервиса</summary>
+
 
 1. В одной или разных сетях создаются две ВМ: виртуальный шлюз и сервер управления, — с предустановленной на них ОС GAiA.
 1. На каждой из этих ВМ при первом подключении запускается мастер первоначальной настройки, который позволяет настроить стартовые параметры для последующей работы с этими ВМ через веб-интерфейс.
@@ -15,8 +17,7 @@
    - настроить связь виртуального шлюза с сервером управления;
    - настроить политику безопасности, добавив нужные лицензии;
    - настроить резервное копирование.
-
-{/cut}
+</details>
 
 Пройдя все шаги инструкции, вы:
 
@@ -29,26 +30,34 @@
 
 Используя сервис Check Point CloudGuard Network, вы соглашаетесь с лицензионным соглашением [магазина приложений](../../../../start/legal/offer/private-special-conditions/policy-marketplace), а также с [лицензионным соглашением Check Point](https://www.checkpoint.com/support-services/software-license-agreement-limited-hardware-warranty).
 
-{note:warn}
+<warn>
+
+
 Check Point CloudGuard Network предоставляется по модели BYOL (Bring Your Own Licence). Напишите партнеру Check Point на почту [cpcloud@proway.tech](mailto:cpcloud@proway.tech) для приобретения лицензии на использование сервиса.
-{/note}
 
-## {heading(Подготовительные шаги)[id=marketplace-checkpoint-start-preparatory-steps]}
+</warn>
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Зарегистрируйтесь]} в {var(cloud)}.
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=marketplace-checkpoint-start-preparatory-steps]}
+
+1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) в VK Cloud.
 1. Спланируйте топологию сети и адресацию: продумайте, будут ли виртуальный шлюз и сервер управления находиться в одной сети или в разных. По умолчанию при развертывании шлюза и сервера управления используется одна и та же сеть.
 1. (Опционально) Оцените необходимый размер диска ВМ, на которой будет развернут сервер управления Check Point CloudGuard Network, в зависимости от приобретенных лицензий Check Point.
 
-   {cut(Требования к инфраструктуре виртуального шлюза)}
+   <details>
+   <summary>Требования к инфраструктуре виртуального шлюза</summary>
+
 
    | Системные требования | Количество CPU, шт | Объем RAM, ГБ | Объем жесткого диска, не менее ГБ |
    |----------------------|--------------------|---------------|-----------------------------------|
    | Минимальные          | 1                  | 8             | 100                               |
    | Оптимальные          | 2                  | 12            | 150                               |
 
-   {/cut}
+   
+   </details>
 
-   {cut(Требования к инфраструктуре сервера управления)}
+   <details>
+   <summary>Требования к инфраструктуре сервера управления</summary>
+
 
    | Лицензия                                                                | Количество CPU, шт | Объем RAM, ГБ | Объем жесткого диска, не менее ГБ |
    |-------------------------------------------------------------------------|--------------------|---------------|-----------------------------------|
@@ -56,21 +65,22 @@ Check Point CloudGuard Network предоставляется по модели 
    | Network Policy Management blade \+ SmartLog                             | 2                  | 10            | 200                               |
    | Network Policy Management blade \+ SmartLog \+ SmartEvent/SmartReporter | 4                  | 12            | 200                               |
 
-   {/cut}
+   
+   </details>
 
-1. (Опционально) {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Создайте]} сеть с доступом в интернет, если она не была создана ранее.
+1. (Опционально) [Создайте](../../../../networks/vnet/instructions/net#vnet-net-add) сеть с доступом в интернет, если она не была создана ранее.
 
-## {heading(1. Разверните сервис Check Point CloudGuard Network)[id=marketplace-checkpoint-start-install-service]}
+## 1. Разверните сервис Check Point CloudGuard Network {params[number=1.2;position=prefix;anchor=marketplace-checkpoint-start-install-service]}
 
 1. Разверните шлюз **Security Gateway BYOL**:
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
    1. Перейдите в раздел **Магазин приложений**.
    1. На карточке сервиса **Check Point CloudGuard Network — Security Gateway BYOL** нажмите кнопку **Подробнее**.
    1. На странице сервиса нажмите кнопку **Подключить**.
    1. Задайте параметры шлюза на странице настройки сервиса:
 
-      - **Сеть**: выберите ранее созданную сеть с доступом в интернет или создайте новую, указав ее {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=тип]} и адрес подсети.
+      - **Сеть**: выберите ранее созданную сеть с доступом в интернет или создайте новую, указав ее [тип](../../../../networks/vnet/concepts/sdn#vnet-sdn) и адрес подсети.
       - Остальные параметры оставьте без изменений.
 
    1. Нажмите кнопку **Следующий шаг**.
@@ -80,23 +90,23 @@ Check Point CloudGuard Network предоставляется по модели 
 
 1. Разверните сервер управления **Security Management BYOL**:
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
    1. Перейдите в раздел **Магазин приложений**.
    1. На карточке сервиса **Check Point CloudGuard Network — Security Management BYOL** нажмите кнопку **Подробнее**.
    1. На странице сервиса нажмите кнопку **Подключить**.
    1. Задайте параметры сервера управления на странице настройки сервиса:
 
       - **Сеть**: выберите ранее созданную сеть с доступом в интернет, где будет размещена ВМ с развернутым сервисом, или создайте новую сеть, указав ее тип (Neutron или Sprut) и адрес подсети.
-      - Остальные параметры выберите в соответствии с {linkto(#marketplace-checkpoint-start-preparatory-steps)[text=рекомендациями]} или оставьте значения по умолчанию.
+      - Остальные параметры выберите в соответствии с [рекомендациями](#marketplace-checkpoint-start-preparatory-steps) или оставьте значения по умолчанию.
 
    1. Нажмите кнопку **Следующий шаг**.
    1. На странице подтверждения проверьте итоговые параметры подключения и нажмите кнопку **Подключить тариф**.
 
    После завершения развертывания на почту придет одноразовая ссылка на инструкцию по настройке сервера управления. Сохраните эту инструкцию.
 
-## {heading(2. Настройте виртуальный шлюз)[id=marketplace-checkpoint-start-setup-gateway]}
+## 2. Настройте виртуальный шлюз {params[number=1.3;position=prefix;anchor=marketplace-checkpoint-start-setup-gateway]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. В списке виртуальных машин нажмите на имя ВМ, которая была создана в качестве виртуального шлюза.
 1. На странице ВМ перейдите на вкладку **Консоль**.
@@ -122,9 +132,9 @@ Check Point CloudGuard Network предоставляется по модели 
    * `<МАСКА_ПОДСЕТИ>` — маска подсети, указанная в инструкции по настройке шлюза.
    * `<IP_ШЛЮЗА_ПО_УМОЛЧАНИЮ>` — статический маршрут к шлюзу по умолчанию, указанный в инструкции по настройке шлюза.
 
-## {heading(3. Настройте сервер управления)[id=marketplace-checkpoint-start-setup-management]}
+## 3. Настройте сервер управления {params[number=1.4;position=prefix;anchor=marketplace-checkpoint-start-setup-management]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. В списке виртуальных машин нажмите на имя ВМ, которая была создана в качестве сервера управления.
 1. На странице ВМ перейдите на вкладку **Консоль**.
@@ -150,11 +160,11 @@ Check Point CloudGuard Network предоставляется по модели 
    - `<МАСКА_ПОДСЕТИ>` — маска подсети, указанная в инструкции по настройке сервера управления.
    - `<IP_ШЛЮЗА_ПО_УМОЛЧАНИЮ>` — статический маршрут к серверу управления по умолчанию, указанный в инструкции по настройке сервера управления.
 
-## {heading(4. Увеличьте размеры логических томов ВМ шлюза и севера управления)[id=marketplace-checkpoint-start-resize-volumes]}
+## 4. Увеличьте размеры логических томов ВМ шлюза и севера управления {params[number=1.5;position=prefix;anchor=marketplace-checkpoint-start-resize-volumes]}
 
 В случае развертывания шлюза и сервера управления на виртуальных машинах с диском более 100 ГБ увеличьте размер логических томов `lv_current` или `lv_log` для этих ВМ:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. В списке виртуальных машин нажмите на имя ВМ, которая была создана в качестве шлюза или сервера управления Check Point CloudGuard Network.
 1. На странице ВМ перейдите на вкладку **Консоль**.
@@ -198,9 +208,9 @@ Check Point CloudGuard Network предоставляется по модели 
 
 Дополнительная информация приведена в [статье sk95566](https://support.checkpoint.com/results/sk/sk95566) (доступ к статье открывается после приобретения продукта Check Point CloudGuard Network).
 
-## {heading(5. Настройте сетевой доступ к шлюзу)[id=marketplace-checkpoint-start-configure-net-access-gateway]}
+## 5. Настройте сетевой доступ к шлюзу {params[number=1.6;position=prefix;anchor=marketplace-checkpoint-start-configure-net-access-gateway]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Виртуальные сети** → **Настройки firewall**.
 1. Добавьте разрешающие правила для входящего трафика с IP-адресов вашей сети для группы безопасности, указанной в инструкции по настройке шлюза:
 
@@ -208,44 +218,57 @@ Check Point CloudGuard Network предоставляется по модели 
    1. В блоке **Входящий трафик** нажмите **+ Добавить правило**.
    1. Выберите типа трафика и укажите порты:
 
-      {tabs}
-
-      {tab(Все протоколы и все порты)}
+      <tabs>
+      <tablist>
+      <tab>Все протоколы и все порты</tab>
+      <tab>HTTPS</tab>
+      <tab>SSH</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       Чтобы разрешить любой входящий трафик с IP-адресов вашей сети:
 
       1. В поле **Тип** выберите **Все протоколы и все порты**.
       1. В разделе **Удаленный адрес** выберите **Диапазон IP-адресов** и нажмите **Использовать мой IP** для автоматической подстановки диапазона IP-адресов вашей сети.
 
-      {/tab}
-
-      {tab(HTTPS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Выберите **HTTPS** и укажите порт `443`, чтобы разрешить входящий трафик с любых IP-адресов на TCP-порт `443`.
 
-      {/tab}
-
-      {tab(SSH)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Выберите **SSH** и укажите порт `22`, чтобы разрешить входящий трафик с любых IP-адресов на TCP-порт `22`.
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Нажмите **Сохранить правило**.
 
 1. Подключитесь к виртуальному шлюзу через веб-интерфейс GAiA Portal и завершите настройку шлюза с помощью мастера настройки First Time Configuration Wizard:
 
    1. Перейдите по адресу `https://<ВНЕШНИЙ_IP-АДРЕС>:443`, где `<ВНЕШНИЙ_IP-АДРЕС>` — внешний IP-адрес шлюза, указанный в инструкции по настройке шлюза.
-   1. Введите логин, полученный в инструкции по настройке шлюза, и пароль, установленный при {linkto(#marketplace-checkpoint-start-setup-gateway)[text=настройке]}.
+   1. Введите логин, полученный в инструкции по настройке шлюза, и пароль, установленный при [настройке](#marketplace-checkpoint-start-setup-gateway).
    1. В появившемся окне в разделе **SIC** задайте пароль в поле **Activation Key**. Запишите этот пароль. Он понадобится при подключении шлюза к серверу управления.
 
 Теперь вы можете подключаться к ВМ шлюза с помощью веб-интерфейса GAiA Portal по адресу `https://<ВНЕШНИЙ_IP-АДРЕС>` (или по SSH `<ВНЕШНИЙ_IP-АДРЕС>:22`).
 
-## {heading(6. Настройте сетевой доступ к серверу управления)[id=marketplace-checkpoint-start-configure-net-access-management]}
+## 6. Настройте сетевой доступ к серверу управления {params[number=1.7;position=prefix;anchor=marketplace-checkpoint-start-configure-net-access-management]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Виртуальные сети** → **Настройки firewall**.
 1. Добавьте разрешающие правила для входящего трафика с IP-адресов вашей сети для группы безопасности, указанной в инструкции по настройке сервера управления:
 
@@ -253,46 +276,63 @@ Check Point CloudGuard Network предоставляется по модели 
    1. В блоке **Входящий трафик** нажмите **+ Добавить правило**.
    1. Выберите типа трафика и укажите порты:
 
-      {tabs}
-
-      {tab(Все протоколы и все порты)}
+      <tabs>
+      <tablist>
+      <tab>Все протоколы и все порты</tab>
+      <tab>HTTPS</tab>
+      <tab>SSH</tab>
+      <tab>Другое</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       Чтобы разрешить любой входящий трафик с IP-адресов вашей сети:
 
       1. В поле **Тип** выберите **Все протоколы и все порты**.
       1. В разделе **Удаленный адрес** выберите **Диапазон IP-адресов** и нажмите **Использовать мой IP** для автоматической подстановки диапазона IP-адресов вашей сети.
 
-      {/tab}
-
-      {tab(HTTPS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Выберите **HTTPS** и укажите порт `443`, чтобы разрешить входящий трафик с любых IP-адресов на TCP-порт `443`.
 
-      {/tab}
-
-      {tab(SSH)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Выберите **SSH** и укажите порт `22`, чтобы разрешить входящий трафик с любых IP-адресов на TCP-порт `22`.
 
-      {/tab}
-
-      {tab(Другое)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Вы можете задать другие порты для подключения к серверу управления через приложение SmartConsole:
 
       1. В поле **Тип** выберите **Другое**.
       1. Укажите TCP-порты `19009`, `18210`, `18190`, `443`, чтобы разрешить входящий трафик с любых IP-адресов на эти порты.
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Нажмите **Сохранить правило**.
 
 1. Подключитесь к серверу управления через веб-интерфейс GAiA Portal и завершите настройку с помощью мастера настройки First Time Configuration Wizard:
 
    1. Перейдите по адресу `https://<ВНЕШНИЙ_IP-АДРЕС>:443`, где `<ВНЕШНИЙ_IP-АДРЕС>` — внешний IP-адрес севера управления, указанный в инструкции по настройке сервера управления.
-   1. Введите логин, полученный в инструкции по настройке сервера управления, и пароль, установленный при {linkto(#marketplace-checkpoint-start-setup-management)[text=настройке]}.
+   1. Введите логин, полученный в инструкции по настройке сервера управления, и пароль, установленный при [настройке](#marketplace-checkpoint-start-setup-management).
    1. В окне мастера настройки First Time Configuration Wizard нажмите **Next**.
    1. На шаге **Deployment Options** оставьте настройки без изменения и нажмите **Next**.
    1. На шаге **Management Connection** оставьте настройки без изменения и нажмите **Next**.
@@ -306,23 +346,27 @@ Check Point CloudGuard Network предоставляется по модели 
 
 Теперь вы можете подключаться к ВМ сервера управления с помощью веб-интерфейса GAiA Portal по адресу `https://<ВНЕШНИЙ_IP-АДРЕС>` (или по SSH `<ВНЕШНИЙ_IP-АДРЕС>:22`), где `<ВНЕШНИЙ_IP-АДРЕС>` — внешний IP-адрес севера управления, указанный в инструкции по настройке сервера управления.
 
-## {heading(7. Добавьте сетевые интерфейсы)[id=marketplace-checkpoint-start-add-interface]}
+## 7. Добавьте сетевые интерфейсы {params[number=1.8;position=prefix;anchor=marketplace-checkpoint-start-add-interface]}
 
 По умолчанию для ВМ создается один сетевой интерфейс. Для добавления сетевого интерфейса к шлюзу:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. В списке виртуальных машин нажмите на имя ВМ, которая была создана в качестве шлюза.
 1. Перейдите на вкладку **Сети**.
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect)[text=Подключите]} нужную сеть к ВМ шлюза и {linkto(../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule)[text=добавьте]} правила в группу безопасности для этой сети.
+1. [Подключите](../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect) нужную сеть к ВМ шлюза и [добавьте](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) правила в группу безопасности для этой сети.
 
-   {note:info}
+   <info>
+
+   
    Сетевой интерфейс добавляется и удаляется в операционной системе GAiA без необходимости перезагрузки.
-   {/note}
+   
+
+   </info>
 
 1. [Настройте](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm?tocpath=Network%20Management%7CNetwork%20Interfaces%7C_____1) сетевой интерфейс в ОС GAiA с использованием веб-интерфейса GAiA Portal или SSH.
 
-## {heading(8. Настройте политику безопасности)[id=marketplace-checkpoint-start-settings-policy]}
+## 8. Настройте политику безопасности {params[number=1.9;position=prefix;anchor=marketplace-checkpoint-start-settings-policy]}
 
 1. Установите приложение SmartConsole для управления сервисом Check Point CloudGuard Network по [ссылке](https://sc1.checkpoint.com/documents/Jumbo_HFA/R81.20_SC/R81.20/R81.20_Downloads.htm) или загрузив ее через веб-интерфейс GAiA Portal шлюза или сервера управления:
 
@@ -335,10 +379,10 @@ Check Point CloudGuard Network предоставляется по модели 
 1. [Подключитесь](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SecurityManagement_AdminGuide/Content/Topics-SECMG/Connecting-to-Security-Management-Server-through-SmartConsole.htm?tocpath=_____7#Connecting_to_the_Security_Management_Server_through_SmartConsole) к серверу управления с помощью SmartConsole, указав логин и пароль, установленные для сервера управления, а также внешний IP-адрес сервера управления, указанный в инструкции по настройке.
 1. [Подключите](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SecurityManagement_AdminGuide/Content/Topics-SECMG/Creating-New-Security-Gateway.htm?tocpath=Managing%20Gateways%7C_____1) шлюз к серверу управления, указав:
 
-   - **Name**: имя ВМ шлюза, заданное в параметре `hostname` во время {linkto(#marketplace-checkpoint-start-setup-gateway)[text=настройки шлюза]}.
-   - **IPv4 Address**: внутренний IP-адрес шлюза, заданный в параметре `<ВНУТРЕННИЙ_IP>` во время {linkto(#marketplace-checkpoint-start-setup-gateway)[text=настройки шлюза]}.
+   - **Name**: имя ВМ шлюза, заданное в параметре `hostname` во время [настройки шлюза](#marketplace-checkpoint-start-setup-gateway).
+   - **IPv4 Address**: внутренний IP-адрес шлюза, заданный в параметре `<ВНУТРЕННИЙ_IP>` во время [настройки шлюза](#marketplace-checkpoint-start-setup-gateway).
 
-   На этапе подключения введите SIC-пароль, который вы указали во время {linkto(#marketplace-checkpoint-start-configure-net-access-gateway)[text=настройки сетевого доступа к шлюзу]}.
+   На этапе подключения введите SIC-пароль, который вы указали во время [настройки сетевого доступа к шлюзу](#marketplace-checkpoint-start-configure-net-access-gateway).
 
 1. Включите нужные программные блейды для шлюза:
 
@@ -350,11 +394,14 @@ Check Point CloudGuard Network предоставляется по модели 
 1. [Установите](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SecurityManagement_AdminGuide/Content/Topics-SECMG/Managing-Server-and-Gateway-Licenses.htm?tocpath=Managing%20Gateways%7CManaging%20%20Licenses%7C_____1) лицензии на шлюз и сервер управления.
 1.  Установите политики [Access Control Policy](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SecurityManagement_AdminGuide/Content/Topics-SECMG/Installing-the-Access-Control-Policy.htm?tocpath=Creating%20an%20Access%20Control%20Policy%7C_____10) и [Threat Prevention Policy](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SecurityManagement_AdminGuide/Content/Topics-SECMG/Installing-Threat-Prevention-Policy.htm) на шлюз.
 
-## {heading(9. Предусмотрите резервное копирование)[id=marketplace-checkpoint-start-backup]}
+## 9. Предусмотрите резервное копирование {params[number=1.10;position=prefix;anchor=marketplace-checkpoint-start-backup]}
 
-{note:warn}
-Резервное копирование и восстановление инстансов сервиса Check Point CloudGuard Network средствами {var(cloud)} не поддерживается.
-{/note}
+<warn>
+
+
+Резервное копирование и восстановление инстансов сервиса Check Point CloudGuard Network средствами VK Cloud не поддерживается.
+
+</warn>
 
 Варианты резервного копирования описаны в [cтатье sk108902](https://support.checkpoint.com/results/sk/sk108902) и включают следующие встроенные процедуры резервного копирования GAiA:
 
@@ -372,11 +419,11 @@ Check Point CloudGuard Network предоставляется по модели 
 
   Размер снимка — несколько гигабайтов. Используется в основном перед обновлением операционной системы GAiA на новую версию или перед установкой программного пакета Jumbo Hotfix.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=marketplace-checkpoint-start-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.11;position=prefix;anchor=marketplace-checkpoint-start-delete]}
 
 Работающая инфраструктура сервиса потребляет вычислительные ресурсы. Если она вам больше не нужна:
 
-- {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete)[text=Удалите]} инстанс сервиса Check Point CloudGuard Network.
-- {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Удалите]} ВМ, созданные в качестве шлюза и сервера управления.
+- [Удалите](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete) инстанс сервиса Check Point CloudGuard Network.
+- [Удалите](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) ВМ, созданные в качестве шлюза и сервера управления.
 - Убедитесь, что вместе с ВМ были удалены все диски.
-- {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=Удалите]} сеть, используемую для сервиса.
+- [Удалите](../../../../networks/vnet/instructions/net#vnet-net-delete) сеть, используемую для сервиса.

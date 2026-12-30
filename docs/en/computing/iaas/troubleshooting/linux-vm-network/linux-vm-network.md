@@ -86,11 +86,15 @@ Check that the network interface is configured correctly:
     Find in the output of the command the name of the interface for which the `link\ether` parameter matches the MAC address received earlier.
     In this example, it will be `ens3`.
 
-    {note:info}
+    <info>
+
+    
 
     The interface name will vary for different Linux distributions.
 
-    {/note}
+    
+
+    </info>
 
 3.  Execute the command by substituting the interface name received in the previous step into it:
 
@@ -139,9 +143,16 @@ Check that the network interface is configured correctly:
 
 5. Configure the network interface manually:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Ubuntu</tab>
+    <tab>Debian</tab>
+    <tab>AlmaLinux, CentOS</tab>
+    <tab>openSUSE</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Ubuntu)}
+    
         
     1. Edit the file `/etc/netplan/50-cloud-init.yaml` and bring it to the following form:
 
@@ -173,9 +184,12 @@ Check that the network interface is configured correctly:
         sudo netplan apply
         ```
 
-    {/tab}
     
-    {tab(Debian)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     1. Edit the file `/etc/network/interfaces.d/50-cloud-init` and bring it to the following form:
 
@@ -203,9 +217,12 @@ Check that the network interface is configured correctly:
         sudo systemctl restart networking
         ```
 
-    {/tab}
     
-    {tab(AlmaLinux, CentOS)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     1. Edit the file `/etc/sysconfig/network-scripts/ifcfg-<interface name>` and bring it to the following form:
 
@@ -241,9 +258,12 @@ Check that the network interface is configured correctly:
         sudo nmcli con up "System eth0"
         ```
 
-    {/tab}
     
-    {tab(openSUSE)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     1. Edit the `/etc/sysconfig/network/ifcfg-<interface name>` file and make it look like:
 
@@ -279,9 +299,10 @@ Check that the network interface is configured correctly:
        sudo systemctl restart network
        ```
 
-    {/tab}
     
-    {/tabs}
+    
+    </tabpanel>
+    </tabs>
 
 6. Prohibit making automatic changes to the edited configuration file:
 
@@ -291,7 +312,7 @@ Check that the network interface is configured correctly:
 
 7. Check for SSH access to the VM. If access does not appear, [go to the application check](#2_make_sure_that_the_necessary_applications_are_running_on_the_vm).
 
-## {heading(2. Make sure that the necessary applications are running on the VM)[id=2_make_sure_that_the_necessary_applications_are_running_on_the_vm]}
+## 2. Make sure that the necessary applications are running on the VM {params[anchor=2_make_sure_that_the_necessary_applications_are_running_on_the_vm]}
 
 The network interface may be fine, but applications and services may not be running or running on a non-standard port.
 
@@ -312,9 +333,14 @@ Check the SSH operation:
 
 1. Depending on the SSH service status, follow these steps:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>If SSH service is running</tab>
+    <tab>If SSH service is not running</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(If SSH service is running)}
+    
         
     1. Determine which port the SSH service is running on:
 
@@ -338,9 +364,12 @@ Check the SSH operation:
 
     1. Check for SSH access to the VM. If access has not appeared, [proceed to checking the settings of the VM firewall](#3_check_the_settings_of_the_virtual_machine_firewall).
 
-    {/tab}
     
-    {tab(If SSH service is not running)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     1. Determine which port the SSH service is running on:
 
@@ -372,25 +401,34 @@ Check the SSH operation:
 
         1. Install the `netstat` utility:
 
-            {tabs}
-
-            {tab(Debian, Ubuntu)}
+            <tabs>
+            <tablist>
+            <tab>Debian, Ubuntu</tab>
+            <tab>AlmaLinux, CentOS</tab>
+            </tablist>
+            <tabpanel>
+            
+            
                         
             ```console
             sudo apt install net-tools -y
             ```
 
-            {/tab}
             
-            {tab(AlmaLinux, CentOS)}
+            
+            </tabpanel>
+            <tabpanel>
+            
+            
             
             ```console
             sudo yum install net-tools -y
             ```
 
-            {/tab}
-
-            {/tabs}
+            
+            
+            </tabpanel>
+            </tabs>
 
         1. Run the command:
 
@@ -454,21 +492,24 @@ Check the SSH operation:
 
     1. Check for SSH access to the VM. If access has not appeared, [proceed to checking the settings of the VM firewall](#3_check_the_settings_of_the_virtual_machine_firewall).
 
-    {/tab}
+    
+    
+    </tabpanel>
+    </tabs>
 
-    {/tabs}
-
-## {heading(3. Check the settings of the virtual machine firewall)[id=3_check_the_settings_of_the_virtual_machine_firewall]}
+## 3. Check the settings of the virtual machine firewall {params[anchor=3_check_the_settings_of_the_virtual_machine_firewall]}
 
 If a firewall is configured on a virtual machine (for example, `iptables`, `ufw`, `firewalld`), it may prevent connection, even if the IP address of the virtual machine is correct, and the SSH service is configured and running.
 
 Next, it will be shown how to temporarily disable all firewall rules, allowing all traffic. This will help to make sure that the problem is in the firewall.
 
-{note:warn}
+<warn>
+
+
 
 After the SSH connection problem is localized, enable the firewall rules back (with the necessary adjustments). If all traffic is allowed, the security of the VM will decrease.
 
-{/note}
+</warn>
 
 To check the firewall settings:
 
@@ -476,25 +517,37 @@ To check the firewall settings:
 
 1. Disable the firewall:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>ufw</tab>
+    <tab>firewalld</tab>
+    <tab>iptables</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(ufw)}
+    
         
     ```console
     sudo ufw disable
     ```
 
-    {/tab}
     
-    {tab(firewalld)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```console
     sudo systemctl stop firewalld
     ```
 
-    {/tab}
     
-    {tab(iptables)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     1. Save the existing rules `iptables`:
 
@@ -515,9 +568,10 @@ To check the firewall settings:
 
         ```
 
-    {/tab}
     
-    {/tabs}
+    
+    </tabpanel>
+    </tabs>
 
 1. Check for SSH access to the VM.
 
@@ -531,45 +585,60 @@ To turn on the firewall again:
 
 1. Run the command:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>ufw</tab>
+    <tab>firewalld</tab>
+    <tab>iptables</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(ufw)}
+    
         
     ```console
     sudo ufw enable
     ```
 
-    {/tab}
     
-    {tab(firewalld)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```console
     sudo systemctl start firewalld
     ```
 
-    {/tab}
     
-    {tab(iptables)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```console
     sudo iptables-restore < ~/iptables.rules
     ```
 
-    {/tab}
     
-    {/tabs}
+    
+    </tabpanel>
+    </tabs>
 
-## {heading(4. Check the settings of the VK Cloud security groups)[id=4_check_the_settings_of_the_vk_cloud_security_groups]}
+## 4. Check the settings of the VK Cloud security groups {params[anchor=4_check_the_settings_of_the_vk_cloud_security_groups]}
 
 Incorrectly configured security groups can prevent SSH connection, even if there are no obstacles at the VM level.
 
 Next, it will be shown how to temporarily configure the security group rules so as to allow all traffic. This will help to make sure that the problem is in the security group.
 
-{note:warn}
+<warn>
+
+
 
 After the SSH connection problem is localized, re-configure the security group rules (with the necessary adjustments). If all traffic is allowed, the security of the VM will decrease.
 
-{/note}
+</warn>
 
 To check the security group settings:
 
@@ -609,12 +678,16 @@ To configure security group rules again:
 
         If the selected security groups do not contain rules that allow outgoing traffic, also select the `default` security group. This group allows outgoing traffic. Otherwise, the virtual machine will not have access to the network.
 
-    {note:info}
+    <info>
+
+    
 
     In order for the rules to pass the traffic of an SSH service running on the standard port `22`, it is enough to select the rules `default` and `ssh` («only ssh allowed»).
 
-    {/note}
+    
 
-## {heading(5. Contact technical support)[id=5_contact_technical_support]}
+    </info>
+
+## 5. Contact technical support {params[anchor=5_contact_technical_support]}
 
 If the diagnostics did not help in solving the problem, [contact technical support](mailto:support@mcs.mail.ru), by providing the information obtained during the diagnosis.

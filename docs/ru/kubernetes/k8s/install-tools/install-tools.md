@@ -1,5 +1,3 @@
-# {heading(Установка дополнительных инструментов)[id=k8s-install-tools]}
+# Установка дополнительных инструментов {params[number=1;position=prefix;anchor=k8s-install-tools]}
 
-{ifdef(public)}
 В кластер Kubernetes можно установить разнообразные дополнительные инструменты, облегчающие работу с ним.
-{/ifdef}

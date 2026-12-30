@@ -1,13 +1,7 @@
 {
-  "title": "Image-based қосымшаның метрикалары",
-  "shortDescription": "",
-  "metaDescription": "Image-based қосымшаның метрикалары",
-  "sectionTitle": "Image-based қосымшаның метрикалары",
-  "weight": 3,
-  "uuid": "7978fdef-cc6b-456d-887c-47d02638d3a8",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Image-based қосымшаның метрикалары",
+    "shortDescription": "",
+    "metaDescription": "Image-based қосымшаның метрикалары",
+    "sectionTitle": "Image-based қосымшаның метрикалары",
+    "weight": 3
 }

@@ -1,34 +1,41 @@
-# {heading(Anycast IP-адреса)[id=vnet-anycast-ip]}
+# Anycast IP-адреса {params[number=1;position=prefix;anchor=vnet-anycast-ip]}
 
-Управление {linkto(../../../concepts/ips-and-inet#vnet-ips-and-inet-anycast-ip)[text=Anycast IP-адресами]} доступно в личном кабинете {var(cloud)} и через {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/neutron-sprut-api#api-spec-neutron-sprut)[text=API]}.
+Управление [Anycast IP-адресами](../../../concepts/ips-and-inet#vnet-ips-and-inet-anycast-ip) доступно в личном кабинете VK Cloud и через [API](../../../../../tools-for-using-services/api/api-spec/network-api/neutron-sprut-api#api-spec-neutron-sprut).
 
-## {heading(Добавление Anycast IP-адреса)[id=vnet-anycast-ip-add]}
+## Добавление Anycast IP-адреса {params[number=1.1;position=prefix;anchor=vnet-anycast-ip-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в который нужно добавить маршрутизацию Anycast.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в который нужно добавить маршрутизацию Anycast.
 1. Перейдите в раздел **Виртуальные сети** → **IP-адреса**.
 1. Перейдите на вкладку **Anycast IP**.
 1. Нажмите кнопку **Добавить IP в проект** или **Добавить IP-адрес**, если в проект еще не добавлен ни один Anycast IP-адрес.
 1. В открывшемся окне задайте название и нажмите кнопку **Добавить**.
-1. {linkto(#vnet-anycast-ip-associate)[text=Привяжите]} IP-адреса серверов или балансировщиков к Anycast IP-адресу.
-1. (Опционально) {linkto(#vnet-anycast-ip-add-healthcheck)[text=Добавьте]} правило проверки работоспособности серверов или балансировщиков к Anycast IP-адресу.
+1. [Привяжите](#vnet-anycast-ip-associate) IP-адреса серверов или балансировщиков к Anycast IP-адресу.
+1. (Опционально) [Добавьте](#vnet-anycast-ip-add-healthcheck) правило проверки работоспособности серверов или балансировщиков к Anycast IP-адресу.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Привязка IP-адресов к Anycast IP-адресу {params[number=1.2;position=prefix;anchor=vnet-anycast-ip-associate]}
 
-## {heading(Привязка IP-адресов к Anycast IP-адресу)[id=vnet-anycast-ip-associate]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный Anycast IP-адрес.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный Anycast IP-адрес.
 1. Перейдите в раздел **Виртуальные сети** → **IP-адреса**.
 1. Перейдите на вкладку **Anycast IP**.
 1. Откройте окно выбора IP-адресов одним из способов:
@@ -41,8 +48,8 @@
 
    1. Выберите из списка тип ресурса, из которого будут выбраны IP-адреса для привязки:
 
-      - `Балансировщики нагрузки`: балансировщики должны размещаться в сети с доступом в интернет и не иметь привязки к {linkto(../../../concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адресу]}.
-      - `Виртуальные машины`: ВМ должны иметь публичные IP-адреса во {linkto(../../../concepts/net-types#vnet-net-types-external-net)[text=внешних сетях]}.
+      - `Балансировщики нагрузки`: балансировщики должны размещаться в сети с доступом в интернет и не иметь привязки к [Floating IP-адресу](../../../concepts/ips-and-inet#vnet-ips-and-inet-floating-ip).
+      - `Виртуальные машины`: ВМ должны иметь публичные IP-адреса во [внешних сетях](../../../concepts/net-types#vnet-net-types-external-net).
       - `Продвинутые маршрутизаторы`: интерфейсы маршрутизаторов должны иметь публичные IP-адреса во внешней сети (должна быть подключена опция SNAT).
 
       К одному Anycast IP-адресу можно привязать IP-адреса только из одного типа ресурса.
@@ -50,20 +57,23 @@
    1. Выберите с помощью флажков публичные IP-адреса, которые нужно привязать к Anycast IP-адресу. К одному Anycast IP-адресу можно привязать до восьми IP-адресов.
    1. Нажмите кнопку **Привязать**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Отвязка IP-адресов от Anycast IP-адреса {params[number=1.3;position=prefix;anchor=vnet-anycast-ip-separate]}
 
-## {heading(Отвязка IP-адресов от Anycast IP-адреса)[id=vnet-anycast-ip-separate]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
 Это групповая операция: при необходимости можно отвязать сразу несколько IP-адресов, выбрав их с помощью флажков.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный Anycast IP-адрес.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный Anycast IP-адрес.
 1. Перейдите в раздел **Виртуальные сети** → **IP-адреса**.
 1. Перейдите на вкладку **Anycast IP**.
 1. Нажмите на название Anycast IP-адреса и перейдите на вкладку **Привязанные IP-адреса**.
@@ -74,26 +84,32 @@
 
 1. Подтвердите удаление.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Добавление проверки работоспособности)[id=vnet-anycast-ip-add-healthcheck]}
+## Добавление проверки работоспособности {params[number=1.4;position=prefix;anchor=vnet-anycast-ip-add-healthcheck]}
 
 Если включить эту проверку, Anycast IP-адрес будет регулярно проверять доступность и работоспособность серверов и балансировщиков по заданному порту.
 
-{note:warn}
+<warn>
+
+
 Без включенной проверки трафик может направляться к нерабочему узлу, что приведет к потере данных или недоступности сервиса.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
 
 Чтобы добавить правило проверки работоспособности:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный Anycast IP-адрес.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный Anycast IP-адрес.
 1. Перейдите в раздел **Виртуальные сети** → **IP-адреса**.
 1. Перейдите на вкладку **Anycast IP**.
 1. Добавьте правило одним из способов:
@@ -115,24 +131,30 @@
 
 1. Нажмите **Сохранить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Для Anycast IP-адресов, к которым привязаны IP-адреса балансировщиков нагрузки, правило проверки работоспособности создается автоматически при привязке IP-адресов.
-{/note}
 
-Для виртуальных машин, IP-адреса которых указаны на вкладке **Правило**, {linkto(../../secgroups#vnet-secgroups)[text=разрешите]} входящий трафик с IP-адреса `169.254.169.100/32` на заданный порт. Это технический адрес {var(cloud)} для проверки доступности сервиса. Если правило группы безопасности ограничит доступ к порту ВМ с этого адреса, сервис Anycast IP отметит ВМ как недоступную и не будет отправлять трафик на нее.
+</info>
 
-## {heading(Изменение правила проверки работоспособности)[id=vnet-anycast-ip-edit-healthcheck]}
+Для виртуальных машин, IP-адреса которых указаны на вкладке **Правило**, [разрешите](../../secgroups#vnet-secgroups) входящий трафик с IP-адреса `169.254.169.100/32` на заданный порт. Это технический адрес VK Cloud для проверки доступности сервиса. Если правило группы безопасности ограничит доступ к порту ВМ с этого адреса, сервис Anycast IP отметит ВМ как недоступную и не будет отправлять трафик на нее.
 
-{tabs}
+## Изменение правила проверки работоспособности {params[number=1.5;position=prefix;anchor=vnet-anycast-ip-edit-healthcheck]}
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный Anycast IP-адрес.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный Anycast IP-адрес.
 1. Перейдите в раздел **Виртуальные сети** → **IP-адреса**.
 1. Перейдите на вкладку **Anycast IP**.
 1. Нажмите на название Anycast IP-адреса и перейдите на вкладку **Правило**.
@@ -151,22 +173,28 @@
 
 1. Нажмите **Сохранить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<warn>
 
-{note:warn}
+
 Изменить правило для Anycast IP-адресов, к которым привязаны IP-адреса балансировщиков нагрузки, невозможно.
-{/note}
 
-## {heading(Переименование Anycast IP-адреса)[id=vnet-anycast-ip-edit]}
+</warn>
 
-{tabs}
+## Переименование Anycast IP-адреса {params[number=1.6;position=prefix;anchor=vnet-anycast-ip-edit]}
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный IP-адрес.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный IP-адрес.
 1. Перейдите в раздел **Виртуальные сети** → **IP-адреса**.
 1. Перейдите на вкладку **Anycast IP**.
 1. Переименуйте Anycast IP-адрес одним из способов:
@@ -177,25 +205,27 @@
 1. В открывшемся окне измените название.
 1. Нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление Anycast IP-адреса {params[number=1.7;position=prefix;anchor=vnet-anycast-ip-delete]}
 
-## {heading(Удаление Anycast IP-адреса)[id=vnet-anycast-ip-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
 Это групповая операция: при необходимости можно удалить сразу несколько Anycast IP-адресов, выбрав их с помощью флажков.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный Anycast IP-адрес.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный Anycast IP-адрес.
 1. Перейдите в раздел **Виртуальные сети** → **IP-адреса**.
 1. Перейдите на вкладку **Anycast IP**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного Anycast IP-адреса и выберите пункт **Удалить**.
 1. Подтвердите удаление.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,18 +1,8 @@
 {
-  "title": "Тұжырымдамалар",
-  "shortDescription": "Cloud GPU жұмыс істеу принциптері мен құрылымының сипаттамасы",
-  "metaDescription": "Cloud GPU жұмыс істеу принциптері мен құрылымының сипаттамасы",
-  "sectionTitle": "Тұжырымдамалар",
-  "icon": "",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  },
-  "uuid": "982e793d-078c-4338-adbe-128c03365d18"
+    "title": "Тұжырымдамалар",
+    "shortDescription": "Cloud GPU жұмыс істеу принциптері мен құрылымының сипаттамасы",
+    "metaDescription": "Cloud GPU жұмыс істеу принциптері мен құрылымының сипаттамасы",
+    "sectionTitle": "Тұжырымдамалар",
+    "icon": "",
+    "weight": 0
 }

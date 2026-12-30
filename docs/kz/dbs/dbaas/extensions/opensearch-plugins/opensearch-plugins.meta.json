@@ -1,19 +1,8 @@
 {
-  "title": "OpenSearch плагиндері",
-  "shortDescription": "Қолжетімді OpenSearch плагиндерінің тізімі",
-  "metaDescription": "VK Cloud дерекқорлары: қолжетімді OpenSearch плагиндерінің тізімі.",
-  "sectionTitle": "OpenSearch плагиндері",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "2b2e23ef-1384-48dd-8610-08008ec0f2ad"
+    "title": "OpenSearch плагиндері",
+    "shortDescription": "Қолжетімді OpenSearch плагиндерінің тізімі",
+    "metaDescription": "VK Cloud дерекқорлары: қолжетімді OpenSearch плагиндерінің тізімі.",
+    "sectionTitle": "OpenSearch плагиндері",
+    "icon": "",
+    "weight": 2
 }

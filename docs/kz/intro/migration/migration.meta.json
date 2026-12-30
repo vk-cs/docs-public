@@ -1,16 +1,8 @@
 {
-  "title": "{var(cloud)} ішіне көшіру",
-  "shortDescription": "Виртуалды машина образын {var(cloud)} бұлтына қалай көшіруге болады",
-  "metaDescription": "Виртуалды машина образын немесе тұтас инфрақұрылымды VK Cloud бұлтына қалай көшіруге болады",
-  "sectionTitle": "Көшіру",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg"
-    ]
-  },
-  "uuid": "84acd865-1b53-4917-8746-06943a81d4b7"
+    "title": "VK Cloud ішіне көшіру",
+    "shortDescription": "Виртуалды машина образын VK Cloud бұлтына қалай көшіруге болады",
+    "metaDescription": "Виртуалды машина образын немесе тұтас инфрақұрылымды VK Cloud бұлтына қалай көшіруге болады",
+    "sectionTitle": "Көшіру",
+    "icon": "",
+    "weight": 2
 }

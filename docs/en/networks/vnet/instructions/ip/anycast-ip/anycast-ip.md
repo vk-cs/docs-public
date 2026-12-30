@@ -1,10 +1,14 @@
-Managing [anycast IP addresses](../../../concepts/ips-and-inet#anycast-ip) is available in the VK Cloud management console and via the {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/neutron-sprut-api#api-spec-neutron-sprut)[text=API]}.
+Managing [anycast IP addresses](../../../concepts/ips-and-inet#anycast-ip) is available in the VK Cloud management console and via the [API](../../../../../tools-for-using-services/api/api-spec/network-api/neutron-sprut-api#api-spec-neutron-sprut).
 
-## {heading(Adding an anycast IP address)[id=add]}
+## Adding an anycast IP address {params[anchor=add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to add anycast routing.
@@ -15,15 +19,18 @@ Managing [anycast IP addresses](../../../concepts/ips-and-inet#anycast-ip) is av
 1. [Bind](#associate) server or load balancer IP addresses to the anycast IP address.
 1. (Optional) [Add](#add-healthcheck) a health check rule for servers or load balancers to the anycast IP address.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Binding an anycast IP address {params[anchor=associate]}
 
-## {heading(Binding an anycast IP address)[id=associate]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) containing the desired anycast IP address.
@@ -43,15 +50,18 @@ Managing [anycast IP addresses](../../../concepts/ips-and-inet#anycast-ip) is av
    1. Select public IP addresses to bind to the Anycast IP address. You can bind up to eight IP addresses to a single Anycast IP address.
    1. Click **Bind**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Unbinding an anycast IP address {params[anchor=separate]}
 
-## {heading(Unbinding an anycast IP address)[id=separate]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 This is a group operation: multiple IP addresses can be unbound at once by selecting them with checkboxes.
 
@@ -65,25 +75,30 @@ This is a group operation: multiple IP addresses can be unbound at once by selec
    - Select the desired IP address with a checkbox, then click **Delete**.
 1. Confirm the deletion.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Adding a health check)[id=add-healthcheck]}
+## Adding a health check {params[anchor=add-healthcheck]}
 
 When health checks are enabled, the anycast IP address regularly verifies the availability and functionality of servers and load balancers on the specified port.
 
-In the management console, you can only add a TCP port check. Adding checks for ICMP or TCP ports is available via the {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/neutron-sprut-api#api-spec-neutron-sprut)[text=Anycast IP API]}.
+In the management console, you can only add a TCP port check. Adding checks for ICMP or TCP ports is available via the [Anycast IP API](../../../../../tools-for-using-services/api/api-spec/network-api/neutron-sprut-api#api-spec-neutron-sprut).
 
-{note:warn}
+<warn>
+
+
 
 Without health checks enabled, traffic may be routed to an inactive node, leading to data loss or service unavailability.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 To add a health check rule:
 
@@ -106,23 +121,28 @@ To add a health check rule:
 
 1. Click **Save**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 Once you bind IP addresses of load balancers to an anycast IP address, a health check rule is automatically created.
 
-{/note}
+</info>
 
 For the virtual machines specified in the check, [allow](../../secgroups) incoming traffic from the IP address `169.254.169.100/32` on the specified port. This is a technical VK Cloud address for service availability checks. If a security group rule restricts access to the VM port from this address, the anycast IP service will mark the VM as unavailable and stop routing traffic to it.
 
-## {heading(Modifying a health check rule)[id=edit-healthcheck]}
+## Modifying a health check rule {params[anchor=edit-healthcheck]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) containing the desired anycast IP address.
@@ -144,21 +164,26 @@ For the virtual machines specified in the check, [allow](../../secgroups) incomi
 
 1. Click **Save**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<warn>
 
-{note:warn}
+
 
 You cannot modify the rule for anycast IP addresses that are bound to load balancer IP addresses.
 
-{/note}
+</warn>
 
-## {heading(Renaming an anycast IP address)[id=edit]}
+## Renaming an anycast IP address {params[anchor=edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) containing the desired IP address.
@@ -170,15 +195,18 @@ You cannot modify the rule for anycast IP addresses that are bound to load balan
 1. In the window that opens, modify the name.
 1. Click **Save**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting an anycast IP address {params[anchor=delete]}
 
-## {heading(Deleting an anycast IP address)[id=delete]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 This is a group operation: multiple anycast IP addresses can be deleted at once by selecting them with checkboxes.
 
@@ -189,6 +217,5 @@ This is a group operation: multiple anycast IP addresses can be deleted at once 
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the desired IP address and select **Delete**.
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

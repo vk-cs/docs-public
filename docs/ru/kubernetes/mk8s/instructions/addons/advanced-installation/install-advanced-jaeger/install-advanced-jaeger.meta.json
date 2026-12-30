@@ -1,14 +1,8 @@
 {
-  "title": "Jaeger",
-  "shortDescription": "",
-  "metaDescription": "Сервис Managed Containers в VK Cloud: настройка и установка аддона Jaeger.",
-  "sectionTitle": "Jaeger",
-  "icon": "",
-  "weight": 140,
-  "uuid": "20e1af62-a1b0-4882-88ab-1151a12f6821",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Jaeger",
+    "shortDescription": "",
+    "metaDescription": "Сервис Managed Containers в VK Cloud: настройка и установка аддона Jaeger.",
+    "sectionTitle": "Jaeger",
+    "icon": "",
+    "weight": 140
 }

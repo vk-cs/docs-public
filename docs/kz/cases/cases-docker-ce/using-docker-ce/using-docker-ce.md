@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Docker CE Docker образдарымен жұмыс істеуге және контейнерлерді басқаруға мүмкіндік береді. Ол үшін [Docker CLI командалары](https://docs.docker.com/engine/reference/commandline/cli/) пайдаланылады. Docker командасы опциялардан (options) және ішкі командалардан (subcommands) тұрады:
 
@@ -39,7 +46,9 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
 
    Команда нәтижесінде іздеу шарттарына сәйкес келетін образдар тізімі көрсетіледі.
 
-   {cut(Шығыс мысалы)}
+   <details>
+   <summary>Шығыс мысалы</summary>
+
 
    ```text
    NAME                             DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
@@ -54,7 +63,8 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
    ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. `ubuntu` образын жүктеңіз:
 
@@ -64,7 +74,9 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
 
    Команда нәтижесінде жүктеу барысы туралы ақпарат көрсетіледі.
 
-   {cut(Шығыс мысалы)}
+   <details>
+   <summary>Шығыс мысалы</summary>
+
 
    ```text
    Using default tag: latest
@@ -75,7 +87,8 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
    docker.io/library/ubuntu:latest
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Жүктелген образдарды қарау командасын орындап, образдың жүктелгеніне көз жеткізіңіз:
 
@@ -85,7 +98,9 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
 
    Команда нәтижесінде жүктелген образдар тізімі көрсетіледі.
 
-   {cut(Шығыс мысалы)}
+   <details>
+   <summary>Шығыс мысалы</summary>
+
 
    ```text
    REPOSITORY    TAG       IMAGE ID       CREATED         SIZE
@@ -93,7 +108,8 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
    hello-world   latest    feb5d9fea6a5   18 months ago   13.3kB
    ```
 
-   {/cut}
+   
+   </details>
 
 ## Контейнерді жасау және іске қосу
 
@@ -147,27 +163,38 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
 
 1. Контейнерлерді басқару үшін олардың идентификаторларын алу қажет. Ол үшін контейнерлер тізімін қараңыз:
 
-   {tabs}
-
-   {tab(Барлық контейнерлер тізімі)}
+   <tabs>
+   <tablist>
+   <tab>Барлық контейнерлер тізімі</tab>
+   <tab>Іске қосылған контейнерлер тізімі</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker ps -a
    ```
 
-   {/tab}
-
-   {tab(Іске қосылған контейнерлер тізімі)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker ps
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   <details>
+   <summary>docker ps -a шығысының мысалы</summary>
 
-   {cut(docker ps -a шығысының мысалы)}
 
    ```text
    CONTAINER ID   IMAGE         COMMAND       CREATED          STATUS                       PORTS     NAMES
@@ -175,15 +202,22 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
    794ef863c235   hello-world   "/hello"      19 hours ago     Exited (0) 19 hours ago                dazzling_keldysh
    ```
 
-   {/cut}
+   
+   </details>
 
    Контейнер идентификаторы `CONTAINER ID` бағанында көрсетіледі.
 
 1. Контейнерді оның идентификаторын пайдаланып басқарыңыз:
 
-   {tabs}
-
-   {tab(Контейнерді іске қосу)}
+   <tabs>
+   <tablist>
+   <tab>Контейнерді іске қосу</tab>
+   <tab>Контейнерді тоқтату</tab>
+   <tab>Контейнерді жою</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker start <контейнер идентификаторы>
@@ -195,9 +229,12 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
    sudo docker start 8502eb90112b
    ```
 
-   {/tab}
-
-   {tab(Контейнерді тоқтату)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker stop <контейнер идентификаторы>
@@ -209,9 +246,12 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
    sudo docker stop 8502eb90112b
    ```
 
-   {/tab}
-
-   {tab(Контейнерді жою)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker rm <контейнер идентификаторы>
@@ -225,6 +265,7 @@ Docker-пен жұмыс туралы толығырақ ақпаратты [р�
    sudo docker rm 8502eb90112b
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

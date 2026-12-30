@@ -4,13 +4,14 @@ This article shows an example of how to add a domain and IP address to the clust
 
 ## Before you start
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
    Choose the parameters of the cluster as you wish.
 
 1. [Make sure](/en/kubernetes/k8s/connect/kubectl) you can connect to the cluster using `kubectl`.
 
-## {counter(coredns)}. Add host address to CoreDNS resource ConfigMap
+## 1. Add host address to CoreDNS resource ConfigMap
 
 1. Run the command:
 
@@ -52,7 +53,7 @@ This article shows an example of how to add a domain and IP address to the clust
 
    CoreDNS will reload the configuration automatically within 1-2 minutes. Wait for the changes to apply.
 
-## {counter(coredns)}. Check configuration application
+## 2. Check configuration application
 
 1. Create a temporary pod:
 
@@ -88,4 +89,8 @@ This article shows an example of how to add a domain and IP address to the clust
 
 ## Delete unused resources
 
-{include(/en/_includes/_delete-test-cluster.md)}
+
+A running cluster consumes computing resources and is charged accordingly. If you created it for testing purposes and no longer need it:
+
+- [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) it to use it later.
+- [Delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

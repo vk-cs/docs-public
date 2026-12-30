@@ -1,6 +1,13 @@
-# {heading(Helm 3 көмегімен cert-manager-пен жұмыс істеу)[id=k8s-case-certmanager-helm3]}
+# Helm 3 көмегімен cert-manager-пен жұмыс істеу {params[number=1;position=prefix;anchor=k8s-case-certmanager-helm3]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [cert-manager](https://cert-manager.io/) құралының көмегімен Kubernetes кластерлеріндегі сертификаттарды басқаруға болады:
 
@@ -19,21 +26,22 @@
 
 Төменде [Helm 3](https://helm.sh/) көмегімен Kubernetes кластерлерінде `cert-manager` орнату және жаңарту қалай орындалатыны көрсетіледі. Сондай-ақ `cert-manager` жұмысқа қабілеттілігін тексеру үшін өздігінен қол қойылған сертификат шығарылады.
 
-## {heading(Дайындық қадамдары)[id=k8s-case-certmanager-helm3-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-case-certmanager-helm3-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
+
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
 
 1. Кластер нұсқасын анықтаңыз.
 
-1. Кластерге қосылу жоспарланған хостта, егер бұл әлі жасалмаса, `kubectl` утилитасын {linkto(../../connect/kubectl#k8s-kubectl)[text=орнатып, баптаңыз]}.
+1. Кластерге қосылу жоспарланған хостта, егер бұл әлі жасалмаса, `kubectl` утилитасын [орнатып, баптаңыз](../../connect/kubectl#k8s-kubectl).
 
-1. `kubectl` көмегімен кластерге {linkto(../../connect/kubectl#k8s-kubectl-check-connection)[text=қосылыңыз]}.
+1. `kubectl` көмегімен кластерге [қосылыңыз](../../connect/kubectl#k8s-kubectl-check-connection).
 
 1. Кластерге қосылу жоспарланған хостта, егер утилита әлі орнатылмаса, 3.0.0 немесе одан жоғары нұсқадағы Helm-ді [орнатыңыз](https://helm.sh/docs/intro/install/).
 
    Орнату үшін кластермен [үйлесімді](https://helm.sh/docs/topics/version_skew/) Helm нұсқасын таңдаңыз.
 
-## {heading(1. Репозиторийді қосып, орнату үшін нұсқаны таңдаңыз)[id=k8s-case-certmanager-helm3-add-repo]}
+## 1. Репозиторийді қосып, орнату үшін нұсқаны таңдаңыз {params[number=1.2;position=prefix;anchor=k8s-case-certmanager-helm3-add-repo]}
 
 1. `cert-manager` репозиторийін қосыңыз:
 
@@ -57,15 +65,19 @@
 
    `cert-manager` және Kubernetes нұсқаларының үйлесімділік кестесі [cert-manager ресми құжаттамасында](https://cert-manager.io/docs/installation/supported-releases/) келтірілген.
 
-   {note:info}
+   <info>
 
-   Төменде қосымша түрде `1.12.3` нұсқасына дейінгі {linkto(#k8s-case-certmanager-helm3-upd-cm)[text=жаңартуды]} көрсету үшін `1.11.3` нұсқасындағы `cert-manager` орнатылады.
+   
+
+   Төменде қосымша түрде `1.12.3` нұсқасына дейінгі [жаңартуды](#k8s-case-certmanager-helm3-upd-cm) көрсету үшін `1.11.3` нұсқасындағы `cert-manager` орнатылады.
 
    Сіз өзіңізге қолайлы кез келген нұсқаны таңдай аласыз. Төменде келтірілген пәрмендерді таңдалған нұсқаға сәйкес түзетіңіз.
 
-   {/note}
+   
 
-## {heading(2. cert-manager орнатыңыз)[id=k8s-case-certmanager-helm3-install-cm]}
+   </info>
+
+## 2. cert-manager орнатыңыз {params[number=1.3;position=prefix;anchor=k8s-case-certmanager-helm3-install-cm]}
 
 1. `cert-manager` жұмысына қажетті Custom Resource Definitions (CRDs) орнатыңыз.
 
@@ -81,9 +93,14 @@
 
    Бұл пәрмен көрсетілген нұсқадағы `cert-manager` атты релизді `cert-manager` аттар кеңістігіне (namespace) орнатады. Егер кластерде мұндай кеңістік болмаса, ол автоматты түрде жасалады.
 
-   {tabs}
-
-   {tab(Linux (bash) / macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash) / macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm install cert-manager jetstack/cert-manager \
@@ -92,9 +109,12 @@
      --create-namespace
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm install cert-manager jetstack/cert-manager `
@@ -103,16 +123,19 @@
      --create-namespace
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Орнату сәтті аяқталса, Helm хабарламасында мыналар көрсетіледі:
 
    * `STATUS`: `deployed`;
    * `NOTES`: `cert-manager v1.11.3 has been deployed successfully!`.
 
-   {cut(Пәрмен шығысының мысалы)}
+   <details>
+   <summary>Пәрмен шығысының мысалы</summary>
+
 
    ```text
    NAME: cert-manager
@@ -139,9 +162,10 @@
    https://cert-manager.io/docs/usage/ingress/
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(3. cert-manager жұмысқа қабілеттілігін тексеріңіз)[id=k8s-case-certmanager-helm3-check-cm]}
+## 3. cert-manager жұмысқа қабілеттілігін тексеріңіз {params[number=1.4;position=prefix;anchor=k8s-case-certmanager-helm3-check-cm]}
 
 1. `cert-manager` аттар кеңістігінде қажетті подтардың сәтті жасалғанын және олардың `Running` күйінде тұрғанын тексеріңіз:
 
@@ -149,7 +173,9 @@
    kubectl get pods -n cert-manager
    ```
 
-   {cut(Пәрмен шығысының мысалы)}
+   <details>
+   <summary>Пәрмен шығысының мысалы</summary>
+
 
    ```text
    NAME                                       READY   STATUS    RESTARTS   AGE
@@ -158,13 +184,16 @@
    cert-manager-webhook-...                   1/1     Running   0          3m20s
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Тест мақсатында өздігінен қол қойылған сертификат шығарыңыз:
 
    1. Манифест файлын жасаңыз:
 
-      {cut(cert-manager-test-resources.yaml)}
+      <details>
+      <summary>cert-manager-test-resources.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -193,7 +222,8 @@
           name: test-selfsigned
       ```
 
-      {/cut}
+      
+      </details>
 
       Бұл манифесте мыналар сипатталған:
 
@@ -221,7 +251,9 @@
       * `CertificateRequest`, `READY: True` күйінде;
       * сертификат деректерін қамтитын `Secret`.
 
-      {cut(Пәрмен шығысының мысалы)}
+      <details>
+      <summary>Пәрмен шығысының мысалы</summary>
+
 
       ```text
       NAME                                     READY   AGE
@@ -236,7 +268,8 @@
       NAME                         TYPE                DATA   AGE
       secret/selfsigned-cert-tls   kubernetes.io/tls   3      39m
       ```
-      {/cut}
+      
+      </details>
 
    1. Сертификат күйін тексеріңіз:
 
@@ -249,7 +282,9 @@
       * Күй туралы ақпаратта (`Status`) `Certificate is up to date and has not expired` жолы болады.
       * Оқиғалар тізімінде (`Events`) `The certificate has been successfully issued` хабарламасы бар оқиға болады.
 
-      {cut(Пәрмен шығысының бір бөлігінің мысалы)}
+      <details>
+      <summary>Пәрмен шығысының бір бөлігінің мысалы</summary>
+
 
       ```text
       ...
@@ -275,17 +310,20 @@
         Normal  Issuing    3m16s  cert-manager-certificates-issuing          The certificate has been successfully issued
       ```
 
-      {/cut}
+      
+      </details>
 
    Егер сертификат сәтті шығарылса, онда `cert-manager` дұрыс орнатылған және жұмыс істеп тұр.
 
-## {heading(4. (Опционалды) cert-manager ресурстарының резервтік көшірмесін жасаңыз)[id=k8s-case-certmanager-helm3-create-backup]}
+## 4. (Опционалды) cert-manager ресурстарының резервтік көшірмесін жасаңыз {params[number=1.5;position=prefix;anchor=k8s-case-certmanager-helm3-create-backup]}
 
-{note:info}
+<info>
 
-`cert-manager` құралын {linkto(#k8s-case-certmanager-helm3-upd-cm)[text=жаңарту]} алдында қауіпсіздік мақсатында резервтік көшірме жасау [ұсынылады](https://cert-manager.io/docs/tutorials/backup).
 
-{/note}
+
+`cert-manager` құралын [жаңарту](#k8s-case-certmanager-helm3-upd-cm) алдында қауіпсіздік мақсатында резервтік көшірме жасау [ұсынылады](https://cert-manager.io/docs/tutorials/backup).
+
+</info>
 
 `Issuer`, `ClusterIssuer` және `Certificate` ресурстарының резервтік көшірмесі жасалады. Оған мыналар кірмейді:
 
@@ -293,17 +331,26 @@
 
 * Тікелей сертификат деректерін сақтайтын және соның ішінде жеке кілтті қамтитын құпиялар.
 
-  {note:warn}
+  <warn>
+
+  
 
   Егер резервтік көшірмеден қалпына келтіру кезінде `Cerificate` ресурсы үшін сәйкес құпия табылмаса, онда [сертификат қайта шығарылады](https://cert-manager.io/docs/tutorials/backup/#backing-up-cert-manager-resource-configuration).
 
-  {/note}
+  
+
+  </warn>
 
 Резервтік көшірме жасау үшін пәрменді орындаңыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash) / macOS (zsh)</tab>
+<tab>Windows (PowerShell)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash) / macOS (zsh))}
+
 
 ```console
 kubectl get -o yaml \
@@ -312,9 +359,10 @@ kubectl get -o yaml \
 > cert-manager-backup.yaml
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (PowerShell))}
+
 
 ```console
 kubectl get -o yaml `
@@ -323,13 +371,12 @@ kubectl get -o yaml `
 > cert-manager-backup.yaml
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Кеңейтілген резервтік көшіру және резервтік көшірмеден қалпына келтіру туралы [cert-manager ресми құжаттамасынан](https://cert-manager.io/docs/tutorials/backup) оқыңыз.
 
-## {heading(5. cert-manager жаңартыңыз)[id=k8s-case-certmanager-helm3-upd-cm]}
+## 5. cert-manager жаңартыңыз {params[number=1.6;position=prefix;anchor=k8s-case-certmanager-helm3-upd-cm]}
 
 1. Орнатылған `cert-manager` релизінің нұсқасын қараңыз:
 
@@ -357,17 +404,21 @@ kubectl get -o yaml `
 
    `cert-manager` және Kubernetes нұсқаларының үйлесімділік кестесі [cert-manager ресми құжаттамасында](https://cert-manager.io/docs/installation/supported-releases/) келтірілген.
 
-   {note:info}
+   <info>
+
+   
 
    Төменде `1.11.3` нұсқасынан `1.12.3` нұсқасына дейін жаңарту орындалады.
 
    Егер бұған дейін `cert-manager`-дің басқа нұсқасы орнатылған болса, жоғарыдағы ұсынымдарды ескере отырып, жаңарту үшін қажетті нұсқаны таңдаңыз.
 
-   {/note}
+   
+
+   </info>
 
 1. Кластерде орнатылған CRDs жаңартыңыз.
 
-   Бұл CRDs бұрын {linkto(#k8s-case-certmanager-helm3-install-cm)[text=қолмен орнатылғандықтан]}, оларды `cert-manager` құралының өзін жаңартпас бұрын да қолмен жаңартыңыз.
+   Бұл CRDs бұрын [қолмен орнатылғандықтан](#k8s-case-certmanager-helm3-install-cm), оларды `cert-manager` құралының өзін жаңартпас бұрын да қолмен жаңартыңыз.
 
    ```console
    kubectl apply -f https://github.com/cert-manager/cert-manager/releases/download/v1.12.3/cert-manager.crds.yaml
@@ -375,9 +426,14 @@ kubectl get -o yaml `
 
 1. Таңдалған нұсқаға дейін `cert-manager` релизін жаңартыңыз:
 
-   {tabs}
-
-   {tab(Linux (bash) / macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash) / macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm upgrade cert-manager jetstack/cert-manager \
@@ -385,9 +441,12 @@ kubectl get -o yaml `
      --namespace cert-manager
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm upgrade cert-manager jetstack/cert-manager `
@@ -395,9 +454,10 @@ kubectl get -o yaml `
      --namespace cert-manager
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Жаңарту сәтті аяқталса, Helm хабарламасында мыналар көрсетіледі:
 
@@ -405,7 +465,9 @@ kubectl get -o yaml `
    * `STATUS`: `deployed`;
    * `NOTES`: `cert-manager v1.12.3 has been deployed successfully!`.
 
-   {cut(Пәрмен шығысының мысалы)}
+   <details>
+   <summary>Пәрмен шығысының мысалы</summary>
+
 
    ```text
    Release "cert-manager" has been upgraded. Happy Helming!
@@ -433,9 +495,10 @@ kubectl get -o yaml `
    https://cert-manager.io/docs/usage/ingress/
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-case-certmanager-helm3-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.7;position=prefix;anchor=k8s-case-certmanager-helm3-delete]}
 
 Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер `cert-manager` құралы мен оның жұмысын тексеру үшін жасалған Kubernetes ресурстары енді қажет болмаса, оларды жойыңыз:
 
@@ -445,11 +508,15 @@ kubectl get -o yaml `
    kubectl delete -f cert-manager-test-resources.yaml
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    Ішіндегінің барлығымен бірге `cert-manager-test` аттар кеңістігі, соның ішінде `cert-manager` автоматты түрде жасаған қосымша ресурстар да жойылады.
 
-   {/note}
+   
+
+   </warn>
 
 1. `cert-manager` және онымен байланысты ресурстарды жойыңыз:
 
@@ -479,4 +546,6 @@ kubectl get -o yaml `
       kubectl delete -f https://github.com/cert-manager/cert-manager/releases/download/v1.12.3/cert-manager.crds.yaml
       ```
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

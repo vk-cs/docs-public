@@ -1,19 +1,8 @@
 {
-  "title": "Пошаговые нұсқаулар",
-  "shortDescription": "{var(cloud)} жеке кабинетімен жұмыс істеу",
-  "metaDescription": "VK Cloud жеке кабинетімен жұмыс істеу.",
-  "sectionTitle": "Пошаговые нұсқаулар",
-  "icon": "",
-  "weight": 2,
-  "uuid": "515257f2-43c4-4c9f-bdf4-67cae67618f4",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Пошаговые нұсқаулар",
+    "shortDescription": "VK Cloud жеке кабинетімен жұмыс істеу",
+    "metaDescription": "VK Cloud жеке кабинетімен жұмыс істеу.",
+    "sectionTitle": "Пошаговые нұсқаулар",
+    "icon": "",
+    "weight": 2
 }

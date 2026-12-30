@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Жобаны құру кезінде қате аккаунтта тым көп жоба жасалған жағдайда пайда болуы мүмкін. [Негізгі квоталар](/kz/tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-general) шеңберінде бір пайдаланушы 5 жобадан аспайтын жоба құра алады.
 

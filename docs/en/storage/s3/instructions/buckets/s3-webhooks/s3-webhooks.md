@@ -1,10 +1,12 @@
 The VK Object Storage webhook feature allows you to receive notifications when certain events occur in the bucket. To enable notifications, you must first add a notification configuration that specifies the events that VK Object Storage should publish and the destinations where VK Object Storage should send notifications. This configuration is saved in the Webhooks menu, which is tied to the bucket.
 
-{note:info}
+<info>
+
+
 
 VK Object Storage event notifications are designed to be delivered at least once. Usually, event notifications are delivered in seconds, but sometimes it can take a minute or more.
 
-{/note}
+</info>
 
 ## List of notifications
 

@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Databases, like other PaaS objects, cannot be automatically migrated to a different type of SDN, but they can be recreated in the new network.
 

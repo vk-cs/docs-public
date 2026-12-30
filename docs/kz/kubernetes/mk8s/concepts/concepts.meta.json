@@ -1,14 +1,8 @@
 {
-  "title": "Тұжырымдамалар",
-  "shortDescription": "Managed Containers сервисі кластерлерінің жұмыс істеу қағидаттары мен құрылымының толық сипаттамасы",
-  "metaDescription": "Managed Containers: Kubernetes кластерлерінің жұмыс істеу қағидаттары мен құрылымының толық сипаттамасы",
-  "sectionTitle": "Тұжырымдамалар",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "be853786-cb2d-4ee7-834b-a834bee30fc0"
+    "title": "Тұжырымдамалар",
+    "shortDescription": "Managed Containers сервисі кластерлерінің жұмыс істеу қағидаттары мен құрылымының толық сипаттамасы",
+    "metaDescription": "Managed Containers: Kubernetes кластерлерінің жұмыс істеу қағидаттары мен құрылымының толық сипаттамасы",
+    "sectionTitle": "Тұжырымдамалар",
+    "icon": "",
+    "weight": 2
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Concepts",
-  "shortDescription": "Detailed description of the principles of functioning and structure of Kubernetes clusters in the Managed Containers service",
-  "metaDescription": "Managed Containers: a detailed description of the principles of functioning and device of Kubernetes clusters",
-  "sectionTitle": "Concepts",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "cf1981de-d121-4d24-945c-2bc27798d2f7"
+    "title": "Concepts",
+    "shortDescription": "Detailed description of the principles of functioning and structure of Kubernetes clusters in the Managed Containers service",
+    "metaDescription": "Managed Containers: a detailed description of the principles of functioning and device of Kubernetes clusters",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 2
 }

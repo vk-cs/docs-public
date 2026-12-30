@@ -1,8 +1,15 @@
-# {heading(Creating an MLflow Deploy instance)[id=mlflowdeploy-instructions-create]}
+# Creating an MLflow Deploy instance {params[number=1;position=prefix;anchor=mlflowdeploy-instructions-create]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-This article describes how to create an MLflow Deploy instance via the {var(cloud)} management console.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+This article describes how to create an MLflow Deploy instance via the VK Cloud management console.
 
 You can also create an instance using the following tools:
 
@@ -19,7 +26,7 @@ Before you start creating an MLflow Deploy instance, prepare the required infras
 
 To create an MLflow Deploy instance:
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **ML Platform** section.
 1. Click the **Create instance** button on the **MLflow Deploy** card.
 1. At the **Configuration** step, specify the instance parameters:

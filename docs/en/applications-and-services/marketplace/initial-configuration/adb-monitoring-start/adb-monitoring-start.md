@@ -1,14 +1,23 @@
-# {heading(Deployment of Monitoring for Arenadata DB)[id=marketplace-adb-monitoring-start]}
+# Deployment of Monitoring for Arenadata DB {params[number=1;position=prefix;anchor=marketplace-adb-monitoring-start]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Monitoring for Arenadata DB combines Prometheus capabilities for collecting metrics from all cluster nodes with Grafana for visualizing them. The service lets you monitor the system state in real time through ready-made dashboards and configure automatic alerts in Telegram and MAX when critical events occur.
 
 Grafana dashboards are available by domain name with a trusted certificate. If you do not need a public address, Grafana works only on the internal network at the address of the VM with the deployed service. For more information about dashboards, see the [official Grafana documentation](https://grafana.com/docs/grafana/latest/).
 
-This guide will help you deploy Monitoring for Arenadata DB on a VM in {var(cloud)} and connect an Arenadata DB cluster to it.
+This guide will help you deploy Monitoring for Arenadata DB on a VM in VK Cloud and connect an Arenadata DB cluster to it.
 
-{cut(Minimum VM specifications for the service)}
+<details>
+<summary>Minimum VM specifications for the service</summary>
+
 
 - **vCPU**: 4.
 - **RAM**: 16 GB.
@@ -21,22 +30,21 @@ This guide will help you deploy Monitoring for Arenadata DB on a VM in {var(clou
 
   - The VM must have Internet access.
   - Private DNS must be disabled.
-
-{/cut}
+</details>
 
 By using Monitoring for Arenadata DB, you agree to the license agreements of [Marketplace](../../../../start/legal/offer/private-special-conditions/policy-marketplace), [Grafana](https://github.com/grafana/grafana/blob/main/LICENSE), [Prometheus](https://github.com/prometheus/prometheus/blob/main/LICENSE), [Alertmanager](https://github.com/prometheus/alertmanager/blob/main/LICENSE), and [ADB Exporter](https://mit-license.org/).
 
-## {heading(Preparation steps)[id=marketplace-adb-monitoring-prep]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=marketplace-adb-monitoring-prep]}
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Register]} in {var(cloud)} and [go to](https://msk.cloud.vk.ru/app) your account.
+1. [Register](../../../../intro/onboarding/account/create-account#onboarding-create-account) in VK Cloud and [go to](https://msk.cloud.vk.ru/app) your account.
 1. Configure the network so that the service is accessible from the Internet:
 
-   1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Create]} a network with Internet access if it has not been created earlier.
-   1. In the {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=subnet settings]} where the VM with the deployed service will be located, disable the **Private DNS** option.
+   1. [Create](../../../../networks/vnet/instructions/net#vnet-net-add) a network with Internet access if it has not been created earlier.
+   1. In the [subnet settings](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit) where the VM with the deployed service will be located, disable the **Private DNS** option.
 
-## {heading(1. Connect the Monitoring for Arenadata DB service)[id=marketplace-adb-monitoring-connect]}
+## 1. Connect the Monitoring for Arenadata DB service {params[number=1.2;position=prefix;anchor=marketplace-adb-monitoring-connect]}
 
-1. In your {var(cloud)} [account](https://msk.cloud.vk.com/app/), go to the **Application Store** section.
+1. In your VK Cloud [account](https://msk.cloud.vk.com/app/), go to the **Application Store** section.
 1. Click the **Monitoring for Arenadata DB** service card.
 
    If the **Monitoring for Arenadata DB** service card is not shown on the page, click **All solutions** and find the card in the catalog.
@@ -44,30 +52,30 @@ By using Monitoring for Arenadata DB, you agree to the license agreements of [Ma
 1. Click **Connect**.
 1. Specify the parameters of the VM on which the service will be deployed:
 
-   - **Availability zone**: select the {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zone]} where the VM will run.
-   - **Type of virtual machine**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preconfigured VM flavor]} from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes.
+   - **Availability zone**: select the [availability zone](../../../../start/concepts/architecture#architecture-az) where the VM will run.
+   - **Type of virtual machine**: select a [preconfigured VM flavor](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) from the list, from `2-8` to `16-64`, where the first number is the number of CPU cores and the second is the RAM size in gigabytes.
    - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
 1. Specify the system disk and data disk parameters:
 
    - **Data disk size**: specify the required VM disk size in gigabytes. For testing, keep the value `100`. For a production workload, specify a larger size if the Grafana metric history is shorter than 30 days.
-   - **Disk type**: select {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=one of the disk types]}. For intensive writes, choose `High-IOPS SSD`.
+   - **Disk type**: select [one of the disk types](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list). For intensive writes, choose `High-IOPS SSD`.
 
 1. Click **Next step**.
 1. At the **Network access** step, specify the following:
 
    - **Domain, certificate, and public address**: enable this option to access the service from the Internet. If you disable it, the service is available only on the internal network by the VM IP address with a self-signed certificate.
-   - **Client network**: keep the value `subnet` if Grafana users work in the same subnet as the VM with the deployed service. If users are in a different subnet, specify its address, for example `10.0.2.0/24`. You can {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=view]} the subnet address in your account. If **Domain, certificate, and public address** is disabled, Grafana charts and monitoring data, as well as SSH access, are available only from this network.
+   - **Client network**: keep the value `subnet` if Grafana users work in the same subnet as the VM with the deployed service. If users are in a different subnet, specify its address, for example `10.0.2.0/24`. You can [view](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) the subnet address in your account. If **Domain, certificate, and public address** is disabled, Grafana charts and monitoring data, as well as SSH access, are available only from this network.
 
 1. Click **Next step**.
 1. At the **Monitoring parameters** step, specify the cluster connection settings:
 
-   - **Arenadata DB cluster name**: enter the Arenadata DB cluster name, for example `adb-prod`. The cluster is displayed under this name on dashboards and in alerts. For an Arenadata DB cluster deployed in {var(cloud)}, the cluster name is available in **Analytical DBs** → **ADB instances**, on the **Information** tab of the cluster page. Allowed characters are Latin letters, digits, `.`, `-`, and `_`. Maximum length is 64 characters.
-   - **Arenadata DB node IP address**: enter the internal address of the master server in the cluster, for example `10.0.0.5`. Addresses in the `172.31.X.X` range are not suitable. For an Arenadata DB cluster deployed in {var(cloud)}, the master server address is shown in **Cloud Computing** → **Virtual Machines** on the page of the VM named `<PREFIX>-Master-0`, where `<PREFIX>` is the alphanumeric prefix shared by all VMs in the cluster, for example `ADB207d0a3b`.
+   - **Arenadata DB cluster name**: enter the Arenadata DB cluster name, for example `adb-prod`. The cluster is displayed under this name on dashboards and in alerts. For an Arenadata DB cluster deployed in VK Cloud, the cluster name is available in **Analytical DBs** → **ADB instances**, on the **Information** tab of the cluster page. Allowed characters are Latin letters, digits, `.`, `-`, and `_`. Maximum length is 64 characters.
+   - **Arenadata DB node IP address**: enter the internal address of the master server in the cluster, for example `10.0.0.5`. Addresses in the `172.31.X.X` range are not suitable. For an Arenadata DB cluster deployed in VK Cloud, the master server address is shown in **Cloud Computing** → **Virtual Machines** on the page of the VM named `<PREFIX>-Master-0`, where `<PREFIX>` is the alphanumeric prefix shared by all VMs in the cluster, for example `ADB207d0a3b`.
 
       Save this value. You will need it later when configuring the account for collecting metrics.
 
-   - **Arenadata DB port**: enter the port used to connect to the Arenadata DB cluster. For an Arenadata DB cluster deployed in {var(cloud)}, the connection port number is shown in **Analytical DBs** → **ADB instances** on the **Information** tab of the cluster page, in the **Connecting settings** row after the `-p` parameter. The default value is `5432`.
+   - **Arenadata DB port**: enter the port used to connect to the Arenadata DB cluster. For an Arenadata DB cluster deployed in VK Cloud, the connection port number is shown in **Analytical DBs** → **ADB instances** on the **Information** tab of the cluster page, in the **Connecting settings** row after the `-p` parameter. The default value is `5432`.
 
       Save this value. You will need it later when configuring the account for collecting metrics.
 
@@ -76,7 +84,7 @@ By using Monitoring for Arenadata DB, you agree to the license agreements of [Ma
       Save this value. You will need it later when configuring the account for collecting metrics. The examples later in this guide use the value `vkc_monitoring`.
 
    - **Database user password**: create a password. The `vkc_monitoring` account in the cluster will receive the same password. The maximum length is 128 characters. Spaces, quotation marks, and the `\`, `$`, and `!` characters are not allowed. Save this value. You will need it later when configuring the account for collecting metrics.
-   - **Database name**: enter the database name, for example `analytics`. For an Arenadata DB cluster deployed in {var(cloud)}, specify the value from the **Database name** row on the **Information** tab in **Analytical DBs** → **ADB instances**.
+   - **Database name**: enter the database name, for example `analytics`. For an Arenadata DB cluster deployed in VK Cloud, specify the value from the **Database name** row on the **Information** tab in **Analytical DBs** → **ADB instances**.
 
 1. Click **Next step**.
 1. At the **Alerts** step, specify:
@@ -96,9 +104,9 @@ By using Monitoring for Arenadata DB, you agree to the license agreements of [Ma
 
    Cloud infrastructure deployment will start, and the service properties page will open. The process status is also displayed in **Application Store** → **My services**.
 
-   After successful deployment, messages will be sent to the email address associated with your {var(cloud)} account:
+   After successful deployment, messages will be sent to the email address associated with your VK Cloud account:
 
-   - a notification with a link to the service instance in your {var(cloud)} account;
+   - a notification with a link to the service instance in your VK Cloud account;
    - an email with a one-time link to the access data.
 
 1. Follow the one-time link from the email and save the service access data:
@@ -109,13 +117,17 @@ By using Monitoring for Arenadata DB, you agree to the license agreements of [Ma
    - `internalIP`: internal address of the VM with the service.
    - `sshUser` and `sshKey`: username and private key for connecting to the VM with the service over SSH.
 
-   {note:info}
-   If the access data is lost, {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=generate]} new credentials.
-   {/note}
+   <info>
 
-## {heading(2. Create an account for collecting metrics in the cluster)[id=marketplace-adb-monitoring-db-user]}
+   
+   If the access data is lost, [generate](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) new credentials.
+   
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Connect]} over SSH to the VM with the deployed service using the `sshUser` login and `sshKey` key from the email. Use the `externalIP` address from the email to connect to the VM, or `internalIP` if **Domain, certificate, and public address** is disabled.
+   </info>
+
+## 2. Create an account for collecting metrics in the cluster {params[number=1.3;position=prefix;anchor=marketplace-adb-monitoring-db-user]}
+
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) over SSH to the VM with the deployed service using the `sshUser` login and `sshKey` key from the email. Use the `externalIP` address from the email to connect to the VM, or `internalIP` if **Domain, certificate, and public address** is disabled.
 
 1. Configure the database connection:
 
@@ -137,16 +149,16 @@ By using Monitoring for Arenadata DB, you agree to the license agreements of [Ma
 
    Expected result: the output contains no lines with `ERROR`, and the last line is `ALTER ROLE`.
 
-## {heading(3. Connect the cluster nodes to Prometheus)[id=marketplace-adb-monitoring-nodes]}
+## 3. Connect the cluster nodes to Prometheus {params[number=1.4;position=prefix;anchor=marketplace-adb-monitoring-nodes]}
 
-1. Install the Node Exporter agent on all cluster nodes. To install the agent in an Arenadata DB cluster deployed in {var(cloud)}, contact [technical support](/en/contacts). If Arenadata DB is deployed on your own VMs, install the agent yourself according to the [instructions](https://github.com/prometheus/node_exporter/blob/master/README.md).
-1. In the security group for the cluster nodes, {linkto(../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule)[text=add]} a rule for inbound traffic with the following parameters:
+1. Install the Node Exporter agent on all cluster nodes. To install the agent in an Arenadata DB cluster deployed in VK Cloud, contact [technical support](/en/contacts). If Arenadata DB is deployed on your own VMs, install the agent yourself according to the [instructions](https://github.com/prometheus/node_exporter/blob/master/README.md).
+1. In the security group for the cluster nodes, [add](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) a rule for inbound traffic with the following parameters:
 
    - Protocol: `TCP`.
    - Port: `9100`.
    - Remote address: the `internalIP` value from the email, or the subnet that contains this address, for example `10.0.0.0/24`.
 
-   For an Arenadata DB cluster deployed in {var(cloud)}, this security group is named `adb-main-ext`.
+   For an Arenadata DB cluster deployed in VK Cloud, this security group is named `adb-main-ext`.
 
 1. Connect over SSH to the VM with the deployed service and find out the cluster node names by querying the database:
 
@@ -206,12 +218,12 @@ By using Monitoring for Arenadata DB, you agree to the license agreements of [Ma
 
    Expected result: the first command output contains the line `SUCCESS: /opt/monitoring_data/prometheus/prometheus.yml is valid prometheus config file syntax`.
 
-## {heading(4. Connect Docker container metrics to Prometheus)[id=marketplace-adb-monitoring-docker]}
+## 4. Connect Docker container metrics to Prometheus {params[number=1.5;position=prefix;anchor=marketplace-adb-monitoring-docker]}
 
 Until metrics are connected, the **Docker Containers** dashboard remains empty.
 
-1. Install the cAdvisor agent on the cluster nodes where Docker containers run. To install the agent in an Arenadata DB cluster deployed in {var(cloud)}, contact [technical support](/en/contacts). If Arenadata DB is deployed on your own VMs, install the agent yourself according to the [instructions](https://github.com/google/cadvisor/blob/master/README.md).
-1. In the security group for the cluster nodes, {linkto(../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule)[text=add]} a rule for inbound traffic:
+1. Install the cAdvisor agent on the cluster nodes where Docker containers run. To install the agent in an Arenadata DB cluster deployed in VK Cloud, contact [technical support](/en/contacts). If Arenadata DB is deployed on your own VMs, install the agent yourself according to the [instructions](https://github.com/google/cadvisor/blob/master/README.md).
+1. In the security group for the cluster nodes, [add](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) a rule for inbound traffic:
 
    - Protocol: `TCP`.
    - Port: `8080`.
@@ -240,7 +252,7 @@ Until metrics are connected, the **Docker Containers** dashboard remains empty.
 
    Expected result: the first command output contains the line `SUCCESS: /opt/monitoring_data/prometheus/prometheus.yml is valid prometheus config file syntax`.
 
-## {heading(5. Check metric display in Grafana)[id=marketplace-adb-monitoring-grafana]}
+## 5. Check metric display in Grafana {params[number=1.6;position=prefix;anchor=marketplace-adb-monitoring-grafana]}
 
 1. Open the web interface of the monitoring service using the address from the `productURL` parameter in the email. If **Domain, certificate, and public address** is disabled, open the address from the client network and confirm the transition when the browser warns about a self-signed certificate.
 

@@ -1,26 +1,8 @@
 {
-  "title": "{var(cloud)} ЖИ-кеңесшісі",
-  "shortDescription": "{var(cloud)} ЖИ-кеңесшісі қалай ұйымдастырылғаны және оны қалай тиімдірек пайдалану керектігі",
-  "metaDescription": "VK Cloud ЖИ-кеңесшісі қалай ұйымдастырылғаны және оны қалай тиімдірек пайдалану керектігі",
-  "sectionTitle": "{var(cloud)} ЖИ-кеңесшісі",
-  "icon": "",
-  "weight": 1,
-  "additionalUuids": [
-    "b44f31e2-8836-480e-bd58-e7ae74d8ce33"
-  ],
-  "uuid": "9c6ea3e1-2573-4430-b994-c9eae6717dd9",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "VK Cloud ЖИ-кеңесшісі",
+    "shortDescription": "VK Cloud ЖИ-кеңесшісі қалай ұйымдастырылғаны және оны қалай тиімдірек пайдалану керектігі",
+    "metaDescription": "VK Cloud ЖИ-кеңесшісі қалай ұйымдастырылғаны және оны қалай тиімдірек пайдалану керектігі",
+    "sectionTitle": "VK Cloud ЖИ-кеңесшісі",
+    "icon": "",
+    "weight": 1
 }

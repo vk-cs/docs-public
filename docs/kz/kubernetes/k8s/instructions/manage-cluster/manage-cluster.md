@@ -1,18 +1,32 @@
-# {heading(Кластерді басқару)[id=k8s-manage-cluster]}
+# Кластерді басқару {params[number=1;position=prefix;anchor=k8s-manage-cluster]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:warn}
-Managed Containers қызметі арқылы {linkto(../../../../data-platform#data-platform-main)[text={var(data-p)}]}. Ол үшін жеке кабинеттің {var(data-p)} {var(cloud)} бөлімін пайдаланыңыз.
-{/note}
 
-## {heading(Кластерді іске қосу немесе тоқтату)[id=k8s-manage-cluster-start-stop]}
+<info>
 
-### {heading(Кластерді іске қосу)[id=k8s-manage-cluster-start]}
 
-{tabs}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tab(Жеке кабинет)}
+</info>
+
+<warn>
+
+
+Managed Containers қызметі арқылы [VK Data Platform](../../../../data-platform#data-platform-main). Ол үшін жеке кабинеттің VK Data Platform VK Cloud бөлімін пайдаланыңыз.
+
+</warn>
+
+## Кластерді іске қосу немесе тоқтату {params[number=1.1;position=prefix;anchor=k8s-manage-cluster-start-stop]}
+
+### Кластерді іске қосу {params[number=1.1.1;position=prefix;anchor=k8s-manage-cluster-start]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы таңдап, бірден бірнеше тоқтатылған кластерді іске қосуға болады.
 
@@ -25,15 +39,18 @@ Managed Containers қызметі арқылы {linkto(../../../../data-platform
 1. **Запустить** түймесін басыңыз.
 1. Операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Кластерді тоқтату {params[number=1.1.2;position=prefix;anchor=k8s-manage-cluster-stop]}
 
-### {heading(Кластерді тоқтату)[id=k8s-manage-cluster-stop]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы таңдап, бірден бірнеше белсенді кластерді тоқтатуға болады.
 
@@ -46,28 +63,45 @@ Managed Containers қызметі арқылы {linkto(../../../../data-platform
 1. **Остановить** түймесін басыңыз.
 1. Операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Кластер туралы ақпарат алу)[id=k8s-manage-cluster-get-info]}
+## Кластер туралы ақпарат алу {params[number=1.2;position=prefix;anchor=k8s-manage-cluster-get-info]}
 
 Іске қосылған және тоқтатылған кластерлер үшін әртүрлі ақпарат қолжетімді. Terraform кластер туралы ақпараттың тек бір бөлігін алуға мүмкіндік береді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. [VK Cloud жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **Кластеры Kubernetes → Кластеры Kubernetes** бөліміне өтіңіз.
 1. Қажетті кластердің атауын басыңыз. Ақпарат бар бет ашылады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
 
-{include(/kz/_includes/_pre_terraform.md)}
+
+
+1. Terraform конфигурация файлының дұрыс екеніне көз жеткізіңіз.
+
+   Егер Terraform көмегімен басқарылатын кластердің параметрлері жеке кабинет арқылы өзгертілсе, бұл өзгерістер конфигурация файлында көрсетілмейді. Бұл өзгерістерді қолданған кезде олар қайта жазылуы немесе кластердің жұмыс істемеуіне әкелуі мүмкін. Өзгерістерді тексеру үшін:
+
+    1. Пәрменді іске қосыңыз:
+
+       ```console
+       terraform apply -refresh-only
+       ```
+    1. Егер ұсынылған өзгерістер сізді қанағаттандырса, оларды растаңыз.
+
+   Толығырақ [terraform пайдалану](/kz/kubernetes/mk8s/instructions/helpers/terraform-howto#mk8s-terraform-howto-features) бөлімінде.
 1. Команданы орындаңыз:
 
    ```console
@@ -77,28 +111,31 @@ Managed Containers қызметі арқылы {linkto(../../../../data-platform
 
 1. Команда шығысында қолжетімді ақпаратты қараңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Кластерге қосылу үшін реквизиттерді алу)[id=k8s-manage-cluster-get-requisites]}
+## Кластерге қосылу үшін реквизиттерді алу {params[number=1.3;position=prefix;anchor=k8s-manage-cluster-get-requisites]}
 
 Қолжетімді реквизиттер:
 
 - `kubectl` конфигурация файлы;
 - Kubernetes Dashboard үшін құпиясөз (оны тек кластер іске қосылған кезде алуға болады).
 
-Бұл реквизиттерді алу операциялары {linkto(../../connect#k8s-connect)[text=Кластерге қосылу]} бөлімінде толық сипатталған.
+Бұл реквизиттерді алу операциялары [Кластерге қосылу](../../connect#k8s-connect) бөлімінде толық сипатталған.
 
-## {heading(master-түйіндер үшін виртуалды машина түрін өзгерту)[id=k8s-manage-cluster-change-master-type]}
+## master-түйіндер үшін виртуалды машина түрін өзгерту {params[number=1.4;position=prefix;anchor=k8s-manage-cluster-change-master-type]}
 
-Бұл операция {linkto(../scale#k8s-instructions-scale)[text=Кластер түйіндерін масштабтау]} бөлімінде толық сипатталған. Оны тек кластер іске қосылған кезде орындауға болады.
+Бұл операция [Кластер түйіндерін масштабтау](../scale#k8s-instructions-scale) бөлімінде толық сипатталған. Оны тек кластер іске қосылған кезде орындауға болады.
 
-## {heading(Кластерді жою)[id=k8s-manage-cluster-delete]}
+## Кластерді жою {params[number=1.5;position=prefix;anchor=k8s-manage-cluster-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы таңдап, бірден бірнеше кластерді жоюға болады.
 
@@ -114,6 +151,5 @@ Managed Containers қызметі арқылы {linkto(../../../../data-platform
    1. Қажет болса, кластерді оның дискілерімен бірге жоюға арналған тиісті опцияны таңдаңыз.
    1. **Удалить кластер** түймесін басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

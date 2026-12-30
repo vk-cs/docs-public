@@ -1,19 +1,26 @@
-# {heading(Creating a subnet with custom parameters)[id=vnet-custom-subnet]}
+# Creating a subnet with custom parameters {params[number=1;position=prefix;anchor=vnet-custom-subnet]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-By default, all {var(cloud)} subnets are created with DNS, DHCP, a gateway, and a `/24` mask enabled. Not all subnet parameters can be configured via the management console interface. For example, via the management console you cannot set a `/30` mask or disable the subnet gateway.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+By default, all VK Cloud subnets are created with DNS, DHCP, a gateway, and a `/24` mask enabled. Not all subnet parameters can be configured via the management console interface. For example, via the management console you cannot set a `/30` mask or disable the subnet gateway.
 
 This article provides an example of how to create a subnet with a `/30` mask and a disabled gateway using an API request. All commands are provided for Linux-based operating systems.
 
-## {heading(Preparation steps)[id=vnet-custom-subnet-prep]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=vnet-custom-subnet-prep]}
 
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=Activate API access]}, if you have not done so yet.
-1. Make sure that the OpenStack client is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]}, and {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
+1. [Activate API access](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate), if you have not done so yet.
+1. Make sure that the OpenStack client is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), and [authenticate](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 1. Make sure that the curl and jq packages are installed on your computer.
-1. Select or {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=create]} a network in your {var(cloud)} project. A subnet with custom parameters will be created in this network. Write down the UUID of this network. In this example, the network UUID is `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`.
+1. Select or [create](../../../../networks/vnet/instructions/net#vnet-net-add) a network in your VK Cloud project. A subnet with custom parameters will be created in this network. Write down the UUID of this network. In this example, the network UUID is `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`.
 
-## {heading(1. Add environment variables)[id=vnet-custom-subnet-add-environment-vars]}
+## 1. Add environment variables {params[number=1.2;position=prefix;anchor=vnet-custom-subnet-add-environment-vars]}
 
 Add the following environment variables to your computer:
 
@@ -44,7 +51,7 @@ Here:
 - `N_CIDR` — the address space that will be assigned to the subnet.
 - `OS_NET_URL` — the endpoint for executing the API request.
 
-## {heading(2. Create the subnet)[id=vnet-custom-subnet-add-subnet]}
+## 2. Create the subnet {params[number=1.3;position=prefix;anchor=vnet-custom-subnet-add-subnet]}
 
 In the terminal, execute the API request to create the subnet:
 
@@ -68,11 +75,11 @@ Here:
 - `"enable_dhcp": false` — this parameter disables DHCP.
 - `"enable_private_dns": false` — this parameter disables DNS.
 
-## {heading(3. Verify the subnet creation)[id=vnet-custom-subnet-check]}
+## 3. Verify the subnet creation {params[number=1.4;position=prefix;anchor=vnet-custom-subnet-check]}
 
 Verify that the subnet has been created:
 
-1. [Go to](https://cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Go to the **Virtual Networks** → **Networks** section.
 1. Make sure that the list contains a subnet with the specified `N_NAME`. In this example, it is `my_subnet`.

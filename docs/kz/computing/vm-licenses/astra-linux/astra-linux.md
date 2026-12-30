@@ -1,10 +1,17 @@
-# {heading(Astra Linux)[id=vm-licenses-astra-linux]}
+# Astra Linux {params[number=1;position=prefix;anchor=vm-licenses-astra-linux]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{var(cloud)} аясында [Astra Linux](https://astralinux.ru) компаниясының образдарын қолдайтын виртуалды машиналарды орнатуға қолдау көрсетіледі.
 
-Операциялық жүйенің қолжетімді редакциялары {var(cloud)} [жеке кабинет](https://kz.cloud.vk.kz/app/services/infra/servers/add) арқылы ВМ жасау кезінде **Операциялық жүйе** ашылмалы тізімінде көрсетіледі.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud аясында [Astra Linux](https://astralinux.ru) компаниясының образдарын қолдайтын виртуалды машиналарды орнатуға қолдау көрсетіледі.
+
+Операциялық жүйенің қолжетімді редакциялары VK Cloud [жеке кабинет](https://kz.cloud.vk.kz/app/services/infra/servers/add) арқылы ВМ жасау кезінде **Операциялық жүйе** ашылмалы тізімінде көрсетіледі.
 
 Astra Linux Speсial Edition 1.7 келесі қолдану сценарийлеріне жарамды:
 
@@ -18,13 +25,13 @@ Astra Linux Speсial Edition 1.7 келесі қолдану сценарийл�
 
 Ресейде платформа пайдаланушыларына вендордан қолдау және анықталған осалдықтар жабылатын әрі функционалдық жақсартулар іске асырылатын жаңартуларды тұрақты түрде алу мүмкіндігі қолжетімді. Astra Linux ашық репозиторийінде әзірлеуші сынақтан өткізген және үйлесімділігіне кепілдік берілген қолданбалардың кең жиынтығы бар.
 
-## {heading(Astra Linux Special Edition 1.7 «Орел»)[id=vm-licenses-astra-linux-orel]}
+## Astra Linux Special Edition 1.7 «Орел» {params[number=1.1;position=prefix;anchor=vm-licenses-astra-linux-orel]}
 
 Astra Linux Special Edition 1.7 «Орел» — бұл жалпыға қолжетімді желілерге қосылған инфрақұрылымдардың ашық сегменттерінде, білім беру мекемелерінде және құпия ақпаратты өңдемейтін басқа да IT-жүйелерде қолдануға ұсынылатын, арнайы мақсаттағы ресейлік толық функционалды Astra Linux операциялық жүйесін лицензиялау нұсқасы.
 
 Шешім толыққанды серверлік платформа болып табылады, өйткені оның құрамында серверлік жүктемеге оңтайландырылған ядро, сондай-ақ көптеген міндеттерге арналған қолданбалардың кең жиынтығы бар репозиторий бар.
 
-## {heading(Astra Linux Special Edition 1.7 «Воронеж»)[id=vm-licenses-astra-linux-voronezh]}
+## Astra Linux Special Edition 1.7 «Воронеж» {params[number=1.2;position=prefix;anchor=vm-licenses-astra-linux-voronezh]}
 
 Astra Linux Special Edition 1.7 «Воронеж» — бұл кіріктірілген сертификатталған СЗИ кешені бар арнайы мақсаттағы Astra Linux операциялық жүйесін лицензиялау нұсқасы, ол құпия сипаттағы мәліметтерді, соның ішінде ГИС-та, ИСПДн-де және кез келген қорғалу сыныбының (маңыздылық санатының) КИИ маңызды объектілерінде қорғауды қамтамасыз етуге мүмкіндік береді.
 
@@ -40,13 +47,13 @@ Astra Linux Special Edition 1.7 «Воронеж» — бұл кіріктірі
 
 Astra Linux Special Edition 1.7 «Воронеж» толыққанды серверлік платформа ретінде қолданыла алады, өйткені оның құрамында серверлік жүктемеге оңтайландырылған ядро, сондай-ақ көптеген міндеттерге арналған қолданбалардың кең жиынтығы бар репозиторий бар.
 
-## {heading(Пайдалану шарттары)[id=vm-licenses-astra-linux-use-conditions]}
+## Пайдалану шарттары {params[number=1.3;position=prefix;anchor=vm-licenses-astra-linux-use-conditions]}
 
 Бір ВМ-ге тек бір лицензия ғана орнатылуы мүмкін.
 
 **Осы өнімді пайдалану арқылы сіз келесі өнімдерді пайдалану шарттарымен келісесіз**: [Astra Linux](https://astralinux.ru/info/law/).
 
-## {heading(Бағасы)[id=vm-licenses-astra-linux-price]}
+## Бағасы {params[number=1.4;position=prefix;anchor=vm-licenses-astra-linux-price]}
 
 БҚ пайдаланудың айлық бағасын мына жерлерден білуге болады:
 

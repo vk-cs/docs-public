@@ -1,14 +1,8 @@
 {
-  "title": "Кластер мониторингі",
-  "shortDescription": "Spark кластерінің күйін қалай бақылауға болады",
-  "metaDescription": "Spark кластерінің күйін қалай бақылауға болады",
-  "sectionTitle": "Кластер мониторингі",
-  "icon": "",
-  "weight": 6,
-  "uuid": " ",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Кластер мониторингі",
+    "shortDescription": "Spark кластерінің күйін қалай бақылауға болады",
+    "metaDescription": "Spark кластерінің күйін қалай бақылауға болады",
+    "sectionTitle": "Кластер мониторингі",
+    "icon": "",
+    "weight": 6
 }

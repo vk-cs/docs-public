@@ -1,14 +1,8 @@
 {
-  "title": "Neutron және Sprut компоненттерінің оқиғалары",
-  "shortDescription": "Виртуалды желілер сервисі Cloud Audit-ке жіберетін оқиғалар",
-  "metaDescription": "Виртуалды желілер сервисі Cloud Audit-ке жіберетін оқиғалар",
-  "sectionTitle": "Neutron және Sprut компоненттерінің оқиғалары",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "b072bc3d-0b44-4000-85e1-d034cd85df7c"
+    "title": "Neutron және Sprut компоненттерінің оқиғалары",
+    "shortDescription": "Виртуалды желілер сервисі Cloud Audit-ке жіберетін оқиғалар",
+    "metaDescription": "Виртуалды желілер сервисі Cloud Audit-ке жіберетін оқиғалар",
+    "sectionTitle": "Neutron және Sprut компоненттерінің оқиғалары",
+    "icon": "",
+    "weight": 3
 }

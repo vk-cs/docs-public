@@ -1,33 +1,36 @@
-# {heading(Как начать работать с SDK)[id=sdk-quick-start]}
+# Как начать работать с SDK {params[number=1;position=prefix;anchor=sdk-quick-start]}
 
-{note:warn}
+<warn>
+
+
 Продукт находится в стадии бета-тестирования. API и функциональность могут измениться до официального релиза.
-{/note}
 
-SDK поддерживает работу с большинством сервисов {var(cloud)} и доступен для [языка Go](https://github.com/vk-cs/sdk-go/blob/main/README.ru.md). Для других языков программирования используйте {linkto(../../api#tools-api)[text=API]} напрямую.
+</warn>
+
+SDK поддерживает работу с большинством сервисов VK Cloud и доступен для [языка Go](https://github.com/vk-cs/sdk-go/blob/main/README.ru.md). Для других языков программирования используйте [API](../../api#tools-api) напрямую.
 
 Пройдя все шаги быстрого старта, вы:
 
 1. Установите SDK для Go.
-2. Выполните первые операции с ресурсами {var(cloud)}: создадите диск и сеть, просмотрите список доступных типов дисков.
+2. Выполните первые операции с ресурсами VK Cloud: создадите диск и сеть, просмотрите список доступных типов дисков.
 
-## {heading(Подготовительные шаги)[id=sdk-quick-start-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=sdk-quick-start-prepare]}
 
-1. {linkto(../../../access/iam/instructions/service-account-manage#service-account-create)[text=Создайте]} сервисную учетную запись и назначьте ей {linkto(../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=роли]}, необходимые для работы с сервисами {var(cloud)} через SDK.
+1. [Создайте](../../../access/iam/instructions/service-account-manage#service-account-create) сервисную учетную запись и назначьте ей [роли](../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions), необходимые для работы с сервисами VK Cloud через SDK.
 
     Для сценариев ниже достаточно ролей:
 
-    - {linkto(../../../access/iam/concepts/roles-reference#mcs_admin_vm_junior)[text=Младший администратор ВМ]} — для создания диска;
-    - {linkto(../../../access/iam/concepts/roles-reference#mcs_admin_network)[text=Администратор сети]} — для создания сети;
-    - {linkto(../../../access/iam/concepts/roles-reference#mcs_viewer)[text=Наблюдатель]} — для просмотра списка доступных типов дисков.
+    - [Младший администратор ВМ](../../../access/iam/concepts/roles-reference#mcs_admin_vm_junior) — для создания диска;
+    - [Администратор сети](../../../access/iam/concepts/roles-reference#mcs_admin_network) — для создания сети;
+    - [Наблюдатель](../../../access/iam/concepts/roles-reference#mcs_viewer) — для просмотра списка доступных типов дисков.
 
-1. {linkto(../../../access/iam/instructions/service-account-manage#service-account-authorize)[text=Авторизуйтесь]} в OpenStack CLI с помощью сервисной учетной записи, созданной ранее.
+1. [Авторизуйтесь](../../../access/iam/instructions/service-account-manage#service-account-authorize) в OpenStack CLI с помощью сервисной учетной записи, созданной ранее.
 
-1. {linkto(../../api/rest-api/case-keystone-token#rest-api-keystone-token)[text=Убедитесь]}, что генерация токена проходит без ошибок. При запуске сценариев значение токена будет создано автоматически и записано в переменную окружения.
+1. [Убедитесь](../../api/rest-api/case-keystone-token#rest-api-keystone-token), что генерация токена проходит без ошибок. При запуске сценариев значение токена будет создано автоматически и записано в переменную окружения.
 
     Токен доступа — один из способов аутентификации сервисной учетной записи, который использует SDK. Другие способы описаны в [README SDK](https://github.com/vk-cs/sdk-go/blob/main/README.ru.md#аутентификация).
 
-## {heading(1. Установите SDK)[id=sdk-quick-start-prepare-install]}
+## 1. Установите SDK {params[number=1.2;position=prefix;anchor=sdk-quick-start-prepare-install]}
 
 1. Убедитесь, что используете [поддерживаемую версию Go](https://github.com/vk-cs/sdk-go/blob/main/README.ru.md#поддерживаемые-версии-go):
 
@@ -50,46 +53,65 @@ SDK поддерживает работу с большинством серви
    go mod init my-app
    ```
 
-1. [Установите](https://github.com/vk-cs/sdk-go/blob/main/README.ru.md#установка) SDK в созданную директорию целиком или выборочно для конкретного сервиса {var(cloud)}.
+1. [Установите](https://github.com/vk-cs/sdk-go/blob/main/README.ru.md#установка) SDK в созданную директорию целиком или выборочно для конкретного сервиса VK Cloud.
 
-## {heading(2. Выполните операции с ресурсами {var(cloud)} с помощью SDK)[id=sdk-quick-start-run]}
+## 2. Выполните операции с ресурсами VK Cloud с помощью SDK {params[number=1.3;position=prefix;anchor=sdk-quick-start-run]}
 
 Для примера далее используются следующие данные:
 
-[cols="1,1", options="header"]
-|===
-| Параметр
-| Значение
-
-| Базовый URL API
-| * Россия: `https://msk.cloud.vk.ru/cloud-api/v1`
-* Казахстан: `https://kz.cloud.vk.ru/cloud-api/v1`
-
-| Переменная окружения с токеном доступа
-| `YOUR_TOKEN`
-
-| Имя диска (`Name`)
-| `ssd-20`
-
-| Размер диска в ГБ (`Size`)
-| `20`
-
-| Тип диска (`VolumeType`)
-| `ceph-ssd`
-
-| Зона доступности диска (`AvailabilityZone`)
-| `MS1`
-
-| Имя сети (`Name`)
-| `my-network`
-
-| Описание сети (`Description`)
-| `backend network`
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Параметр</th>
+<th class="tableblock halign-left valign-top"> Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Базовый URL API</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> * Россия: `https://msk.cloud.vk.ru/cloud-api/v1`
+* Казахстан: `https://kz.cloud.vk.ru/cloud-api/v1`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Переменная окружения с токеном доступа</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `YOUR_TOKEN`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Имя диска (`Name`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `ssd-20`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Размер диска в ГБ (`Size`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `20`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тип диска (`VolumeType`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `ceph-ssd`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Зона доступности диска (`AvailabilityZone`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `MS1`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Имя сети (`Name`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `my-network`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Описание сети (`Description`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `backend network`</p></td>
+</tr>
+</tbody>
+</table>
 
 При выполнении сценариев ниже замените эти значения на актуальные для вашего проекта.
 
-{cut(Создание диска)}
+<details>
+<summary>Создание диска</summary>
+
 
 1. Создайте файл `main.go` с описанием конфигурации нового диска:
 
@@ -138,7 +160,7 @@ SDK поддерживает работу с большинством серви
    * `Name` — имя диска.
    * `Size` — размер диска в ГБ.
    * `VolumeType` — тип диска. Подробнее о том, как получить список доступных типов дисков, в сценарии **Просмотр списка доступных типов дисков**.
-   * `AvailabilityZone` — зона доступности. Подробнее в разделе {linkto(../../../start/concepts/architecture#architecture-az)[text=Зоны доступности]}.
+   * `AvailabilityZone` — зона доступности. Подробнее в разделе [Зоны доступности](../../../start/concepts/architecture#architecture-az).
 
 1. Экспортируйте токен доступа в переменную окружения `YOUR_TOKEN` и запустите файл `main.go`:
 
@@ -152,10 +174,11 @@ SDK поддерживает работу с большинством серви
    ```console
    Диск создан: id=<ID_ДИСКА>, статус операции=SUCCESS
    ```
+</details>
 
-{/cut}
+<details>
+<summary>Создание сети</summary>
 
-{cut(Создание сети)}
 
 1. Создайте файл `main.go` с описанием конфигурации новой сети:
 
@@ -212,9 +235,11 @@ SDK поддерживает работу с большинством серви
    ```console
    network <ID_СЕТИ>: SUCCESS
    ```
-{/cut}
+</details>
 
-{cut(Просмотр списка доступных типов дисков)}
+<details>
+<summary>Просмотр списка доступных типов дисков</summary>
+
 
 1. Создайте файл `main.go` с запросом на отображение списка доступных типов дисков:
 
@@ -270,12 +295,11 @@ SDK поддерживает работу с большинством серви
    Доступные типы дисков:
    <ИМЯ_ТИПА_ДИСКА>
    ```
+</details>
 
-{/cut}
-
-## {heading(Удалите неиспользуемые ресурсы)[id=sdk-quick-start-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.4;position=prefix;anchor=sdk-quick-start-delete]}
 
 Созданные диск и сеть расходуют квоты, при этом диск тарифицируется. Если они были созданы в тестовых целях и больше вам не нужны, удалите их:
 
-1. {linkto(../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-delete)[text=Удалите]} диск `ssd-20`.
-1. {linkto(../../../networks/vnet/instructions/net#vnet-net-delete)[text=Удалите]} сеть `my-network`.
+1. [Удалите](../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-delete) диск `ssd-20`.
+1. [Удалите](../../../networks/vnet/instructions/net#vnet-net-delete) сеть `my-network`.

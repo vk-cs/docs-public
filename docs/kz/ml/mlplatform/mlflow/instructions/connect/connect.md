@@ -1,8 +1,15 @@
-# {heading(MLflow-қа қосылу)[id=mlplatform-mlflow-instructions-connect]}
+# MLflow-қа қосылу {params[number=1;position=prefix;anchor=mlplatform-mlflow-instructions-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстансы** бөліміне өтіңіз.
 1. Қажетті MLflow инстансы үшін **DNS-имя** бағанындағы сілтемені басыңыз.
 1. Инстанста авторизациядан өтіңіз:

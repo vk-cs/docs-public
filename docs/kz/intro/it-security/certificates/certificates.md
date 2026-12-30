@@ -1,3 +1,10 @@
-# {heading(Сертификаттар, лицензиялар және аттестаттар)[id=it-security-certificates]}
+# Сертификаттар, лицензиялар және аттестаттар {params[number=1;position=prefix;anchor=it-security-certificates]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>

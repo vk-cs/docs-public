@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [VictoriaMetrics](https://kz.cloud.vk.kz/app/services/marketplace/v2/apps/service/f260ad2b-bdc1-4ccc-a35f-2f440681e0f6/latest/info) сервисінің көмегімен уақыт қатарлары дерекқорында (time series database) метрикаларды жинай, сақтай және талдай аласыз.
 
@@ -13,19 +20,30 @@ VictoriaMetrics пайдалану арқылы сіз [Marketplace](/kz/start/l
 1. Өрістетілген сервисі бар бір немесе бірнеше сервер орналастырылатын [ішкі желі баптауларында](/kz/networks/vnet/instructions/net#vnet-net-subnet-edit) **Жеке DNS** опциясын өшіріңіз.
 1. Тиісті тарифтік жоспарды (**Single**, **Cluster Mini**, **Cluster Maxi**) таңдап, жобада сервисті [өрістетіңіз](../../instructions/pr-instance-add):
 
-   {cut(Тарифтік жоспарлар конфигурациялары туралы толығырақ)}
+   <details>
+   <summary>Тарифтік жоспарлар конфигурациялары туралы толығырақ</summary>
 
-   {tabs}
 
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Cluster Mini</tab>
+   <tab>Cluster Maxi</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Метрикаларды қабылдауға, сақтауға және өңдеуге жауап беретін бір сервер. Сервис бір ВМ-де өрістетіледі, тік масштабтауды (CPU және RAM арттыру) қолдайды.
 
    ![](./assets/single_scheme.png)
 
-   {/tab}
-
-   {tab(Cluster Mini)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    [Компоненттері](https://docs.victoriametrics.com/Cluster-VictoriaMetrics.html#architecture-overview) бар бірнеше түйіннен тұратын кластер:
 
@@ -39,9 +57,12 @@ VictoriaMetrics пайдалану арқылы сіз [Marketplace](/kz/start/l
 
    ![](./assets/cluster_mini_scheme.png)
 
-   {/tab}
-
-   {tab(Cluster Maxi)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    [Компоненттері](https://docs.victoriametrics.com/Cluster-VictoriaMetrics.html#architecture-overview) бар бірнеше түйіннен тұратын кластер:
 
@@ -55,15 +76,23 @@ VictoriaMetrics пайдалану арқылы сіз [Marketplace](/kz/start/l
 
    ![](./assets/cluster_maxi_scheme.png)
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   
+   </details>
 
-   {/cut}
-
-   {tabs}
-
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Cluster Mini</tab>
+   <tab>Cluster Maxi</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. **VictoriaMetrics баптаулары** қадамында:
 
@@ -85,9 +114,12 @@ VictoriaMetrics пайдалану арқылы сіз [Marketplace](/kz/start/l
    1. **Келесі қадам** түймесін басыңыз.
    1. **Растау** қадамында сервистің есептелген құнымен танысып, **Тарифті қосу** түймесін басыңыз.
 
-   {/tab}
-
-   {tab(Cluster Mini)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. **VictoriaMetrics баптаулары** қадамында:
 
@@ -111,9 +143,12 @@ VictoriaMetrics пайдалану арқылы сіз [Marketplace](/kz/start/l
    1. **Келесі қадам** түймесін басыңыз.
    1. **Растау** қадамында сервистің есептелген құнымен танысып, **Тарифті қосу** түймесін басыңыз.
 
-   {/tab}
-
-   {tab(Cluster Maxi)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. **Кластер баптаулары** қадамында:
 
@@ -141,20 +176,25 @@ VictoriaMetrics пайдалану арқылы сіз [Marketplace](/kz/start/l
 
    1. **Растау** қадамында сервистің есептелген құнымен танысып, **Тарифті қосу** түймесін басыңыз.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Орнату аяқталғаннан кейін поштаға қол жеткізу деректері бар бір реттік сілтеме келеді.
 
 1. Хаттағы сілтеме бойынша өтіңіз.
 1. VictoriaMetrics-ке қол жеткізу деректерін сақтаңыз.
 
-   {note:info}
+   <info>
+
+   
 
    Егер қол жеткізу деректерін сақтап үлгермесеңіз, жаңаларын [генерациялаңыз](../../instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access).
 
-   {/note}
+   
+
+   </info>
 
 1. (Опционалды) Таңдалған конфигурацияға байланысты метрикаларды жинауды баптаңыз:
 

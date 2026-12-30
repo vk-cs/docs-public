@@ -1,24 +1,43 @@
-# {heading(Project quota management)[id=tools-account-project-quotas]}
+# Project quota management {params[number=1;position=prefix;anchor=tools-account-project-quotas]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Viewing project quotas)[id=project-view-quotas]}
 
-{tabs}
+<info>
 
-{tab(Management console)}
 
-Quotas for the most frequently used {linkto(../../../concepts/resources#tools-account-concepts-resources)[text=resources]} are displayed on the main page of the [management console](https://msk.cloud.vk.com/app/en).
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Viewing project quotas {params[number=1.1;position=prefix;anchor=project-view-quotas]}
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+Quotas for the most frequently used [resources](../../../concepts/resources#tools-account-concepts-resources) are displayed on the main page of the [management console](https://msk.cloud.vk.com/app/en).
 
 To see a more complete list of quotas and find out detailed information about each quota from the list:
 
-{include(/en/_includes/_project_quotas.md)[tags=viewquotas]}
+
+
+1. Click the username in the header of the management console and select **Quotas management** from the drop-down list. The quotas page opens.
+
+   The same page is available if you select **Project settings** and go to the **Quotas** tab.
+
+1. Click ![Information](/en/tools-for-using-services/account/instructions/project-settings/manage/assets/i-icon.svg "inline") to the right of the required quota. This opens a window with the information on the quota: specifically, on which objects and in which services it is spent.
 
 An extended list of quotas for the project can be obtained through the OpenStack CLI. Information about all quotas and the possibilities of increasing them in the section [Quotas and limits](../../../concepts/quotasandlimits).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 To get an extended list of quotas for a project:
 
@@ -30,7 +49,9 @@ To get an extended list of quotas for a project:
     openstack quota show
     ```
 
-    {cut(Example of command output for the Moscow region)}
+    <details>
+    <summary>Example of command output for the Moscow region</summary>
+
 
     ```console
     +----------------------------+--------------------------------------------------+
@@ -135,7 +156,8 @@ To get an extended list of quotas for a project:
     | volumes_ssd                | -1                                               |
     +----------------------------+--------------------------------------------------+
     ```
-    {/cut}
+    
+    </details>
 
     The value `-1` for the quota means “unlimited”. To find out which resources the quotas from the list correspond to, read the section [Quotas and limits](../../../concepts/quotasandlimits).
 
@@ -153,11 +175,10 @@ To get an extended list of quotas for a project:
 
     Quotas for other OpenStack components (`manila`, `octavia`, `trove`, and others) can be viewed with commands from the corresponding packages. The command syntax depends on the component and the client version. If a package has the `quota-show` command, you can find out its syntax by running `<COMPONENT> help quota-show`, for example, `manila help quota-show`. For more details, see the [official OpenStack documentation](https://docs.openstack.org/python-openstackclient/latest/).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Increasing project quotas)[id=project-increase-quota]}
+## Increasing project quotas {params[number=1.2;position=prefix;anchor=project-increase-quota]}
 
 Increasing quotas must be performed on behalf of a user with the project owner [role](/en/access/iam/concepts/rolesandpermissions) using a special web form in the management console:
 
@@ -192,8 +213,10 @@ Increasing quotas must be performed on behalf of a user with the project owner [
     - Click the **Increase** button. Quotas will be increased automatically. This option is only available for projects with automatic quota increases enabled.
 
 
-{note:info}
+<info>
+
+
 
 Information about increasing quotas for GeekBrains program participants you can find in [FAQ](../../../faq).
 
-{/note}
+</info>

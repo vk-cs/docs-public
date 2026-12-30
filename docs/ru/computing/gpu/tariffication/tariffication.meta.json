@@ -1,14 +1,8 @@
 {
-  "title": "Тарификация",
-  "shortDescription": "Особенности тарификации сервиса и расчет стоимости",
-  "metaDescription": "Особенности тарификации сервиса Cloud GPU, расчет стоимости.",
-  "sectionTitle": "Тарификация",
-  "icon": "",
-  "weight": 5,
-  "uuid": "d496d724-38c8-44b2-b005-1d2f5a6ebc53",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Тарификация",
+    "shortDescription": "Особенности тарификации сервиса и расчет стоимости",
+    "metaDescription": "Особенности тарификации сервиса Cloud GPU, расчет стоимости.",
+    "sectionTitle": "Тарификация",
+    "icon": "",
+    "weight": 5
 }

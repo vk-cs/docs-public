@@ -1,6 +1,13 @@
-# {heading(Бұлт платформасының ЖК арқылы жасау)[id=ib_image_create_cloud]}
+# Бұлт платформасының ЖК арқылы жасау {params[number=1;position=prefix;anchor=ib_image_create_cloud]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервис бейнесін бұлт платформасының ЖК арқылы жасау үшін:
 
@@ -11,11 +18,15 @@
    1. **Қосу** батырмасын басыңыз.
    1. ВМ жасау формасында ВМ параметрлерін орнатыңыз.
 
-      {note:warn}
+      <warn>
+
+      
 
       ОС [сервис бейнесіне қойылатын талаптарға](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/image_based#image_based_req_image) сәйкес болуы тиіс.
 
-      {/note}
+      
+
+      </warn>
    1. ВМ жасауды растаңыз.
 
 1. ВМ-ге БЖ орнатыңыз:
@@ -36,11 +47,16 @@
 
    1. Егер ВМ-де [сервис бейнесіне қойылатын талаптарда](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/image_based#image_based_req_image) көрсетілген бағдарламалық пакеттер орнатылмаған болса, оларды орнатыңыз.
 
-      {caption(Ubuntu ОС-нде `curl` орнату үшін команда мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Ubuntu ОС-нде `curl` орнату үшін команда мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```console
       $ sudo apt install curl
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
    1. Image-based қосымшаның БЖ-н ВМ-ге орнатыңыз.
    1. Егер Cloud Monitoring сервисіне метрикаларды жіберу қажет болса, мониторинг агентін орнатыңыз (толығырақ — [ВМ жүйелік метрикалары](../../../ib_cloud_monitoring/ib_cloud_monitoring_vm) бөлімінде).
@@ -114,11 +130,15 @@
       $ sudo sync
       ```
 
-   {note:err}
+   <err>
 
-   Сервисті дүкенде жарияламас бұрын бейне бұлт платформасында жарияланады (толығырақ — {linkto(../../../ibservice_add/ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image)[text=%text]} бөлімінде). Жәрмеңке бейнесінің негізінде бұлт платформасының пайдаланушыларында сервис инстанстары орналастырылатын болады. Бейненің деректері жалпыға қолжетімді болады.
+   
 
-   {/note}
+   Сервисті дүкенде жарияламас бұрын бейне бұлт платформасында жарияланады (толығырақ — [Сервистің бейнесін жариялау](../../../ibservice_add/ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image) бөлімінде). Жәрмеңке бейнесінің негізінде бұлт платформасының пайдаланушыларында сервис инстанстары орналастырылатын болады. Бейненің деректері жалпыға қолжетімді болады.
+
+   
+
+   </err>
 1. ВМ-ді тоқтатыңыз:
 
    ```console

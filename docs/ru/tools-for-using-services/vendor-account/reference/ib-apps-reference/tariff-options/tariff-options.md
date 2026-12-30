@@ -54,15 +54,23 @@ billing:
     measurement: ""
 ```
 
-## {heading(Параметры в корне конфигурации)[id=yaml-root]}
+## Параметры в корне конфигурации {params[anchor=yaml-root]}
 
-[cols="2,5", options="header"]
-|===
-|Имя
-|Описание
-
-|`actions`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`actions`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Параметр определяет [способ тарификации](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing) опции.
 
 Формат: `string`.
@@ -76,40 +84,52 @@ billing:
 
    Если опция активна, пользователь сможет изменить ее значение.
 
-- Для постоплатной тарификации — `resource_usages`
+- Для постоплатной тарификации — `resource_usages`</p></td>
+</tr>
+</tbody>
+</table>
 
-|===
-
-## {heading(Параметры секции schema)[id=iboption_schema]}
+## Параметры секции schema {params[anchor=iboption_schema]}
 
 `schema` — обязательная секция, в которой задаются основные параметры тарифной опции.
 
-[cols="1,5", options="header"]
-|===
-|Имя
-|Описание
-
-|`description`
-|Имя тарифной опции. Отображется над полем ввода или переключателем.
-
-Формат: `string`, до 255 символов.
-
-Совместимо с любыми типами тарифных опций.
-
-Полный путь: `schema` → `description`
-|`hint`
-
-(опционально)
-|Подсказка с описанием тарифной опции. Отображется при наведении курсора на значок подсказки возле имени тарифной опции.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`description`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя тарифной опции. Отображется над полем ввода или переключателем.
 
 Формат: `string`, до 255 символов.
 
 Совместимо с любыми типами тарифных опций.
 
-Полный путь: `schema` → `hint`
+Полный путь: `schema` → `description`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`hint`
 
-|`type`
-|Тип тарифной опции.
+(опционально)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Подсказка с описанием тарифной опции. Отображется при наведении курсора на значок подсказки возле имени тарифной опции.
+
+Формат: `string`, до 255 символов.
+
+Совместимо с любыми типами тарифных опций.
+
+Полный путь: `schema` → `hint`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тип тарифной опции.
 
 Формат: `string`.
 
@@ -119,19 +139,21 @@ billing:
 - `integer` — числовое значение;
 - `boolean` — переключатель.
 
-Полный путь: `schema` → `type`
-
-|`tag`
-|Тег — позволяет связать между собой несколько опций.
+Полный путь: `schema` → `type`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`tag`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тег — позволяет связать между собой несколько опций.
 
 Формат: `string`.
 
 Используется для тарифной опции datasource, которая задает размер диска.
 
-Полный путь: `schema` → `tag`
-
-|`default`
-|Значение тарифной опции по умолчанию.
+Полный путь: `schema` → `tag`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`default`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Значение тарифной опции по умолчанию.
 
 Используется формат, указанный в `schema.type`.
 
@@ -145,12 +167,13 @@ billing:
 
 Если используется параметр `base` в секции `billing`, то значение `default` переопределяется по формуле `billing.base + schema.default * billing.unit.size`.
 
-Полный путь: `schema` → `default`
+Полный путь: `schema` → `default`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`minimum`
 
-|`minimum`
-
-(опционально)
-|Минимальное значение тарифной опции.
+(опционально)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Минимальное значение тарифной опции.
 
 Формат: `integer`.
 
@@ -158,12 +181,13 @@ billing:
 
 Если используется параметр `base` в секции `billing`, то значение `minimum` переопределяется по формуле `billing.base + schema.minimum * billing.unit.size`.
 
-Полный путь: `schema` → `minimum`
+Полный путь: `schema` → `minimum`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`maximum`
 
-|`maximum`
-
-(опционально)
-|Максимальное значение тарифной опции.
+(опционально)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Максимальное значение тарифной опции.
 
 Формат: `integer`.
 
@@ -171,43 +195,47 @@ billing:
 
 Если используется параметр `base` в секции `billing`, то значение `maximum` переопределяется по формуле `billing.base + schema.maximum * billing.unit.size`.
 
-Полный путь: `schema` → `maximum`
+Полный путь: `schema` → `maximum`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`pattern`
 
-|`pattern`
-
-(опционально)
-|Шаблон в формате регулярного выражения (regex), которому должно соответствовать значение тарифной опции.
+(опционально)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шаблон в формате регулярного выражения (regex), которому должно соответствовать значение тарифной опции.
 
 Формат: `string`.
 
 Используется для типа тарифной опции `schema.type` = `string`.
 
-Полный путь: `schema` → `pattern`
+Полный путь: `schema` → `pattern`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`minLength`
 
-|`minLength`
-
-(опционально)
-|Минимальное количество символов для значения тарифной опции.
-
-Формат: `integer`.
-
-Используется для типа тарифной опции `schema.type` = `string`.
-
-Полный путь: `schema` → `minLength`
-
-|`maxLength`
-
-(опционально)
-|Максимальное количество символов для значения тарифной опции.
+(опционально)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Минимальное количество символов для значения тарифной опции.
 
 Формат: `integer`.
 
 Используется для типа тарифной опции `schema.type` = `string`.
 
-Полный путь: `schema` → `maxLength`
+Полный путь: `schema` → `minLength`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`maxLength`
 
-|`enum`
-|Список значений, среди которых пользователь сможет выбрать одно.
+(опционально)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Максимальное количество символов для значения тарифной опции.
+
+Формат: `integer`.
+
+Используется для типа тарифной опции `schema.type` = `string`.
+
+Полный путь: `schema` → `maxLength`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`enum`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Список значений, среди которых пользователь сможет выбрать одно.
 
 Используется формат `integer` или `string`, в зависимости от указанного в `schema.type`.
 
@@ -215,30 +243,40 @@ billing:
 
 При использовании `enum`, в `schema.default` необходимо указать одно из значений этого списка
 
-Полный путь: `schema` → `enum`
-
-|`const`
-|Задает фиксированное значение тарифной опции, которое нельзя изменить.
+Полный путь: `schema` → `enum`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`const`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Задает фиксированное значение тарифной опции, которое нельзя изменить.
 
 Используется формат, указанный в `schema.type`.
 
 Несовместимо с параметрами `default`, `minimum`, `maximum`, `pattern`, `minLength`, `maxLength`, `enum`.
 
-Полный путь: `schema` → `const`
+Полный путь: `schema` → `const`</p></td>
+</tr>
+</tbody>
+</table>
 
-|===
-
-## {heading(Параметры секции datasource)[id=iboption_datasource]}
+## Параметры секции datasource {params[anchor=iboption_datasource]}
 
 `datasource` — дополнительная секция внутри секции `schema`. Используется для создания тарифной опции с настройкой облачных ресурсов VK Cloud: виртуальной машины, сети, подсети и диска.
 
-[cols="1,5", options="header"]
-|===
-|Имя
-|Описание
-
-|`type`
-|Тип сущности VK Cloud.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тип сущности VK Cloud.
 
 Формат: `string`.
 
@@ -252,10 +290,11 @@ billing:
 
 Список доступных пользователю вариантов формируется автоматически в зависимости от указанного значения. Из значений в списке пользователь сможет выбрать одно.
 
-Полный путь: `schema` → `datasource` → `type`
-
-|`value_is`
-|Тип отображения доступных вариантов.
+Полный путь: `schema` → `datasource` → `type`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`value_is`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тип отображения доступных вариантов.
 
 Формат: `string`.
 
@@ -264,10 +303,11 @@ billing:
 - `uuid` — показывать UUID сети;
 - `name` — показывать имя сети.
 
-Полный путь: `schema` → `datasource` → `value_is`
-
-|`filter`
-|Ограничение доступных значений на основе параметров сущностей VK Cloud.
+Полный путь: `schema` → `datasource` → `value_is`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение доступных значений на основе параметров сущностей VK Cloud.
 
 Формат: `object`.
 
@@ -277,10 +317,11 @@ billing:
 - `kind` и `shared` для `datasource.type` = `network`;
 - `disk_class` для `datasource.type` = `volume_type`.
 
-Полный путь:  `schema` → `datasource` → `filter`
-
-|`vcpus`
-|Ограничение количества vCPU (только для `datasource.type` = `flavor`).
+Полный путь:  `schema` → `datasource` → `filter`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`vcpus`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение количества vCPU (только для `datasource.type` = `flavor`).
 
 Формат: `object`.
 
@@ -289,10 +330,11 @@ billing:
 - `minimum` — минимальное значение количества vCPU;
 - `maximum` — максимальное значение количества vCPU.
 
-Полный путь: `schema` → `datasource` → `filter` → `vcpus`
-
-|`minimum` (для `vcpus`)
-|Ограничение минимального количества vCPU. 
+Полный путь: `schema` → `datasource` → `filter` → `vcpus`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`minimum` (для `vcpus`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение минимального количества vCPU. 
 
 Формат: `integer`.
 
@@ -300,10 +342,11 @@ billing:
 - больше `0`;
 - не больше значения `maximum` для `vcpus` (если используется).
 
-Полный путь: `schema` → `datasource` → `filter` → `vcpus` → `minimum`
-
-|`maximum` (для `vcpus`)
-|Ограничение максимального количества vCPU. 
+Полный путь: `schema` → `datasource` → `filter` → `vcpus` → `minimum`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`maximum` (для `vcpus`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение максимального количества vCPU. 
 
 Формат: `integer`.
 
@@ -311,10 +354,11 @@ billing:
 - больше `0`;
 - не меньше значения `minimum` для `vcpus` (если используется).
 
-Полный путь: `schema` → `datasource` → `filter` → `vcpus` → `maximum`
-
-|`ram`
-|Ограничение количества RAM (только для `datasource.type` = `flavor`).
+Полный путь: `schema` → `datasource` → `filter` → `vcpus` → `maximum`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ram`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение количества RAM (только для `datasource.type` = `flavor`).
 
 Формат: `object`.
 
@@ -323,10 +367,11 @@ billing:
 - `minimum` — минимальное значение количества RAM;
 - `maximum` — максимальное значение количества RAM.
 
-Полный путь: `schema` → `datasource` → `filter` → `ram`
-
-|`minimum` (для `ram`)
-|Ограничение минимального количества RAM. 
+Полный путь: `schema` → `datasource` → `filter` → `ram`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`minimum` (для `ram`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение минимального количества RAM. 
 
 Формат: `integer`.
 
@@ -334,10 +379,11 @@ billing:
 - больше `0`;
 - не больше значения `maximum` для `ram` (если используется).
 
-Полный путь: `schema` → `datasource` → `filter` → `ram` → `minimum`
-
-|`maximum` (для `ram`)
-|Ограничение максимального количества RAM. 
+Полный путь: `schema` → `datasource` → `filter` → `ram` → `minimum`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`maximum` (для `ram`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение максимального количества RAM. 
 
 Формат: `integer`.
 
@@ -345,10 +391,11 @@ billing:
 - больше `0`;
 - не меньше значения `minimum` для `ram` (если используется).
 
-Полный путь: `schema` → `datasource` → `filter` → `ram` → `maximum`
-
-|`kind`
-|Какой тип сети может использовать пользователь (только для `datasource.type` = `network`).
+Полный путь: `schema` → `datasource` → `filter` → `ram` → `maximum`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`kind`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Какой тип сети может использовать пользователь (только для `datasource.type` = `network`).
 
 Формат: `string`.
 
@@ -358,27 +405,30 @@ billing:
 - `internal` — только внутренние сети;
 - `all` — все сети.
 
-Полный путь: `schema` → `datasource` → `filter` → `kind`
-
-|`shared`
-|Включение или отключение совместного использования сети (только для `datasource.type` = `network`).
+Полный путь: `schema` → `datasource` → `filter` → `kind`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`shared`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Включение или отключение совместного использования сети (только для `datasource.type` = `network`).
 
 Формат: `boolean`.
 
 - `true` — сеть доступна для использования всеми проектами;
 - `false` — сеть доступна только в проекте пользователя.
 
-Полный путь: `schema` → `datasource` → `filter` → `shared`
-
-|`disk_class`
-|Какие типы дисков доступны пользователю (только для `datasource.type` = `volume_type`). Задается в виде списка в параметре `enum`.
+Полный путь: `schema` → `datasource` → `filter` → `shared`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`disk_class`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Какие типы дисков доступны пользователю (только для `datasource.type` = `volume_type`). Задается в виде списка в параметре `enum`.
 
 Формат: `object`.
 
-Полный путь: `schema` → `datasource` → `filter` → `disk_class`
-
-|`enum`
-|Список `string` значений типов дисков, доступных для выбора пользователю.
+Полный путь: `schema` → `datasource` → `filter` → `disk_class`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`enum`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Список `string` значений типов дисков, доступных для выбора пользователю.
 
 Формат: `list` / `array` / `sequence`.
 
@@ -388,32 +438,43 @@ billing:
 - `ceph-hdd` — диск типа HDD;
 - `high-iops` — диск типа High-IOPS SSD (SSD с повышенной производительностью).
 
-Полный путь: `schema` → `datasource` → `filter` → `disk_class` → `enum`
+Полный путь: `schema` → `datasource` → `filter` → `disk_class` → `enum`</p></td>
+</tr>
+</tbody>
+</table>
 
-|===
-
-## {heading(Параметры секции billing)[id=iboption_billing]}
+## Параметры секции billing {params[anchor=iboption_billing]}
 
 `billing` — секция, используемая для настройки тарификации в предоплатных и постоплатных тарифных опциях.
 
-{note:warn}
+<warn>
+
+
 
 Стоимость тарифных опций `datasource` определяется тарифами VK Cloud, их нельзя изменить.
 
-{/note}
+</warn>
 
 Платными могут быть тарифные опции следующего типа:
 
 * Числовой (`integer`, `number`). Поддерживается предоплатная и постоплатная [тарификация](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing).
 * Логический (`boolean`). Поддерживается предоплатная [тарификация](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing).
 
-[cols="2,5", options="header"]
-|===
-|Имя
-|Описание
-
-|`base`
-|Стандартное значение тарифной опции, включенное в стоимость тарифного плана.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`base`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Стандартное значение тарифной опции, включенное в стоимость тарифного плана.
 
 Формат: `integer`.
 
@@ -421,31 +482,41 @@ billing:
 
 Если параметр не задан, стандартное значение тарифной опции равно `0`
 
-Полный путь: `billing` → `base`
-
-|`cost`
-|- Для `schema.type` = `integer`: стоимость шага изменения тарифной опции.  Параметры шага определяются в секции `unit`.
+Полный путь: `billing` → `base`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">- Для `schema.type` = `integer`: стоимость шага изменения тарифной опции.  Параметры шага определяются в секции `unit`.
 - Для `schema.type` = `boolean`: стоимость включения опции.
 
 Формат: `float64`.
 
 Если параметр равен `0`, изменение опции бесплатно.
 
-Полный путь: `billing` → `cost`
+Полный путь: `billing` → `cost`</p></td>
+</tr>
+</tbody>
+</table>
 
-|===
-
-## {heading(Параметры секции unit)[id=iboption_datasource_unit]}
+## Параметры секции unit {params[anchor=iboption_datasource_unit]}
 
 `unit` — дополнительная секция внутри секции `billing`. Используется для настройки параметров шага изменения предоплатной и постоплатной тарифной опции типа `integer`.
 
-[cols="2,5", options="header"]
-|===
-|Имя
-|Описание
-
-|`size`
-|Размер шага, на который можно изменить значение тарифной опции типа `integer`.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Размер шага, на который можно изменить значение тарифной опции типа `integer`.
 
 Значение, указанное в этом параметре, тарифицируется в соответствии со стоимостью, заданной в параметре `billig.cost`.
 
@@ -453,13 +524,15 @@ billing:
 
 Формат: `integer`.
 
-Полный путь: `billig` → `unit` → `size`
-
-|`measurement`
-|Единицы измерения шага, заданного в параметре `size`
+Полный путь: `billig` → `unit` → `size`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`measurement`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Единицы измерения шага, заданного в параметре `size`
 
 Формат: `string` (до 255 символов).
 
-Полный путь: `billig` → `unit` → `measurement`
-
-|===
+Полный путь: `billig` → `unit` → `measurement`</p></td>
+</tr>
+</tbody>
+</table>

@@ -1,14 +1,8 @@
 {
-  "title": "Load Balancing",
-  "shortDescription": "Load distribution between servers",
-  "metaDescription": "",
-  "sectionTitle": "Load Balancing",
-  "icon": "",
-  "weight": 2,
-  "uuid": "b2c0678e-a608-423e-8839-b72109532a11",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Load Balancing",
+    "shortDescription": "Load distribution between servers",
+    "metaDescription": "",
+    "sectionTitle": "Load Balancing",
+    "icon": "",
+    "weight": 2
 }

@@ -1,16 +1,25 @@
-# {heading(Тарификация)[id=vnet-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=vnet-tariffication]}
 
-## {heading(О тарификации)[id=vnet-tariffication-about]}
+## О тарификации {params[number=1.1;position=prefix;anchor=vnet-tariffication-about]}
 
-{include(/ru/_includes/_tariffication.md)[tags=pay]}
 
-{include(/ru/_includes/_tariffication.md)[tags=prices]}
+Тарификация производится по принципу «pay as you go»: плата взимается только за потребляемые ресурсы с точностью до минуты.
 
-{include(/ru/_includes/_tariffication.md)[tags=calculator]}
 
-## {heading(Тарифицируется)[id=vnet-tariffication-charged]}
 
-Стоимость этих ресурсов отображается в личном кабинете {var(cloud)} в составе общей стоимости сервисов, которые используют их.
+
+
+Цены представлены в [настройках проекта](https://msk.cloud.vk.ru/app/project/prices) в соответствии с [прайс-листом](https://cloud.vk.ru/pricelist) или актуальными условиями договора. О том, как работают инструменты, связанные с оплатой сервисов VK Cloud, читайте в разделе [Биллинг](/ru/intro/billing#billing).
+
+
+
+
+
+Для расчета стоимости выбранной конфигурации сервисов воспользуйтесь [калькулятором](https://cloud.vk.ru/pricing/).
+
+## Тарифицируется {params[number=1.2;position=prefix;anchor=vnet-tariffication-charged]}
+
+Стоимость этих ресурсов отображается в личном кабинете VK Cloud в составе общей стоимости сервисов, которые используют их.
 
 Тарифицируются:
 
@@ -19,9 +28,9 @@
   - Назначенный порту публичный IP-адрес, если порт подключен к сети `ext-net` или `internet`.
   - Существующие публичные Floating IP-адреса (даже если они не назначены какому-либо порту).
 
-- {linkto(../../balancing/concepts/about#balancing-load-balancer-types)[text=Стандартные и сервисные]} балансировщики нагрузки.
+- [Стандартные и сервисные](../../balancing/concepts/about#balancing-load-balancer-types) балансировщики нагрузки.
 
-## {heading(Не тарифицируется)[id=vnet-tariffication-not-charged]}
+## Не тарифицируется {params[number=1.3;position=prefix;anchor=vnet-tariffication-not-charged]}
 
 - Публичный IP-адрес, назначенный маршрутизатору при выборе опции **Подключение к внешней сети**.
 

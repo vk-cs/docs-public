@@ -1,9 +1,19 @@
-# {heading(Тарификация)[id=tools-account-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=tools-account-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Жеке кабинетті пайдалану тарифталыспайды.
 
-Сервистерге баға [жобаның баптауларында](https://kz.cloud.vk.kz/app/project/prices) [бағалар тізіміне](https://cloud.vk.ru/pricelist) немесе шарттың өзекті шарттарына сәйкес ұсынылған. Сервистерді төлеумен байланысты құралдардың қалай жұмыс істейтіні туралы {linkto(/kz/intro/billing#billing)[text=Биллинг]} бөлімінен оқыңыз.
+Сервистерге баға [жобаның баптауларында](https://kz.cloud.vk.kz/app/project/prices) [бағалар тізіміне](https://cloud.vk.ru/pricelist) немесе шарттың өзекті шарттарына сәйкес ұсынылған. Сервистерді төлеумен байланысты құралдардың қалай жұмыс істейтіні туралы [Биллинг](/kz/intro/billing#billing) бөлімінен оқыңыз.
 
-{include(/kz/_includes/_tariffication.md)[tags=calculator]}
+
+
+
+Таңдалған сервистер конфигурациясының құнын есептеу үшін [калькуляторды](https://cloud.vk.ru/pricing/) пайдаланыңыз.

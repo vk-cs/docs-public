@@ -2,9 +2,10 @@ When [connecting using kubectl](/en/kubernetes/mk8s/connect/kubectl) to a Kubern
 
 This authentication process is inconvenient when working with automated tools that need access to the cluster. To work with them, it is more convenient to use the kubeconfig file for the service account. This kubeconfig allows you to authenticate with a token with an infinite lifetime, without entering a password.
 
-## {heading(Before you begin)[id=mk8s-sa-kubeconfig-prepare]}
+## Before you begin {params[anchor=mk8s-sa-kubeconfig-prepare]}
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
    When creating a cluster, select the **Assign external IP** option. Select other cluster parameters at your discretion.
 
@@ -19,33 +20,46 @@ This authentication process is inconvenient when working with automated tools th
 
    This will simplify further work with `kubectl`.
 
-   {note:info}
+   <info>
+
+   
 
    The path to your kubeconfig files may differ from the example below.
 
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export VKCLOUD_KUBECONFIG="/home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml"
    export SA_KUBECONFIG="/home/user/.kube/sa_kubeconfig.yaml"
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    $VKCLOUD_KUBECONFIG="C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml"
    $SA_KUBECONFIG="C:\Users\user\.kube\sa_kubeconfig.yaml"
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Make sure that after connecting to the cluster, you have the rights to create the necessary Kubernetes resources:
 
@@ -61,13 +75,18 @@ This authentication process is inconvenient when working with automated tools th
 
    For more information about the role model and available roles, see [Access management](/en/kubernetes/mk8s/concepts/access-management).
 
-## {heading({counter(sa)}. Create a service account and link it to the role)[id=mk8s-sa-kubeconfig-create-sa]}
+## 1. Create a service account and link it to the role {params[anchor=mk8s-sa-kubeconfig-create-sa]}
 
 1. Create an `example-sa` service account in the `kube-system` namespace:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -75,9 +94,12 @@ This authentication process is inconvenient when working with automated tools th
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -85,9 +107,10 @@ This authentication process is inconvenient when working with automated tools th
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Example of command output:
 
@@ -111,9 +134,14 @@ This authentication process is inconvenient when working with automated tools th
 
    The service account must be specified along with the namespace to which it belongs.
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -122,9 +150,12 @@ This authentication process is inconvenient when working with automated tools th
        --clusterrole=edit
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -134,9 +165,10 @@ This authentication process is inconvenient when working with automated tools th
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Example of command output:
 
@@ -144,13 +176,15 @@ This authentication process is inconvenient when working with automated tools th
    clusterrolebinding.rbac.authorization.k8s.io/example-binding created
    ```
 
-## {heading({counter(sa)}. Get a token for a service account)[id=mk8s-sa-kubeconfig-get-token]}
+## 2. Get a token for a service account {params[anchor=mk8s-sa-kubeconfig-get-token]}
 
 1. Create an 'example-token` secret containing a token for the service account:
 
    1. Create a manifest file:
 
-      {cut(example-token.yaml)}
+      <details>
+      <summary>example-token.yaml</summary>
+
 
       <!-- prettier-ignore -->
       ```yaml
@@ -164,7 +198,8 @@ This authentication process is inconvenient when working with automated tools th
           kubernetes.io/service-account.name: example-sa
       ```
 
-      {/cut}
+      
+      </details>
 
       Explanations of the manifest fields:
 
@@ -186,9 +221,14 @@ This authentication process is inconvenient when working with automated tools th
 
 1. Make sure that the service account has been assigned a token from the created secret:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -196,9 +236,12 @@ This authentication process is inconvenient when working with automated tools th
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -206,13 +249,16 @@ This authentication process is inconvenient when working with automated tools th
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The output should contain an indication of the secret in the `Tokens` field.
 
-   {cut(Example of command output)}
+   <details>
+   <summary>Example of command output</summary>
+
 
    ```text
    Name:                example-sa
@@ -225,15 +271,21 @@ This authentication process is inconvenient when working with automated tools th
    Events:              <none>
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Get the token value.
 
    The secret stores the token in encoded form (encoding scheme [Base64](https://developer.mozilla.org/en-US/docs/Glossary/Base64)). The token must be decoded so that it can be used in kubeconfig:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -242,9 +294,12 @@ This authentication process is inconvenient when working with automated tools th
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    [System.Text.Encoding]::UTF8.GetString( `
@@ -255,19 +310,24 @@ This authentication process is inconvenient when working with automated tools th
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The token value will be displayed. Save it.
 
-   {note:err}
+   <err>
+
+   
 
    The value of the token is confidential information. If it is compromised, [revoke the token](#mk8s-sa-kubeconfig-revoke-token).
 
-   {/note}
+   
 
-## {heading({counter(sa)}. Create a kubeconfig for a service account)[id=mk8s-sa-kubeconfig-create]}
+   </err>
+
+## 3. Create a kubeconfig for a service account {params[anchor=mk8s-sa-kubeconfig-create]}
 
 1. Create the basis for this kubeconfig by copying the kubeconfig downloaded from the VK Cloud management console.
 
@@ -283,7 +343,9 @@ This authentication process is inconvenient when working with automated tools th
 
    The contents of kubeconfig will be output in a compressed form: the values of some fields will be skipped.
 
-   {cut(Simplified kubeconfig example)}
+   <details>
+   <summary>Simplified kubeconfig example</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -305,7 +367,8 @@ This authentication process is inconvenient when working with automated tools th
          token: <authentication data>
    ```
 
-   {/cut}
+   
+   </details>
 
    Kubeconfig contains all the parameters necessary to work with the cluster:
 
@@ -331,9 +394,14 @@ This authentication process is inconvenient when working with automated tools th
 
       1. Get a list of users:
 
-         {tabs}
-
-         {tab(Linux (bash)/macOS (zsh))}
+         <tabs>
+         <tablist>
+         <tab>Linux (bash)/macOS (zsh)</tab>
+         <tab>Windows (PowerShell)</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG \
@@ -341,9 +409,12 @@ This authentication process is inconvenient when working with automated tools th
 
          ```
 
-         {/tab}
-
-         {tab(Windows (PowerShell))}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG `
@@ -351,15 +422,21 @@ This authentication process is inconvenient when working with automated tools th
 
          ```
 
-         {/tab}
-
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
       1. Delete the user using the required name from the list:
 
-         {tabs}
-
-         {tab(Linux (bash)/macOS (zsh))}
+         <tabs>
+         <tablist>
+         <tab>Linux (bash)/macOS (zsh)</tab>
+         <tab>Windows (PowerShell)</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG \
@@ -367,9 +444,12 @@ This authentication process is inconvenient when working with automated tools th
 
          ```
 
-         {/tab}
-
-         {tab(Windows (PowerShell))}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG `
@@ -377,9 +457,10 @@ This authentication process is inconvenient when working with automated tools th
 
          ```
 
-         {/tab}
-
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
          Example of partial command output:
 
@@ -391,9 +472,14 @@ This authentication process is inconvenient when working with automated tools th
 
       This user corresponds to a previously created service account. The previously received token will be used for authentication.
 
-      {tabs}
-
-      {tab(Linux (bash)/macOS (zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux (bash)/macOS (zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG \
@@ -401,9 +487,12 @@ This authentication process is inconvenient when working with automated tools th
 
       ```
 
-      {/tab}
-
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG `
@@ -411,9 +500,10 @@ This authentication process is inconvenient when working with automated tools th
 
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Example of command output:
 
@@ -423,9 +513,14 @@ This authentication process is inconvenient when working with automated tools th
 
    1. Configure the current context to use the added user:
 
-      {tabs}
-
-      {tab(Linux (bash)/macOS (zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux (bash)/macOS (zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG \
@@ -433,9 +528,12 @@ This authentication process is inconvenient when working with automated tools th
 
       ```
 
-      {/tab}
-
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG `
@@ -443,9 +541,10 @@ This authentication process is inconvenient when working with automated tools th
 
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Example output:
 
@@ -461,7 +560,9 @@ This authentication process is inconvenient when working with automated tools th
 
    This kubeconfig should not contain any other users except the previously added `example-sa`. The only context is to use this user.
 
-   {cut(Example of command output)}
+   <details>
+   <summary>Example of command output</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -485,9 +586,10 @@ This authentication process is inconvenient when working with automated tools th
        token: REDACTED
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading({counter(sa)}. Check the operation of the created kubeconfig)[id=mk8s-sa-kubeconfig-check]}
+## 4. Check the operation of the created kubeconfig {params[anchor=mk8s-sa-kubeconfig-check]}
 
 Use the `kubectl` commands and the previously created kubeconfig for the service account to get information about the cluster and its resources, for example:
 
@@ -497,14 +599,17 @@ Use the `kubectl` commands and the previously created kubeconfig for the service
    kubectl --kubeconfig $SA_KUBECONFIG cluster-info
    ```
 
-   {cut(Example of command output)}
+   <details>
+   <summary>Example of command output</summary>
+
 
    ```text
    Kubernetes control plane is running at https://203.0.113.123:6443
    CoreDNS is running at https://203.0.113.123:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Get a list of the main resources in the `default` namespace:
 
@@ -512,26 +617,31 @@ Use the `kubectl` commands and the previously created kubeconfig for the service
    kubectl --kubeconfig $SA_KUBECONFIG get all -n default
    ```
 
-   {cut(Example of command output)}
+   <details>
+   <summary>Example of command output</summary>
+
 
    ```text
    NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
    service/kubernetes   ClusterIP   10.254.0.1   <none>        443/TCP   3d1h
    ```
 
-   {/cut}
+   
+   </details>
 
 If the password was not requested when executing the commands, then the resulting kubeconfig can be used in combination with automated tools to access the Kubernetes cluster in Managed Containers.
 
-{note:err}
+<err>
+
+
 
 Provide the necessary measures to protect the kubeconfig file. It contains confidential information: the value of the token in plain text.
 
 If kubeconfig is compromised [revoke the token](#mk8s-sa-kubeconfig-revoke-token).
 
-{/note}
+</err>
 
-## {heading(Revoke the compromised token)[id=mk8s-sa-kubeconfig-revoke-token]}
+## Revoke the compromised token {params[anchor=mk8s-sa-kubeconfig-revoke-token]}
 
 If a previously created token or a kubeconfig containing it has been compromised, revoke the token to prevent unauthorized access to the cluster.
 
@@ -541,15 +651,21 @@ To do this, delete the secret that is used to store the token:
 kubectl --kubeconfig $VKCLOUD_KUBECONFIG delete secret example-token -n kube-system
 ```
 
-## {heading(Delete unused resources)[id=mk8s-sa-kubeconfig-revoke-delete]}
+## Delete unused resources {params[anchor=mk8s-sa-kubeconfig-revoke-delete]}
 
-{include(/en/_includes/_remove-k8s-resources.md)} kubeconfig, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test kubeconfig, delete them:
 
 1. Delete the `example-binding` resource, the `example-token` secret, and the `example-sa` service account:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -561,9 +677,12 @@ kubectl --kubeconfig $VKCLOUD_KUBECONFIG delete secret example-token -n kube-sys
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -575,8 +694,10 @@ kubectl --kubeconfig $VKCLOUD_KUBECONFIG delete secret example-token -n kube-sys
 
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

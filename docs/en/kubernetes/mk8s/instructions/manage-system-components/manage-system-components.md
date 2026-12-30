@@ -1,25 +1,44 @@
 You can view the status of Kubernetes cluster [system components](/en/kubernetes/mk8s/concepts/system-components) and change their settings in the management console.
 
-{note:warn}
+<warn>
+
+
 You can manage system components in clusters of [version 1.33](/en/kubernetes/mk8s/concepts/versions/version-support) and higher. For existing clusters, this functionality becomes available only after you [update](/en/kubernetes/mk8s/instructions/update) the cluster version.
-{/note}
 
-## {heading(View status of system components)[id=view]}
+</warn>
 
-{include(/en/_includes/_open-cluster.md)}
+## View status of system components {params[anchor=view]}
+
+
+
+1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
+1. Go to the **Kubernetes clusters → Kubernetes Clusters** section.
+1. Click the name of the required cluster.
 1. Go to the **System Components** tab.
 
 The tab displays the list of cluster system components with their current status:
 
-{include(/en/kubernetes/_includes/_system_comp_status.md)}
 
-## {heading(Configure parameters)[id=configure]}
+- `Pending` — the settings are accepted. After they apply successfully, the component switches to the `Running` status.
+- `Running` — the system component is configured correctly and runs in the cluster.
+- `Failed` — Managed Containers could not apply the settings, or the settings made the component inoperable. You receive an error message with the reason. Managed Containers automatically restores the last working configuration of the system component within a few minutes.
 
-{note:warn}
+## Configure parameters {params[anchor=configure]}
+
+<warn>
+
+
 Changing parameters might affect the stability of the cluster. If the cluster does not work correctly after the changes, adjust the values or [reset](#reset-one) the system component to the default settings.
-{/note}
 
-{include(/en/_includes/_open-cluster.md)}
+</warn>
+
+
+
+1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
+1. Go to the **Kubernetes clusters → Kubernetes Clusters** section.
+1. Click the name of the required cluster.
 1. Go to the **System Components** tab.
 1. Click **Configure** for the required system component.
 1. Change the values of the available parameters. Their detailed descriptions are available in [Cluster system components](/en/kubernetes/mk8s/concepts/system-components).
@@ -32,9 +51,14 @@ Before VK Cloud applies the changes, it validates the new values. Depending on t
 
 The **System Components** tab displays the current status.
 
-## {heading(Reset component to default settings)[id=reset-one]}
+## Reset component to default settings {params[anchor=reset-one]}
 
-{include(/en/_includes/_open-cluster.md)}
+
+
+1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
+1. Go to the **Kubernetes clusters → Kubernetes Clusters** section.
+1. Click the name of the required cluster.
 1. Go to the **System Components** tab.
 1. Click **Configure** for the required component.
 1. Click **Reset to default**.

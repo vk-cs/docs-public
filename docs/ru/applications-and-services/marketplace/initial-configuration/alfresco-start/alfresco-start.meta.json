@@ -1,14 +1,8 @@
 {
-  "title": "Развертывание Alfresco",
-  "shortDescription": "Развертывание Alfresco для управления корпоративным контентом и автоматизации бизнес-процессов",
-  "metaDescription": "Marketplace VK Cloud: шаги по развертыванию системы Alfresco для управления корпоративным контентом и автоматизации бизнес-процессов",
-  "sectionTitle": "Развертывание Alfresco",
-  "icon": "",
-  "weight": 1,
-  "uuid": "7575bb07-b3e5-44bd-a883-0af28fa80e9d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Развертывание Alfresco",
+    "shortDescription": "Развертывание Alfresco для управления корпоративным контентом и автоматизации бизнес-процессов",
+    "metaDescription": "Marketplace VK Cloud: шаги по развертыванию системы Alfresco для управления корпоративным контентом и автоматизации бизнес-процессов",
+    "sectionTitle": "Развертывание Alfresco",
+    "icon": "",
+    "weight": 1
 }

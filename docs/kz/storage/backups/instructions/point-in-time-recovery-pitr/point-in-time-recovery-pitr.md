@@ -1,20 +1,34 @@
-# {heading(Point-in-time recovery (PITR))[id=backup-pitr]}
+# Point-in-time recovery (PITR) {params[number=1;position=prefix;anchor=backup-pitr]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:warn}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
 Функционал тек СУБД PostgreSQL үшін ғана қолжетімді.
-{/note}
 
-## {heading(Кесте жасау)[id=backup-pitr-create]}
+</warn>
+
+## Кесте жасау {params[number=1.1;position=prefix;anchor=backup-pitr-create]}
 
 PITR кестесін жасағанда СУБД журналдары көшіріледі.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Cloud Backup → Резервное копирование** бөліміне өтіңіз.
 1. **Point-in-time recovery** қойындысына өтіңіз.
 1. **Добавить** түймесін басыңыз.
@@ -28,65 +42,77 @@ PITR кестесін жасағанда СУБД журналдары көші�
 
 1. **Кестені сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Бар кестені өңдеу {params[number=1.2;position=prefix;anchor=backup-pitr-edit]}
 
-## {heading(Бар кестені өңдеу)[id=backup-pitr-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Cloud Backup → Резервное копирование** бөліміне өтіңіз.
 1. **Point-in-time recovery** қойындысына өтіңіз.
 1. Қажетті кесте үшін ![ ](../../../../assets/more-icon.svg "inline") түймесін басып, **Кестені өңдеу** тармағын таңдаңыз.
 1. Қажетті өзгерістер енгізіп, **Кестені сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Кестенің резервтік көшірмелерін көру {params[number=1.3;position=prefix;anchor=backup-pitr-view]}
 
-## {heading(Кестенің резервтік көшірмелерін көру)[id=backup-pitr-view]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Cloud Backup → Резервное копирование** бөліміне өтіңіз.
 1. **Point-in-time recovery** қойындысына өтіңіз.
 1. Қажетті кестенің атауын басыңыз.
 
 Таңдалған кесте үшін резервтік көшірмелердің тізімі көрсетіледі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Резервтік көшірмеден деректер қоры инстансын жасау {params[number=1.4;position=prefix;anchor=backup-pitr-restore]}
 
-## {heading(Резервтік көшірмеден деректер қоры инстансын жасау)[id=backup-pitr-restore]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Cloud Backup → Резервное копирование** бөліміне өтіңіз.
 1. **Point-in-time recovery** қойындысына өтіңіз.
 1. Қажетті кестенің атауын басыңыз.
 1. Қажетті резервтік көшірме үшін ![ ](../../../../assets/more-icon.svg "inline") түймесін басып, **Бэкаптан қалпына келтіру** тармағын таңдаңыз.
-1. **Инстанс жасау** қадамында {ifdef(private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../dbs/dbaas/instructions/create#dbaas-create)[text=жасалатын ДҚ]}{/ifdef}{ifndef(private-pdf,private-pg-pdf)}[жасалатын ДҚ](../../../../dbs/dbaas/instructions/create){/ifndef} қажетті параметрлерін көрсетіп, **Келесі қадам** түймесін басыңыз.
+1. **Инстанс жасау** қадамында [жасалатын ДҚ](../../../../dbs/dbaas/instructions/create) қажетті параметрлерін көрсетіп, **Келесі қадам** түймесін басыңыз.
 
-   {note:warn}
+   <warn>
+
+   
    Жасалатын инстанс резервтік көшірме көлемінен көбірек диск орнын қажет етуі мүмкін, себебі Cloud Backup сервисі деректерді сығуды қолданады.
 
    Диск өлшемін резервтік көшірме жасалған бастапқы инстанс көлеміне тең етіп көрсетіңіз. Ол белгісіз болса, диск өлшемін резервтік көшірме көлемінен 2–3 есе үлкен етіп көрсетіңіз.
-   {/note}
+   
+
+   </warn>
 
 1. (Қалауыңыз бойынша) Қажетті резервтік көшірменің күні мен уақытын аттас өрісте көрсетіңіз. Өрісті бос қалдырсаңыз, соңғы жасалған резервтік көшірме автоматты түрде таңдалады.
 1. **Деректер қорын жасау** түймесін басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

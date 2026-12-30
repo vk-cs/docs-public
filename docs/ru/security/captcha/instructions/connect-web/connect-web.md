@@ -1,2 +1,2 @@
-# {heading(Подключение к веб-приложению)[id=captcha-connect-web]}
+# Подключение к веб-приложению {params[number=1;position=prefix;anchor=captcha-connect-web]}
 

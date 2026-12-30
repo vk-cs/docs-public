@@ -1,12 +1,19 @@
-# {heading(Helm орнату)[id=k8s-helm]}
+# Helm орнату {params[number=1;position=prefix;anchor=k8s-helm]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Helm](https://helm.sh/docs/) — Kubernetes үшін танымал пакет менеджері, оны қолданбаларды жылдам орнату және жаңарту үшін `kubectl` үстіндегі қондырма ретінде пайдалануға болады.
 
-## {heading(Орнату)[id=k8s-helm-install]}
+## Орнату {params[number=1.1;position=prefix;anchor=k8s-helm-install]}
 
-1. {linkto(../../connect/kubectl#k8s-kubectl-check-connection)[text=Көз жеткізіңіз]}, Helm клиенті орнатылатын хосттан кластерге `kubectl` көмегімен қосыла алатыныңызға.
+1. [Көз жеткізіңіз](../../connect/kubectl#k8s-kubectl-check-connection), Helm клиенті орнатылатын хосттан кластерге `kubectl` көмегімен қосыла алатыныңызға.
 1. [Helm ресми құжаттамасында](https://helm.sh/docs/intro/install/) сипатталған тәсілдердің кез келгенімен хостқа Helm клиентін орнатыңыз.
 
    Пайдалануды жоспарлап отырған кластермен үйлесімді Helm-нің ең өзекті нұсқасын таңдаңыз. Helm және Kubernetes нұсқаларының үйлесімділік кестесі [Helm ресми құжаттамасында](https://helm.sh/docs/topics/version_skew/#supported-version-skew) берілген.
@@ -19,13 +26,18 @@
    helm version
    ```
 
-## {heading(Жұмысқа қабілеттілігін тексеру)[id=k8s-helm-check]}
+## Жұмысқа қабілеттілігін тексеру {params[number=1.2;position=prefix;anchor=k8s-helm-check]}
 
 1. Bitnami репозиторийінен NGINX орнатыңыз:
 
-   {tabs}
-
-   {tab(Windows (PowerShell))}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add bitnami https://charts.bitnami.com/bitnami; `
@@ -33,9 +45,12 @@
    helm install demo-helm-nginx bitnami/nginx
    ```
 
-   {/tab}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add bitnami https://charts.bitnami.com/bitnami
@@ -44,9 +59,10 @@
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Келесі команданы орындап, NGINX подының жұмысқа қабілеттілігін тексеріңіз:
 
@@ -65,18 +81,26 @@
 
 1. Helm көмегімен орнатылған NGINX-ті жойып, Bitnami репозиторийін өшіріңіз:
 
-   {tabs}
-
-   {tab(Windows (PowerShell))}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm uninstall demo-helm-nginx; `
    helm repo remove bitnami
    ```
 
-   {/tab}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm uninstall demo-helm-nginx
@@ -84,11 +108,12 @@
 
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Жою)[id=k8s-helm-delete]}
+## Жою {params[number=1.3;position=prefix;anchor=k8s-helm-delete]}
 
 1. Helm клиентінің орындалатын файлын жойыңыз.
 

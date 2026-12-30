@@ -1,14 +1,8 @@
 {
-  "title": "Docker Registry",
-  "shortDescription": "",
-  "metaDescription": "Docker тізілімі аддонын баптау және орнату.",
-  "sectionTitle": "Docker Registry",
-  "icon": "",
-  "weight": 50,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "0006dcae-599e-4412-8f67-394a7e5d303d"
+    "title": "Docker Registry",
+    "shortDescription": "",
+    "metaDescription": "Docker тізілімі аддонын баптау және орнату.",
+    "sectionTitle": "Docker Registry",
+    "icon": "",
+    "weight": 50
 }

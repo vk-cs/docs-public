@@ -1,23 +1,32 @@
-# {heading(Тарификация)[id=dbaas-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=dbaas-tariffication]}
 
-{include(/ru/_includes/_tariffication.md)[tags=pay]}
 
-{include(/ru/_includes/_tariffication.md)[tags=prices]}
+Тарификация производится по принципу «pay as you go»: плата взимается только за потребляемые ресурсы с точностью до минуты.
 
-{include(/ru/_includes/_tariffication.md)[tags=calculator]}
 
-## {heading(Тарифицируется)[id=dbaas-tariffication-yes]}
+
+
+
+Цены представлены в [настройках проекта](https://msk.cloud.vk.ru/app/project/prices) в соответствии с [прайс-листом](https://cloud.vk.ru/pricelist) или актуальными условиями договора. О том, как работают инструменты, связанные с оплатой сервисов VK Cloud, читайте в разделе [Биллинг](/ru/intro/billing#billing).
+
+
+
+
+
+Для расчета стоимости выбранной конфигурации сервисов воспользуйтесь [калькулятором](https://cloud.vk.ru/pricing/).
+
+## Тарифицируется {params[number=1.1;position=prefix;anchor=dbaas-tariffication-yes]}
 
 - CPU (vCPU) — за каждое ядро. 1 vCPU соответствует 1 физическому ядру сервера виртуализации.
 - Оперативная память (RAM) — за каждый 1 ГБ оперативной памяти.
 - Лицензии — за каждый день использования лицензии.
-- Диски — за каждый 1 ГБ дискового пространства, цена зависит от {linkto(../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=типа диска]}.
+- Диски — за каждый 1 ГБ дискового пространства, цена зависит от [типа диска](../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types).
 - Снимок диска (резервная копия) — за каждый 1 ГБ размера снимка.
-- IP-адреса и балансировщики нагрузки, подробнее в разделе {linkto(../../../networks/vnet/tariffication#vnet-tariffication)[text=Виртуальные сети]}.
+- IP-адреса и балансировщики нагрузки, подробнее в разделе [Виртуальные сети](../../../networks/vnet/tariffication#vnet-tariffication).
 - Системные диски.
 - В зависимости от типа СУБД: диск для журнала транзакций.
 
-## {heading(Не тарифицируется)[id=dbaas-tariffication-no]}
+## Не тарифицируется {params[number=1.2;position=prefix;anchor=dbaas-tariffication-no]}
 
 - Автоматическое создание резервных копий.
 - Входящий и исходящий трафик.

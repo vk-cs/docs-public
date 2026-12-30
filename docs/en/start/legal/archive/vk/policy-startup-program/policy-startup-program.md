@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The Startup Support Program from VK Cloud (hereinafter referred to as the “**Program**”) has been developed by LLC “VK” (PSRN: 1027739850962) (hereinafter referred to as the “**Organizer**”) and is intended to attract and retain on the “VK Cloud” Platform companies (legal entities or individual entrepreneurs) developing digital products and services.
 

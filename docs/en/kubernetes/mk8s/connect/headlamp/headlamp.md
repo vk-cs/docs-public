@@ -1,6 +1,13 @@
-# {heading(Connecting to a cluster using Headlamp)[id=mk8s-headlamp]}
+# Connecting to a cluster using Headlamp {params[number=1;position=prefix;anchor=mk8s-headlamp]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 [Headlamp](https://headlamp.dev/) is a graphical interface (GUI) for managing Kubernetes clusters in the Managed Containers service. Headlamp is a more modern and flexible alternative to Lens that allows you to view and edit cluster resources in a browser or a local application without manual `kubectl` commands.
 
@@ -12,13 +19,19 @@ You can install Headlamp in two ways:
 
 For more information, see the [official Headlamp documentation](https://headlamp.dev/docs/latest/).
 
-## {heading(Preparatory steps)[id=mk8s-headlamp-in-cluster-prep]}
+## Preparatory steps {params[number=1.1;position=prefix;anchor=mk8s-headlamp-in-cluster-prep]}
 
-{tabs}
-{tab(In-cluster installation)}
+<tabs>
+<tablist>
+<tab>In-cluster installation</tab>
+<tab>Local installation</tab>
+</tablist>
+<tabpanel>
 
-1. {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=Create]} a cluster if you have not done so already.
-1. {linkto(../kubectl#mk8s-kubectl-check-connection)[text=Make sure]} that you can connect to the cluster using `kubectl`.
+
+
+1. [Create](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) a cluster if you have not done so already.
+1. [Make sure](../kubectl#mk8s-kubectl-check-connection) that you can connect to the cluster using `kubectl`.
 1. On the host from which you plan to connect to the cluster, install `kauthproxy` if the utility is not installed yet:
 
     1. Download the archive of the required version from the [releases page](https://github.com/int128/kauthproxy/releases):
@@ -34,25 +47,115 @@ For more information, see the [official Headlamp documentation](https://headlamp
         * for Linux and macOS: in `/usr/local/bin`;
         * for Windows: in `C:\`.
 
-1. On the host from which you plan to connect to the cluster, {linkto(../../install-tools/helm#mk8s-helm)[text=install the Helm client]} if you have not done so already.
+1. On the host from which you plan to connect to the cluster, [install the Helm client](../../install-tools/helm#mk8s-helm) if you have not done so already.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Local installation)}
 
-1. {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=Create]} a cluster if you have not done so already.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=Make sure]} that API access is enabled.
-1. Install the `client-keystone-auth` plugin to connect to the cluster using {linkto(../../concepts/access-management#mk8s-access-management)[text=Single Sign-On (SSO)]}:
 
-   {include(/en/_includes/_client-keystone-auth.md)}
+1. [Create](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) a cluster if you have not done so already.
+1. [Make sure](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate) that API access is enabled.
+1. Install the `client-keystone-auth` plugin to connect to the cluster using [Single Sign-On (SSO)](../../concepts/access-management#mk8s-access-management):
 
-{/tab}
-{/tabs}
+   
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)</tab>
+   <tab>macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. Install the `zip` and `unzip` packages if they are not already installed:
+   
+      ```console
+      sudo apt install zip unzip
+      ```
+   
+   1. Run the command in the terminal:
+   
+      ```console
+      curl -sSL \
+        https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+      | bash
+      ```
+   
+      Installation of the `keystone-auth` utility will begin.
+   
+   1. If you use a shell other than `bash`, add the path to the utility to the `PATH` environment variable.
+   
+   1. Restart the shell or run the `source` command.
+   
+      A hint with the required commands will be displayed once the installation is complete.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Run the command in the terminal:
+   
+      ```console
+      curl -sSL \
+        https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+      | bash
+      ```
+   
+      Installation of the `keystone-auth` utility will begin.
+   
+   1. If you use a shell other than `zsh`, add the path to the utility to the `PATH` environment variable.
+   
+   1. Restart the shell or run the `source` command.
+   
+      A hint with the required commands will be displayed once the installation is complete.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Run the command in PowerShell:
+   
+      ```console
+      iex (New-Object System.Net.WebClient).DownloadString( `
+      'https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/windows/client-install.ps1' `
+      )
+   
+      ```
+   
+      Installation of the `keystone-auth` utility will begin.
+   
+   1. Confirm adding the utility's directory to the `PATH` environment variable by entering `Y` in response to the prompt:
+   
+      ```text
+      Add client-keystone-auth installation dir to your PATH? [Y/n]
+      ```
+   
+   
+   
+   </tabpanel>
+   </tabs>
 
-## {heading(Installing Headlamp)[id=mk8s-headlamp-install]}
+</tabpanel>
+</tabs>
 
-{tabs}
-{tab(In-cluster installation)}
+## Installing Headlamp {params[number=1.2;position=prefix;anchor=mk8s-headlamp-install]}
+
+<tabs>
+<tablist>
+<tab>In-cluster installation</tab>
+<tab>Local installation</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Add the Headlamp repository:
 
@@ -77,19 +180,26 @@ For more information, see the [official Headlamp documentation](https://headlamp
 
 Other ways to install Headlamp in a cluster are described in the [official documentation](https://headlamp.dev/docs/latest/installation/in-cluster/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Local installation)}
+
 
 Install Headlamp on your device using one of the methods described in the [official documentation](https://headlamp.dev/docs/latest/installation/desktop/).
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Connecting to the cluster)[id=mk8s-headlamp-in-cluster-connect]}
+## Connecting to the cluster {params[number=1.3;position=prefix;anchor=mk8s-headlamp-in-cluster-connect]}
 
-{tabs}
-{tab(In-cluster installation)}
+<tabs>
+<tablist>
+<tab>In-cluster installation</tab>
+<tab>Local installation</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. On the host, run the command in a separate terminal session:
 
@@ -99,21 +209,28 @@ Install Headlamp on your device using one of the methods described in the [offic
 
    Do not close this terminal session, otherwise access to the Headlamp web interface will be lost.
 
-1. Enter the password for your {var(cloud)} management console if it is not specified in the `kubeconfig` configuration file. `kauthproxy` will periodically request this password again.
+1. Enter the password for your VK Cloud management console if it is not specified in the `kubeconfig` configuration file. `kauthproxy` will periodically request this password again.
 
 After connecting, the Headlamp web interface will open.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Local installation)}
 
-{include(/en/_includes/_kubeconfig.md)[tags=headlamp]}
+
+   
 
 1. Specify the password for accessing the cluster in one of the following ways:
 
-   {tabs}
-
-   {tab(kubeconfig)}
+   <tabs>
+   <tablist>
+   <tab>kubeconfig</tab>
+   <tab>Temporary environment variable</tab>
+   <tab>Permanent environment variable</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    This method allows you to specify the password for connecting to a specific cluster.
 
@@ -128,60 +245,84 @@ After connecting, the Headlamp web interface will open.
 
 #  value: "put your password here"
        ```
-    1. Specify the password that you use to log in to your {var(cloud)} management console.
+    1. Specify the password that you use to log in to your VK Cloud management console.
 
-   {/tab}
-
-   {tab(Temporary environment variable)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    This method allows you to specify the password in a terminal session. The password can be used to connect to multiple clusters, but only for the duration of the session.
 
    Open a terminal session and specify the password in the console:
 
-   {tabs}
-
-   {tab(Windows)}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
       ```console
       $env:OS_PASSWORD = "<PASSWORD>"
       ```
 
-   Here `<PASSWORD>` is your password for logging in to your {var(cloud)} management console.
+   Here `<PASSWORD>` is your password for logging in to your VK Cloud management console.
 
-   {/tab}
-
-   {tab(Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
       ```console
       export OS_PASSWORD=<PASSWORD>
       ```
 
-   Here `<PASSWORD>` is your password for logging in to your {var(cloud)} management console.
+   Here `<PASSWORD>` is your password for logging in to your VK Cloud management console.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-   {/tab}
-
-   {tab(Permanent environment variable)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    This method allows you to specify the password in the user's permanent environment variables. The password can be used to connect to multiple clusters, regardless of the terminal session.
 
-   {tabs}
-
-   {tab(Windows)}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   <tab>macOS</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. On the host from which you plan to connect to the cluster, open **Start** → **Settings**.
     1. Select **Edit environment variables for your account** in the search bar.
     1. In the **Environment Variables** window, add a new variable:
 
         * **Name**: `OS_PASSWORD`;
-        * **Value**: your password for logging in to your {var(cloud)} management console.
+        * **Value**: your password for logging in to your VK Cloud management console.
 
-   {/tab}
-
-   {tab(Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Open the `~/.bashrc` file.
     1. Add the following line to the file:
@@ -190,13 +331,16 @@ After connecting, the Headlamp web interface will open.
        export OS_PASSWORD=<PASSWORD> 
        ```
 
-       Here `<PASSWORD>` is your password for logging in to your {var(cloud)} management console.
+       Here `<PASSWORD>` is your password for logging in to your VK Cloud management console.
 
     1. Save the changes.
 
-   {/tab}
-
-   {tab(macOS)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Open the `.bashrc` or `.zshrc` file.
     1. Add the following line to the file:
@@ -205,19 +349,21 @@ After connecting, the Headlamp web interface will open.
        export OS_PASSWORD=<PASSWORD> 
        ```
 
-       Here `<PASSWORD>` is your password for logging in to your {var(cloud)} management console.
+       Here `<PASSWORD>` is your password for logging in to your VK Cloud management console.
    
     1. Save the changes.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Launch the Headlamp application. The page of the cluster whose configuration file you downloaded earlier will open automatically. If you specified more than one cluster, select the desired one manually.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

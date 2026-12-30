@@ -1,18 +1,24 @@
-# {heading(Создание ключевых пар)[id=terraform-keypair]}
+# Создание ключевых пар {params[number=1;position=prefix;anchor=terraform-keypair]}
 
-{note:warn}
-Убедитесь, что вы {linkto(../../../quick-start#terraform-quick-start)[text=установили и сконфигурировали Terraform]}.
-{/note}
+<warn>
+
+
+Убедитесь, что вы [установили и сконфигурировали Terraform](../../../quick-start#terraform-quick-start).
+
+</warn>
 
 Чтобы создать ключевую пару, создайте файл `keypair.tf`, где будет описана ее конфигурация. Добавьте текст из примера ниже и исправьте значения настроек для вашей инфраструктуры. В данном примере описывается создание ключевой пары с названием `test-keypair` и вывод на экран публичного и приватного ключа оператором `output`.
 
 Полное описание параметров — в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Создание ключевой пары)[id=terraform-keypair-create]}
+## Создание ключевой пары {params[number=1.1;position=prefix;anchor=terraform-keypair-create]}
 
-{note:warn}
+<warn>
+
+
 Приватный ключ, сгенерированный этим ресурсом, будет храниться в незашифрованном виде в вашем файле состояния Terraform. Использование этого ресурса для производственных развертываний не рекомендуется. Вместо этого создайте файл приватного ключа вне Terraform и безопасно распространите его в системе, где будет работать Terraform.
-{/note}
+
+</warn>
 
 Для создания ключевой пары вам потребуется ресурс (resource) `vkcs_compute_keypair`.
 
@@ -33,7 +39,7 @@ output "private_key" {
 
 Здесь `name` — уникальное имя ключевой пары (обязательный аргумент). Изменение этого аргумента приведет к созданию новой ключевой пары.
 
-## {heading(Применение изменений)[id=terraform-keypair-apply]}
+## Применение изменений {params[number=1.2;position=prefix;anchor=terraform-keypair-apply]}
 
 Добавьте пример в файл `keypair.tf` и выполните следующие команды:
 

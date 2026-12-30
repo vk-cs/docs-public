@@ -1,4 +1,4 @@
-# {heading(Использование TLS-протокола для подключения к PostgreSQL)[id=dbaas-tls-connect]}
+# Использование TLS-протокола для подключения к PostgreSQL {params[number=1;position=prefix;anchor=dbaas-tls-connect]}
 
 Для защиты соединений между клиентом и сервером PostgreSQL применяется протокол TLS (Transport Layer Security), который шифрует передаваемые данные, предотвращая перехват и несанкционированный доступ.
 
@@ -11,14 +11,14 @@
 - скорректировать запрос к БД PostgreSQL на клиенте;
 - подключить расширение балансировщика PgBouncer.
 
-## {heading(Подготовительные шаги)[id=dbaas-tls-connect-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=dbaas-tls-connect-prepare]}
 
-1. {linkto(../../instructions/create#dbaas-create)[text=Создайте]} инстанс БД Postgresql, если это не было сделано ранее.
+1. [Создайте](../../instructions/create#dbaas-create) инстанс БД Postgresql, если это не было сделано ранее.
 1. Убедитесь, что инстанс баз данных запущен.
 
-## {heading(1. Настройте защищенное соединение на сервере PostgreSQL)[id=dbaas-tls-connect-connection-set]}
+## 1. Настройте защищенное соединение на сервере PostgreSQL {params[number=1.2;position=prefix;anchor=dbaas-tls-connect-connection-set]}
 
-1. В [личном кабинете {var(cloud)}](https://msk.cloud.vk.ru/app) перейдите в раздел **Базы данных → Инстансы баз данных**.
+1. В [личном кабинете VK Cloud](https://msk.cloud.vk.ru/app) перейдите в раздел **Базы данных → Инстансы баз данных**.
 1. Нажмите на имя инстанса. 
 1. Перейдите на вкладку **Параметры баз данных → Добавить параметр**
 1. В списке выберите параметр `ssl`, задайте значение для параметра `on`.
@@ -26,11 +26,11 @@
 
    После этого инстанс базы данных перезагрузится.
 
-## {heading(2. (Опционально) Подключите расширение балансировщика PgBouncer)[id=dbaas-tls-connect-connect-pgbouncer]}
+## 2. (Опционально) Подключите расширение балансировщика PgBouncer {params[number=1.3;position=prefix;anchor=dbaas-tls-connect-connect-pgbouncer]}
 
 1. Перейдите на вкладку **Расширения → Добавить**.
 1. В выпадающем списке расширений выберите **pooler**.
-1. Задайте основные {linkto(../../extensions/postgresql#dbaas-extensions-postgresql-pgbouncer)[text=параметры]} расширения.
+1. Задайте основные [параметры](../../extensions/postgresql#dbaas-extensions-postgresql-pgbouncer) расширения.
 
     * **pool_mode**: выберите режим управления соединениями или оставьте значение по умолчанию.
     * **max_client_conn**: задайте ограничение числа клиентских подключений для предотвращения перегрузки балансировщика или оставьте значение по умолчанию.
@@ -40,10 +40,10 @@
 
     Дождитесь процесса обновления параметра расширения.
 
-## {heading(3. Проверьте возможность подключения к инстансу Postgresql по защищенному соединению)[id=dbaas-tls-connect-check-connect]}
+## 3. Проверьте возможность подключения к инстансу Postgresql по защищенному соединению {params[number=1.4;position=prefix;anchor=dbaas-tls-connect-check-connect]}
 
-{linkto(../../connect#dbaas-connect-postgresql)[text=Подключитесь]} к БД Postgresql, указав в запросе для параметра `sslmode` значение `require`.
+[Подключитесь](../../connect#dbaas-connect-postgresql) к БД Postgresql, указав в запросе для параметра `sslmode` значение `require`.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=dbaas-tls-connect-delete-resources]}
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=dbaas-tls-connect-delete-resources]}
 
-Если инстанс базы данных вам больше не нужен, {linkto(../../instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete)[text=удалите]} его.
+Если инстанс базы данных вам больше не нужен, [удалите](../../instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete) его.

@@ -8,11 +8,13 @@ The audit policy helps to:
 
 The audit policy defines the rules that all events in the cluster go through one by one. If an event fits a rule, it is applied. Whether the event gets logged depends on the configured audit level and additional settings.
 
-## {heading(Audit policy structure)[id=policy-structure]}
+## Audit policy structure {params[anchor=policy-structure]}
 
 Following is the full file with audit policy settings for Kubernetes clusters.
 
-{cut(Audit policy file)}
+<details>
+<summary>Audit policy file</summary>
+
 ```yaml
 apiVersion: audit.k8s.io/v1
 kind: Policy
@@ -109,7 +111,7 @@ rules:
   - level: Metadata
     verbs: ["get", "list", "watch"]
 ```
-{/cut}
+</details>
 
 Here:
 
@@ -132,7 +134,7 @@ Here:
    - `verbs` — Operations (`watch`, `create`, `update`, `patch`, `delete`) on a user or group of users that, depending on the level, need or do not need to be logged. For more details on these operations, refer to the [official Kubernetes documentation](https://kubernetes.io/docs/reference/using-api/api-concepts/#api-verbs).
    - `resources` — Cluster resources the rule is applied to.
 
-## {heading(Which events get logged into the audit log)[id=included-in-audit]}
+## Which events get logged into the audit log {params[anchor=included-in-audit]}
 
 - All change requests (`create`, `update`, `patch`, `delete`) at the `RequestResponse` level:
 
@@ -143,7 +145,7 @@ Here:
 - Read requests (`get`, `list`, `watch`) at the `Metadata` level for most of the resources that are not covered by other rules.
 - All other change requests (`create`, `update`, `patch`, `delete`) at the `Request` level for the resources that are not covered by other rules.
 
-## {heading(Which events are excluded from the audit log)[id=excluded-from-audit]}
+## Which events are excluded from the audit log {params[anchor=excluded-from-audit]}
 
 - `watch` requests for the `endpoints`, `services`, and `services/status` resources from the `kube-proxy` system user.   
 - `get` requests for the `nodes`, `nodes/status` resources from the kubelet services.

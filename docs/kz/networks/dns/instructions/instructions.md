@@ -1,5 +1,12 @@
-# {heading(Сервисті басқару)[id=dns-instructions]}
+# Сервисті басқару {params[number=1;position=prefix;anchor=dns-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервистегі базалық операцияларды орындауға арналған қысқаша қадамдық нұсқаулықтар.

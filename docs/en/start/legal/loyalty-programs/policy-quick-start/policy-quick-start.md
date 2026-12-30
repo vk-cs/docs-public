@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 These Rules of the "Quick Start" Promotion (hereinafter — the **"Promotion Rules"**) constitute an agreement between You (hereinafter — the **"Participant"**) and the Promotion Organizer, the subject of which is participation in the Promotion, establishing the rights and obligations of the Promotion Participants, as well as the procedure for organizing and conducting the Promotion. By participating in the Promotion, You unconditionally and fully accept the Promotion Rules.
 
@@ -95,14 +102,24 @@ Special price terms in the form of a discount **do not apply** to Services and p
 
 6.2. The Promotion Organizer processes information about Participants in accordance with the terms provided below:
 
-[cols="1,1", options="header"]
-|===
-| Information collected
-| Purpose of processing
-
-| a) company name; b) full name of the Participant's representative; c) phone number (if available); d) email address
-| Conclusion, execution, modification, maintenance, and termination of the Promotion Rules with Participants in accordance with the requirements of the current legislation
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Information collected</th>
+<th class="tableblock halign-left valign-top"> Purpose of processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> a) company name; b) full name of the Participant's representative; c) phone number (if available); d) email address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Conclusion, execution, modification, maintenance, and termination of the Promotion Rules with Participants in accordance with the requirements of the current legislation</p></td>
+</tr>
+</tbody>
+</table>
 
 6.3. The Organizer processes the Participants' data by collecting, obtaining, recording, systematizing, accumulating, storing, clarifying (updating, changing), matching, using, blocking, deleting, and destroying the Participant's data.
 

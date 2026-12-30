@@ -1,4 +1,11 @@
-# {heading(Пошаговые нұсқаулар)[id=vk-cloud-account-instructions]}
+# Пошаговые нұсқаулар {params[number=1;position=prefix;anchor=vk-cloud-account-instructions]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

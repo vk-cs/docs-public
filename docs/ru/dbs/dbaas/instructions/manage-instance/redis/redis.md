@@ -1,73 +1,88 @@
-# {heading(Redis)[id=dbaas-redis]}
+# Redis {params[number=1;position=prefix;anchor=dbaas-redis]}
 
-## {heading(Запуск, перезапуск и остановка инстанса БД)[id=dbaas-redis-start-restart]}
+## Запуск, перезапуск и остановка инстанса БД {params[number=1.1;position=prefix;anchor=dbaas-redis-start-restart]}
 
-{ifdef(public)}
-{note:info}
+<info>
+
+
 Инстанс БД в конфигурации **Cluster** нельзя запустить, перезапустить или остановить.
-{/note}
-{/ifdef}
 
-{ifdef(public)}
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Выполните нужную операцию:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Запустить инстанс</tab>
+   <tab>Перезапустить инстанс</tab>
+   <tab>Остановить инстанс</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Запустить инстанс)}
+   
       
    Выполните одно из действий:
 
    - Выберите с помощью флажков один или несколько инстансов БД, затем нажмите кнопку **Запустить**.
    - Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД и выберите пункт **Запустить**.
 
-   {/tab}
    
-   {tab(Перезапустить инстанс)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Выполните одно из действий:
 
    - Выберите с помощью флажков один или несколько инстансов БД, затем нажмите кнопку **Перезапустить**.
    - Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД и выберите пункт **Перезапустить**.
 
-   {/tab}
    
-   {tab(Остановить инстанс)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Выполните одно из действий:
 
    - Выберите с помощью флажков один или несколько инстансов БД, затем нажмите кнопку **Остановить**.
    - Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД и выберите пункт **Остановить**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Получение информации об инстансе БД и его хостах)[id=dbaas-redis-get-info]}
+## Получение информации об инстансе БД и его хостах {params[number=1.2;position=prefix;anchor=dbaas-redis-get-info]}
 
 Для активного и остановленного инстансов БД доступна разная информация.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Выполните нужную операцию:
 
@@ -77,61 +92,66 @@
 
    Откроется страница с информацией.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Создание резервной копии {params[number=1.3;position=prefix;anchor=dbaas-redis-create-backup]}
 
-## {heading(Создание резервной копии)[id=dbaas-redis-create-backup]}
+Операция подробно описана в разделе [Создание резервной копии вручную](../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create).
 
-Операция подробно описана в разделе {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Создание резервной копии вручную]}.
-
-## {heading(Вертикальное масштабирование)[id=dbaas-redis-vertical-scaling]}
+## Вертикальное масштабирование {params[number=1.4;position=prefix;anchor=dbaas-redis-vertical-scaling]}
 
 В конфигурации **Single** вы можете изменять тип виртуальной машины, который используется хостом инстанса БД.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для хоста инстанса БД и выберите пункт **Вертикальное масштабирование**.
 1. Выберите нужную категорию и тип виртуальной машины.
 1. Нажмите кнопку **Сохранить размер**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Увеличение размера диска {params[number=1.5;position=prefix;anchor=dbaas-redis-increase-disk]}
 
-## {heading(Увеличение размера диска)[id=dbaas-redis-increase-disk]}
+<info>
 
-{note:info}
+
 Размер диска нельзя уменьшить.
-{/note}
 
-{ifdef(public)}
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Увеличьте размер диска, на котором хранятся данные:
    
-   {ifdef(public)}
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   <tab>Конфигурация Кластер</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Конфигурация Single)}
-   {/ifdef}
+   
+   
       
    1. Выполните одно из действий:
 
@@ -141,46 +161,56 @@
    1. Укажите новый размер диска.
    1. Нажмите кнопку **Сохранить**.
 
-{ifdef(public)}
-   {/tab}
    
-   {tab(Конфигурация Кластер)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    В этой конфигурации размер диска изменяется для всех хостов, входящих в шард.
-   {/note}
+   
+
+   </info>
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного шарда инстанса БД и выберите пункт **Изменить размер диска**.
    1. Укажите новый размер диска.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Настройка автомасштабирования размера диска {params[number=1.6;position=prefix;anchor=dbaas-redis-disk-autoscaling]}
 
-## {heading(Настройка автомасштабирования размера диска)[id=dbaas-redis-disk-autoscaling]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Настройте автомасштабирование размера диска, на котором хранятся данные:
 
-   {ifdef(public)}
-   {tabs}
-
-   {tab(Конфигурация Single)}
-   {/ifdef}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
 
    1. Выполните одно из действий:
 
@@ -191,53 +221,57 @@
    1. Если опция автомасштабирования включена, задайте максимальный размер диска.
    1. Нажмите кнопку **Подтвердить**.
 
-   {ifdef(public)}
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
+   
 
-   {/tabs}
-   {/ifdef}
+</tabpanel>
+</tabs>
 
-{ifdef(public)}
-{/tab}
+## Удаление инстанса БД {params[number=1.7;position=prefix;anchor=dbaas-redis-delete-instance]}
 
-{/tabs}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Удаление инстанса БД)[id=dbaas-redis-delete-instance]}
 
-{ifdef(public)}
-{tabs}
 
-{tab(Личный кабинет)}
-{/ifdef}
-
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Чтобы удалить инстанс БД:
 
-   {ifdef(public)}
-   {tabs}
-
-   {tab(Конфигурация Single)}
-   {/ifdef}
+   <tabs>
+   <tablist>
+   <tab>Конфигурация Single</tab>
+   <tab>Конфигурация Кластер</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Удалить**.
    1. Нажмите кнопку **Подтвердить**.
 
-{ifdef(public)}
-   {/tab}
-
-   {tab(Конфигурация Кластер)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите пункт **Удалить кластер**.
    1. Нажмите кнопку **Подтвердить**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>

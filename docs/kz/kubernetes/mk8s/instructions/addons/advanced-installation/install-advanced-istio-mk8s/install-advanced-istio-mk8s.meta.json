@@ -1,14 +1,8 @@
 {
-  "title": "Istio",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud-тағы Managed Containers сервисі: Istio аддонын баптау және орнату",
-  "sectionTitle": "Istio",
-  "icon": "",
-  "weight": 130,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2758b224-5d68-45af-93b1-3e07df1bd08c"
+    "title": "Istio",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud-тағы Managed Containers сервисі: Istio аддонын баптау және орнату",
+    "sectionTitle": "Istio",
+    "icon": "",
+    "weight": 130
 }

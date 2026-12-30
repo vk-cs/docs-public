@@ -1,14 +1,28 @@
-# {heading(Connecting to OpenStack CLI)[id=tools-cli-openstack]}
+# Connecting to OpenStack CLI {params[number=1;position=prefix;anchor=tools-cli-openstack]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The OpenStack Command line interface (OpenStack CLI) allows you to work with VK Cloud platform services via the console. To use the OpenStack CLI, [install](#1-install-the-openstack-client) the OpenStack client and [authenticate](#openstack-authorize).
 
-## {heading(Before you start)[id=openstack-prepare]}
+## Before you start {params[number=1.1;position=prefix;anchor=openstack-prepare]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Ubuntu, Debian</tab>
+<tab>CentOS</tab>
+<tab>macOS</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Ubuntu, Debian)}
+
 
 1. Install Python 3, if you have not already done:
 
@@ -23,15 +37,18 @@ The OpenStack Command line interface (OpenStack CLI) allows you to work with VK 
    sudo apt install python3-pip
    ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(CentOS)}
 
-{note:info}
+
+<info>
+
+
 
 The instructions are written for CentOS 8. For other versions of the OS, the commands may differ.
 
-{/note}
+</info>
 
 1. Install Python 3, if you have not already done:
 
@@ -51,9 +68,10 @@ The instructions are written for CentOS 8. For other versions of the OS, the com
    ```console
    sudo pip3 install openstacksdk==1.0.1
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(macOS)}
+
 
 Install Python 3 and pip3, if you have not already done:
 
@@ -61,15 +79,18 @@ Install Python 3 and pip3, if you have not already done:
 brew install python3
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
 
-{note:info}
+
+<info>
+
+
 
 The instructions are written using the example of Python 3.10.11 and Microsoft C++ Build Tools 2022. For other versions of programs, the names and versions of components may differ.
 
-{/note}
+</info>
 
 1. Download and install [Python3](https://www.python.org/downloads/windows/). It is recommended to use version 3.6 or 3.8.
 2. Download and run [Microsoft C++ Build Tools](https://visualstudio.microsoft.com/ru/visual-cpp-build-tools/).
@@ -78,33 +99,41 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
    - `C++ CMake tools for Windows`. When you select this component, the `MSVC v143 - VS 2022 C++ x64/x86 build tools (latest)` component will be automatically selected.
    - `Windows 10 SDK`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(1. Install the OpenStack client)[id=openstack-install]}
+## 1. Install the OpenStack client {params[number=1.2;position=prefix;anchor=openstack-install]}
 
 1. Install Openstack CLI:
 
-   {tabs}
-
-   {tab(Linux, maсOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux, maсOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    pip3 install python-openstackclient
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    pip install python-openstackclient
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Check, if the OpenStack CLI is installed:
 
@@ -114,7 +143,7 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
 
    If the OpenStack CLI is installed correctly, the response will return the version number.
 
-## {heading(2. (Optional) Install additional packages)[id=openstack-install-package]}
+## 2. (Optional) Install additional packages {params[number=1.3;position=prefix;anchor=openstack-install-package]}
 
 1. Install packages to work with specific OpenStack services:
 
@@ -138,15 +167,19 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
    pip install "python-manilaclient==4.9.1"
    ```
 
-   {note:info}
+   <info>
+
+   
 
    The recommended versions of `python-manilaclient` are 4.9.1 or higher. If you need an older version, use 4.4.2.
 
    Using other versions of `python-manilaclient` may cause the `openstack share network` commands to return an error.
 
-   {/note}
+   
 
-## {heading(3. Complete authentication)[id=openstack-authorize]}
+   </info>
+
+## 3. Complete authentication {params[number=1.4;position=prefix;anchor=openstack-authorize]}
 
 1. Go to your VK Cloud [management console](https://msk.cloud.vk.com/app/en).
 1. Make sure that [two-factor authentication](/en/access/iam/instructions/manage-2fa) and [API access](/en/tools-for-using-services/api/rest-api/enable-api) are enabled.
@@ -155,9 +188,15 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
 5. Click **Download openrc version 3**. The `<PROJECT_NAME>-openrc.sh` file will be uploaded.
 6. Specify the authentication credentials in the environment variables.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   <tab>Windows (cmd)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux)}
+   
 
    1. Run the script:
 
@@ -167,9 +206,12 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
 
    2. Enter the password of the project user.
 
-   {/tab}
-
-   {tab(Windows (cmd))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Copy the parameter values without quotes from the `<PROJECT_NAME>-openrc.sh` file and run the commands:
 
@@ -191,9 +233,12 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
 
       Here, `<PASSWORD>` is the project user password.
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Copy the data from the `<PROJECT_NAME>-openrc.sh` file and run the commands:
 
@@ -215,11 +260,12 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
 
       Here, `<PASSWORD>` is the project user password.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(4. Check if OpenStack CLI is ready to work)[id=openstack-check]}
+## 4. Check if OpenStack CLI is ready to work {params[number=1.5;position=prefix;anchor=openstack-check]}
 
 1. Check the availability of the OpenStack client:
 
@@ -231,32 +277,45 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
 
 2. Make sure that the environment variables match the project by running the command:
 
-   {tabs}
-
-   {tab(Ubuntu, Debian, CentOS, macOS)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu, Debian, CentOS, macOS</tab>
+   <tab>Windows (cmd)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    env | grep OS_
    ```
 
-   {/tab}
-
-   {tab(Windows (cmd))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    set | findstr OS_
    ```
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    gci env: | where name -like 'OS_*'
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The environment variables must contain authentication credentials corresponding to the project.
 
@@ -268,7 +327,7 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
 
    The console output should display a list of available projects.
 
-## {heading(Examples of OpenStack CLI commands)[id=openstack-example]}
+## Examples of OpenStack CLI commands {params[number=1.6;position=prefix;anchor=openstack-example]}
 
 - View the list of available flavors:
 
@@ -276,7 +335,9 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
    openstack flavor list
    ```
 
-   {cut(Example of the command output)}
+   <details>
+   <summary>Example of the command output</summary>
+
 
    ```console
    +--------------------------------------+-------------------+-------+------+-----------+-------+-----------+
@@ -291,7 +352,8 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
    | 19dc16ec-6d6c-XXXX-af1a-ff5cbb056bed | STD3-6-12         | 12288 |    0 |         0 |     6 | True      |
    ```
 
-   {/cut}
+   
+   </details>
 
 - Output information about a specific image:
 
@@ -299,7 +361,9 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
    openstack image show c6320138-035f-40d8-XXXX-e814edb2ce5f
    ```
 
-   {cut(Example of the command output (shortened))}
+   <details>
+   <summary>Example of the command output (shortened)</summary>
+
 
     ```console
     +------------------+------------------------------------------------------+
@@ -326,7 +390,8 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
     +------------------+------------------------------------------------------+
     ```
 
-   {/cut}
+   
+   </details>
 
 - Get the list of [availability zones](/en/intro/start/concepts/architecture#architecture-az):
 
@@ -334,7 +399,9 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
    openstack availability zone list
    ```
 
-   {cut(Example of the command output (shortened))}
+   <details>
+   <summary>Example of the command output (shortened)</summary>
+
 
     ```console
     +-----------+-------------+
@@ -347,4 +414,5 @@ The instructions are written using the example of Python 3.10.11 and Microsoft C
     +-----------+-------------+
     ```
 
-   {/cut}
+   
+   </details>

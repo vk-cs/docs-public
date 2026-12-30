@@ -1,4 +1,4 @@
-# {heading(Локальное тестирование брокера)[id=saas_upload_localtest]}
+# Локальное тестирование брокера {params[number=1;position=prefix;anchor=saas_upload_localtest]}
 
 Протестируйте брокер локально.
 
@@ -12,11 +12,15 @@
    * `BROKER_USERNAME` — имя магазина для межсервисного взаимодействия c брокером.
    * `BROKER_PASSWORD` — пароль магазина для межсервисного взаимодействия с брокером.
 
-   {note:err}
+   <err>
+
+   
 
    Значение переменной `BROKER_USERNAME` должно совпадать со значением `username`, значение `BROKER_PASSWORD` — с `password`, указанными в заявке о регистрации брокера.
 
-   {/note}
+   
+
+   </err>
 1. В файле `.env` в директории брокера укажите значения переменных для доступа к БД брокера.
 1. Чтобы установить Python-библиотеки, выполните команду:
 
@@ -30,24 +34,41 @@
    $ gunicorn app.main:app --log-file - --workers ${UVICORN_WORKERS:-1} --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:${BROKER_PORT:-8000} --timeout ${WORKER_TIMEOUT:-90}
    ```
 
-   {caption(Пример ответа на команду запуска брокера)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример ответа на команду запуска брокера</div>
+   <div class="pp-caption-block__content">
+
    ```console
    INFO:     Started server process [34934]
    INFO:     Waiting for application startup.
    INFO:     Application startup complete.
    INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
-   После установки брокера по адресу `http://0.0.0.0:8000/docs` будет доступен API в редакторе swagger UI ({linkto(#pic_saas_swagger_broker)[text=рисунок %number]}, {linkto(#pic_saas_swagger_resourceusage)[text=рисунок %number]}).
+   После установки брокера по адресу `http://0.0.0.0:8000/docs` будет доступен API в редакторе swagger UI ([рисунок 1](#pic_saas_swagger_broker), [рисунок 2](#pic_saas_swagger_resourceusage)).
 
-   {caption(Рисунок {counter(pic)[id=numb_pic_saas_swagger_broker]} — Пример API swagger UI)[align=center;position=under;id=pic_saas_swagger_broker;number={const(numb_pic_saas_swagger_broker)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_saas_swagger_broker" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/SaaS_swagger_broker.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Рисунок 1 — Пример API swagger UI</div>
+   </div>
 
-   {caption(Рисунок {counter(pic)[id=numb_pic_saas_swagger_resourceusage]} — Пример API swagger UI, содержащий запросы для постоплатных тарифных опций)[align=center;position=under;id=pic_saas_swagger_resourceusage;number={const(numb_pic_saas_swagger_resourceusage)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_saas_swagger_resourceusage" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/SaaS_swagger_resourceusage.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Рисунок 2 — Пример API swagger UI, содержащий запросы для постоплатных тарифных опций</div>
+   </div>
 1. Выполните запросы, описанные в API swagger UI.
 
    В запросах используйте:

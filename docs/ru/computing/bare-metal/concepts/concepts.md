@@ -1,3 +1,3 @@
-# {heading(Концепции)[id=bare-metal-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=bare-metal-concepts]}
 
-Описание принципов функционирования и устройства сервиса Bare Metal в {var(cloud)}.
+Описание принципов функционирования и устройства сервиса Bare Metal в VK Cloud.

@@ -1,10 +1,17 @@
-# {heading(MLflow Client көмегімен ML-модельдерді орналастыру)[id=mlflowdeploy-htg-manage-ml]}
+# MLflow Client көмегімен ML-модельдерді орналастыру {params[number=1;position=prefix;anchor=mlflowdeploy-htg-manage-ml]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{var(cloud)} ұсынған JupyterHub-та алдын ала орнатылған python-кітапхана — MLflow Deployment Client көмегімен MLflow Deploy инстанстарын басқарыңыз.
 
-## {heading(Жұмысты бастамас бұрын)[id=mlflowdeploy-htg-manage-ml-before-work]}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud ұсынған JupyterHub-та алдын ала орнатылған python-кітапхана — MLflow Deployment Client көмегімен MLflow Deploy инстанстарын басқарыңыз.
+
+## Жұмысты бастамас бұрын {params[number=1.1;position=prefix;anchor=mlflowdeploy-htg-manage-ml-before-work]}
 
 1. [Құрыңыз](../../../jupyterhub/instructions/create) JupyterHub инстансын.
 2. [Құрыңыз](../../../mlflow/instructions/create) MLflow инстансын.
@@ -12,25 +19,27 @@
    1. **Бұлттық есептеулер → Виртуалды машиналар** бөліміне өтіңіз.
    1. **ML Platform инстанстары** бөлімшесінде қажетті JupyterHub инстансы үшін ![ ](/kz/assets/more-icon.svg "inline") басып, **Қайта жүктеу** тармағын таңдаңыз.
 
-{note:info}
+<info>
+
+
 
 JupyterHub, MLflow және MLflow Deploy инстанстары бір желіде құрылуы керек.
 
-{/note}
+</info>
 
-## {heading(ML-модельді дайындау)[id=mlflowdeploy-htg-manage-ml-prepare-mlmodel]}
+## ML-модельді дайындау {params[number=1.2;position=prefix;anchor=mlflowdeploy-htg-manage-ml-prepare-mlmodel]}
 
 1. [Қосылыңыз](../../../jupyterhub/instructions/connect) JupyterHub инстансына.
 2. **tutorials** директориясына өтіңіз.
 
-   {var(cloud)} ұсынған JupyterHub құрамына оқытуға арналған Jupyter ноутбуктары кіреді: `mlflow_demo.ipynb` және `mlflow_deploy_demo.ipynb`.
+   VK Cloud ұсынған JupyterHub құрамына оқытуға арналған Jupyter ноутбуктары кіреді: `mlflow_demo.ipynb` және `mlflow_deploy_demo.ipynb`.
 
 3. Тестілік ML-модельді дайындаңыз:
    1. `mlflow_demo.ipynb` файлын екі рет басыңыз.
    2. Ашылған терезеде код мысалы бар ұяшықты басып, мәзірден **Run → Run Selected Cells** таңдаңыз.
    3. Код бар барлық ұяшықтар үшін әрекетті қайталаңыз.
 
-## {heading(Инстансты басқару)[id=mlflowdeploy-htg-manage-ml-instance-manage]}
+## Инстансты басқару {params[number=1.3;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage]}
 
 Оқытуға арналған Jupyter ноутбугының бүкіл сценарийін орындау үшін:
 
@@ -40,7 +49,7 @@ JupyterHub, MLflow және MLflow Deploy инстанстары бір желі
 
 Орналастыру сервері мен docker-контейнерді орналастыру бойынша орындалатын операцияларды толығырақ қарастырайық.
 
-### {heading(MlflowClient жасау)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-client]}
+### MlflowClient жасау {params[number=1.3.1;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-client]}
 
 ML-модельдің URI-сын алу үшін MLflow-тың Tracking модулінен MlflowClient жасаңыз. URI кейін ML-модельді орналастыру үшін қажет болады. Мысалда URI бойынша ML-модельге жүгіну келтірілген.
 
@@ -64,9 +73,9 @@ from mlflow.deployments import get_deploy_client
 client = get_deploy_client('vk-cloud-mlplatform')
 ```
 
-### {heading(endpoint жасау)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-endpoint]}
+### endpoint жасау {params[number=1.3.2;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-endpoint]}
 
-`endpoint` {var(cloud)} MLflow Deploy терминологиясында — орналастыру сервері ретінде бапталған ВМ.
+`endpoint` VK Cloud MLflow Deploy терминологиясында — орналастыру сервері ретінде бапталған ВМ.
 
 ```python
 deploy_server_name = "deploy_server_one"
@@ -83,7 +92,7 @@ client.create_endpoint(name=deploy_server_name)
 - `mid — advanced 8-8` (8 ядро, 8 гигабайт RAM);
 - `high — advanced 16-16` (16 ядро, 16 гигабайт RAM).
 
-### {heading(Серверлер тізімі мен күйін алу)[id=mlflowdeploy-htg-manage-ml-instance-manage-get-server-info]}
+### Серверлер тізімі мен күйін алу {params[number=1.3.3;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-get-server-info]}
 
 Орналастыру сервері `CREATING` мәртебесі `RUNNING` мәртебесіне ауысқаннан кейін жұмысқа дайын болады. Әдетте орналастыру серверін дайындау шамамен бес-он минутты алады.
 
@@ -97,9 +106,9 @@ client.list_endpoints()
 client.get_endpoint(deploy_server_name)
 ```
 
-### {heading(deployment жасау)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-deployment]}
+### deployment жасау {params[number=1.3.4;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-deployment]}
 
-`deployment` {var(cloud)} MLflow Deploy терминологиясында — орналастыру серверіндегі ML-модельі бар іске қосылған docker-контейнер.
+`deployment` VK Cloud MLflow Deploy терминологиясында — орналастыру серверіндегі ML-модельі бар іске қосылған docker-контейнер.
 
 ```python
 deployment_name="test_deployment"
@@ -108,7 +117,7 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
 
 `port_out` параметрін көрсету міндетті емес, `62000`-нан `65000`-ға дейінгі ауқымнан бірінші бос порт таңдалады. ML-модельді іске қосу әдетте бір минуттан аз уақыт алады.
 
-### {heading(deployment тізімі мен күйін алу)[id=mlflowdeploy-htg-manage-ml-instance-manage-get-deployment-info]}
+### deployment тізімі мен күйін алу {params[number=1.3.5;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-get-deployment-info]}
 
 1. Орналастыру серверіндегі іске қосылған ML-модельдердің тізімін шығарыңыз:
 
@@ -129,15 +138,19 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
    client.predict(deploy_server_name, deployment_name, data)
    ```
 
-### {heading(Публичті DNS арқылы қолжетімді deployment жасау)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-dnsdeployment]}
+### Публичті DNS арқылы қолжетімді deployment жасау {params[number=1.3.6;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-dnsdeployment]}
 
 1. Пайдаланушы атын және құпиясөзді орнатыңыз.
 
-   {note:info}
+   <info>
 
-   {var(cloud)} жеке кабинетінің есептік деректерінен немесе JupyterHub инстансындағы авторизация параметрлерінен өзгеше деректерді пайдалану ұсынылады.
+   
 
-   {/note}
+   VK Cloud жеке кабинетінің есептік деректерінен немесе JupyterHub инстансындағы авторизация параметрлерінен өзгеше деректерді пайдалану ұсынылады.
+
+   
+
+   </info>
 
    ```console
    auth_value = "user:PasswordDA@dvv//!123$"
@@ -173,7 +186,7 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
    client.predict(deploy_server_name, auth_deployment_name, data)
    ```
 
-### {heading(deployment жою)[id=mlflowdeploy-htg-manage-ml-instance-manage-delete-deployment]}
+### deployment жою {params[number=1.3.7;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-delete-deployment]}
 
 Сервер атауы және deployment атауы бойынша жүгініп, орналастыру серверінен `deployment` жойыңыз:
 
@@ -181,13 +194,13 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
 client.delete_deployment(deploy_server_name, deployment_name)
 ```
 
-### {heading(deployment жою)[id=mlflowdeploy-htg-manage-ml-instance-manage-delete_deploy_server]}
+### deployment жою {params[number=1.3.8;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-delete_deploy_server]}
 
 ```python
 client.delete_endpoint(deploy_server_name)
 ```
 
-### {heading(Әдістердің қысқаша тізімі)[id=mlflowdeploy-htg-manage-ml-instance-manage-methods]}
+### Әдістердің қысқаша тізімі {params[number=1.3.9;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-methods]}
 
 ```python
 from mlflow.deployments import get_deploy_client

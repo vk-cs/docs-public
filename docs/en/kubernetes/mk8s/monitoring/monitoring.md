@@ -6,7 +6,7 @@ You can use the following tools to monitor the status of a Kubernetes cluster:
 
   With the add-on, you can view metrics of Kubernetes resources, down to individual pods. You can also use alerts that warn you when a metric exceeds its threshold, and [forecast](#forecasting_cluster_resource_consumption) cluster resource consumption. Forecasting is available in the add-on [version](/en/kubernetes/mk8s/concepts/versions/components) `68.3.3`.
 
-## {heading(Cluster status dashboard)[id=cluster_status_dashboard]}
+## Cluster status dashboard {params[anchor=cluster_status_dashboard]}
 
 VK Cloud creates a dashboard for each cluster automatically. The dashboard is based on [Cloud Monitoring](/en/monitoring-services/monitoring). It shows the status of cluster resources, how their usage changes, and the main resource consumers. The data comes from the metrics of nodes, containers, and the network. VK Cloud collects these metrics automatically.
 
@@ -30,7 +30,7 @@ The dashboard indicators fall into three groups:
    - Containers with the highest resource consumption. For such containers, [check](/en/kubernetes/mk8s/concepts/addons-and-settings/settings#mk8s-settings-requests-and-limits) that resource requests and limits match the actual load. If you do not set them, the cluster uses default values.
    - Containers close to the memory limit. If a container exceeds the limit, the Linux kernel stops its process because of lack of memory, and the container may restart. The list does not include containers without a limit.
 
-## {heading(Using Grafana)[id=using_grafana]}
+## Using Grafana {params[anchor=using_grafana]}
 
 1. [Make sure](/en/kubernetes/mk8s/instructions/addons/manage-addons#viewing_addons) that the monitoring add-on (`kube-prometheus-stack`) [is installed](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-monitoring) in a cluster.
 1. [Make sure](/en/kubernetes/mk8s/connect/kubectl#check_connection) that you can connect to the cluster using `kubectl`.
@@ -51,9 +51,13 @@ The dashboard indicators fall into three groups:
       kubectl -n prometheus-monitoring port-forward service/<GRAFANA_SERVICE_NAME> 8001:80
       ```
 
-      {note:warn}
+      <warn>
+
+      
       Do not close this session or you will lose access to the Grafana web interface.
-      {/note}
+      
+
+      </warn>
 
    1. From the output of the command identify the port opened by `kubectl` to access Grafana.
 
@@ -81,23 +85,30 @@ Now you can work with Grafana. For example, it is possible to create and view da
 
 Read more about working with Grafana in [official documentation](https://grafana.com/docs/grafana/latest/).
 
-## {heading(Forecast cluster resource consumption)[id=forecasting_cluster_resource_consumption]}
+## Forecast cluster resource consumption {params[anchor=forecasting_cluster_resource_consumption]}
 
 The `kube-prometheus-stack` monitoring add-on version `68.3.3` includes built-in alerts that notify you if it forecasts that specific cluster resources will run out within a given time. The add-on also provides Grafana dashboards that show current resource consumption forecasts.
 
 The add-on builds forecasts using the [linear regression method](https://prometheus.io/docs/prometheus/latest/querying/functions/#predict_linear): the add-on builds a linear function from the metric values it collects at a given interval within a given period, and calculates the forecast as the value of this function at a given time in the future. It expresses the result as a percentage of the maximum resource capacity on the Kubernetes object.
 
-{note:warn}
+<warn>
+
+
 The add-on does not forecast master node objects.
-{/note}
+
+</warn>
 
 1. [Make sure](/en/kubernetes/mk8s/instructions/addons/manage-addons#viewing_addons) that you have [installed](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-monitoring) version `68.3.3` of the `kube-prometheus-stack` monitoring add-on in the cluster.
 1. [Go to](/en/kubernetes/mk8s/instructions/addons/manage-addons#editing_addon_code) the `kube-prometheus-stack` add-on code editing page and make sure that the `grafana.alerts.enabled` parameter in the code is set to `true`. This value is assigned to the parameter when the add-on is installed.
 1. If this parameter was changed to `false`, set it back to `true` and save the updated settings.
 
-   {note:warn}
+   <warn>
+
+   
    If the `grafana.alerts.enabled` parameter is disabled or the add-on code has other changes that are incompatible with the default settings, the add-on might not send resource exhaustion alerts.
-   {/note}
+   
+
+   </warn>
 
 1. [Sign in](#using_grafana) to Grafana.
 1. In the side menu, go to the **Dashboards** section.

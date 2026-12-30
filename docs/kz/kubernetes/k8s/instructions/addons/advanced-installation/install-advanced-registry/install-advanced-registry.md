@@ -1,10 +1,20 @@
-# {heading(Docker Registry)[id=k8s-install-advanced-registry]}
+# Docker Registry {params[number=1;position=prefix;anchor=k8s-install-advanced-registry]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дайындық қадамдары)[id=k8s-install-advanced-registry-prepare]}
 
-{include(/kz/_includes/_addon-prep.md)}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-install-advanced-registry-prepare]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
 
 1. Docker-образдарды сақтау үшін пайдаланылатын VK Object Storage бакетін [жасаңыз](../../../../../../storage/s3/instructions/buckets/create-bucket).
 
@@ -17,9 +27,13 @@
 
 1. Осы бакетке қол жеткізу үшін кілт қосыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -31,9 +45,10 @@
    1. Қалған баптауларды өзгеріссіз қалдырыңыз.
    1. **Жасау** батырмасын басыңыз.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    **Access Key ID** және **Secret Key** мәндерін жазып алыңыз.
 
@@ -45,32 +60,44 @@
 
    Пәрмен шығысын (`<логин>:<зашифрованный пароль>` форматында) жазып алыңыз.
 
-1. {linkto(../../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add)[text=Floating IP-мекенжайын қосыңыз]} немесе бұрыннан бар байланыстырылмаған Floating IP-мекенжайын {linkto(../../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-view)[text=табыңыз]}.
+1. [Floating IP-мекенжайын қосыңыз](../../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add) немесе бұрыннан бар байланыстырылмаған Floating IP-мекенжайын [табыңыз](../../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-view).
 
    Осы IP-мекенжайын жазып алыңыз. Ол Docker тізіліміне қол жеткізу үшін пайдаланылады.
 
-## {heading(Аддонды орнату)[id=k8s-install-advanced-registry-install]}
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=k8s-install-advanced-registry-install]}
 
-{note:warn}
+<warn>
 
-Аддонды орнату кезінде ол үшін {linkto(../../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} жасалады. Теңгергішті пайдалану {linkto(../../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеледі]}.
 
-{/note}
 
-Аддон үшін {linkto(../../../../concepts/addons-and-settings/addons#k8s-addons-install-features)[text=орнатудың бірнеше нұсқасы]} қолжетімді:
+Аддонды орнату кезінде ол үшін [стандартты жүктеме теңгергіші](../../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) жасалады. Теңгергішті пайдалану [тарифтеледі](../../../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
+
+Аддон үшін [орнатудың бірнеше нұсқасы](../../../../concepts/addons-and-settings/addons#k8s-addons-install-features) қолжетімді:
 
 - стандартты орнату;
 - бөлінген worker-түйіндерге орнату.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Стандартты орнату</tab>
+<tab>Бөлінген worker-түйіндерге орнату</tab>
+</tablist>
+<tabpanel>
 
-{tab(Стандартты орнату)}
+
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -84,21 +111,28 @@
       - қосымша атауын;
       - аддон орнатылатын аттар кеңістігінің атауын.
 
-   1. {linkto(#k8s-install-advanced-registry-edit-code)[text=аддонды баптау кодын]} өңдеңіз.
+   1. [аддонды баптау кодын](#k8s-install-advanced-registry-edit-code) өңдеңіз.
 
-      {note:warn}
+      <warn>
+
+      
 
       Дұрыс берілмеген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
 
-      {/note}
+      
+
+      </warn>
 
    1. **Аддонды орнату** батырмасын басыңыз.
 
       Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Егер әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../../../tools-for-using-services/terraform/quick-start).
    1. Кластерді сипаттайтын Terraform конфигурация файлдарыңызға мыналарды қосыңыз:
@@ -109,9 +143,13 @@
 
       Қажет болса, сілтемелер бойынша берілген ресурстар мен дереккөздерді пайдалану мысалдарын өз міндетіңізге және Terraform конфигурацияңызға бейімдеңіз. Мысалы, `vkcs_kubernetes_addon` ресурсын өзгерту арқылы аддонды баптау кодын өңдей аласыз.
 
-      {note:warn}
+      <warn>
+
+      
       Дұрыс берілмеген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-      {/note}
+      
+
+      </warn>
 
    1. Конфигурация файлдарының дұрыс екенін және қажетті өзгерістерді қамтитынын тексеріңіз:
 
@@ -125,21 +163,27 @@
       terraform apply
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. [Тізілімге қол жеткізу деректерін алыңыз](#k8s-install-advanced-registry-connect).
 
-1. {linkto(#k8s-install-advanced-registry-connect)[text=Тізілімге қол жеткізу деректерін алыңыз]}.
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Бөлінген worker-түйіндерге орнату)}
 
 1. Егер әлі жасалмаса, аддонды орнату үшін бөлінген worker-түйіндер тобын дайындаңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -148,22 +192,28 @@
 
    1. Кластерде аддондар орналастырылатын бөлінген worker-түйіндер тобы бар екеніне көз жеткізіңіз.
 
-      Егер мұндай топ жоқ болса — {linkto(../../../manage-node-group#k8s-manage-node-group-add-group)[text=оны қосыңыз]}.
+      Егер мұндай топ жоқ болса — [оны қосыңыз](../../../manage-node-group#k8s-manage-node-group-add-group).
 
-   1. Егер әлі жасалмаса, осы түйіндер тобы үшін {linkto(../../../manage-node-group#k8s-manage-node-group-labels-taints)[text=мыналарды орнатыңыз]}:
+   1. Егер әлі жасалмаса, осы түйіндер тобы үшін [мыналарды орнатыңыз](../../../manage-node-group#k8s-manage-node-group-labels-taints):
 
       - **Белгі (label)**: `addonNodes` кілті, `dedicated` мәні.
       - **Шектеу (taint)**: `NoSchedule` әсері, `addonNodes` кілті, `dedicated` мәні.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -177,13 +227,18 @@
       - қосымша атауын;
       - аддон орнатылатын аттар кеңістігінің атауын;
 
-   1. {linkto(#k8s-install-advanced-registry-edit-code)[text=аддонды баптау кодын]} өңдеңіз.
+   1. [аддонды баптау кодын](#k8s-install-advanced-registry-edit-code) өңдеңіз.
 
    1. Аддонды баптау кодында қажетті ерекшеліктерді (tolerations) және түйін селекторларын (nodeSelector) орнатыңыз:
 
-      {tabs}
-
-      {tab(Ерекшеліктер)}
+      <tabs>
+      <tablist>
+      <tab>Ерекшеліктер</tab>
+      <tab>Түйін селекторлары</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```yaml
       tolerations:
@@ -195,9 +250,12 @@
 
       Бұл ерекшелікті `tolerations` өрісі үшін орнатыңыз.
 
-      {/tab}
-
-      {tab(Түйін селекторлары)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```yaml
       nodeSelector:
@@ -206,23 +264,31 @@
 
       Бұл селекторды `nodeSelector` өрісі үшін орнатыңыз.
 
-      {/tab}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {/tabs}
+      <warn>
 
-      {note:warn}
+      
 
       Дұрыс берілмеген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
 
-      {/note}
+      
+
+      </warn>
 
    1. **Аддонды орнату** батырмасын басыңыз.
 
       Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Егер әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../../../tools-for-using-services/terraform/quick-start).
    1. Кластерді сипаттайтын Terraform конфигурация файлдарыңызға мыналарды қосыңыз:
@@ -233,9 +299,13 @@
 
       Қажет болса, сілтемелер бойынша берілген ресурстар мен дереккөздерді пайдалану мысалдарын өз міндетіңізге және Terraform конфигурацияңызға бейімдеңіз. Мысалы, `vkcs_kubernetes_addon` ресурсын өзгерту арқылы аддонды баптау кодын өңдей аласыз.
 
-      {note:warn}
+      <warn>
+
+      
       Дұрыс берілмеген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-      {/note}
+      
+
+      </warn>
 
    1. Конфигурация файлдарының дұрыс екенін және қажетті өзгерістерді қамтитынын тексеріңіз:
 
@@ -249,24 +319,26 @@
       terraform apply
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. [Тізілімге қол жеткізу деректерін алыңыз](#k8s-install-advanced-registry-connect).
 
-1. {linkto(#k8s-install-advanced-registry-connect)[text=Тізілімге қол жеткізу деректерін алыңыз]}.
+</tabpanel>
+</tabs>
 
-{/tab}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=k8s-install-advanced-registry-edit-code]}
 
-{/tabs}
+<info>
 
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=k8s-install-advanced-registry-edit-code]}
 
-{note:info}
 
-- Аддонды баптау кодын өңдеу кезінде {linkto(#k8s-install-advanced-registry-prepare)[text=бұрын алынған]} мәліметтерді пайдаланыңыз.
+- Аддонды баптау кодын өңдеу кезінде [бұрын алынған](#k8s-install-advanced-registry-prepare) мәліметтерді пайдаланыңыз.
 - Өрістер сипаттамасымен бірге аддонды баптау кодының толық нұсқасы [GitHub](https://github.com/twuni/docker-registry.helm/blob/main/values.yaml) сайтында қолжетімді.
 
-{/note}
+</info>
 
 Мыналарды орнатыңыз:
 
@@ -301,9 +373,9 @@
      loadBalancerIP: <выбранный Floating IP-адрес>
    ```
 
-Кодты өңдегеннен кейін {linkto(#k8s-install-advanced-registry-install)[text=аддонды орнатуды жалғастырыңыз]}.
+Кодты өңдегеннен кейін [аддонды орнатуды жалғастырыңыз](#k8s-install-advanced-registry-install).
 
-## {heading(Тізілімге қосылу)[id=k8s-install-advanced-registry-connect]}
+## Тізілімге қосылу {params[number=1.4;position=prefix;anchor=k8s-install-advanced-registry-connect]}
 
 1. Аддонды орнату кезінде баптау кодында пайдаланылған деректерді жазып алыңыз:
 
@@ -311,4 +383,4 @@
    - Құпиясөз.
    - Тізілімнің IP-мекенжайы. Docker тізілімінің URL мекенжайы келесі түрде болады: `<IP-адрес>:5000`.
 
-1. {linkto(../../../../connect/docker-registry#k8s-docker-registry)[text=Docker тізіліміне қосылыңыз]}.
+1. [Docker тізіліміне қосылыңыз](../../../../connect/docker-registry#k8s-docker-registry).

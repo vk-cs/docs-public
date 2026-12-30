@@ -1,23 +1,8 @@
 {
-  "title": "How-to guides",
-  "shortDescription": "Scenarios for using the VK Object Storage service",
-  "metaDescription": "Scenarios for using the VK Object Storage service",
-  "sectionTitle": "How-to guides",
-  "icon": "",
-  "weight": 5,
-  "uuid": "6881ff83-dcc8-4334-bdf5-eb8533f4e470",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "How-to guides",
+    "shortDescription": "Scenarios for using the VK Object Storage service",
+    "metaDescription": "Scenarios for using the VK Object Storage service",
+    "sectionTitle": "How-to guides",
+    "icon": "",
+    "weight": 5
 }

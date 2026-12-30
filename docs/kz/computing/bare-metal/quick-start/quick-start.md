@@ -1,42 +1,51 @@
-# {heading(Жылдам бастау)[id=bare-metal-quick-start]}
+# Жылдам бастау {params[number=1;position=prefix;anchor=bare-metal-quick-start]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Жылдам бастау сізге Bare Metal сервисімен жұмысты бастауға және оның мүмкіндіктерімен танысуға көмектеседі. Сервисті баптау Linux ОЖ орнатылған және SSH арқылы қосылатын Bare Metal сервері мысалында көрсетіледі.
 
-{note:info}
+<info>
+
+
 
 Windows ОЖ қолдау көрсетілмейді.
 
-{/note}
+</info>
 
 Жылдам бастау қадамдарының барлығынан өткен соң, сіз:
 
-1. {linkto(#bare-metal-quick-start-net-setup)[text=Желіні]} жасайсыз.
-1. {linkto(#bare-metal-quick-start-order)[text=Bare Metal серверін]} жалға аласыз.
-1. {linkto(#bare-metal-quick-start-jump-host)[text=Сыртқы IP-мекенжайы бар Linux жүйесіндегі виртуалды машина түріндегі]} бөлек аралық хост жасайсыз.
-1. {linkto(#bare-metal-quick-start-os-setup)[text=Linux ОЖ-ні]} Bare Metal серверіне орнатасыз.
-1. {linkto(#bare-metal-quick-start-connect)[text=Бұрын жасалған аралық хост арқылы]} Bare Metal серверіне SSH арқылы қосыласыз.
+1. [Желіні](#bare-metal-quick-start-net-setup) жасайсыз.
+1. [Bare Metal серверін](#bare-metal-quick-start-order) жалға аласыз.
+1. [Сыртқы IP-мекенжайы бар Linux жүйесіндегі виртуалды машина түріндегі](#bare-metal-quick-start-jump-host) бөлек аралық хост жасайсыз.
+1. [Linux ОЖ-ні](#bare-metal-quick-start-os-setup) Bare Metal серверіне орнатасыз.
+1. [Бұрын жасалған аралық хост арқылы](#bare-metal-quick-start-connect) Bare Metal серверіне SSH арқылы қосыласыз.
 
-## {heading(Дайындық қадамдары)[id=bare-metal-quick-start-preparings]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=bare-metal-quick-start-preparings]}
 
-1. {linkto(../../../intro/onboarding/account#onboarding-account)[text={var(cloud)} платформасында тіркеліңіз]}.
+1. [VK Cloud платформасында тіркеліңіз](../../../intro/onboarding/account#onboarding-account).
 1. Жеке шот балансы мыналар үшін жеткілікті екеніне көз жеткізіңіз:
 
    - Қажетті конфигурациядағы Bare Metal серверін жалға алу.
-   - 1 vCPU, 1 ГБ RAM, 10 ГБ HDD дискісі және Sprut жария IP-мекенжайы бар конфигурациядағы Linux жүйесіндегі {linkto(../../../computing/iaas/concepts/vm#iaas-concepts-vm)[text=виртуалды машинаны]} төлеу.
+   - 1 vCPU, 1 ГБ RAM, 10 ГБ HDD дискісі және Sprut жария IP-мекенжайы бар конфигурациядағы Linux жүйесіндегі [виртуалды машинаны](../../../computing/iaas/concepts/vm#iaas-concepts-vm) төлеу.
 
      Көрсетілген ресурстардың бағасы [прайс-парақта](https://cloud.vk.kz/pricelist/) қолжетімді.
 
-1. Мыналар үшін {linkto(../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоталардың]} жеткілікті екенін тексеріңіз:
+1. Мыналар үшін [квоталардың](../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) жеткілікті екенін тексеріңіз:
 
    - бір Bare Metal серверін жалға алу;
    - ең төменгі конфигурациядағы виртуалды машинаны жасау: 1 vCPU, 1 ГБ RAM, 1 диск;
    - бір Floating IP-мекенжайын Sprut қосу.
 
-## {heading({counter(TOC-steps)}. Желі жасаңыз)[id=bare-metal-quick-start-net-setup]}
+## 1. Желі жасаңыз {params[number=1.2;position=prefix;anchor=bare-metal-quick-start-net-setup]}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. **Жасау** батырмасын басыңыз.
 1. Желі параметрлерін орнатыңыз:
@@ -49,9 +58,9 @@ Windows ОЖ қолдау көрсетілмейді.
 
 1. **Желі қосу** батырмасын басыңыз.
 
-## {heading({counter(TOC-steps)}. Серверге тапсырыс беріңіз)[id=bare-metal-quick-start-order]}
+## 2. Серверге тапсырыс беріңіз {params[number=1.3;position=prefix;anchor=bare-metal-quick-start-order]}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлтты есептеулер** → **Bare Metal** бөліміне өтіңіз.
 1. **Жалға алу** батырмасын басыңыз.
 1. Тапсырыс параметрлерін орнатыңыз:
@@ -67,13 +76,18 @@ Windows ОЖ қолдау көрсетілмейді.
 
 1. Тізімдегі сервер күйі `Активный` болып өзгергенше күтіңіз.
 
-## {heading({counter(TOC-steps)}. Аралық хост жасаңыз)[id=bare-metal-quick-start-jump-host]}
+## 3. Аралық хост жасаңыз {params[number=1.4;position=prefix;anchor=bare-metal-quick-start-jump-host]}
 
 1. Аралық хост үшін SSH кілтін жасаңыз:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows 10/11</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Терминалда мына пәрменді орындаңыз:
 
@@ -83,9 +97,12 @@ Windows ОЖ қолдау көрсетілмейді.
 
    `~/.ssh/` директориясында екі файл жасалады: `my_key` және `my_key.pub`.
 
-   {/tab}
-
-   {tab(Windows 10/11)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    PowerShell ішінде мына пәрменді орындаңыз:
 
@@ -95,11 +112,12 @@ Windows ОЖ қолдау көрсетілмейді.
 
    `%USERPROFILE%\.ssh\` директориясында екі файл жасалады: `my_key` және `my_key.pub`.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлтты есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. **Инстанс жасау** немесе **Қосу** батырмасын басыңыз.
 1. ВМ параметрлерін орнатыңыз:
@@ -119,9 +137,14 @@ Windows ОЖ қолдау көрсетілмейді.
 
      Кілтті импорттау пішіні ашылады. **Кілт атауы** өрісін толтырыңыз және ашық кілтіңізді **Жария кілт** өрісіне көшіріңіз. Оны `my_key.pub` файлын оқу арқылы білуге болады:
 
-     {tabs}
-
-     {tab(Linux/macOS)}
+     <tabs>
+     <tablist>
+     <tab>Linux/macOS</tab>
+     <tab>Windows 10/11</tab>
+     </tablist>
+     <tabpanel>
+     
+     
 
      Терминалда мына пәрменді орындаңыз:
 
@@ -129,9 +152,12 @@ Windows ОЖ қолдау көрсетілмейді.
      cat ~/.ssh/my_key.pub
      ```
 
-     {/tab}
-
-     {tab(Windows 10/11)}
+     
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
 
      PowerShell ішінде мына пәрменді орындаңыз:
 
@@ -139,9 +165,10 @@ Windows ОЖ қолдау көрсетілмейді.
      Get-Content "$env:USERPROFILE\.ssh\my_key.pub"
      ```
 
-     {/tab}
-
-     {/tabs}
+     
+     
+     </tabpanel>
+     </tabs>
 
    - **Firewall баптаулары**: `ssh` қауіпсіздік тобын қосыңыз.
    - **Сыртқы IP тағайындау**: опцияны қосыңыз.
@@ -160,7 +187,7 @@ Windows ОЖ қолдау көрсетілмейді.
 
    Мұнда:
 
-   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі бойынша қолданылатын есептік жазба атауы, ол {linkto(../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text={var(cloud)} образдарында пайдаланылады]}.
+   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі бойынша қолданылатын есептік жазба атауы, ол [VK Cloud образдарында пайдаланылады](../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account).
    - `<АРАЛЫҚ_ХОСТТЫҢ_IP-МЕКЕНЖАЙЫ>` — аралық хосттың сыртқы IP-мекенжайы.
 
    SSH арқылы алғаш қосылғанда растау сұранысы пайда болады:
@@ -179,9 +206,9 @@ Windows ОЖ қолдау көрсетілмейді.
    quit
    ```
 
-## {heading({counter(TOC-steps)}. Операциялық жүйені орнатыңыз)[id=bare-metal-quick-start-os-setup]}
+## 4. Операциялық жүйені орнатыңыз {params[number=1.5;position=prefix;anchor=bare-metal-quick-start-os-setup]}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлтты есептеулер** → **Bare Metal** бөліміне өтіңіз.
 1. Bare Metal серверлер тізімінде қажетті сервер атауын басыңыз.
 1. Сервер бетінде ![ ](../../../assets/more-icon.svg "inline") белгішесін басып, **Операциялық жүйені орнату** тармағын таңдаңыз.
@@ -198,17 +225,26 @@ Windows ОЖ қолдау көрсетілмейді.
 
    Кілттің ашық бөлігі серверге автоматты түрде қосылады.
 
-   {note:err}
+   <err>
+
+   
 
    `*.pem` жеке кілт файлын қалпына келтіру мүмкін емес. Оны жоғалтқан жағдайда, кілт жұбының көмегімен серверге қосыла алмайсыз.
 
-   {/note}
+   
 
-## {heading({counter(TOC-steps)}. Серверге қосылыңыз)[id=bare-metal-quick-start-connect]}
+   </err>
 
-{tabs}
+## 5. Серверге қосылыңыз {params[number=1.6;position=prefix;anchor=bare-metal-quick-start-connect]}
 
-{tab(Linux/macOS)}
+<tabs>
+<tablist>
+<tab>Linux/macOS</tab>
+<tab>Windows 10/11</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Терминалды ашып, кілт файлына қол жеткізу құқықтарын баптаңыз:
 
@@ -237,7 +273,7 @@ Windows ОЖ қолдау көрсетілмейді.
    Мұнда:
 
    - `<КІЛТ_ФАЙЛЫ>` — жеке кілті бар `*.pem` файлына дейінгі жол.
-   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі бойынша қолданылатын есептік жазба атауы, ол {linkto(../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text={var(cloud)} образдарында пайдаланылады]}. Аралық хост үшін де, Bare Metal сервері үшін де, оларда қолданылатын ОЖ образына сәйкес келетін пайдаланушы атын енгізу керек.
+   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі бойынша қолданылатын есептік жазба атауы, ол [VK Cloud образдарында пайдаланылады](../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account). Аралық хост үшін де, Bare Metal сервері үшін де, оларда қолданылатын ОЖ образына сәйкес келетін пайдаланушы атын енгізу керек.
    - `<АРАЛЫҚ_ХОСТТЫҢ_IP-МЕКЕНЖАЙЫ>` — аралық хосттың сыртқы IP-мекенжайы.
    - `<СЕРВЕРДІҢ_ІШКІ_IP-МЕКЕНЖАЙЫ>` — сіздің Bare Metal серверіңіздің ішкі IP-мекенжайы.
 
@@ -251,9 +287,10 @@ Windows ОЖ қолдау көрсетілмейді.
 
    Терминалда `yes` енгізіп, ENTER басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows 10/11)}
+
 
 1. Жеке кілт файлына қол жеткізу құқықтарын баптаңыз:
 
@@ -277,7 +314,7 @@ Windows ОЖ қолдау көрсетілмейді.
    Мұнда:
 
    - `<КІЛТ_ФАЙЛЫ>` — жеке кілті бар `*.pem` файлына дейінгі жол.
-   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі бойынша қолданылатын есептік жазба атауы, ол {linkto(../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text={var(cloud)} образдарында пайдаланылады]}. Аралық хост үшін де, Bare Metal сервері үшін де, оларда қолданылатын ОЖ образына сәйкес келетін пайдаланушы атын енгізу керек.
+   - `<ПАЙДАЛАНУШЫ_АТЫ>` — әдепкі бойынша қолданылатын есептік жазба атауы, ол [VK Cloud образдарында пайдаланылады](../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account). Аралық хост үшін де, Bare Metal сервері үшін де, оларда қолданылатын ОЖ образына сәйкес келетін пайдаланушы атын енгізу керек.
    - `<АРАЛЫҚ_ХОСТТЫҢ_IP-МЕКЕНЖАЙЫ>` — аралық хосттың сыртқы IP-мекенжайы.
    - `<СЕРВЕРДІҢ_ІШКІ_IP-МЕКЕНЖАЙЫ>` — сіздің Bare Metal серверіңіздің ішкі IP-мекенжайы.
 
@@ -291,14 +328,13 @@ Windows ОЖ қолдау көрсетілмейді.
 
    Терминалда `yes` енгізіп, ENTER басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=bare-metal-quick-start-clean-up]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.7;position=prefix;anchor=bare-metal-quick-start-clean-up]}
 
 Жасалған ресурстар тарификацияланады және есептеу ресурстарын тұтынады. Егер олар енді қажет болмаса:
 
-- кейін пайдалану үшін аралық хостты {linkto(../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=тоқтатыңыз]} немесе оны біржола {linkto(../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=жойыңыз]}.
-- Bare Metal серверін жалға алудан {linkto(../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete)[text=басы тартыңыз]}.
-- Аралық хостқа тағайындалған {linkto(../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Floating IP-мекенжайын жойыңыз]}. Жобадағы Floating IP-мекенжайлары қандай да бір сервиске байланыстырылмаған болса да, тарификацияланады.
+- кейін пайдалану үшін аралық хостты [тоқтатыңыз](../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) немесе оны біржола [жойыңыз](../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
+- Bare Metal серверін жалға алудан [басы тартыңыз](../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete).
+- Аралық хостқа тағайындалған [Floating IP-мекенжайын жойыңыз](../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete). Жобадағы Floating IP-мекенжайлары қандай да бір сервиске байланыстырылмаған болса да, тарификацияланады.

@@ -1,11 +1,20 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:info}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<info>
+
+
 
 Author: Mikhail Volynov
 
-{/note}
+</info>
 
 This article will help you install an ELK monitoring server and connect filebeat agents to it for Nginx application logs, and will also introduce some Kibana capabilities for working with logs.
 
@@ -13,7 +22,7 @@ This article will help you install an ELK monitoring server and connect filebeat
 
 An ELK server will be deployed in the VK Cloud, and Nginx monitoring agents will be connected on remote nodes:
 
-![ELK server architecture in the VK Cloud](./assets/elk_architecture.png){params[noBorder=true]}
+<img src="./assets/elk_architecture.png" alt="ELK server architecture in the VK Cloud" class="pp-img--align-left pp-img-noBorder" />
 
 In this article, we will assume that we have several nodes on which Nginx needs to be configured to export logs to ELK. To enable interaction between the machines, these nodes must be combined into a single network.
 
@@ -89,11 +98,13 @@ hosts: ["10.45.3.2:9220", "10.45.3.1:9200"]   
 protocol: https
 ```
 
-{note:info}
+<info>
+
+
 
 For more information about the settings in the `filebeat.yml` file, read [here](https://www.elastic.co/guide/en/beats/filebeat/current/elasticsearch-output.html)
 
-{/note}
+</info>
 
 5.  Enable the Nginx module for Filebeat by running the command:
 
@@ -145,11 +156,13 @@ One node is configured. Additional nodes are configured similarly.
 
 ![](assets/1556401421847-1556401421847.png)
 
-{note:info}
+<info>
+
+
 
 VK Cloud Marketplace uses self-signed certificates. To use SSL, add the certificate to exceptions or use your own certificate.
 
-{/note}
+</info>
 
 2.  To make sure everything is configured correctly, go to the **Logging** section. To do this, click the **Add log data** button and select the **Nginx logs** subsection.
 

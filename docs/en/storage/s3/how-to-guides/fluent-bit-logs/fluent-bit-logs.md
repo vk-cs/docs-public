@@ -1,20 +1,27 @@
-# {heading(Replicating logs to object storage with Fluent Bit)[id=fluent-bit-logs]}
+# Replicating logs to object storage with Fluent Bit {params[number=1;position=prefix;anchor=fluent-bit-logs]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Fluent Bit allows you to configure aggregation and replication of logs from distributed systems to the {var(s3)} object storage. Logs are collected from machines, processed, and sent to the {var(s3)} bucket for long-term storage and subsequent analysis by downstream systems.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Fluent Bit allows you to configure aggregation and replication of logs from distributed systems to the VK Object Storage object storage. Logs are collected from machines, processed, and sent to the VK Object Storage bucket for long-term storage and subsequent analysis by downstream systems.
 
 The following data is used as an example below:
 
 - Bucket name: `fluent-bit-logs`
 - Account region: `ru-msk` (Moscow)
-- {var(s3)} endpoint: `https://hb.ru-msk.vkcloud-storage.ru`
+- VK Object Storage endpoint: `https://hb.ru-msk.vkcloud-storage.ru`
 - Log file path: `/var/log/app/application.log`
 
-## {heading(Preparation steps)[id=fluent-bit-logs-prepare]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=fluent-bit-logs-prepare]}
 
-1. Create an account for the {var(s3)} service, if not done yet:
-   1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} personal dashboard.
+1. Create an account for the VK Object Storage service, if not done yet:
+   1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud personal dashboard.
    1. Select a project.
    1. Go to the **Object Storage** → **Accounts** section.
    1. Click the **Add account** or **Add** button.
@@ -22,19 +29,23 @@ The following data is used as an example below:
    1. Click the **Create** button.
    1. In the window that opens, copy and save the access key identifier (**Access Key ID**) and the secret key (**Secret Key**).
 
-      {note:warn}
+      <warn>
+
+      
       After closing the window, the secret key cannot be restored. If the key is lost, create a new one.
-      {/note}
+      
 
-1. {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Create]} a {var(s3)} bucket named `fluent-bit-logs`.
+      </warn>
 
-1. Make sure the [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) is installed and configured to work with the created {var(s3)} account. This will be needed to verify the sent logs.
+1. [Create](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) a VK Object Storage bucket named `fluent-bit-logs`.
+
+1. Make sure the [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) is installed and configured to work with the created VK Object Storage account. This will be needed to verify the sent logs.
 
 1. Install Fluent Bit on the machine from which the logs will be collected. Installation instructions are available in the [official Fluent Bit documentation](https://docs.fluentbit.io/manual/installation/getting-started-with-fluent-bit).
 
-## {heading(1. Set up secure storage of credentials)[id=fluent-bit-logs-step1]}
+## 1. Set up secure storage of credentials {params[number=1.2;position=prefix;anchor=fluent-bit-logs-step1]}
 
-To access {var(s3)}, the Fluent Bit agent uses the access key identifier and the secret key. Do not specify credentials directly in the configuration file — use environment variables.
+To access VK Object Storage, the Fluent Bit agent uses the access key identifier and the secret key. Do not specify credentials directly in the configuration file — use environment variables.
 
 1. Create a file with environment variables, for example `/etc/fluent-bit/s3-credentials.env`:
 
@@ -44,8 +55,8 @@ To access {var(s3)}, the Fluent Bit agent uses the access key identifier and the
    ```
 
    Here:
-   - `<ACCESS_KEY_ID>` — the access key identifier saved when creating the {var(s3)} account.
-   - `<SECRET_KEY>` — the secret key saved when creating the {var(s3)} account.
+   - `<ACCESS_KEY_ID>` — the access key identifier saved when creating the VK Object Storage account.
+   - `<SECRET_KEY>` — the secret key saved when creating the VK Object Storage account.
 
 1. Restrict access to the file with credentials:
 
@@ -60,13 +71,17 @@ To access {var(s3)}, the Fluent Bit agent uses the access key identifier and the
    EnvironmentFile=/etc/fluent-bit/s3-credentials.env
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Do not store credential files in version control systems. For production environments, use secrets management systems.
-   {/note}
+   
 
-## {heading(2. Configure the Fluent Bit configuration)[id=fluent-bit-logs-step2]}
+   </warn>
 
-The Fluent Bit configuration consists of three main sections: Input (log source), Filter (processing), and Output (sending to {var(s3)}).
+## 2. Configure the Fluent Bit configuration {params[number=1.3;position=prefix;anchor=fluent-bit-logs-step2]}
+
+The Fluent Bit configuration consists of three main sections: Input (log source), Filter (processing), and Output (sending to VK Object Storage).
 
 1. Create or edit the file `/etc/fluent-bit/fluent-bit.conf`:
 
@@ -110,7 +125,9 @@ The Fluent Bit configuration consists of three main sections: Input (log source)
    Here:
    - `Name` — the plugin used. Instead of the `tail` plugin, you can use the `systemd` plugin to collect logs from journald. In this case, additional parameters must be added to the `[INPUT]` block.
 
-      {cut(Example INPUT section configuration for the systemd plugin)}
+      <details>
+      <summary>Example INPUT section configuration for the systemd plugin</summary>
+
          ```ini
          [INPUT]
             Name              systemd
@@ -118,13 +135,14 @@ The Fluent Bit configuration consists of three main sections: Input (log source)
             Systemd_Filter    _SYSTEMD_UNIT=app.service
             Read_From_Tail    On
          ```
-      {/cut}
+      
+      </details>
       
    - `Path` — path to the log file. For example, `/var/log/app/application.log` is used.
    - `Tag` — tag for marking the log stream.
-   - `region` — region code of the {var(s3)} account. For example, `ru-msk` is used.
+   - `region` — region code of the VK Object Storage account. For example, `ru-msk` is used.
    - `bucket` — name of the bucket to which the logs will be sent. For example, `fluent-bit-logs` is used.
-   - `endpoint_url` — domain of the {var(s3)} service, must match the account region:
+   - `endpoint_url` — domain of the VK Object Storage service, must match the account region:
      - `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
    - `access_key` and `secret_key` — values from the environment variables configured earlier.
@@ -140,9 +158,9 @@ The Fluent Bit configuration consists of three main sections: Input (log source)
        Time_Format %Y-%m-%dT%H:%M:%S.%L
    ```
 
-## {heading(3. Set up buffering to handle network loss)[id=fluent-bit-logs-step3]}
+## 3. Set up buffering to handle network loss {params[number=1.4;position=prefix;anchor=fluent-bit-logs-step3]}
 
-If the network connection between Fluent Bit and {var(s3)} is lost, the logs must be stored in a local buffer and sent after the connection is restored. For this purpose, the file system is used as the buffer storage.
+If the network connection between Fluent Bit and VK Object Storage is lost, the logs must be stored in a local buffer and sent after the connection is restored. For this purpose, the file system is used as the buffer storage.
 
 1. Make sure the `[SERVICE]` section specifies the path to the buffer storage:
 
@@ -199,9 +217,9 @@ If the network connection between Fluent Bit and {var(s3)} is lost, the logs mus
    chown fluent:fluent /var/log/flb-storage/
    ```
 
-## {heading(4. Set up the file naming format)[id=fluent-bit-logs-step4]}
+## 4. Set up the file naming format {params[number=1.5;position=prefix;anchor=fluent-bit-logs-step4]}
 
-The file naming format (key format) determines how objects in the {var(s3)} bucket will be named. A convenient format allows downstream systems to efficiently parse and query logs by date and time.
+The file naming format (key format) determines how objects in the VK Object Storage bucket will be named. A convenient format allows downstream systems to efficiently parse and query logs by date and time.
 
 The `s3_key_format` parameter in the `[OUTPUT]` section specifies the file name template. Available template variables:
 
@@ -239,11 +257,14 @@ logs/
         14-35-00-b2c3d4e5-f6a7-8901-bcde-f12345678901
 ```
 
-{note:info}
-The hierarchical format with the `logs/` prefix simplifies setting up bucket lifecycle rules for automatic deletion of old logs. For example, you can configure deletion of logs older than 90 days with the `logs/` prefix.
-{/note}
+<info>
 
-## {heading(5. Verify the operation)[id=fluent-bit-logs-check]}
+
+The hierarchical format with the `logs/` prefix simplifies setting up bucket lifecycle rules for automatic deletion of old logs. For example, you can configure deletion of logs older than 90 days with the `logs/` prefix.
+
+</info>
+
+## 5. Verify the operation {params[number=1.6;position=prefix;anchor=fluent-bit-logs-check]}
 
 1. Start or restart Fluent Bit:
 
@@ -269,7 +290,7 @@ The hierarchical format with the `logs/` prefix simplifies setting up bucket lif
    echo '{"timestamp":"2025-01-15T14:30:00.000","level":"info","message":"Test log entry"}' >> /var/log/app/application.log
    ```
 
-1. Wait for the log to be sent to {var(s3)}. The sending time depends on the `Flush` (5 seconds by default) and `upload_timeout` (10 minutes for this example) parameters.
+1. Wait for the log to be sent to VK Object Storage. The sending time depends on the `Flush` (5 seconds by default) and `upload_timeout` (10 minutes for this example) parameters.
 
 1. Check that the object has appeared in the bucket:
 
@@ -277,13 +298,16 @@ The hierarchical format with the `logs/` prefix simplifies setting up bucket lif
    aws s3 ls s3://fluent-bit-logs/logs/ --recursive --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-   {cut(Example command output)}
+   <details>
+   <summary>Example command output</summary>
+
 
    ```console
    2025-01-15 14:30:05       1024 logs/2025/01/15/14/30-00-a1b2c3d4-e5f6-7890-abcd-ef1234567890
    ```
 
-   {/cut}
+   
+   </details>
 
 1. (Optional) Download the object and check its contents:
 
@@ -291,12 +315,12 @@ The hierarchical format with the `logs/` prefix simplifies setting up bucket lif
    aws s3 cp s3://fluent-bit-logs/logs/2025/01/15/14/30-00-a1b2c3d4-e5f6-7890-abcd-ef1234567890 - --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-## {heading(Delete unused resources)[id=fluent-bit-logs-delete]}
+## Delete unused resources {params[number=1.7;position=prefix;anchor=fluent-bit-logs-delete]}
 
-The created resources are {linkto(../../tariffication#s3-tariffication)[text=billed]}. If you no longer need them:
+The created resources are [billed](../../tariffication#s3-tariffication). If you no longer need them:
 
-1. {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=Delete the objects]} (log files) from the `fluent-bit-logs` bucket.
-1. {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Delete the bucket]} `fluent-bit-logs`.
+1. [Delete the objects](../../instructions/objects/manage-object#s3-instructions-manage-object-delete) (log files) from the `fluent-bit-logs` bucket.
+1. [Delete the bucket](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete) `fluent-bit-logs`.
 1. Stop the Fluent Bit service if it is no longer needed:
 
    ```console

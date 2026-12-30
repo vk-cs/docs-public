@@ -31,50 +31,71 @@
 * `<ПАРАМЕТРЫ_ГРУППЫ>` — параметры группы тарифных опций.
 * `parameters` — секция, описывающая тарифные опции в рамках одной группы.
 
-   {note:warn}
+   <warn>
+
+   
 
    Одна и та же тарифная опция может быть указана только в одной группе.
 
-   {/note}
+   
+
+   </warn>
 * `<ПАРАМЕТРЫ_ОПЦИИ>` — параметры тарифных опций.
 
 В секции `display` описываются все страницы мастера конфигурации тарифного плана, кроме первой и последней. Максимальное количество страниц — 5.
 
 Параметры страниц, групп и тарифных опций в группах одинаковые и приведены в таблице.
 
-[cols="2,5,4,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-
-|`name`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 30.7692%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Имя страницы, группы или тарифной опции в JSON-файле.
 
-{note:warn}
+<warn>
+
+
 
 В интерфейсе магазина тарифные опции будут отображаться с именами, заданными в параметре `description` этих опций в [секции schemas](../schemas-section).
 
-{/note}
-|
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 string.
 
 Имя страницы — до 32 символов.
 
-Имя группы — до 255 символов
-| ![](../../../../../assets/check.svg "inline")
+Имя группы — до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`index`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Порядковый номер страницы, группы на странице или тарифной опции в группе</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|`index`
-|
-Порядковый номер страницы, группы на странице или тарифной опции в группе
-|
-integer
-| ![](../../../../../assets/no.svg "inline")
-|===
+<details>
+<summary>Пример секции display</summary>
 
-{cut(Пример секции display)}
 
 ```json
 "display": {
@@ -114,16 +135,17 @@ integer
 Этому содержимому секции `display` соответствует мастер конфигурации тарифного плана, приведенный на рисунке:
 
 ![](../assets/Wizard_SaaS.png)
-
-{/cut}
+</details>
 
 По умолчанию в мастере конфигурации тарифного плана отображаются и настраиваются все группы тарифных опций `groups`. Чтобы группа отображалась только при определенных условиях, используйте [конструкцию when](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when).
 
-{note:warn}
+<warn>
+
+
 
 Брокер должен поддерживать создание инстанса сервиса с учетом условий, заданных в конструкциях `when`.
 
-{/note}
+</warn>
 
 Структура `when` в формате JSON:
 
@@ -158,7 +180,9 @@ integer
 
 Конструкция [when в секции pages](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when_in_pages) используется таким же образом, как и в image-based приложениях.
 
-{cut(Пример использования конструкции when в секции pages)}
+<details>
+<summary>Пример использования конструкции when в секции pages</summary>
+
 
 ```json
 {
@@ -203,5 +227,4 @@ integer
 
 * В конструкции `when` — потому что поддерживается один уровень иерархии зависимостей.
 * В `parameters` — потому что одна тарифная опция может быть указана только в одной группе.
-
-{/cut}
+</details>

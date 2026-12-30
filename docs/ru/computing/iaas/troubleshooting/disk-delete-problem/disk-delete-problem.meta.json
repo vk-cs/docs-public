@@ -1,16 +1,8 @@
 {
-  "title": "Не получается удалить диск",
-  "shortDescription": "Почему не получается удалить диск в личном кабинете или с помощью OpenStack CLI",
-  "metaDescription": "Почему не получается удалить диск в личном кабинете или с помощью OpenStack CLI",
-  "sectionTitle": "Не получается удалить диск",
-  "icon": "",
-  "weight": 5,
-  "uuid": "ef1e47a2-2487-4d70-82bf-051a1e90bd62",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg"
-    ]
-  }
+    "title": "Не получается удалить диск",
+    "shortDescription": "Почему не получается удалить диск в личном кабинете или с помощью OpenStack CLI",
+    "metaDescription": "Почему не получается удалить диск в личном кабинете или с помощью OpenStack CLI",
+    "sectionTitle": "Не получается удалить диск",
+    "icon": "",
+    "weight": 5
 }

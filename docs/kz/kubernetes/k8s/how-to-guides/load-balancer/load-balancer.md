@@ -1,14 +1,24 @@
-# {heading(Жүктеме теңгергіштерін пайдалану)[id=k8s-load-balancer]}
+# Жүктеме теңгергіштерін пайдалану {params[number=1;position=prefix;anchor=k8s-load-balancer]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 `spec.type: LoadBalancer` түріндегі барлық Kubernetes сервистері үшін VK Cloud платформасы берілген мінез-құлыққа сәйкес келетін TCP жүктеме теңгергішін автоматты түрде жасай алады.
 
-{note:warn}
-Жаяту кезінде әр сервис үшін {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} жасалады.
+<warn>
 
-Жүктеме теңгергіштерін пайдалану {linkto(../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарификацияланады]}.
-{/note}
+
+Жаяту кезінде әр сервис үшін [стандартты жүктеме теңгергіші](../../../../networks/balancing/concepts/about#balancing-load-balancer-types) жасалады.
+
+Жүктеме теңгергіштерін пайдалану [тарификацияланады](../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
 
 Теңгергіш:
 
@@ -18,7 +28,7 @@
 
   - Репликаны кездейсоқ таңдау (әдепкі бойынша).
 
-    Теңгергіш осылай жұмыс істейді, себебі Managed Containers кластерлеріндегі `kube-proxy` {linkto(../../concepts/addons-and-settings/settings#k8s-settings-kube-proxy-mode)[text=`iptables`]} режимінде жұмыс істейді.
+    Теңгергіш осылай жұмыс істейді, себебі Managed Containers кластерлеріндегі `kube-proxy` [`iptables`](../../concepts/addons-and-settings/settings#k8s-settings-kube-proxy-mode) режимінде жұмыс істейді.
     Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/services-networking/service/#proxy-mode-iptables).
 
   - Репликаны нақты IP мекенжайына бекіту.
@@ -27,12 +37,13 @@
 
 - Тек белгілі бір IP мекенжайларынан қолжеткізуге рұқсат бере алады.
 
-## {heading(Дайындық қадамдары)[id=k8s-load-balancer-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-load-balancer-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
-1. {linkto(../../connect/kubectl#k8s-kubectl)[text=`kubectl` көмегімен кластерге қосыла алатыныңызға көз жеткізіңіз]}.
 
-## {heading(1. Қолданба жасаңыз)[id=k8s-load-balancer-create-app]}
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
+1. [`kubectl` көмегімен кластерге қосыла алатыныңызға көз жеткізіңіз](../../connect/kubectl#k8s-kubectl).
+
+## 1. Қолданба жасаңыз {params[number=1.2;position=prefix;anchor=k8s-load-balancer-create-app]}
 
 Бұл қолданбаға сұрауларды жүктеме теңгергіші өңдейді. Теңгергіштің жұмысын көрсету үшін қолданба екі репликадан тұратын StatefulSet түрінде жайылады. Бұл жағдайда қолданбаның барлық подтары нөмірленеді, сондықтан теңгергіш сұрауды қай репликаға бағыттайтынын оңай анықтауға болады.
 
@@ -40,7 +51,9 @@
 
 1. Манифест файлын жасаңыз:
 
-   {cut(coffee.yaml)}
+   <details>
+   <summary>coffee.yaml</summary>
+
 
    ```yaml
    apiVersion: apps/v1
@@ -65,7 +78,8 @@
            - containerPort: 8080
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Манифест негізінде Kubernetes ресурс жасаңыз:
 
@@ -73,7 +87,7 @@
    kubectl apply -f coffee.yaml
    ```
 
-## {heading(2. Жүктеме теңгергіштерін жасаңыз)[id=k8s-load-balancer-create-balancer]}
+## 2. Жүктеме теңгергіштерін жасаңыз {params[number=1.3;position=prefix;anchor=k8s-load-balancer-create-balancer]}
 
 Жайылған `coffee` қолданбасына қызмет көрсететін әртүрлі мінез-құлықтағы бірнеше жүктеме теңгергішін жасаңыз.
 
@@ -84,11 +98,18 @@
 - 3-сценарий — динамикалық жария мекенжайды автоматты түрде тағайындау, репликаны кездейсоқ таңдау, қолжеткізуді шектеу.
 - 4-сценарий — динамикалық жеке мекенжайды автоматты түрде тағайындау және репликаны кездейсоқ таңдау.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>1-сценарий</tab>
+<tab>2-сценарий</tab>
+<tab>3-сценарий</tab>
+<tab>4-сценарий</tab>
+</tablist>
+<tabpanel>
 
-{tab(1-сценарий)}
 
-1. Теңгергішке тағайындау керек жария IP мекенжайын таңдаңыз немесе жаңасын жасаңыз. Мұны {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add)[text=VK Cloud жеке кабинетінде]} жасауға болады.
+
+1. Теңгергішке тағайындау керек жария IP мекенжайын таңдаңыз немесе жаңасын жасаңыз. Мұны [VK Cloud жеке кабинетінде](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add) жасауға болады.
 
    IP мекенжайына ішкі IP мекенжайы байланыстырылмаған болуы керек.
 
@@ -127,9 +148,10 @@
 
    Сервиске қолмен берілген статикалық жария IP мекенжайы тағайындалғанша күтіңіз: кестедегі `EXTERNAL-IP` бағанында `<pending>` орнына IP мекенжайы пайда болады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(2-сценарий)}
+
 
 1. `lb-session-affinity.yaml` манифест файлын жасаңыз.
 
@@ -166,9 +188,10 @@
 
    Сервиске динамикалық жария IP мекенжайы автоматты түрде тағайындалғанша күтіңіз: кестедегі `EXTERNAL-IP` бағанында `<pending>` орнына IP мекенжайы пайда болады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(3-сценарий)}
+
 
 1. Қолданбаға қолжеткізуге рұқсат етілуі тиіс хост үшін жария IP мекенжайын анықтаңыз.
 
@@ -216,9 +239,10 @@
 
    Сервиске динамикалық жария IP мекенжайы автоматты түрде тағайындалғанша күтіңіз: кестедегі `EXTERNAL-IP` бағанында `<pending>` орнына IP мекенжайы пайда болады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(4-сценарий)}
+
 
 1. `lb-private-ip.yaml` манифест файлын жасаңыз.
 
@@ -256,13 +280,12 @@
 
    Сервиске жеке IP мекенжайы тағайындалғанша күтіңіз: кестедегі `EXTERNAL-IP` бағанында `<pending>` орнына IP мекенжайы пайда болады.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Сервистер мен жүктеме теңгергіштері туралы толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/services-networking/).
 
-## {heading(3. Жүктеме теңгергіштерінің жұмысын тексеріңіз)[id=k8s-load-balancer-check]}
+## 3. Жүктеме теңгергіштерінің жұмысын тексеріңіз {params[number=1.4;position=prefix;anchor=k8s-load-balancer-check]}
 
 Төмендегі қойындыларда жүктеме теңгергіштерінің жұмысын тексерудің әртүрлі сценарийлері сипатталған:
 
@@ -271,9 +294,16 @@
 - 3-сценарий — динамикалық жария мекенжайы бар, репликаны кездейсоқ таңдайтын және қолжеткізуді шектейтін теңгергіш.
 - 4-сценарий — динамикалық жеке мекенжайы бар және репликаны кездейсоқ таңдайтын теңгергіш.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>1-сценарий</tab>
+<tab>2-сценарий</tab>
+<tab>3-сценарий</tab>
+<tab>4-сценарий</tab>
+</tablist>
+<tabpanel>
 
-{tab(1-сценарий)}
+
 
 1. Теңгергішке тағайындалған IP мекенжайын алыңыз:
 
@@ -290,9 +320,10 @@
 
    Әртүрлі подтар жауап беруі мүмкін: `coffee-0` да, `coffee-1` де. Мұндай мінез-құлық теңгергіштің сұрауларды қолданбаның кездейсоқ репликаларына жіберетінін білдіреді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(2-сценарий)}
+
 
 1. Теңгергішке тағайындалған IP мекенжайын алыңыз:
 
@@ -310,9 +341,10 @@
 
    Барлық сұрауларға таңдалған бір под жауап береді: `coffee-0` немесе `coffee-1`. Мұндай мінез-құлық теңгергіштің нақты IP мекенжайынан келетін сұрауларды қолданбаның бір ғана репликасына жіберетінін білдіреді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(3-сценарий)}
+
 
 1. Теңгергішке тағайындалған IP мекенжайын алыңыз:
 
@@ -332,9 +364,10 @@
 
 1. Басқа IP мекенжайы бар хосттан осындай сұрау орындап көріңіз. Сұрау сәтсіз аяқталады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(4-сценарий)}
+
 
 1. Теңгергішке тағайындалған IP мекенжайын алыңыз:
 
@@ -344,9 +377,9 @@
 
    Қажетті мекенжай кестедегі `EXTERNAL-IP` бағанында орналасқан.
 
-1. IP мекенжайы теңгергіш орналасқан сол ішкі желіде {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Linux виртуалды машинасын жасаңыз]}.
+1. IP мекенжайы теңгергіш орналасқан сол ішкі желіде [Linux виртуалды машинасын жасаңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create).
 
-1. Осы виртуалды машинаға {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=SSH арқылы қосылыңыз]}.
+1. Осы виртуалды машинаға [SSH арқылы қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix).
 
 1. Қолданбаға жүктеме теңгергіші арқылы бірнеше рет сұрау орындаңыз:
    ```console
@@ -355,25 +388,33 @@
 
    Әртүрлі подтар жауап беруі мүмкін: `coffee-0` да, `coffee-1` де. Мұндай мінез-құлық теңгергіштің сұрауларды қолданбаның кездейсоқ репликаларына жіберетінін білдіреді.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-load-balancer-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=k8s-load-balancer-delete]}
 
 Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер жүктеме теңгергіштерінің жұмысын тексеру үшін жасалған Kubernetes ресурстары сізге енді қажет болмаса, оларды жойыңыз:
 
 1. Жасалған сервистер мен StatefulSet-ті жойыңыз:
 
-   {note:warn}
+   <warn>
+
+   
 
    Сервистермен бірге оларға сәйкес келетін теңгергіштер де жойылады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete svc coffee-svc-public-static-ip
@@ -384,9 +425,12 @@
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete svc coffee-svc-public-static-ip; `
@@ -396,10 +440,13 @@
    kubectl delete statefulset coffee
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. `coffee-svc-public-static-ip` сервисіне тағайындалған статикалық жария IP мекенжайын [жойыңыз](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete).
 
-1. `coffee-svc-public-static-ip` сервисіне тағайындалған статикалық жария IP мекенжайын {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=жойыңыз]}.
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

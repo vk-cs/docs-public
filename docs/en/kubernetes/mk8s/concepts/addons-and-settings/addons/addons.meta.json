@@ -1,14 +1,8 @@
 {
-  "title": "Add-ons",
-  "shortDescription": "Services to extend the functionality of the cluster",
-  "metaDescription": "Services that can be automatically installed in the cluster to extend its functionality.",
-  "sectionTitle": "Add-ons",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "ff11a172-5c45-4791-86bc-4997f12d4602"
+    "title": "Add-ons",
+    "shortDescription": "Services to extend the functionality of the cluster",
+    "metaDescription": "Services that can be automatically installed in the cluster to extend its functionality.",
+    "sectionTitle": "Add-ons",
+    "icon": "",
+    "weight": 1
 }

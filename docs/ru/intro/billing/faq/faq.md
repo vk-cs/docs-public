@@ -1,238 +1,284 @@
-# {heading(Вопросы и ответы)[id=billing-faq]}
+# Вопросы и ответы {params[number=1;position=prefix;anchor=billing-faq]}
 
-## {heading(Оплата, возврат, бонусы)[id=billing-faq-payment-refunds-bonuses]}
+## Оплата, возврат, бонусы {params[number=1.1;position=prefix;anchor=billing-faq-payment-refunds-bonuses]}
 
-{cut(Изменится ли стоимость услуг в 2026 году?)}
+<details>
+<summary>Изменится ли стоимость услуг в 2026 году?</summary>
 
-12 января 2026 года начнет действовать новый прайс-лист. Подробности об изменениях будут в рассылке и [блоге {var(cloud)}](https://cloud.vk.ru/blog/).
 
-{/cut}
+12 января 2026 года начнет действовать новый прайс-лист. Подробности об изменениях будут в рассылке и [блоге VK Cloud](https://cloud.vk.ru/blog/).
+</details>
 
-{cut(Как получить бонусы за регистрацию в личном кабинете?)}
+<details>
+<summary>Как получить бонусы за регистрацию в личном кабинете?</summary>
 
-{linkto(../concepts/balance#billing-balance-bonuses)[text=Бонусы]} начисляются при регистрации новой учетной записи. Начисление бонусов происходит после прохождения всех этапов {linkto(../../../intro/onboarding/account#onboarding-account)[text=регистрации]}.
+
+[Бонусы](../concepts/balance#billing-balance-bonuses) начисляются при регистрации новой учетной записи. Начисление бонусов происходит после прохождения всех этапов [регистрации](../../../intro/onboarding/account#onboarding-account).
 
 Бонусы не начисляются при создании новых проектов существующими пользователями и при входе нового пользователя в проект по приглашению.
 
-{note:warn}
+<warn>
+
+
 В некоторых случаях ранее начисленные бонусы могут быть аннулированы или в их начислении может быть отказано. Подробнее в [пункте 8.3 Условий использования VK Cloud](/ru/start/legal/offer/offer-agreement).
-{/note}
 
-{/cut}
+</warn>
+</details>
 
-{cut(Почему приветственные бонусы для новых пользователей не начислились?)}
+<details>
+<summary>Почему приветственные бонусы для новых пользователей не начислились?</summary>
 
-{tabs}
 
-{tab(Физические лица)}
+<tabs>
+<tablist>
+<tab>Физические лица</tab>
+<tab>Юридические лица</tab>
+</tablist>
+<tabpanel>
+
+
 
 Бонусы для новых пользователей начисляются при соблюдении [условий](https://cloud.vk.ru/bonus/) акции. Если бонус не был начислен автоматически, [обратитесь в техническую поддержку](/ru/contacts)
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Юридические лица)}
+
 
 Приветственные бонусы для юридических лиц начисляются после регистрации аккаунта и привязки корпоративной карты или первого пополнения счета. Если условия выполнены, но бонусы не начислены, [обратитесь в техническую поддержку](/ru/contacts).
 
-{/tab}
+</tabpanel>
+</tabs>
+</details>
 
-{/tabs}
+<details>
+<summary>Как распределяются бонусы и как можно ими распоряжаться?</summary>
 
-{/cut}
 
-{cut(Как распределяются бонусы и как можно ими распоряжаться?)}
+Бонусы начисляются на бонусный счет проекта VK Cloud. Тип бонусов соответствует тем сервисам и объектам VK Cloud, на оплату которых можно потратить эти бонусы.
 
-Бонусы начисляются на бонусный счет проекта {var(cloud)}. Тип бонусов соответствует тем сервисам и объектам {var(cloud)}, на оплату которых можно потратить эти бонусы.
+Подробнее — в разделе [Бонусы](../concepts/balance#billing-balance-bonuses).
+</details>
 
-Подробнее — в разделе {linkto(../concepts/balance#billing-balance-bonuses)[text=Бонусы]}.
+<details>
+<summary>Что делать, если я не получил бонусы за миграцию в VK Cloud, тестирование ее производительности или участие в других акциях?</summary>
 
-{/cut}
 
-{cut(Что делать, если я не получил бонусы за миграцию в {var(cloud)}, тестирование ее производительности или участие в других акциях?)}
+Если вы не получили [бонусы](../concepts/balance#billing-balance-bonuses), обратитесь к вашему персональному менеджеру VK Cloud или создайте запрос через [форму обратной связи](https://cloud.vk.ru/form/).
+</details>
 
-Если вы не получили {linkto(../concepts/balance#billing-balance-bonuses)[text=бонусы]}, обратитесь к вашему персональному менеджеру {var(cloud)} или создайте запрос через [форму обратной связи](https://cloud.vk.ru/form/).
+<details>
+<summary>Почему не списались бонусы, почему они могли закончиться?</summary>
 
-{/cut}
 
-{cut(Почему не списались бонусы, почему они могли закончиться?)}
-
-{linkto(../concepts/balance#billing-balance-bonuses)[text=Бонусы]} тратятся на использование сервисов и ресурсов в облаке. Бонусы бывают разных типов, каждый тип бонусов можно тратить только на соответствующие ему сервисы {var(cloud)}. Один бонус равен одному рублю.
+[Бонусы](../concepts/balance#billing-balance-bonuses) тратятся на использование сервисов и ресурсов в облаке. Бонусы бывают разных типов, каждый тип бонусов можно тратить только на соответствующие ему сервисы VK Cloud. Один бонус равен одному рублю.
 
 Бонусы выдаются на 60 дней, после этого они сгорают. Детализацию по расходам можно посмотреть на странице **Баланс** в личном кабинете.
 
-{note:warn}
+<warn>
+
+
 Вывести бонусы из проекта нельзя.
-{/note}
 
-{/cut}
+</warn>
+</details>
 
-{cut(Почему не получается использовать бонусы для создания новых ресурсов?)}
+<details>
+<summary>Почему не получается использовать бонусы для создания новых ресурсов?</summary>
 
-Если {linkto(../concepts/balance#billing-balance-expenditure)[text=баланс лицевого счета]} проекта отрицательный, создание новых ресурсов приостанавливается — даже при наличии бонусных средств.
+
+Если [баланс лицевого счета](../concepts/balance#billing-balance-expenditure) проекта отрицательный, создание новых ресурсов приостанавливается — даже при наличии бонусных средств.
 
 Чтобы возобновить работу, пополните лицевой счет.
+</details>
 
-{/cut}
+<details>
+<summary>Списываются ли деньги после окончания тестового периода?</summary>
 
-{cut(Списываются ли деньги после окончания тестового периода?)}
 
-После окончания тестового периода или сгорания бонусов для оплаты ресурсов расходуются деньги, внесенные на баланс лицевого счета. Если баланс лицевого счета нулевой, проект {linkto(../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze)[text=замораживается]}.
+После окончания тестового периода или сгорания бонусов для оплаты ресурсов расходуются деньги, внесенные на баланс лицевого счета. Если баланс лицевого счета нулевой, проект [замораживается](../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze).
+</details>
 
-{/cut}
+<details>
+<summary>Как происходит списание средств?</summary>
 
-{cut(Как происходит списание средств?)}
 
-{var(cloud)} ежеминутно фиксирует потребление ресурсов в облаке, средства за использование ресурсов списываются с баланса лицевого счета также поминутно. Списание за лицензии происходит 1 раз в сутки.
+VK Cloud ежеминутно фиксирует потребление ресурсов в облаке, средства за использование ресурсов списываются с баланса лицевого счета также поминутно. Списание за лицензии происходит 1 раз в сутки.
+</details>
 
-{/cut}
+<details>
+<summary>В проекте вообще не отображается баланс. Как его включить?</summary>
 
-{cut(В проекте вообще не отображается баланс. Как его включить?)}
 
-{linkto(../concepts/balance#billing-balance)[text=Баланс]} отображается, если выполнены два условия:
+[Баланс](../concepts/balance#billing-balance) отображается, если выполнены два условия:
 
-- Ваша {linkto(../../../access/iam/concepts/roles-reference#iam-roles-reference)[text=роль]} в проекте — владелец, суперадминистратор или администратор биллинга.
-- Завершена {linkto(../../../intro/onboarding/account#onboarding-account)[text=процедура регистрации]} в {var(cloud)}: привязаны телефон, почта и карта для оплаты.
+- Ваша [роль](../../../access/iam/concepts/roles-reference#iam-roles-reference) в проекте — владелец, суперадминистратор или администратор биллинга.
+- Завершена [процедура регистрации](../../../intro/onboarding/account#onboarding-account) в VK Cloud: привязаны телефон, почта и карта для оплаты.
+</details>
 
-{/cut}
+<details>
+<summary>Чем грозит отрицательный баланс?</summary>
 
-{cut(Чем грозит отрицательный баланс?)}
 
-Баланс лицевого счета в личном кабинете может уходить в отрицательное значение. Если вы работаете с {var(cloud)} по {linkto(../concepts/physical-corporate#billing-physical-corporate-prepay)[text=предоплате]}), работа сервисов и ресурсов в этом случае будет приостановлена.
+Баланс лицевого счета в личном кабинете может уходить в отрицательное значение. Если вы работаете с VK Cloud по [предоплате](../concepts/physical-corporate#billing-physical-corporate-prepay)), работа сервисов и ресурсов в этом случае будет приостановлена.
 
-Пени на отрицательный остаток не начисляются, но для продолжения работы необходимо {linkto(../instructions/payment#billing-payment-balance-charge)[text=пополнить лицевой счет]}.
+Пени на отрицательный остаток не начисляются, но для продолжения работы необходимо [пополнить лицевой счет](../instructions/payment#billing-payment-balance-charge).
 
-{note:warn}
+<warn>
+
+
 Разблокировка услуг занимает до 15 минут с момента зачисления средств.
-{/note}
 
-{/cut}
+</warn>
+</details>
 
-{cut(На какую сумму пополнить счет для возобновления работы?)}
+<details>
+<summary>На какую сумму пополнить счет для возобновления работы?</summary>
+
 
 Работа проекта возобновится автоматически при положительном балансе лицевого счета.
 
-Рекомендуется класть на счет сумму, равную суточному списанию, или включить {linkto(../instructions/add-card#billing-add-card-refill)[text=автопополнение]}.
+Рекомендуется класть на счет сумму, равную суточному списанию, или включить [автопополнение](../instructions/add-card#billing-add-card-refill).
+</details>
 
-{/cut}
+<details>
+<summary>Я оплатил счет, сервисы в проекте активны. Почему я не вижу свой баланс?</summary>
 
-{cut(Я оплатил счет, сервисы в проекте активны. Почему я не вижу свой баланс?)}
 
-Вероятно, вы юридическое лицо и работаете с {var(cloud)} по постоплате. В этом случае баланс лицевого счета вашего проекта в личном кабинете не отображается.
+Вероятно, вы юридическое лицо и работаете с VK Cloud по постоплате. В этом случае баланс лицевого счета вашего проекта в личном кабинете не отображается.
 
-Если вы не знаете вашу схему оплаты, уточните ее в отделе документооборота {var(cloud)}:
+Если вы не знаете вашу схему оплаты, уточните ее в отделе документооборота VK Cloud:
 
 1. Напишите на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 1. Укажите полное название и реквизиты организации.
+</details>
 
-{/cut}
+<details>
+<summary>Что делать, если случайно зачислил деньги на другой счет?</summary>
 
-{cut(Что делать, если случайно зачислил деньги на другой счет?)}
 
 Обратитесь в [техническую поддержку](/ru/contacts). Перенос ошибочно зачисленных средств между лицевыми счетами производится на основании вашего запроса. Обработка таких запросов может занимать несколько рабочих дней.
+</details>
 
-{/cut}
+<details>
+<summary>Как оплатить работу услуги от юридического лица, получить счет и закрывающие документы?</summary>
 
-{cut(Как оплатить работу услуги от юридического лица, получить счет и закрывающие документы?)}
 
-Если вы работаете с {var(cloud)} по предоплате, {linkto(../instructions/bill-generation#billing-bill-generation)[text=сформируйте счет]} и оплатите его в личном кабинете.
+Если вы работаете с VK Cloud по предоплате, [сформируйте счет](../instructions/bill-generation#billing-bill-generation) и оплатите его в личном кабинете.
 
-Если вы работаете с {var(cloud)} по постоплате, {linkto(../concepts/report#billing-report-legal-entities)[text=закрывающие документы]} за отчетный период направляются через систему электронного документооборота (ЭДО) в течение пяти рабочих дней месяца, следующего за отчетным. Вы также можете {linkto(/ru/intro/billing/instructions/closing-docs#billing-closing-docs)[text=скачать]} закрывающие документы в личном кабинете {var(cloud)}.
+Если вы работаете с VK Cloud по постоплате, [закрывающие документы](../concepts/report#billing-report-legal-entities) за отчетный период направляются через систему электронного документооборота (ЭДО) в течение пяти рабочих дней месяца, следующего за отчетным. Вы также можете [скачать](/ru/intro/billing/instructions/closing-docs#billing-closing-docs) закрывающие документы в личном кабинете VK Cloud.
 
-Если вы не получили закрывающие документы, обратитесь в отдел документооборота {var(cloud)}:
+Если вы не получили закрывающие документы, обратитесь в отдел документооборота VK Cloud:
 
 1. Напишите на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 1. Укажите:
 
    - полное название организации;
    - реквизиты организации.
+</details>
 
-{/cut}
+<details>
+<summary>Как подключить схему постоплаты?</summary>
 
-{cut(Как подключить схему постоплаты?)}
 
 Постоплата доступна:
 
 - только юридическим лицам;
-- только в рамках индивидуального договора c {var(cloud)}.
+- только в рамках индивидуального договора c VK Cloud.
 
-Чтобы подключить схему постоплаты, {linkto(../instructions/corporate#billing-corporate)[text=заключите индивидуальный договор]} и пройдите дорегистрацию ЮЛ в личном кабинете {var(cloud)}.
+Чтобы подключить схему постоплаты, [заключите индивидуальный договор](../instructions/corporate#billing-corporate) и пройдите дорегистрацию ЮЛ в личном кабинете VK Cloud.
+</details>
 
-{/cut}
+<details>
+<summary>Как долго зачисляются средства при оплате банковским переводом?</summary>
 
-{cut(Как долго зачисляются средства при оплате банковским переводом?)}
 
 До 3 банковских дней.
+</details>
 
-{/cut}
+<details>
+<summary>Зачем мне привязывать карту, если я являюсь юридическим лицом и плачу по реквизитам?</summary>
 
-{cut(Зачем мне привязывать карту, если я являюсь юридическим лицом и плачу по реквизитам?)}
 
-Карта может понадобиться, если вы работаете по предоплате, и вам необходимо экстренно пополнить баланс лицевого счета, например, чтобы избежать {linkto(../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze)[text=заморозки]} проекта.
+Карта может понадобиться, если вы работаете по предоплате, и вам необходимо экстренно пополнить баланс лицевого счета, например, чтобы избежать [заморозки](../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze) проекта.
 
-{note:warn}
-Списания по платежам с банковских карт не включаются в {linkto(../concepts/report#billing-report-documents-composition)[text=закрывающие документы для юридических лиц]}: УПД, акт сверки взаиморасчетов.
-{/note}
+<warn>
 
-{/cut}
 
-{cut(Возникла ошибка при привязке карты. Что делать?)}
+Списания по платежам с банковских карт не включаются в [закрывающие документы для юридических лиц](../concepts/report#billing-report-documents-composition): УПД, акт сверки взаиморасчетов.
+
+</warn>
+</details>
+
+<details>
+<summary>Возникла ошибка при привязке карты. Что делать?</summary>
+
 
 1. Убедитесь, что на карте достаточно средств. При привязке карты с нее списывается тестовая сумма, которая затем зачисляется на баланс проекта.
 1. Проверьте, что банк не блокирует интернет-платежи и поддерживает 3D Secure.
 1. Попробуйте использовать карту другого банка. Виртуальные карты некоторых платежных систем могут не поддерживаться.
+</details>
 
-{/cut}
+<details>
+<summary>Когда и как я получу отчетные документы после оплаты?</summary>
 
-{cut(Когда и как я получу отчетные документы после оплаты?)}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Физические лица</tab>
+<tab>Юридические лица</tab>
+</tablist>
+<tabpanel>
 
-{tab(Физические лица)}
+
 
 Сразу после зачисления средств чек отправляется на электронную почту владельца проекта.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Юридические лица)}
 
-В составе пакета {linkto(../concepts/report#billing-report)[text=отчетных документов]} за соответствующий отчетный период (месяц).
 
-При работе через систему электронного документооборота (ЭДО) документы доступны сразу же. Если организация ведет с {var(cloud)} бумажный документооборот, добавляется срок доставки оригиналов документов.
+В составе пакета [отчетных документов](../concepts/report#billing-report) за соответствующий отчетный период (месяц).
 
-Если вы не получили оригиналы документов или вам нужны отсканированные копии, напишите в отдел документооборота {var(cloud)} на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
+При работе через систему электронного документооборота (ЭДО) документы доступны сразу же. Если организация ведет с VK Cloud бумажный документооборот, добавляется срок доставки оригиналов документов.
 
-{/tab}
+Если вы не получили оригиналы документов или вам нужны отсканированные копии, напишите в отдел документооборота VK Cloud на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 
-{/tabs}
+</tabpanel>
+</tabs>
+</details>
 
-{/cut}
+<details>
+<summary>Я пополнил баланс, но платеж не зачислен. Что делать?</summary>
 
-{cut(Я пополнил баланс, но платеж не зачислен. Что делать?)}
 
-Сроки зачисления средств зависят от {linkto(../concepts/payment-methods#billing-payment-methods)[text=способа оплаты]}:
+Сроки зачисления средств зависят от [способа оплаты](../concepts/payment-methods#billing-payment-methods):
 
 - Оплата при помощи банковского перевода — платеж может идти до трех банковских дней с момента перечисления средств банком.
 - Оплата остальными способами — платеж зачисляется в течение 5–10 минут после подтверждения платежа.
 
-Если платеж не поступил в срок, напишите в отдел документооборота {var(cloud)} на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company). Для розыска платежа потребуются следующие данные:
+Если платеж не поступил в срок, напишите в отдел документооборота VK Cloud на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company). Для розыска платежа потребуются следующие данные:
 
-- {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=идентификатор (PID)]} проекта;
-- {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регион]} проекта;
+- [идентификатор (PID)](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) проекта;
+- [регион](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) проекта;
 - квитанция об оплате.
+</details>
 
-{/cut}
+<details>
+<summary>Как сделать возврат платежа?</summary>
 
-{cut(Как сделать возврат платежа?)}
 
-Обратитесь в [техническую поддержку](/ru/contacts). Подробнее об условиях возврата и о требованиях к заявке в разделе {linkto(../instructions/refund#billing-refund)[text=Возврат денежных средств]}.
+Обратитесь в [техническую поддержку](/ru/contacts). Подробнее об условиях возврата и о требованиях к заявке в разделе [Возврат денежных средств](../instructions/refund#billing-refund).
 
-Можно вернуть только те средства, которые вы сами зачислили ранее на лицевой счет. {linkto(../concepts/balance#billing-balance-bonuses)[text=Бонусы]} вернуть нельзя.
+Можно вернуть только те средства, которые вы сами зачислили ранее на лицевой счет. [Бонусы](../concepts/balance#billing-balance-bonuses) вернуть нельзя.
 
 Для физических лиц средства будут возвращены на счет, с которого производилась оплата.
+</details>
 
-{/cut}
+<details>
+<summary>Почему с банковской карты списались денежные средства, когда услуги не заказывались?</summary>
 
-{cut(Почему с банковской карты списались денежные средства, когда услуги не заказывались?)}
 
 Проверьте детализацию расходов в личном кабинете на [странице баланса](https://msk.cloud.vk.ru/app/services/billing) проекта.
 
@@ -241,316 +287,395 @@
 В обращении укажите:
 
 - дату и сумму списания;
-- {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=идентификатор (PID) проекта]};
+- [идентификатор (PID) проекта](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view);
 - последние 4 цифры номера привязанной карты.
+</details>
 
-{/cut}
+<details>
+<summary>Как отключить подписки VK Cloud?</summary>
 
-{cut(Как отключить подписки {var(cloud)}?)}
 
 Обратитесь в [техническую поддержку](/ru/contacts). Мы проанализируем активные услуги, поможем их отключить и сделать возврат платежа при необходимости.
 
 В обращении укажите:
 
-- {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=идентификатор (PID) проекта]};
+- [идентификатор (PID) проекта](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view);
 - если списания за подписки уже происходят — дату и сумму последнего из них.
+</details>
 
-{/cut}
+<details>
+<summary>Как настроить мониторинг баланса?</summary>
 
-{cut(Как настроить мониторинг баланса?)}
 
 Публичный API для получения баланса не предоставляется.
 
 Для контроля расходов:
 
-1. {linkto(../instructions/payment#billing-payment-expense-notifications)[text=Установите]} уведомления о достижении лимита расходов.
-1. {linkto(../instructions/detail#billing-detail)[text=Анализируйте]} детализированный отчет о потреблении.
+1. [Установите](../instructions/payment#billing-payment-expense-notifications) уведомления о достижении лимита расходов.
+1. [Анализируйте](../instructions/detail#billing-detail) детализированный отчет о потреблении.
+</details>
 
-{/cut}
+<details>
+<summary>Доступна только оплата банковской картой, как сформировать счет на оплату?</summary>
 
-{cut(Доступна только оплата банковской картой, как сформировать счет на оплату?)}
 
 Убедитесь, что в настройках вашего проекта указан тип плательщика «Юридическое лицо» и заполнены все реквизиты.
+</details>
 
-{/cut}
+<details>
+<summary>Почему перестали работать все сервисы?</summary>
 
-{cut(Почему перестали работать все сервисы?)}
 
 Наиболее частая причина остановки сервисов — отрицательный баланс проекта. Проверьте баланс в шапке страницы личного кабинета.
 
 Если вы представляете благотворительную организацию, как можно скорее [обратитесь в техническую поддержку](/ru/contacts).
+</details>
 
-{/cut}
+<details>
+<summary>Почему сервисы не возобновили работу после пополнения баланса?</summary>
 
-{cut(Почему сервисы не возобновили работу после пополнения баланса?)}
 
 После пополнения баланса статус проекта меняется с задержкой. Если ВМ не запустилась, перезапустите ее вручную.
+</details>
 
-{/cut}
+<details>
+<summary>Есть ли возможность купить облачное хранилище при оплате от юрлица?</summary>
 
-{cut(Есть ли возможность купить облачное хранилище при оплате от юрлица?)}
 
-Да, все услуги {var(cloud)}, включая объектное хранилище, доступны для оплаты юридическими лицами. Вы можете {linkto(../instructions/payment#billing-payment)[text=пополнять баланс]} по счету.
+Да, все услуги VK Cloud, включая объектное хранилище, доступны для оплаты юридическими лицами. Вы можете [пополнять баланс](../instructions/payment#billing-payment) по счету.
+</details>
 
-{/cut}
+<details>
+<summary>Как проанализировать затраты?</summary>
 
-{cut(Как проанализировать затраты?)}
 
-{linkto(../instructions/detail#includes-detail-report-download)[text=Скачайте]} гранулярный отчет. Он показывает сумму расходов по каждому параметру с группировкой по дням.
+[Скачайте](../instructions/detail#includes-detail-report-download) гранулярный отчет. Он показывает сумму расходов по каждому параметру с группировкой по дням.
+</details>
 
-{/cut}
+## Заморозка проекта {params[number=1.2;position=prefix;anchor=billing-faq-freeze]}
 
-## {heading(Заморозка проекта)[id=billing-faq-freeze]}
+<details>
+<summary>Баланс стал отрицательным, как восстановить работу сервисов?</summary>
 
-{cut(Баланс стал отрицательным, как восстановить работу сервисов?)}
 
-При работе по предоплате при отрицательном балансе лицевого счета проект автоматически {linkto(../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze)[text=замораживается]}. Его объекты помещаются в очередь на удаление на период:
+При работе по предоплате при отрицательном балансе лицевого счета проект автоматически [замораживается](../../../tools-for-using-services/account/concepts/projects#projects-auto-freeze). Его объекты помещаются в очередь на удаление на период:
 
 - 3 дня, если вы ни разу не пополняли лицевой счет проекта.
 - 30 дней, если вы хотя бы раз пополнили лицевой счет проекта.
 
-   {note:err}
+   <err>
+
+   
 
    Как только срок хранения в очереди истечет, все ресурсы проекта будут безвозвратно удалены.
 
-   {/note}
+   
+
+   </err>
 
 Чтобы восстановить работу сервисов:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../instructions/payment#billing-payment-balance-charge)[text=Пополните]} лицевой счет проекта {linkto(../concepts/payment-methods#billing-payment-methods)[text=удобным способом]}. Чтобы средства быстрее поступили на баланс лицевого счета, используйте физические банковские карты. С них средства зачисляются сразу, а при оплате банковским переводом процесс может занять до 3 рабочих дней.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Пополните](../instructions/payment#billing-payment-balance-charge) лицевой счет проекта [удобным способом](../concepts/payment-methods#billing-payment-methods). Чтобы средства быстрее поступили на баланс лицевого счета, используйте физические банковские карты. С них средства зачисляются сразу, а при оплате банковским переводом процесс может занять до 3 рабочих дней.
 1. Дождитесь активации сервисов в проекте. Она может занять до 15 минут с момента зачисления средств.
 1. Вручную активируйте ресурсы проекта:
 
-   - {linkto(../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=виртуальные машины]};
-   - {linkto(../../../kubernetes/k8s/instructions/manage-cluster#k8s-manage-cluster-start)[text=контейнеры Kubernetes]};
-   - {linkto(../../../storage/backups/instructions/manage-backup-plan#backup-plan-activate-stop-delete)[text=резервное копирование ВМ]};
+   - [виртуальные машины](../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart);
+   - [контейнеры Kubernetes](../../../kubernetes/k8s/instructions/manage-cluster#k8s-manage-cluster-start);
+   - [резервное копирование ВМ](../../../storage/backups/instructions/manage-backup-plan#backup-plan-activate-stop-delete);
    - другие ресурсы.
 
-{note:info}
+<info>
+
+
 Чтобы узнать время нахождения ресурсов в очереди на удаление, обратитесь в [техническую поддержку](/ru/contacts) и укажите:
 
-- {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=идентификатор (PID)]};
-- {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регион]} проекта.
-{/note}
+- [идентификатор (PID)](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view);
+- [регион](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) проекта.
 
-{/cut}
+</info>
+</details>
 
-{cut(Я пополнил баланс, чтобы разблокировать сервисы. Сколько ждать?)}
+<details>
+<summary>Я пополнил баланс, чтобы разблокировать сервисы. Сколько ждать?</summary>
+
 
 Разблокировка может занимать до 15 минут с момента зачисления средств.
 
 После разблокировки вручную запустите объекты, которые были остановлены, например, виртуальные машины.
+</details>
 
-{/cut}
+<details>
+<summary>Я могу взять обещанный платеж, чтобы избежать заморозки?</summary>
 
-{cut(Я могу взять обещанный платеж, чтобы избежать заморозки?)}
 
 Обещанный платеж не поддерживается.
+</details>
 
-{/cut}
+<details>
+<summary>Не успеваю оплатить сервисы переводом. Как избежать заморозки?</summary>
 
-{cut(Не успеваю оплатить сервисы переводом. Как избежать заморозки?)}
 
 Оплатите сервисы банковской картой, платежи с карт проходят быстрее.
 
-{note:warn}
-Списания по платежам с банковских карт не включаются в {linkto(../concepts/report#billing-report-documents-composition)[text=закрывающие документы для юридических лиц]}: УПД, акт сверки взаиморасчетов.
-{/note}
+<warn>
 
-{/cut}
 
-{cut(Я пополнил баланс, но платеж не прошел. Как избежать заморозки?)}
+Списания по платежам с банковских карт не включаются в [закрывающие документы для юридических лиц](../concepts/report#billing-report-documents-composition): УПД, акт сверки взаиморасчетов.
+
+</warn>
+</details>
+
+<details>
+<summary>Я пополнил баланс, но платеж не прошел. Как избежать заморозки?</summary>
+
 
 1. Обратитесь в [техническую поддержку](/ru/contacts).
 1. Укажите:
 
-   - {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=идентификатор (PID)]} проекта;
-   - {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регион]} проекта;
+   - [идентификатор (PID)](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) проекта;
+   - [регион](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) проекта;
    - подтверждение платежа.
+</details>
 
-{/cut}
+## Работа с юридическими лицами {params[number=1.3;position=prefix;anchor=billing-faq-legal-entities]}
 
-## {heading(Работа с юридическими лицами)[id=billing-faq-legal-entities]}
+<details>
+<summary>Мы компания не из РФ, как начать работать с VK Cloud?</summary>
 
-{cut(Мы компания не из РФ, как начать работать с {var(cloud)}?)}
 
-При помощи {var(cloud)} вы можете работать с инфраструктурой сервисов, которая физически развернута:
+При помощи VK Cloud вы можете работать с инфраструктурой сервисов, которая физически развернута:
 
-- На территории России — {linkto(../../../intro/onboarding/account#onboarding-account)[text=зарегистрируйте]} учетную запись в {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва по адресу https://cloud.vk.ru.
-- На территории Казахстана — {linkto(../../../intro/onboarding/account#onboarding-account)[text=зарегистрируйте]} учетную запись в {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Казахстан по адресу https://vkcloud.kz или https://kz.cloud.vk.kz/.
+- На территории России — [зарегистрируйте](../../../intro/onboarding/account#onboarding-account) учетную запись в [регионе](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва по адресу https://cloud.vk.ru.
+- На территории Казахстана — [зарегистрируйте](../../../intro/onboarding/account#onboarding-account) учетную запись в [регионе](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Казахстан по адресу https://vkcloud.kz или https://kz.cloud.vk.kz/.
 
 В каждом регионе для нерезидентов РФ есть свои особенности работы:
 
-[cols="1,2,2", options="header"]
-|===
-
-| Особенности
-| Москва
-| Казахстан
-
-| Договорные отношения
-| Организации-нерезиденты РФ могут работать с {var(cloud)} как юридические лица и получать {linkto(../concepts/report#billing-report)[text=отчетные документы]} только в рамках индивидуального договора
-| Юридические лица-резиденты Казахстана могут работать как по договору публичной оферты, так и по индивидуальному договору
-
-| Номер телефона
-| Чтобы привязать к учетной записи иностранный номер телефона, обратитесь в [техническую поддержку](/ru/contacts)
-| ![](../../../assets/no.svg "inline")
-
-| Оплата сервисов
-| Валюта платежей и другие условия оплаты обсуждаются при оформлении договора
-| В регионе Казахстан можно оплачивать сервисы:
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Особенности</th>
+<th class="tableblock halign-left valign-top"> Москва</th>
+<th class="tableblock halign-left valign-top"> Казахстан</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Договорные отношения</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Организации-нерезиденты РФ могут работать с VK Cloud как юридические лица и получать [отчетные документы](../concepts/report#billing-report) только в рамках индивидуального договора</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Юридические лица-резиденты Казахстана могут работать как по договору публичной оферты, так и по индивидуальному договору</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Номер телефона</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Чтобы привязать к учетной записи иностранный номер телефона, обратитесь в [техническую поддержку](/ru/contacts)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Оплата сервисов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Валюта платежей и другие условия оплаты обсуждаются при оформлении договора</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> В регионе Казахстан можно оплачивать сервисы:
   - только в тенге;
-  - при оплате картой принимаются только карты, выпущенные банками Азербайджана, Армении, Беларуси, Грузии, Казахстана, Кыргызстана, Латвии, Литвы, Таджикистана, Узбекистана или Эстонии
+  - при оплате картой принимаются только карты, выпущенные банками Азербайджана, Армении, Беларуси, Грузии, Казахстана, Кыргызстана, Латвии, Литвы, Таджикистана, Узбекистана или Эстонии</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
-|===
+<details>
+<summary>Мы компания из РФ, как оплатить сервисы?</summary>
 
-{/cut}
 
-{cut(Мы компания из РФ, как оплатить сервисы?)}
+<tabs>
+<tablist>
+<tab>Работа по предоплате</tab>
+<tab>Работа по постоплате</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Работа по предоплате)}
 
-1. Пройдите {linkto(../../../intro/billing/instructions/corporate#billing-corporate-registration-complete)[text=дорегистрацию]} юридического лица, если это еще не сделано.
-1. {linkto(../instructions/bill-generation#billing-bill-generation)[text=Сформируйте счет]} на нужную сумму в личном кабинете.
+1. Пройдите [дорегистрацию](../../../intro/billing/instructions/corporate#billing-corporate-registration-complete) юридического лица, если это еще не сделано.
+1. [Сформируйте счет](../instructions/bill-generation#billing-bill-generation) на нужную сумму в личном кабинете.
 1. Оплатите счет при помощи банковского перевода.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Работа по постоплате)}
+
 
 1. Получите счет на оплату одним из способов:
 
-   - {linkto(/ru/intro/billing/instructions/closing-docs#billing-closing-docs)[text=Cкачайте]} счет на оплату в личном кабинете {var(cloud)}.
-   - Дождитесь счета от {var(cloud)}. Счет приходит в составе пакета {linkto(../concepts/report#billing-report)[text=отчетных документов]} за соответствующий отчетный период (месяц).
+   - [Cкачайте](/ru/intro/billing/instructions/closing-docs#billing-closing-docs) счет на оплату в личном кабинете VK Cloud.
+   - Дождитесь счета от VK Cloud. Счет приходит в составе пакета [отчетных документов](../concepts/report#billing-report) за соответствующий отчетный период (месяц).
    
 1. Оплатите счет при помощи банковского перевода.
 
-{/tab}
+</tabpanel>
+</tabs>
+</details>
 
-{/tabs}
+<details>
+<summary>Как заключить индивидуальный договор с VK Cloud?</summary>
 
-{/cut}
 
-{cut(Как заключить индивидуальный договор с {var(cloud)}?)}
-
-1. Напишите в отдел по работе с клиентами {var(cloud)} на почту [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru).
+1. Напишите в отдел по работе с клиентами VK Cloud на почту [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru).
 1. Укажите:
 
    - полное название и реквизиты организации;
    - ФИО и номер телефона контактного лица.
 
 С вами свяжется менеджер для уточнения желаемых условий договора.
+</details>
 
-{/cut}
+<details>
+<summary>Как узнать реквизиты VK Cloud?</summary>
 
-{cut(Как узнать реквизиты {var(cloud)}?)}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Москва</tab>
+<tab>Казахстан</tab>
+</tablist>
+<tabpanel>
 
-{tab(Москва)}
 
-Если ваш проект в {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва и вы работаете с ООО «ВК», его основные реквизиты доступны по адресу https://cloud.vk.ru/contacts.
 
-Если вы работаете с {var(cloud)} по предоплате, можно {linkto(../instructions/bill-generation#billing-bill-generation)[text=сформировать счет]} в личном кабинете и посмотреть содержимое поля **Поставщик**.
+Если ваш проект в [регионе](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва и вы работаете с ООО «ВК», его основные реквизиты доступны по адресу https://cloud.vk.ru/contacts.
 
-{/tab}
+Если вы работаете с VK Cloud по предоплате, можно [сформировать счет](../instructions/bill-generation#billing-bill-generation) в личном кабинете и посмотреть содержимое поля **Поставщик**.
 
-{tab(Казахстан)}
+</tabpanel>
+<tabpanel>
 
-Если ваш проект в {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Казахстан и вы работаете с TOO «QazCloud», его реквизиты доступны по адресу https://vkcloud.kz/contacts/.
 
-{/tab}
 
-{/tabs}
+Если ваш проект в [регионе](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Казахстан и вы работаете с TOO «QazCloud», его реквизиты доступны по адресу https://vkcloud.kz/contacts/.
 
-{/cut}
+</tabpanel>
+</tabs>
+</details>
 
-{cut(Как узнать условия моего договора с {var(cloud)}?)}
+<details>
+<summary>Как узнать условия моего договора с VK Cloud?</summary>
 
-Уточните этот вопрос в отделе документооборота {var(cloud)}:
+
+Уточните этот вопрос в отделе документооборота VK Cloud:
 
 1. Напишите на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 1. Укажите:
 
    - полное название;
    - реквизиты организации.
+</details>
 
-{/cut}
+<details>
+<summary>Как получить отчетные документы для бухгалтерии?</summary>
 
-{cut(Как получить отчетные документы для бухгалтерии?)}
 
-1. Напишите в отдел документооборота {var(cloud)} на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
+1. Напишите в отдел документооборота VK Cloud на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 1. Укажите:
 
    - полное название и реквизиты организации;
-   - состав {linkto(../concepts/report#billing-report)[text=отчетных документов]}, которые вам требуются;
-   - способ получения документов: через {linkto(../concepts/report#billing-report-edm)[text=систему электронного документооборота (ЭДО)]} или {linkto(../concepts/report#billing-report-originals-delivering)[text=в бумажном виде на почтовый адрес]}.
+   - состав [отчетных документов](../concepts/report#billing-report), которые вам требуются;
+   - способ получения документов: через [систему электронного документооборота (ЭДО)](../concepts/report#billing-report-edm) или [в бумажном виде на почтовый адрес](../concepts/report#billing-report-originals-delivering).
 
-   {note:info}
+   <info>
+
+   
    Работа по ЭДО доступна только организациям, зарегистрированным в РФ.
-   {/note}
+   
+
+   </info>
 
 Отчетные документы будут приходить раз в отчетный период (месяц).
 
-{var(cloud)} может дублировать отчетные документы в виде скан-копий в формате PDF на электронную почту. Если вы хотите получать скан-копии, напишите об этом в запросе и укажите электронный адрес получателя.
+VK Cloud может дублировать отчетные документы в виде скан-копий в формате PDF на электронную почту. Если вы хотите получать скан-копии, напишите об этом в запросе и укажите электронный адрес получателя.
+</details>
 
-{/cut}
+<details>
+<summary>Как перейти на электронный документооборот (ЭДО)?</summary>
 
-{cut(Как перейти на электронный документооборот (ЭДО)?)}
 
-{include(../../../_includes/_edm.md)[tags=faq]}
 
-{/cut}
+VK Cloud работает в системе ЭДО [Контур.Диадок](https://www.diadoc.ru/).
 
-{cut(Как получить акт сверки за нужный период?)}
+Если ваша организация работает с другим оператором ЭДО из [реестра ФНС РФ](https://www.nalog.gov.ru/rn77/oedo/search_edo/), настройте роуминг для обмена документами с ООО «ВК», используя его идентификатор участника ЭДО — `2BM-7743001840-2012052807514600749280000000000`.
 
-1. Напишите в отдел документооборота {var(cloud)} на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
+Вы можете настроить ЭДО с VK Cloud самостоятельно или отправить заявку на настройку в отдел документооборота VK Cloud ([docs_vktech@vk.company](mailto:docs_vktech@vk.company)). В заявке укажите:
+
+- полное название организации и ее реквизиты;
+- состав [отчетных документов](../../../intro/billing/concepts/report#billing-report-documents-composition), которые вам требуются;
+- формат ведения документооборота: ЭДО;
+- ФИО и телефон контактного лица.
+
+<info>
+
+
+Работа по ЭДО доступна только для проектов в [регионе](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва и только организациям и ИП, зарегистрированным в РФ.
+
+</info>
+</details>
+
+<details>
+<summary>Как получить акт сверки за нужный период?</summary>
+
+
+1. Напишите в отдел документооборота VK Cloud на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 1. Укажите:
 
    - полное название и реквизиты организации;
    - период, за который необходим акт.
+</details>
 
-{/cut}
+<details>
+<summary>Выгрузил счет, в нем нет моих реквизитов. Как их добавить?</summary>
 
-{cut(Выгрузил счет, в нем нет моих реквизитов. Как их добавить?)}
 
-Чтобы в счетах, которые вы {linkto(../instructions/bill-generation#billing-bill-generation)[text=формируете в личном кабинете]}, появились данные вашей организации в поле **Плательщик**, пройдите {linkto(../instructions/corporate#billing-corporate-registration-complete)[text=дорегистрацию]} юридического лица.
+Чтобы в счетах, которые вы [формируете в личном кабинете](../instructions/bill-generation#billing-bill-generation), появились данные вашей организации в поле **Плательщик**, пройдите [дорегистрацию](../instructions/corporate#billing-corporate-registration-complete) юридического лица.
 
-Дорегистрация доступна только в {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} Москва и только компаниям-резидентам РФ.
+Дорегистрация доступна только в [регионе](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) Москва и только компаниям-резидентам РФ.
+</details>
 
-{/cut}
+<details>
+<summary>Как переоформить проект на другое юридическое лицо?</summary>
 
-{cut(Как переоформить проект на другое юридическое лицо?)}
 
-{note:info}
-Изменить почту владельца проекта можно только через {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-owner-edit)[text=смену владельца]}.
-{/note}
+<info>
+
+
+Изменить почту владельца проекта можно только через [смену владельца](../../../tools-for-using-services/account/instructions/project-settings/manage#project-owner-edit).
+
+</info>
 
 Чтобы перерегистрировать проект на другую организацию:
 
-1. Напишите в отдел документооборота {var(cloud)} на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
+1. Напишите в отдел документооборота VK Cloud на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 1. Укажите:
 
    - полное название и реквизиты организации, на которую был зарегистрирован проект;
    - полное название и реквизиты организации, на которую проект нужно переоформить.
 
-1. Для юридических лиц-резидентов РФ в регионе Москва: {linkto(../instructions/corporate#billing-corporate-registration-complete)[text=укажите]} новые реквизиты в личном кабинете.
+1. Для юридических лиц-резидентов РФ в регионе Москва: [укажите](../instructions/corporate#billing-corporate-registration-complete) новые реквизиты в личном кабинете.
+</details>
 
-{/cut}
+<details>
+<summary>Как получить сканы ваших учредительных документов?</summary>
 
-{cut(Как получить сканы ваших учредительных документов?)}
 
-1. Напишите в отдел документооборота {var(cloud)} на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
+1. Напишите в отдел документооборота VK Cloud на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 1. Укажите список документов, копии которых вам требуются.
+</details>
 
-{/cut}
+<details>
+<summary>Как получить сканы наших отчетных документов?</summary>
 
-{cut(Как получить сканы наших отчетных документов?)}
 
-1. Напишите в отдел документооборота {var(cloud)} на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
+1. Напишите в отдел документооборота VK Cloud на почту [docs_vktech@vk.company](mailto:docs_vktech@vk.company).
 1. Укажите:
 
    - полное название и реквизиты организации;
@@ -560,5 +685,4 @@
 Копии предоставляются в формате PDF.
 
 Если вы хотите получать копии каждый отчетный период, укажите это в запросе.
-
-{/cut}
+</details>

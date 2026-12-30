@@ -1,5 +1,12 @@
-# {heading(Тұжырымдамалар)[id=alerting-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=alerting-concepts]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} жүйесіндегі Cloud Alerting қызметінің құрылымы мен жұмыс істеу принциптерінің сипаттамасы.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud жүйесіндегі Cloud Alerting қызметінің құрылымы мен жұмыс істеу принциптерінің сипаттамасы.

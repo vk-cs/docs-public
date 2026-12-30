@@ -1,24 +1,36 @@
-# {heading(Деректер қабаты үшін Fluent Bit плагинін орнату және баптау)[id=event-log-connect-plugin]}
+# Деректер қабаты үшін Fluent Bit плагинін орнату және баптау {params[number=1;position=prefix;anchor=event-log-connect-plugin]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Плагинді баптау)[id=event-log-connect-plugin-configure]}
 
-{note:info}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Плагинді баптау {params[number=1.1;position=prefix;anchor=event-log-connect-plugin-configure]}
+
+<info>
+
+
 FluentBit 3.2 және одан жоғары нұсқалары үшін агенттерді конфигурациялауда YAML файлдарын қолдау қосылды. Бұл ретте CONF пішімін пайдалану мүмкіндігі сақталады, бірақ болашақта ол қолданыстан шығарылады. Толығырақ — [FluentBit ресми құжаттамасында](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit).
-{/note}
+
+</info>
 
 1. Плагин баптаулары бар YAML файлдары орналасуы тиіс `/etc/vkcloudaudit-fluent-bit-plugin` директориясына өтіңіз. Мысалдар:
 
-   - `/etc/vkcloudaudit-fluent-bit-plugin/fluent-bit.yaml` — плагиннің негізгі конфигурация файлы. Толығырақ {linkto(../../concepts/audit-plugin#event-log-audit-plugin)[text=Деректер қабатының аудит плагині]} бөлімінде.
+   - `/etc/vkcloudaudit-fluent-bit-plugin/fluent-bit.yaml` — плагиннің негізгі конфигурация файлы. Толығырақ [Деректер қабатының аудит плагині](../../concepts/audit-plugin#event-log-audit-plugin) бөлімінде.
    - `/etc/vkcloudaudit-fluent-bit-plugin/input-kubernetes.yaml` — деректер қабаты оқиғаларының көзі сипатталған файл.
 
 1. Логтарды Cloud Audit сервисіне жіберу үшін плагинді баптаңыз.
 
-   1. Жобаңыз үшін плагиннің авторизация параметрлерін {linkto(../../concepts/audit-plugin#event-log-auth-parameters)[text=біліңіз]}.
+   1. Жобаңыз үшін плагиннің авторизация параметрлерін [біліңіз](../../concepts/audit-plugin#event-log-auth-parameters).
    1. Агент үшін қосылу параметрлерін көрсетіп, `fluent-bit.yaml` файлын өңдеңіз:
 
-      {cut(fluent-bit.yaml)}
+      <details>
+      <summary>fluent-bit.yaml</summary>
+
       Бұл мысалда Мәскеу өңірі үшін Kubernetes оқиғаларын Cloud Audit сервисіне жинау бапталады.
 
       ```yaml
@@ -47,11 +59,14 @@ FluentBit 3.2 және одан жоғары нұсқалары үшін аге�
             password: "<ПАРОЛЬ_ПОЛЬЗОВАТЕЛЯ>"
             project_id: "<ID_ПРОЕКТА>"     
       ```
-      {/cut}
+      
+      </details>
 
    1. Директорияға дереккөз параметрлері бар файлды қосыңыз. Мысалы, Kubernetes үшін `input-kubernetes.yaml`:
 
-      {cut(input-kubernetes.yaml)}
+      <details>
+      <summary>input-kubernetes.yaml</summary>
+
 
       ```yaml
       multiline_parsers:
@@ -99,11 +114,14 @@ FluentBit 3.2 және одан жоғары нұсқалары үшін аге�
             script: filters/kubernetes.lua
             call: create_event
       ```
-      {/cut}
+      
+      </details>
 
    1. Плагин жинаған деректерді аудит оқиғалары пішіміне түрлендіруді баптау үшін `/etc/vkcloudaudit-fluent-bit-plugin/filters` директориясына [Lua](https://www.lua.org/) тіліндегі скрипт файлын қосыңыз. Мысалы, `kubernetes.lua`.
 
-      {cut(kubernetes.lua)}
+      <details>
+      <summary>kubernetes.lua</summary>
+
       ```lua
       json = require("examples/filters/pkg/json")
 
@@ -219,7 +237,8 @@ FluentBit 3.2 және одан жоғары нұсқалары үшін аге�
          return str
       end
       ```
-      {/cut}
+      
+      </details>
 
 1. Келесі команданы орындап, `vkcloudaudit-fluent-bit.service` оқиғаларды жинау агентін қосыңыз:
 
@@ -234,4 +253,4 @@ FluentBit 3.2 және одан жоғары нұсқалары үшін аге�
    ```
 
 1. Деректер жиналуы үшін біраз уақыт күтіңіз.
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/) және **Мониторинг** → **Оқиғалар журналы** бөлімінде **Деректер қабаты** қойындысында оқиғалардың бар-жоғын тексеріңіз.
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/) және **Мониторинг** → **Оқиғалар журналы** бөлімінде **Деректер қабаты** қойындысында оқиғалардың бар-жоғын тексеріңіз.

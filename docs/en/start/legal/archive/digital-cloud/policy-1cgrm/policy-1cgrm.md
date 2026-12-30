@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is an official offer of Digital Cloud LLC (hereinafter — the "Company") to conclude a user agreement (hereinafter — the "Agreement") with you (hereinafter — the "Customer") for the provision of services of granting access to the 1C: Ready Workplace Service within the "VK Cloud" Platform (hereinafter — the "Platform"), on the terms set out in this Agreement, which is available on the Internet at: [https://cloud.vk.ru/docs/start/legal/archive/digital-cloud/policy-1cgrm](/ru/start/legal/archive/digital-cloud/policy-1cgrm).
 

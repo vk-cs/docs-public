@@ -1,3 +1,5 @@
+# Creating backups manually {params[number=1;position=prefix;anchor=backup-copy-create]}
+
 In addition to [automatic backups](../create-backup-plan), you can create backups manually in your VK Cloud management console:
 
 - on the Cloud Backup service page
@@ -5,17 +7,23 @@ In addition to [automatic backups](../create-backup-plan), you can create backup
 
 Use the manual mode to create backups before operations associated with the risk of data loss.
 
-{note:info}
+<info>
+
+
 
 Backups are stored in the VK Object Storage with the Backup storage class.
 
-{/note}
+</info>
 
-## Creating backup copy via Cloud Backup service
+## Creating backup copy via Cloud Backup service {params[number=1.1;position=prefix;anchor=backup-copy-create-via-service]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
@@ -27,69 +35,122 @@ Backups are stored in the VK Object Storage with the Backup storage class.
    - Select an instance from the list of available instances.
    - (Optional) For a virtual machine, select the disks you want to save in its backup. By default, all disks attached to the VM will be saved.
 
-     {include(/en/_includes/_backup_plan_create_change.md)[tags=restore]}
+     
+     
+     
+     
+     <warn>
+
+     
+     
+     If a backup does not contain a boot disk, it will impossible to restore the VM from such a copy.
+     
+     
+
+     </warn>
+     
+     
+     
+     
+     
 
    - (Optional) Add a comment.
 
 1. Click the **Create backup** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating backup copy via instance page {params[number=1.2;position=prefix;anchor=backup-copy-create-via-instance]}
 
-## Creating backup copy via instance page
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Create a backup copy of the required object via its instance page:
 
-   {tabs}
-
-   {tab(Virtual machine)}
+   <tabs>
+   <tablist>
+   <tab>Virtual machine</tab>
+   <tab>Database</tab>
+   <tab>Analytical database</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Go to **Cloud Servers → Virtual machines**.
    1. Click ![ ](/en/assets/more-icon.svg "inline") for the required VM and select **Create backup**.
    1. (Optional) Add a comment.
    1. (Optional) Select the disks connected to the VM that you want to save in its backup. By default, all disks will be saved.
 
-      {include(/en/_includes/_backup_plan_create_change.md)[tags=restore]}
+      
+      
+      
+      
+      <warn>
+
+      
+      
+      If a backup does not contain a boot disk, it will impossible to restore the VM from such a copy.
+      
+      
+
+      </warn>
+      
+      
+      
+      
+      
 
    1. Click the **Create backup** button.
 
-   {/tab}
-
-   {tab(Database)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Go to **Databases → Database instances**.
    1. Click ![ ](/en/assets/more-icon.svg "inline") for the required instance and select **Create backup**.
    1. (Optional) Add a comment.
    1. Click the **Create backup** button.
 
-   {/tab}
-
-   {tab(Analytical database)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Go to **Analytical DB → Instances**.
    1. Click ![ ](/en/assets/more-icon.svg "inline") for the required instance and select **Create backup**.
    1. (Optional) Add a comment.
    1. Click the **Create backup** button.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Creating backup copy of virtual machine via catalog of services {params[number=1.3;position=prefix;anchor=backup-copy-create-via-catalog]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-## Creating backup copy of virtual machine via catalog of services
 
-{tabs}
-
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. On the main page, click the **All possibilities** button.
@@ -100,10 +161,26 @@ Backups are stored in the VK Object Storage with the Backup storage class.
    - (Optional) Add a comment.
    - (Optional) Select the disks connected to the VM that you want to save in its backup. By default, all disks will be saved.
 
-     {include(/en/_includes/_backup_plan_create_change.md)[tags=restore]}
+     
+     
+     
+     
+     <warn>
+
+     
+     
+     If a backup does not contain a boot disk, it will impossible to restore the VM from such a copy.
+     
+     
+
+     </warn>
+     
+     
+     
+     
+     
 
 1. Click the **Create backup** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

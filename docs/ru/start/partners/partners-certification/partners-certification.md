@@ -1,12 +1,12 @@
-# {heading(Сертификация ПО партнеров)[id=partners-certification]}
+# Сертификация ПО партнеров {params[number=1;position=prefix;anchor=partners-certification]}
 
-Сертификация нужна, чтобы удостовериться в технологической совместимости ПО {linkto(../about-partners#start-about-partners)[text=партнеров]} с облачной экосистемой VK. Благодаря сертификации можно ускорить интеграцию партнерского продукта на платформу {var(cloud)}, избежав рисков при внедрении и эксплуатации.
+Сертификация нужна, чтобы удостовериться в технологической совместимости ПО [партнеров](../about-partners#start-about-partners) с облачной экосистемой VK. Благодаря сертификации можно ускорить интеграцию партнерского продукта на платформу VK Cloud, избежав рисков при внедрении и эксплуатации.
 
 В результате партнер получает сертификат, который подтверждает соответствие продукта всем установленным критериям совместимости и может быть использован в промоматериалах.
 
 VK Tech публикует сертификаты продуктов на [специальной странице](https://cloud.vk.ru/sertifikatsiya-tekhnologicheskoy-sovmestimosti).
 
-## {heading(Порядок сертификации ПО)[id=partners-certification-order]}
+## Порядок сертификации ПО {params[number=1.1;position=prefix;anchor=partners-certification-order]}
 
 Во время сертификации специалисты VK Tech совместно с сотрудниками поставщика ПО вручную тестируют программный продукт. Этапы сертификации:
 
@@ -19,45 +19,52 @@ VK Tech публикует сертификаты продуктов на [сп�
 1. Компания VK Tech принимает решение о прохождении (или не прохождении) сертификационных тестов на основании протокола.
 1. При успешном прохождении тестов поставщик получает сертификат совместимости ПО.
 
-## {heading(1. Отправьте заявку на сертификацию)[id=partners-certification-request]}
+## 1. Отправьте заявку на сертификацию {params[number=1.2;position=prefix;anchor=partners-certification-request]}
 
 Чтобы начать процесс сертификации ПО, заполните [форму](https://cloud.vk.ru/partner/#partners-cert).
 
 С вами свяжется сотрудник компании VK Tech для уточнения введенных данных, согласования сроков сертификации и обсуждения организационных вопросов.
 
-## {heading(2. Подготовьте стенд для проведения испытаний)[id=partners-certification-stand]}
+## 2. Подготовьте стенд для проведения испытаний {params[number=1.3;position=prefix;anchor=partners-certification-stand]}
 
-Для проведения сертификационных испытаний нужен отдельный проект на платформе {var(cloud)}.
+Для проведения сертификационных испытаний нужен отдельный проект на платформе VK Cloud.
 
-{note:warn}
+<warn>
+
+
 
 Использование этого проекта для других целей не допускается.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Я не зарегистрирован в VK Cloud</tab>
+<tab>У меня уже есть личный кабинет VK Cloud</tab>
+</tablist>
+<tabpanel>
 
-{tab(Я не зарегистрирован в {var(cloud)})}
 
-1. {linkto(../../../intro/onboarding/account#onboarding-account)[text=Зарегистрируйтесь]} на платформе {var(cloud)}.
 
-   При регистрации для всех новых пользователей автоматически создается проект. Вы можете использовать этот проект для проведения сертификационных испытаний или {linkto(../../../tools-for-using-services/account/instructions/project-settings/create#tools-account-project-create)[text=создать]} новый.
+1. [Зарегистрируйтесь](../../../intro/onboarding/account#onboarding-account) на платформе VK Cloud.
 
-1. Получите {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=PID]} проекта. Он понадобится вам при отправке пакета документов на сертификацию.
+   При регистрации для всех новых пользователей автоматически создается проект. Вы можете использовать этот проект для проведения сертификационных испытаний или [создать](../../../tools-for-using-services/account/instructions/project-settings/create#tools-account-project-create) новый.
 
-{/tab}
+1. Получите [PID](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) проекта. Он понадобится вам при отправке пакета документов на сертификацию.
 
-{tab(У меня уже есть личный кабинет {var(cloud)})}
+</tabpanel>
+<tabpanel>
 
-1. {linkto(../../../tools-for-using-services/account/instructions/project-settings/create#tools-account-project-create)[text=Создайте]} новый проект.
-1. Получите {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=PID]} проекта.
+
+
+1. [Создайте](../../../tools-for-using-services/account/instructions/project-settings/create#tools-account-project-create) новый проект.
+1. Получите [PID](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) проекта.
 Он понадобится вам при отправке пакета документов на сертификацию.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(3. Отправьте пакет документов)[id=partners-certification-send-docs]}
+## 3. Отправьте пакет документов {params[number=1.4;position=prefix;anchor=partners-certification-send-docs]}
 
 Напишите по адресу [tech-cert@vkteam.ru](mailto:tech-cert@vkteam.ru) или вашему менеджеру по работе с партнерами и приложите пакет документов.
 
@@ -69,7 +76,7 @@ VK Tech публикует сертификаты продуктов на [сп�
 
   {/cut}
 
-* Описание архитектуры решения на платформе {var(cloud)} ([пример](../assets/architecture.pdf "download")).
+* Описание архитектуры решения на платформе VK Cloud ([пример](../assets/architecture.pdf "download")).
 * Описание продукта.
 * PID проекта, созданного для проведения испытаний.
 
@@ -80,7 +87,7 @@ VK Tech публикует сертификаты продуктов на [сп�
 * Укажите продукты VK Tech, совместимость с которыми будет подтверждена при сертификации.
 * Укажите желаемые сроки начала сертификационных тестов. Компания VK Tech не гарантирует начало тестов именно в эти сроки, однако приложит все усилия для их соблюдения.
 
-## {heading(4. Дождитесь результатов обработки документов)[id=partners-certification-wait-docs]}
+## 4. Дождитесь результатов обработки документов {params[number=1.5;position=prefix;anchor=partners-certification-wait-docs]}
 
 На этом этапе специалисты VK Tech проверяют документы, переданные в заявке на сертификацию. Проверка включает анализ архитектуры проверочных стендов, полноты приведенных в ПМИ сценариев и схемы развертывания продукта.
 
@@ -88,30 +95,41 @@ VK Tech публикует сертификаты продуктов на [сп�
 
 Результат проверки документов может быть следующим:
 
-[cols="1,2", options="header"]
-|===
-|Результат
-|Комментарии
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Результат</th>
+<th class="tableblock halign-left valign-top">Комментарии</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Проверка документов пройдена</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Если комплект документов полный, а ПМИ достаточны для проведения теста, то специалисты VK Tech проинформируют вас о допуске ПО к сертификации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Проверка документов не пройдена</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Если заявка оформлена некорректно или приведенные ПМИ неполны, вы получите уведомление о необходимости доработать документы</p></td>
+</tr>
+</tbody>
+</table>
 
-|Проверка документов пройдена
-|Если комплект документов полный, а ПМИ достаточны для проведения теста, то специалисты VK Tech проинформируют вас о допуске ПО к сертификации
-
-|Проверка документов не пройдена
-|Если заявка оформлена некорректно или приведенные ПМИ неполны, вы получите уведомление о необходимости доработать документы
-|===
-
-## {heading(5. Разверните инфраструктуру)[id=partners-certification-deploy]}
+## 5. Разверните инфраструктуру {params[number=1.6;position=prefix;anchor=partners-certification-deploy]}
 
 После получения гранта на баланс вашего тестового проекта разверните ПО согласно архитектурным схемам, утвержденным в ПМИ. Инструкции по созданию инстансов и развертыванию сервисов доступны на портале документации, примеры:
 
-* {linkto(../../../kubernetes/k8s/instructions#k8s-instructions)[text=все о создании кластера]};
-* {linkto(../../../computing/iaas/instructions/vm#iaas-vm)[text=все о виртуальных машинах]};
-* {linkto(../../../computing/cloud-desktops/instructions#desktops-instructions)[text=все о виртуальных рабочих столах]};
-* {linkto(../../../networks/vnet/instructions#vnet-instructions)[text=все о виртуальных сетях]}.
+* [все о создании кластера](../../../kubernetes/k8s/instructions#k8s-instructions);
+* [все о виртуальных машинах](../../../computing/iaas/instructions/vm#iaas-vm);
+* [все о виртуальных рабочих столах](../../../computing/cloud-desktops/instructions#desktops-instructions);
+* [все о виртуальных сетях](../../../networks/vnet/instructions#vnet-instructions).
 
 Когда инфраструктура будет подготовлена, сообщите об этом вашему менеджеру по работе с партнерами и согласуйте дату и время проведения испытаний.
 
-## {heading(6. Проведите сертификационные испытания)[id=partners-certification-test]}
+## 6. Проведите сертификационные испытания {params[number=1.7;position=prefix;anchor=partners-certification-test]}
 
 На этом этапе вам необходимо провести тестирование ПО согласно утвержденной методике испытаний.
 
@@ -119,31 +137,44 @@ VK Tech публикует сертификаты продуктов на [сп�
 
 Результаты выполнения тестов фиксируются в протоколе испытаний в электронной или бумажной форме.
 
-## {heading(7. Дождитесь оценки результатов сертификационных испытаний)[id=partners-certification-wait-estimate]}
+## 7. Дождитесь оценки результатов сертификационных испытаний {params[number=1.8;position=prefix;anchor=partners-certification-wait-estimate]}
 
 VK Tech признает проведенные тесты успешными на основании анализа протокола испытаний, составленного во время тестирования. Специалисты сравнивают полученные во время испытаний метрики ПО с ожидаемыми значениями.
 
-{note:info}
+<info>
 
-При сертификации оценивается только совместимость программного продукта с экосистемой сервисов {var(cloud)}. Качество работы продукта, его функциональное наполнение и удобство использование на оценку не влияют.
 
-{/note}
+
+При сертификации оценивается только совместимость программного продукта с экосистемой сервисов VK Cloud. Качество работы продукта, его функциональное наполнение и удобство использование на оценку не влияют.
+
+</info>
 
 Возможные результаты анализа протокола испытаний:
 
-[cols="1,1", options="header"]
-|===
-|Заключение
-|Комментарии
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Заключение</th>
+<th class="tableblock halign-left valign-top">Комментарии</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Полученные характеристики соответствуют ожидаемым значениям</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификационные тесты пройдены успешно, программному продукту присвоен соответствующий сертификат</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Полученные характеристики расходятся с ожидаемыми значениями</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Продукт возвращен поставщику ПО на доработку</p></td>
+</tr>
+</tbody>
+</table>
 
-|Полученные характеристики соответствуют ожидаемым значениям
-|Сертификационные тесты пройдены успешно, программному продукту присвоен соответствующий сертификат
-
-|Полученные характеристики расходятся с ожидаемыми значениями
-|Продукт возвращен поставщику ПО на доработку
-|===
-
-## {heading(8. Получите сертификат совместимости)[id=partners-certification-get]}
+## 8. Получите сертификат совместимости {params[number=1.9;position=prefix;anchor=partners-certification-get]}
 
 Если сертификационные тесты пройдены успешно, то программный продукт получает сертификат совместимости. Сертификат выдается для конкретной версии ПО и соответствующего сервиса компании VK Tech. Срок действия сертификата ограничен, но VK Tech может его продлить.
 
@@ -153,9 +184,9 @@ VK Tech признает проведенные тесты успешными н
 * название и юридический адрес организации, выдавшей сертификат;
 * название и юридический адрес поставщика ПО;
 * полное название сертифицируемого ПО;
-* название, под которым программный продукт попадет в перечень сервисов {var(cloud)};
+* название, под которым программный продукт попадет в перечень сервисов VK Cloud;
 * срок действия.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=partners-certification-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.10;position=prefix;anchor=partners-certification-delete]}
 
-Работающая инфраструктура потребляет вычислительные ресурсы и тарифицируется. Если созданный для проведения сертификационных испытаний проект вам больше не нужен, {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-delete)[text=удалите]} его.
+Работающая инфраструктура потребляет вычислительные ресурсы и тарифицируется. Если созданный для проведения сертификационных испытаний проект вам больше не нужен, [удалите](../../../tools-for-using-services/account/instructions/project-settings/manage#project-delete) его.

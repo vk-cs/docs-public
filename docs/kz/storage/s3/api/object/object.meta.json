@@ -1,16 +1,8 @@
 {
-  "title": "Объект",
-  "shortDescription": "Объектті жүктеу, көшіру, жою, бар екенін тексеру және оның мазмұнын жүктеу",
-  "metaDescription": "VK Object Storage-те объекттермен жұмыс істеудің барлық қолжетімді әдістері: бакеттен объектті жүктеп алу (GetObject), бакетке объектті жүктеу (PutObject), объектті көшіру (CopyObject), объект туралы ақпарат алу (HeadObject), объектті немесе объекттер тобын жою (DeleteObject) (DeleteMultipleObjects)",
-  "sectionTitle": "Объект",
-  "icon": "",
-  "weight": 7,
-  "uuid": "eb4a3910-e268-4185-b9d9-70b8454b4bc2",
-  "build": {
-    "for": [
-      "public",
-      "s3",
-      "s3-pdf"
-    ]
-  }
+    "title": "Объект",
+    "shortDescription": "Объектті жүктеу, көшіру, жою, бар екенін тексеру және оның мазмұнын жүктеу",
+    "metaDescription": "VK Object Storage-те объекттермен жұмыс істеудің барлық қолжетімді әдістері: бакеттен объектті жүктеп алу (GetObject), бакетке объектті жүктеу (PutObject), объектті көшіру (CopyObject), объект туралы ақпарат алу (HeadObject), объектті немесе объекттер тобын жою (DeleteObject) (DeleteMultipleObjects)",
+    "sectionTitle": "Объект",
+    "icon": "",
+    "weight": 7
 }

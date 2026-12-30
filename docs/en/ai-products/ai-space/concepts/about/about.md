@@ -1,8 +1,8 @@
-# {heading(About the service)[id=ai-space-concepts-about]}
+# About the service {params[number=1;position=prefix;anchor=ai-space-concepts-about]}
 
-VK AI Space is a service for accessing generative {linkto(../models#ai-space-concepts-models)[text=models]} through an API without the need to buy GPUs or maintain the models yourself.
+VK AI Space is a service for accessing generative [models](../models#ai-space-concepts-models) through an API without the need to buy GPUs or maintain the models yourself.
 
-## {heading(Tasks the service is suited for)[id=ai-space-about-tasks]}
+## Tasks the service is suited for {params[number=1.1;position=prefix;anchor=ai-space-about-tasks]}
 
 VK AI Space helps you embed generative models into your company's products and workflows. With the service, you can:
 
@@ -13,27 +13,27 @@ VK AI Space helps you embed generative models into your company's products and w
 - Solve problems that require calculations and reasoning.
 - Embed models in integrations and automated processes: models can return responses in a strict JSON format.
 
-## {heading(Service features)[id=ai-space-about-features]}
+## Service features {params[number=1.2;position=prefix;anchor=ai-space-about-features]}
 
-- A single {linkto(../../instructions/models/search-and-view#ai-space-instructions-models-view)[text=model catalog]} from different providers. The catalog shows prices per 1 million tokens, context size, input and output data formats, and benchmark results.
+- A single [model catalog](../../instructions/models/search-and-view#ai-space-instructions-models-view) from different providers. The catalog shows prices per 1 million tokens, context size, input and output data formats, and benchmark results.
 
-- {linkto(../../instructions/models/test#ai-space-instructions-models-test)[text=Model testing]} in the interface, without connecting to an application. You can send the same request to several models and {linkto(../../instructions/models/comparison#ai-space-instructions-models-comparison)[text=compare]} their responses, speed, and cost to choose a model for your task.
+- [Model testing](../../instructions/models/test#ai-space-instructions-models-test) in the interface, without connecting to an application. You can send the same request to several models and [compare](../../instructions/models/comparison#ai-space-instructions-models-comparison) their responses, speed, and cost to choose a model for your task.
 
-- {linkto(../../instructions/models/api#ai-space-instructions-api)[text=Connecting models through the API]}, compatible with the OpenAI API, with ready-made code examples for each model. Applications that already work with the OpenAI API can be moved to VK AI Space without rewriting the code: just replace the base URL, API key, and model ID.
+- [Connecting models through the API](../../instructions/models/api#ai-space-instructions-api), compatible with the OpenAI API, with ready-made code examples for each model. Applications that already work with the OpenAI API can be moved to VK AI Space without rewriting the code: just replace the base URL, API key, and model ID.
 
-- Separate {linkto(../api-keys#ai-space-concepts-api-keys)[text=API access]} for employees and external systems. Employees send requests with personal keys, while applications and integrations use the keys of {linkto(../organization#ai-space-concepts-organization-users)[text=virtual users]}.
+- Separate [API access](../api-keys#ai-space-concepts-api-keys) for employees and external systems. Employees send requests with personal keys, while applications and integrations use the keys of [virtual users](../organization#ai-space-concepts-organization-users).
 
-- Project and user management. Projects are used to separate the work of teams, and {linkto(../roles#ai-space-concepts-roles)[text=roles]} determine what each user can do in the {linkto(../organization#ai-space-concepts-organization-org)[text=organization]} and in the {linkto(../organization#ai-space-concepts-organization-project)[text=project]}.
+- Project and user management. Projects are used to separate the work of teams, and [roles](../roles#ai-space-concepts-roles) determine what each user can do in the [organization](../organization#ai-space-concepts-organization-org) and in the [project](../organization#ai-space-concepts-organization-project).
 
-- Spending control. {linkto(../billing#ai-space-concepts-balance-control)[text=Spending limits]} restrict the amount that an organization, project, user, or external system can spend.
+- Spending control. [Spending limits](../billing#ai-space-concepts-balance-control) restrict the amount that an organization, project, user, or external system can spend.
 
-- Pay-as-you-go payment for consumed tokens from the {linkto(../billing#ai-space-concepts-billing)[text=organization's billing account]}, with no subscriptions or fixed packages.
+- Pay-as-you-go payment for consumed tokens from the [organization's billing account](../billing#ai-space-concepts-billing), with no subscriptions or fixed packages.
 
-- {linkto(../../instructions/billing/statistics#ai-space-instructions-billing-statistics)[text=Usage statistics]} by projects, users, and models with export to XLSX.
+- [Usage statistics](../../instructions/billing/statistics#ai-space-instructions-billing-statistics) by projects, users, and models with export to XLSX.
 
-## {heading(What's next)[id=ai-space-about-next]}
+## What's next {params[number=1.3;position=prefix;anchor=ai-space-about-next]}
 
-- {linkto(../../quick-start#ai-space-quick-start)[text=Complete the Quick start]}.
-- {linkto(../models#ai-space-concepts-models)[text=Learn about the model types]}.
-- {linkto(../roles#ai-space-concepts-roles)[text=Learn about the role-based access model]}.
-- {linkto(../billing#ai-space-concepts-balance-control)[text=Learn about spending limits]}.
+- [Complete the Quick start](../../quick-start#ai-space-quick-start).
+- [Learn about the model types](../models#ai-space-concepts-models).
+- [Learn about the role-based access model](../roles#ai-space-concepts-roles).
+- [Learn about spending limits](../billing#ai-space-concepts-balance-control).

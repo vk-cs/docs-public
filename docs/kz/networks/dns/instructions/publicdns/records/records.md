@@ -1,12 +1,19 @@
-# {heading(Ресурс жазбалары)[id=dns-records]}
+# Ресурс жазбалары {params[number=1;position=prefix;anchor=dns-records]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} DNS қызметі арқылы меншікті DNS-серверлер орналастырмай-ақ аймақтарыңыз бен жазбаларыңызды DNS-те жариялауға болады. Жария DNS интернетте көрінетін DNS-аймақтарды басқарады.
 
-## {heading(Рөлдік модельді баптау)[id=dns-records-role-model]}
+<info>
 
-Жария DNS-пен жұмыс істеу үшін [жеке кабинет](https://kz.cloud.vk.kz/app/) пайдаланушыларына арналған {linkto(../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=рөлдерді]} {var(cloud)} баптаңыз:
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud DNS қызметі арқылы меншікті DNS-серверлер орналастырмай-ақ аймақтарыңыз бен жазбаларыңызды DNS-те жариялауға болады. Жария DNS интернетте көрінетін DNS-аймақтарды басқарады.
+
+## Рөлдік модельді баптау {params[number=1.1;position=prefix;anchor=dns-records-role-model]}
+
+Жария DNS-пен жұмыс істеу үшін [жеке кабинет](https://kz.cloud.vk.kz/app/) пайдаланушыларына арналған [рөлдерді](../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) VK Cloud баптаңыз:
 
 - DNS-аймақтары мен ресурс жазбаларын қарауға арналған рөл:
 
@@ -18,26 +25,32 @@
   - Желі әкімшісі.
   - Суперәкімші.
 
-## {heading(Квоталар мен лимиттер)[id=dns-records-quotas-limits]}
+## Квоталар мен лимиттер {params[number=1.2;position=prefix;anchor=dns-records-quotas-limits]}
 
 - Жоба ішіндегі DNS-аймақтарының ең көп саны — 100.
 - Бір DNS-аймағы үшін әрбір түрдегі ресурс жазбаларының ең көп саны — 500.
 
-## {heading(DNS-аймақтар тізімін қарау)[id=dns-records-zone-list]}
+## DNS-аймақтар тізімін қарау {params[number=1.3;position=prefix;anchor=dns-records-zone-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `GET /v2/dns/` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/` пайдаланыңыз.
 
 Сұрау мысалы:
 
@@ -68,19 +81,24 @@ content-length: 329
     "status": "pending"
 }]
 ```
-{/tab}
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(DNS-аймақты құру)[id=dns-records-zone-add]}
+## DNS-аймақты құру {params[number=1.4;position=prefix;anchor=dns-records-zone-add]}
 
 DNS-аймақ — ресурстарыңыздың домендік атауларын біріктіретін, олардың ресурс жазбаларын қамтитын логикалық бірлестік.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 1. **Аймақ қосу** түймесін басыңыз.
@@ -88,9 +106,13 @@ DNS-аймақ — ресурстарыңыздың домендік атаул�
 
    - **DNS-аймақ**: құрылатын аймақтың атауы, мысалы, бұрын сатып алынған домен.
 
-     {note:info}
+     <info>
+
+     
      DNS-аймақ атауында кемінде бір нүкте болуы керек, ол нүктемен немесе цифрлармен аяқталмауы тиіс.
-     {/note}
+     
+
+     </info>
 
    - **Контактный email**: аймақ әкімшісінің поштасы.
    - **Time to expire**: бастапқы NS-сервер жауап бермеген жағдайда, екінші NS-сервер осы аймақ бойынша сұрауларға жауап беруді тоқтататын уақыт (секундпен). Мәні **Time to refresh** және **Time to retry** өрістеріндегі мәндердің қосындысынан үлкен болуы тиіс.
@@ -99,13 +121,14 @@ DNS-аймақ — ресурстарыңыздың домендік атаул�
    - **Time to live (TTL)**: аймақтағы сұрауға теріс жауап қайтарылған кездегі кэштің өмір сүру уақыты.
 
 1. **Аймақ қосу** түймесін басыңыз.
-1. Аймақты басқаруды {var(cloud)} DNS-серверлеріне делегирлеу үшін [көрсетілген](https://kz.cloud.vk.kz/app/services/dns/list) доменнің иесіне хабарласыңыз.
+1. Аймақты басқаруды VK Cloud DNS-серверлеріне делегирлеу үшін [көрсетілген](https://kz.cloud.vk.kz/app/services/dns/list) доменнің иесіне хабарласыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `POST /v2/dns/` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `POST /v2/dns/` пайдаланыңыз.
 
 Сұрау мысалы:
 
@@ -148,30 +171,38 @@ content-length: 319
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Көптеген провайдерлерде аймақты басқаруды өз бетінше делегирлеуге болады. Мұны қалай жасау керегі туралы сұрақтарыңыз болса, [көрсетілген](https://kz.cloud.vk.kz/app/services/dns/list) доменнің иесінен көмек сұраңыз.
-{/note}
 
-## {heading(DNS-аймақты қарау)[id=dns-records-zone-view]}
+</info>
 
-{tabs}
+## DNS-аймақты қарау {params[number=1.5;position=prefix;anchor=dns-records-zone-view]}
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 1. Қажетті аймақ үшін ![ ](../../../../../assets/more-icon.svg "inline") түймесін басып, **Редактировать** тармағын таңдаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `GET /v2/dns/<dns-uuid>` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/<dns-uuid>` пайдаланыңыз.
 
 Сұрау мысалы:
 
@@ -203,27 +234,32 @@ content-length: 321
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## DNS-аймақты өңдеу {params[number=1.6;position=prefix;anchor=dns-records-zone-edit]}
 
-## {heading(DNS-аймақты өңдеу)[id=dns-records-zone-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 1. Қажетті аймақ үшін ![ ](../../../../../assets/more-icon.svg "inline") түймесін басып, **Редактировать** тармағын таңдаңыз.
 1. Өзгерістер енгізіп, **Өзгерістерді сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `PUT /v2/dns/<dns-uuid>` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `PUT /v2/dns/<dns-uuid>` пайдаланыңыз.
 
 Сұрау мысалы:
 
@@ -258,11 +294,10 @@ content-length: 330
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(DNS ішкі аймағын құру)[id=dns-records-subzone-add]}
+## DNS ішкі аймағын құру {params[number=1.7;position=prefix;anchor=dns-records-subzone-add]}
 
 Ішкі аймақ — ағымдағы аймақтан бір деңгей төмен орналасқан DNS-аймақ. Мысалы, `example.com` домені үшін ішкі аймақ `subzone.example.com` болады.
 
@@ -271,37 +306,49 @@ content-length: 330
 - Негізгі аймақ орналасқан сол жобада. Бұл тәсіл ішкі аймақтың ресурс жазбаларын негізгі аймақтың жазбаларынан бөлу үшін қолданылады.
 - Үшінші тарап DNS-провайдерінде.
 
-{note:warn}
+<warn>
+
+
 Басқа жобадағы аймақ үшін ішкі аймақ құруға болмайды.
-{/note}
 
-{var(cloud)} жобасында ішкі аймақ құру үшін ішкі аймақтың атауымен ішкі аймақты {var(cloud)} DNS-серверлеріне қайта делегирлейтін NS түріндегі екі ресурс жазбасын {linkto(#dns-records-zone-add)[text=жасаңыз]}.
+</warn>
 
-{note:info}
+VK Cloud жобасында ішкі аймақ құру үшін ішкі аймақтың атауымен ішкі аймақты VK Cloud DNS-серверлеріне қайта делегирлейтін NS түріндегі екі ресурс жазбасын [жасаңыз](#dns-records-zone-add).
+
+<info>
+
+
 Ішкі аймақты үшінші тарап провайдерінде құрғыңыз келсе, құрылған NS-жазбалар үшінші тарап провайдерінің DNS-серверлерін көрсетуі тиіс.
-{/note}
+
+</info>
 
 NS-жазбаларды құрғаннан кейін делегирленген ішкі домен үшін аймақ құра аласыз.
 
-## {heading(DNS-аймақты жою)[id=dns-records-zone-delete]}
+## DNS-аймақты жою {params[number=1.8;position=prefix;anchor=dns-records-zone-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірнеше аймақты бірден жоюға болады.
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 1. Қажетті аймақ үшін ![ ](../../../../../assets/more-icon.svg "inline") түймесін басып, **Удалить** тармағын таңдаңыз.
 1. Әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдісін]} `DELETE /v2/dns/<dns-uuid>` пайдаланыңыз.
+
+[әдісін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `DELETE /v2/dns/<dns-uuid>` пайдаланыңыз.
 
 Сұрау мысалы:
 
@@ -317,19 +364,18 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/6f981b26
 HTTP/1.1 204 No Content
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Ресурс жазбаларын қосу)[id=dns-records-add]}
+## Ресурс жазбаларын қосу {params[number=1.9;position=prefix;anchor=dns-records-add]}
 
 Ресурс жазба — домендік атаулар жүйесіндегі доменнің DNS-жазбасы. Олардың көмегімен домендік атауларға келіп түсетін сұрауларды қайда бағыттау керектігін анықтайсыз және домен туралы қосымша ақпарат бересіз.
 
-{var(cloud)} ресурс жазбаларының мынадай түрлерін қолдайды:
+VK Cloud ресурс жазбаларының мынадай түрлерін қолдайды:
 
 - `A` — домендік атауды IPv4 мекенжайымен салыстыратын DNS-жазба.
 - `AAAA` — домендік атауды IPv6 мекенжайымен салыстыратын DNS-жазба.
-- `NS` — осы аймақты немесе ішкі аймақты қызмет көрсететін атаулар серверінің мекенжайын қамтитын DNS-жазба. Әдепкі бойынша аймақта екі `NS` жазба орнатылады. Бұл жазбалар доменді басқару құқықтарын {var(cloud)} атаулар серверіне беру үшін домендік атаулардың иесі тарапынан орнатылады.
+- `NS` — осы аймақты немесе ішкі аймақты қызмет көрсететін атаулар серверінің мекенжайын қамтитын DNS-жазба. Әдепкі бойынша аймақта екі `NS` жазба орнатылады. Бұл жазбалар доменді басқару құқықтарын VK Cloud атаулар серверіне беру үшін домендік атаулардың иесі тарапынан орнатылады.
 - `CNAME` — лақап атты домендік атауға байланыстыратын DNS-жазба. Әдетте ішкі доменді (мысалы, `www`) осы ішкі доменнің контенті орналасқан доменге байланыстыру үшін қолданылады.
 - `MX` — электрондық поштаны өңдейтін сервердің мекенжайын хабарлайтын DNS-жазба.
 - `SRV` — кейбір желілік қызметтер үшін хост атауын және сервер портын анықтайтын DNS-жазба.
@@ -337,18 +383,25 @@ HTTP/1.1 204 No Content
 
 Ресурс жазбасын қосу үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 1. Ресурс жазбасын қосу қажет аймақтың атауын басыңыз.
 1. **Жазба қосу** түймесін басыңыз.
 1. **Жазба түрі** мәніне қарай өрістерді толтырыңыз:
 
-   {cut(CNAME)}
+   <details>
+   <summary>CNAME</summary>
+
 
     - **Атауы** (қосылатын лақап ат):
 
@@ -361,8 +414,11 @@ HTTP/1.1 204 No Content
 
    Мысал: `example.com` доменіне нұсқайтын `www.example.com` CNAME-жазбасын құру қажет. Бұл үшін **Атауы** өрісіне `www`, ал **Мәні** өрісіне — `example.com` көрсетіңіз.
 
-   {/cut}
-   {cut(A)}
+   
+   </details>
+   <details>
+   <summary>A</summary>
+
 
     - **Атауы**:
 
@@ -373,8 +429,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: кеш өмір сүру уақыты, секундпен.
     - **IP-мекенжай**: IP-мекенжай (IPv4). Бар ВМ тізімінен таңдаңыз немесе жаңасын көрсетіңіз.
 
-   {/cut}
-   {cut(MX)}
+   
+   </details>
+   <details>
+   <summary>MX</summary>
+
 
     - **Атауы**:
 
@@ -385,8 +444,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: кеш өмір сүру уақыты, секундпен.
     - **Мәні**: пошта серверінің FQDN-мекенжайы. Максималды ұзындығы — 255 таңба. Екі немесе одан да көп ішкі доменнен тұруы керек. Ішкі доменнің максималды ұзындығы — 63 таңба. Тек сандар, латын әріптері, `.` және `-` арнайы таңбалары рұқсат етіледі.
 
-   {/cut}
-   {cut(AAAA)}
+   
+   </details>
+   <details>
+   <summary>AAAA</summary>
+
 
     - **Атауы**:
 
@@ -397,8 +459,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: кеш өмір сүру уақыты, секундпен.
     - **IP-мекенжай**: IP-мекенжай (IPv6).
 
-   {/cut}
-   {cut(SRV)}
+   
+   </details>
+   <details>
+   <summary>SRV</summary>
+
 
     - **Атауы**:
 
@@ -414,8 +479,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: кеш өмір сүру уақыты, секундпен.
     - **Хост**: қызмет орналасқан FQDN-хост. Максималды ұзындығы — 255 таңба. Екі немесе одан да көп ішкі доменнен тұруы керек. Ішкі доменнің максималды ұзындығы — 63 таңба. Тек сандар, латын әріптері, `.` және `-` арнайы таңбалары рұқсат етіледі.
 
-   {/cut}
-   {cut(TXT)}
+   
+   </details>
+   <details>
+   <summary>TXT</summary>
+
 
     - **Атауы**:
 
@@ -426,8 +494,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: кеш өмір сүру уақыты, секундпен.
     - **Мәні**: ресурс жазбасының мәтіндік мәні.
 
-   {/cut}
-   {cut(NS)}
+   
+   </details>
+   <details>
+   <summary>NS</summary>
+
 
     - **Атауы**:
 
@@ -437,19 +508,23 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: кеш өмір сүру уақыты, секундпен.
     - **Мәні**: NS-сервердің мекенжайы, мысалы, `ns1.mcs.mail.ru` немесе `ns2.mcs.mail.ru`.
 
-   {/cut}
+   
+   </details>
 
 1. **Жазба қосу** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-API сипаттамасындағы {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдістерді]} пайдаланыңыз.
+
+API сипаттамасындағы [әдістерді](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) пайдаланыңыз.
 
 Сұрау мысалдары:
 
-{cut(A)}
+<details>
+<summary>A</summary>
+
 
 Сұрау мысалы:
 
@@ -479,9 +554,10 @@ content-length: 147
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>АААА</summary>
 
-{/cut}
-{cut(АААА)}
 
 Сұрау мысалы:
 
@@ -512,9 +588,10 @@ content-length: 160
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Сұрау мысалы:
 
@@ -541,9 +618,10 @@ content-length: 155
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Сұрау мысалы:
 
@@ -571,9 +649,10 @@ content-length: 178
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Сұрау мысалы:
 
@@ -600,9 +679,10 @@ content-length: 161
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Сұрау мысалы:
 
@@ -640,9 +720,10 @@ content-length: 204
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Сұрау мысалы:
 
@@ -673,33 +754,39 @@ content-length: 167
     "ttl": 86400
 }
 ```
+</details>
 
-{/cut}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Ресурс жазбаларының тізімін қарау {params[number=1.10;position=prefix;anchor=dns-records-list]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Ресурс жазбаларының тізімін қарау)[id=dns-records-list]}
 
-{tabs}
 
-{tab(Жеке кабинет)}
-
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 1. Ресурс жазбаларын қарау қажет аймақтың атауын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдістерін]} API спецификациясынан пайдаланыңыз.
+
+[әдістерін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) API спецификациясынан пайдаланыңыз.
 
 Сұрау мысалдары:
 
-{cut(A)}
+<details>
+<summary>A</summary>
+
 
 Сұрау мысалы:
 
@@ -733,9 +820,10 @@ content-length: 298
     }
 ]
 ```
+</details>
+<details>
+<summary>AAAA</summary>
 
-{/cut}
-{cut(AAAA)}
 
 Сұрау мысалы:
 
@@ -769,9 +857,10 @@ content-length: 324
     }
 ]
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Сұрау мысалы:
 
@@ -798,9 +887,10 @@ content-length: 162
     }
 ]
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Сұрау мысалы:
 
@@ -828,9 +918,10 @@ content-length: 180
     }
 ]
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Сұрау мысалы:
 
@@ -871,9 +962,10 @@ content-length: 487
     }
 ]
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Сұрау мысалы:
 
@@ -903,9 +995,10 @@ content-length: 206
     }
 ]
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Сұрау мысалы:
 
@@ -932,34 +1025,40 @@ content-length: 169
     }
 ]
 ```
+</details>
 
-{/cut}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Ресурс жазбаларының параметрлерін қарау {params[number=1.11;position=prefix;anchor=dns-records-view]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Ресурс жазбаларының параметрлерін қарау)[id=dns-records-view]}
 
-{tabs}
 
-{tab(Жеке кабинет)}
-
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 1. Ресурс жазбасын қарау қажет аймақтың атауын басыңыз.
 1. Қажетті жазба үшін ![ ](../../../../../assets/more-icon.svg "inline") түймесін басып, **Редактировать** тармағын таңдаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдістерін]} API спецификациясынан пайдаланыңыз.
+
+[әдістерін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) API спецификациясынан пайдаланыңыз.
 
 Сұрау мысалдары:
 
-{cut(A)}
+<details>
+<summary>A</summary>
+
 
 Сұрау мысалы:
 
@@ -984,9 +1083,10 @@ content-length: 147
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>AAAA</summary>
 
-{/cut}
-{cut(AAAA)}
 
 Сұрау мысалы:
 
@@ -1011,9 +1111,10 @@ content-length: 160
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Сұрау мысалы:
 
@@ -1038,9 +1139,10 @@ content-length: 155
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Сұрау мысалы:
 
@@ -1066,9 +1168,10 @@ content-length: 178
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Сұрау мысалы:
 
@@ -1094,9 +1197,10 @@ content-length: 161
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Сұрау мысалы:
 
@@ -1124,9 +1228,10 @@ content-length: 204
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Сұрау мысалы:
 
@@ -1151,35 +1256,41 @@ content-length: 167
     "ttl": 86400
 }
 ```
+</details>
 
-{/cut}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Ресурс жазбаларын өңдеу {params[number=1.12;position=prefix;anchor=dns-records-edit]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Ресурс жазбаларын өңдеу)[id=dns-records-edit]}
 
-{tabs}
 
-{tab(Жеке кабинет)}
-
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 1. Ресурс жазбасын өзгерту қажет аймақтың атауын басыңыз.
 1. Қажетті жазба үшін ![ ](../../../../../assets/more-icon.svg "inline") түймесін басып, **Редактировать** тармағын таңдаңыз.
 1. Өзгерістер енгізіп, **Өзгерістерді сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдістерін]} API спецификациясынан пайдаланыңыз.
+
+[әдістерін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) API спецификациясынан пайдаланыңыз.
 
 Сұрау мысалдары:
 
-{cut(A)}
+<details>
+<summary>A</summary>
+
 
 Сұрау мысалы:
 
@@ -1205,9 +1316,10 @@ content-length: 147
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>AAAA</summary>
 
-{/cut}
-{cut(AAAA)}
 
 Сұрау мысалы:
 
@@ -1234,9 +1346,10 @@ content-length: 160
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Сұрау мысалы:
 
@@ -1262,9 +1375,10 @@ content-length: 155
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Сұрау мысалы:
 
@@ -1291,9 +1405,10 @@ content-length: 179
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Сұрау мысалы:
 
@@ -1319,9 +1434,10 @@ content-length: 164
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Сұрау мысалы:
 
@@ -1350,9 +1466,10 @@ content-length: 204
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Сұрау мысалы:
 
@@ -1378,35 +1495,41 @@ content-length: 171
     "ttl": 86400
 }
 ```
+</details>
 
-{/cut}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Ресурс жазбаларын жою {params[number=1.13;position=prefix;anchor=dns-records-delete]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Ресурс жазбаларын жою)[id=dns-records-delete]}
 
-{tabs}
-
-{tab(Жеке кабинет)}
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірнеше жазбаны бірден жоюға болады.
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жобаны таңдаңыз.
 1. **DNS** → **DNS-аймақтары** бөліміне өтіңіз.
 1. Ресурс жазбасын жою қажет аймақтың атауын басыңыз.
 1. Қажетті жазба үшін ![ ](../../../../../assets/more-icon.svg "inline") түймесін басып, **Удалить** тармағын таңдаңыз.
 1. Әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=әдістерін]} API спецификациясынан пайдаланыңыз.
 
-{cut(A)}
+[әдістерін](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) API спецификациясынан пайдаланыңыз.
+
+<details>
+<summary>A</summary>
+
 
 Сұрау мысалы:
 
@@ -1421,9 +1544,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>AAAA</summary>
 
-{/cut}
-{cut(AAAA)}
 
 Сұрау мысалы:
 
@@ -1438,9 +1562,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Сұрау мысалы:
 
@@ -1454,9 +1579,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Сұрау мысалы:
 
@@ -1470,9 +1596,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Сұрау мысалы:
 
@@ -1486,9 +1613,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Сұрау мысалы:
 
@@ -1502,9 +1630,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Сұрау мысалы:
 
@@ -1518,9 +1647,7 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
 
-{/cut}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

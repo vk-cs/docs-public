@@ -1,6 +1,13 @@
-# {heading(MongoDB)[id=dbaas-concepts-mongodb]}
+# MongoDB {params[number=1;position=prefix;anchor=dbaas-concepts-mongodb]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 MongoDB — C++ тілінде жазылған, бастапқы коды ашық, NoSQL түріндегі құжатқа бағдарланған СУБД. Бұл СУБД деректерді JSON-ға ұқсас пішімі бар құжаттар топтамалары түрінде сақтайды. MongoDB мына жағдайларда тиімді:
 
@@ -11,10 +18,10 @@ MongoDB, мысалы, тауар каталогтарын, геоаналити
 
 Толығырақ [MongoDB ресми құжаттамасында](https://docs.mongodb.com/).
 
-VK Cloud-та қолдау көрсетілетін MongoDB нұсқаларының тізімі осы деректер қоры инстансын {linkto(../../../instructions/create#dbaas-create)[text=құру]} кезінде қолжетімді.
+VK Cloud-та қолдау көрсетілетін MongoDB нұсқаларының тізімі осы деректер қоры инстансын [құру](../../../instructions/create#dbaas-create) кезінде қолжетімді.
 
-## {heading(Әрі қарай не істеу керек?)[id=dbaas-mongodb-whats-next]}
+## Әрі қарай не істеу керек? {params[number=1.1;position=prefix;anchor=dbaas-mongodb-whats-next]}
 
-- Деректер қоры инстансын {linkto(../../../instructions/create#dbaas-create)[text=құрыңыз]}.
-- Деректер қорына {linkto(../../../connect#dbaas-connect)[text=қосылыңыз]}.
-- Қолжетімді деректер қоры кеңейтімдерімен {linkto(../../extensions#dbaas-concepts-extensions)[text=танысыңыз]}.
+- Деректер қоры инстансын [құрыңыз](../../../instructions/create#dbaas-create).
+- Деректер қорына [қосылыңыз](../../../connect#dbaas-connect).
+- Қолжетімді деректер қоры кеңейтімдерімен [танысыңыз](../../extensions#dbaas-concepts-extensions).

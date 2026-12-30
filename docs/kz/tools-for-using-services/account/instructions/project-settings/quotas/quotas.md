@@ -1,43 +1,54 @@
-# {heading(Жоба квоталарын басқару)[id=tools-account-project-quotas]}
+# Жоба квоталарын басқару {params[number=1;position=prefix;anchor=tools-account-project-quotas]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Жоба квоталарын көру)[id=project-view-quotas]}
 
-{ifdef(public)}
-{tabs}
+<info>
 
-{tab(Жеке кабинет)}
-{/ifdef}
 
-Ең жиі пайдаланылатын {linkto(../../../concepts/resources#tools-account-concepts-resources)[text=ресурстарға]} квоталар {ifdef(public)}[жеке кабинеттің](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=жеке кабинетінің]}{/ifndef} басты бетінде көрсетіледі.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Жоба квоталарын көру {params[number=1.1;position=prefix;anchor=project-view-quotas]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+Ең жиі пайдаланылатын [ресурстарға](../../../concepts/resources#tools-account-concepts-resources) квоталар [жеке кабинеттің](https://kz.cloud.vk.kz/app/) басты бетінде көрсетіледі.
 
 Квоталардың толығырақ тізімін көріп, тізімдегі әр квота туралы толық ақпарат алу үшін:
 
-{ifdef(public)}
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
-{/ifdef}
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 
-{include(../../../../../_includes/_project_quotas.md)[tags=manage]}
 
-{ifdef(public)}
-Жоба үшін квоталардың кеңейтілген тізімін OpenStack CLI арқылы алуға болады. Барлық квоталар және оларды арттыру мүмкіндіктері туралы ақпарат {linkto(../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталар және лимиттер]} бөлімінде.
 
-{/tab}
 
-{tab(OpenStack CLI)}
+Жоба үшін квоталардың кеңейтілген тізімін OpenStack CLI арқылы алуға болады. Барлық квоталар және оларды арттыру мүмкіндіктері туралы ақпарат [Квоталар және лимиттер](../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits) бөлімінде.
+
+</tabpanel>
+<tabpanel>
+
+
 
 Жоба үшін квоталардың кеңейтілген тізімін алу үшін:
 
-1. OpenStack клиенті {linkto(../../../../cli/openstack-cli#openstack-install)[text=орнатылғанын]} және онымен жұмыс істеу үшін {linkto(../../../../cli/openstack-cli#openstack-install-package)[text=қажетті пакеттер орнатылғанын]} тексеріңіз.
-1. Жобада {linkto(../../../../cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+1. OpenStack клиенті [орнатылғанын](../../../../cli/openstack-cli#openstack-install) және онымен жұмыс істеу үшін [қажетті пакеттер орнатылғанын](../../../../cli/openstack-cli#openstack-install-package) тексеріңіз.
+1. Жобада [аутентификациядан өтіңіз](../../../../cli/openstack-cli#openstack-authorize).
 1. Консольге команданы енгізіңіз:
 
    ```console
    openstack quota show
    ```
 
-   {cut(Мәскеу регионы үшін команданың шығару мысалы)}
+   <details>
+   <summary>Мәскеу регионы үшін команданың шығару мысалы</summary>
+
 
    ```console
    +----------------------------+--------------------------------------------------+
@@ -142,9 +153,10 @@
    | volumes_ssd                | -1                                               |
    +----------------------------+--------------------------------------------------+
    ```
-   {/cut}
+   
+   </details>
 
-   Квота үшін `-1` мәні «шектеусіз» дегенді білдіреді. Тізімдегі квоталар қандай ресурстарға сәйкес келетіні туралы {linkto(../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталар және лимиттер]} бөлімінен оқыңыз.
+   Квота үшін `-1` мәні «шектеусіз» дегенді білдіреді. Тізімдегі квоталар қандай ресурстарға сәйкес келетіні туралы [Квоталар және лимиттер](../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits) бөлімінен оқыңыз.
 
 1. Бұрын орнатылған OpenStack-тің қажетті компоненттері бойынша квоталарды қараңыз. Мысалы, `nova` және `cinder` компоненттері бойынша квоталарды бөлек шығару үшін келесі командаларды орындаңыз:
 
@@ -156,32 +168,28 @@
    cinder quota-show <ЖОБА_ID>
    ```
 
-   Мұнда `<ЖОБА_ID>` — {linkto(../manage#project-pid-view)[text=жоба идентификаторы]}.
+   Мұнда `<ЖОБА_ID>` — [жоба идентификаторы](../manage#project-pid-view).
 
    OpenStack-тің басқа компоненттерінің (`manila`, `octavia`, `trove` және т.б.) квоталарын сәйкес пакеттердің командаларымен қарауға болады. Команда синтаксисі компонентке және клиент нұсқасына байланысты. Егер пакетте `quota-show` командасы болса, оның синтаксисін `<КОМПОНЕНТ> help quota-show` командасымен білуге болады, мысалы, `manila help quota-show`. Толығырақ — [OpenStack ресми құжаттамасында](https://docs.openstack.org/python-openstackclient/latest/).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-{note:info}
-Квоталарды өзгерту үшін {var(cloud)} әкімшісіне жүгініңіз.
-{/note}
-{/ifdef}
 
-{ifdef(public)}
+## Жоба квоталарын арттыру {params[number=1.2;position=prefix;anchor=project-increase-quota]}
 
-## {heading(Жоба квоталарын арттыру)[id=project-increase-quota]}
+Квоталарды арттыру жоба иесінің [рөліне](../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) ие пайдаланушы атынан арнайы форма арқылы орындалады:
 
-Квоталарды арттыру жоба иесінің {linkto(../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=рөліне]} ие пайдаланушы атынан арнайы форма арқылы орындалады:
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 1. Жеке кабинеттің жоғарғы жағындағы жоба атауын басып, **Квоталарды басқару** тармағын таңдаңыз.
 1. **Квоталар қосу** түймесін басыңыз. Квоталарды арттыру формасы ашылады.
 1. Егер жоба үшін жедел немесе автоматты квота арттыруға рұқсат етілген болса, сұраныс түрін таңдау мүмкін болады. Олардың бірін таңдаңыз:
@@ -210,11 +218,12 @@
    - **Жіберу** түймесін басыңыз. Менеджерге сұраныс құрылады.
    - **Арттыру** түймесін басыңыз. Квоталар автоматты түрде арттырылады. Тек жедел немесе автоматты квота арттыруға рұқсат етілген жобалар үшін қолжетімді.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
-GeekBrains бағдарламасының қатысушылары үшін квоталарды арттыру туралы ақпарат {linkto(../../../faq#tools-account-faq)[text=Сұрақтар мен жауаптарда]} берілген.
-{/note}
-{/ifdef}
+
+GeekBrains бағдарламасының қатысушылары үшін квоталарды арттыру туралы ақпарат [Сұрақтар мен жауаптарда](../../../faq#tools-account-faq) берілген.
+
+</info>

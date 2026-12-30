@@ -1,82 +1,102 @@
-# {heading(Управление кластером Spark)[id=mlspark-instructions-manage-cluster]}
+# Управление кластером Spark {params[number=1;position=prefix;anchor=mlspark-instructions-manage-cluster]}
 
-## {heading(Запуск кластера)[id=mlspark-instructions-manage-cluster-launch]}
+## Запуск кластера {params[number=1.1;position=prefix;anchor=mlspark-instructions-manage-cluster-launch]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **ML Platform** → **Spark в k8s**.
 1. Выполните одно из действий:
    - Выберите с помощью флажка нужный кластер, затем нажмите кнопку **Запустить**. Это групповая операция: при необходимости можно запустить сразу несколько остановленных кластеров, выбрав их с помощью флажков.
    - Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Запустить**.
 1. Подтвердите выполнение операции.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Остановка кластера {params[number=1.2;position=prefix;anchor=mlspark-instructions-manage-cluster-stop]}
 
-## {heading(Остановка кластера)[id=mlspark-instructions-manage-cluster-stop]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **ML Platform** → **Spark в k8s**.
 1. Выполните одно из действий:
    - Выберите с помощью флажка нужный кластер, затем нажмите кнопку **Остановить**. Это групповая операция: при необходимости можно остановить сразу несколько активных кластеров, выбрав их с помощью флажков.
    - Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Остановить**.
 1. Подтвердите выполнение операции.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Получение информации о кластере {params[number=1.3;position=prefix;anchor=mlspark-instructions-manage-cluster-get-info]}
 
-## {heading(Получение информации о кластере)[id=mlspark-instructions-manage-cluster-get-info]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **ML Platform** → **Spark в k8s**.
 1. Нажмите на имя нужного кластера.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Изменение типа виртуальной машины для master-узлов {params[number=1.4;position=prefix;anchor=mlspark-instructions-manage-cluster-change-vmtype]}
 
-## {heading(Изменение типа виртуальной машины для master-узлов)[id=mlspark-instructions-manage-cluster-change-vmtype]}
+<warn>
 
-{note:warn}Изменить тип виртуальной машины можно, только когда кластер запущен.{/note}
+Изменить тип виртуальной машины можно, только когда кластер запущен.
+
+</warn>
 
 Процесс изменения подробно описан в разделе [Масштабирование узлов кластера](/ru/kubernetes/k8s/concepts/scale).
 
-## {heading(Подключение к кластеру)[id=mlspark-instructions-manage-cluster-connect]}
+## Подключение к кластеру {params[number=1.5;position=prefix;anchor=mlspark-instructions-manage-cluster-connect]}
 
-{note:warn}Не используйте для подключения к кластеру файл конфигурации kubectl и ключевую пару.{/note}
+<warn>
 
-Чтобы подключиться к кластеру, используйте токены доступа в личном кабинете {var(cloud)} или библиотеке Cloud ML Platform. Процесс создания токенов подробно описан в разделе [Аутентификация и авторизация](/ru/ml/spark-to-k8s/ml-platform-library/authz).
+Не используйте для подключения к кластеру файл конфигурации kubectl и ключевую пару.
 
-## {heading(Удаление кластера)[id=mlspark-instructions-manage-cluster-delete]}
+</warn>
 
-{tabs}
+Чтобы подключиться к кластеру, используйте токены доступа в личном кабинете VK Cloud или библиотеке Cloud ML Platform. Процесс создания токенов подробно описан в разделе [Аутентификация и авторизация](/ru/ml/spark-to-k8s/ml-platform-library/authz).
 
-{tab(Личный кабинет)}
+## Удаление кластера {params[number=1.6;position=prefix;anchor=mlspark-instructions-manage-cluster-delete]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **ML Platform** → **Spark в k8s**.
 1. Выполните одно из действий:
    - Выберите с помощью флажка нужный кластер, затем нажмите кнопку **Удалить**. Это групповая операция: при необходимости можно удалить сразу несколько кластеров, выбрав их с помощью флажков.
    - Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Удалить**.
 1. Подтвердите выполнение операции.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

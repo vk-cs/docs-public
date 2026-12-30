@@ -1,161 +1,209 @@
-# {heading(ivkcs_user_data resource)[id=ivkcs_user_data]}
+# ivkcs_user_data resource {params[number=1;position=prefix;anchor=ivkcs_user_data]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:warn}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<warn>
+
+
 
 To use the resource, the service image must contain the [cloud-init](https://cloudinit.readthedocs.io/en/latest) software package.
 
-{/note}
+</warn>
 
-The arguments of the `ivkcs_user_data` resource are given in {linkto(#tab_arguments)[text=table %number]}.
+The arguments of the `ivkcs_user_data` resource are given in [table 1](#tab_arguments).
 
-{caption(Table {counter(table)[id=numb_tab_arguments]} — Arguments of the ivkcs_user_data resource)[align=right;position=above;id=tab_arguments;number={const(numb_tab_arguments)}]}
-[cols="4,5,2,2,2,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
-|Default value
-|Resource recreation upon value change
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_arguments" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Table 1 — Arguments of the ivkcs_user_data resource</div>
+<div class="pp-caption-block__content">
 
-|
-`uuid`
-|
-Service deployment identifier
-|string
-| ![](/ru/assets/check.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 23.5294%;">
+<col style="width: 29.4117%;">
+<col style="width: 11.7647%;">
+<col style="width: 11.7647%;">
+<col style="width: 11.7647%;">
+<col style="width: 11.7648%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+<th class="tableblock halign-left valign-top">Default value</th>
+<th class="tableblock halign-left valign-top">Resource recreation upon value change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`uuid`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Service deployment identifier</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`hosts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+List of host names for agent initialization</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, list items — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`target_os`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Target OS (for details, see the section [The target_os argument](#target_os))</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ssh_private_key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Private key in `RSA` format for host identification. Used together with the `ssh_public_key` argument</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ssh_public_key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Public key in `RSA` format for host identification. Used together with the `ssh_private_key` argument</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ssh_authorized_keys`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Keys for user authentication over SSH. Added to the default user</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, list items — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ca_certificates`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+List of root certificates to be installed in the OS as trusted</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, list items — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`agent_install`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Defines whether to install the agent or not</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`true`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`agent_memory_limit`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+RAM limit for the agent, MB</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`512`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`packages`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Defines which packages must be installed (for details, see the section [The packages argument](#packages))</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">set</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`user_script`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Scripts executed via Cloud-init</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`token_file_path`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path to the file for writing the Marketplace API access token</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`token_rotate`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines whether to enable token rotation or not</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `false`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`token_file_owner`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">User assigned as the owner of the token file</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`token_file_group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Group assigned to the token file</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`hosts`
-|
-List of host names for agent initialization
-|list, list items — string
-| ![](/ru/assets/check.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/check.svg "inline")
+</div>
+</div>
 
-|
-`target_os`
-|
-Target OS (for details, see the section {linkto(#target_os)[text=%text]})
-|string
-| ![](/ru/assets/check.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
+<info>
 
-|
-`ssh_private_key`
-|
-Private key in `RSA` format for host identification. Used together with the `ssh_public_key` argument
-|string
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
 
-|
-`ssh_public_key`
-|
-Public key in `RSA` format for host identification. Used together with the `ssh_private_key` argument
-|string
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-
-|
-`ssh_authorized_keys`
-|
-Keys for user authentication over SSH. Added to the default user
-|list, list items — string
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-
-|
-`ca_certificates`
-|
-List of root certificates to be installed in the OS as trusted
-|list, list items — string
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-
-|
-`agent_install`
-|
-Defines whether to install the agent or not
-|boolean
-| ![](/ru/assets/no.svg "inline")
-|`true`
-| ![](/ru/assets/no.svg "inline")
-
-|
-`agent_memory_limit`
-|
-RAM limit for the agent, MB
-|integer
-| ![](/ru/assets/no.svg "inline")
-|`512`
-| ![](/ru/assets/no.svg "inline")
-
-|
-`packages`
-|
-Defines which packages must be installed (for details, see the section {linkto(#packages)[text=%text]})
-|set
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-
-|`user_script`
-|Scripts executed via Cloud-init
-|list
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-
-|`token_file_path`
-|Path to the file for writing the Marketplace API access token
-|string
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/check.svg "inline")
-
-|`token_rotate`
-|Defines whether to enable token rotation or not
-|boolean
-| ![](/ru/assets/no.svg "inline")
-| `false`
-| ![](/ru/assets/check.svg "inline")
-
-|`token_file_owner`
-|User assigned as the owner of the token file
-|string
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/check.svg "inline")
-
-|`token_file_group`
-|Group assigned to the token file
-|string
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/no.svg "inline")
-| ![](/ru/assets/check.svg "inline")
-|===
-{/caption}
-
-{note:info}
 
 When installing the agent, use the `agent_memory_limit` argument to limit RAM.
 
-{/note}
+</info>
 
 The `ivkcs_user_data` resource returns the `user_data` attribute in the form of a list of strings. The index in the list corresponds to the index of the host passed in the `hosts` argument. The value is a cloud-config configuration in the MIME archive format. Use the obtained value in the `user_data` argument of the `vkcs_compute_instance` resource.
 
-{caption(Example of using the `ivkcs_user_data` resource)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of using the `ivkcs_user_data` resource</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 
 # Creating a key pair
@@ -183,119 +231,171 @@ resource "vkcs_compute_instance" "single" {
   ...
 }
 ```
-{/caption}
 
-## {heading(The target_os argument)[id=target_os]}
+</div>
+</div>
 
-The possible values of the `target_os` argument are given in {linkto(#tab_target_os)[text=table %number]}. Each value corresponds to a specific base image of the cloud platform and a specific configuration of that image (a combination of the OS and the Cloud-init version).
+## The target_os argument {params[number=1.1;position=prefix;anchor=target_os]}
+
+The possible values of the `target_os` argument are given in [table 2](#tab_target_os). Each value corresponds to a specific base image of the cloud platform and a specific configuration of that image (a combination of the OS and the Cloud-init version).
 
 Creation of a correct cloud-config configuration is guaranteed for the base images from the table.
 
-{caption(Table {counter(table)[id=numb_tab_target_os]} — Possible values of the target_os argument)[align=right;position=above;id=tab_target_os;number={const(numb_tab_target_os)}]}
-[cols="3,2,2,2", options="header"]
-|===
-|Value
-|OS
-|Cloud-init version
-|Base OS
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_target_os" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Table 2 — Possible values of the target_os argument</div>
+<div class="pp-caption-block__content">
 
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 22.2222%;">
+<col style="width: 22.2222%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Value</th>
+<th class="tableblock halign-left valign-top">OS</th>
+<th class="tableblock halign-left valign-top">Cloud-init version</th>
+<th class="tableblock halign-left valign-top">Base OS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `freebsd132`
 
-{note:warn}
+<warn>
+
+
 
 Agent installation is not supported.
 
-{/note}
-|FreeBSD 13.2
-|23.1.1
-|FreeBSD
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FreeBSD 13.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">23.1.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FreeBSD</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`debian114`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian 11.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20.4.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ubuntu2204`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ubuntu 22.04</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`redos73`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RedOS 7.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">21.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`centos84`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CentOS 8.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RHEL</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`altserver10`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ALT Server 10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22.3.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`astralinux17`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Astra Linux SE 1.7 «Voronezh»</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Debian</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`almalinux9`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">AlmaLinux 9</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RHEL</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`debian114`
-|Debian 11.4
-|20.4.1
-|Debian
-
-|
-`ubuntu2204`
-|Ubuntu 22.04
-|22.2
-|Debian
-
-|
-`redos73`
-|RedOS 7.3
-|21.4
-|Debian
-
-|
-`centos84`
-|CentOS 8.4
-|19.4
-|RHEL
-
-|
-`altserver10`
-|ALT Server 10
-|22.3.4
-|Debian
-
-|
-`astralinux17`
-|Astra Linux SE 1.7 «Voronezh»
-|20.2
-|Debian
-
-|
-`almalinux9`
-|AlmaLinux 9
-|22.1
-|RHEL
-|===
-{/caption}
+</div>
+</div>
 
 If the table does not contain the required OS, use the value for the closest related OS or the closest base OS. For example, the closest related OS to Ubuntu 21.10 is Ubuntu 22.04, so specify the `ubuntu2204` value.
 
-{note:info}
+<info>
+
+
 
 If the service only requires the agent and SSH keys for VM access `ssh_authorized_keys`, use any value of the `target_os` argument.
 
-{/note}
+</info>
 
 You can find out the ID of the base image in VK Cloud that corresponds to the `target_os` value by running the `openstack image list` command in [OpenStack CLI](/en/tools-for-using-services/cli/openstack-cli). The command outputs a list of all VM images available in the project. For each image, its ID, the `target_os` value, and the status are displayed.
 
-## {heading(The packages argument)[id=packages]}
+## The packages argument {params[number=1.2;position=prefix;anchor=packages]}
 
-The `packages` arguments are given in {linkto(#tab_packages)[text=table %number]}.
+The `packages` arguments are given in [table 3](#tab_packages).
 
-{caption(Table {counter(table)[id=numb_tab_packages]} — The packages arguments)[align=right;position=above;id=tab_packages;number={const(numb_tab_packages)}]}
-[cols="3,3,3,3", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_packages" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Table 3 — The packages arguments</div>
+<div class="pp-caption-block__content">
 
-|
-`name`
-|Package name
-|string
-| ![](/ru/assets/check.svg "inline")
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Package name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`version`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Package version</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`version`
-|Package version
-|string
-| ![](/ru/assets/check.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
-{note:warn}
+<warn>
+
+
 
 For the ALT Server OS, the package name and version must be specified in a special format.
 
-{/note}
+</warn>
 
 To specify the package name and version for the ALT Server OS, use the format:
 
@@ -310,14 +410,22 @@ Here:
 * `<VERSION_PART_1>` — package version value before the first `-` character.
 * `<VERSION_PART_2>` — package version value after the first `-` character.
 
-{caption(Example of a package entry with the name mc and the version 4.8.28-alt1:p10+299225.100.2.1)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of a package entry with the name mc and the version 4.8.28-alt1:p10+299225.100.2.1</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 name: "mc=4.8.28"
 version: "alt1:p10+299225.100.2.1"
 ```
-{/caption}
 
-{caption(Example of the `ivkcs_user_data` resource with package installation)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of the `ivkcs_user_data` resource with package installation</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "ivkcs_user_data" "user_data" {
   uuid      = var.instance_uuid
@@ -335,65 +443,109 @@ resource "ivkcs_user_data" "user_data" {
   }
 }
 ```
-{/caption}
 
-## {heading(The user_script argument)[id=user_script]}
+</div>
+</div>
 
-The `user_script` arguments are given in {linkto(#tab_userscript)[text=table %number]}.
+## The user_script argument {params[number=1.3;position=prefix;anchor=user_script]}
 
-{caption(Table {counter(table)[id=numb_tab_userscript]} — The user_script arguments)[align=right;position=above;id=tab_userscript;number={const(numb_tab_userscript)}]}
-[cols="2,3,1,1", options="header"]
-|===
-|Name
-|Description
-|Format
-|Default value
+The `user_script` arguments are given in [table 4](#tab_userscript).
 
-|`name`
-|Script name. Scripts are executed in alphabetical order
-|string
-| ![](/en/assets/no.svg "inline")
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_userscript" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Table 4 — The user_script arguments</div>
+<div class="pp-caption-block__content">
 
-|`content_type`
-|Script type. Defines when the script will be executed. Possible values:
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 42.8571%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Script name. Scripts are executed in alphabetical order</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`content_type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Script type. Defines when the script will be executed. Possible values:
 
   - `text/x-shellscript-per-boot`;
   - `text/x-shellscript-per-instance`;
-  - `text/x-shellscript-per-once`
-|string
-| ![](/en/assets/no.svg "inline")
+  - `text/x-shellscript-per-once`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`content`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Script body</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|`content`
-|Script body
-|string
-| ![](/en/assets/no.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
-The script execution order is given in {linkto(#tab_scripttype)[text=table %number]}.
+The script execution order is given in [table 5](#tab_scripttype).
 
-{caption(Table {counter(table)[id=numb_tab_scripttype]} — Script types)[align=right;position=above;id=tab_scripttype;number={const(numb_tab_scripttype)}]}
-[cols="1,2,3", options="header"]
-|===
-|Execution order
-|Script type
-|Description
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_scripttype" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Table 5 — Script types</div>
+<div class="pp-caption-block__content">
 
-|1
-|`x-shellscript-per-boot`
-|Executed in alphabetical order every time the system boots
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Execution order</th>
+<th class="tableblock halign-left valign-top">Script type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-shellscript-per-boot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Executed in alphabetical order every time the system boots</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-shellscript-per-instance`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Executed in alphabetical order on the first boot of a new instance</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-shellscript-per-once`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Executed in alphabetical order once. Not run again when the instance changes</p></td>
+</tr>
+</tbody>
+</table>
 
-|2
-|`x-shellscript-per-instance`
-|Executed in alphabetical order on the first boot of a new instance
+</div>
+</div>
 
-|3
-|`x-shellscript-per-once`
-|Executed in alphabetical order once. Not run again when the instance changes
-|===
-{/caption}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of the `ivkcs_user_data` resource with `user_script`</div>
+<div class="pp-caption-block__content">
 
-{caption(Example of the `ivkcs_user_data` resource with `user_script`)[align=left;position=above]}
 ```hcl
 
 resource "ivkcs_user_data" "init" {
@@ -426,7 +578,9 @@ EOT
   }
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 Additional information:
 

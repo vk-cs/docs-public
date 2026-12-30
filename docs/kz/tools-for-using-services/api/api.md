@@ -1,5 +1,12 @@
-# {heading(API)[id=tools-api]}
+# API {params[number=1;position=prefix;anchor=tools-api]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} сервистерін API арқылы басқару. Қосылу ерекшеліктері мен эндпоинттардың сипаттамасы
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud сервистерін API арқылы басқару. Қосылу ерекшеліктері мен эндпоинттардың сипаттамасы

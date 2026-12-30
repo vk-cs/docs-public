@@ -1,22 +1,26 @@
-# {heading(Подготовка GPU-окружения для Machine Learning (ML) и Data Science (DS))[id=gpu-how-to-guides-ml-ds-env]}
+# Подготовка GPU-окружения для Machine Learning (ML) и Data Science (DS) {params[number=1;position=prefix;anchor=gpu-how-to-guides-ml-ds-env]}
 
-После ознакомления с этим руководством вы узнаете, как {linkto(#gpu-how-to-guides-ml-ds-env-configure)[text=подготовить]} окружение для выполнения задач, связанных с Machine Learning (ML) и Data Science (DS), а также {linkto(#gpu-how-to-guides-ml-ds-env-fine-tuning)[text=запустите]} конфигурацию LLM Llama-2-7B Fine-tuning с LoRA в [conda](https://docs.conda.io/projects/conda/en/latest/index.html)-окружении.
+После ознакомления с этим руководством вы узнаете, как [подготовить](#gpu-how-to-guides-ml-ds-env-configure) окружение для выполнения задач, связанных с Machine Learning (ML) и Data Science (DS), а также [запустите](#gpu-how-to-guides-ml-ds-env-fine-tuning) конфигурацию LLM Llama-2-7B Fine-tuning с LoRA в [conda](https://docs.conda.io/projects/conda/en/latest/index.html)-окружении.
 
-## {heading(Подготовительные шаги)[id=gpu-how-to-guides-ml-ds-env-preparation]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=gpu-how-to-guides-ml-ds-env-preparation]}
 
-1. Подготовьте новую {linkto(../../../../computing/gpu/concepts/about#gpu-about-flavors-model)[text=виртуальноую машину с GPU]}, если этого не было сделано ранее.
+1. Подготовьте новую [виртуальноую машину с GPU](../../../../computing/gpu/concepts/about#gpu-about-flavors-model), если этого не было сделано ранее.
 
-   1. {linkto(../../../../computing/gpu/connect#gpu-connect)[text=Подключите]} сервис Cloud GPU, если это не было сделано ранее.
-   1. Запросите в {linkto(../../../../intro/onboarding/contact_support#onboarding-contact-support)[text=технической поддержке]} квоты на шаблон конфигурации ВМ на базе GPU.
-   1. {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте]} виртуальную машину с параметрами:
+   1. [Подключите](../../../../computing/gpu/connect#gpu-connect) сервис Cloud GPU, если это не было сделано ранее.
+   1. Запросите в [технической поддержке](../../../../intro/onboarding/contact_support#onboarding-contact-support) квоты на шаблон конфигурации ВМ на базе GPU.
+   1. [Создайте](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) виртуальную машину с параметрами:
 
-      - {linkto(../../../../computing/gpu/concepts/about#gpu-about-flavors-model)[text=Шаблон конфигурации]} с GPU.
+      - [Шаблон конфигурации](../../../../computing/gpu/concepts/about#gpu-about-flavors-model) с GPU.
 
-         {note:warn}
+         <warn>
+
+         
 
          Для шаблонов конфигураций с vGPU не гарантирована поддержка решений, описанных в этом руководстве.
 
-         {/note}
+         
+
+         </warn>
 
       - ОС с поддержкой нужной версии драйвера. Узнайте доступные версии для предпочитаемого дистрибутива в [репозитории NVIDIA CUDA](https://developer.download.nvidia.com/compute/cuda/repos/).
 
@@ -30,51 +34,69 @@
 
       Остальные параметры установите на свое усмотрение.
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь]} к ВМ.
-1. {linkto(../../instructions/driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux)[text=Установите]} или {linkto(../../instructions/driver-update-linux#gpu-instructions-driver-update-linux)[text=обновите]} драйвер NVIDIA.
+1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к ВМ.
+1. [Установите](../../instructions/driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux) или [обновите](../../instructions/driver-update-linux#gpu-instructions-driver-update-linux) драйвер NVIDIA.
 
-   {note:info}
+   <info>
+
+   
 
    Если для вашей рабочей задачи используются определенные версии компонентов NVIDIA, подберите необходимую для установки или обновления версию драйвера с помощью [матрицы совместимости](https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html).
 
-   {/note}
+   
+
+   </info>
 
 
-## {heading({counter(toc-counter)}. Подготовьте ML-окружение)[id=gpu-how-to-guides-ml-ds-env-configure]}
+## 1. Подготовьте ML-окружение {params[number=1.2;position=prefix;anchor=gpu-how-to-guides-ml-ds-env-configure]}
 
 Подготовить ML-окружение можно одним из способов:
 
 - через установку компонентов CUDA в ОС;
 - через запуск Docker-контейнера из [готового образа](https://hub.docker.com/r/nvidia/cuda/tags) с помощью NVIDIA Container Toolkit.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Системная установка компонентов CUDA</tab>
+<tab>NVIDIA Container Toolkit + Docker</tab>
+</tablist>
+<tabpanel>
 
-{tab(Системная установка компонентов CUDA)}
+
 
 Окружение подготавливается непосредственно в ОС вашей виртуальной машины. Используйте этот метод, если необходим доступ к системным компонентам и самостоятельно устанавливать и настраивать нужные версии компонентов CUDA.
 
-1. {linkto(../../instructions/cuda/install#gpu-instructions-cuda-install)[text=Установите]} компоненты CUDA.
+1. [Установите](../../instructions/cuda/install#gpu-instructions-cuda-install) компоненты CUDA.
 1. Установите Python, если этого не было сделано ранее:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt install -y python3 python3-venv python3-pip
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf install -y python3 python3-pip
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Установите Miniconda:
 
@@ -145,13 +167,14 @@
       pip install -r requirements.txt
       ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(NVIDIA Container Toolkit + Docker)}
+
 
 Docker контейнер обеспечивает изолированное окружение, а NVIDIA Container Toolkit позволяет использовать возможности GPU внутри этого контейнера
 
-1. {linkto(../../instructions/container-toolkit#gpu-instructions-container-toolkit)[text=Установите]} NVIDIA Container Toolkit и Docker.
+1. [Установите](../../instructions/container-toolkit#gpu-instructions-container-toolkit) NVIDIA Container Toolkit и Docker.
 1. Подготовьте Dockerfile:
 
    ```ini
@@ -178,7 +201,9 @@ Docker контейнер обеспечивает изолированное о
    - `<ОБРАЗ_DOCKER>` — точное название нужного [образа из Docker Hub](https://hub.docker.com/r/nvidia/cuda/tags) в формате `nvidia/cuda/<ИМЯ_ОБРАЗА>`. Например, `nvidia/cuda/12.4.0-devel-ubuntu22.04`.
    - `<ПУТЬ_CUDA>` — версия CUDA в формате `cu<МАЖОРНАЯ_ВЕРСИЯ><МИНОРНАЯ_ВЕРСИЯ>`, соответствующая версии в значении `<ОБРАЗ_DOCKER>`. Например, `cu124`.
 
-   {cut(Пример Dockerfile)}
+   <details>
+   <summary>Пример Dockerfile</summary>
+
 
    ```ini
    FROM nvidia/cuda:12.4.0-devel-ubuntu22.04
@@ -199,7 +224,8 @@ Docker контейнер обеспечивает изолированное о
    CMD ["bash"]
    ```
 
-   {/cut} 
+   
+   </details> 
 
 1. Запустите Docker-контейнер с GPU:
 
@@ -210,11 +236,10 @@ Docker контейнер обеспечивает изолированное о
    my-ml-image
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(toc-counter)}. Запустите конфигурацию LLM Llama-2-7B Fine-tuning с LoRA)[id=gpu-how-to-guides-ml-ds-env-fine-tuning]}
+## 2. Запустите конфигурацию LLM Llama-2-7B Fine-tuning с LoRA {params[number=1.3;position=prefix;anchor=gpu-how-to-guides-ml-ds-env-fine-tuning]}
 
 1. Создайте Python-скрипт `llama.py`, который подготовит модель LoRA к обучению:
 
@@ -265,9 +290,14 @@ Docker контейнер обеспечивает изолированное о
 
 1. Запустите скрипт:
 
-   {tabs}
-
-   {tab(Системная установка компонентов CUDA)}
+   <tabs>
+   <tablist>
+   <tab>Системная установка компонентов CUDA</tab>
+   <tab>NVIDIA Container Toolkit + Docker</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export HF_TOKEN="<HF_ТОКЕН>"
@@ -276,9 +306,12 @@ Docker контейнер обеспечивает изолированное о
 
    Здесь `<HF_ТОКЕН>` — [токен в Hugging Face](https://huggingface.co/docs/hub/security-tokens). Аккаунт, использующий этот токен, должен иметь доступ к репозиторию [meta-llama/Llama-2-7b-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf).
 
-   {/tab}
-
-   {tab(NVIDIA Container Toolkit + Docker)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    docker run --rm --gpus all \
@@ -295,9 +328,10 @@ Docker контейнер обеспечивает изолированное о
    - `<HF_ТОКЕН>` — [токен в Hugging Face](https://huggingface.co/docs/hub/security-tokens). Аккаунт, использующий этот токен, должен иметь доступ к репозиторию [meta-llama/Llama-2-7b-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf).
    - `<DOCKER_ОБРАЗ>`  — имя образа, который использовался в Dockerfile.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    При успешном выполнении в выводе команды будет сообщение:
 

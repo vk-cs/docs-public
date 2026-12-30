@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 Meilisearch — іздеуге арналған RESTful API. Оның көмегімен веб-сайтыңыздың, блогыңыздың немесе интернет-дүкеніңіздің пайдаланушылары үшін өзекті мәтіндік деректер бойынша жылдам іздеуді ұсына аласыз.
 
 Meilisearch мүмкіндіктері:
@@ -64,11 +71,15 @@ VK Cloud жобасындағы ВМ-де Meilisearch сервисін өріс�
     - `master_key` — сервистің мастер-кілті;
     - `keypair` — сервис өрістетілген виртуалды машинаға SSH арқылы қосылуға арналған жабық кілт.
 
-   {note:info}
+   <info>
+
+   
 
    Егер қолжетімділік деректері жоғалса, жаңаларын [генерациялаңыз](../../instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access).
 
-   {/note}
+   
+
+   </info>
 
 1. `meilisearch_url` сілтемесі арқылы Meilisearch сервисінің веб-интерфейсіне өтіңіз.
 1. (Қалауыңызша) Сервиспен жұмысты бастау үшін [нұсқаулықты](https://www.meilisearch.com/docs/learn/self_hosted/getting_started_with_self_hosted_meilisearch#add-documents) пайдаланыңыз. Қажет болса, [Meilisearch ресми құжаттамасын](https://www.meilisearch.com/docs) оқып шығыңыз.

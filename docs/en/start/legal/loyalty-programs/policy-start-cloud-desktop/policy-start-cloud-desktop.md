@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 These Rules of the "Start Cloud Desktop" promotion (hereinafter the "**Promotion Rules**") constitute an agreement between You (hereinafter the "**Participant**") and the Promotion Organizer, the subject of which is participation in the Promotion, establishment of the rights and obligations of Promotion Participants, as well as the procedure for organizing and conducting the Promotion.
 

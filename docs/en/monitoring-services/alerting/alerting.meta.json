@@ -1,14 +1,8 @@
 {
-  "title": "Cloud Alerting",
-  "shortDescription": "Service of notifications about changes in key metrics of cloud services",
-  "metaDescription": "",
-  "sectionTitle": "Cloud Alerting",
-  "icon": "",
-  "weight": 2,
-  "uuid": "449faa85-bd7e-4d8e-aca5-a1d1fc138263",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cloud Alerting",
+    "shortDescription": "Service of notifications about changes in key metrics of cloud services",
+    "metaDescription": "",
+    "sectionTitle": "Cloud Alerting",
+    "icon": "",
+    "weight": 2
 }

@@ -1,22 +1,33 @@
-# {heading(Server lease)[id=bare-metal-manage-service]}
+# Server lease {params[number=1;position=prefix;anchor=bare-metal-manage-service]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Ordering a server)[id=bare-metal-manage-service-order]}
 
-{tabs}
+<info>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Ordering a server {params[number=1.1;position=prefix;anchor=bare-metal-manage-service-order]}
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Make sure your account has sufficient funds to order the desired configuration.
 
    Prices for Bare Metal server configurations are available in the [price list](https://cloud.vk.ru/pricelist/).
 
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-add)[text=Create]} a network with a private subnet if this has not been done earlier.
+1. [Create](../../../../networks/vnet/instructions/net#vnet-net-subnet-add) a network with a private subnet if this has not been done earlier.
 1. Go to the **Cloud Computing** → **Bare Metal** section.
 1. Click **Lease**.
-1. Select a {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zone]} and click the desired server configuration.
+1. Select a [availability zone](../../../../start/concepts/architecture#architecture-az) and click the desired server configuration.
 
     To search by specified characteristics, use the **Filters** menu.
 
@@ -25,34 +36,47 @@
     - **Number of servers**: specify how many servers you need to lease.
     - **Operating system**: select the OS installation method:
 
-        {tabs}
+        <tabs>
+        <tablist>
+        <tab>Automatic</tab>
+        <tab>Manual</tab>
+        <tab>Do not install an OS</tab>
+        </tablist>
+        <tabpanel>
+        
+        
 
-        {tab(Automatic)}
-
-        Select the **Select OS** option. A choice of OS family, as well as its version and disk partitioning scheme, will open. After the order is placed, automatic installation from the {var(cloud)} image will start.
+        Select the **Select OS** option. A choice of OS family, as well as its version and disk partitioning scheme, will open. After the order is placed, automatic installation from the VK Cloud image will start.
 
         Automatic installation is performed on one or two SSD disks, depending on the selected partitioning:
 
         - `RAID1`: two SSD disks will be combined into a software RAID array with mirroring. Data will be written to both disks simultaneously, but the available capacity will equal the capacity of one disk.
         - `System disk`: the system will be installed on only one SSD disk. No changes will be made to the file system on the second SSD disk.
 
-        {/tab}
+        
+        
+        </tabpanel>
+        <tabpanel>
+        
+        
 
-        {tab(Manual)}
+        Select the **ISO image** option. A dropdown list of available images will open. If the desired image is not available, [upload](../../../../computing/bare-metal/instructions/manage-image#bare-metal-image-upload) it to the image storage.
 
-        Select the **ISO image** option. A dropdown list of available images will open. If the desired image is not available, {linkto(../../../../computing/bare-metal/instructions/manage-image#bare-metal-image-upload)[text=upload]} it to the image storage.
+        After placing the order, [use](../../connect/console#bare-metal-console) the VNC console to complete the OS installation. The server will boot from the selected ISO image as soon as it reaches the `Active` status.
 
-        After placing the order, {linkto(../../connect/console#bare-metal-console)[text=use]} the VNC console to complete the OS installation. The server will boot from the selected ISO image as soon as it reaches the `Active` status.
+        
+        
+        </tabpanel>
+        <tabpanel>
+        
+        
 
-        {/tab}
+        Select the **Without OS** option if you want to [install the OS](../../../../computing/bare-metal/instructions/os-setup#bare-metal-os-setup) later.
 
-        {tab(Do not install an OS)}
-
-        Select the **Without OS** option if you want to {linkto(../../../../computing/bare-metal/instructions/os-setup#bare-metal-os-setup)[text=install the OS]} later.
-
-        {/tab}
-
-        {/tabs}
+        
+        
+        </tabpanel>
+        </tabs>
 
     - **Use custom scripts**: enable the option to add a bash script or a [cloud-config](https://cloudinit.readthedocs.io/en/latest/reference/examples.html) scenario that will be executed at the first server startup.
     - **Tags**: set a new tag for the server or select an existing one.   
@@ -73,21 +97,27 @@
 
 1. Wait until the server status in the list changes to `Active`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Canceling a server lease {params[number=1.2;position=prefix;anchor=bare-metal-manage-service-delete]}
 
-## {heading(Canceling a server lease)[id=bare-metal-manage-service-delete]}
+<warn>
 
-{note:warn}
+
 When deleted, the Bare Metal server will be removed from the project, and the data on it will be deleted.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
     
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Cloud Computing** → **Bare Metal** section.
 1. Delete the server using one of the following methods.
 
@@ -102,6 +132,5 @@ When deleted, the Bare Metal server will be removed from the project, and the da
      1. On the server page, click ![ ](../../../../assets/more-icon.svg "inline").
      1. Select **Delete** and confirm the action.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

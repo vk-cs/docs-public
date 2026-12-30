@@ -1,5 +1,12 @@
-# {heading(Резервтік көшірмелеудің типтік мәселелерін анықтау және шешу)[id=backup-troubleshooting]}
+# Резервтік көшірмелеудің типтік мәселелерін анықтау және шешу {params[number=1;position=prefix;anchor=backup-troubleshooting]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Резервтік көшірмелеуге қатысты типтік мәселелерді диагностикалау және шешу тәсілдері.

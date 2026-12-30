@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 These Terms of the VK Cloud Academic Projects and Research Support Program (hereinafter, respectively, the "**Terms**", the "**Program**") constitute an agreement between You (hereinafter the "**Participant**") and Digital Cloud LLC (hereinafter the "**Organizer**"), the subject of which is participation in the Program, establishing the rights and obligations of the Program Participants, as well as the procedure for organizing and conducting the Program. By participating in the Program, You unconditionally and fully accept these Terms.
 

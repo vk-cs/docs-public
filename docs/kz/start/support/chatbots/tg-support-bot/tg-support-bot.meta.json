@@ -1,23 +1,8 @@
 {
-  "title": "VK Tech Қолдауы",
-  "shortDescription": "VK Tech техникалық қолдауына берілетін өтініштермен жұмыс істеу үшін Telegram-ботты қалай қосуға және пайдалануға болады",
-  "metaDescription": "VK Tech техникалық қолдауына берілетін өтініштермен жұмыс істеу үшін Telegram-ботты қалай қосуға және пайдалануға болады",
-  "sectionTitle": "VK Tech Қолдауы",
-  "icon": "",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "049b8de2-d207-4b1a-ac93-7519418877f7"
+    "title": "VK Tech Қолдауы",
+    "shortDescription": "VK Tech техникалық қолдауына берілетін өтініштермен жұмыс істеу үшін Telegram-ботты қалай қосуға және пайдалануға болады",
+    "metaDescription": "VK Tech техникалық қолдауына берілетін өтініштермен жұмыс істеу үшін Telegram-ботты қалай қосуға және пайдалануға болады",
+    "sectionTitle": "VK Tech Қолдауы",
+    "icon": "",
+    "weight": 0
 }

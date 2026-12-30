@@ -1,15 +1,22 @@
-# {heading(Cannot add a floating IP address to a project)[id=vnet-floating-ip-create-problem]}
+# Cannot add a floating IP address to a project {params[number=1;position=prefix;anchor=vnet-floating-ip-create-problem]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 An error occurs when adding a floating IP address.
 
 Possible causes:
 
-- the project {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#nets)[text=quota]} for the number of external IP addresses is exhausted;
-- the {linkto(../../concepts/net-types#external_net)[text=external network]} from which addresses are allocated has no free addresses.
+- the project [quota](../../../../tools-for-using-services/account/concepts/quotasandlimits#nets) for the number of external IP addresses is exhausted;
+- the [external network](../../concepts/net-types#external_net) from which addresses are allocated has no free addresses.
 
-## {heading(Solution)[id=vnet-floating-ip-create-problem-resolve]}
+## Solution {params[number=1.1;position=prefix;anchor=vnet-floating-ip-create-problem-resolve]}
 
 1. Check the project quotas for the number of addresses.
 

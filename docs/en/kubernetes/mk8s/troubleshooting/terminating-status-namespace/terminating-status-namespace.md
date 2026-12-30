@@ -32,17 +32,29 @@ This problem might be due to the fact that the deletion process is stuck or ther
    
    For example, for the `test.json` file:
 
-   {tabs}
-   {tab(API request)}
+   <tabs>
+   <tablist>
+   <tab>API request</tab>
+   <tab>kubectl replace command</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```console
    curl -k -H "Content-Type: application/json" -X PUT --data-binary @test.json 127.0.0.1:8001/api/v1/namespaces/<NAMESPACE_NAME>/finalize
    ```
-   {/tab}
-   {tab(kubectl replace command)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    This method is appropriate if you use the public Kubernetes API.
 
    ```console
    kubectl replace --raw "/api/v1/namespaces//finalize" -f test.json
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

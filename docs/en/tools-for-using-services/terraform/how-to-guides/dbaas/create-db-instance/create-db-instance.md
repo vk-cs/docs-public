@@ -20,19 +20,27 @@ In all the examples below, DB instances are created with the following propertie
 - [Configuration](/en/dbs/dbaas/concepts/work-configs) of the DB instance: **Single**.
 - External IP address: assigned.
 
-{note:warn}
+<warn>
+
+
 
 When creating MySQL or PostgreSQL database instances in **Cluster** [configuration](/en/dbs/dbaas/concepts/work-configs) a [service load balancer](/en/networks/balancing/concepts/about) will be created.
 
 Using a load balancer is [charged](/en/networks/vnet/tariffication).
 
-{/note}
+</warn>
 
 Select one of the cluster creation examples and create a Terraform configuration file `main.tf` with the appropriate content:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Without additional settings</tab>
+<tab>With extension</tab>
+<tab>With DB and user</tab>
+</tablist>
+<tabpanel>
 
-{tab(Without additional settings)}
+
 
 The [flavor](/en/computing/iaas/concepts/about) for the instance VM is set via the `db-instance-flavor` variable.
 
@@ -93,9 +101,10 @@ resource "vkcs_db_instance" "db-instance" {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(With extension)}
+
 
 The `capabilities` setting of the `vkcs_db_instance` resource is responsible for adding extensions.
 
@@ -162,9 +171,10 @@ resource "vkcs_db_instance" "db-instance" {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(With DB and user)}
+
 
 The `vkcs_db_database` and `vkcs_db_user` resources are responsible for adding databases and users, respectively.
 
@@ -177,7 +187,9 @@ variable "db_user_password" {
 }
 ```
 
-{cut(How do I set a value for a variable with the sensitive = true parameter?)}
+<details>
+<summary>How do I set a value for a variable with the sensitive = true parameter?</summary>
+
 
 Use one of the ways to set a password:
 
@@ -191,42 +203,56 @@ Use one of the ways to set a password:
 
 - In the shell session from which you plan to work with Terraform, set the value via the environment variable with the prefix `TF_VAR`:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux, macOS</tab>
+   <tab>Windows (cmd)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux, macOS)}
+   
       
    ```console
    export TF_VAR_db_user_password=YOUR_DB_PASSWORD
    ```
-   {/tab}
    
-   {tab(Windows (cmd))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
     ```console
     set TF_VAR_db_user_password=YOUR_DB_PASSWORD
     ```
 
-   {/tab}
    
-   {tab(Windows (PowerShell))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
     ```console
     $Env:TF_VAR_db_user_password = "YOUR_DB_PASSWORD"
     ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
   When the configuration is applied, the password value is automatically loaded from the environment.
 
-{note:info}
+<info>
+
+
 
 If you do not set the password value, Terraform will require you to enter it in the console when applying the configuration.
 
-{/note}
-
-{/cut}
+</info>
+</details>
 
 A configuration file with the addition of a database and a user:
 
@@ -305,9 +331,8 @@ resource "vkcs_db_user" "db-user" {
 }
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## 2. Create resources using Terraform
 

@@ -1,51 +1,113 @@
-# {heading(Настройки проекта)[id=vk-cloud-account-project-manage]}
+# Настройки проекта {params[number=1;position=prefix;anchor=vk-cloud-account-project-manage]}
 
-{note:info}
+<info>
 
-Дополнительные настройки проекта доступны в {linkto(../../../../account/instructions/project-settings/manage#tools-account-project-manage)[text=личном кабинете {var(cloud)}]}.
 
-{/note}
 
-## {heading(Получение идентификатора проекта)[id=vk-cloud-account-project-pid]}
+Дополнительные настройки проекта доступны в [личном кабинете VK Cloud](../../../../account/instructions/project-settings/manage#tools-account-project-manage).
 
-{include(../../../../../_includes/_project_pid_common.md)}
+</info>
+
+## Получение идентификатора проекта {params[number=1.1;position=prefix;anchor=vk-cloud-account-project-pid]}
+
+
+У каждого проекта есть уникальный идентификатор (PID) вида `mcsNNNNNNNNNN`, например, **mcs0123456789**. Он назначается автоматически и используется при обращении в техническую поддержку.
+
 
 Чтобы получить идентификатор проекта:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Аккаунт</tab>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab({var(cloud)} Аккаунт)}
 
-{include(../../../../../_includes/_project_pid_tab_account.md)}
 
-{/tab}
 
-{tab(Личный кабинет)}
+1. [Перейдите](https://cloud.vk.ru/account) в аккаунт VK Cloud.
+1. Скопируйте PID нужного проекта.
 
-{include(../../../../../_includes/_project_pid_tab_lk.md)}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{/tabs}
 
-## {heading(Изменение имени проекта)[id=vk-cloud-account-project-name]}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет
+   VK Cloud.
+1. В шапке личного кабинета нажмите на имя проекта.
+
+   Откроется список проектов, в которых вы являетесь участником.
+
+1. Чтобы скопировать PID нужного проекта, наведите курсор мыши на имя проекта и нажмите на значок ![Копировать](../../../../../assets/copy-icon.svg "inline"), который появится справа.
+
+</tabpanel>
+</tabs>
+
+## Изменение имени проекта {params[number=1.2;position=prefix;anchor=vk-cloud-account-project-name]}
 
 Имя проекта можно изменить на любом этапе жизни проекта.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Аккаунт</tab>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab({var(cloud)} Аккаунт)}
 
-{include(../../../../../_includes/_project_rename_tab_account.md)}
 
-{/tab}
 
-{tab(Личный кабинет)}
+1. [Перейдите](https://cloud.vk.ru/account) в аккаунт VK Cloud.
+1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного проекта и выберите пункт **Переименовать**.
+1. Задайте новое имя.
 
-{include(../../../../../_includes/_project_rename_tab_lk.md)}
+   Требования к имени:
 
-{/tab}
+   - длина от 4 до 63 символов;
+   - допускаются только строчные латинские буквы, цифры и спецсимволы:
 
-{/tabs}
+     - `_`, `-` – кроме последнего символа;
+     - `.`, `+`, `@`, `#` — кроме первого и последнего символов.
 
-{include(../../../../../_includes/_project_rename_common.md)}
+1. Нажмите кнопку **Сохранить**.
+
+</tabpanel>
+<tabpanel>
+
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. В шапке личного кабинета нажмите на имя проекта.
+
+   Откроется список проектов, в которых вы являетесь участником.
+
+1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного проекта и выберите пункт **Изменить название**.
+1. Задайте новое имя.
+
+   Требования к имени:
+
+   - длина от 4 до 63 символов;
+   - допускаются только строчные латинские буквы, цифры и спецсимволы:
+
+     - `_`, `-` – кроме последнего символа;
+     - `.`, `+`, `@`, `#` — кроме первого и последнего символов.
+
+1. Нажмите кнопку **Сохранить**.
+
+</tabpanel>
+</tabs>
+
+
+У проектов, созданных автоматически — например, при регистрации аккаунта — имя проекта по умолчанию совпадает с его идентификатором.
+
+<info>
+
+
+Изменить имя проекта могут только пользователи с [ролью](/ru/access/iam/concepts/rolesandpermissions) владельца проекта или суперадминистратора.
+
+</info>
+

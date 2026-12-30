@@ -1,24 +1,31 @@
-# {heading(Kubernetes кластерін құру)[id=terraform-k8s-create]}
+# Kubernetes кластерін құру {params[number=1;position=prefix;anchor=terraform-k8s-create]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Төменде Terraform көмегімен әртүрлі Kubernetes кластерлерін құру мысалдары келтірілген.
 Кластерді құру процедурасы толық сипатталған [Terraform көмегімен кластер құру](/kz/kubernetes/k8s/instructions/create-cluster/create-terraform) бөлімінде.
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Кластерді құрмас бұрын)[id=terraform-k8s-create-prepare]}
+## Кластерді құрмас бұрын {params[number=1.1;position=prefix;anchor=terraform-k8s-create-prepare]}
 
-1. {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірде]} CDN-ресурсын құруға жеткілікті ресурс бар-жоғын тексеріңіз. Әртүрлі өңірлер үшін әртүрлі квоталар бапталуы мүмкін.
+1. [Квоталарды](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) тексеріңіз. Таңдалған [өңірде](../../../../account/concepts/regions#tools-account-concepts-regions) CDN-ресурсын құруға жеткілікті ресурс бар-жоғын тексеріңіз. Әртүрлі өңірлер үшін әртүрлі квоталар бапталуы мүмкін.
 
-   Қажет болған жағдайда квоталарды {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болған жағдайда квоталарды [арттырыңыз](../../../../account/instructions/project-settings/quotas#project-increase-quota).
 
-1. Managed Containers қызметінде Terraform {linkto(../../../../../kubernetes/k8s/instructions/helpers/terraform-howto#k8s-terraform-howto)[text=пайдалану ерекшеліктерімен]} танысыңыз.
-1. Әлі жасалмаса, {linkto(../../../quick-start#terraform-quick-start)[text=Terraform-ды орнатыңыз және провайдерді баптаңыз]}.
+1. Managed Containers қызметінде Terraform [пайдалану ерекшеліктерімен](../../../../../kubernetes/k8s/instructions/helpers/terraform-howto#k8s-terraform-howto) танысыңыз.
+1. Әлі жасалмаса, [Terraform-ды орнатыңыз және провайдерді баптаңыз](../../../quick-start#terraform-quick-start).
 
    Провайдер баптауларын Terraform конфигурация файлына `provider.tf` орналастырыңыз.
 
-## {heading({counter(tf-k8s)}. Кластер үшін желілік инфрақұрылым сипаттамасы бар файлды жасаңыз)[id=terraform-k8s-create-net-file]}
+## 1. Кластер үшін желілік инфрақұрылым сипаттамасы бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-k8s-create-net-file]}
 
 Кластер үшін желілік инфрақұрылым сипаттамасы бар Terraform конфигурация файлын `network.tf` жасаңыз:
 
@@ -51,7 +58,7 @@ resource "vkcs_networking_router_interface" "k8s" {
 }
 ```
 
-## {heading({counter(tf-k8s)}. Kubernetes кластерінің сипаттамасы бар файлды жасаңыз)[id=terraform-k8s-create-cluster-file]}
+## 2. Kubernetes кластерінің сипаттамасы бар файлды жасаңыз {params[number=1.3;position=prefix;anchor=terraform-k8s-create-cluster-file]}
 
 Төмендегі мысалдарда кластерлер келесі конфигурацияда құрылады:
 
@@ -74,9 +81,15 @@ resource "vkcs_networking_router_interface" "k8s" {
 
 Кластерді құру мысалдарының бірін таңдап, қажетті мазмұны бар Terraform конфигурация файлын `main.tf` жасаңыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Қосымша баптауларсыз</tab>
+<tab>Под подсетін қайта анықтаумен</tab>
+<tab>Docker Registry орнатумен</tab>
+</tablist>
+<tabpanel>
 
-{tab(Қосымша баптауларсыз)}
+
 
 ```hcl
 data "vkcs_compute_flavor" "k8s-master-flavor" {
@@ -140,9 +153,10 @@ resource "vkcs_kubernetes_node_group" "k8s-node-group" {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Под подсетін қайта анықтаумен)}
+
 
 Под желісін қайта анықтауға `vkcs_kubernetes_cluster` ресурсының `labels = { calico_ipv4pool }` баптауы жауап береді.
 
@@ -215,11 +229,12 @@ resource "vkcs_kubernetes_node_group" "k8s-node-group" {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Docker Registry орнатумен)}
 
-{linkto(../../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons)[text=Қызметті]} орнатуға `vkcs_kubernetes_cluster` ресурсының `labels = { docker_registry_enabled }` баптауы жауап береді.
+
+[Қызметті](../../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons) орнатуға `vkcs_kubernetes_cluster` ресурсының `labels = { docker_registry_enabled }` баптауы жауап береді.
 
 ```hcl
 data "vkcs_compute_flavor" "k8s-master-flavor" {
@@ -290,11 +305,10 @@ resource "vkcs_kubernetes_node_group" "k8s-node-group" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(tf-k8s)}. Қажетті ресурстарды Terraform көмегімен жасаңыз)[id=terraform-k8s-create-resource]}
+## 3. Қажетті ресурстарды Terraform көмегімен жасаңыз {params[number=1.4;position=prefix;anchor=terraform-k8s-create-resource]}
 
 1. Terraform конфигурация файлдарын `provider.tf`, `network.tf` және `main.tf` бір каталогқа орналастырыңыз.
 1. Осы каталогқа өтіңіз.
@@ -314,7 +328,7 @@ resource "vkcs_kubernetes_node_group" "k8s-node-group" {
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=terraform-k8s-create-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=terraform-k8s-create-delete]}
 
 Terraform көмегімен құрылған ресурстар енді қажет болмаса, оларды жойыңыз:
 

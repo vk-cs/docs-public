@@ -1,6 +1,6 @@
-# {heading(Подключение к MLflow Deploy)[id=mlflowdeploy-instructions-connect]}
+# Подключение к MLflow Deploy {params[number=1;position=prefix;anchor=mlflowdeploy-instructions-connect]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **ML Platform** → **Инстансы**.
 1. Нажмите на ссылку в столбце **DNS-имя** для нужного инстанса MLflow Deploy.
 1. Авторизуйтесь на инстансе:

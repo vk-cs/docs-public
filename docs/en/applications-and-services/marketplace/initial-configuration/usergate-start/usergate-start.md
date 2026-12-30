@@ -5,25 +5,28 @@ You can configure a firewall to protect your infrastructure from network attacks
 - users authentication;
 - blocking malicious content when browsing external Internet resources.
 
-{cut(Recommended server specifications for the service)}
+<details>
+<summary>Recommended server specifications for the service</summary>
 
-![Recommended server specifications for the service](./assets/usergate_vm_recommendation_table_en.png){params[noBorder=true]}
+
+<img src="./assets/usergate_vm_recommendation_table_en.png" alt="Recommended server specifications for the service" class="pp-img--align-left pp-img-noBorder" />
 
 To create a VM that has more than 24 CPUs, contact [technical support](mailto:support@mcs.mail.ru).
-
-{/cut}
+</details>
 
 This instruction will help you deploy the UserGate NGFW service on a VM in VK Cloud, connect to the UserGate NGFW console and add a new network through the service console.
 
 By using the UserGate NGFW service, you agree to the license agreements of [Marketplace](/ru/start/legal/offer/private-special-conditions/policy-marketplace "change-lang") and [UserGate](https://www.usergate.com/usergate-eula).
 
-{note:warn}
+<warn>
+
+
 
 UserGate NGFW is provided according to the BYOL (Bring Your Own License) model: purchase a [license](https://www.usergate.com/purchase) yourself to use the service.
 
-{/note}
+</warn>
 
-## {heading(Preparatory steps)[id=marketplace-usergate-start-prepare-step]}
+## Preparatory steps {params[anchor=marketplace-usergate-start-prepare-step]}
 
 1. [Register](/en/intro/start/account-registration) at VK Cloud.
 1. [Create](/en/networks/vnet/instructions/net#vnet-net-add) a network with the Internet access, if one has not already been created.
@@ -37,13 +40,15 @@ UserGate NGFW is provided according to the BYOL (Bring Your Own License) model: 
 
 1. (Optional) Configure an intermediate server (jump host) for the service VM to increase operational security.
 
-## {heading(1. Add a network to the service)[id=marketplace-usergate-start-add-check]}
+## 1. Add a network to the service {params[anchor=marketplace-usergate-start-add-check]}
 
-{note:info}
+<info>
+
+
 
 By default, UserGate NGFW is created with a single network to connect to the MGMT port.
 
-{/note}
+</info>
 
 1. Go to the UserGate console directly via the IP of the virtual machine or through the intermediate server.
 1. At the language selection step, specify **English**.
@@ -62,7 +67,7 @@ By default, UserGate NGFW is created with a single network to connect to the MGM
 1. [Connect](/en/computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect) the required network to the VM.
 1. Reboot the VM [using VK Cloud](/en/computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) or via the [UserGate console](https://support.usergate.com/docs/version/7.x/usergate-7/422-server-operations).
 
-## {heading(2. Check for the added network)[id=marketplace-usergate-start-check-net]}
+## 2. Check for the added network {params[anchor=marketplace-usergate-start-check-net]}
 
 1. Go to the UserGate console directly via the IP of the virtual machine or through the intermediate server.
 1. Go to **Settings** → **Network** → **Interfaces**.
@@ -70,16 +75,18 @@ By default, UserGate NGFW is created with a single network to connect to the MGM
 
 For advanced service configuration, use the official [UserGate NGFW](https://support.usergate.com/docs/version/7.x/usergate-7) manual.
 
-{note:info}
+<info>
+
+
 
 Recommendations for working with the service:
 
 - When configuring the network interface, use static addressing: the IP address must match the address assigned to the VM port. You can see the address on the **Networks** tab of the VM page.
 - If you are connecting to the [external network](/en/networks/vnet/concepts/net-types#external_net), manually configure the IP addresses in the UserGate console. Use the network details from the section **Cloud networks** → **Networks**.
 
-{/note}
+</info>
 
-## {heading(Delete unused resources)[id=marketplace-usergate-start-delete]}
+## Delete unused resources {params[anchor=marketplace-usergate-start-delete]}
 
 The running service infrastructure consumes computing resources. If you no longer need it:
 

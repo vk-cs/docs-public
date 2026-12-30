@@ -1,4 +1,11 @@
-# {heading(Кілттер менеджері)[id=security-key-manager]}
+# Кілттер менеджері {params[number=1;position=prefix;anchor=security-key-manager]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

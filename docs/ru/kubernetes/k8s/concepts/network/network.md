@@ -1,24 +1,24 @@
-# {heading(Сеть в кластере)[id=k8s-network]}
+# Сеть в кластере {params[number=1;position=prefix;anchor=k8s-network]}
 
-## {heading(Внутрикластерный DNS-сервер)[id=k8s-network-dns-server]}
+## Внутрикластерный DNS-сервер {params[number=1.1;position=prefix;anchor=k8s-network-dns-server]}
 
 Сервер [CoreDNS](https://coredns.io/) внутри кластера используется в качестве замены `kube-dns`. Этот сервер обеспечивает [обнаружение сервисов](https://coredns.io/plugins/kubernetes/) в кластере и дает возможность обращения к ним по DNS-именам.
 
 Также CoreDNS [экспортирует метрики](https://coredns.io/plugins/metrics/) в Prometheus, что позволяет отслеживать его работу через инструменты мониторинга кластера.
 
-## {heading(Работа с сетевыми подсистемами (CNI))[id=k8s-network-cni]}
+## Работа с сетевыми подсистемами (CNI) {params[number=1.2;position=prefix;anchor=k8s-network-cni]}
 
 Для организации внутрикластерной сети в сервисе Managed Containers поддерживается сетевая подсистема (CNI, Container Network Interface) [Calico](https://projectcalico.docs.tigera.io/about/about-calico). Calico реализует сетевую маршрутизацию на уровне L3 с помощью стандартных сетевых протоколов и iptables. 
 
-CNI взаимодействует с платформой VK Cloud с помощью программно-определяемой сети собственной разработки {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut)[text=SDN Sprut]}. Чтобы подключить SDN Sprut к вашему проекту, обратитесь в [техническую поддержку](/ru/contacts).
+CNI взаимодействует с платформой VK Cloud с помощью программно-определяемой сети собственной разработки [SDN Sprut](../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut). Чтобы подключить SDN Sprut к вашему проекту, обратитесь в [техническую поддержку](/ru/contacts).
 
-## {heading(Интеграция с балансировщиками нагрузки)[id=k8s-network-loadbalancer-integration]}
+## Интеграция с балансировщиками нагрузки {params[number=1.3;position=prefix;anchor=k8s-network-loadbalancer-integration]}
 
-Кластер Kubernetes интегрируется с балансировщиками нагрузки платформы {var(cloud)}. Это касается и обычных балансировщиков нагрузки Kubernetes (`LoadBalancer`), и Ingress-контроллеров (`IngressController`): и к одним, и другим при создании будет привязан выделенный TCP-балансировщик {var(cloud)}. Это касается, в том числе, и Ingress-контроллера, который устанавливается в виде {linkto(../addons-and-settings/addons#k8s-addons)[text=аддона]}.
+Кластер Kubernetes интегрируется с балансировщиками нагрузки платформы VK Cloud. Это касается и обычных балансировщиков нагрузки Kubernetes (`LoadBalancer`), и Ingress-контроллеров (`IngressController`): и к одним, и другим при создании будет привязан выделенный TCP-балансировщик VK Cloud. Это касается, в том числе, и Ingress-контроллера, который устанавливается в виде [аддона](../addons-and-settings/addons#k8s-addons).
 
-При необходимости можно использовать HTTP-балансировщик нагрузки. Подробнее об этом рассказано в {linkto(../../how-to-guides/ingress/ingress-http#k8s-ingress-http)[text=примере для Ingress-контроллера]}.
+При необходимости можно использовать HTTP-балансировщик нагрузки. Подробнее об этом рассказано в [примере для Ingress-контроллера](../../how-to-guides/ingress/ingress-http#k8s-ingress-http).
 
-Балансировщик нагрузки платформы {var(cloud)} построен на базе [OpenStack Octavia](https://docs.openstack.org/octavia/latest/), который в своей основе имеет [HAProxy](http://www.haproxy.org/) и поддерживает:
+Балансировщик нагрузки платформы VK Cloud построен на базе [OpenStack Octavia](https://docs.openstack.org/octavia/latest/), который в своей основе имеет [HAProxy](http://www.haproxy.org/) и поддерживает:
 
 - проксирование и балансировку HTTP- и TCP-соединений (последние — в том числе с поддержкой proxy-протокола);
 - проксирование и балансировку HTTP/2-соединений в дополнение к HTTP/1.1;
@@ -26,34 +26,32 @@ CNI взаимодействует с платформой VK Cloud с помо�
 
 Для отказоустойчивости поддерживаются два экземпляра балансировщика, один из которых находится в режиме active, а другой — в режиме standby. Синхронизация состояний и переключение трафика между этими балансировщиками происходят с помощью протокола [VRRP](https://www.rfc-editor.org/rfc/rfc5798). Кластер воспринимает такую отказоустойчивую конфигурацию как один балансировщик.
 
-## {heading(Ingress-контроллер и определение реального IP-адреса пользователя)[id=k8s-network-ingress-real-ip]}
+## Ingress-контроллер и определение реального IP-адреса пользователя {params[number=1.4;position=prefix;anchor=k8s-network-ingress-real-ip]}
 
 Иногда при использовании Ingress-контроллера поду в кластере необходимо видеть реальный IP-адрес пользователя, который прислал исходный запрос на балансировщик, а не IP-адрес самого балансировщика. Это может быть важно для некоторых видов сетевых приложений.
 
 Чтобы под, который работает через Ingress-контроллер, мог видеть реальный IP-адрес пользователя, используйте один из вариантов:
 
-- {linkto(../../how-to-guides/ingress/ingress-tcp#k8s-ingress-tcp)[text=Ingress-контроллер с поддержкой proxy-протокола]}.
+- [Ingress-контроллер с поддержкой proxy-протокола](../../how-to-guides/ingress/ingress-tcp#k8s-ingress-tcp).
 
   Если планируется работать с HTTPS-трафиком, настройте терминирование SSL-соединений на этом Ingress-контроллере, т.к. TCP-балансировщик, который будет создан для контроллера, не может сам терминировать SSL-соединения.
 
-  {linkto(../addons-and-settings/addons#k8s-addons)[text=Ingress-контроллер на базе NGINX]}, предоставляемый {var(cloud)}, поддерживает proxy-протокол и уже настроен на работу с ним.
-
-- {linkto(../../how-to-guides/ingress/ingress-http#k8s-ingress-http)[text=Отдельный HTTP(S)-балансировщик с дополнительными настройками]}:
+- [Отдельный HTTP(S)-балансировщик с дополнительными настройками](../../how-to-guides/ingress/ingress-http#k8s-ingress-http):
 
   - Если планируется работать с HTTPS-трафиком, настройте терминирование SSL-соединений на этом балансировщике.
   - Активируйте на Ingress-контроллере политику `ExternalTrafficPolicy: Local`.
 
   В этом случае на Ingress-контроллер будет поступать только HTTP-трафик, в котором будут видны все заголовки, в том числе IP-адрес отправителя (если он есть).
 
-## {heading(Сетевые объекты по умолчанию)[id=k8s-network-default-objects]}
+## Сетевые объекты по умолчанию {params[number=1.5;position=prefix;anchor=k8s-network-default-objects]}
 
 При создании кластера Kubernetes для него создается несколько сетевых объектов.
 
-### {heading(Балансировщик нагрузки для Kubernetes API)[id=k8s-network-api-loadbalancer]}
+### Балансировщик нагрузки для Kubernetes API {params[number=1.5.1;position=prefix;anchor=k8s-network-api-loadbalancer]}
 
 Для каждого кластера создается выделенный TCP-балансировщик нагрузки, который обрабатывает входящие запросы к API Kubernetes для всех master-узлов. Через этот балансировщик происходит подключение к кластеру и управление им.
 
-### {heading(Правила групп безопасности)[id=k8s-network-sg-rules]}
+### Правила групп безопасности {params[number=1.5.2;position=prefix;anchor=k8s-network-sg-rules]}
 
 Для каждого кластера создаются три группы правил:
 
@@ -61,12 +59,15 @@ CNI взаимодействует с платформой VK Cloud с помо�
 - `<ИМЯ_КЛАСТЕРА>-master`: обеспечивают возможность коммуникации с master-узлам.
 - `<ИМЯ_КЛАСТЕРА>-minion`: обеспечивают возможность коммуникации между группами worker-узлов.
 
-{note:warn}
+<warn>
+
+
 Изменение этих групп правил может привести к неработоспособности кластера.
-{/note}
 
-## {heading(Смотрите также)[id=k8s-network-see-also]}
+</warn>
 
-- {linkto(../about#k8s-about)[text=Обзор сервиса Managed Containers]}.
-- {linkto(../architecture#k8s-architecture)[text=Архитектура сервиса Managed Containers]}.
-- {linkto(../storage#k8s-storage)[text=Хранилище в кластере]}.
+## Смотрите также {params[number=1.6;position=prefix;anchor=k8s-network-see-also]}
+
+- [Обзор сервиса Managed Containers](../about#k8s-about).
+- [Архитектура сервиса Managed Containers](../architecture#k8s-architecture).
+- [Хранилище в кластере](../storage#k8s-storage).

@@ -1,14 +1,8 @@
 {
-  "title": "Частные соглашения об уровне обслуживания",
-  "shortDescription": "",
-  "metaDescription": "",
-  "sectionTitle": "Частные соглашения об уровне обслуживания",
-  "icon": "",
-  "weight": 2,
-  "uuid": "a0232831-941e-45fe-8d68-137129a30a97",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Частные соглашения об уровне обслуживания",
+    "shortDescription": "",
+    "metaDescription": "",
+    "sectionTitle": "Частные соглашения об уровне обслуживания",
+    "icon": "",
+    "weight": 2
 }

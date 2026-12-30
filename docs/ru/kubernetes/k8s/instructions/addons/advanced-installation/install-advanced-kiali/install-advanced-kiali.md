@@ -1,87 +1,73 @@
-# {heading(Kiali)[id=k8s-install-advanced-kiali]}
+# Kiali {params[number=1;position=prefix;anchor=k8s-install-advanced-kiali]}
 
-{ifndef(public)}
-Kiali — консоль аддона Istio. Позволяет строить топологию сетевого взаимодействия в приложении, проводить трейсинг запросов, исследовать проблемы в приложении.
-{/ifndef}
 
-{ifdef(public)}
-## {heading(Подготовительные шаги)[id=k8s-install-advanced-kiali-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=k8s-install-advanced-kiali-prepare]}
 
-{include(/ru/_includes/_addon-prep.md)}
-1. {linkto(../install-advanced-istio-magnum#k8s-install-advanced-istio-magnum)[text=Установите аддон]} `istio`.
-{/ifdef}
 
-## {heading(Установка аддона)[id=k8s-install-advanced-kiali-install]}
+1. Ознакомьтесь с [системными требованиями](../../../../concepts/addons-and-settings/addons#k8s-addons-available) аддона, чтобы убедиться, что у вас достаточно ресурсов для его установки.
 
-{ifdef(public)}
-Для аддона доступно {linkto(../../../../concepts/addons-and-settings/addons#k8s-addons-install-features)[text=несколько вариантов установки]}.
+1. (Опционально) [Выполните ручное масштабирование](../../../scale#k8s-instructions-scale-vertical-worker-nodes) групп worker-узлов или [настройте автоматическое масштабирование](../../../scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+1. [Установите аддон](../install-advanced-istio-magnum#k8s-install-advanced-istio-magnum) `istio`.
 
-{tabs}
+## Установка аддона {params[number=1.2;position=prefix;anchor=k8s-install-advanced-kiali-install]}
 
-{tab(Стандартная установка)}
+Для аддона доступно [несколько вариантов установки](../../../../concepts/addons-and-settings/addons#k8s-addons-install-features).
+
+<tabs>
+<tablist>
+<tab>Стандартная установка</tab>
+<tab>Установка на выделенные worker-узлы</tab>
+<tab>Быстрая установка</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
-{/ifdef}
+   
 
-   {ifdef(public)}
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   {/ifdef}
-   {ifndef(public)}
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]} в личный кабинет {var(cloud)}.
-   {/ifndef}
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
-   {ifndef(public)}
-   1. Нажмите кнопку **Установить** на карточке аддона `kiali`.
-   1. В поле **Версия** выберите необходимую версию аддона и нажмите **Установить аддон**.
-   {/ifndef}
-   {ifdef(public)}
    1. Нажмите кнопку **Установить** на карточке аддона `kiali` и нажмите кнопку **Установить аддон**.
-   {/ifdef}
+   
    1. (Опционально) Отредактируйте:
 
       - название приложения;
       - название пространства имен, куда будет установлен аддон;
-      {ifdef(public)}
-      - {linkto(#k8s-install-advanced-kiali-edit-code)[text=код настройки аддона]}.
+      - [код настройки аддона](#k8s-install-advanced-kiali-edit-code).
 
-        {note:warn}
-        Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-        {/note}
-      {/ifdef}
-      {ifndef(public)}
-      - код настройки аддона.
+        <warn>
+
         
-        {note:info}
-        Введите имя и пароль пользователя Grafana для аддона **kube-prometheus-stack** в поля `username` и `password`.
-        {/note}
-      {/ifndef}
+        Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
+        
+
+        </warn>
+      
 
    1. Нажмите кнопку **Установить аддон**.
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {ifndef(public)}
-   1. На хосте в отдельной сессии терминала подключитесь к веб-интерфейсу Kiali, выполнив команду:
 
-      ```console
-      kubectl-auth_proxy -n <ПРОСТРАНСТВО_ИМЕН> https://kiali.svc
-      ```
-      Здесь `<ПРОСТРАНСТВО_ИМЕН>` — имя пространства имен.
-
-      Подробнее о работе с аддоном — в официальной документации [Kiali](https://kiali.io/docs/features/).
-   {/ifndef}
-
-{ifdef(public)}
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. [Установите Terraform и настройте окружение](../../../../../../tools-for-using-services/terraform/quick-start), если это еще не сделано.
    1. Добавьте в ваши конфигурационные файлы Terraform, которые описывают кластер:
@@ -92,9 +78,13 @@ Kiali — консоль аддона Istio. Позволяет строить �
 
       При необходимости адаптируйте приведенные по ссылкам примеры использования ресурсов и источников под свою задачу и конфигурацию Terraform. Например, вы можете отредактировать код настройки аддона, изменив ресурс `vkcs_kubernetes_addon`.
 
-      {note:warn}
+      <warn>
+
+      
       Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-      {/note}
+      
+
+      </warn>
 
    1. Убедитесь, что конфигурационные файлы корректны и содержат нужные изменения:
 
@@ -108,48 +98,60 @@ Kiali — консоль аддона Istio. Позволяет строить �
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-1. {linkto(../../../../connect/addons-ui#k8s-addons-ui)[text=Подключитесь к Kiali]}.
+1. [Подключитесь к Kiali](../../../../connect/addons-ui#k8s-addons-ui).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Установка на выделенные worker-узлы)}
+
 
 1. Подготовьте выделенную группу worker-узлов для установки аддона, если это еще не сделано:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Найдите в списке нужный кластер.
 
    1. Убедитесь, что в кластере есть выделенная группа worker-узлов, на которых будут размещаться аддоны.
 
-      Если такой группы нет — {linkto(../../../manage-node-group#k8s-manage-node-group-add-group)[text=добавьте ее]}.
+      Если такой группы нет — [добавьте ее](../../../manage-node-group#k8s-manage-node-group-add-group).
 
-   1. {linkto(../../../manage-node-group#k8s-manage-node-group-labels-taints)[text=Задайте]} для этой группы узлов, если это еще не сделано:
+   1. [Задайте](../../../manage-node-group#k8s-manage-node-group-labels-taints) для этой группы узлов, если это еще не сделано:
 
       - **Метку (label)**: ключ `addonNodes`, значение `dedicated`.
       - **Ограничение (taint)**: эффект `NoSchedule`, ключ `addonNodes`, значение `dedicated`.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
@@ -158,13 +160,18 @@ Kiali — консоль аддона Istio. Позволяет строить �
 
       - название приложения;
       - название пространства имен, куда будет установлен аддон;
-      - {linkto(#k8s-install-advanced-kiali-edit-code)[text=код настройки аддона]}.
+      - [код настройки аддона](#k8s-install-advanced-kiali-edit-code).
 
    1. Задайте нужные исключения (tolerations) и селекторы узлов (nodeSelector) в коде настройки аддона:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Исключения</tab>
+      <tab>Селекторы узлов</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Исключения)}
+      
             
       ```yaml
       tolerations:
@@ -176,9 +183,12 @@ Kiali — консоль аддона Istio. Позволяет строить �
 
       Задайте это исключение для поля `tolerations`.
 
-      {/tab}
       
-      {tab(Селекторы узлов)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```yaml
       nodeSelector:
@@ -187,21 +197,29 @@ Kiali — консоль аддона Istio. Позволяет строить �
 
       Задайте этот селектор для поля `nodeSelector`.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
       Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-      {/note}
+      
+
+      </warn>
 
    1. Нажмите кнопку **Установить аддон**.
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. [Установите Terraform и настройте окружение](../../../../../../tools-for-using-services/terraform/quick-start), если это еще не сделано.
    1. Добавьте в ваши конфигурационные файлы Terraform, которые описывают кластер:
@@ -224,30 +242,40 @@ Kiali — консоль аддона Istio. Позволяет строить �
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-1. {linkto(../../../../connect/addons-ui#k8s-addons-ui)[text=Подключитесь к Kiali]}.
+1. [Подключитесь к Kiali](../../../../connect/addons-ui#k8s-addons-ui).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Быстрая установка)}
 
-{note:info}
+
+<info>
+
+
 При быстрой установке код настройки аддона не редактируется. Интеграция с Grafana будет недоступна.
 
 Если это вам не подходит, выполните **стандартную установку** или **установку на выделенные worker-узлы**.
-{/note}
+
+</info>
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
@@ -261,9 +289,12 @@ Kiali — консоль аддона Istio. Позволяет строить �
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. [Установите Terraform и настройте окружение](../../../../../../tools-for-using-services/terraform/quick-start), если это еще не сделано.
    1. Добавьте в ваши конфигурационные файлы Terraform, которые описывают кластер:
@@ -286,23 +317,26 @@ Kiali — консоль аддона Istio. Позволяет строить �
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-1. {linkto(../../../../connect/addons-ui#k8s-addons-ui)[text=Подключитесь к Kiali]}.
+1. [Подключитесь к Kiali](../../../../connect/addons-ui#k8s-addons-ui).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование кода настройки аддона при установке {params[number=1.3;position=prefix;anchor=k8s-install-advanced-kiali-edit-code]}
 
-## {heading(Редактирование кода настройки аддона при установке)[id=k8s-install-advanced-kiali-edit-code]}
+<info>
 
-{note:info}
+
 Редактирование кода аддона применимо для стандартной установки и установки на выделенные worker-узлы.
-{/note}
 
-### {heading(Установка пароля для интеграции с Grafana)[id=k8s-install-advanced-kiali-set-password]}
+</info>
+
+### Установка пароля для интеграции с Grafana {params[number=1.3.1;position=prefix;anchor=k8s-install-advanced-kiali-set-password]}
 
 При установке аддона с параметрами по умолчанию будет недоступна интеграция с Grafana.
 
@@ -315,5 +349,4 @@ external_services:
       password: "<ПАРОЛЬ_АДМИНИСТРАТОРА_GRAFANA>"
 ```
 
-После редактирования кода {linkto(#k8s-install-advanced-kiali-install)[text=продолжите установку аддона]}.
-{/ifdef}
+После редактирования кода [продолжите установку аддона](#k8s-install-advanced-kiali-install).

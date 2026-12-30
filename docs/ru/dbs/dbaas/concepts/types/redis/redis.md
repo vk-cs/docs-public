@@ -1,4 +1,4 @@
-# {heading(Redis)[id=dbaas-concepts-redis]}
+# Redis {params[number=1;position=prefix;anchor=dbaas-concepts-redis]}
 
 Redis (Remote Dictionary Server) — высокоэффективная СУБД NoSQL-типа с открытым исходным кодом, которая хранит данные в оперативной памяти в виде пар ключ/значение. Главное преимущество Redis — у нее нет конкурентов по производительности, даже среди ее аналогов.
 
@@ -6,12 +6,10 @@ Redis оптимальна для задач, в которых приорите
 
 Подробнее в [официальной документации Redis](https://redis.io/docs/).
 
-Список версий Redis, которые поддерживаются в {var(cloud)}, доступен при {linkto(../../../instructions/create#dbaas-create)[text=создании]} инстанса этой базы данных.
+Список версий Redis, которые поддерживаются в VK Cloud, доступен при [создании](../../../instructions/create#dbaas-create) инстанса этой базы данных.
 
-{ifdef(public)}
-## {heading(Что дальше)[id=dbaas-concepts-redis-whats-next]}
+## Что дальше {params[number=1.1;position=prefix;anchor=dbaas-concepts-redis-whats-next]}
 
-- {linkto(../../../instructions/create#dbaas-create)[text=Создайте]} инстанс базы данных.
-- {linkto(../../../connect#dbaas-connect)[text=Подключитесь]} к базе данных.
-- {linkto(../../extensions#dbaas-concepts-extensions)[text=Ознакомьтесь]} с доступными расширениями баз данных.
-{/ifdef}
+- [Создайте](../../../instructions/create#dbaas-create) инстанс базы данных.
+- [Подключитесь](../../../connect#dbaas-connect) к базе данных.
+- [Ознакомьтесь](../../extensions#dbaas-concepts-extensions) с доступными расширениями баз данных.

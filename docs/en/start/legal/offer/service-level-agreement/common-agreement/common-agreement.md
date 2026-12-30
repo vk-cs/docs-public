@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document defines the level of provision of the VK Cloud Platform Services (hereinafter — the "Agreement") and is an integral part of the Agreement concluded between Digital Cloud LLC (hereinafter — the "Company") and the Customer.
 

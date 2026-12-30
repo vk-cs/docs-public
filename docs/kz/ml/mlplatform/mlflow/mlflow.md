@@ -1,6 +1,13 @@
-# {heading(MLflow)[id=mlplatform-mlflow]}
+# MLflow {params[number=1;position=prefix;anchor=mlplatform-mlflow]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 MLflow — MLOps міндеттерін шешуге арналған сервис. Ол модельдерді, эксперимент параметрлерін және дата-мамандар жұмысының артефактілерін орталықтандырылған түрде трекингтеуді және сақтауды ұйымдастыруға мүмкіндік береді.
 

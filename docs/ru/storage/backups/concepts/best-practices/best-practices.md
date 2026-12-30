@@ -1,4 +1,4 @@
-# {heading(Лучшие практики по настройке резервного копирования)[id=backup-best-practices]}
+# Лучшие практики по настройке резервного копирования {params[number=1;position=prefix;anchor=backup-best-practices]}
 
 Резервное копирование — это не просто страховка от потери данных, но и ключевой элемент стратегии непрерывности бизнеса.
 
@@ -8,16 +8,16 @@
 - оптимизировать затраты на хранение данных за счет гибких стратегий;
 - автоматизировать процессы, исключив человеческий фактор.
 
-Также вы можете {linkto(#backup-cost-manage)[text=дополнительно снизить затраты на резервное копирование]}, оптимизировав настройки сервиса Cloud Backup.
+Также вы можете [дополнительно снизить затраты на резервное копирование](#backup-cost-manage), оптимизировав настройки сервиса Cloud Backup.
 
 Лучшие практики по настройке резервного копирования предполагают подход в 4 этапа:
 
-1. {linkto(#backup-categorization)[text=Определение критичности данных]}.
-2. {linkto(#backup-critical-data)[text=Настройка резервного копирования для критичных данных]}.
-3. {linkto(#backup-noncritical-data)[text=Настройка резервного копирования для некритичных данных]}.
-4. {linkto(#backup-recovery-test)[text=Тестирование восстановления данных]}.
+1. [Определение критичности данных](#backup-categorization).
+2. [Настройка резервного копирования для критичных данных](#backup-critical-data).
+3. [Настройка резервного копирования для некритичных данных](#backup-noncritical-data).
+4. [Тестирование восстановления данных](#backup-recovery-test).
 
-## {heading(1. Определение критичности данных)[id=backup-categorization]}
+## 1. Определение критичности данных {params[number=1.1;position=prefix;anchor=backup-categorization]}
 
 Перед настройкой резервного копирования разделите данные на две категории:
 
@@ -31,11 +31,14 @@
 
 Разделение данных на критичные и некритичные позволяет сэкономить ресурсы за счет разных настроек резервного копирования и хранения копий для более ценных и менее ценных данных.
 
-## {heading(2. Настройка резервного копирования для критичных данных)[id=backup-critical-data]}
+## 2. Настройка резервного копирования для критичных данных {params[number=1.2;position=prefix;anchor=backup-critical-data]}
 
-{note:info}
-Подробно работа с планами резервного копирования и управление резервными копиями описаны в {linkto(../../instructions#backup-instructions)[text=пошаговых инструкциях]}.
-{/note}
+<info>
+
+
+Подробно работа с планами резервного копирования и управление резервными копиями описаны в [пошаговых инструкциях](../../instructions#backup-instructions).
+
+</info>
 
 Для критичных данных важны максимальная сохранность и возможность восстановить такие данные на конкретный момент времени, поэтому используйте и полные, и инкрементальные резервные копии, а также стратегию долгосрочного хранения данных.
 
@@ -52,8 +55,7 @@
   - Месячные копии — 12 месяцев.
   - Годовые копии — 5 лет (например, для проверки на соответствие требованиям).
 
-{ifdef(public)}
-### {heading(Особенности резервного копирования баз данных)[id=backup-critical-data-db]}
+### Особенности резервного копирования баз данных {params[number=1.2.1;position=prefix;anchor=backup-critical-data-db]}
 
 Данные в БД постоянно обновляются, поэтому важно восстановить их на конкретный момент времени. Для этого используется восстановление не только файлов БД, но и последних транзакций.
 
@@ -63,27 +65,29 @@
 - Хранение журналов транзакций — обязательное условие для PITR.
 - Частота копирования — для высоконагруженных БД создавайте инкрементальные копии каждые 3 часа.
 
-{linkto(../../instructions/create-backup-plan#backup-plan-create-db)[text=Создайте]} для СУБД план с инкрементальным копированием и хранением по {linkto(../gfs-backup#backup-gfs)[text=стратегии GFS]}. {linkto(../../instructions/point-in-time-recovery-pitr#backup-pitr)[text=Создайте план]} PITR для PostgreSQL, чтобы минимизировать потери и ускорить восстановление.
-{/ifdef}
+[Создайте](../../instructions/create-backup-plan#backup-plan-create-db) для СУБД план с инкрементальным копированием и хранением по [стратегии GFS](../gfs-backup#backup-gfs). [Создайте план](../../instructions/point-in-time-recovery-pitr#backup-pitr) PITR для PostgreSQL, чтобы минимизировать потери и ускорить восстановление.
 
-## {heading(3. Настройка резервного копирования для некритичных данных)[id=backup-noncritical-data]}
+## 3. Настройка резервного копирования для некритичных данных {params[number=1.3;position=prefix;anchor=backup-noncritical-data]}
 
-{note:info}
-Подробно работа с планами резервного копирования и управление резервными копиями описаны в {linkto(../../instructions#backup-instructions)[text=пошаговых инструкциях]}.
-{/note}
+<info>
+
+
+Подробно работа с планами резервного копирования и управление резервными копиями описаны в [пошаговых инструкциях](../../instructions#backup-instructions).
+
+</info>
 
 Для некритичных данных можно использовать более экономные стратегии резервного копирования и хранения копий, немного снизив надежность и скорость восстановления данных из резервной копии.
 
 Для экономии ресурсов:
 
-- Используйте стратегию {linkto(../forward-incremental#backup-forward-incremental)[text=ограничения количества резервных копий]} — при превышении лимита старые копии будут удаляться автоматически. Оптимально использовать не менее 3 полных копий единовременно.
+- Используйте стратегию [ограничения количества резервных копий](../forward-incremental#backup-forward-incremental) — при превышении лимита старые копии будут удаляться автоматически. Оптимально использовать не менее 3 полных копий единовременно.
 - Используйте инкрементальные копии — они занимают меньше места, но восстановление данных из такой копии будет более долгим.
 
-{linkto(../../instructions/create-backup-plan#backup-plan-create-db)[text=Создайте]} план с инкрементальным копированием и при создании ограничьте количество полных копий, чтобы сократить затраты, максимально сохранив данные.
+[Создайте](../../instructions/create-backup-plan#backup-plan-create-db) план с инкрементальным копированием и при создании ограничьте количество полных копий, чтобы сократить затраты, максимально сохранив данные.
 
-## {heading(4. Тестирование восстановления данных)[id=backup-recovery-test]}
+## 4. Тестирование восстановления данных {params[number=1.4;position=prefix;anchor=backup-recovery-test]}
 
-Резервные копии бесполезны, если их нельзя восстановить. Раз в квартал тестируйте {linkto(../../instructions/restore-from-backup#backup-restore)[text=восстановление]} критичных данных. Восстановление некритичных данных проверяйте по необходимости — в случаях, когда у вас возникли сомнения в успешности резервного копирования.
+Резервные копии бесполезны, если их нельзя восстановить. Раз в квартал тестируйте [восстановление](../../instructions/restore-from-backup#backup-restore) критичных данных. Восстановление некритичных данных проверяйте по необходимости — в случаях, когда у вас возникли сомнения в успешности резервного копирования.
 
 При восстановлении проверяйте:
 
@@ -91,52 +95,55 @@
 - соответствие времени восстановления вашему RTO;
 - работоспособность сервисов после восстановления.
 
-## {heading(Сравнение рекомендаций для разных категорий данных)[id=backup-comparison]}
+## Сравнение рекомендаций для разных категорий данных {params[number=1.5;position=prefix;anchor=backup-comparison]}
 
-{ifdef(private-pdf,private-pg-pdf,private-cert)}
-В {linkto(#tab_best_practices)[text=таблице %number]} приведено сравнение рекомендаций для критичных и некритичных данных.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Параметр</th>
+<th class="tableblock halign-left valign-top"> Критичные данные</th>
+<th class="tableblock halign-left valign-top"> Некритичные данные</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тип копий</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обязательно и полные, и инкрементальные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Обязательно полные, инкрементальные — при необходимости</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Стратегия хранения</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> GFS (4/12/5)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Ограничение полных копий: от 3 полных копий единовременно</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PITR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Включен для PostgreSQL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Частота тестирования</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Каждые 3 месяца</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> По необходимости</p></td>
+</tr>
+</tbody>
+</table>
 
-{caption(Таблица {counter(table)[id=numb_tab_best_practices]} — Сравнение рекомендаций для разных категорий данных)[align=right;position=above;id=tab_best_practices;number={const(numb_tab_best_practices)}]}{/ifdef}
-[cols="1,2,2", options="header"]
-|===
-| Параметр
-| Критичные данные
-| Некритичные данные
+Настроив резервное копирование по этим правилам, вы получите надежную защиту данных без переплат. Все настройки можно [изменить](../../instructions/manage-backup-plan#backup-plan-edit) в любое время в личном кабинете VK Cloud.
 
-| Тип копий
-| Обязательно и полные, и инкрементальные
-| Обязательно полные, инкрементальные — при необходимости
+## Как снизить затраты на использование сервиса {params[number=1.6;position=prefix;anchor=backup-cost-manage]}
 
-| Стратегия хранения
-| GFS (4/12/5)
-| Ограничение полных копий: от 3 полных копий единовременно
-
-{ifdef(public)}
-| PITR
-| Включен для PostgreSQL
-| ![](../../../../assets/no.svg "inline")
-{/ifdef}
-
-| Частота тестирования
-| Каждые 3 месяца
-| По необходимости
-
-|===
-{ifdef(private-pdf,private-pg-pdf,private-cert)}
-{/caption}{/ifdef}
-
-Настроив резервное копирование по этим правилам, вы получите надежную защиту данных{ifdef(public)} без переплат{/ifdef}. Все настройки можно {linkto(../../instructions/manage-backup-plan#backup-plan-edit)[text=изменить]} в любое время в личном кабинете {var(cloud)}.
-
-## {heading(Как снизить затраты на использование сервиса)[id=backup-cost-manage]}
-
-- Следите за актуальностью {linkto(../../instructions/create-backup-copy#backup-copy-create)[text=ручных]} резервных копий и удаляйте ненужные.
-- {linkto(../../instructions/create-backup-plan#backup-plan-create)[text=Настраивая]} план резервного копирования, уменьшите количество дней, в которое оно запускается.
-- Используйте инкрементальные копии для {linkto(#backup-noncritical-data)[text=некритичных]} данных. 
+- Следите за актуальностью [ручных](../../instructions/create-backup-copy#backup-copy-create) резервных копий и удаляйте ненужные.
+- [Настраивая](../../instructions/create-backup-plan#backup-plan-create) план резервного копирования, уменьшите количество дней, в которое оно запускается.
+- Используйте инкрементальные копии для [некритичных](#backup-noncritical-data) данных. 
 - Выбирайте более оптимальную стратегию хранения резервных копий:
 
-  - Удаление копий спустя определенный срок с помощью {linkto(../gfs-backup#backup-gfs)[text=стратегии GFS]}.
-  - Фиксированный {linkto(../forward-incremental#backup-forward-incremental)[text=лимит]} на количество резервных копий, при превышении которого старые копии будут удаляться автоматически.
+  - Удаление копий спустя определенный срок с помощью [стратегии GFS](../gfs-backup#backup-gfs).
+  - Фиксированный [лимит](../forward-incremental#backup-forward-incremental) на количество резервных копий, при превышении которого старые копии будут удаляться автоматически.
 
-{ifdef(public)}
-- Используйте {linkto(/ru/storage/backups/concepts/blocked-backup#backup-blocked)[text=защиту от удаления]} только при необходимости. Чем дольше работает защита от удаления, тем больше период хранения копий и объем данных, а значит, и стоимость их хранения.
-{/ifdef}
+- Используйте [защиту от удаления](/ru/storage/backups/concepts/blocked-backup#backup-blocked) только при необходимости. Чем дольше работает защита от удаления, тем больше период хранения копий и объем данных, а значит, и стоимость их хранения.

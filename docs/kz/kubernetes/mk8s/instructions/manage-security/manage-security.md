@@ -1,10 +1,17 @@
-# {heading(Қауіпсіздік саясаттарын басқару)[id=mk8s-manage-security]}
+# Қауіпсіздік саясаттарын басқару {params[number=1;position=prefix;anchor=mk8s-manage-security]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Managed Containers сервисінде сіз Kubernetes кластерлерінің {linkto(../../concepts/security-policies#mk8s-security-policies)[text=қауіпсіздік саясаттарын]} VK Cloud жеке кабинеті арқылы басқара аласыз. Бұл, мысалы, `kubectl` көмегімен {linkto(../../reference/gatekeeper#mk8s-gatekeeper)[text=Gatekeeper]} сәйкес саясат ресурстарымен тікелей жұмыс істеуге балама болып табылады.
 
-## {heading(Қауіпсіздік саясаттарын қарау)[id=mk8s-manage-security-view-policies]}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Managed Containers сервисінде сіз Kubernetes кластерлерінің [қауіпсіздік саясаттарын](../../concepts/security-policies#mk8s-security-policies) VK Cloud жеке кабинеті арқылы басқара аласыз. Бұл, мысалы, `kubectl` көмегімен [Gatekeeper](../../reference/gatekeeper#mk8s-gatekeeper) сәйкес саясат ресурстарымен тікелей жұмыс істеуге балама болып табылады.
+
+## Қауіпсіздік саясаттарын қарау {params[number=1.1;position=prefix;anchor=mk8s-manage-security-view-policies]}
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -14,13 +21,13 @@ Managed Containers сервисінде сіз Kubernetes кластерлері
 
 Осы қойындыда көрсетілген саясаттар үшін мынадай ақпарат беріледі:
 
-- Саясат күйі (оның атауының жанында {linkto(#mk8s-manage-security-turn-on-off)[text=қосылған немесе өшірілген]}).
+- Саясат күйі (оның атауының жанында [қосылған немесе өшірілген](#mk8s-manage-security-turn-on-off)).
 - Саясат қолданылатын атаулар кеңістігі (не барлық атаулар кеңістігі, не нақты бір атаулар кеңістігі).
-- {linkto(../../concepts/security-policies#mk8s-security-policies-available-policies)[text=саясат баптауларының]} мәндері.
+- [саясат баптауларының](../../concepts/security-policies#mk8s-security-policies-available-policies) мәндері.
 
 Кластерде әртүрлі атаулар кеңістіктері үшін баптаулары әртүрлі бірнеше бірдей саясат болуы мүмкін.
 
-## {heading(Қауіпсіздік саясатын қосу)[id=mk8s-manage-security-add-policy]}
+## Қауіпсіздік саясатын қосу {params[number=1.2;position=prefix;anchor=mk8s-manage-security-add-policy]}
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -28,7 +35,7 @@ Managed Containers сервисінде сіз Kubernetes кластерлері
 1. Қажетті кластер атауын басыңыз.
 1. **Кластер қауіпсіздігі** қойындысына өтіңіз.
 1. **Қауіпсіздік саясатын қосу** түймесін басыңыз.
-1. Ашылмалы тізімнен {linkto(../../concepts/security-policies#mk8s-security-policies-available-policies)[text=қауіпсіздік саясатын]} таңдаңыз.
+1. Ашылмалы тізімнен [қауіпсіздік саясатын](../../concepts/security-policies#mk8s-security-policies-available-policies) таңдаңыз.
 1. Ашылмалы тізімнен таңдалған саясат қолданылатын атаулар кеңістігін таңдаңыз.
 
    Кластердегі саясаттар конфигурациясы саясатты өзгерту кезінде қандай атаулар кеңістіктерін таңдауға болатынына әсер етеді:
@@ -41,15 +48,17 @@ Managed Containers сервисінде сіз Kubernetes кластерлері
 
    Кластерді қайта конфигурациялау басталады. Бұл процесс біраз уақыт алуы мүмкін.
 
-   Қосылған саясат автоматты түрде қосылып, әрекет ете бастайды. Қажет болса, оны жасағаннан кейін {linkto(#mk8s-manage-security-turn-on-off)[text=өшіруге]} болады.
+   Қосылған саясат автоматты түрде қосылып, әрекет ете бастайды. Қажет болса, оны жасағаннан кейін [өшіруге](#mk8s-manage-security-turn-on-off) болады.
 
-## {heading(Қауіпсіздік саясатын қосу және өшіру)[id=mk8s-manage-security-turn-on-off]}
+## Қауіпсіздік саясатын қосу және өшіру {params[number=1.3;position=prefix;anchor=mk8s-manage-security-turn-on-off]}
 
-{note:warn}
+<warn>
 
-{linkto(../../concepts/security-policies#mk8s-security-policies-default)[text=Әдепкі қауіпсіздік саясаттарын]} өшіруге болмайды.
 
-{/note}
+
+[Әдепкі қауіпсіздік саясаттарын](../../concepts/security-policies#mk8s-security-policies-default) өшіруге болмайды.
+
+</warn>
 
 Бұл топтық операция: қажет болса, бірден бірнеше саясатты құсбелгілер арқылы таңдап, қосуға немесе өшіруге болады.
 
@@ -67,13 +76,15 @@ Managed Containers сервисінде сіз Kubernetes кластерлері
 
    Кластерді қайта конфигурациялау басталады. Бұл процесс біраз уақыт алуы мүмкін.
 
-## {heading(Қауіпсіздік саясатын өңдеу)[id=mk8s-manage-security-edit-policy]}
+## Қауіпсіздік саясатын өңдеу {params[number=1.4;position=prefix;anchor=mk8s-manage-security-edit-policy]}
 
-{note:warn}
+<warn>
 
-{linkto(../../concepts/security-policies#mk8s-security-policies-default)[text=Әдепкі қауіпсіздік саясаттарын]} өңдеуге болмайды.
 
-{/note}
+
+[Әдепкі қауіпсіздік саясаттарын](../../concepts/security-policies#mk8s-security-policies-default) өңдеуге болмайды.
+
+</warn>
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -88,18 +99,20 @@ Managed Containers сервисінде сіз Kubernetes кластерлері
    - Егер саясат кластердегі жалғыз саясат болса және басқа ұқсас саясаттар болмаса, онда нақты бір атаулар кеңістігінің орнына барлық атаулар кеңістіктерін таңдауға және керісінше таңдауға болады.
    - Егер кластерге нақты атаулар кеңістіктері үшін кемінде бір ұқсас саясат бұрыннан қосылған болса, барлық атаулар кеңістіктерін таңдау мүмкін емес.
 
-1. Қажет болса, {linkto(../../concepts/security-policies#mk8s-security-policies-available-policies)[text=саясат баптауларын]} өзгертіңіз.
+1. Қажет болса, [саясат баптауларын](../../concepts/security-policies#mk8s-security-policies-available-policies) өзгертіңіз.
 1. **Сақтау** түймесін басыңыз.
 
    Кластерді қайта конфигурациялау басталады. Бұл процесс біраз уақыт алуы мүмкін.
 
-## {heading(Қауіпсіздік саясатын жою)[id=mk8s-manage-security-delete-policy]}
+## Қауіпсіздік саясатын жою {params[number=1.5;position=prefix;anchor=mk8s-manage-security-delete-policy]}
 
-{note:warn}
+<warn>
 
-{linkto(../../concepts/security-policies#mk8s-security-policies-default)[text=Әдепкі қауіпсіздік саясаттарын]} жоюға болмайды.
 
-{/note}
+
+[Әдепкі қауіпсіздік саясаттарын](../../concepts/security-policies#mk8s-security-policies-default) жоюға болмайды.
+
+</warn>
 
 Бұл топтық операция: қажет болса, бірден бірнеше саясатты құсбелгілер арқылы таңдап, жоюға болады.
 

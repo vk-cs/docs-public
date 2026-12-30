@@ -1,6 +1,6 @@
-# {heading(SDK)[id=s3-connect-sdk]}
+# SDK {params[number=1;position=prefix;anchor=s3-connect-sdk]}
 
-Чтобы подключиться к {var(s3)} с помощью SDK:
+Чтобы подключиться к VK Object Storage с помощью SDK:
 
 1. Установите нужные инструменты или SDK:
 
@@ -14,44 +14,44 @@
    - [SDK для Go](https://docs.aws.amazon.com/sdk-for-go).
    - [Mobile SDK для iOS и Android](https://docs.amplify.aws).
 
-1. Создайте {linkto(../../instructions/access-management/access-keys#s3-instructions-access-keys-new-account-access-key)[text=аккаунт]} и {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]}, если этого не было сделано ранее. Сохраните реквизиты для подключения:
+1. Создайте [аккаунт](../../instructions/access-management/access-keys#s3-instructions-access-keys-new-account-access-key) и [бакет](../../instructions/buckets/create-bucket#s3-instructions-create-bucket), если этого не было сделано ранее. Сохраните реквизиты для подключения:
 
-   {ifdef(public)}
 
-   {tabs}
-
-   {tab(Регион Москва)}
+   <tabs>
+   <tablist>
+   <tab>Регион Москва</tab>
+   <tab>Регион Казахстан</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    - Endpoint URL: `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru`.
    - Access Key ID: полученный при создании аккаунта идентификатор ключа доступа.
    - Secret Key: полученный при создании аккаунта секретный ключ.
    - Default region name: `ru-msk`.
 
-   {/tab}
-
-   {tab(Регион Казахстан)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    - Endpoint URL: `https://hb.kz-ast.vkcloud-storage.ru`.
    - Access Key ID: полученный при создании аккаунта идентификатор ключа доступа.
    - Secret Key: полученный при создании аккаунта секретный ключ.
    - Default region name: `kz-ast`.
 
-   {/tab}
-
-   {/tabs}
-
-   {/ifdef}
-
-   {ifdef(s3,s3-pdf)}
    
-   - Endpoint URL: ссылка с доменным именем, которое было указано при установке сервиса.
-   - Access Key ID: полученный при создании аккаунта идентификатор ключа доступа.
-   - Secret Key: полученный при создании аккаунта секретный ключ.
-   - Default region name: регион размещения сервиса {var(s3)}, указанный при установке сервиса. По умолчанию используется значение `ru-msk`.
+   
+   </tabpanel>
+   </tabs>
 
-   {/ifdef}
+   
 
-1. Настройте параметры подключения к {var(s3)} одним из способов:
+
+1. Настройте параметры подключения к VK Object Storage одним из способов:
 
    - Добавьте реквизиты в конфигурационный файл `~/.aws/credentials`.
 
@@ -59,9 +59,14 @@
 
    - Укажите реквизиты в переменных окружения:
 
-     {tabs}
-
-     {tab(Linux (bash) / MacOS (zsh))}
+     <tabs>
+     <tablist>
+     <tab>Linux (bash) / MacOS (zsh)</tab>
+     <tab>Windows (PowerShell)</tab>
+     </tablist>
+     <tabpanel>
+     
+     
 
      ```console
      export AWS_ACCESS_KEY_ID=<ИДЕНТИФИКАТОР_КЛЮЧА>
@@ -69,9 +74,12 @@
      export AWS_DEFAULT_REGION=<РЕГИОН>
      ```
 
-     {/tab}
-
-     {tab(Windows (PowerShell))}
+     
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
 
      ```console
      $Env:AWS_ACCESS_KEY_ID="<ИДЕНТИФИКАТОР_КЛЮЧА>"
@@ -79,21 +87,28 @@
      $Env:AWS_DEFAULT_REGION="<РЕГИОН>"
      ```
 
-     {/tab}
+     
+     
+     </tabpanel>
+     </tabs>
 
-     {/tabs}
+     <warn>
 
-     {note:warn}
+     
      Некоторые инструменты и SDK могут не считывать переменную `AWS_DEFAULT_REGION` и требуют указания региона другим способом — проверяйте документацию нужного инструмента.
-     {/note}
+     
+
+     </warn>
 
    - Добавьте реквизиты непосредственно в исходный код.
 
-1. Подключитесь к {var(s3)} через установленный SDK.
+1. Подключитесь к VK Object Storage через установленный SDK.
 
-   В приведенных ниже примерах при успешном подключении выводится список бакетов хранилища{ifdef(public)} для региона Москва{/ifdef}.
+   В приведенных ниже примерах при успешном подключении выводится список бакетов хранилища для региона Москва.
 
-   {cut(Пример на Python)}
+   <details>
+   <summary>Пример на Python</summary>
+
 
    Все параметры подключения к объектному хранилищу указаны в исходном коде.
 
@@ -114,9 +129,12 @@
        print(key['Name'])
    ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(Пример на Go)}
+   <details>
+   <summary>Пример на Go</summary>
+
 
    Идентификатор ключа аккаунта и секретный ключ добавлены в переменные среды окружения `AWS_ACCESS_KEY_ID` и `AWS_SECRET_ACCESS_KEY` соответственно. Остальные реквизиты для доступа к объектному хранилищу указаны в исходном коде.
 
@@ -150,4 +168,5 @@
    }
    ```
 
-   {/cut}
+   
+   </details>

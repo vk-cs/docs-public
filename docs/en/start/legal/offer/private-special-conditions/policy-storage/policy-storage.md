@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document (hereinafter — the "Terms") sets out the conditions for using the VK Object Storage service (hereinafter — the "Service") within the VK Cloud Platform.
 

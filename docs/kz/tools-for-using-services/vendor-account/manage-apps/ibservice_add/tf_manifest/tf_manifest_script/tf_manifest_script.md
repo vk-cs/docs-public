@@ -1,6 +1,13 @@
-# {heading(Скрипттерді қолдану)[id=tf_manifest_script]}
+# Скрипттерді қолдану {params[number=1;position=prefix;anchor=tf_manifest_script]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Скрипттер сервисті орналастыру процесінде әртүрлі операцияларды орындауға мүмкіндік береді, мысалы, кластерге біріктіру кезінде түйіндерді синхрондау.
 
@@ -9,7 +16,7 @@
 - [cloud-init](https://cloudinit.readthedocs.io/en/latest) арқылы;
 - [Marketplace агенті](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/ib_image_agent) арқылы.
 
-## {heading(Скрипттерді Cloud-init арқылы орындау)[id=tf_script_userdata]}
+## Скрипттерді Cloud-init арқылы орындау {params[number=1.1;position=prefix;anchor=tf_script_userdata]}
 
 Cloud-init скрипттердің орындалу ретін конфигурациялауға және олардың бір серверде іске қосылу сәтін анықтауға мүмкіндік береді. Мысалы, скрипт ӘӘК әр жүктелуі кезінде немесе тек бір рет орындалуы мүмкін.
 
@@ -21,12 +28,12 @@ Cloud-init скрипттердің орындалу ретін конфигур
 Скрипттерді Cloud-init арқылы қолдану үшін:
 
 1. (Қалауыңыз бойынша) Кіріс айнымалыларында скрипттердің мазмұнын сипаттаңыз. Bash және Python тілдеріне қолдау көрсетіледі.
-1. Скрипттердің орындалу реті мен баптауларын `ivkcs_user_data` ресурсының `user_script` аргументінде сипаттаңыз. Толығырақ {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#ivkcs_user_data)[text=%text]} бөлімінде.
+1. Скрипттердің орындалу реті мен баптауларын `ivkcs_user_data` ресурсының `user_script` аргументінде сипаттаңыз. Толығырақ [ivkcs_user_data ресурсы](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#ivkcs_user_data) бөлімінде.
 1. Скрипттердің мазмұнын айнымалыларды пайдалана отырып немесе тікелей ресурста сипаттаңыз.
 
-{linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#user_script)[text=%text]} бөлімінде `ivkcs_user_data` ресурсында скрипттерді сипаттау мысалы келтірілген.
+[user_script аргументі](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#user_script) бөлімінде `ivkcs_user_data` ресурсында скрипттерді сипаттау мысалы келтірілген.
 
-## {heading(Скрипттерді агент арқылы орындау)[id=tf_script_agentexec]}
+## Скрипттерді агент арқылы орындау {params[number=1.2;position=prefix;anchor=tf_script_agentexec]}
 
 Агент скрипттің іске қосылуын Terraform-ның басқа ресурстарына байланыстыруға, тайм-аут орнатуға, шығу кодтарын бақылауға және қателер кезінде қосымшаның орналастырылуын тоқтатуға мүмкіндік береді.
 
@@ -38,7 +45,7 @@ Cloud-init скрипттердің орындалу ретін конфигур
 - `running` — скрипт орындалып жатыр.
 - `failed` — скрипт қатесімен аяқталды. Оның себебін анықтау үшін агенттің [логтерін](../../ibservice_upload/ibservice_upload_deploysystemtest#agent_log) қарап шығыңыз.
 
-   Егер `failed` статусы алынса, орналастыру жүйесі сервисті орналастыру процесін қайта іске қосады. Қайталау әрекеттері бір жарым сағатқа дейін уақыт алуы мүмкін және оларды `settings.yaml` файлында өшіруге болады (толығырақ — {linkto(../tf_manifest_settings/#tf_manifest_settings)[text=%text]} бөлімінде).
+   Егер `failed` статусы алынса, орналастыру жүйесі сервисті орналастыру процесін қайта іске қосады. Қайталау әрекеттері бір жарым сағатқа дейін уақыт алуы мүмкін және оларды `settings.yaml` файлында өшіруге болады (толығырақ — [settings.yaml файлы](../tf_manifest_settings/#tf_manifest_settings) бөлімінде).
 
 Скрипттердің орындалу нәтижелерін конфигурацияларды басқару сервісіне форматталған түрде жібруге және басқа скрипттерді орындау кезінде пайдалануға болады.
 
@@ -49,20 +56,22 @@ Cloud-init скрипттердің орындалу ретін конфигур
 
 Скрипттерді агент арқылы қолдану үшін:
 
-1. Манифестте ВМ-ге агентті орнату сипатталғанына көз жеткізіңіз. Егер агентті орнату сипатталмаса, оны сипаттаңыз (толығырақ — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#ivkcs_user_data)[text=%text]} бөлімінде).
+1. Манифестте ВМ-ге агентті орнату сипатталғанына көз жеткізіңіз. Егер агентті орнату сипатталмаса, оны сипаттаңыз (толығырақ — [ivkcs_user_data ресурсы](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#ivkcs_user_data) бөлімінде).
 1. (Қалауыңыз бойынша) Кіріс айнымалыларында скрипттердің мазмұнын сипаттаңыз. Bash және Python тілдеріне қолдау көрсетіледі.
 1. Скрипттердің орындалу реті мен баптауларын сипаттаңыз. [ivkcs_agent_exec ресурсын](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_agent_exec) немесе `locals` блогын пайдаланыңыз.
 
    Мысалы, скрипт үшін орындау тайм-аутын, оған `failed` статусы тағайындалғанға дейінгі орындау әрекеттерінің санын анықтауға болады.
 
-   Әр скрипт үшін {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_agent_exec/#ivkcs_agent_exec)[text=%text]} бөлімінде сипатталған опцияларды анықтауға болады (мысалы, орындау тайм-ауты, оның статусы `failed` деп анықталғанға дейінгі скриптті орындау әрекеттерінің саны).
+   Әр скрипт үшін [ivkcs_agent_exec ресурсы](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_agent_exec/#ivkcs_agent_exec) бөлімінде сипатталған опцияларды анықтауға болады (мысалы, орындау тайм-ауты, оның статусы `failed` деп анықталғанға дейінгі скриптті орындау әрекеттерінің саны).
 1. Скрипттердің мазмұнын айнымалыларды пайдалана отырып немесе тікелей ресурста сипаттаңыз.
-1. (Қалауыңыз бойынша) Скрипттердің нәтижелерін алу қажет болса, оларды шығу параметрлерінде (толығырақ — {linkto(../tf_manifest_output/#tf_manifest_output)[text=%text]} бөлімінде) немесе манифестің басқа ресурстарында пайдалану үшін `ivkcs_agent_script_result` деректер көзін пайдаланыңыз.
+1. (Қалауыңыз бойынша) Скрипттердің нәтижелерін алу қажет болса, оларды шығу параметрлерінде (толығырақ — [Шығыс параметрлерінің сипаттамасы](../tf_manifest_output/#tf_manifest_output) бөлімінде) немесе манифестің басқа ресурстарында пайдалану үшін `ivkcs_agent_script_result` деректер көзін пайдаланыңыз.
 
-{linkto(../tf_manifest_steps/#tf_manifest_example)[text=%text]} бөлімінде `ivkcs_agent_exec` ресурсында скрипттерді қолданатын манифест мысалы келтірілген.
+[Terraform манифестінің мысалы](../tf_manifest_steps/#tf_manifest_example) бөлімінде `ivkcs_agent_exec` ресурсында скрипттерді қолданатын манифест мысалы келтірілген.
 
-{note:info}
+<info>
+
+
 
 Ресурстар мен деректер көздері [VK CS Infra (iVK CS) провайдерінің анықтамалығында](../../../ivkcs) сипатталған.
 
-{/note}
+</info>

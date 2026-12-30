@@ -1,17 +1,21 @@
-# {heading(Управление аддонами)[id=mk8s-manage-addons]}
+# Управление аддонами {params[number=1;position=prefix;anchor=mk8s-manage-addons]}
 
-{linkto(../../../concepts/addons-and-settings/addons#mk8s-addons)[text=Аддоны]} для кластеров Kubernetes сервиса Managed Containers можно установить и при {linkto(../../create-cluster/create-terraform#mk8s-create-terraform)[text=создании кластера с помощью Terraform]}, и в уже существующий кластер. Установленные аддоны можно просматривать и удалять.
+[Аддоны](../../../concepts/addons-and-settings/addons#mk8s-addons) для кластеров Kubernetes сервиса Managed Containers можно установить и при [создании кластера с помощью Terraform](../../create-cluster/create-terraform#mk8s-create-terraform), и в уже существующий кластер. Установленные аддоны можно просматривать и удалять.
 
-## {heading(Просмотр аддонов)[id=mk8s-manage-addons-view]}
+## Просмотр аддонов {params[number=1.1;position=prefix;anchor=mk8s-manage-addons-view]}
 
-### {heading(Доступные для установки аддоны)[id=mk8s-manage-addons-available]}
+### Доступные для установки аддоны {params[number=1.1.1;position=prefix;anchor=mk8s-manage-addons-available]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Аддоны**.
@@ -21,20 +25,21 @@
 
 1. Нажмите на значок ![Информация](./assets/info_icon.svg "inline") на карточке аддона, чтобы посмотреть подробную информацию о нем.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+### Установленные аддоны {params[number=1.1.2;position=prefix;anchor=mk8s-manage-addons-installed]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-### {heading(Установленные аддоны)[id=mk8s-manage-addons-installed]}
 
-{tabs}
 
-{tab(Личный кабинет)}
-
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Аддоны**.
@@ -45,30 +50,34 @@
    - Информация о статусе аддона: `Устанавливается`, `Установлено`, `Ошибка`, `Удаляется`.
    - Дополнительная информация об аддоне.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+## Установка аддона {params[number=1.2;position=prefix;anchor=mk8s-manage-addons-install]}
 
-{/tabs}
+<warn>
 
-## {heading(Установка аддона)[id=mk8s-manage-addons-install]}
 
-{note:warn}
-При установке аддонов Docker Registry и Ingress NGINX для них будут созданы {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартные балансировщики нагрузки]}.
+При установке аддона Docker Registry для него будет создан [стандартный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types).
 
-Использование балансировщиков {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифицируется]}.
-{/note}
+Использование балансировщика [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
 
-Процедура установки аддонов рассматривается в {linkto(../advanced-installation#mk8s-advanced-installation)[text=соответствующем разделе]}.
+</warn>
 
-## {heading(Редактирование кода аддона)[id=mk8s-manage-addons-edit-code]}
+Процедура установки аддонов рассматривается в [соответствующем разделе](../advanced-installation#mk8s-advanced-installation).
 
-{tabs}
+## Редактирование кода аддона {params[number=1.3;position=prefix;anchor=mk8s-manage-addons-edit-code]}
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Аддоны**.
@@ -77,17 +86,20 @@
 1. Нажмите кнопку **Изменить настройки**.
 1. В открывшемся окне подтвердите выполнение операции.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Если редактирование завершилось с ошибкой:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. В общем списке {linkto(#mk8s-manage-addons-installed)[text=установленных аддонов]} нажмите кнопку **Повторить редактирование**.
+
+1. В общем списке [установленных аддонов](#mk8s-manage-addons-installed) нажмите кнопку **Повторить редактирование**.
 1. Выберите один из вариантов устранения неисправности:
 
    - **Восстановить**: внести изменения в последние настройки аддона.
@@ -97,42 +109,48 @@
 1. Нажмите кнопку **Изменить настройки**.
 1. В открывшемся окне подтвердите выполнение операции.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Обновление версии аддона)[id=mk8s-manage-addons-update]}
+## Обновление версии аддона {params[number=1.4;position=prefix;anchor=mk8s-manage-addons-update]}
 
 Доступно только увеличение версии аддона. Для обновления некоторых аддонов предварительно необходимо удалить предыдущую версию.
 
-Не все аддоны можно обновить с помощью интерфейсов {var(cloud)}. Аддон {linkto(../../../concepts/addons-and-settings/addons#mk8s-addons)[text=Kube Prometheus Stack]} можно {linkto(../../../how-to-guides/update-monitoring-addon#mk8s-update-monitoring-addon)[text=обновить]} только вручную.
+Не все аддоны можно обновить с помощью интерфейсов VK Cloud. Аддон [Kube Prometheus Stack](../../../concepts/addons-and-settings/addons#mk8s-addons) можно [обновить](../../../how-to-guides/update-monitoring-addon#mk8s-update-monitoring-addon) только вручную.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Аддоны**.
 1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного аддона и выберите пункт **Обновить**.
 1. В открывшемся окне ознакомьтесь с изменениями.
-1. (Опционально) {linkto(../../update#mk8s-update)[text=Обновите]} версию кластера для совместимости с аддоном.
+1. (Опционально) [Обновите](../../update#mk8s-update) версию кластера для совместимости с аддоном.
 1. Внесите нужные изменения в настройки аддона.
 1. Нажмите кнопку **Обновить**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Если обновление завершилось с ошибкой:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. В общем списке {linkto(#mk8s-manage-addons-installed)[text=установленных аддонов]} нажмите кнопку **Повторить обновление**.
+
+1. В общем списке [установленных аддонов](#mk8s-manage-addons-installed) нажмите кнопку **Повторить обновление**.
 1. Выберите один из вариантов устранения неисправности:
 
    - **Восстановить**: внести изменения в последние настройки обновления аддона.
@@ -141,31 +159,40 @@
 1. В открывшемся окне внесите нужные изменения в настройки аддона.
 1. Нажмите кнопку **Обновить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление аддона {params[number=1.5;position=prefix;anchor=mk8s-manage-addons-delete]}
 
-## {heading(Удаление аддона)[id=mk8s-manage-addons-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
 Это групповая операция: при необходимости можно удалить сразу несколько аддонов, выбрав их с помощью флажков.
 
 Чтобы удалить аддон:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Аддоны**.
 1. Если вы хотите удалить аддон External Secrets Operator или Velero, выполните предварительные шаги:
 
-   {tabs}
-   {tab(External Secrets Operator)}
+   <tabs>
+   <tablist>
+   <tab>External Secrets Operator</tab>
+   <tab>Velero</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   1. {linkto(../../../connect/kubectl#mk8s-kubectl)[text=Подключитесь]} к кластеру с помощью `kubectl`.
+   1. [Подключитесь](../../../connect/kubectl#mk8s-kubectl) к кластеру с помощью `kubectl`.
    1. Удалите все созданные экземпляры ресурсов, относящиеся к Custom Resource Definitions (CRD) аддона, из всех пространств имен:
 
       ```console
@@ -180,11 +207,14 @@
 
       Подробнее в официальной документации [External Secrets Operator](https://external-secrets.io/v2.5.0/introduction/getting-started/#uninstalling).
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Velero)}
-
-    1. {linkto(../../../connect/kubectl#mk8s-kubectl)[text=Подключитесь]} к кластеру с помощью `kubectl`.
+    1. [Подключитесь](../../../connect/kubectl#mk8s-kubectl) к кластеру с помощью `kubectl`.
     1. Удалите все созданные экземпляры ресурсов, относящиеся к Custom Resource Definitions (CRD) аддона, из всех пространств имен:
 
        ```console
@@ -199,8 +229,10 @@
 
        Подробнее в [официальной документации Velero](https://velero.io/docs/main/uninstalling/).
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Выполните одно из действий для нужного аддона:
 
@@ -209,15 +241,15 @@
 
 1. Подтвердите удаление.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+<warn>
 
-{/tabs}
 
-{note:warn}
 Постоянные тома (PV), созданные для аддона, не удаляются автоматически, так как на них могут оставаться нужные данные. При необходимости удалите их самостоятельно одним из способов:
 
-- {linkto(../../manage-pvs#mk8s-manage-pvs)[text=через личный кабинет]};
-- с помощью {linkto(../../../concepts/storage#mk8s-storage-reclaim-policies)[text=политики освобождения томов]}.
-{/note}
+- [через личный кабинет](../../manage-pvs#mk8s-manage-pvs);
+- с помощью [политики освобождения томов](../../../concepts/storage#mk8s-storage-reclaim-policies).
+
+</warn>

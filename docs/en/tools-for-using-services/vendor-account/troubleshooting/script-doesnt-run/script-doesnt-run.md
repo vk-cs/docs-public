@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 On the VM instance of the application, after the SSL certificate is updated, the script specified in the `ivkcs_cert` resource description does not run.
 

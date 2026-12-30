@@ -1,12 +1,19 @@
-# {heading(Статикалық сайттарды хостингтеу)[id=s3-instructions-manage-static-site]}
+# Статикалық сайттарды хостингтеу {params[number=1;position=prefix;anchor=s3-instructions-manage-static-site]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} {linkto(../../concepts/about#s3-concepts-about-bucket)[text=бакетті]} {linkto(../../concepts/static-site-hosting#s3-concepts-static-site-hosting)[text=статикалық сайтты хостингтеу]} үшін пайдалануға мүмкіндік береді.
 
-## {heading(Статикалық сайттың конфигурациясын алу)[id=s3-instructions-manage-static-site-view]}
+<info>
 
-1. {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз, егер ол әлі орнатылмаған болса.
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage [бакетті](../../concepts/about#s3-concepts-about-bucket) [статикалық сайтты хостингтеу](../../concepts/static-site-hosting#s3-concepts-static-site-hosting) үшін пайдалануға мүмкіндік береді.
+
+## Статикалық сайттың конфигурациясын алу {params[number=1.1;position=prefix;anchor=s3-instructions-manage-static-site-view]}
+
+1. [AWS CLI](../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз, егер ол әлі орнатылмаған болса.
 1. Конфигурацияны мына команданың көмегімен алыңыз:
 
    ```console
@@ -16,29 +23,27 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — статикалық сайттың конфигурациясын алу қажет бакеттің атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар сілтеме.
-     {/ifdef}
+     
 
-## {heading(Статикалық сайттың жаңа конфигурациясын орнату)[id=s3-instructions-manage-static-site-setup]}
+## Статикалық сайттың жаңа конфигурациясын орнату {params[number=1.2;position=prefix;anchor=s3-instructions-manage-static-site-setup]}
 
-{note:warn}
+<warn>
 
-Жаңа {linkto(../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config)[text=конфигурацияны]} орнату бар конфигурацияны қайта жазады. Бар конфигурацияның параметрлерін өзгерту үшін оны {linkto(#s3-instructions-manage-static-site-edit)[text=өңдеңіз]}.
 
-{/note}
 
-1. {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз, егер ол әлі орнатылмаған болса.
-1. Жаңа бакетті {linkto(../buckets/create-bucket#s3-instructions-create-bucket)[text=жасаңыз]}.
-1. Егер бұрын жасалмаса, бакет үшін `public-read` ACL конфигурациясын {linkto(../access-management/acl#s3-instructions-object-acl-add-preset)[text=орнатыңыз]}. Бұл нысандарға публичтік қолжетімділік үшін қажет, әйтпесе сұраныстар `403` қатесімен аяқталады.
+Жаңа [конфигурацияны](../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config) орнату бар конфигурацияны қайта жазады. Бар конфигурацияның параметрлерін өзгерту үшін оны [өңдеңіз](#s3-instructions-manage-static-site-edit).
+
+</warn>
+
+1. [AWS CLI](../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз, егер ол әлі орнатылмаған болса.
+1. Жаңа бакетті [жасаңыз](../buckets/create-bucket#s3-instructions-create-bucket).
+1. Егер бұрын жасалмаса, бакет үшін `public-read` ACL конфигурациясын [орнатыңыз](../access-management/acl#s3-instructions-object-acl-add-preset). Бұл нысандарға публичтік қолжетімділік үшін қажет, әйтпесе сұраныстар `403` қатесімен аяқталады.
 1. Жаңа `<КОНФИГУРАЦИЯ>.json` конфигурация файлын жасаңыз.
-1. Файлда статикалық сайттың {linkto(../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config)[text=конфигурациясын]} көрсетіңіз.
+1. Файлда статикалық сайттың [конфигурациясын](../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config) көрсетіңіз.
 1. Жаңа конфигурацияны мына команданың көмегімен жүктеңіз:
 
    ```console
@@ -49,15 +54,11 @@
 
    - `<ИМЯ_БАКЕТА>` — статикалық сайттың конфигурациясын орнату қажет бакеттің атауы.
    - `<КОНФИГУРАЦИЯ>` — JSON форматындағы статикалық сайттың конфигурация файлының атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар сілтеме.
-     {/ifdef}
+     
 
 1. Статикалық сайттың бетіне өтіңіз:
 
@@ -65,35 +66,22 @@
    https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
    ```
 
-   {ifdef(s3,s3-pdf)}
-
-   {note:info}
-
-   Сілтеменің форматы өзгеше болуы мүмкін. Нақтылау үшін әкімшіге жүгініңіз.
-
-   {/note}
-
-   {/ifdef}
 
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — статикалық сайттың конфигурациясы орнатылған бакеттің атауы;
 
-   {ifdef(public)}
 
-   - `<ENDPOINT_HOSTNAME>` — {var(s3)} сервисінің хост атауы, аккаунттың [өңіріне](/kz/tools-for-using-services/account/concepts/regions) сәйкес болуы тиіс:
+   - `<ENDPOINT_HOSTNAME>` — VK Object Storage сервисінің хост атауы, аккаунттың [өңіріне](/kz/tools-for-using-services/account/concepts/regions) сәйкес болуы тиіс:
 
      - `hb.vkcloud-storage.ru` немесе `hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_HOSTNAME>` — сіздің {var(s3)} инсталляциясыңызда қолданылатын хост атауы.
-     {/ifdef}
+     
    - `<PREFIX>` — индекстік беттің нысан кілтінің префиксі. Бос болуы мүмкін.
 
-## {heading(Статикалық сайттың конфигурациясын өңдеу)[id=s3-instructions-manage-static-site-edit]}
+## Статикалық сайттың конфигурациясын өңдеу {params[number=1.3;position=prefix;anchor=s3-instructions-manage-static-site-edit]}
 
-1. {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз, егер ол әлі орнатылмаған болса.
+1. [AWS CLI](../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз, егер ол әлі орнатылмаған болса.
 1. Конфигурацияны мына команданың көмегімен локальді `<КОНФИГУРАЦИЯ>.json` файлына сақтаңыз:
 
    ```console
@@ -104,17 +92,13 @@
 
    - `<ИМЯ_БАКЕТА>` — статикалық сайттың конфигурациясын өңдеу қажет бакеттің атауы.
    - `<КОНФИГУРАЦИЯ>` — JSON форматындағы статикалық сайттың конфигурация файлының атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар сілтеме.
-     {/ifdef}
+     
 
-1. `<КОНФИГУРАЦИЯ>.json` файлына қажетті өзгерістерді енгізіңіз. Қажет болған жағдайда {linkto(../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config)[text=конфигурацияның]} басқа параметрлерін орнатыңыз.
+1. `<КОНФИГУРАЦИЯ>.json` файлына қажетті өзгерістерді енгізіңіз. Қажет болған жағдайда [конфигурацияның](../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config) басқа параметрлерін орнатыңыз.
 1. Жаңа конфигурацияны орнатыңыз:
 
    ```shell
@@ -125,19 +109,15 @@
 
    - `<ИМЯ_БАКЕТА>` — статикалық сайттың конфигурациясын орнату қажет бакеттің атауы.
    - `<КОНФИГУРАЦИЯ>` — JSON форматындағы статикалық сайттың конфигурация файлының атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар сілтеме.
-     {/ifdef}
+     
 
-## {heading(Статикалық сайттың конфигурациясын жою)[id=s3-instructions-manage-static-site-delete]}
+## Статикалық сайттың конфигурациясын жою {params[number=1.4;position=prefix;anchor=s3-instructions-manage-static-site-delete]}
 
-1. {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз, егер ол әлі орнатылмаған болса.
+1. [AWS CLI](../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз, егер ол әлі орнатылмаған болса.
 1. Конфигурацияны мына команданың көмегімен жойыңыз:
 
    ```shell
@@ -147,12 +127,8 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — статикалық сайттың конфигурациясын жою қажет бакеттің атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар сілтеме.
-     {/ifdef}
+     

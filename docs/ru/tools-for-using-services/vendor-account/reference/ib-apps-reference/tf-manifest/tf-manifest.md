@@ -7,46 +7,61 @@
 * `data-sources` — источники данных, позволяющие получить определенную информацию от [провайдера Terraform](#tf_providers), например, получить доступные типы ВМ или получить результаты выполнения скриптов.
 * `outputs` — выходные параметры, результаты выполнения манифеста.
 
-## {heading(Провайдеры ресурсов и источников данных Terraform)[id=tf_providers]}
+## Провайдеры ресурсов и источников данных Terraform {params[anchor=tf_providers]}
 
-[cols="2,5,2", options="header"]
-|===
-|Имя
-|Описание
-|Обозначение в манифесте
-
-|VK CS
-|Содержит ресурсы и источники данных для описания инфраструктуры сервиса.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 55.5555%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Обозначение в манифесте</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Содержит ресурсы и источники данных для описания инфраструктуры сервиса.
 
 Полный перечень ресурсов и источников данных приведен в [официальной документации провайдера](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-Примеры манифестов, описывающих создание ресурсов, приведены в [практических руководствах](/ru/tools-for-using-services/terraform/how-to-guides) по использованию Terraform
-|`vkcs`
+Примеры манифестов, описывающих создание ресурсов, приведены в [практических руководствах](/ru/tools-for-using-services/terraform/how-to-guides) по использованию Terraform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`vkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS Infra (iVK CS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Содержит ресурсы и источники данных, расширяющие возможности провайдера VK CS, например, позволяющие отслеживать состояние инстанса сервиса, запускать скрипты и использовать их результаты в процессе развертывания. Для скриптов поддерживаются языки Bash и Python.
 
-|VK CS Infra (iVK CS)
-|Содержит ресурсы и источники данных, расширяющие возможности провайдера VK CS, например, позволяющие отслеживать состояние инстанса сервиса, запускать скрипты и использовать их результаты в процессе развертывания. Для скриптов поддерживаются языки Bash и Python.
+Ресурсы и источники данных описаны в [справочнике по провайдеру VK CS Infra (iVK CS)](../../../manage-apps/ivkcs)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ivkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Null</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ресурсы провайдера используются для запуска внешних процессов или действий, не связанных напрямую с ресурсами инфраструктуры</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`null`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Random</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ресурсы провайдера используются, чтобы генерировать пароли для доступа к инстансу сервиса. Подробнее — в [официальной документации провайдера](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`random`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ресурсы провайдера используются для настройки взаимодействия по времени между другими ресурсами, например, для создания паузы или временной метки</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`time`</p></td>
+</tr>
+</tbody>
+</table>
 
-Ресурсы и источники данных описаны в [справочнике по провайдеру VK CS Infra (iVK CS)](../../../manage-apps/ivkcs)
-|`ivkcs`
-
-|Null
-|Ресурсы провайдера используются для запуска внешних процессов или действий, не связанных напрямую с ресурсами инфраструктуры
-|`null`
-
-|Random
-|Ресурсы провайдера используются, чтобы генерировать пароли для доступа к инстансу сервиса. Подробнее — в [официальной документации провайдера](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)
-|`random`
-
-|Time
-|Ресурсы провайдера используются для настройки взаимодействия по времени между другими ресурсами, например, для создания паузы или временной метки
-|`time`
-|===
-
-## {heading(Компоненты манифеста Terraform)[id=tf_manifest_parts]}
+## Компоненты манифеста Terraform {params[anchor=tf_manifest_parts]}
 
 Схема манифеста Terraform, описывающего шаги развертывания сервиса на ВМ в VK Cloud:
 
-![pic1](../assets/steps_tf.png){params[noBorder=true]}
+<img src="../assets/steps_tf.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
 
 Конкретные шаги развертывания сервиса зависят от требующейся для вашего сервиса инфраструктуры и ее настроек.
 
@@ -67,16 +82,20 @@
 * [Использование мониторинга](../tfmanifest_monitoring) в процессе развертывания или переустановки сервиса.
 * Использование [DNS платформы VK Cloud](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_dns).
 
-   {note:warn}
+   <warn>
+
+   
 
    Через личный кабинет VK Cloud будет невозможно управлять ресурсными DNS-записями, созданными при выполнении манифеста, например нельзя будет удалить их.
 
-   {/note}
+   
+
+   </warn>
 
 * [Создание бакетов VK Object Storage](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_s3). Созданные бакеты будут отображаться в личном кабинете VK Cloud.
 * [Перезагрузка ВМ](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_compute_instance_reboot) в процессе развертывания сервиса.
 
-## {heading(Пример манифеста Terraform)[id=tf_manifest_example]}
+## Пример манифеста Terraform {params[anchor=tf_manifest_example]}
 
 Ниже приведен манифест для развертывания сервиса Grafana на одной ВМ с использованием:
 

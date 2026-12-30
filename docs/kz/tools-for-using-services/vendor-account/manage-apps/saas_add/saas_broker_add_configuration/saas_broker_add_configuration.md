@@ -1,6 +1,13 @@
-# {heading(Сервис конфигурациясын брокерге жүктеу)[id=saas_broker_add_configuration]}
+# Сервис конфигурациясын брокерге жүктеу {params[number=1;position=prefix;anchor=saas_broker_add_configuration]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервис конфигурациясын брокерге жүктеңіз. Егер SaaS-брокер үлгі бойынша жасалған болса, келесі әрекеттерді орындаңыз:
 
@@ -21,7 +28,10 @@
       }
       ```
 
-   {caption(`plan_mapping.json` файлының мазмұны мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">`plan_mapping.json` файлының мазмұны мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```json
    {
      "VKT": {
@@ -32,7 +42,9 @@
      }
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Брокер орналасқан каталогта `.env.example` файлының атауын `.env` етіп өзгертіңіз.
 1. `.env` файлында сервис атауын `BROKER_MODE` ішінде көрсетіңіз:
 

@@ -1,5 +1,12 @@
-# {heading(Қадамдық нұсқаулар)[id=vnet-instructions]}
+# Қадамдық нұсқаулар {params[number=1;position=prefix;anchor=vnet-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервистегі негізгі операцияларды орындауға арналған қысқаша қадамдық нұсқаулар.

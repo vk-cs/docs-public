@@ -1,8 +1,15 @@
-# {heading(PostgreSQL жүйесінде PostGIS кеңейтімін пайдалану)[id=dbaas-using-postgis]}
+# PostgreSQL жүйесінде PostGIS кеңейтімін пайдалану {params[number=1;position=prefix;anchor=dbaas-using-postgis]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-### {heading(Кеңістіктік сұрауды қалай құруға болады?)[id=dbaas-using-postgis-query]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+### Кеңістіктік сұрауды қалай құруға болады? {params[anchor=dbaas-using-postgis-query]}
 
 Кеңістіктік сұрауды құру үшін _geometry_ типті бағаны бар кесте жасауыңыз керек, онда сіздің ГАЖ деректеріңіз сақталады. PSQL көмегімен дерекқорыңызға қосылып, SQL орындаңыз:
 
@@ -32,7 +39,7 @@ SELECT id, name, AsText(geom) AS geom FROM gtest;
  1  | First geometry | line(2 3,4 5,6 5,7 8) (1 row)
 ```
 
-### {heading(ГАЖ объектісін дерекқорға қалай енгізуге болады?)[id=dbaas-using-postgis-put-object]}
+### ГАЖ объектісін дерекқорға қалай енгізуге болады? {params[anchor=dbaas-using-postgis-put-object]}
 
 Бұл басқа дерекқор сұрауларын құрастырғандағыдай жасалады: мәндерді, функцияларды және логикалық тексерулерді алу үшін SQL-сұрауды пайдаланыңыз.
 

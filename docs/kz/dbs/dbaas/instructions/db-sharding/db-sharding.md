@@ -1,19 +1,32 @@
-# {heading(ДҚ инстансын шардтау)[id=dbaas-db-sharding]}
+# ДҚ инстансын шардтау {params[number=1;position=prefix;anchor=dbaas-db-sharding]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:warn}
 
-Шардтарды басқару тек {linkto(../../concepts/work-configs#dbaas-work-configs)[text=конфигурацияда]} *
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
+
+Шардтарды басқару тек [конфигурацияда](../../concepts/work-configs#dbaas-work-configs) *
 *Кластер** ClickHouse және MongoDB ДҚБЖ үшін қолжетімді.
 
-{/note}
+</warn>
 
-## {heading(Шард қосу)[id=dbaas-db-sharding-add]}
+## Шард қосу {params[number=1.1;position=prefix;anchor=dbaas-db-sharding-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -35,15 +48,18 @@
 
 1. **Кластерді кеңейту** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Шардты масштабтау {params[number=1.2;position=prefix;anchor=dbaas-db-sharding-scaling]}
 
-## {heading(Шардты масштабтау)[id=dbaas-db-sharding-scaling]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -53,23 +69,28 @@
 1. **Түйіндер саны** параметрінде шардтағы хосттар санын орнатыңыз.
 1. **Растау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Шардтан хостты жою)[id=dbaas-db-sharding-delete-host]}
+## Шардтан хостты жою {params[number=1.3;position=prefix;anchor=dbaas-db-sharding-delete-host]}
 
 Операция тек ClickHouse үшін қолжетімді.
 
-{note:info}
+<info>
+
+
 
 Шардтың жалғыз хостын жою мүмкін емес.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -78,23 +99,28 @@
    жою** тармағын таңдаңыз.
 1. **Растау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Шардты жою)[id=dbaas-db-sharding-delete-shard]}
+## Шардты жою {params[number=1.4;position=prefix;anchor=dbaas-db-sharding-delete-shard]}
 
 Операция тек ClickHouse үшін қолжетімді.
 
-{note:warn}
+<warn>
+
+
 
 Шард оған кіретін барлық хосттармен бірге жойылады.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -103,6 +129,5 @@
    ** тармағын таңдаңыз.
 1. **Растау** түймесін басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

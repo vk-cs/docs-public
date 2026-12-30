@@ -1,14 +1,8 @@
 {
-  "title": "External Secrets Operator",
-  "shortDescription": "",
-  "metaDescription": "Installing the External Secrets Operator add-on in Kubernetes: step-by-step instructions for VK Cloud, dedicated worker nodes and quick installation",
-  "sectionTitle": "External Secrets Operator",
-  "icon": "",
-  "weight": 70,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "fa51143a-d565-4430-9718-164a54e0fe2c"
+    "title": "External Secrets Operator",
+    "shortDescription": "",
+    "metaDescription": "Installing the External Secrets Operator add-on in Kubernetes: step-by-step instructions for VK Cloud, dedicated worker nodes and quick installation",
+    "sectionTitle": "External Secrets Operator",
+    "icon": "",
+    "weight": 70
 }

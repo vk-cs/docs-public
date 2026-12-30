@@ -1,5 +1,12 @@
-# {heading(Концепциялар)[id=partner-platform-concepts]}
+# Концепциялар {params[number=1;position=prefix;anchor=partner-platform-concepts]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} серіктестік платформасының негізгі ұғымдары.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud серіктестік платформасының негізгі ұғымдары.

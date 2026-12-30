@@ -1,10 +1,13 @@
 With this method, you get backup copy IDs via OpenStack CLI or the [Karboii API](/en/tools-for-using-services/api/api-spec/backup-api). Then you download the copy files directly from VK Object Storage via AWS CLI. Use this method to automate downloads or if the management console is unavailable. You can also [download the copy via the management console](/en/storage/backups/instructions/download-backup/download-backup-lk).
 
-{note:err}
-Do not delete the copy from Cloud Backup after you download it.
-{/note}
+<err>
 
-## {heading(Before you download a copy)[id=download_cli_api_prepare]}
+
+Do not delete the copy from Cloud Backup after you download it.
+
+</err>
+
+## Before you download a copy {params[anchor=download_cli_api_prepare]}
 
 1. Make sure that API access is [activated](/en/tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate).
 1. [Install the OpenStack client and authenticate](/en/tools-for-using-services/cli/openstack-cli) in the project that stores the backups. For authentication, use the [OpenStack RC file](/en/access/iam/instructions/service-account-manage#download_rc_file) or another way to get a token.
@@ -36,10 +39,16 @@ Do not delete the copy from Cloud Backup after you download it.
 1. Get the VK Object Storage endpoint address for the region of your project. For more information, see [Connecting to VK Object Storage via CLI](/en/storage/s3/connect/s3-cli#cli_setup).
 1. Make sure that all the access you set up works by testing it on a test disk.
 
-## {heading({counter(download_backup_cli_api)}. Determine the copies to download)[id=download_cli_api_get_ids]}
+## 1. Determine the copies to download {params[anchor=download_cli_api_get_ids]}
 
-{tabs}
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Get the list of the project backups:
 
@@ -91,8 +100,10 @@ Do not delete the copy from Cloud Backup after you download it.
      openstack volume show <DISK_ID> -c size -f value
      ```
 
-{/tab}
-{tab(API)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. [Get an access token](/en/tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token-gen) and save it to a variable:
 
@@ -163,9 +174,13 @@ Do not delete the copy from Cloud Backup after you download it.
    - The name of a full copy contains the `_full` suffix. In this case, download only this copy.
    - The name of an incremental copy contains the `_incremental` suffix. Download the entire chain: the base full copy and all incremental copies after it, up to the required one.
 
-   {note:info}
+   <info>
+
+   
    The `parent_id` field of a resource points to the VM resource inside the checkpoint, not to the previous copy. Do not use it to determine the chain.
-   {/note}
+   
+
+   </info>
 
 1. Make note of the `external_id` values of all copies in the chain, in order from the full copy to the selected one. For a full copy, it's one value. Use these values instead of `<COPY_ID>` when you download the files.
 1. Make note of the exact disk size in GB. You will need it to assemble the disk. You can do this in one of the following ways:
@@ -186,17 +201,17 @@ Do not delete the copy from Cloud Backup after you download it.
 
      Here `<SOURCE_DISK_ID>` is the `original_id` value of the required disk.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading({counter(download_backup_cli_api)}. Prepare a machine for the copy files)[id=download_cli_api_lin]}
+## 2. Prepare a machine for the copy files {params[anchor=download_cli_api_lin]}
 
 1. Select a Linux machine to download the files to.
 1. Make sure that the machine has enough free space. You need space for the compressed `content` file of each copy and for the resulting RAW file. The RAW file is as large as the disk.
 
 Right after you assemble the disk, the RAW file may take up less space. When you copy or convert it, it takes the full disk size.
 
-## {heading({counter(download_backup_cli_api)}. Download the copy files from VK Object Storage)[id=download_cli_api_download]}
+## 3. Download the copy files from VK Object Storage {params[anchor=download_cli_api_download]}
 
 The copy files are stored in the `volumebackups-<PROJECT_ID>` system bucket. The folder name matches the copy ID.
 
@@ -227,6 +242,48 @@ For more information, see [Migrating VM disk backups outside VK Cloud](/en/stora
 
 If you are downloading a chain of copies, run the command for each copy in the chain.
 
-## {heading({counter(download_backup_cli_api)}. Verify the downloaded files)[id=download_cli_api_check]}
+## 4. Verify the downloaded files {params[anchor=download_cli_api_check]}
 
-{include(/en/_includes/_backup-download-check.md)[tags=check]}
+
+
+1. Make sure that the folder of each copy contains all five files (`content`, `object_segments`, `volume_segments`, `sha_list`, and `volume_metadata`). To do this, run the command:
+
+   ```console
+   ls -l ./<COPY_FOLDER>/
+   ```
+
+   Here `<COPY_FOLDER>` is the folder that contains the backup copy files.
+
+1. If the `content` file was downloaded in parts (`content1`, `content2`, and so on), join them via natural sorting:
+
+   ```console
+   cat $(ls ./<COPY_FOLDER>/content[0-9]* | sort -V) > ./<COPY_FOLDER>/content
+   ```
+
+   Here `<COPY_FOLDER>` is the folder that contains the backup copy files.
+
+   <warn>
+
+   
+   Do not use the regular `sort` command without the `-V` option. It shuffles the parts of the file and corrupts the disk data.
+   
+
+   </warn>
+
+1. Make sure that the `content` file was downloaded completely. To do this, take the last element in the `object_segments` file. Compare the sum of `object_offset` and `object_length` with the size of the `content` file:
+
+   ```console
+   python3 -I - <<'EOF'
+   import json, os
+   d = "./<COPY_FOLDER>"
+   seg = json.load(open(os.path.join(d, "object_segments")))
+   last = seg[-1]
+   print("by map:", last["object_offset"] + last["object_length"],
+         "file:", os.path.getsize(os.path.join(d, "content")))
+   EOF
+   ```
+
+   Here `<COPY_FOLDER>` is the folder that contains the backup copy files.
+
+   If the numbers do not match, the file was not downloaded completely. Download the copy again.
+

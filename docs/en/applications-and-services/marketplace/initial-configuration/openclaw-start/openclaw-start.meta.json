@@ -1,14 +1,8 @@
 {
-  "title": "Deployment of OpenClaw",
-  "shortDescription": "How to deploy OpenClaw to create AI agents and LLM-based applications",
-  "metaDescription": "How to deployment and configure the OpenClaw AI platform for creating LLM-based agents with integration of external services and monitoring",
-  "sectionTitle": "Deployment of OpenClaw",
-  "icon": "",
-  "weight": 14,
-  "uuid": "fd47b70d-64c6-4b83-b69d-f074380c1a51",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Deployment of OpenClaw",
+    "shortDescription": "How to deploy OpenClaw to create AI agents and LLM-based applications",
+    "metaDescription": "How to deployment and configure the OpenClaw AI platform for creating LLM-based agents with integration of external services and monitoring",
+    "sectionTitle": "Deployment of OpenClaw",
+    "icon": "",
+    "weight": 14
 }

@@ -1,6 +1,13 @@
-# {heading(Резервтік көшіруді баптаудың үздік тәжірибелері)[id=backup-best-practices]}
+# Резервтік көшіруді баптаудың үздік тәжірибелері {params[number=1;position=prefix;anchor=backup-best-practices]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Резервтік көшіру — бұл тек деректерді жоғалтудан сақтандыру ғана емес, сонымен қатар бизнестің үзіліссіздігі стратегиясының маңызды элементі.
 
@@ -10,16 +17,16 @@
 - икемді стратегиялар арқылы деректерді сақтау шығындарын оңтайландыру;
 - адам факторын жойып, процестерді автоматтандыру.
 
-Сондай-ақ, Cloud Backup қызметінің баптауларын оңтайландыру арқылы {linkto(#backup-cost-manage)[text=резервтік көшіру шығындарын қосымша азайтуға]} болады.
+Сондай-ақ, Cloud Backup қызметінің баптауларын оңтайландыру арқылы [резервтік көшіру шығындарын қосымша азайтуға](#backup-cost-manage) болады.
 
 Резервтік көшіруді баптаудың үздік тәжірибелері 4 кезеңнен тұрады:
 
-1. {linkto(#backup-categorization)[text=Деректердің маңыздылығын анықтау]}.
-2. {linkto(#backup-critical-data)[text=Маңызды деректер үшін резервтік көшіруді баптау]}.
-3. {linkto(#backup-noncritical-data)[text=Маңыздылығы төмен деректер үшін резервтік көшіруді баптау]}.
-4. {linkto(#backup-recovery-test)[text=Деректерді қалпына келтіруді тестілеу]}.
+1. [Деректердің маңыздылығын анықтау](#backup-categorization).
+2. [Маңызды деректер үшін резервтік көшіруді баптау](#backup-critical-data).
+3. [Маңыздылығы төмен деректер үшін резервтік көшіруді баптау](#backup-noncritical-data).
+4. [Деректерді қалпына келтіруді тестілеу](#backup-recovery-test).
 
-## {heading(1. Деректердің маңыздылығын анықтау)[id=backup-categorization]}
+## 1. Деректердің маңыздылығын анықтау {params[number=1.1;position=prefix;anchor=backup-categorization]}
 
 Резервтік көшіруді баптағанға дейін деректерді екі категорияға бөліңіз:
 
@@ -33,11 +40,14 @@
 
 Деректерді маңызды және маңыздылығы төмен деп бөлу құндылығы жоғары және төмен деректер үшін резервтік көшіру мен көшірмелерді сақтаудың әртүрлі баптаулары арқылы ресурстарды үнемдеуге мүмкіндік береді.
 
-## {heading(2. Маңызды деректер үшін резервтік көшіруді баптау)[id=backup-critical-data]}
+## 2. Маңызды деректер үшін резервтік көшіруді баптау {params[number=1.2;position=prefix;anchor=backup-critical-data]}
 
-{note:info}
-Резервтік көшіру жоспарларымен жұмыс істеу және резервтік көшірмелерді басқару туралы егжей-тегжейлі {linkto(../../instructions#backup-instructions)[text=қадамдық нұсқаулықтарда]} сипатталған.
-{/note}
+<info>
+
+
+Резервтік көшіру жоспарларымен жұмыс істеу және резервтік көшірмелерді басқару туралы егжей-тегжейлі [қадамдық нұсқаулықтарда](../../instructions#backup-instructions) сипатталған.
+
+</info>
 
 Маңызды деректер үшін максималды сақталу және мұндай деректерді нақты уақыт мезетіне қалпына келтіру мүмкіндігі маңызды, сондықтан толық және инкременттік резервтік көшірмелерді де, деректерді ұзақ мерзімді сақтау стратегиясын да қолданыңыз.
 
@@ -54,9 +64,8 @@
   - Айлық көшірмелер — 12 ай.
   - Жылдық көшірмелер — 5 жыл (мысалы, талаптардың сақталуын тексеру үшін).
 
-{ifdef(public)}
 
-### {heading(Дерекқорларды резервтік көшірудің ерекшеліктері)[id=backup-critical-data-db]}
+### Дерекқорларды резервтік көшірудің ерекшеліктері {params[number=1.2.1;position=prefix;anchor=backup-critical-data-db]}
 
 ДҚ-дағы деректер үнемі жаңарып отырады, сондықтан оларды нақты уақыт мезетіне қалпына келтіру маңызды. Бұл үшін ДҚ файлдарын ғана емес, соңғы операцияларды да қалпына келтіру қолданылады.
 
@@ -66,27 +75,29 @@
 - Операциялар журналдарын сақтау — PITR үшін міндетті шарт.
 - Көшіру жиілігі — жоғары жүктемелі ДҚ үшін инкременттік көшірмелерді әр 3 сағат сайын жасаңыз.
 
-СҰБД үшін инкременттік көшірумен және {linkto(../gfs-backup#backup-gfs)[text=GFS стратегиясы]} бойынша сақтаумен жоспар {linkto(../../instructions/create-backup-plan#backup-plan-create-db)[text=жасаңыз]}. Жоғалтуларды азайтып, қалпына келтіруді жеделдету үшін PostgreSQL үшін {linkto(../../instructions/point-in-time-recovery-pitr#backup-pitr)[text=PITR жоспарын жасаңыз]}.
-{/ifdef}
+СҰБД үшін инкременттік көшірумен және [GFS стратегиясы](../gfs-backup#backup-gfs) бойынша сақтаумен жоспар [жасаңыз](../../instructions/create-backup-plan#backup-plan-create-db). Жоғалтуларды азайтып, қалпына келтіруді жеделдету үшін PostgreSQL үшін [PITR жоспарын жасаңыз](../../instructions/point-in-time-recovery-pitr#backup-pitr).
 
-## {heading(3. Маңыздылығы төмен деректер үшін резервтік көшіруді баптау)[id=backup-noncritical-data]}
+## 3. Маңыздылығы төмен деректер үшін резервтік көшіруді баптау {params[number=1.3;position=prefix;anchor=backup-noncritical-data]}
 
-{note:info}
-Резервтік көшіру жоспарларымен жұмыс істеу және резервтік көшірмелерді басқару туралы егжей-тегжейлі {linkto(../../instructions#backup-instructions)[text=қадамдық нұсқаулықтарда]} сипатталған.
-{/note}
+<info>
+
+
+Резервтік көшіру жоспарларымен жұмыс істеу және резервтік көшірмелерді басқару туралы егжей-тегжейлі [қадамдық нұсқаулықтарда](../../instructions#backup-instructions) сипатталған.
+
+</info>
 
 Маңыздылығы төмен деректер үшін үнемдірек резервтік көшіру және көшірмелерді сақтау стратегияларын қолдануға болады, сенімділік пен резервтік көшірмеден деректерді қалпына келтіру жылдамдығын аздап төмендетіп.
 
 Ресурстарды үнемдеу үшін:
 
-- {linkto(../forward-incremental#backup-forward-incremental)[text=Резервтік көшірмелер санын шектеу]} стратегиясын қолданыңыз — лимиттен асқан кезде ескі көшірмелер автоматты түрде өшіріледі. Бір мезгілде кемінде 3 толық көшірмені қолдану оңтайлы.
+- [Резервтік көшірмелер санын шектеу](../forward-incremental#backup-forward-incremental) стратегиясын қолданыңыз — лимиттен асқан кезде ескі көшірмелер автоматты түрде өшіріледі. Бір мезгілде кемінде 3 толық көшірмені қолдану оңтайлы.
 - Инкременттік көшірмелерді қолданыңыз — олар аз орын алады, бірақ мұндай көшірмеден деректерді қалпына келтіру ұзағырақ болады.
 
-{linkto(../../instructions/create-backup-plan#backup-plan-create-db)[text=Инкременттік көшірумен жоспар жасаңыз]} және жасау кезінде шығындарды азайтып, деректерді мүмкіндігінше сақтау үшін толық көшірмелер санын шектеңіз.
+[Инкременттік көшірумен жоспар жасаңыз](../../instructions/create-backup-plan#backup-plan-create-db) және жасау кезінде шығындарды азайтып, деректерді мүмкіндігінше сақтау үшін толық көшірмелер санын шектеңіз.
 
-## {heading(4. Деректерді қалпына келтіруді тестілеу)[id=backup-recovery-test]}
+## 4. Деректерді қалпына келтіруді тестілеу {params[number=1.4;position=prefix;anchor=backup-recovery-test]}
 
-Резервтік көшірмелер оларды қалпына келтіруге болмаса, пайдасыз. Жылына бір рет маңызды деректерді {linkto(../../instructions/restore-from-backup#backup-restore)[text=қалпына келтіруді]} тестілеңіз. Маңыздылығы төмен деректерді қалпына келтіруді қажет болған жағдайда — резервтік көшірудің сәтті өтуіне күмәніңіз болған жағдайларда тексеріңіз.
+Резервтік көшірмелер оларды қалпына келтіруге болмаса, пайдасыз. Жылына бір рет маңызды деректерді [қалпына келтіруді](../../instructions/restore-from-backup#backup-restore) тестілеңіз. Маңыздылығы төмен деректерді қалпына келтіруді қажет болған жағдайда — резервтік көшірудің сәтті өтуіне күмәніңіз болған жағдайларда тексеріңіз.
 
 Қалпына келтіру кезінде мыналарды тексеріңіз:
 
@@ -94,52 +105,55 @@
 - қалпына келтіру уақытының RTO-ға сәйкестігін;
 - қалпына келтіруден кейінгі қызметтердің жұмысқа қабілеттілігін.
 
-## {heading(Әртүрлі деректер категориялары үшін ұсыныстарды салыстыру)[id=backup-comparison]}
+## Әртүрлі деректер категориялары үшін ұсыныстарды салыстыру {params[number=1.5;position=prefix;anchor=backup-comparison]}
 
-{ifdef(private-pdf,private-pg-pdf,private-cert)}
-{linkto(#tab_best_practices)[text=%number кестеде]} маңызды және маңыздылығы төмен деректер үшін ұсыныстардың салыстырылуы келтірілген.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Параметр</th>
+<th class="tableblock halign-left valign-top"> Маңызды деректер</th>
+<th class="tableblock halign-left valign-top"> Маңыздылығы төмен деректер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Көшірмелер түрі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Толық да, инкременттік те міндетті</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Толық міндетті, инкременттік — қажет болған жағдайда</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Сақтау стратегиясы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> GFS (4/12/5)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Толық көшірмелерді шектеу: бір мезгілде кемінде 3 толық көшірме</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PITR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PostgreSQL үшін қосулы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тестілеу жиілігі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Әр 3 ай сайын</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Қажет болған жағдайда</p></td>
+</tr>
+</tbody>
+</table>
 
-{caption(Таблица {counter(table)[id=numb_tab_best_practices]} — Әртүрлі деректер категориялары үшін ұсыныстарды салыстыру)[align=right;position=above;id=tab_best_practices;number={const(numb_tab_best_practices)}]}{/ifdef}
-[cols="1,2,2", options="header"]
-|===
-| Параметр
-| Маңызды деректер
-| Маңыздылығы төмен деректер
+Осы ережелер бойынша резервтік көшіруді баптағанда, сіз артық төлемсіз деректердің сенімді қорғалуын аласыз. Барлық баптауларды VK Cloud жеке кабинетінде кез келген уақытта [өзгертуге](../../instructions/manage-backup-plan#backup-plan-edit) болады.
 
-| Көшірмелер түрі
-| Толық да, инкременттік те міндетті
-| Толық міндетті, инкременттік — қажет болған жағдайда
+## Қызметті пайдалану шығындарын қалай азайтуға болады {params[number=1.6;position=prefix;anchor=backup-cost-manage]}
 
-| Сақтау стратегиясы
-| GFS (4/12/5)
-| Толық көшірмелерді шектеу: бір мезгілде кемінде 3 толық көшірме
-
-{ifdef(public)}
-| PITR
-| PostgreSQL үшін қосулы
-| ![](../../../../assets/no.svg "inline")
-{/ifdef}
-
-| Тестілеу жиілігі
-| Әр 3 ай сайын
-| Қажет болған жағдайда
-
-|===
-{ifdef(private-pdf,private-pg-pdf,private-cert)}
-{/caption}{/ifdef}
-
-Осы ережелер бойынша резервтік көшіруді баптағанда, сіз{ifdef(public)} артық төлемсіз{/ifdef} деректердің сенімді қорғалуын аласыз. Барлық баптауларды {var(cloud)} жеке кабинетінде кез келген уақытта {linkto(../../instructions/manage-backup-plan#backup-plan-edit)[text=өзгертуге]} болады.
-
-## {heading(Қызметті пайдалану шығындарын қалай азайтуға болады)[id=backup-cost-manage]}
-
-- {linkto(../../instructions/create-backup-copy#backup-copy-create)[text=Қолмен]} жасалған резервтік көшірмелердің өзектілігін бақылап, қажетсіздердін өшіріңіз.
-- {linkto(../../instructions/create-backup-plan#backup-plan-create)[text=Резервтік көшіру жоспарын баптағанда]}, ол іске қосылатын күндер санын азайтыңыз.
-- {linkto(#backup-noncritical-data)[text=Маңыздылығы төмен]} деректер үшін инкременттік көшірмелерді қолданыңыз. 
+- [Қолмен](../../instructions/create-backup-copy#backup-copy-create) жасалған резервтік көшірмелердің өзектілігін бақылап, қажетсіздердін өшіріңіз.
+- [Резервтік көшіру жоспарын баптағанда](../../instructions/create-backup-plan#backup-plan-create), ол іске қосылатын күндер санын азайтыңыз.
+- [Маңыздылығы төмен](#backup-noncritical-data) деректер үшін инкременттік көшірмелерді қолданыңыз. 
 - Резервтік көшірмелерді сақтаудың оңтайлырақ стратегиясын таңдаңыз:
 
-  - {linkto(../gfs-backup#backup-gfs)[text=GFS стратегиясы]} көмегімен көшірмелерді белгілі бір мерзімнен кейін өшіру.
-  - Резервтік көшірмелер санына {linkto(../forward-incremental#backup-forward-incremental)[text=лимит]} белгілеу, лимиттен асқан кезде ескі көшірмелер автоматты түрде өшіріледі.
+  - [GFS стратегиясы](../gfs-backup#backup-gfs) көмегімен көшірмелерді белгілі бір мерзімнен кейін өшіру.
+  - Резервтік көшірмелер санына [лимит](../forward-incremental#backup-forward-incremental) белгілеу, лимиттен асқан кезде ескі көшірмелер автоматты түрде өшіріледі.
 
-{ifdef(public)}
-- {linkto(/kz/storage/backups/concepts/blocked-backup#backup-blocked)[text=Өшіруден қорғауды]} тек қажет болған жағдайда ғана қолданыңыз. Өшіруден қорғау ұзақ жұмыс істеген сайын көшірмелердің сақтау мерзімі мен деректер көлемі ұлғаяды, демек, оларды сақтау құны да артады.
-{/ifdef}
+- [Өшіруден қорғауды](/kz/storage/backups/concepts/blocked-backup#backup-blocked) тек қажет болған жағдайда ғана қолданыңыз. Өшіруден қорғау ұзақ жұмыс істеген сайын көшірмелердің сақтау мерзімі мен деректер көлемі ұлғаяды, демек, оларды сақтау құны да артады.

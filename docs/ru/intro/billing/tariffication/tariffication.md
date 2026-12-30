@@ -1,10 +1,16 @@
-# {heading(Тарификация)[id=billing-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=billing-tariffication]}
 
-{include(/ru/_includes/_tariffication.md)[tags=pay]}
+
+Тарификация производится по принципу «pay as you go»: плата взимается только за потребляемые ресурсы с точностью до минуты.
+
+
 
 Цены представлены в [настройках проекта](https://msk.cloud.vk.ru/app/project/prices) в соответствии с [прайс-листом](https://cloud.vk.ru/pricelist) или актуальными условиями договора.
 
-{include(/ru/_includes/_tariffication.md)[tags=calculator]}
+
+
+
+Для расчета стоимости выбранной конфигурации сервисов воспользуйтесь [калькулятором](https://cloud.vk.ru/pricing/).
 
 Доступные операции:
 
@@ -16,6 +22,9 @@
 
 Общая стоимость отобразится в строке **Итог**.
 
-{note:warn}
-Суммы меньше копейки округляются вверх до 1 копейки, в том числе при расчете итоговой стоимости, в {linkto(../instructions/detail#billing-detail)[text=детализации]} и для {linkto(../concepts/report#billing-report)[text=отчетных документов]}.
-{/note}
+<warn>
+
+
+Суммы меньше копейки округляются вверх до 1 копейки, в том числе при расчете итоговой стоимости, в [детализации](../instructions/detail#billing-detail) и для [отчетных документов](../concepts/report#billing-report).
+
+</warn>

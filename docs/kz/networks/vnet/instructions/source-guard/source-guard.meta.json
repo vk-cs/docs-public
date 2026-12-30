@@ -1,14 +1,8 @@
 {
-  "title": "IP Source Guard",
-  "shortDescription": "IP Source Guard көмегімен рұқсат етілген IP мекенжайларынан трафиктің шығуын қалай баптауға болады",
-  "metaDescription": "IP Source Guard көмегімен рұқсат етілген IP мекенжайларынан трафиктің шығуын қалай баптауға болады",
-  "sectionTitle": "IP Source Guard",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "76b8f776-f581-4bfa-9f05-0f568dbf653a"
+    "title": "IP Source Guard",
+    "shortDescription": "IP Source Guard көмегімен рұқсат етілген IP мекенжайларынан трафиктің шығуын қалай баптауға болады",
+    "metaDescription": "IP Source Guard көмегімен рұқсат етілген IP мекенжайларынан трафиктің шығуын қалай баптауға болады",
+    "sectionTitle": "IP Source Guard",
+    "icon": "",
+    "weight": 4
 }

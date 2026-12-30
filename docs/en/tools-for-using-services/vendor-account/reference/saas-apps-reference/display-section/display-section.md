@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The `display` section in the [service configuration JSON file](../../../instructions/manage-saas-apps/saas-add#service_config) describes the [tariff plan configuration wizard](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard). The section has the following structure:
 
@@ -34,50 +41,71 @@ Here:
 * `<GROUP_PARAMETERS>` — parameters of a group of tariff options.
 * `parameters` — a section describing tariff options within a single group.
 
-   {note:warn}
+   <warn>
+
+   
 
    The same tariff option can be specified in only one group.
 
-   {/note}
+   
+
+   </warn>
 * `<OPTION_PARAMETERS>` — parameters of tariff options.
 
 The `display` section describes all pages of the tariff plan configuration wizard except the first and the last ones. The maximum number of pages is 5.
 
 The parameters of pages, groups, and tariff options within groups are identical and are given in the table.
 
-[cols="2,5,4,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
-
-|`name`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 30.7692%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 The name of a page, group, or tariff option in the JSON file.
 
-{note:warn}
+<warn>
+
+
 
 In the store interface, tariff options will be displayed with the names specified in the `description` parameter of these options in the [schemas section](../schemas-section).
 
-{/note}
-|
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 string.
 
 Page name — up to 32 characters.
 
-Group name — up to 255 characters
-| ![](../../../../../assets/check.svg "inline")
+Group name — up to 255 characters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`index`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+The sequential number of a page, a group on the page, or a tariff option in the group</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|`index`
-|
-The sequential number of a page, a group on the page, or a tariff option in the group
-|
-integer
-| ![](../../../../../assets/no.svg "inline")
-|===
+<details>
+<summary>Example of the display section</summary>
 
-{cut(Example of the display section)}
 
 ```json
 "display": {
@@ -117,16 +145,17 @@ integer
 The tariff plan configuration wizard corresponding to this content of the `display` section is shown in the figure:
 
 ![](../assets/Wizard_SaaS.png)
-
-{/cut}
+</details>
 
 By default, all groups of tariff options `groups` are displayed and configured in the tariff plan configuration wizard. To make a group display only under certain conditions, use the [when construct](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when).
 
-{note:warn}
+<warn>
+
+
 
 The broker must support creating a service instance taking into account the conditions specified in the `when` constructs.
 
-{/note}
+</warn>
 
 The structure of `when` in JSON format:
 
@@ -161,7 +190,9 @@ Here:
 
 The [when construct in the pages section](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when_in_pages) is used in the same way as in image-based applications.
 
-{cut(Example of using the when construct in the pages section)}
+<details>
+<summary>Example of using the when construct in the pages section</summary>
+
 
 ```json
 {
@@ -206,5 +237,4 @@ The `frequency_per_day` tariff option cannot be used in other groups:
 
 * In the `when` construct — because only one level of dependency hierarchy is supported.
 * In `parameters` — because one tariff option can be specified in only one group.
-
-{/cut}
+</details>

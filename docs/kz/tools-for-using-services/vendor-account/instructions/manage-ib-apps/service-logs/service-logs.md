@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервистің инстанс логтарын көру үшін:
 
@@ -11,27 +18,36 @@
 1. Тізімнен `sid` cookie файлының мәнін тауып, сақтап қойыңыз.
 1. Marketplace-те авторизацияның JWT-токенін алыңыз, ол үшін команданы орындаңыз:
 
-    {tabs}
-
-    {tab(Linux (bash))}
+    <tabs>
+    <tablist>
+    <tab>Linux (bash)</tab>
+    <tab>Windows (cmd)</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```console
     curl -X POST https://cloud.vk.ru/marketplace/api/um/v1/tokens/sid \
     --cookie 'sid=<SID>'
     ```
 
-    {/tab}
-
-    {tab(Windows (cmd))}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```console
     curl -X POST https://cloud.vk.ru/marketplace/api/um/v1/tokens/sid ^
     --cookie "sid=<SID>"
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
     Мұнда `<SID>` — `sid` cookie файлының мәні.
 
@@ -39,27 +55,36 @@
 
 1. Сервистің инстанс логын алыңыз:
 
-    {tabs}
-
-    {tab(Linux (bash))}
+    <tabs>
+    <tablist>
+    <tab>Linux (bash)</tab>
+    <tab>Windows (cmd)</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```console
     curl -v https://cloud.vk.ru/marketplace/api/notifications/api/v1/instance?uuid=<UUID> \
     -H 'Authorization: Bearer <JWT_TOKEN>'
     ```
 
-    {/tab}
-
-    {tab(Windows (cmd))}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```console
     curl -v https://cloud.vk.ru/marketplace/api/notifications/api/v1/instance?uuid=<UUID> ^
     -H "Authorization: Bearer <JWT_TOKEN>"
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
     Мұнда:
 

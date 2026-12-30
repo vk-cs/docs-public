@@ -1,14 +1,8 @@
 {
-  "title": "Жобаны құру",
-  "shortDescription": "{var(cloud)} платформасында жобаны құру",
-  "metaDescription": "VK Cloud платформасында жобаны құру сипаттамасы.",
-  "sectionTitle": "Жобаны құру",
-  "icon": "",
-  "weight": 0,
-  "uuid": "53317561-3b7f-4a60-86e4-4913f3aa8d99",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Жобаны құру",
+    "shortDescription": "VK Cloud платформасында жобаны құру",
+    "metaDescription": "VK Cloud платформасында жобаны құру сипаттамасы.",
+    "sectionTitle": "Жобаны құру",
+    "icon": "",
+    "weight": 0
 }

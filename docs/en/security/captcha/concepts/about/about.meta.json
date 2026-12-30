@@ -1,14 +1,8 @@
 {
-  "title": "About the service",
-  "shortDescription": "Brief description of VK Капча service capabilities, its operating principle and protection mechanisms used",
-  "metaDescription": "What is VK Капча — a bot protection service with multi-level verification: behavioral analysis, user digital signature, environment telemetry.",
-  "sectionTitle": "About the service",
-  "icon": "",
-  "weight": 2,
-  "uuid": "cdf90cec-d11a-429a-9486-2c61a54e75d9",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "About the service",
+    "shortDescription": "Brief description of VK Капча service capabilities, its operating principle and protection mechanisms used",
+    "metaDescription": "What is VK Капча — a bot protection service with multi-level verification: behavioral analysis, user digital signature, environment telemetry.",
+    "sectionTitle": "About the service",
+    "icon": "",
+    "weight": 2
 }

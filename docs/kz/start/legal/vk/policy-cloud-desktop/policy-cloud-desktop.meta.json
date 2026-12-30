@@ -1,25 +1,10 @@
 {
-  "title": "«Cloud Desktop» сервисіне арналған лицензиялық келісім",
-  "shortDescription": "",
-  "metaDescription": "«Cloud Desktop» сервисіне арналған лицензиялық келісім",
-  "sectionTitle": "«Cloud Desktop» сервисіне арналған лицензиялық келісім",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 18,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "88e47cbf-ad4b-4312-9f26-2a1c3c69235e"
+    "title": "«Cloud Desktop» сервисіне арналған лицензиялық келісім",
+    "shortDescription": "",
+    "metaDescription": "«Cloud Desktop» сервисіне арналған лицензиялық келісім",
+    "sectionTitle": "«Cloud Desktop» сервисіне арналған лицензиялық келісім",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 18
 }

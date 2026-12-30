@@ -1,36 +1,49 @@
-# {heading(Кластерді жаңарту)[id=mk8s-update]}
+# Кластерді жаңарту {params[number=1;position=prefix;anchor=mk8s-update]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Егер кластер {linkto(../../concepts/versions/version-support#mk8s-version-support)[text=қолдау көрсетілетін]} Kubernetes нұсқаларының ең өзектісін пайдаланбаса, оны жаңартуға болады. Бұл ретте оның компоненттерінің бір бөлігі де {linkto(../../concepts/update#mk8s-update)[text=жаңартылады]}.
 
-{note:warn}
+<info>
 
-- Егер {linkto(../../concepts/update#mk8s-update)[text=кластермен бірге жаңартылатын]} компонент жойылған болса, ол кластер жаңартылған кезде қалпына келтіріледі.
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Егер кластер [қолдау көрсетілетін](../../concepts/versions/version-support#mk8s-version-support) Kubernetes нұсқаларының ең өзектісін пайдаланбаса, оны жаңартуға болады. Бұл ретте оның компоненттерінің бір бөлігі де [жаңартылады](../../concepts/update#mk8s-update).
+
+<warn>
+
+
+
+- Егер [кластермен бірге жаңартылатын](../../concepts/update#mk8s-update) компонент жойылған болса, ол кластер жаңартылған кезде қалпына келтіріледі.
 
 - Кластерді жаңарту кезінде ағымдағы CoreDNS [Corefile](https://coredns.io/2017/07/23/corefile-explained/) файлы әдепкі баптаулары бар жаңасына қайта жазылады.
 
   Егер Corefile өзгертілген болса (оның ішінде [техникалық қолдау](/kz/contacts) қызметіне сұрау бойынша), кластерді жаңартпас бұрын оның резервтік көшірмесін жасаңыз.
 
-{/note}
+</warn>
 
 Жаңарту кезінде Kubernetes нұсқасын төмендетуге болмайды.
 
-Аддондар кластермен бірге жаңартылмайды. Қажет болса, кластерді жаңарту аяқталғаннан кейін {linkto(../addons/manage-addons#mk8s-manage-addons-update)[text=аддондарды өзіңіз жаңартыңыз]}.
+Аддондар кластермен бірге жаңартылмайды. Қажет болса, кластерді жаңарту аяқталғаннан кейін [аддондарды өзіңіз жаңартыңыз](../addons/manage-addons#mk8s-manage-addons-update).
 
-## {heading(Жаңарту алдында)[id=mk8s-update-prepare]}
+## Жаңарту алдында {params[number=1.1;position=prefix;anchor=mk8s-update-prepare]}
 
-1. {linkto(../../concepts/update#mk8s-update)[text=Жаңарту процедурасының қалай жұмыс істейтінін]} оқып шығыңыз.
-1. Жаңартуды жоспарлап отырған кластердің резервтік көшірмесін жасаңыз, мысалы, {linkto(/kz/kubernetes/k8s/how-to-guides/velero/velero-backup#k8s-velero-backup)[text=Velero көмегімен]}.
+1. [Жаңарту процедурасының қалай жұмыс істейтінін](../../concepts/update#mk8s-update) оқып шығыңыз.
+1. Жаңартуды жоспарлап отырған кластердің резервтік көшірмесін жасаңыз, мысалы, [Velero көмегімен](/kz/kubernetes/k8s/how-to-guides/velero/velero-backup#k8s-velero-backup).
 1. Жаңарту жоспарланған кластермен бірдей кластерді резервтік көшірмеден қалпына келтіріңіз. Оны жаңартып, кластердің барлық деректері мен қосымшалары қолжетімді болып қалатынын, ал қосымшалар күткендегідей жұмыс істейтінін тексеріңіз.
-1. Жаңартуды жоспарлап отырған кластерде Managed Containers жаңарту кезінде жүктемені қайта бөле алатын {linkto(../../concepts/update#mk8s-update-unavailable-nodes)[text=түйіндер қорын]} қамтамасыз етіңіз. Әйтпесе, жаңартылатын түйіндерде орналасқан қосымшалар үшін қолжетімді ресурстар болмайды.
-1. Топтардағы қолжетімсіз worker-түйіндер санының {linkto(../manage-node-group#mk8s-manage-node-group-configure-node-update)[text=шегін баптаңыз]}.
+1. Жаңартуды жоспарлап отырған кластерде Managed Containers жаңарту кезінде жүктемені қайта бөле алатын [түйіндер қорын](../../concepts/update#mk8s-update-unavailable-nodes) қамтамасыз етіңіз. Әйтпесе, жаңартылатын түйіндерде орналасқан қосымшалар үшін қолжетімді ресурстар болмайды.
+1. Топтардағы қолжетімсіз worker-түйіндер санының [шегін баптаңыз](../manage-node-group#mk8s-manage-node-group-configure-node-update).
 
-## {heading(1. Жаңартуды орындаңыз)[id=mk8s-update-update]}
+## 1. Жаңартуды орындаңыз {params[number=1.2;position=prefix;anchor=mk8s-update-update]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -40,15 +53,14 @@
 1. Нұсқадағы өзгерістермен танысыңыз.
 1. **Нұсқаны өзгерту** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## 2. (Опционалды) Файлдық қоймалар үшін түйіндердің IP мекенжайларын қайта баптаңыз {params[number=1.3;position=prefix;anchor=mk8s-update-reconfiguration-ip]}
 
-## {heading(2. (Опционалды) Файлдық қоймалар үшін түйіндердің IP мекенжайларын қайта баптаңыз)[id=mk8s-update-reconfiguration-ip]}
-
-Кластер жаңартылғаннан кейін оның түйіндерінің IP мекенжайлары өзгереді, бұл егер сіз {linkto(../../../../computing/iaas/concepts/data-storage/file-share#iaas-file-share)[text=файлдық қоймаларды]} пайдаланған болсаңыз, оларға қолжетімділік мәселелеріне әкелуі мүмкін.
+Кластер жаңартылғаннан кейін оның түйіндерінің IP мекенжайлары өзгереді, бұл егер сіз [файлдық қоймаларды](../../../../computing/iaas/concepts/data-storage/file-share#iaas-file-share) пайдаланған болсаңыз, оларға қолжетімділік мәселелеріне әкелуі мүмкін.
 
 Мұны түзету үшін: 
 
 1. Түйіндердің жаңа IP мекенжайларын біліңіз. Олар VK Cloud [жеке кабинетінде](https://kz.cloud.vk.kz/app/) **Облачные вычисления → Виртуалды машиналар** бөліміндегі **Kubernetes инстанстары** блогында қолжетімді.
-1. Бұл IP мекенжайларды файлдық қоймаға қол жеткізу ережелеріне {linkto(../../../../computing/iaas/instructions/fs-manage/fs-access-rules#iaas-fs-access-rules-adding)[text=қосыңыз]}.
+1. Бұл IP мекенжайларды файлдық қоймаға қол жеткізу ережелеріне [қосыңыз](../../../../computing/iaas/instructions/fs-manage/fs-access-rules#iaas-fs-access-rules-adding).

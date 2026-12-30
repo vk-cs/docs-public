@@ -1,6 +1,13 @@
-# {heading(Тарифтеу)[id=k8s-tariffication]}
+# Тарифтеу {params[number=1;position=prefix;anchor=k8s-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Тарифтеу «pay as you go» қағидаты бойынша жүргізіледі: төлем тек тұтынылған ресурстар үшін минутқа дейінгі дәлдікпен алынады.
 
@@ -15,16 +22,16 @@
 - Кластерді тоқтатқанда әрбір түйінді тарифтеу түйін тоқтатылғанда аяқталады.
 - Кластерді тарифтеу оны жою басталғанда аяқталады.
 
-## {heading(Тарифтеледі)[id=k8s-tariffication-yes]}
+## Тарифтеледі {params[number=1.1;position=prefix;anchor=k8s-tariffication-yes]}
 
 - CPU (vCPU) — әрбір ядро үшін. 1 vCPU виртуализация серверінің 1 физикалық ядросына сәйкес келеді.
 - Жедел жад (RAM) — жедел жадтың әрбір 1 ГБ-ы үшін.
-- Дискілер — дискілік кеңістіктің әрбір 1 ГБ-ы үшін, баға {linkto(../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=диск түріне]} (SSD, HDD, High-IOPS, Low Latency NVMe) байланысты.
-- {linkto(../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=сервистік жүктеме теңгергіштері]}.
-- {linkto(../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-мекенжайлары]}. 
-- {linkto(../../../computing/gpu/concepts/about#gpu-about)[text=GPU және vGPU]}.
+- Дискілер — дискілік кеңістіктің әрбір 1 ГБ-ы үшін, баға [диск түріне](../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types) (SSD, HDD, High-IOPS, Low Latency NVMe) байланысты.
+- [сервистік жүктеме теңгергіштері](../../../networks/balancing/concepts/about#balancing-load-balancer-types).
+- [Floating IP-мекенжайлары](../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip). 
+- [GPU және vGPU](../../../computing/gpu/concepts/about#gpu-about).
 
-## {heading(Тарифтелмейді)[id=k8s-tariffication-no]}
+## Тарифтелмейді {params[number=1.2;position=prefix;anchor=k8s-tariffication-no]}
 
 - Кіріс және шығыс трафик.
 - Мониторинг.

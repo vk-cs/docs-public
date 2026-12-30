@@ -17,13 +17,15 @@ A [persistent volume](https://kubernetes.io/docs/concepts/storage/persistent-vol
   - Either mount this PV in RWO mode by a single cluster node.
   - Or mount this PV in RWX mode by multiple cluster nodes.
 
-{note:info}
+<info>
+
+
 
 Access to PVC in RWX mode is not implemented in Managed Containers. To organize shared access to data from several pods on different nodes, deploy [NFS server](/ru/computing/iaas/instructions/fs-manage) on a separate virtual machine.
 
-{/note}
+</info>
 
-## {heading(PV and PVC lifecycle)[id=k8s-pvs-and-pvcs-life-cycle]}
+## PV and PVC lifecycle {params[anchor=k8s-pvs-and-pvcs-life-cycle]}
 
 The PV and PVC life cycle is independent of the pod life cycle and [consists of](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#lifecycle-of-a-volume-and-claim) four consecutive stages:
 
@@ -32,7 +34,7 @@ The PV and PVC life cycle is independent of the pod life cycle and [consists of]
 1. Using.
 1. Reclaiming.
 
-### {heading({counter(pv)}. Provisioning)[id=dynamic-provisioning]}
+### 1. Provisioning {params[anchor=dynamic-provisioning]}
 
 A PV must be prepared prior to requesting the PV via PVC. It can be done in one of the following ways:
 
@@ -52,7 +54,7 @@ During dynamic provisioning Kubernetes will try to create a PV matching the para
 
 In VK Cloud Kubernetes clusters, the default storage class [is not configured](/en/kubernetes/k8s/concepts/storage#k8s-storage-storage-classes). If you do not plan to explicitly set the storage class in the PVC, then [manually set the default storage class](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/) before creating the PVC.
 
-### {heading({counter(pv)}. Binding)[id=k8s-pvs-and-pvcs-bound]}
+### 2. Binding {params[anchor=k8s-pvs-and-pvcs-bound]}
 
 PV and PVC are bound on a one-to-one basis for use in workloads. An already bound PV cannot be used with other PVCs.
 
@@ -62,7 +64,9 @@ When a new PVC is created in a Kubernetes cluster:
 
    If there is no available PV that exactly matches the parameters specified in the PVC, a PV with excessive characteristics may be selected. Keep an eye on the available PVs and the PVCs being created to avoid a situation where all PVs of large capacity are associated with PVCs that request small amounts of storage. An extra space on such PVs will be wasted and they will not be available for binding when PVCs requiring large amounts of storage appear in the cluster.
 
-   {cut(PV selection example)}
+   <details>
+   <summary>PV selection example</summary>
+
 
    For example, let there exist in a cluster:
 
@@ -76,7 +80,8 @@ When a new PVC is created in a Kubernetes cluster:
    - The PV size exceeds the requested size and the PV supports more modes than specified in the PVC.
    - There is the third PV with the same size as the first PV but with excessive set of access modes.
 
-   {/cut}
+   
+   </details>
 
 1. Kubernetes performs one of the actions:
 
@@ -85,11 +90,11 @@ When a new PVC is created in a Kubernetes cluster:
 
 1. If no PV is bound to a PVC, then the PVC remains in the `Unbound` state. Workloads cannot use such PVC as a volume. Kubernetes will periodically try to bind such PVC to new PVs if they appear in the cluster.
 
-### {heading({counter(pv)}. Using)[id=k8s-pvs-and-pvcs-using]}
+### 3. Using {params[anchor=k8s-pvs-and-pvcs-using]}
 
 Once Kubernetes has bound a PVC to a PV, that PVC can be used by a workload as a normal volume.
 
-### {heading({counter(pv)}. Reclaiming)[id=k8s-pvs-and-pvcs-release]}
+### 4. Reclaiming {params[anchor=k8s-pvs-and-pvcs-release]}
 
 When a PVC is no longer needed and is deleted, a specified reclaim policy is applied to the PV associated with that PVC.
 
@@ -108,18 +113,21 @@ Available policies:
 
   Depending on the selected PV type, the underlying storage associated with the PV may also be deleted.
 
-  {note:warn}
+  <warn>
+
+  
 
   Use this policy and the storage classes that implement it with caution: data loss is possible.
   In VK Cloud, due to [integration with Cinder CSI](/en/kubernetes/k8s/concepts/storage#k8s-storage-csi), deleting a PV will also delete the VK Cloud disk associated with it.
 
-  {/note}
+  
+
+  </warn>
 
 In VK Cloud Kubernetes clusters, the storage type selected affects [available reclaim policies](/en/kubernetes/k8s/concepts/storage#k8s-storage-storage-classes).
 
-## {heading(See also)[id=k8s-pvs-and-pvcs-see-also]}
+## See also {params[anchor=k8s-pvs-and-pvcs-see-also]}
 
 - [How storage is organized in Managed Containers](/en/kubernetes/k8s/concepts/storage).
 - [List of pre-configured storage classes](/en/kubernetes/k8s/concepts/storage#k8s-storage-storage-classes).
-- [Use-case](/en/kubernetes/k8s/how-to-guides/storage) that demonstrates using of various PVCs.
 - [Official Kubernetes documentation](https://kubernetes.io/docs/concepts/storage/persistent-volumes) for more information about PVCs and PVs.

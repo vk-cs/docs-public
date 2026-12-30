@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This Research Participation Agreement (the "Agreement") is posted on the Internet at: [https://cloud.vk.ru/docs/ru/start/legal/feedback-form/research-agreement]() (the "link") and is available on the form page at the link [https://cloud.vk.ru/uxlab/research_form/](https://cloud.vk.ru/uxlab/research_form/) and is concluded only with those persons to whom the said link has been previously provided on behalf of Digital Cloud LLC.
 
@@ -71,30 +78,43 @@ f. other information that may have actual or potential value for the Organizer; 
 
 ## 4. Information about the Organizer
 
-[cols="1,1", options="header"]
-|===
-
-|
-|
-
-| Abbreviated company name
-| Digital Cloud LLC
-
-| INN
-| 7751169490
-
-| OGRN
-| 1197746546568
-
-| Legal address
-| 125167, Moscow, municipal district Khoroshyovsky, Leningradsky Prospekt, building 39, structure 80, premises 1/9
-
-| Phone numbers
-| (495) 725-63-57
-
-| Head
-| General Director of the managing organization PJSC "VK Technologies" Pavel Gontarev
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Abbreviated company name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Digital Cloud LLC</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> INN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 7751169490</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> OGRN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 1197746546568</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Legal address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 125167, Moscow, municipal district Khoroshyovsky, Leningradsky Prospekt, building 39, structure 80, premises 1/9</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Phone numbers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> (495) 725-63-57</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Head</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> General Director of the managing organization PJSC "VK Technologies" Pavel Gontarev</p></td>
+</tr>
+</tbody>
+</table>
 
 Revision: dated 20.12.2024.

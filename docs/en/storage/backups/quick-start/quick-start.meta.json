@@ -1,0 +1,8 @@
+{
+    "title": "Quick start",
+    "shortDescription": "Creating a VM backup and restoring from it",
+    "metaDescription": "Cloud Backup: how to create a virtual machine backup manually, restore it to a new VM, and check that the data is saved.",
+    "sectionTitle": "Quick start",
+    "icon": "",
+    "weight": 0
+}

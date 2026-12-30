@@ -1,14 +1,8 @@
 {
-  "title": "Квоты и лимиты",
-  "shortDescription": "Перечисление квот и технических ограничений, действующих в сервисе Managed Containers",
-  "metaDescription": "Перечисление квот и технических ограничений, которые действуют в проектах VK Cloud",
-  "sectionTitle": "Квоты и лимиты",
-  "icon": "",
-  "weight": 30,
-  "uuid": "cca3bebd-0d7f-4c6f-af3b-741c273eaeae",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Квоты и лимиты",
+    "shortDescription": "Перечисление квот и технических ограничений, действующих в сервисе Managed Containers",
+    "metaDescription": "Перечисление квот и технических ограничений, которые действуют в проектах VK Cloud",
+    "sectionTitle": "Квоты и лимиты",
+    "icon": "",
+    "weight": 30
 }

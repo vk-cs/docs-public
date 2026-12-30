@@ -32,17 +32,26 @@ Cloud ML Platform is an MLOps platform built on open source tools that allows yo
 
 Cloud ML Platform components:
 
-[cols="1,3"]
-|===
-|**JupyterHub**
-|Data experimentation environment. Contains a set of popular libraries and a pre-configured environment for the GPU. Supports multiple users simultaneously
-
-|**MLflow**
-|Service for MLOps tasks. Allows you to organize centralized tracking and storage of models, experiments parameters, data specialists work artifacts
-
-|**MLflow Deploy**
-|Service integrated with MLflow and JupyterHub that allows you to pack models into docker containers and make them available via the REST API
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**JupyterHub**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Data experimentation environment. Contains a set of popular libraries and a pre-configured environment for the GPU. Supports multiple users simultaneously</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**MLflow**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service for MLOps tasks. Allows you to organize centralized tracking and storage of models, experiments parameters, data specialists work artifacts</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**MLflow Deploy**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service integrated with MLflow and JupyterHub that allows you to pack models into docker containers and make them available via the REST API</p></td>
+</tr>
+</tbody>
+</table>
 
 Cloud ML Platform advantages:
 

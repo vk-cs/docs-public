@@ -1,16 +1,29 @@
-# {heading(Қол қойылған URL құру)[id=s3-instructions-signed-url]}
+# Қол қойылған URL құру {params[number=1;position=prefix;anchor=s3-instructions-signed-url]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../../../concepts/access/signed-url#s3-concepts-signed-url)[text=Қол қойылған URL]} сыртқы пайдаланушыға объектті жүктеуге уақытымен шектелген рұқсат береді.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Қол қойылған URL](../../../concepts/access/signed-url#s3-concepts-signed-url) сыртқы пайдаланушыға объектті жүктеуге уақытымен шектелген рұқсат береді.
 
 Қол қойылған URL генерациялау үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>Golang SDK</tab>
+<tab>Python SDK</tab>
+</tablist>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатылмаған болса, оны орнатып, баптаңыз.
+
+1. [AWS CLI](../../../connect/s3-cli#s3-connect-cli) орнатылмаған болса, оны орнатып, баптаңыз.
 1. Консольде команданы орындаңыз:
 
    ```console
@@ -21,18 +34,16 @@
 
    - `<ИМЯ_БАКЕТА>` — қажетті объект орналасқан бакеттің атауы.
    - `<КЛЮЧ_ОБЪЕКТА>` — объектке дейінгі жолды қоса алғанда, объектінің толық атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляциясыңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
    - `<СРОК_ДЕЙСТВИЯ>` — рұқсаттың қолданылу уақыты, секундпен. Көрсетілмесе, сілтеме 3600 секунд қолданылады.
 
-   {cut(Қол қойылған URL құру командасының мысалы)}
+   <details>
+   <summary>Қол қойылған URL құру командасының мысалы</summary>
+
 
    Команда мысалы:
 
@@ -46,34 +57,18 @@
    https://hb.ru-msk.vkcloud-storage.ru/dd-winscp/usetech.ico?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=4TucX9HhP8RZveR9Cb3vGr%2F20231113%2Fru-msk%2Fs3%2Faws4_request&X-Amz-Date=20231113T104239Z&X-Amz-Expires=300000&X-Amz-SignedHeaders=host&X-Amz-Signature=5a7c4d87d12dd12f8f420ffaed84328f1d6a79050818fd4c615b219ce7bc18e9
    ```
 
-   {/cut}
+   
+   </details>
 
 Қол қойылған URL құру командасының қолжетімді параметрлерінің сипаттамасы — [AWS CLI ресми құжаттамасында](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/presign.html).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{ifdef(s3,s3-pdf)}
 
-{tab(Файлдық менеджер)}
 
-{note:warn}
-Осы жерден бастап және әрі қарай біз «CloudBerry Explorer for Amazon S3» файлдық менеджерін қолданамыз. Егер сіз басқа файлдық менеджер қолдансаңыз, оның интерфейсі мен элементтерінің атаулары осы нұсқаулықта қолданылатыннан өзгеше болуы мүмкін.
-{/note}
-
-1. Бакеттен қажетті файлды таңдап, оған тінтуірдің оң жақ батырмасымен контекстік мәзірді ашыңыз.
-
-   Немесе қажетті файлды таңдап, файлдық менеджердің құралдар тақтасындағы **Web URL** батырмасын басыңыз.
-
-1. Әрі қарай ашылған диалогтық терезеде URL-дің қолданылу мерзімінің аяқталу уақытын белгілеп, **Generate** батырмасын басыңыз.
-
-{/tab}
-
-{/ifdef}
-
-{tab(Golang SDK)}
-
-1. {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} Go үшін орнатылмаған болса, оны орнатып, баптаңыз.
-1. Бұрын жасалмаса, {var(s3)} қосылым {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=деректерін]} орта ортаның айнымалыларына немесе баптау файлына қосыңыз.
+1. [SDK](../../../connect/s3-sdk#s3-connect-sdk) Go үшін орнатылмаған болса, оны орнатып, баптаңыз.
+1. Бұрын жасалмаса, VK Object Storage қосылым [деректерін](../../../connect/s3-sdk#s3-connect-sdk) орта ортаның айнымалыларына немесе баптау файлына қосыңыз.
 1. Өз жобаның кодын қосыңыз:
 
    ```go
@@ -129,19 +124,19 @@
 	   fmt.Printf("%s", request.URL)
    }
    ```
-   {ifdef(public)}
-   `vkCloudHotboxEndpoint` айнымалысының мәні аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   `vkCloudHotboxEndpoint` айнымалысының мәні аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
    - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
    - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
-   {/ifdef}
+   
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python SDK)}
 
-1. {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} Python үшін орнатылмаған болса, оны орнатып, баптаңыз.
-1. Бұрын жасалмаса, {var(s3)} қосылым {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=деректерін]} орта ортаның айнымалыларына немесе баптау файлына қосыңыз.
+
+1. [SDK](../../../connect/s3-sdk#s3-connect-sdk) Python үшін орнатылмаған болса, оны орнатып, баптаңыз.
+1. Бұрын жасалмаса, VK Object Storage қосылым [деректерін](../../../connect/s3-sdk#s3-connect-sdk) орта ортаның айнымалыларына немесе баптау файлына қосыңыз.
 1. Өз жобаның кодын қосыңыз:
 
    ```python
@@ -175,13 +170,11 @@
    else:
       print("Error creating link")
    ```
-   {ifdef(public)}
-   `endpoint_url` айнымалысының мәні аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   `endpoint_url` айнымалысының мәні аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
    - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
    - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
-   {/ifdef}
+   
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

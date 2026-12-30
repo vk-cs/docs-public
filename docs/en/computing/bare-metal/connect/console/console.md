@@ -1,6 +1,13 @@
-# {heading(Connecting to a Bare Metal server via the VNC console)[id=bare-metal-console]}
+# Connecting to a Bare Metal server via the VNC console {params[number=1;position=prefix;anchor=bare-metal-console]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The VNC console is a way to connect to a server directly from a browser. Use the VNC console if:
 
@@ -14,17 +21,20 @@ Peculiarities of working with the VNC console:
 - only Latin characters can be used for text input;
 - the clipboard is unavailable in the VNC console; you cannot copy or paste text.
 
-## {heading(Connecting to the console)[id=bare-metal-connect-console]}
+## Connecting to the console {params[number=1.1;position=prefix;anchor=bare-metal-connect-console]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{tab(Personal account)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the management console of {var(cloud)}.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the management console of VK Cloud.
 1. Go to the **Cloud Computing** → **Bare Metal** section.
 1. In the list of virtual machines, click the name of the desired server.
 1. On the server page, go to the **Console** tab.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

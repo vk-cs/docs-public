@@ -1,15 +1,22 @@
-# {heading(Объекттердің өмірлік циклі)[id=s3-concepts-lifecycle]}
+# Объекттердің өмірлік циклі {params[number=1;position=prefix;anchor=s3-concepts-lifecycle]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} бакеттегі объекттердің өмірлік циклін (lifecycle) конфигурациялауға мүмкіндік береді. Өмірлік цикл — бакеттен объекттердің немесе олардың {linkto(../versioning#s3-concepts-versioning)[text=нұсқаларының]} белгіленген ережелер бойынша автоматтандырылған жойылуы.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage бакеттегі объекттердің өмірлік циклін (lifecycle) конфигурациялауға мүмкіндік береді. Өмірлік цикл — бакеттен объекттердің немесе олардың [нұсқаларының](../versioning#s3-concepts-versioning) белгіленген ережелер бойынша автоматтандырылған жойылуы.
 
 Ережелер бір бакет деңгейінде белгіленеді. Бакеттер тобына немесе жобаға арналған өмірлік циклді конфигурациялау мүмкін емес.
 
-Жеке кабинетте{ifdef(s3,s3-pdf)} IAM Only{/ifdef} өмірлік цикл ережелерін {linkto(../../instructions/manage-lifecycle#s3-instructions-manage-lifecycle)[text=басқару]} тек жекелей жүргізіледі. Бірнеше ережені бірден қосу, жою және өзгерту мыналар арқылы мүмкін:
+Жеке кабинетте өмірлік цикл ережелерін [басқару](../../instructions/manage-lifecycle#s3-instructions-manage-lifecycle) тек жекелей жүргізіледі. Бірнеше ережені бірден қосу, жою және өзгерту мыналар арқылы мүмкін:
 
-- {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} арқылы өмірлік циклдің {linkto(#s3-concepts-lifecycle-config)[text=JSON-конфигурациясы]} көмегімен.  
-- {linkto(../../api/lifecycle#s3-api-lifecycle)[text=API]} арқылы XML-конфигурациясы көмегімен.
+- [AWS CLI](../../connect/s3-cli#s3-connect-cli) арқылы өмірлік циклдің [JSON-конфигурациясы](#s3-concepts-lifecycle-config) көмегімен.  
+- [API](../../api/lifecycle#s3-api-lifecycle) арқылы XML-конфигурациясы көмегімен.
 
 Өмірлік цикл ережелерін жасау ерекшеліктері:
 
@@ -19,11 +26,11 @@
 
   - Ережеге ілігетін объекттерді таңдауға арналған фильтр (`Filter` параметрі). Бір немесе екі түрлі фильтрацияны қамтуы мүмкін:
 
-    - Объект {linkto(../about#s3-concepts-about-object-key)[text=кілтінің]} префиксі бойынша (`Prefix` параметрі). Префикс мысалдары: `image`, `image/`, `image/photo`.
+    - Объект [кілтінің](../about#s3-concepts-about-object-key) префиксі бойынша (`Prefix` параметрі). Префикс мысалдары: `image`, `image/`, `image/photo`.
 
       Бір ережеде тек бір префикс болуы мүмкін. Объекттерді бірнеше префикс бойынша фильтрлеу үшін әрбір префикске жеке ереже жасау қажет.
 
-    - Объект {linkto(../features#s3-concepts-features-tagging)[text=тегтері]} бойынша (`Tag` немесе `Tags` параметрі).
+    - Объект [тегтері](../features#s3-concepts-features-tagging) бойынша (`Tag` немесе `Tags` параметрі).
 
   - Объекттің өмір сүру уақыты (`Expiration` параметрі). Объект қанша күннен кейін жойылатынын анықтайды.
 
@@ -38,18 +45,20 @@
 - Әрбір бакет үшін 50 ережеден аспайтын мөлшерде ереже белгілеуге болады.
 - API арқылы ережелерді жасағанда ережелері бар XML-файлының өлшемі 512 КБ-тан аспауы тиіс.
 
-Өмірлік цикл ережелері фондық режимде асинхронды жұмыс істейді және {var(s3)} қызметінің өнімділігіне әсер етпейді.
+Өмірлік цикл ережелері фондық режимде асинхронды жұмыс істейді және VK Object Storage қызметінің өнімділігіне әсер етпейді.
 
-## {heading(Өмірлік цикл ережелерінің конфигурациясы)[id=s3-concepts-lifecycle-config]}
+## Өмірлік цикл ережелерінің конфигурациясы {params[number=1.1;position=prefix;anchor=s3-concepts-lifecycle-config]}
 
 - `ID` — ереженің бірегей идентификаторы.
 - `Status` — ереженің статусы. Мүмкін мәндері: `Enabled` — ереже қолданылады, `Disabled` — ереже қолданылмайды.
 
 JSON-конфигурациясы үшін барлық ережелер `Rules[i]` элементтерінен тұратын `Rules` массиві (array) түрінде `object` форматында беріледі.
 
-{note:warn}
+<warn>
 
-{linkto(../../instructions/manage-lifecycle#s3-instructions-manage-lifecycle)[text=Орнату]} конфигурациясының үлгілерін қолданар алдында қажет:
+
+
+[Орнату](../../instructions/manage-lifecycle#s3-instructions-manage-lifecycle) конфигурациясының үлгілерін қолданар алдында қажет:
 
 - `Days`, `ExpiredObjectDeleteMarker` элементтерінен тұратын `Expiration` блогінде тек біреуін қалдырып, қалғанын өшіру;
 - барлық `// <ТЕКСТ_КОММЕНТАРИЯ>` комментарийлерін өшіру;
@@ -58,9 +67,11 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
 
 Әйтпесе, AWS CLI командасын орындау қатеге ұшырауы мүмкін.
 
-{/note}
+</warn>
 
-{cut(Префикс пен бірнеше тегі бар конфигурация үлгісі JSON форматында)}
+<details>
+<summary>Префикс пен бірнеше тегі бар конфигурация үлгісі JSON форматында</summary>
+
 
 ```json
 {
@@ -96,18 +107,21 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
 }
 ```
 
-{ifdef(s3-pdf)}
-Конфигурация параметрлерінің сипаттамасы {linkto(#tab_lifecycle-config1)[text=%number кестеде]} берілген.
-
-{caption({counter(table)[id=numb_tab_lifecycle-config1]} кесте — Конфигурация параметрлері)[align=right;position=above;id=tab_lifecycle-config1;number={const(numb_tab_lifecycle-config1)}]}
-{/ifdef}
-[cols="2,5", options="header"]
-|===
-|Аты
-|Сипаттамасы
-
-|`Expiration`
-|Объектінің өмір сүру мерзімі. Объектінің ағымдағы нұсқасына, {linkto(../versioning#s3-concepts-versioning-status)[text=версионирлеу статусына]} және {linkto(../versioning#s3-concepts-versioning-delete-marker)[text=өшіру маркерінің]} болуына байланысты бұл мерзім біткеннен кейін объектіге әрекеттердің бірі қолданылады.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аты</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Expiration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өмір сүру мерзімі. Объектінің ағымдағы нұсқасына, [версионирлеу статусына](../versioning#s3-concepts-versioning-status) және [өшіру маркерінің](../versioning#s3-concepts-versioning-delete-marker) болуына байланысты бұл мерзім біткеннен кейін объектіге әрекеттердің бірі қолданылады.
 
 Версионирлеуі өшірілген бакет үшін объект қайтарылмайтын түрде өшіріледі.
 
@@ -127,35 +141,39 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `Expiration`
-
-|`Days`
-|Бакетке жүктелгеннен кейінгі күндер саны.
+Толық жолы: `Rules[i]` → `Expiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакетке жүктелгеннен кейінгі күндер саны.
 
 `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker` конфигурация элементімен үйлеспейді.
 
 Форматы: `integer`.
 
-Толық жолы: `Rules[i]` → `Expiration` → `Days`
+Толық жолы: `Rules[i]` → `Expiration` → `Days`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ExpiredObjectDeleteMarker`
 
-|`ExpiredObjectDeleteMarker`
-
-(тек версионирленген бакеттер үшін)
-|Объектінің басқа нұсқалары қалмағанда, бакеттен объектінің өшіру маркерін өшіру қажет пе екенін анықтайтын опция.
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің басқа нұсқалары қалмағанда, бакеттен объектінің өшіру маркерін өшіру қажет пе екенін анықтайтын опция.
 
 Форматы: `boolean`, `true` мәнінде.
 
-Толық жолы: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`
-
-|`ID`
-|Ереженің бірегей идентификаторы.
+Толық жолы: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ID`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереженің бірегей идентификаторы.
 
 Форматы: `string`.
 
-Толық жолы: `Rules[i]` → `ID`
-
-|`Status`
-|Ереженің статусы.
+Толық жолы: `Rules[i]` → `ID`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереженің статусы.
 
 Форматы: `string`.
 
@@ -164,108 +182,118 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
 - `Enabled` — ереже қолданылады;
 - `Disabled` — ереже қолданылмайды.
 
-Толық жолы: `Rules[i]` → `Status`
-
-|`Filter`
-|Ереже қолданылатын объектілер бойынша фильтр.
-
-Форматы: `object`.
-
-Толық жолы: `Rules[i]` → `Filter`
-
-|`And`
-|Бір ережеде префикс бойынша да, бірнеше тег бойынша да сүзгілеу қолданылған кезде қолданылатын конфигурация элементі.
+Толық жолы: `Rules[i]` → `Status`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереже қолданылатын объектілер бойынша фильтр.
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `Filter` → `And`
+Толық жолы: `Rules[i]` → `Filter`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`And`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бір ережеде префикс бойынша да, бірнеше тег бойынша да сүзгілеу қолданылған кезде қолданылатын конфигурация элементі.
 
-|`Prefix`
-|{linkto(../about#s3-concepts-about-object-key)[text=Объект кілтінің]} префиксі
+Форматы: `object`.
+
+Толық жолы: `Rules[i]` → `Filter` → `And`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Prefix`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Объект кілтінің](../about#s3-concepts-about-object-key) префиксі
 
 Форматы: `string`.
 
-Толық жолы: `Rules[i]` → `Filter` → `And` → `Prefix`
-
-|`Tags`
-|Массив (array) түріндегі объектінің {linkto(../features#s3-concepts-features-tagging)[text=тегтері]}. `Tags[i]` массивінің әрбір элементі `object` форматында болады және `Key` және `Value` кілт/мән жұптарын қамтиды.
+Толық жолы: `Rules[i]` → `Filter` → `And` → `Prefix`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Tags`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Массив (array) түріндегі объектінің [тегтері](../features#s3-concepts-features-tagging). `Tags[i]` массивінің әрбір элементі `object` форматында болады және `Key` және `Value` кілт/мән жұптарын қамтиды.
 
 Форматы: `array`.
 
-Толық жолы: `Rules[i]` → `Filter` → `And` → `Tags`
-
-|`Key`
-|{linkto(../features#s3-concepts-features-tagging)[text=Тегтің]} кілті.
-
-Форматы: `string`.
-
-Толық жолы: `Rules[i]` → `Filter` → `And` → `Tags[i]` → `Key`
-
-|`Value`
-|{linkto(../features#s3-concepts-features-tagging)[text=Тегтің]} мәні.
+Толық жолы: `Rules[i]` → `Filter` → `And` → `Tags`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Тегтің](../features#s3-concepts-features-tagging) кілті.
 
 Форматы: `string`.
 
-Толық жолы: `Rules[i]` → `Filter` → `And` → `Tags[i]` → `Value`
+Толық жолы: `Rules[i]` → `Filter` → `And` → `Tags[i]` → `Key`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Value`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Тегтің](../features#s3-concepts-features-tagging) мәні.
 
-|`NoncurrentVersionExpiration`
+Форматы: `string`.
 
-(тек версионирленген бакеттер үшін)
-|Объектінің өткенге айналған нұсқаларын өшіру шарттары.
+Толық жолы: `Rules[i]` → `Filter` → `And` → `Tags[i]` → `Value`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentVersionExpiration`
+
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өткенге айналған нұсқаларын өшіру шарттары.
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration`
+Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentDays`
 
-|`NoncurrentDays`
-
-(тек версионирленген бакеттер үшін)
-|Объектінің өткенге айналған нұсқасы сақталатын күндер саны, содан кейін бұл нұсқа өшіріледі.
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өткенге айналған нұсқасы сақталатын күндер саны, содан кейін бұл нұсқа өшіріледі.
 
 `NewerNoncurrentVersions`-пен бірге қолданылса, өткенге айналған нұсқаны өшіру екі лимитке де жеткенде ғана орындалады.
 
 Форматы: `integer`.
 
-Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`
+Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NewerNoncurrentVersions`
 
-|`NewerNoncurrentVersions`
-
-(тек версионирленген бакеттер үшін)
-|Сақталатын объектінің өткенге айналған нұсқаларының саны. Көрсетілген лимитке жеткенде, объектінің ескі нұсқалары автоматты түрде өшіріледі.
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сақталатын объектінің өткенге айналған нұсқаларының саны. Көрсетілген лимитке жеткенде, объектінің ескі нұсқалары автоматты түрде өшіріледі.
 
 `NoncurrentDays`-пен бірге қолданылса, өткенге айналған нұсқаны өшіру екі лимитке де жеткенде ғана орындалады.
 
 Форматы: `integer`, бірақ 100-ден аспайды.
 
-Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`
+Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`AbortIncompleteMultipartUpload`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Аяқталмаған құрамдас жүктеулерді үзу шарттары.
 
-|`AbortIncompleteMultipartUpload`
-|Аяқталмаған құрамдас жүктеулерді үзу шарттары.
-
-- Құрамдас жүктеу инициализацияланғаннан кейінгі `DaysAfterInitiation`-де көрсетілген күндер саны ішінде аяқталмаса, {var(s3)} құрамдас жүктеуді үзіп, оған байланысты жүктелген барлық бөліктерді өшіреді.
+- Құрамдас жүктеу инициализацияланғаннан кейінгі `DaysAfterInitiation`-де көрсетілген күндер саны ішінде аяқталмаса, VK Object Storage құрамдас жүктеуді үзіп, оған байланысты жүктелген барлық бөліктерді өшіреді.
 - Құрамдас жүктеу көрсетілген күндер саны ішінде аяқталса, бұл ереже бойынша ешқандай әрекет орындалмайды.
 
 Ереже барлық аяқталмаған жүктеулерге, оның ішінде бұрыннан бар жүктеулерге де қолданылады. `AbortIncompleteMultipartUpload` объектілерді өшірмейді, тек жүктелетін объектінің аяқталмаған бөліктерін өшіреді.
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload`
-
-|`DaysAfterInitiation`
-|Құрамдас жүктеу инициализацияланғаннан кейінгі күндер саны, ол өткеннен кейін аяқталмаған жүктеу үзіледі.
+Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DaysAfterInitiation`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Құрамдас жүктеу инициализацияланғаннан кейінгі күндер саны, ол өткеннен кейін аяқталмаған жүктеу үзіледі.
 
 Форматы: `integer`.
 
-Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`
+Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
-|===
-{ifdef(s3-pdf)}
-{/caption}
-{/ifdef}
+<details>
+<summary>Тек префикстері бар конфигурация үлгісі JSON форматында</summary>
 
-{/cut}
-
-{cut(Тек префикстері бар конфигурация үлгісі JSON форматында)}
 
 ```json
 {
@@ -292,18 +320,21 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
 }
 ```
 
-{ifdef(s3-pdf)}
-Конфигурация параметрлерінің сипаттамасы {linkto(#tab_lifecycle-config2)[text=%number кестеде]} берілген.
-
-{caption({counter(table)[id=numb_tab_lifecycle-config2]} кесте — Конфигурация параметрлері)[align=right;position=above;id=tab_lifecycle-config2;number={const(numb_tab_lifecycle-config2)}]}
-{/ifdef}
-[cols="2,5", options="header"]
-|===
-|Аты
-|Сипаттамасы
-
-|`Expiration`
-|Объектінің өмір сүру мерзімі. Объектінің ағымдағы нұсқасына, {linkto(../versioning#s3-concepts-versioning-status)[text=версионирлеу статусына]} және {linkto(../versioning#s3-concepts-versioning-delete-marker)[text=өшіру маркерінің]} болуына байланысты бұл мерзім біткеннен кейін объектіге әрекеттердің бірі қолданылады.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аты</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Expiration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өмір сүру мерзімі. Объектінің ағымдағы нұсқасына, [версионирлеу статусына](../versioning#s3-concepts-versioning-status) және [өшіру маркерінің](../versioning#s3-concepts-versioning-delete-marker) болуына байланысты бұл мерзім біткеннен кейін объектіге әрекеттердің бірі қолданылады.
 
 Версионирлеуі өшірілген бакет үшін объект қайтарылмайтын түрде өшіріледі.
 
@@ -323,35 +354,39 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `Expiration`
-
-|`Days`
-|Бакетке жүктелгеннен кейінгі күндер саны.
+Толық жолы: `Rules[i]` → `Expiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакетке жүктелгеннен кейінгі күндер саны.
 
 `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker` конфигурация элементімен үйлеспейді.
 
 Форматы: `integer`.
 
-Толық жолы: `Rules[i]` → `Expiration` → `Days`
+Толық жолы: `Rules[i]` → `Expiration` → `Days`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ExpiredObjectDeleteMarker`
 
-|`ExpiredObjectDeleteMarker`
-
-(тек версионирленген бакеттер үшін)
-|Объектінің басқа нұсқалары қалмағанда, бакеттен объектінің өшіру маркерін өшіру қажет пе екенін анықтайтын опция.
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің басқа нұсқалары қалмағанда, бакеттен объектінің өшіру маркерін өшіру қажет пе екенін анықтайтын опция.
 
 Форматы: `boolean`, `true` мәнінде.
 
-Толық жолы: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`
-
-|`ID`
-|Ереженің бірегей идентификаторы.
+Толық жолы: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ID`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереженің бірегей идентификаторы.
 
 Форматы: `string`.
 
-Толық жолы: `Rules[i]` → `ID`
-
-|`Status`
-|Ереженің статусы.
+Толық жолы: `Rules[i]` → `ID`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереженің статусы.
 
 Форматы: `string`.
 
@@ -360,79 +395,86 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
 - `Enabled` — ереже қолданылады;
 - `Disabled` — ереже қолданылмайды.
 
-Толық жолы: `Rules[i]` → `Status`
-
-|`Filter`
-|Ереже қолданылатын объектілер бойынша фильтр.
+Толық жолы: `Rules[i]` → `Status`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереже қолданылатын объектілер бойынша фильтр.
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `Filter`
-
-|`Prefix`
-|{linkto(../about#s3-concepts-about-object-key)[text=Объект кілтінің]} префиксі
+Толық жолы: `Rules[i]` → `Filter`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Prefix`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Объект кілтінің](../about#s3-concepts-about-object-key) префиксі
 
 Форматы: `string`.
 
-Толық жолы: `Rules[i]` → `Filter` → `Prefix`
+Толық жолы: `Rules[i]` → `Filter` → `Prefix`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentVersionExpiration`
 
-|`NoncurrentVersionExpiration`
-
-(тек версионирленген бакеттер үшін)
-|Объектінің өткенге айналған нұсқаларын өшіру шарттары.
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өткенге айналған нұсқаларын өшіру шарттары.
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration`
+Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentDays`
 
-|`NoncurrentDays`
-
-(тек версионирленген бакеттер үшін)
-|Объектінің өткенге айналған нұсқасы сақталатын күндер саны, содан кейін бұл нұсқа өшіріледі.
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өткенге айналған нұсқасы сақталатын күндер саны, содан кейін бұл нұсқа өшіріледі.
 
 `NewerNoncurrentVersions`-пен бірге қолданылса, өткенге айналған нұсқаны өшіру екі лимитке де жеткенде ғана орындалады.
 
 Форматы: `integer`.
 
-Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`
+Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NewerNoncurrentVersions`
 
-|`NewerNoncurrentVersions`
-
-(тек версионирленген бакеттер үшін)
-|Сақталатын объектінің өткенге айналған нұсқаларының саны. Көрсетілген лимитке жеткенде, объектінің ескі нұсқалары автоматты түрде өшіріледі.
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сақталатын объектінің өткенге айналған нұсқаларының саны. Көрсетілген лимитке жеткенде, объектінің ескі нұсқалары автоматты түрде өшіріледі.
 
 `NoncurrentDays`-пен бірге қолданылса, өткенге айналған нұсқаны өшіру екі лимитке де жеткенде ғана орындалады.
 
 Форматы: `integer`, бірақ 100-ден аспайды.
 
-Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`
+Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`AbortIncompleteMultipartUpload`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Аяқталмаған құрамдас жүктеулерді үзу шарттары.
 
-|`AbortIncompleteMultipartUpload`
-|Аяқталмаған құрамдас жүктеулерді үзу шарттары.
-
-- Құрамдас жүктеу инициализацияланғаннан кейінгі `DaysAfterInitiation`-де көрсетілген күндер саны ішінде аяқталмаса, {var(s3)} құрамдас жүктеуді үзіп, оған байланысты жүктелген барлық бөліктерді өшіреді.
+- Құрамдас жүктеу инициализацияланғаннан кейінгі `DaysAfterInitiation`-де көрсетілген күндер саны ішінде аяқталмаса, VK Object Storage құрамдас жүктеуді үзіп, оған байланысты жүктелген барлық бөліктерді өшіреді.
 - Құрамдас жүктеу көрсетілген күндер саны ішінде аяқталса, бұл ереже бойынша ешқандай әрекет орындалмайды.
 
 Ереже барлық аяқталмаған жүктеулерге, оның ішінде бұрыннан бар жүктеулерге де қолданылады. `AbortIncompleteMultipartUpload` объектілерді өшірмейді, тек жүктелетін объектінің аяқталмаған бөліктерін өшіреді.
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload`
-
-|`DaysAfterInitiation`
-|Құрамдас жүктеу инициализацияланғаннан кейінгі күндер саны, ол өткеннен кейін аяқталмаған жүктеу үзіледі.
+Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DaysAfterInitiation`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Құрамдас жүктеу инициализацияланғаннан кейінгі күндер саны, ол өткеннен кейін аяқталмаған жүктеу үзіледі.
 
 Форматы: `integer`.
 
-Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`
+Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
-|===
-{ifdef(s3-pdf)}
-{/caption}
-{/ifdef}
-{/cut}
+<details>
+<summary>Тек бір тег бойынша конфигурация үлгісі JSON форматында</summary>
 
-{cut(Тек бір тег бойынша конфигурация үлгісі JSON форматында)}
 
 ```json
 {
@@ -458,18 +500,21 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
   ]
 }
 ```
-{ifdef(s3-pdf)}
-Конфигурация параметрлерінің сипаттамасы {linkto(#tab_lifecycle-config3)[text=%number кестеде]} берілген.
-
-{caption({counter(table)[id=numb_tab_lifecycle-config3]} кесте — Конфигурация параметрлері)[align=right;position=above;id=tab_lifecycle-config3;number={const(numb_tab_lifecycle-config3)}]}
-{/ifdef}
-[cols="2,5", options="header"]
-|===
-|Аты
-|Сипаттамасы
-
-|`Expiration`
-|Объектінің өмір сүру мерзімі. Объектінің ағымдағы нұсқасына, {linkto(../versioning#s3-concepts-versioning-status)[text=версионирлеу статусына]} және {linkto(../versioning#s3-concepts-versioning-delete-marker)[text=өшіру маркерінің]} болуына байланысты бұл мерзім біткеннен кейін объектіге әрекеттердің бірі қолданылады.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аты</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Expiration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өмір сүру мерзімі. Объектінің ағымдағы нұсқасына, [версионирлеу статусына](../versioning#s3-concepts-versioning-status) және [өшіру маркерінің](../versioning#s3-concepts-versioning-delete-marker) болуына байланысты бұл мерзім біткеннен кейін объектіге әрекеттердің бірі қолданылады.
 
 Версионирлеуі өшірілген бакет үшін объект қайтарылмайтын түрде өшіріледі.
 
@@ -489,37 +534,41 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `Expiration`
-
-|`Days`
-|Бакетке жүктелгеннен кейінгі күндер саны.
+Толық жолы: `Rules[i]` → `Expiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакетке жүктелгеннен кейінгі күндер саны.
 
 `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker` конфигурация элементімен үйлеспейді.
 
 Форматы: `integer`.
 
-Толық жолы: `Rules[i]` → `Expiration` → `Days`
+Толық жолы: `Rules[i]` → `Expiration` → `Days`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ExpiredObjectDeleteMarker`
 
-|`ExpiredObjectDeleteMarker`
-
-(тек версионирленген бакеттер үшін)
-|Объектінің басқа нұсқалары қалмағанда, бакеттен объектінің өшіру маркерін өшіру қажет пе екенін анықтайтын опция.
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің басқа нұсқалары қалмағанда, бакеттен объектінің өшіру маркерін өшіру қажет пе екенін анықтайтын опция.
 
 `Rules[i]` → `Expiration` → `Days` конфигурация элементімен үйлеспейді.
 
 Форматы: `boolean`, `true` мәнінде.
 
-Толық жолы: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`
-
-|`ID`
-|Ереженің бірегей идентификаторы.
+Толық жолы: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ID`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереженің бірегей идентификаторы.
 
 Форматы: `string`.
 
-Толық жолы: `Rules[i]` → `ID`
-
-|`Status`
-|Ереженің статусы.
+Толық жолы: `Rules[i]` → `ID`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереженің статусы.
 
 Форматы: `string`.
 
@@ -528,74 +577,79 @@ JSON-конфигурациясы үшін барлық ережелер `Rules[
 - `Enabled` — ереже қолданылады;
 - `Disabled` — ереже қолданылмайды.
 
-Толық жолы: `Rules[i]` → `Status`
-
-|`Filter`
-|Ереже қолданылатын объектілер бойынша фильтр.
-
-Форматы: `object`.
-
-Толық жолы: `Rules[i]` → `Filter`
-
-|`Tag`
-|`Key` және `Value` кілт/мән жұбы түріндегі объектінің {linkto(../features#s3-concepts-features-tagging)[text=тегі]}.
+Толық жолы: `Rules[i]` → `Status`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ереже қолданылатын объектілер бойынша фильтр.
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `Filter` → `Tag`
-
-|`NoncurrentVersionExpiration`
-
-(тек версионирленген бакеттер үшін)
-|Объектінің өткенге айналған нұсқаларын өшіру шарттары.
+Толық жолы: `Rules[i]` → `Filter`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Tag`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Key` және `Value` кілт/мән жұбы түріндегі объектінің [тегі](../features#s3-concepts-features-tagging).
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration`
+Толық жолы: `Rules[i]` → `Filter` → `Tag`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentVersionExpiration`
 
-|`NoncurrentDays`
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өткенге айналған нұсқаларын өшіру шарттары.
 
-(тек версионирленген бакеттер үшін)
-|Объектінің өткенге айналған нұсқасы сақталатын күндер саны, содан кейін бұл нұсқа өшіріледі.
+Форматы: `object`.
+
+Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentDays`
+
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің өткенге айналған нұсқасы сақталатын күндер саны, содан кейін бұл нұсқа өшіріледі.
 
 `NewerNoncurrentVersions`-пен бірге қолданылса, өткенге айналған нұсқаны өшіру екі лимитке де жеткенде ғана орындалады.
 
 Форматы: `integer`.
 
-Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`
+Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NewerNoncurrentVersions`
 
-|`NewerNoncurrentVersions`
-
-(тек версионирленген бакеттер үшін)
-|Сақталатын объектінің өткенге айналған нұсқаларының саны. Көрсетілген лимитке жеткенде, объектінің ескі нұсқалары автоматты түрде өшіріледі.
+(тек версионирленген бакеттер үшін)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сақталатын объектінің өткенге айналған нұсқаларының саны. Көрсетілген лимитке жеткенде, объектінің ескі нұсқалары автоматты түрде өшіріледі.
 
 `NoncurrentDays`-пен бірге қолданылса, өткенге айналған нұсқаны өшіру екі лимитке де жеткенде ғана орындалады.
 
 Форматы: `integer`, бірақ 100-ден аспайды.
 
-Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`
+Толық жолы: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`AbortIncompleteMultipartUpload`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Аяқталмаған құрамдас жүктеулерді үзу шарттары.
 
-|`AbortIncompleteMultipartUpload`
-|Аяқталмаған құрамдас жүктеулерді үзу шарттары.
-
-- Құрамдас жүктеу инициализацияланғаннан кейінгі `DaysAfterInitiation`-де көрсетілген күндер саны ішінде аяқталмаса, {var(s3)} құрамдас жүктеуді үзіп, оған байланысты жүктелген барлық бөліктерді өшіреді.
+- Құрамдас жүктеу инициализацияланғаннан кейінгі `DaysAfterInitiation`-де көрсетілген күндер саны ішінде аяқталмаса, VK Object Storage құрамдас жүктеуді үзіп, оған байланысты жүктелген барлық бөліктерді өшіреді.
 - Құрамдас жүктеу көрсетілген күндер саны ішінде аяқталса, бұл ереже бойынша ешқандай әрекет орындалмайды.
 
 Ереже барлық аяқталмаған жүктеулерге, оның ішінде бұрыннан бар жүктеулерге де қолданылады. `AbortIncompleteMultipartUpload` объектілерді өшірмейді, тек жүктелетін объектінің аяқталмаған бөліктерін өшіреді.
 
 Форматы: `object`.
 
-Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload`
-
-|`DaysAfterInitiation`
-|Құрамдас жүктеу инициализацияланғаннан кейінгі күндер саны, ол өткеннен кейін аяқталмаған жүктеу үзіледі.
+Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DaysAfterInitiation`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Құрамдас жүктеу инициализацияланғаннан кейінгі күндер саны, ол өткеннен кейін аяқталмаған жүктеу үзіледі.
 
 Форматы: `integer`.
 
-Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`
-
-|===
-{ifdef(s3-pdf)}
-{/caption}
-{/ifdef}
-{/cut}
+Толық жолы: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`</p></td>
+</tr>
+</tbody>
+</table>
+</details>

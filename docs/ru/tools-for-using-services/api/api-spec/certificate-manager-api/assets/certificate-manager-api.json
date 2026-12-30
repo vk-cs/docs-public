@@ -1,0 +1,604 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "certificate-manager-api",
+    "description": "API менеджера сертификатов\n"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8083",
+      "variables": {
+        "basePath": {
+          "default": "v1"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "S2S-API-Certificates"
+    }
+  ],
+  "paths": {
+    "/certificates": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/XReqId"
+        },
+        {
+          "$ref": "#/components/parameters/XAuthToken"
+        },
+        {
+          "$ref": "#/components/parameters/XVaultToken"
+        }
+      ],
+      "get": {
+        "summary": "Получение списка сертификатов",
+        "description": "Возвращает список сертификатов проекта. Поддерживается только метод `GET`, для метода `LIST` возвращается ответ 405 (`Allow: GET`).\n\nВ список попадают сертификаты в любых статусах, включая `in_progress` и `error`. Сертификаты отсортированы по `id`.\n\nДля постраничного вывода используйте параметры `after` и `limit`. В параметре `after` передайте `id` последнего сертификата с предыдущей страницы (UUID). Если значение не является UUID, возвращается ошибка 400.\n\nВ поле `data` возвращается объект: `certificates` — сертификаты на странице, `count` — общее количество сертификатов в проекте без учета `after` и `limit`.\n",
+        "operationId": "S2SApiCertificatesList",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CertificatesAfter"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      },
+      "post": {
+        "summary": "Импорт сертификата",
+        "description": "Импортирует сертификат, при необходимости вместе с цепочкой и приватным ключом.\n\nОтвет возвращается сразу, сертификат получает статус `in_progress`. Импорт завершается асинхронно, проверить статус можно с помощью запроса `GET /certificates/{id}`.\n\nКаждый импорт создает новый сертификат с новым `id`, даже если такой же сертификат уже есть в проекте: дубликаты не отслеживаются.\n\nЕсли размер тела запроса больше 22 МиБ, возвращается ошибка 413 с сообщением `request body is too large: at most 22 MiB allowed`.\n\nПри ошибках проверки возвращается ответ 400 с одной строкой в поле `errors`. Номер в тексте ошибки указывает на место в наборе данных. Набор данных состоит из полей `certificate`, `chain` и `private_key`, объединенных в этом порядке (пустые поля пропускаются). Нумерация идет сверху вниз, начиная с 1:\n\n- `certificate N` — порядковый номер среди сертификатов (блоков `CERTIFICATE`). Сначала нумеруются сертификаты из поля `certificate`, затем из поля `chain`. Ключи не учитываются. Например, если в поле `certificate` один сертификат, а в поле `chain` два, то `certificate 3` — это второй сертификат из поля `chain`.\n- `block N` — порядковый номер среди всех PEM-блоков, включая ключи. Если после последнего блока есть посторонний текст, `N` — номер следующего блока. Например, после двух блоков будет `block 3`.\n\nВ ошибках проверки цепочки сертификат указывается не номером, а значением `subject`, например `CN=example.com`.\n",
+        "operationId": "S2SApiCertificatesImport",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificateImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/certificates/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/XReqId"
+        },
+        {
+          "$ref": "#/components/parameters/XAuthToken"
+        },
+        {
+          "$ref": "#/components/parameters/XVaultToken"
+        },
+        {
+          "$ref": "#/components/parameters/CertificateId"
+        }
+      ],
+      "get": {
+        "summary": "Получение информации о сертификате",
+        "description": "Возвращает метаданные сертификата и поля X.509. PEM-данные и приватный ключ не возвращаются. Для получения этих данных используйте запрос `GET /certificates/{id}/export`.\n\nЕсли сертификата с указанным `id` не существует, возвращается ошибка 404.\n",
+        "operationId": "S2SApiCertificatesInfo",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Удаление сертификата",
+        "description": "Удаляет сертификат, цепочку и приватный ключ. Удаление выполняется асинхронно.\n\nЕсли сертификат находится в статусе `in_progress` или `deletion` (идет импорт или удаление), возвращается ошибка 409.\n",
+        "operationId": "S2SApiCertificatesDelete",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "responses": {
+          "204": {
+            "description": "Запрос на удаление принят"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/certificates/{id}/export": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/XReqId"
+        },
+        {
+          "$ref": "#/components/parameters/XAuthToken"
+        },
+        {
+          "$ref": "#/components/parameters/XVaultToken"
+        },
+        {
+          "$ref": "#/components/parameters/CertificateId"
+        }
+      ],
+      "get": {
+        "summary": "Выгрузка сертификата, цепочки и приватного ключа",
+        "description": "Возвращает выбранные части сертификата в формате PEM. В поле `data` содержатся только запрошенные поля: `certificate`, `chain`, `private_key`. Необходимо выбрать хотя бы одну часть, иначе возвращается ошибка 400.\n\nОсобенности выгрузки:\n\n- Если статус сертификата отличается от `active`, возвращается ошибка 409.\n- `certificate` — только нижний сертификат цепочки, один блок `CERTIFICATE`.\n- `chain` — цепочка без нижнего сертификата. Блоки идут снизу вверх: родитель нижнего сертификата, его родитель и так далее до верха цепочки. Корневой сертификат присутствует, только если он был передан при импорте. Блоки идут без пустых строк между ними, поэтому `certificate` и `chain` вместе образуют готовую полную цепочку (fullchain). Если цепочка не была загружена при импорте, возвращается ошибка 409.\n- `private_key` — доступен только для роли `writer`, иначе возвращается ошибка 403. Если ключ не был загружен при импорте, возвращается ошибка 409. Выгрузка приватного ключа фиксируется в журнале аудита.\n",
+        "operationId": "S2SApiCertificatesExport",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "parameters": [
+          {
+            "name": "certificate",
+            "in": "query",
+            "required": false,
+            "description": "Вернуть нижний сертификат цепочки.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Вернуть цепочку сертификатов, загруженную при импорте, без нижнего сертификата. Блоки идут снизу вверх: от родителя нижнего сертификата до верха цепочки. Корневой сертификат возвращается, только если он был передан при импорте.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "private_key",
+            "in": "query",
+            "required": false,
+            "description": "Вернуть приватный ключ. Доступно только для роли `writer`, операция фиксируется в журнале аудита.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "XReqId": {
+        "name": "X-Req-Id",
+        "in": "header",
+        "description": "Идентификатор запроса.",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "XAuthToken": {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "description": "Токен доступа пользователя.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XVaultToken": {
+        "name": "X-Vault-Token",
+        "in": "header",
+        "description": "Токен доступа пользователя. Используется, только если не передан заголовок `X-Auth-Token`.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Максимальное количество элементов в ответе. По умолчанию возвращаются все элементы.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "CertificatesAfter": {
+        "name": "after",
+        "in": "query",
+        "description": "Идентификатор сертификата (UUID). Список начинается с сертификата, следующего за указанным.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "CertificateId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Идентификатор сертификата (UUID).",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "schemas": {
+      "CertificateImportRequest": {
+        "type": "object",
+        "description": "Сертификат, а также при необходимости цепочка и приватный ключ в формате PEM.",
+        "required": [
+          "certificate",
+          "name"
+        ],
+        "properties": {
+          "certificate": {
+            "type": "string",
+            "description": "Сертификат в формате PEM. Можно передать вместе с цепочкой (fullchain), порядок блоков не важен. В это поле нужно поместить нижний сертификат цепочки: если здесь передан корневой сертификат, а его потомки находятся в поле `chain`, возвращается ошибка 400. Можно передать весь набор в одном поле, включая приватный ключ. Приватный ключ без сертификата вызывает ошибку 400.\n\nДля каждого сертификата возвращается ошибка 400, если:\n\n- значение `not_before` больше текущего времени более чем на 1 час;\n- год в датах выходит за пределы 1970–3000;\n- `not_after` раньше `not_before`;\n- `subject` или `issuer` длиннее 4096 символов;\n- серийный номер длиннее 20 октетов.\n\nИстекшие сертификаты принимаются.\n\nЦепочка проверяется по RFC 5280: подписи, самоподписанность корневого сертификата, критичные расширения, `pathlen`, пересечение сроков действия. Верхний сертификат цепочки считается доверенным, корневой сертификат необязателен. При ошибке проверки возвращается ответ 400."
+          },
+          "chain": {
+            "type": "string",
+            "description": "Цепочка сертификатов-предков для сертификата из поля `certificate` в формате PEM. Порядок блоков не важен. Если в поле передан сертификат, подписанный сертификатом из поля `certificate`, или приватный ключ, возвращается ошибка 400."
+          },
+          "private_key": {
+            "type": "string",
+            "description": "Приватный ключ для сертификата из поля `certificate` в формате PEM, без пароля. Если в поле передан сертификат, возвращается ошибка 400."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_]([A-Za-z0-9_.-]*[A-Za-z0-9_])?$",
+            "description": "Имя сертификата, уникальное в проекте. Допустимые символы: латинские буквы, цифры, `_`, `-`, `.`. Первый и последний символ должен быть буквой, цифрой или `_`. Максимальная длина — 64 символа. Имя `default` в любом регистре использовать нельзя. Пробелы в начале и в конце удаляются. Если имя уже занято, возвращается ошибка 409.\n"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "Описание сертификата, до 1024 символов. Символ NUL (U+0000) использовать нельзя, иначе возвращается ошибка 400."
+          }
+        }
+      },
+      "CertificateStatus": {
+        "type": "string",
+        "description": "Статус сертификата:\n\n- `in_progress` — выполняется импорт.\n- `active` — сертификат импортирован.\n- `deletion` — выполняется удаление.\n- `error` — импорт не удался из-за внутренней ошибки. Причина ошибки не возвращается. Сертификат в этом статусе можно удалить и импортировать заново.\n",
+        "enum": [
+          "in_progress",
+          "active",
+          "deletion",
+          "error"
+        ]
+      },
+      "CertificateInfo": {
+        "type": "object",
+        "description": "Информация о сертификате.",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "status",
+          "subject",
+          "issuer",
+          "serial_number",
+          "not_before",
+          "not_after",
+          "checksum",
+          "has_private_key",
+          "has_chain",
+          "created_time"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор сертификата (UUID)."
+          },
+          "name": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Имя сертификата."
+          },
+          "description": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Описание сертификата."
+          },
+          "status": {
+            "$ref": "#/components/schemas/CertificateStatus",
+            "description": "Статус сертификата."
+          },
+          "subject": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Субъект сертификата (subject)."
+          },
+          "issuer": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Издатель сертификата (issuer)."
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Серийный номер сертификата. Каждый байт записывается двумя шестнадцатеричными символами в нижнем регистре, байты разделяются двоеточием, ведущие нули сохраняются. Например, `0a:1b:2c:3d`."
+          },
+          "not_before": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата и время начала срока действия сертификата."
+          },
+          "not_after": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата и время окончания срока действия сертификата."
+          },
+          "checksum": {
+            "type": "string",
+            "description": "Контрольная сумма SHA-256 от DER-представления нижнего сертификата цепочки (без цепочки и ключа): 64 шестнадцатеричных символа в нижнем регистре без разделителей. Чтобы проверить значение, выполните команду `openssl x509 -in cert.pem -outform DER | sha256sum`. Контрольная сумма PEM-файла будет другой."
+          },
+          "has_private_key": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Признак того, что вместе с сертификатом загружен приватный ключ."
+          },
+          "has_chain": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Признак того, что вместе с сертификатом загружена цепочка."
+          },
+          "created_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата и время создания сертификата."
+          }
+        }
+      },
+      "CertificatesListResponse": {
+        "type": "object",
+        "description": "Страница списка сертификатов и общее количество сертификатов в проекте.",
+        "required": [
+          "certificates",
+          "count"
+        ],
+        "properties": {
+          "certificates": {
+            "type": "array",
+            "description": "Сертификаты на странице после `after`, не больше `limit`. Если сертификатов нет, возвращается пустой массив `[]`.",
+            "items": {
+              "$ref": "#/components/schemas/CertificateListItemInfo"
+            },
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "Общее количество сертификатов в проекте без учета `after` и `limit`.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          }
+        }
+      },
+      "CertificateListItemInfo": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "subject",
+          "issuer",
+          "serial_number",
+          "not_after",
+          "has_private_key",
+          "has_chain",
+          "created_time"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Идентификатор сертификата (UUID)."
+          },
+          "name": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Имя сертификата."
+          },
+          "status": {
+            "$ref": "#/components/schemas/CertificateStatus",
+            "description": "Статус сертификата."
+          },
+          "subject": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Субъект сертификата (subject)."
+          },
+          "issuer": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Издатель сертификата (issuer)."
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Серийный номер сертификата. Каждый байт записывается двумя шестнадцатеричными символами в нижнем регистре, байты разделяются двоеточием, ведущие нули сохраняются. Например, `0a:1b:2c:3d`.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "not_after": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата и время окончания срока действия сертификата."
+          },
+          "has_private_key": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Признак того, что вместе с сертификатом загружен приватный ключ."
+          },
+          "has_chain": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Признак того, что вместе с сертификатом загружена цепочка."
+          },
+          "created_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Дата и время создания сертификата."
+          }
+        },
+        "description": "Краткая информация о сертификате в списке."
+      },
+      "CertificateExportResponse": {
+        "type": "object",
+        "description": "Выбранные части сертификата. Незапрошенные поля отсутствуют.",
+        "properties": {
+          "certificate": {
+            "type": "string",
+            "description": "Нижний сертификат цепочки в формате PEM, один блок `CERTIFICATE`. Возвращается, если передан параметр `certificate=true`."
+          },
+          "chain": {
+            "type": "string",
+            "description": "Цепочка сертификатов в формате PEM без нижнего сертификата. Блоки идут снизу вверх: от родителя нижнего сертификата до верха цепочки. Корневой сертификат возвращается, только если он был передан при импорте. Блоки идут без пустых строк, поэтому `certificate` и `chain` вместе образуют fullchain. Возвращается, если передан параметр `chain=true`. Если цепочка не была загружена при импорте, возвращается ошибка 409."
+          },
+          "private_key": {
+            "type": "string",
+            "description": "Приватный ключ в формате PEM. Возвращается, если передан параметр `private_key=true`. Доступно только для роли `writer`."
+          }
+        }
+      },
+      "DefaultError": {
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Список сообщений об ошибках."
+          }
+        }
+      },
+      "DefaultResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CertificateInfo"
+              },
+              {
+                "$ref": "#/components/schemas/CertificatesListResponse"
+              },
+              {
+                "$ref": "#/components/schemas/CertificateExportResponse"
+              }
+            ],
+            "description": "Данные ответа. Структура зависит от запроса."
+          },
+          "wrap_info": {
+            "nullable": true,
+            "description": "Информация об упаковке ответа (response wrapping).",
+            "type": "object",
+            "additionalProperties": true
+          },
+          "warnings": {
+            "description": "Предупреждения.",
+            "nullable": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "auth": {
+            "nullable": true,
+            "description": "Информация об аутентификации запроса.",
+            "type": "object",
+            "additionalProperties": true
+          },
+          "lease_duration": {
+            "type": "integer",
+            "description": "Длительность аренды.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "lease_id": {
+            "type": "string",
+            "description": "Идентификатор аренды.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "renewable": {
+            "type": "boolean",
+            "description": "Признак возможности продления.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          }
+        }
+      }
+    },
+    "responses": {
+      "DefaultError": {
+        "description": "Ошибка",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DefaultError"
+            }
+          }
+        }
+      },
+      "DefaultResponse": {
+        "description": "Успешный ответ",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DefaultResponse"
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,19 +1,13 @@
 {
-  "title": "Cloud Servers",
-  "shortDescription": "Rent a cloud server, file and block storage, unlimited support for applications and services",
-  "metaDescription": "Cloud Servers is a cloud computing service for managing virtual machines on the VK Cloud",
-  "sectionTitle": "Cloud Servers",
-  "icon": "",
-  "weight": 1,
-  "relativeSections": [
-    {
-      "partialPath": "/en/tools-for-using-services/terraform/how-to-guides/iaas/create"
-    }
-  ],
-  "uuid": "10d14d5d-951f-4ed0-ac2a-c3d706ab1a55",
-  "build": {
-    "for": [
-      "public"
+    "title": "Cloud Servers",
+    "shortDescription": "Rent a cloud server, file and block storage, unlimited support for applications and services",
+    "metaDescription": "Cloud Servers is a cloud computing service for managing virtual machines on the VK Cloud",
+    "sectionTitle": "Cloud Servers",
+    "icon": "",
+    "weight": 1,
+    "relativeSections": [
+        {
+            "partialPath": "/en/tools-for-using-services/terraform/how-to-guides/iaas/create"
+        }
     ]
-  }
 }

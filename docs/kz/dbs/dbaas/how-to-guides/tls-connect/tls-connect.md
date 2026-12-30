@@ -1,6 +1,13 @@
-# {heading(PostgreSQL-ге қосылу үшін TLS хаттамасын пайдалану)[id=dbaas-tls-connect]}
+# PostgreSQL-ге қосылу үшін TLS хаттамасын пайдалану {params[number=1;position=prefix;anchor=dbaas-tls-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Клиент пен PostgreSQL сервері арасындағы қосылыстарды қорғау үшін TLS (Transport Layer Security) хаттамасы қолданылады, ол
 берілетін деректерді шифрлап, оларды ұстап қалуды және рұқсатсыз қол жеткізуді болдырмайды.
@@ -16,12 +23,12 @@
 - клиент жағында PostgreSQL ДБ-ға сұрауды түзетуге;
 - PgBouncer балансировщик кеңейтімін қосуға.
 
-## {heading(Дайындық қадамдары)[id=dbaas-tls-connect-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=dbaas-tls-connect-prepare]}
 
-1. Егер бұл бұрын жасалмаған болса, VK Cloud-та PostgreSQL ДБ инстансын {linkto(../../instructions/create#dbaas-create)[text=жасаңыз]}.
+1. Егер бұл бұрын жасалмаған болса, VK Cloud-та PostgreSQL ДБ инстансын [жасаңыз](../../instructions/create#dbaas-create).
 1. Дерекқорлар инстансының іске қосылғанына көз жеткізіңіз.
 
-## {heading(1. PostgreSQL серверінде қорғалған қосылысты баптаңыз)[id=dbaas-tls-connect-connection-set]}
+## 1. PostgreSQL серверінде қорғалған қосылысты баптаңыз {params[number=1.2;position=prefix;anchor=dbaas-tls-connect-connection-set]}
 
 1. [VK Cloud жеке кабинетінде](https://kz.cloud.vk.kz/app) **Дерекқорлар → Дерекқорлар инстанстары** бөліміне өтіңіз.
 1. Инстанс атауын басыңыз.
@@ -31,11 +38,11 @@
 
    Осыдан кейін дерекқор инстансы қайта жүктеледі.
 
-## {heading(2. (Қосымша) PgBouncer балансировщик кеңейтімін қосыңыз)[id=dbaas-tls-connect-connect-pgbouncer]}
+## 2. (Қосымша) PgBouncer балансировщик кеңейтімін қосыңыз {params[number=1.3;position=prefix;anchor=dbaas-tls-connect-connect-pgbouncer]}
 
 1. **Кеңейтімдер → Қосу** қойындысына өтіңіз.
 1. Кеңейтімдердің ашылмалы тізімінен **pooler** таңдаңыз.
-1. Кеңейтімнің негізгі {linkto(../../extensions/postgresql#dbaas-extensions-postgresql-pgbouncer)[text=параметрлерін]}
+1. Кеңейтімнің негізгі [параметрлерін](../../extensions/postgresql#dbaas-extensions-postgresql-pgbouncer)
    орнатыңыз.
 
     * **pool_mode**: қосылыстарды басқару режимін таңдаңыз немесе әдепкі мәнді қалдырыңыз.
@@ -47,10 +54,10 @@
 
    Кеңейтім параметрін жаңарту процесінің аяқталуын күтіңіз.
 
-## {heading(3. Postgresql инстансына қорғалған қосылыс арқылы қосылу мүмкіндігін тексеріңіз)[id=dbaas-tls-connect-check-connect]}
+## 3. Postgresql инстансына қорғалған қосылыс арқылы қосылу мүмкіндігін тексеріңіз {params[number=1.4;position=prefix;anchor=dbaas-tls-connect-check-connect]}
 
-Сұрауда `sslmode` параметрі үшін `require` мәнін көрсетіп, Postgresql ДБ-ға {linkto(../../connect#dbaas-connect-postgresql)[text=қосылыңыз]}.
+Сұрауда `sslmode` параметрі үшін `require` мәнін көрсетіп, Postgresql ДБ-ға [қосылыңыз](../../connect#dbaas-connect-postgresql).
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=dbaas-tls-connect-delete-resources]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=dbaas-tls-connect-delete-resources]}
 
-Егер дерекқор инстансы енді қажет болмаса, оны {linkto(../../instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete)[text=жойыңыз]}.
+Егер дерекқор инстансы енді қажет болмаса, оны [жойыңыз](../../instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete).

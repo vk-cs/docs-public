@@ -1,14 +1,8 @@
 {
-  "title": "Working with CUDA components",
-  "sectionTitle": "Working with CUDA components",
-  "shortDescription": "Installing, updating, and removing CUDA components",
-  "metaDescription": "Step-by-step instructions for installing, updating, and removing CUDA components on Linux OS on VK Cloud virtual machines with GPU.",
-  "icon": "",
-  "weight": 3,
-  "uuid": "71f45e8a-0f9a-41c1-b47b-db435cbd7c06",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Working with CUDA components",
+    "sectionTitle": "Working with CUDA components",
+    "shortDescription": "Installing, updating, and removing CUDA components",
+    "metaDescription": "Step-by-step instructions for installing, updating, and removing CUDA components on Linux OS on VK Cloud virtual machines with GPU.",
+    "icon": "",
+    "weight": 3
 }

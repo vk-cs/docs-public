@@ -40,7 +40,9 @@
 
    В выводе команды должна содержаться информация о GPG-ключе репозитория Docker.
 
-   {cut(Пример вывода)}
+   <details>
+   <summary>Пример вывода</summary>
+
 
    ```text
    /etc/apt/trusted.gpg
@@ -53,7 +55,8 @@
    ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Подключите репозиторий Docker:
 
@@ -74,7 +77,9 @@
 
    В выводе команды должна содержаться информация о доступных для установки версиях пакета `docker-ce`.
 
-   {cut(Пример вывода)}
+   <details>
+   <summary>Пример вывода</summary>
+
 
    ```text
    docker-ce:
@@ -96,7 +101,8 @@
        ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Установите Docker CE:
 
@@ -118,7 +124,9 @@
 
    В выводе команды должна содержаться информация о том, что сервис находится в состоянии `active (running)`.
 
-   {cut(Пример вывода)}
+   <details>
+   <summary>Пример вывода</summary>
+
 
    ```text
    ● docker.service - Docker Application Container Engine
@@ -142,7 +150,8 @@
    Mar 23 10:32:23 ubuntu18 dockerd[8981]: time="2023-03-23T10:32:23.360190638Z" level=info msg="API listen on /run/docker.sock"
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Посмотрите общую информацию об установленном Docker CE:
 
@@ -150,7 +159,9 @@
    sudo docker info
    ```
 
-   {cut(Пример вывода)}
+   <details>
+   <summary>Пример вывода</summary>
+
 
    ```text
    Client:
@@ -207,7 +218,8 @@
    WARNING: No swap limit support
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Запустите тестовый контейнер `hello-world`:
 
@@ -217,7 +229,9 @@
 
    Контейнер выведет приветственное сообщение и завершит работу.
 
-   {cut(Пример вывода)}
+   <details>
+   <summary>Пример вывода</summary>
+
 
    ```text
    Hello from Docker!
@@ -242,4 +256,5 @@
     https://docs.docker.com/get-started/
    ```
 
-   {/cut}
+   
+   </details>

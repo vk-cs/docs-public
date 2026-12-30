@@ -1,42 +1,51 @@
-# {heading(Создание инстанса БД)[id=terraform-create-db-instance]}
+# Создание инстанса БД {params[number=1;position=prefix;anchor=terraform-create-db-instance]}
 
 В статье приведены примеры создания при помощи Terraform инстансов БД c различными настройками.
 
 Полное описание параметров — в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Подготовительные шаги)[id=terraform-create-db-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=terraform-create-db-prepare]}
 
-1. Проверьте {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоты]}. Убедитесь, что в выбранном {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=регионе]} достаточно ресурсов для создания CDN-ресурса. Для разных регионов могут быть настроены разные квоты.
+1. Проверьте [квоты](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits). Убедитесь, что в выбранном [регионе](../../../../account/concepts/regions#tools-account-concepts-regions) достаточно ресурсов для создания CDN-ресурса. Для разных регионов могут быть настроены разные квоты.
 
-   При необходимости {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
+   При необходимости [увеличьте](../../../../account/instructions/project-settings/quotas#project-increase-quota) квоты.
 
-1. {linkto(../../../quick-start#terraform-quick-start)[text=Установите Terraform и настройте провайдер]}, если этого еще не сделано.
+1. [Установите Terraform и настройте провайдер](../../../quick-start#terraform-quick-start), если этого еще не сделано.
 
    Поместите настройки провайдера в файл конфигурации Terraform `provider.tf`.
 
-## {heading({counter(tf-db)}. Создайте файл с описанием инстанса БД)[id=terraform-create-db-file]}
+## 1. Создайте файл с описанием инстанса БД {params[number=1.2;position=prefix;anchor=terraform-create-db-file]}
 
 Во всех примерах ниже инстансы БД создаются со следующими свойствами:
 
-- {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=Регион]}: по умолчанию (совпадает с регионом проекта).
+- [Регион](../../../../account/concepts/regions#tools-account-concepts-regions): по умолчанию (совпадает с регионом проекта).
 - [Зона доступности](../../../../../start/concepts/architecture#architecture-az): по умолчанию (для региона Москва — `ME1`).
 - Тип СУБД и версия: MySQL 8.0.
-- {linkto(../../../../../dbs/dbaas/concepts/work-configs#dbaas-work-configs)[text=Конфигурация]} инстанса БД: **Single**.
+- [Конфигурация](../../../../../dbs/dbaas/concepts/work-configs#dbaas-work-configs) инстанса БД: **Single**.
 - Внешний IP-адрес: назначен.
 
-{note:warn}
-При создании инстансов БД MySQL или PostgreSQL в {linkto(../../../../../dbs/dbaas/concepts/work-configs#dbaas-work-configs)[text=конфигурации]} **Кластер** будет создан {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=сервисный балансировщик нагрузки]}.
+<warn>
 
-Использование балансировщика {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифицируется]}.
-{/note}
+
+При создании инстансов БД MySQL или PostgreSQL в [конфигурации](../../../../../dbs/dbaas/concepts/work-configs#dbaas-work-configs) **Кластер** будет создан [сервисный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types).
+
+Использование балансировщика [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
 
 Выберите один из примеров создания кластера и создайте файл конфигурации Terraform `main.tf` с нужным содержимым:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Без дополнительных настроек</tab>
+<tab>С расширением</tab>
+<tab>С БД и пользователем</tab>
+</tablist>
+<tabpanel>
 
-{tab(Без дополнительных настроек)}
 
-{linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=Шаблон конфигурации]} для ВМ инстанса задается через переменную `db-instance-flavor`.
+
+[Шаблон конфигурации](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) для ВМ инстанса задается через переменную `db-instance-flavor`.
 
 ```hcl
 variable "db-instance-flavor" {
@@ -95,9 +104,10 @@ resource "vkcs_db_instance" "db-instance" {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(С расширением)}
+
 
 За добавление расширений отвечает настройка `capabilities` ресурса `vkcs_db_instance`.
 
@@ -163,9 +173,10 @@ resource "vkcs_db_instance" "db-instance" {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(С БД и пользователем)}
+
 
 За добавление баз данных и пользователей отвечают ресурсы `vkcs_db_database` и `vkcs_db_user` соответственно.
 
@@ -178,7 +189,9 @@ variable "db_user_password" {
 }
 ```
 
-{cut(Как установить значение для переменной с параметром sensitive = true?)}
+<details>
+<summary>Как установить значение для переменной с параметром sensitive = true?</summary>
+
 
 Воспользуйтесь одним из способов задания пароля:
 
@@ -192,40 +205,55 @@ variable "db_user_password" {
 
 - В сеансе оболочки, из которого вы планируете работать с Terraform, установите значение через переменную окружения с префиксом `TF_VAR`:
 
-  {tabs}
-   
-  {tab(Linux, macOS)}
+  <tabs>
+  <tablist>
+  <tab>Linux, macOS</tab>
+  <tab>Windows (cmd)</tab>
+  <tab>Windows (PowerShell)</tab>
+  </tablist>
+  <tabpanel>
+  
+  
       
   ```console
   export TF_VAR_db_user_password=YOUR_DB_PASSWORD
   ```
-  {/tab}
-   
-  {tab(Windows (cmd))}
+  
+  
+  </tabpanel>
+  <tabpanel>
+  
+  
    
   ```console
   set TF_VAR_db_user_password=YOUR_DB_PASSWORD
   ```
 
-  {/tab}
-   
-  {tab(Windows (PowerShell))}
+  
+  
+  </tabpanel>
+  <tabpanel>
+  
+  
    
   ```console
   $Env:TF_VAR_db_user_password = "YOUR_DB_PASSWORD"
   ```
 
-  {/tab}
-   
-  {/tabs}
+  
+  
+  </tabpanel>
+  </tabs>
 
   При применении конфигурации значение пароля автоматически загрузится из окружения.
 
-{note:info}
-Если не установить значение пароля, при применении конфигурации Terraform потребует ввести его в консоли.
-{/note}
+<info>
 
-{/cut}
+
+Если не установить значение пароля, при применении конфигурации Terraform потребует ввести его в консоли.
+
+</info>
+</details>
 
 Файл конфигурации с добавлением БД и пользователя:
 
@@ -304,11 +332,10 @@ resource "vkcs_db_user" "db-user" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(tf-db)}. Создайте ресурсы при помощи Terraform)[id=terraform-create-db-resource]}
+## 2. Создайте ресурсы при помощи Terraform {params[number=1.3;position=prefix;anchor=terraform-create-db-resource]}
 
 1. Поместите файлы конфигурации Terraform `terraform.rc`, `vkcs_provider.tf`, `main.tf` и `secret.tfvars` (если был создан) в одну директорию.
 1. Перейдите в эту директорию.
@@ -330,17 +357,17 @@ resource "vkcs_db_user" "db-user" {
 
 1. Дождитесь завершения операции.
 
-## {heading({counter(tf-db)}. Проверьте применение конфигурации)[id=terraform-create-db-check]}
+## 3. Проверьте применение конфигурации {params[number=1.4;position=prefix;anchor=terraform-create-db-check]}
 
-[Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}, в раздел **Базы данных** → **Инстансы баз данных**. Убедитесь, что все описанные в конфигурации объекты были успешно созданы:
+[Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud, в раздел **Базы данных** → **Инстансы баз данных**. Убедитесь, что все описанные в конфигурации объекты были успешно созданы:
 
-- {linkto(../../../../../dbs/dbaas/instructions/manage-instance/mysql#dbaas-mysql-get-info)[text=Инстанс БД]}.
+- [Инстанс БД](../../../../../dbs/dbaas/instructions/manage-instance/mysql#dbaas-mysql-get-info).
 - Внешний IP-адрес для инстанса — отображается на странице инстанса.
 - Расширение linkto(../../../../../dbs/dbaas/instructions/managing-extensions#dbaas-managing-extensions)[text=Prometheus Node exporter]}{ (если было установлено) — отображается на странице инстанса на вкладке **Расширения**.
 - БД на инстансе (если была создана) — отображается на странице инстанса на вкладке **Список баз данных**.
-- {linkto(../../../../../dbs/dbaas/instructions/users#dbaas-users-list)[text=Пользователь БД]} (если был создан) — отображается на странице инстанса на вкладке **Пользователи**.
+- [Пользователь БД](../../../../../dbs/dbaas/instructions/users#dbaas-users-list) (если был создан) — отображается на странице инстанса на вкладке **Пользователи**.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=terraform-create-db-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=terraform-create-db-delete]}
 
 Некоторые объекты, созданные в этом сценарии, потребляют ресурсы. Если они вам больше не нужны, удалите их:
 

@@ -1,6 +1,13 @@
-# {heading(ВМ жүйелік метрикалары)[id=ib_cloud_monitoring_vm]}
+# ВМ жүйелік метрикалары {params[number=1;position=prefix;anchor=ib_cloud_monitoring_vm]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ВМ жүйелік метрикаларын жинау және оларды Cloud Monitoring жүйесіне жіберу үшін:
 
@@ -66,13 +73,20 @@
 
          `ivkcs_agent_exec` ресурсын пайдаланыңыз.
 
-         {note:warn}
+         <warn>
+
+         
 
          Cloud Monitoring дұрыс жұмыс істеуін қамтамасыз ету үшін output-плагинін баптау кезінде `ivkcs_monitoring_user` деректер көзіндегі ақпаратты пайдаланыңыз.
 
-         {/note}
+         
 
-         {caption(Мониторинг агентінің қосымша конфигурациясы және қайта жүктелуі)[align=left;position=above]}
+         </warn>
+
+         <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+         <div class="pp-caption pp-caption--left pp-caption--above">Мониторинг агентінің қосымша конфигурациясы және қайта жүктелуі</div>
+         <div class="pp-caption-block__content">
+
          ```hcl
          resource "ivkcs_agent_exec" "monitoring" {
            hosts = [local.hosts_name]
@@ -127,4 +141,6 @@
            }
          }
          ```
-         {/caption}
+         
+         </div>
+         </div>

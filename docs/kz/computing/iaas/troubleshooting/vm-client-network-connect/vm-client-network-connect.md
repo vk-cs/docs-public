@@ -1,12 +1,19 @@
-# {heading(ВМ сыртқы желіні көрмейді)[id=iaas-vm-client-network-connect]}
+# ВМ сыртқы желіні көрмейді {params[number=1;position=prefix;anchor=iaas-vm-client-network-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Виртуалды машинаның сыртқы желіге қосылу мәселелері {var(cloud)} виртуалды желісі мен сыртқы желі арасында желілік байланыстылықтың (VPN) болмауына байланысты болуы мүмкін.
 
-### {heading(Шешімі)[id=iaas-vm-client-network-connect-decision]}
+<info>
 
-{var(cloud)} виртуалды желісі мен сыртқы желі арасында VPN-туннель жасаңыз. 
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Виртуалды машинаның сыртқы желіге қосылу мәселелері VK Cloud виртуалды желісі мен сыртқы желі арасында желілік байланыстылықтың (VPN) болмауына байланысты болуы мүмкін.
+
+### Шешімі {params[anchor=iaas-vm-client-network-connect-decision]}
+
+VK Cloud виртуалды желісі мен сыртқы желі арасында VPN-туннель жасаңыз. 
 
 Бұлт пен шағын қашықтағы желі арасында VPN-туннель ұйымдастыру үшін [нұсқаулықты](/kz/networks/vnet/how-to-guides/onpremise-connect/vpn-tunnel) пайдаланыңыз. Немесе қашықтағы инфрақұрылымға қосылудың басқа [нұсқаларын](/kz/networks/vnet/concepts/onpremise-connect) қараңыз. 
 

@@ -1,10 +1,10 @@
-# {heading(Создание с помощью Packer)[id=ib_image_create_packer]}
+# Создание с помощью Packer {params[number=1;position=prefix;anchor=ib_image_create_packer]}
 
 Чтобы создать образ сервиса с помощью Packer:
 
 1. Установите Packer:
 
-   1. Скачайте Packer с [официального зеркала {var(cloud)}](https://hashicorp-releases.mcs.mail.ru/packer/).
+   1. Скачайте Packer с [официального зеркала VK Cloud](https://hashicorp-releases.mcs.mail.ru/packer/).
    1. Распакуйте архив и в переменной среды `Path` укажите путь к распакованному файлу.
    1. Выполните команду `packer`, чтобы убедиться в успешной установке Packer.
 
@@ -16,26 +16,40 @@
 
    На [официальном сайте OpenStack](https://docs.openstack.org/image-guide/obtain-images.html) размещены ссылки на образы некоторых ОС, поддерживающих работу с облачными платформами.
 
-   {note:info}
+   <info>
 
-   Чтобы самостоятельно не загружать базовый образ в облачную платформу, используйте готовый из таблицы в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os)[text=%text]}. В этом случае сразу переходите к шагу конфигурации packer-файла.
+   
 
-   {/note}
+   Чтобы самостоятельно не загружать базовый образ в облачную платформу, используйте готовый из таблицы в разделе [Аргумент target_os](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os). В этом случае сразу переходите к шагу конфигурации packer-файла.
+
+   
+
+   </info>
 1. Конвертируйте базовый образ в формат `RAW`:
 
    1. Установите утилиту [qemu-img](https://www.qemu.org/docs/master/tools/qemu-img.html) на локальный компьютер.
 
-      {caption(Пример установки qemu-img для образов на базе RHEL (CentOS, AlmaLinux, Rocky Linux))[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Пример установки qemu-img для образов на базе RHEL (CentOS, AlmaLinux, Rocky Linux)</div>
+      <div class="pp-caption-block__content">
+
       ```console
       sudo yum install qemu-img
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-      {caption(Пример установки qemu-img для образов на базе Debian (Ubuntu))[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Пример установки qemu-img для образов на базе Debian (Ubuntu)</div>
+      <div class="pp-caption-block__content">
+
       ```console
       sudo apt install qemu-utils
       ```
-      {/caption}
+      
+      </div>
+      </div>
    1. Выполните команду:
 
       ```console
@@ -73,12 +87,15 @@
       Здесь:
 
       * `<NETWORK_ID>` — ID сети. Значение отображается в ЛК облачной платформы на странице со списком сетей.
-      * `<IMAGE_ID>` — ID базового образа. Значение отображается в ЛК облачной платформы на странице со списком образов. Если используется готовый базовый образ, укажите ID из раздела {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os)[text=%text]}.
+      * `<IMAGE_ID>` — ID базового образа. Значение отображается в ЛК облачной платформы на странице со списком образов. Если используется готовый базовый образ, укажите ID из раздела [Аргумент target_os](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os).
 
    1. Создайте файл `<FILE_NAME>.pkr.hcl`. Например, `altlinux.pkr.hcl`.
    1. В файле опишите конфигурацию ВМ, на базе которой будет создан образ сервиса (синтаксис — на [официальном сайте Packer](https://developer.hashicorp.com/packer/docs/templates/hcl_templates)).
 
-      {caption(Пример конфигурации ВМ с ОС Alt Linux P9 и развертыванием image-based приложения из плейбука Ansible)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Пример конфигурации ВМ с ОС Alt Linux P9 и развертыванием image-based приложения из плейбука Ansible</div>
+      <div class="pp-caption-block__content">
+
       ```console
       # ID сети
       variable "network_id" {
@@ -136,13 +153,19 @@
         }
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-      {note:info}
+      <info>
+
+      
 
       Если требуется отправлять метрики в сервис Cloud Monitoring, в конфигурации ВМ опишите установку агента мониторинга (подробнее — в разделе [Системные метрики ВМ](../../../ib_cloud_monitoring/ib_cloud_monitoring_vm)).
 
-      {/note}
+      
+
+      </info>
 
       Имя пользователя ОС зависит от ОС. Список имен приведен в разделе [Подключение к ВМ Linux](/ru/computing/iaas/instructions/vm/vm-connect/vm-connect-nix).
 
@@ -151,7 +174,9 @@
       * `default` — в проекте облачной платформы на базе OpenStack Neutron.
       * `default-sprut` — в проекте облачной платформы на базе Sprut.
 
-         {note:info}
+         <info>
+
+         
 
          Доступные группы безопасности посмотрите с помощью команды:
 
@@ -159,7 +184,9 @@
          # openstack security group list
          ```
 
-         {/note}
+         
+
+         </info>
 
    1. Проверьте созданную конфигурацию:
 
@@ -180,12 +207,17 @@
       Здесь `<PACKER_FILE>` — имя packer-файла.
    1. Дождитесь появления сообщения об успешном создании. В сообщении будет указан ID образа сервиса.
 
-      {caption(Пример сообщения об успешном создании образа сервиса)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Пример сообщения об успешном создании образа сервиса</div>
+      <div class="pp-caption-block__content">
+
       ```console
       ==> Builds finished. The artifacts of successful builds are:
       --> openstack.altlinux: An image was created: c6320138-035f-40d8-XXXX-e814edb2ce5f
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       Здесь `c6320138-035f-40d8-XXXX-e814edb2ce5f` — ID образа сервиса.
    1. Убедитесь, что образ сервиса отображается в ЛК облачной платформы.

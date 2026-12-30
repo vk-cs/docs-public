@@ -1,31 +1,53 @@
-# {heading(Ресурс ivkcs_compute_instance_reboot)[id=ivkcs_compute_instance_reboot]}
+# Ресурс ivkcs_compute_instance_reboot {params[number=1;position=prefix;anchor=ivkcs_compute_instance_reboot]}
 
-Аргумент ресурса `ivkcs_compute_instance_reboot` приведен в {linkto(#tab_arguments)[text=таблице %number]}.
+Аргумент ресурса `ivkcs_compute_instance_reboot` приведен в [таблице 1](#tab_arguments).
 
-{caption(Таблица {counter(table)[id=numb_tab_arguments]} — Аргумент ресурса ivkcs_compute_instance_reboot)[align=right;position=above;id=tab_arguments;number={const(numb_tab_arguments)}]}
-[cols="2,5,2,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-|Пересоздание ресурса при изменении значения
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_arguments" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 1 — Аргумент ресурса ivkcs_compute_instance_reboot</div>
+<div class="pp-caption-block__content">
 
-|
-`instance`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+<th class="tableblock halign-left valign-top">Пересоздание ресурса при изменении значения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`instance`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 ID хоста, который будет перезагружен.
 
-ID вычисляется ресурсом, создающим хост (ресурс `vkcs_compute_instance` провайдера VK CS)
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+ID вычисляется ресурсом, создающим хост (ресурс `vkcs_compute_instance` провайдера VK CS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
 
 Если перезагрузка происходит сразу после создания ВМ, используйте паузу между созданием и перезагрузкой. Пауза обеспечит завершение всех процессов, происходящих во время создания ВМ.
 
-{caption(Пример ресурса `ivkcs_compute_instance_reboot` с паузой)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример ресурса `ivkcs_compute_instance_reboot` с паузой</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 # Создание паузы
 resource "time_sleep" "before_reboot" {
@@ -58,4 +80,6 @@ resource "ivkcs_agent_exec" "start" {
   …
 }
 ```
-{/caption}
+
+</div>
+</div>

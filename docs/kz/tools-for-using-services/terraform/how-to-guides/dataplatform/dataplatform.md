@@ -1,5 +1,12 @@
-# {heading({var(data-p)})[id=terraform-dataplatform]}
+# VK Data Platform {params[number=1;position=prefix;anchor=terraform-dataplatform]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Terraform қолдана отырып {linkto(../../../../data-platform#data-platform-main)[text={var(data-p)}]} жұмыс істеу.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Terraform қолдана отырып [VK Data Platform](../../../../data-platform#data-platform-main) жұмыс істеу.

@@ -1,6 +1,13 @@
-# {heading(Publishing a service)[id=ibservice_upload_publish]}
+# Publishing a service {params[number=1;position=prefix;anchor=ibservice_upload_publish]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The service will become available to consumers only after publication.
 
@@ -10,8 +17,10 @@ The service package will be moderated. After that, the service will be published
 
 The published revision of the service is moved from the test namespace of the marketplace to the public namespace specified in the service key. The service will be available to all users who have access to this public namespace.
 
-{note:warn}
+<warn>
+
+
 
 In public namespaces, only the last published revision of the service is available.
 
-{/note}
+</warn>

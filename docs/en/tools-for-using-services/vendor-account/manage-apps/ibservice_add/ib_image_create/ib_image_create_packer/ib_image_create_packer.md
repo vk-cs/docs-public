@@ -1,12 +1,19 @@
-# {heading(Creating with Packer)[id=ib_image_create_packer]}
+# Creating with Packer {params[number=1;position=prefix;anchor=ib_image_create_packer]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To create a service image using Packer:
 
 1. Install Packer:
 
-   1. Download Packer from the [official {var(cloud)} mirror](https://hashicorp-releases.mcs.mail.ru/packer/).
+   1. Download Packer from the [official VK Cloud mirror](https://hashicorp-releases.mcs.mail.ru/packer/).
    1. Extract the archive and add the path to the extracted file to the `Path` environment variable.
    1. Run the `packer` command to verify that Packer has been installed successfully.
 
@@ -18,26 +25,40 @@ To create a service image using Packer:
 
    The [official OpenStack website](https://docs.openstack.org/image-guide/obtain-images.html) provides links to images of some OSs that support working with cloud platforms.
 
-   {note:info}
+   <info>
 
-   To avoid uploading the base image to the cloud platform yourself, use a ready-made one from the table in the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os)[text=%text]}. In this case, proceed directly to the step of configuring the Packer file.
+   
 
-   {/note}
+   To avoid uploading the base image to the cloud platform yourself, use a ready-made one from the table in the section [The target_os argument](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os). In this case, proceed directly to the step of configuring the Packer file.
+
+   
+
+   </info>
 1. Convert the base image to the `RAW` format:
 
    1. Install the [qemu-img](https://www.qemu.org/docs/master/tools/qemu-img.html) utility on your local computer.
 
-      {caption(Example of installing qemu-img for RHEL-based images (CentOS, AlmaLinux, Rocky Linux))[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Example of installing qemu-img for RHEL-based images (CentOS, AlmaLinux, Rocky Linux)</div>
+      <div class="pp-caption-block__content">
+
       ```console
       sudo yum install qemu-img
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-      {caption(Example of installing qemu-img for Debian-based images (Ubuntu))[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Example of installing qemu-img for Debian-based images (Ubuntu)</div>
+      <div class="pp-caption-block__content">
+
       ```console
       sudo apt install qemu-utils
       ```
-      {/caption}
+      
+      </div>
+      </div>
    1. Run the command:
 
       ```console
@@ -75,12 +96,15 @@ To create a service image using Packer:
       Here:
 
       * `<NETWORK_ID>` — network ID. The value is displayed in the cloud platform management console on the page with the list of networks.
-      * `<IMAGE_ID>` — base image ID. The value is displayed in the cloud platform management console on the page with the list of images. If a ready-made base image is used, specify the ID from the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os)[text=%text]}.
+      * `<IMAGE_ID>` — base image ID. The value is displayed in the cloud platform management console on the page with the list of images. If a ready-made base image is used, specify the ID from the section [The target_os argument](/en/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os).
 
    1. Create a `<FILE_NAME>.pkr.hcl` file. For example, `altlinux.pkr.hcl`.
    1. In the file, describe the configuration of the VM on which the service image will be based (for syntax, see the [official Packer website](https://developer.hashicorp.com/packer/docs/templates/hcl_templates)).
 
-      {caption(Example of a VM configuration with the Alt Linux P9 OS and deployment of an image-based application from an Ansible playbook)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Example of a VM configuration with the Alt Linux P9 OS and deployment of an image-based application from an Ansible playbook</div>
+      <div class="pp-caption-block__content">
+
       ```console
 
 # Network ID
@@ -139,13 +163,19 @@ To create a service image using Packer:
         }
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-      {note:info}
+      <info>
+
+      
 
       If you need to send metrics to the Cloud Monitoring service, describe the installation of the monitoring agent in the VM configuration (for more details, see the section [VM system metrics](../../../ib_cloud_monitoring/ib_cloud_monitoring_vm)).
 
-      {/note}
+      
+
+      </info>
 
       The OS username depends on the OS. The list of usernames is provided in the section [Connecting to a Linux VM](/en/computing/iaas/instructions/vm/vm-connect/vm-connect-nix).
 
@@ -154,7 +184,9 @@ To create a service image using Packer:
       * `default` — in a cloud platform project based on OpenStack Neutron.
       * `default-sprut` — in a cloud platform project based on Sprut.
 
-         {note:info}
+         <info>
+
+         
 
          View the available security groups using the command:
 
@@ -163,7 +195,9 @@ To create a service image using Packer:
 # openstack security group list
          ```
 
-         {/note}
+         
+
+         </info>
 
    1. Verify the created configuration:
 
@@ -184,12 +218,17 @@ To create a service image using Packer:
       Here `<PACKER_FILE>` is the name of the Packer file.
    1. Wait for the message about successful creation. The message will contain the ID of the service image.
 
-      {caption(Example of a message about successful creation of a service image)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Example of a message about successful creation of a service image</div>
+      <div class="pp-caption-block__content">
+
       ```console
       ==> Builds finished. The artifacts of successful builds are:
       --> openstack.altlinux: An image was created: c6320138-035f-40d8-XXXX-e814edb2ce5f
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       Here `c6320138-035f-40d8-XXXX-e814edb2ce5f` is the ID of the service image.
    1. Make sure that the service image is displayed in the cloud platform management console.

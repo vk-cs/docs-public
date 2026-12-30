@@ -1,8 +1,15 @@
-# {heading(Тарификация)[id=captcha-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=captcha-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Тарификация туралы)[id=captcha-tariffication-about]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Тарификация туралы {params[number=1.1;position=prefix;anchor=captcha-tariffication-about]}
 
 Тарификация «pay as you go» қағидасы бойынша жүргізіледі: ақы тек сәтті өтілген капчалар үшін алынады.
 
@@ -18,23 +25,26 @@
 
 Мысалы, пайдаланушының 50 000 сәтті өткен тексеруі үшін 25 пакет толық бағамен, ал 201 000 тексеру үшін — 175 пакет толық бағамен және 1 пакет төмендетілген бағамен есептеледі.
 
-Marketplace-те сервис кейінгі төлемді тарифтік жоспар бойынша қосылады: құны есептік кезеңдегі сәтті тексерулердің нақты санына қарай есептеледі және жоба шотынан есептен шығарылады. Толығырақ ақпаратты {linkto(../../../applications-and-services/marketplace/tariffication)[text=Marketplace тарификациясы]} бөлімінен қараңыз.
+Marketplace-те сервис кейінгі төлемді тарифтік жоспар бойынша қосылады: құны есептік кезеңдегі сәтті тексерулердің нақты санына қарай есептеледі және жоба шотынан есептен шығарылады. Толығырақ ақпаратты LINK_NOT_DEFINED(../../../applications-and-services/marketplace/tariffication) бөлімінен қараңыз.
 
-## {heading(Тарификацияланады)[id=captcha-tariffication-yes]}
+## Тарификацияланады {params[number=1.2;position=prefix;anchor=captcha-tariffication-yes]}
 
 Сервис `success_token` токенін берген әрбір сәтті өткен пайдаланушы тексеруі.
 
-## {heading(Тарификацияланбайды)[id=captcha-tariffication-no]}
+## Тарификацияланбайды {params[number=1.3;position=prefix;anchor=captcha-tariffication-no]}
 
 - Капча-сессияны жасау және тапсырманы пайдаланушыға көрсету.
 - `success_token` жоқ тексерулер: пайдаланушы капчадан өте алмағанда немесе токен берілмегенде. Бір капча-сессия аясында тек токен берілген тексеру ескеріледі.
-- `success_token` токенін {linkto(../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.validate]} әдісімен валидациялау.
+- `success_token` токенін [GET /captchaNotRobot.validate](../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha) әдісімен валидациялау.
 - Есептік кезеңдегі пайдаланушының алғашқы 25 000 сәтті өткен тексеруі.
 - Исключения тізіміне қосылған IP-адрестер мен CIDR-ден келген сұраулар. Олар үшін тексеру жүргізілмейді, ал капча өтілген деп есептеледі.
 - Тестілеу режиміндегі сұраулар.
 
-Қызметті тегін тексеру үшін {linkto(../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} әдісін шақырғанда `Captcha-Test` тақырыпын `true` мәнімен жіберіңіз. Тестілеу режимінде капча өтуінің барлық әрекеттері сәтті деп есептеледі, ал сұраулар тарификацияланбайды.
+Қызметті тегін тексеру үшін [GET /captchaNotRobot.createSession](../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha) әдісін шақырғанда `Captcha-Test` тақырыпын `true` мәнімен жіберіңіз. Тестілеу режимінде капча өтуінің барлық әрекеттері сәтті деп есептеледі, ал сұраулар тарификацияланбайды.
 
-{note:warn}
+<warn>
+
+
 Тестілеу режимі қосымшаның қызметпен интеграциясын тексеру үшін ғана арналған. `Captcha-Test` тақырыбын production-ортада пайдаланбаңыз — бұл режимде VK Капча автоматтандырылған шабуылдардан қорғамайды.
-{/note}
+
+</warn>

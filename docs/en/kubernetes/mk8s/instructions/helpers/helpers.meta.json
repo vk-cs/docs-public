@@ -1,14 +1,8 @@
 {
-  "title": "Additional information",
-  "shortDescription": "Additional information about Terraform and worker node group settings",
-  "metaDescription": "",
-  "sectionTitle": "Additional information",
-  "icon": "",
-  "weight": 50,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "6a1e7598-4fe5-4735-b9eb-f232eb6874c2"
+    "title": "Additional information",
+    "shortDescription": "Additional information about Terraform and worker node group settings",
+    "metaDescription": "",
+    "sectionTitle": "Additional information",
+    "icon": "",
+    "weight": 50
 }

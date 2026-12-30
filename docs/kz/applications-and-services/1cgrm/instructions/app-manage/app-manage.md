@@ -1,93 +1,121 @@
-# {heading(Қолданбаны басқару)[id=1cgrm-app-manage]}
+# Қолданбаны басқару {params[number=1;position=prefix;anchor=1cgrm-app-manage]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Қосылған қолданбаларды қарау)[id=1cgrm-app-manage-view]}
 
-{tabs}
+<info>
 
-{tab(Жеке кабинет)}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Қосылған қолданбаларды қарау {params[number=1.1;position=prefix;anchor=1cgrm-app-manage-view]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **1С:Дайын жұмыс орны** → **Қолданбалар** бөліміне өтіңіз.
 
    Барлық қосылған 1С қолданбаларының тізімі көрсетіледі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Қолданбаға өту {params[number=1.2;position=prefix;anchor=1cgrm-app-manage-transition]}
 
-## {heading(Қолданбаға өту)[id=1cgrm-app-manage-transition]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **1С:Дайын жұмыс орны** → **Қолданбалар** бөліміне өтіңіз.
 
-{include(/kz/_includes/_1c_app.md)[tags=1c_app_transition]}
 
-1. 1С қолданбасында аутентификациядан өтіңіз. Ол үшін {linkto(../../../../applications-and-services/1cgrm/connect#1cgrm-connect-settings-1с)[text=сервисті қосу]} кезінде жасалған 1С қолданбасы әкімшісінің тіркелгісінің логині мен құпиясөзін пайдаланыңыз.
+
+1. Қажетті қолданбаның атауын басыңыз.
+1. **Қолданбаға өту** түймесін басыңыз.
+
+1. 1С қолданбасында аутентификациядан өтіңіз. Ол үшін [сервисті қосу](../../../../applications-and-services/1cgrm/connect#1cgrm-connect-settings-1с) кезінде жасалған 1С қолданбасы әкімшісінің тіркелгісінің логині мен құпиясөзін пайдаланыңыз.
 1. 1С қолданбасымен жұмыс істейтін пайдаланушыларға оған сілтемені жіберіңіз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Қолданбаны тоқтату {params[number=1.3;position=prefix;anchor=1cgrm-app-manage-freezing]}
 
-## {heading(Қолданбаны тоқтату)[id=1cgrm-app-manage-freezing]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **1С:Дайын жұмыс орны** → **Қолданбалар** бөліміне өтіңіз.
 1. Қажетті қолданба үшін ![ ](../../../../assets/more-icon.svg "inline") батырмасын басып, **Тоқтату** тармағын таңдаңыз.
 1. Тоқтатуды растаңыз және операцияның аяқталуын күтіңіз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 VK Cloud ішінде қолданбаны тоқтатқаннан кейін 1С қолданбасы пайдалануға қолжетімсіз болады, бірақ қаражат жоба дербес шотының балансынан есептен шығарылуын жалғастырады.
 
-## {heading(Қолданбаны іске қосу)[id=1cgrm-app-manage-running]}
+## Қолданбаны іске қосу {params[number=1.4;position=prefix;anchor=1cgrm-app-manage-running]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **1С:Дайын жұмыс орны** → **Қолданбалар** бөліміне өтіңіз.
 1. Қажетті қолданба үшін ![ ](../../../../assets/more-icon.svg "inline") батырмасын басып, **Іске қосу** тармағын таңдаңыз.
 1. Іске қосуды растаңыз және операцияның аяқталуын күтіңіз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 VK Cloud ішінде қолданба іске қосылғаннан кейін басқа пайдаланушылар үшін 1С қолданбасына қолжетімділік қалпына келтіріледі.
 
-## {heading(Қолданбаны жою)[id=1cgrm-app-manage-deleting]}
+## Қолданбаны жою {params[number=1.5;position=prefix;anchor=1cgrm-app-manage-deleting]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **1С:Дайын жұмыс орны** → **Қолданбалар** бөліміне өтіңіз.
 1. Қажетті қолданба үшін ![ ](../../../../assets/more-icon.svg "inline") батырмасын басып, **Қолданбаны жою** тармағын таңдаңыз.
 1. Жоюды растаңыз және операцияның аяқталуын күтіңіз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 VK Cloud ішінде қолданба жойылғаннан кейін оның барлық деректері жойылады. Жойылған қолданбаны қалпына келтіру мүмкін емес.
 
-{linkto(../../../../applications-and-services/1cgrm/about#1cgrm-backup)[text=Деректердің резервтік көшірмелерін]} алу үшін {linkto(../../../../applications-and-services/1cgrm/about#1cgrm-support)[text=техникалық қолдауға]} хабарласыңыз.
+[Деректердің резервтік көшірмелерін](../../../../applications-and-services/1cgrm/about#1cgrm-backup) алу үшін [техникалық қолдауға](../../../../applications-and-services/1cgrm/about#1cgrm-support) хабарласыңыз.
 
-{note:err}
+<err>
+
+
 Қолданба VK Cloud ішінен жойылғаннан кейін 1С қолданбасы деректерінің резервтік көшірмелері 30 күн бойы сақталады.
-{/note}
+
+</err>

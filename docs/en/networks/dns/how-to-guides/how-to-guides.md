@@ -1,2 +1,2 @@
-# {heading(How-to guides)[id=dns-how-to-guides]}
+# How-to guides {params[number=1;position=prefix;anchor=dns-how-to-guides]}
 

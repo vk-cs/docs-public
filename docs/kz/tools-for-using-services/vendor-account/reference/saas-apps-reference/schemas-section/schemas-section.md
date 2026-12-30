@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 `schemas` секциясы [сервисді конфигурациялаудың JSON-файлында](../../../instructions/manage-saas-apps/saas-add#service_config) нақты жоспардың [тарифтік опцияларын](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types) сипаттайды. Секцияның құрылымы мынадай:
 
@@ -53,14 +60,16 @@
 
 * `service_binding` секциясы сервистік байланыстыруды (service binding) құруды сипаттайды.
 
-{note:warn}
+<warn>
+
+
 
 Бір тарифтік жоспар шегінде сипаттауға болады:
 
 * немесе тек `service_instance.create` және `service_instance.update` секцияларын (екеуін немесе тек біреуін);
 * немесе тек `service_instance.resource_usages` секциясын.
 
-{/note}
+</warn>
 
 `schemas` ішіндегі барлық секциялар JSON-файлында жариялау үшін міндетті. Секциялар бос болуы мүмкін.
 
@@ -75,7 +84,9 @@ SaaS-қосымшасы үшін `datasource` түрінен басқа барл
 
 ### JSON форматындағы әртүрлі типтегі опцияларды сипаттау мысалдары
 
-{cut(Тегін және алдын ала төленетін тарифтік опциялар үшін schemas секциясының мысалы)}
+<details>
+<summary>Тегін және алдын ала төленетін тарифтік опциялар үшін schemas секциясының мысалы</summary>
+
 
 ```json
 "schemas": {
@@ -170,10 +181,11 @@ SaaS-қосымшасы үшін `datasource` түрінен басқа барл
             }
 }
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Кейін төленетін тарифтік опциялар үшін schemas секциясының мысалы</summary>
 
-{cut(Кейін төленетін тарифтік опциялар үшін schemas секциясының мысалы)}
 
 ```json
 "schemas": {
@@ -218,5 +230,4 @@ SaaS-қосымшасы үшін `datasource` түрінен басқа барл
             }
           }
 ```
-
-{/cut}
+</details>

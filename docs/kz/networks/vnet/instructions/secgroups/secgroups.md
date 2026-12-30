@@ -1,16 +1,28 @@
-# {heading(Қауіпсіздік топтары)[id=vnet-secgroups]}
+# Қауіпсіздік топтары {params[number=1;position=prefix;anchor=vnet-secgroups]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Қауіпсіздік тобы — бұл инстанстар порттарына тағайындауға болатын трафиктің өтуіне арналған теңшелетін рұқсат ету ережелерінің жиынтығы.
 
-## {heading(Қауіпсіздік топтарының тізімін және олар туралы ақпаратты қарау)[id=vnet-secgroups-view]}
+## Қауіпсіздік топтарының тізімін және олар туралы ақпаратты қарау {params[number=1.1;position=prefix;anchor=vnet-secgroups-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Firewall баптаулары** бөліміне өтіңіз.
 
@@ -20,11 +32,12 @@
 
    Ол туралы толық ақпараты бар бет ашылады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Қауіпсіздік топтарының тізімін көру үшін келесі команданы орындаңыз:
 
@@ -44,21 +57,28 @@
    openstack security group rule list --long <ID_ГРУППЫ_БЕЗОПАСНОСТИ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Қауіпсіздік тобын жасау {params[number=1.2;position=prefix;anchor=vnet-secgroups-add]}
 
-## {heading(Қауіпсіздік тобын жасау)[id=vnet-secgroups-add]}
+<warn>
 
-{note:warn}
+
 Топ идентификаторы платформаның барлық сервистерінде көрсетіле бермейді. Кейін оларды оңай ажырату үшін топтарды бірегей атаулармен жасаңыз.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Firewall баптаулары** бөліміне өтіңіз.
 1. **Қосу** батырмасын басыңыз.
@@ -66,11 +86,12 @@
 1. Сипаттаманы қосыңыз.
 1. **Топты жасау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Жобадағы қауіпсіздік топтарын қарап шығыңыз:
 
@@ -90,17 +111,21 @@
    openstack security group create --description <ОПИСАНИЕ_ГРУППЫ> <НАЗВАНИЕ_НОВОЙ_ГРУППЫ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Қауіпсіздік тобының атауын және сипаттамасын өңдеу {params[number=1.3;position=prefix;anchor=vnet-secgroups-edit]}
 
-## {heading(Қауіпсіздік тобының атауын және сипаттамасын өңдеу)[id=vnet-secgroups-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Жобаны таңдаңыз.
 1. **Виртуалды желілер** → **Firewall баптаулары** бөліміне өтіңіз.
 1. Қауіпсіздік тобының атауын басыңыз.
@@ -113,11 +138,12 @@
 
 1. **Сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Қауіпсіздік тобының сипаттамасы мен атауын өзгерту үшін команда орындаңыз:
 
@@ -125,19 +151,23 @@
    openstack security group set --description <ҚАУІПСІЗДІК_ТОБЫНЫҢ_СИПАТТАМАСЫ> --name <ҚАУІПСІЗДІК_ТОБЫНЫҢ_АТАУЫ> <ҚАУІПСІЗДІК_ТОБЫНЫҢ_ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Ереже қосу)[id=vnet-secgroups-add-rule]}
+## Ереже қосу {params[number=1.4;position=prefix;anchor=vnet-secgroups-add-rule]}
 
 Қауіпсіздік тобының ережесі — бұл трафиктің өту шарттарын анықтайтын параметрлер жиынтығы. Ережелер қауіпсіздік топтарына қосылады, ал бұл топтар өз кезегінде инстанстар порттарына қолданылады.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Firewall баптаулары** бөліміне өтіңіз.
 1. Қауіпсіздік тобының атауын басыңыз.
@@ -147,15 +177,24 @@
 1. Трафикке рұқсат берілетін портты көрсетіңіз.
 1. **Қашықтағы мекенжай** бөлімінде таңдалған трафик түріне рұқсат берілетін мекенжайды көрсетіңіз:
 
-   {tabs}
-
-   {tab(Барлық IP мекенжайлары)}
+   <tabs>
+   <tablist>
+   <tab>Барлық IP мекенжайлары</tab>
+   <tab>IP мекенжайларының ауқымы</tab>
+   <tab>Қауіпсіздік тобы</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Ереже барлық IP мекенжайлары үшін трафикке рұқсат береді.
 
-   {/tab}
-
-   {tab(IP мекенжайларының ауқымы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Ереже тек көрсетілген IP мекенжайы үшін трафикке рұқсат береді:
 
@@ -163,26 +202,31 @@
 
     1. (Опционалды) Құрылғыңыз үшін трафикке рұқсат беру үшін **Менің IP-мді пайдалану** батырмасын басыңыз.
 
-   {/tab}
-
-   {tab(Қауіпсіздік тобы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Ереже көрсетілген қауіпсіздік тобы тағайындалған түйіндермен трафик алмасуға рұқсат береді.
 
    Пайда болған өрісте қауіпсіздік тобын таңдаңыз.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Опционалды) **Сипаттама қосу** батырмасын басып, пайда болған өрісте жаңа ережені сипаттаңыз.
 1. **Ережені сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Топ ережелерінің тізімін қарап шығыңыз:
 
@@ -209,17 +253,21 @@
     - `--egress` — ережені шығыс трафикке қолдану.
     - `--ethertype` — EtherType мәні (IPv4, IPv6).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Ережені жою {params[number=1.5;position=prefix;anchor=vnet-secgroups-delete-rule]}
 
-## {heading(Ережені жою)[id=vnet-secgroups-delete-rule]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Firewall баптаулары** бөліміне өтіңіз.
 1. Қауіпсіздік тобының атауын басыңыз.
@@ -228,11 +276,12 @@
 1. Жойылуы керек ереже үшін ![ ](../../../../assets/more-icon.svg "inline") батырмасын басып, **Жою** тармағын таңдаңыз.
 1. **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Ереже туралы толық ақпаратты көру үшін келесі команданы орындаңыз:
 
@@ -246,17 +295,21 @@
    openstack security group rule delete <ID_ПРАВИЛА>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Топты инстансқа тағайындау {params[number=1.6;position=prefix;anchor=vnet-secgroups-instance-add-sg]}
 
-## {heading(Топты инстансқа тағайындау)[id=vnet-secgroups-instance-add-sg]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Firewall баптаулары** бөліміне өтіңіз.
 1. Қауіпсіздік тобының атауын басыңыз.
@@ -264,11 +317,12 @@
 1. Топ қосылатын инстанстарды таңдаңыз.
 1. **Ережелер тобын қосу** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Келесі команданы орындаңыз:
 
@@ -276,21 +330,47 @@
    openstack server add security group <ID_ИНСТАНСА> <ID_ГРУППЫ_БЕЗОПАСНОСТИ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Топты портқа тағайындау {params[number=1.7;position=prefix;anchor=vnet-secgroups-port-set-sg]}
 
-## {heading(Топты портқа тағайындау)[id=vnet-secgroups-port-set-sg]}
 
-{include(../../../../_includes/_sg-port-set.md)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Топты инстанстан ажырату)[id=vnet-secgroups-instance-remove-sg]}
 
-{tabs}
 
-{tab(Жеке кабинет)}
+1. OpenStack клиентінің [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+1. Қажетті порттың [атауын немесе идентификаторын алыңыз](../../../../networks/vnet/instructions/ports#vnet-ports-view).
+1. Қажетті қауіпсіздік тобының [атауын немесе идентификаторын алыңыз](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view).
+1. Қауіпсіздік тобын портқа тағайындаңыз:
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+     ```console
+
+     openstack port set --security-group <ИМЯ_ИЛИ_ID_ГРУППЫ> <ИМЯ_ИЛИ_ID_ПОРТА>
+
+     ```
+
+</tabpanel>
+</tabs>
+
+
+## Топты инстанстан ажырату {params[number=1.8;position=prefix;anchor=vnet-secgroups-instance-remove-sg]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Firewall баптаулары** бөліміне өтіңіз.
 1. Қауіпсіздік тобының атауын басыңыз.
@@ -298,11 +378,12 @@
 1. Қоқыс жәшігі белгішесін басыңыз.
 1. **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Келесі команданы орындаңыз:
 
@@ -310,36 +391,93 @@
    openstack server remove security group <ID_ИНСТАНСА> <ID_ГРУППЫ_БЕЗОПАСНОСТИ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Топты порттан ажырату {params[number=1.9;position=prefix;anchor=vnet-secgroups-port-unset-sg]}
 
-## {heading(Топты порттан ажырату)[id=vnet-secgroups-port-unset-sg]}
 
-{include(../../../../_includes/_sg-port-unset.md)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Қауіпсіздік тобын жою)[id=vnet-secgroups-delete]}
 
-{tabs}
 
-{tab(Жеке кабинет)}
+1. OpenStack клиентінің [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+1. Қажетті порттың [атауын немесе идентификаторын алыңыз](../../../../networks/vnet/instructions/ports#vnet-ports-view).
+1. Қажетті қауіпсіздік тобының [атауын немесе идентификаторын алыңыз](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view).
+1. Порттан ажыратыңыз:
 
-{note:warn}
+    <tabs>
+    <tablist>
+    <tab>Одну группу безопасности</tab>
+    <tab>Все группы безопасности</tab>
+    </tablist>
+    <tabpanel>
+    
+    
+
+    ```console
+
+    openstack port unset --security-group <ИМЯ_ИЛИ_ID_ГРУППЫ> <ИМЯ_ИЛИ_ID_ПОРТА>
+
+    ```
+
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
+
+    ```console
+
+    openstack port set --no-security-group <ИМЯ_ИЛИ_ID_ПОРТА>
+
+    ```
+
+    
+    
+    </tabpanel>
+    </tabs>
+
+</tabpanel>
+</tabs>
+
+
+## Қауіпсіздік тобын жою {params[number=1.10;position=prefix;anchor=vnet-secgroups-delete]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+<warn>
+
+
 Топты осы топты пайдаланатын порттар бар болғанша жою мүмкін емес. Сондай-ақ `default` қауіпсіздік тобын және басқа да алдын ала бапталған топтарды жоюға болмайды.
-{/note}
+
+</warn>
 
 Бұл топтық операция: қажет болса, бірнеше қауіпсіздік тобын бірден жалаушалар арқылы таңдап, жоюға болады.
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Firewall баптаулары** бөліміне өтіңіз.
 1. Жойылуы керек қауіпсіздік тобы үшін ![ ](../../../../assets/more-icon.svg "inline") батырмасын басып, **Жою** тармағын таңдаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Келесі команданы орындаңыз:
 
@@ -347,6 +485,5 @@
    openstack security group delete <ID_ГРУППЫ_БЕЗОПАСНОСТИ>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

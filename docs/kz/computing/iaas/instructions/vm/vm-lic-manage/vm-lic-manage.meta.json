@@ -1,14 +1,8 @@
 {
-  "title": "Microsoft RDS лицензияларын басқару",
-  "shortDescription": "Remote Desktop Services лицензияларын қалай белсендіруге, олардың санын немесе түрін өзгертуге болады",
-  "metaDescription": "Remote Desktop Services лицензияларын қалай белсендіруге, олардың санын немесе түрін өзгертуге болады",
-  "sectionTitle": "Microsoft RDS лицензияларын басқару",
-  "icon": "",
-  "weight": 8,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2e98a363-4189-4036-a3c8-9aad1deddf5c"
+    "title": "Microsoft RDS лицензияларын басқару",
+    "shortDescription": "Remote Desktop Services лицензияларын қалай белсендіруге, олардың санын немесе түрін өзгертуге болады",
+    "metaDescription": "Remote Desktop Services лицензияларын қалай белсендіруге, олардың санын немесе түрін өзгертуге болады",
+    "sectionTitle": "Microsoft RDS лицензияларын басқару",
+    "icon": "",
+    "weight": 8
 }

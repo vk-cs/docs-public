@@ -1,12 +1,23 @@
-# {heading(Логтарды сақтау уақытын орнату)[id=logging-manage-log-storage-time]}
+# Логтарды сақтау уақытын орнату {params[number=1;position=prefix;anchor=logging-manage-log-storage-time]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{tabs}
 
-{tab(Жеке кабинет)}
+<info>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Мониторинг** → **Логтау** бөліміне өтіңіз.
 1. **Баптаулар** батырмасын басыңыз.
 1. **Логтарды сақтау уақыты** қойындысында параметрлерді орнатыңыз:
@@ -16,6 +27,5 @@
 
 1. **Сақтау** батырмасын басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

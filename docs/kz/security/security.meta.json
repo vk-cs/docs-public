@@ -1,13 +1,7 @@
 {
-  "title": "Қауіпсіздік",
-  "sectionTitle": "Қауіпсіздік",
-  "metaDescription": "Қауіпсіздік",
-  "weight": 4,
-  "icon": "",
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "34dd0793-68cf-490f-a1d8-77cbd0f0fa65"
+    "title": "Қауіпсіздік",
+    "sectionTitle": "Қауіпсіздік",
+    "metaDescription": "Қауіпсіздік",
+    "weight": 4,
+    "icon": ""
 }

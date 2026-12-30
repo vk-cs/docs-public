@@ -15,15 +15,18 @@ For all Kubernetes services of the `spec.type: LoadBalancer` type, the VK Cloud 
 
 - Allow access only from specific IP addresses.
 
-## {heading(Before you begin)[id=mk8s-load-balancer-prepare]}
+- Work in several [availability zones](/en/start/concepts/architecture#architecture-az) at once using a [regional load balancer](/en/kubernetes/mk8s/concepts/network#mk8s-network-regional-loadbalancer).
 
-{include(/en/_includes/_create-test-cluster.md)}
+## Before you begin {params[anchor=mk8s-load-balancer-prepare]}
+
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
    Select the cluster parameters at your own discretion.
 
 1. Make sure you can connect to the cluster with `kubectl`.
 
-## {heading({counter(lb)}. Create application)[id=mk8s-load-balancer-create-app]}
+## 1. Create application {params[anchor=mk8s-load-balancer-create-app]}
 
 Requests to this application will be served by the load balancer. To demonstrate the behavior of the load balancer, the application will be deployed as a StatefulSet of two replicas. In this case, all the sub-applications will be numbered, and it will be easy to determine which replica the load balancer will send the request to.
 
@@ -31,7 +34,9 @@ To create such an application:
 
 1. Create a manifest file:
 
-   {cut(coffee.yaml)}
+   <details>
+   <summary>coffee.yaml</summary>
+
 
    ```yaml
    apiVersion: apps/v1
@@ -56,7 +61,8 @@ To create such an application:
            - containerPort: 8080
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Create the Kubernetes resource based on the manifest:
 
@@ -64,7 +70,7 @@ To create such an application:
    kubectl apply -f coffee.yaml
    ```
 
-## {heading({counter(lb)}. Create load balancers)[id=mk8s-load-balancer-create-balancer]}
+## 2. Create load balancers {params[anchor=mk8s-load-balancer-create-balancer]}
 
 Create several load balancers with different behaviors that serve the deployed `coffee` application.
 
@@ -72,12 +78,21 @@ The tabs below describe different scenarios for creating load balancers:
 
 - Scenario 1 — manual assignment of a static public address with random replica selection.
 - Scenario 2 — automatic assignment of a dynamic public address with replica pinning.
-- Scenario 3 — automatic assignment of a dynamic public address, random replica selection, access limiting
+- Scenario 3 — automatic assignment of a dynamic public address, random replica selection, access limiting.
 - Scenario 4 — automatic assignment of a dynamic private address with random replica selection.
+- Scenario 5 — using [regional load balancers](/en/kubernetes/mk8s/concepts/network#mk8s-network-regional-loadbalancer) (that is, load balancers in several availability zones).
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Scenario 1</tab>
+<tab>Scenario 2</tab>
+<tab>Scenario 3</tab>
+<tab>Scenario 4</tab>
+<tab>Scenario 5</tab>
+</tablist>
+<tabpanel>
 
-{tab(Scenario 1)}
+
 
 1. Select the public IP address you want to assign to the balancer or create a new one. You can do this in [VK Cloud management console](/en/networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add).
 
@@ -94,7 +109,7 @@ The tabs below describe different scenarios for creating load balancers:
      name: coffee-svc-public-static-ip
    spec:
      type: LoadBalancer
-     loadBalancerIP: <selected IP address>
+     loadBalancerIP: <SELECTED_IP_ADDRESS>
      ports:
      - port: 80
        targetPort: 8080
@@ -118,9 +133,10 @@ The tabs below describe different scenarios for creating load balancers:
 
    Wait for the service to be assigned a static public IP address that was set manually earlier: in the `EXTERNAL-IP` table column, an IP address will appear instead of `<pending>`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 2)}
+
 
 1. Create the `lb-session-affinity.yaml` manifest file.
 
@@ -157,9 +173,10 @@ The tabs below describe different scenarios for creating load balancers:
 
    Wait for the service to be assigned a dynamic public IP address: in the `EXTERNAL-IP` table column, an IP address will appear instead of `<pending>`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 3)}
+
 
 1. Find a public IP address of the host that should be allowed access to the application.
 
@@ -183,7 +200,7 @@ The tabs below describe different scenarios for creating load balancers:
    spec:
      type: LoadBalancer
      loadBalancerSourceRanges:
-       - <public IP address>/32
+       - <PUBLIC_IP_ADDRESS>/32
      ports:
      - port: 80
        targetPort: 8080
@@ -207,9 +224,10 @@ The tabs below describe different scenarios for creating load balancers:
 
    Wait for the service to be assigned a dynamic public IP address: in the `EXTERNAL-IP` table column, an IP address will appear instead of `<pending>`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 4)}
+
 
 1. Create the `lb-private-ip.yaml` manifest file.
 
@@ -247,13 +265,62 @@ The tabs below describe different scenarios for creating load balancers:
 
    Wait for the service to be assigned a private IP address: in the `EXTERNAL-IP` table column, an IP address will appear instead of `<pending>`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{/tabs}
+
+
+<warn>
+
+
+A regional load balancer works only in [Sprut SDN](/en/networks/vnet/concepts/sdn#vnet-sdn-sprut).
+
+</warn>
+
+1. Create the `lb-regional.yaml` manifest file.
+
+   In the service metadata, specify the `loadbalancer.openstack.org/availability-zones` annotation with a comma-separated list of the [availability zones](/en/start/concepts/architecture#architecture-az) you need (at least 2, at most 3).
+
+   ```yaml
+   apiVersion: v1
+   kind: Service
+   metadata:
+     name: coffee-svc-regional
+     annotations:
+       loadbalancer.openstack.org/availability-zones: <AVAILABILITY_ZONE_1>,<AVAILABILITY_ZONE_2>
+   spec:
+     type: LoadBalancer
+     ports:
+     - port: 80
+       targetPort: 8080
+       protocol: TCP
+       name: http
+     selector:
+       app: coffee
+   ```
+
+1. Create the Kubernetes resource based on the manifest:
+
+   ```console
+   kubectl apply -f lb-regional.yaml
+   ```
+
+   As a result, [regional load balancers](/en/kubernetes/mk8s/concepts/network#mk8s-network-regional-loadbalancer) will be created, one in each specified availability zone. They keep the application available even if one of the zones becomes unavailable.
+
+1. Periodically check the status of the service with the command:
+
+   ```console
+   kubectl get svc coffee-svc-regional
+   ```
+
+   Wait for the service to be automatically assigned an [anycast IP address](/en/networks/vnet/concepts/ips-and-inet#anycast-ip): in the `EXTERNAL-IP` table column, an IP address will appear instead of `<pending>`.
+
+</tabpanel>
+</tabs>
 
 Read more about services and load balancers in [official Kubernetes documentation](https://kubernetes.io/docs/concepts/services-networking/).
 
-## {heading({counter(lb)}. Check the operation of the load balancers)[id=mk8s-load-balancer-check]}
+## 3. Check the operation of the load balancers {params[anchor=mk8s-load-balancer-check]}
 
 The tabs below describe different scenarios for testing load balancers:
 
@@ -261,10 +328,19 @@ The tabs below describe different scenarios for testing load balancers:
 - Scenario 2 — load balancer with automatic assignment of dynamic public address, bounded replica.
 - Scenario 3 — load balancer with automatic assignment of dynamic public address, random replica, access limiting.
 - Scenario 4 — load balancer with automatic assignment of dynamic public address, random replica.
+- Scenario 5 — [regional load balancers](/en/kubernetes/mk8s/concepts/network#mk8s-network-regional-loadbalancer) (that is, load balancers in several availability zones).
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Scenario 1</tab>
+<tab>Scenario 2</tab>
+<tab>Scenario 3</tab>
+<tab>Scenario 4</tab>
+<tab>Scenario 5</tab>
+</tablist>
+<tabpanel>
 
-{tab(Scenario 1)}
+
 
 1. Get the IP address assigned to the load balancer:
 
@@ -282,9 +358,10 @@ The tabs below describe different scenarios for testing load balancers:
 
    Different pods may respond: both `coffee-0` and `coffee-1`. This behavior means that the load balancer is sending requests to random replicas of the application.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 2)}
+
 
 1. Get the IP address assigned to the load balancer:
 
@@ -302,9 +379,10 @@ The tabs below describe different scenarios for testing load balancers:
 
    All requests will be answered by a single selected pod: `coffee-0` or `coffee-1`. This behavior means that the balancer sends requests from a specific IP address to the same application replica.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 3)}
+
 
 1. Get the IP address assigned to the load balancer:
 
@@ -324,9 +402,10 @@ The tabs below describe different scenarios for testing load balancers:
 
 1. Try to make the same request from a host with a different IP address. The request will fail.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 4)}
+
 
 1. Get the IP address assigned to the load balancer:
 
@@ -348,51 +427,92 @@ The tabs below describe different scenarios for testing load balancers:
 
    Different pods may respond: both `coffee-0` and `coffee-1`. This behavior means that the load balancer is sending requests to random replicas of the application.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{/tabs}
 
-## {heading(Delete unused resources)[id=mk8s-load-balancer-delete]}
 
-{include(/en/_includes/_remove-k8s-resources.md)} load balancers, delete them:
+1. Get the IP address assigned to the load balancer:
+
+   ```console
+   kubectl get svc coffee-svc-regional
+   ```
+
+   The required address is contained in the `EXTERNAL-IP` column of the table.
+
+1. Request the application several times via the load balancer:
+
+   ```console
+   curl http://<LOAD_BALANCER_IP_ADDRESS>
+   ```
+
+   Different pods may respond: both `coffee-0` and `coffee-1`. This behavior means that the load balancer is sending requests to random replicas of the application.
+
+   The application is available at the same anycast IP address that is assigned to the regional load balancer. If one of the selected zones becomes unavailable, traffic is automatically redirected to the other zones, and the application keeps responding. For details, see [Regional load balancers](/en/kubernetes/mk8s/concepts/network#mk8s-network-regional-loadbalancer).
+
+</tabpanel>
+</tabs>
+
+## Delete unused resources {params[anchor=mk8s-load-balancer-delete]}
+
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test load balancers, delete them:
 
 1. Delete the created services and StatefulSet:
 
-   {note:warn}
+   <warn>
+
+   
 
    Along with the services, their respective balancers will be deleted. This process might take a long time.
 
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete svc coffee-svc-public-static-ip
    kubectl delete svc coffee-svc-session-affinity
    kubectl delete svc coffee-svc-restrict-access-by-ip
    kubectl delete svc coffee-svc-private-ip
+   kubectl delete svc coffee-svc-regional
    kubectl delete statefulset coffee
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete svc coffee-svc-public-static-ip; `
    kubectl delete svc coffee-svc-session-affinity; `
    kubectl delete svc coffee-svc-restrict-access-by-ip; `
    kubectl delete svc coffee-svc-private-ip; `
+   kubectl delete svc coffee-svc-regional; `
    kubectl delete statefulset coffee
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Delete the static public IP address that was assigned to the `coffee-svc-public-static-ip` service.
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+1. [Delete](/en/networks/vnet/instructions/ip/anycast-ip#delete) the anycast IP address that was assigned to the `coffee-svc-regional` service.
+
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

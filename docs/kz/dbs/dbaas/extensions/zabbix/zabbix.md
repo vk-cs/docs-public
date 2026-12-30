@@ -1,6 +1,13 @@
-# {heading(Zabbix агенті)[id=dbaas-zabbix]}
+# Zabbix агенті {params[number=1;position=prefix;anchor=dbaas-zabbix]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Zabbix — қолданбаларды, серверлерді және желілік құрылғыларды мониторингтеуге арналған БҚ.
 
@@ -12,7 +19,7 @@ Zabbix агенті мониторинг жүйесінің клиенттік �
 Zabbix үшін әзірленген көптеген алдын ала орнатылған шаблондар көптеген сервистердің күйі туралы ақпарат алуға
 мүмкіндік береді. Шешімдер Zabbix 3.4 және одан жоғары нұсқаларымен үйлесімді.
 
-## {heading(Пайдаланушы параметрлері)[id=dbaas-zabbix-user-params]}
+## Пайдаланушы параметрлері {params[number=1.1;position=prefix;anchor=dbaas-zabbix-user-params]}
 
 - server (міндетті параметр) — Zabbix мониторинг серверінің IP-мекенжайы немесе атауы.
 - listen_port(default: 10050) — пассивті тексерулерге арналған Zabbix агентінің порты.
@@ -22,7 +29,7 @@ Zabbix үшін әзірленген көптеген алдын ала орна
 - zabbix_agent_version (default: 3.4) — Zabbix агентінің нұсқасы (мүмкін мәндер: 3.4 немесе 5.0). Параметр PostgreSQL және PostgreSQL Pro үшін қолжетімді.
 - hostname — Zabbix серверінде көрсетуге арналған хост атауы (бас және кіші әріптер ескеріледі). Рұқсат етілетін таңбалар: латынның кіші және бас әріптері, сандар, бос орындар және арнайы таңбалар: `.`, `_`, `-`. Әдепкі бойынша — ДҚБЖ инстансы ВМ атауы. ДҚБЖ кластерлері үшін пайдаланбаңыз.
 
-## {heading(PostgreSQL мониторингі)[id=dbaas-zabbix-postgresql-monitoring]}
+## PostgreSQL мониторингі {params[number=1.2;position=prefix;anchor=dbaas-zabbix-postgresql-monitoring]}
 
 - server (міндетті параметр) — Zabbix мониторинг серверінің IP-мекенжайы немесе атауы.
 - listen_port(default: 10050) — пассивті тексерулерге арналған Zabbix агентінің порты.
@@ -44,7 +51,7 @@ Zabbix үшін әзірленген көптеген алдын ала орна
 - PG.URI — tcp://127.0.0.1:5432;
 - PG.DB — postgres.
 
-## {heading(MySQL мониторингі)[id=dbaas-zabbix-mysql-monitoring]}
+## MySQL мониторингі {params[number=1.3;position=prefix;anchor=dbaas-zabbix-mysql-monitoring]}
 
 MySQL үшін Zabbix Agent кеңейтімін орнату төменде келтірілген метрикаларды жинауға мүмкіндік береді:
 
@@ -64,15 +71,17 @@ Zabbix агентінің 3.4 нұсқасын таңдағанда [mysbix](htt
 
 Пайдалануды бастау үшін [осы шаблонды](https://raw.githubusercontent.com/sergiotocalini/mysbix/master/zbx3.4_template_db_mysql.xml) [импорттаңыз](https://www.zabbix.com/documentation/current/ru/manual/xml_export_import/templates#%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82).
 
-{note:warn}
+<warn>
+
+
 
 Zabbix серверінің кейбір нұсқаларында дәл осындай атаумен шаблон әлдеқашан орнатылған болуы мүмкін. Қайшылықтарды болдырмау үшін импорттаудан бұрын xml файлындағы шаблон атауын бірегей атауға өзгертуді ұсынамыз.
 
 Агенттің v.5.0 нұсқасын таңдағанда Zabbix серверінің 5.0 және одан жоғары нұсқаларында алдын ала орнатылған [Template DB MySQL by Zabbix agent](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mysql_agent?at=refs%2Fheads%2Frelease%2F5.0) шаблонын пайдаланыңыз.
 
-{/note}
+</warn>
 
-## {heading(Galera мониторингі)[id=dbaas-zabbix-galera-monitoring]}
+## Galera мониторингі {params[number=1.4;position=prefix;anchor=dbaas-zabbix-galera-monitoring]}
 
 Galera мониторингі үшін Zabbix агентінің 3.4 нұсқасымен бірге төменде келтірілген метрикаларды жинауға мүмкіндік беретін [zabbix-galera-template](https://github.com/MogiePete/zabbix-galera-template) шаблонының компоненттері орнатылады:
 
@@ -85,7 +94,7 @@ Galera мониторингі үшін Zabbix агентінің 3.4 нұсқа�
 
 Пайдалануды бастау үшін [осы шаблонды](https://raw.githubusercontent.com/MogiePete/zabbix-galera-template/master/App-Galera_Cluster.xml) [импорттаңыз](https://www.zabbix.com/documentation/current/ru/manual/xml_export_import/templates#%D0%B8%D0%BC%D0%BF%D0%BE%D1%80%D1%82).
 
-## {heading(MongoDB мониторингі)[id=dbaas-zabbix-mongodb-monitoring]}
+## MongoDB мониторингі {params[number=1.5;position=prefix;anchor=dbaas-zabbix-mongodb-monitoring]}
 
 MongoDB үшін Zabbix агенті кеңейтімін орнату төменде келтірілген метрикаларды жинауға мүмкіндік береді:
 
@@ -104,7 +113,7 @@ Zabbix агентінің 3.4 нұсқасын таңдағанда [zabbix-mong
 
 Zabbix агентінің 5.0 нұсқасын таңдағанда Zabbix Agent 2 шаблонын қолдайтын екінші буын агенті орнатылады: [Template DB MongoDB node by Zabbix Agent 2](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/mongodb/template_db_mongodb.xml?at=refs%2Fheads%2Frelease%2F5.0), ол Zabbix server 5.0 және одан жоғары нұсқаларында алдын ала орнатылған. Бақыланатын хостта авторизация жасау үшін “{$MONGODB.CONNSTRING}” макросының мәнін “mcs_mongodb" етіп орнатыңыз.
 
-## {heading(ClickHouse мониторингі)[id=dbaas-zabbix-clickhouse-monitoring]}
+## ClickHouse мониторингі {params[number=1.6;position=prefix;anchor=dbaas-zabbix-clickhouse-monitoring]}
 
 ClickHouse үшін Zabbix Agent кеңейтімін орнату төменде келтірілген метрикаларды жинауға мүмкіндік береді:
 
@@ -129,7 +138,7 @@ zabbix агентінің 3.4 нұсқасын таңдағанда [clickhouse-
 - zabbix_clickhouse_password — “{$CLICKHOUSE.PASSWORD}” макросындағы мәнді пайдалану үшін.
 - mcs_user — {$CLICKHOUSE.USER} макросы үшін.
 
-## {heading(Redis мониторингі)[id=dbaas-zabbix-redis-monitoring]}
+## Redis мониторингі {params[number=1.7;position=prefix;anchor=dbaas-zabbix-redis-monitoring]}
 
 Redis үшін Zabbix агенті кеңейтімін орнату төменде келтірілген метрикаларды жинауға мүмкіндік береді:
 
@@ -150,18 +159,20 @@ Redis мониторингі үшін Zabbix агентінің 3.4 нұсқас
 
 Zabbix агентінің 5.0 нұсқасын таңдағанда [Template DB Redis](https://git.zabbix.com/projects/ZBX/repos/zabbix/browse/templates/db/redis?at=release/5.0) шаблонын қолдайтын екінші буын агенті орнатылады, ол zabbix-server v5.0 және одан жоғары нұсқаларында алдын ала орнатылған.
 
-## {heading(Инстанстарды мониторинг серверіне қосу сценарийінің мысалы)[id=dbaas-zabbix-example-connection]}
+## Инстанстарды мониторинг серверіне қосу сценарийінің мысалы {params[number=1.8;position=prefix;anchor=dbaas-zabbix-example-connection]}
 
 1. Инстанс пен мониторинг сервері арасында белсенді және пассивті тексерулер порттары бойынша желілік байланыс болуын қамтамасыз етіңіз ([толығырақ осында](https://www.zabbix.com/documentation/current/ru/manual/appendix/items/activepassive)).
 2. Берілетін деректерді шифрлау әдісін таңдаңыз (шифрлаусыз, TLS немесе PSK). Zabbix агентін орнату кезінде қорғалған қосылымның екі әдісін де таңдауға болады, мұндай жағдайда пайдалану барысында шифрлау тәсілін тек сервердегі қосылу конфигурациясын өзгерту арқылы ауыстыруға болады ([толығырақ осында](https://www.zabbix.com/documentation/current/ru/manual/encryption)).
 3. Қажетті пайдаланушы параметрлерімен Zabbix агентін инстансқа немесе кластердің барлық даналарына орнатыңыз.
 4. Инстанстарды Zabbix серверіне Configuration -> Hosts -> Create Hosts бөлімінде қосыңыз ([толығырақ осында](https://www.zabbix.com/documentation/5.4/ru/manual/config/hosts/host)).
 
-{note:warn}
+<warn>
+
+
 
 Host name, PSK identity өрістерінің мәні үшін инстанстың қысқа атауын (hostname -s) пайдаланыңыз (егер PSK қолданылса).
 
 5. Мониторинг шаблон(дар)ын инстансқа немесе инстанс кіретін топқа тағайындаңыз ([толығырақ осында](https://www.zabbix.com/documentation/5.4/ru/manual/config/templates/linking)).
 6. 10 минуттан кейін Monitoring -> Latest Data бөлімінде агенттен деректер серверге түсіп жатқанын тексеріңіз, ол үшін мазмұнды инстанс атауы бойынша сүзгіден өткізіңіз. Метрикалар бойынша тарихи мәліметтерді сол жерден — соңғы бағаннан қарай аласыз.
 
-{/note}
+</warn>

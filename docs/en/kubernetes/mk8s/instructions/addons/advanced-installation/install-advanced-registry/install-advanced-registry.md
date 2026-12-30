@@ -1,6 +1,8 @@
-## {heading(Before you begin)[id=mk8s-install-advanced-registry-prepare]}
+## Before you begin {params[anchor=mk8s-install-advanced-registry-prepare]}
 
-{include(/en/_includes/_addon-prep.md)}
+
+1. Review the [system requirements](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) of the add-on to make sure you have enough resources to install it.
+1. (Optional) Perform [manual scaling](/en/kubernetes/mk8s/instructions/scale#scale_worker_nodes) of worker node groups or set up [automatic scaling](/en/kubernetes/mk8s/instructions/scale#autoscale_worker_nodes).
 
 1. [Create](/en/storage/s3/instructions/buckets/create-bucket) in the object storage bucket, which is used to store Docker images.
 
@@ -13,9 +15,13 @@
 
 1. Add a key to access this bucket:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. Select the [project](/en/tools-for-using-services/account/concepts/projects).
@@ -27,9 +33,10 @@
    1. Leave the other settings unchanged.
    1. Click the **Create** button.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
    Write down the values **Access Key ID** and **Secret Key**.
 
@@ -45,26 +52,38 @@
 
    Write down this IP address. It is used to access the Docker registry.
 
-## {heading(Installing add-on)[id=installing_addon]}
+## Installing add-on {params[anchor=installing_addon]}
 
-{note:warn}
+<warn>
+
+
 When installing the add-on, [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) are created for them. You get charged for using them according to the [tariffs](/en/networks/vnet/tariffication) of the Cloud Networks service.
-{/note}
+
+</warn>
 
 [Several installation options](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-install-features) are available for the add-on:
 
 - standard installation;
 - installation on dedicated worker nodes.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Standard installation</tab>
+<tab>Installation on dedicated worker nodes</tab>
+</tablist>
+<tabpanel>
 
-{tab(Standard installation)}
+
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -79,33 +98,41 @@ When installing the add-on, [standard load balancers](/en/networks/balancing/con
 
    1. Edit the [add-on settings code](#editing_addon_settings_code_during_installation).
 
-      {note:warn}
+      <warn>
+
+      
 
       Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-      {/note}
+      
+
+      </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   <!-- Terraform tab removed; when working on the TF task, take it from k8s and substitute the required values -->
    
-   {/tabs}
+   </tabpanel>
+   </tabs>
 
 1. [Get the data to access the registry](#mk8s-install-advanced-registry-connect).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Installation on dedicated worker nodes)}
+
 
 1. Prepare a dedicated group of worker nodes to install the add-on, if it has not already been done:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -121,15 +148,20 @@ When installing the add-on, [standard load balancers](/en/networks/balancing/con
       - **Kubernetes labels**: key `addonNodes`, value `dedicated`.
       - **Node taints**: effect `NoSchedule`, key `addonNodes`, value `dedicated`.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -146,9 +178,14 @@ When installing the add-on, [standard load balancers](/en/networks/balancing/con
 
    1. Set the necessary tolerations and nodeSelector in the add-on settings code:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Tolerations</tab>
+      <tab>nodeSelector</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Tolerations)}
+      
             
       ```yaml
       tolerations:
@@ -160,9 +197,12 @@ When installing the add-on, [standard load balancers](/en/networks/balancing/con
 
       Set this exception for the `tolerations` field.
 
-      {/tab}
       
-      {tab(nodeSelector)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```yaml
       nodeSelector:
@@ -171,40 +211,45 @@ When installing the add-on, [standard load balancers](/en/networks/balancing/con
 
       Set this selector for the `nodeSelector` field.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
 
       Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-      {/note}
+      
+
+      </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   <!-- Terraform tab removed; when working on the TF task, take it from k8s and substitute the required values -->
    
-   {/tabs}
+   </tabpanel>
+   </tabs>
 
 1. [Get the data to access the registry](#mk8s-install-advanced-registry-connect).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing add-on settings code during installation {params[anchor=editing_addon_settings_code_during_installation]}
 
-## {heading(Editing add-on settings code during installation)[id=editing_addon_settings_code_during_installation]}
+<info>
 
-{note:info}
+
 
 - When editing the add-on settings code, use the information [obtained earlier](#mk8s-install-advanced-registry-prepare).
 - You can find the full add-on settings code along with the description of the fields on [GitHub](https://github.com/twuni/docker-registry.helm/blob/main/values.yaml).
 
-{/note}
+</info>
 
 Specify:
 
@@ -241,7 +286,7 @@ Specify:
 
 Once done with editing the add-on code, continue with the installation process.
 
-## {heading(Connecting to registry)[id=mk8s-install-advanced-registry-connect]}
+## Connecting to registry {params[anchor=mk8s-install-advanced-registry-connect]}
 
 1. Write down the data that was used in the add-on settings code when installing it:
 

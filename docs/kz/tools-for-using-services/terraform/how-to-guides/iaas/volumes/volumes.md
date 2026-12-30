@@ -1,14 +1,24 @@
-# {heading(Дисктер мен олардың суреттерін басқару)[id=terraform-volumes]}
+# Дисктер мен олардың суреттерін басқару {params[number=1;position=prefix;anchor=terraform-volumes]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:warn}
-Terraform-ды {linkto(../../../quick-start#terraform-quick-start)[text=орнатып, конфигурациялағаныңызға]} көз жеткізіңіз.
-{/note}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
+Terraform-ды [орнатып, конфигурациялағаныңызға](../../../quick-start#terraform-quick-start) көз жеткізіңіз.
+
+</warn>
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Диск томын жасау)[id=terraform-volumes-create]}
+## Диск томын жасау {params[number=1.1;position=prefix;anchor=terraform-volumes-create]}
 
 Том жасау үшін жасалатын томның конфигурациясы сипатталатын `volume.tf` файлын жасаңыз. Төмендегі мысалдағы мәтінді қосыңыз және сіздің томыңызға арналған баптаулар мәндерін түзетіңіз. Осы мысалда `ME1` қолжетімділік аймағында `ceph-ssd` түріндегі көлемі 1 ГБ диск томын жасау сипатталады.
 
@@ -36,7 +46,7 @@ resource "vkcs_blockstorage_volume" "volume" {
 - `availability_zone`: (міндетті) том сақталатын ДК-нің қолжетімділік аймағының атауы.
 - `volume_type`: (міндетті) томның түрі.
 
-### {heading(Өзгерістерді қолдану)[id=terraform-volumes-apply]}
+### Өзгерістерді қолдану {params[number=1.1.1;position=prefix;anchor=terraform-volumes-apply]}
 
 Мысал мәтінін `volume.tf` файлына қосыңыз және келесі командаларды орындаңыз:
 
@@ -47,7 +57,7 @@ terraform init
 terraform apply
 ```
 
-## {heading(Күй суретін (snapshot) жасау)[id=terraform-volumes-snapshot-create]}
+## Күй суретін (snapshot) жасау {params[number=1.2;position=prefix;anchor=terraform-volumes-snapshot-create]}
 
 Диск томының күй суретін жасау үшін жасалатын суреттің конфигурациясы сипатталатын `snapshot.tf` файлын жасаңыз. Төмендегі мысалдағы мәтінді қосыңыз және сіздің инфрақұрылымыңызға арналған баптаулар мәндерін түзетіңіз. Осы мысалда `vkcs_blockstorage_volume.volume.id` ресурсының ID-сы бар диск томының күй суретін жасау сипатталады.
 
@@ -71,7 +81,7 @@ resource "vkcs_blockstorage_snapshot" "snapshot" {
 - `description`: күй суретінің сипаттамасы.
 - `metadata`: том метадеректері үшін кілттер мәндерінің картасы.
 
-### {heading(Өзгерістерді қолдану)[id=terraform-volumes-snapshot-apply]}
+### Өзгерістерді қолдану {params[number=1.2.1;position=prefix;anchor=terraform-volumes-snapshot-apply]}
 
 Мысал мәтінін `snapshot.tf` файлына қосыңыз және келесі командаларды орындаңыз:
 

@@ -1,37 +1,58 @@
-# {heading(Төлем тәсілдері)[id=billing-payment-methods]}
+# Төлем тәсілдері {params[number=1;position=prefix;anchor=billing-payment-methods]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Жоба {linkto(../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=балансын]} {linkto(../../instructions/payment#billing-payment)[text=толтырудың]} бірнеше тәсілі бар. Енгізілген қаражат жоба {linkto(../balance#billing-balance)[text=дербес шотының балансына]} түседі, кейіннен сол жерден қызметтерді төлеуге жұмсалады.
 
-Қолжетімді төлем тәсілдерінің тізімі жеке кабинеттегі **Баланс** бетінде **Балансты толтыру** батырмасын басқан кезде көрсетіледі. Қолжетімді тәсілдер {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңірге]} байланысты.
+<info>
 
-{tabs}
 
-{tab(Мәскеу)}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Жоба [балансын](../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) [толтырудың](../../instructions/payment#billing-payment) бірнеше тәсілі бар. Енгізілген қаражат жоба [дербес шотының балансына](../balance#billing-balance) түседі, кейіннен сол жерден қызметтерді төлеуге жұмсалады.
+
+Қолжетімді төлем тәсілдерінің тізімі жеке кабинеттегі **Баланс** бетінде **Балансты толтыру** батырмасын басқан кезде көрсетіледі. Қолжетімді тәсілдер [өңірге](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) байланысты.
+
+<tabs>
+<tablist>
+<tab>Мәскеу</tab>
+<tab>Қазақстан</tab>
+</tablist>
+<tabpanel>
+
+
 
 - Банктік карта.
 
-  {note:warn}
+  <warn>
+
+  
   Физикалық банктік карталарды пайдалану ұсынылады. Виртуалды карталардан жасалған төлемдер қауіпсіздік жүйесі тарапынан қабылданбауы мүмкін.
-  {/note}
+  
+
+  </warn>
 
   Ресейде шығарылған, валютасы рубль болатын карталар қолдау көрсетіледі.
 
-  UnionPay-ден басқа барлық карталар үшін {linkto(../../instructions/add-card#billing-add-card-refill)[text=автоматты толтыруды баптауға]} болады.
+  UnionPay-ден басқа барлық карталар үшін [автоматты толтыруды баптауға](../../instructions/add-card#billing-add-card-refill) болады.
 
 - Жылдам төлем жүйесі (СБП).
 - Электрондық ақша: SberPay, ЮMoney.
 - Негізгі ұялы байланыс операторларының телефондарынан мобильді төлемдер.
 - Банктік аударым.
 
-   {note:warn}
-   Заңды тұлғаларға арналған {linkto(../report#billing-report)[text=есептік құжаттарда]} тек банктік аударым арқылы жасалған төлемдер ғана ескеріледі.
-   {/note}
+   <warn>
 
-{/tab}
+   
+   Заңды тұлғаларға арналған [есептік құжаттарда](../report#billing-report) тек банктік аударым арқылы жасалған төлемдер ғана ескеріледі.
+   
 
-{tab(Қазақстан)}
+   </warn>
+
+</tabpanel>
+<tabpanel>
+
+
 
 - Банктік карта.
 
@@ -41,8 +62,7 @@
 
 - Банктік аударым.
 
-  Бұл опция жеке кабинетте қолжетімсіз. Осы тәсілмен төлеу үшін [техникалық қолдауға](/kz/contacts) хабарласып, ұйымның деректемелерін, {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=жоба идентификаторын (PID)]} және теңгедегі соманы көрсетіп, шот сұраңыз.
+  Бұл опция жеке кабинетте қолжетімсіз. Осы тәсілмен төлеу үшін [техникалық қолдауға](/kz/contacts) хабарласып, ұйымның деректемелерін, [жоба идентификаторын (PID)](../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) және теңгедегі соманы көрсетіп, шот сұраңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

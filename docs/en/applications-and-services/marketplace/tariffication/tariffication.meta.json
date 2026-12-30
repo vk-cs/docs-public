@@ -1,14 +1,8 @@
 {
-  "title": "Tariffication",
-  "shortDescription": "Features of service billing and cost calculation",
-  "metaDescription": "Marketplace VK Cloud: features of service billing and cost calculation",
-  "sectionTitle": "Tariffication",
-  "icon": "",
-  "weight": 4,
-  "uuid": "3a2a66f7-907b-4d3f-9bbb-d2fa5fcde780",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Tariffication",
+    "shortDescription": "Features of service billing and cost calculation",
+    "metaDescription": "Marketplace VK Cloud: features of service billing and cost calculation",
+    "sectionTitle": "Tariffication",
+    "icon": "",
+    "weight": 4
 }

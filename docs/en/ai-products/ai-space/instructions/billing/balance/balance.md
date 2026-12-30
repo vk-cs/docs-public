@@ -1,29 +1,91 @@
-# {heading(Managing a billing account)[id=ai-space-instructions-billing-balance]}
+# Managing a billing account {params[number=1;position=prefix;anchor=ai-space-instructions-billing-balance]}
 
-In VK AI Space, you can manage the organization's {linkto(../../../concepts/billing#ai-space-concepts-billing)[text=billing account]}. Models are paid for from this account; the {var(cloud)} wallet is not used.
+In VK AI Space, you can manage the organization's [billing account](../../../concepts/billing#ai-space-concepts-billing). Models are paid for from this account; the VK Cloud wallet is not used.
 
-The {linkto(../../../concepts/roles#ai-space-concepts-roles)[text=organization owner and administrators]} can view the balance, top up the billing account, and export detailed statements.
+The [organization owner and administrators](../../../concepts/roles#ai-space-concepts-roles) can view the balance, top up the billing account, and export detailed statements.
 
-## {heading(Viewing the balance)[id=ai-space-instructions-billing-balance-view]}
+## Viewing the balance {params[number=1.1;position=prefix;anchor=ai-space-instructions-billing-balance-view]}
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Click the project name in the page header and select **Organization settings**.
 1. Go to the **Balance** section.
 
-The page shows the {linkto(../../../concepts/billing#ai-space-concepts-billing)[text=balance]}, spending for the last 30 days, and a {linkto(../../../concepts/billing#ai-space-concepts-balance-control)[text=forecast]} of how many days the funds will last.
+The page shows the [balance](../../../concepts/billing#ai-space-concepts-billing), spending for the last 30 days, and a [forecast](../../../concepts/billing#ai-space-concepts-balance-control) of how many days the funds will last.
 
 You can also view the balance and forecast by clicking the balance amount in the page header.
 
-## {heading(Topping up the billing account)[id=ai-space-instructions-billing-balance-topup]}
+## Topping up the billing account {params[number=1.2;position=prefix;anchor=ai-space-instructions-billing-balance-topup]}
 
 You can top up the billing account only by bank transfer from a legal entity or an individual entrepreneur.
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Open the **Request invoice** window in one of the following ways:
 
@@ -32,7 +94,7 @@ You can top up the billing account only by bank transfer from a legal entity or 
 
 1. Set the parameters:
 
-   - **Payer**: check the organization name, **INN**, and **KPP**. If the details were filled in in advance when {linkto(../../organization/organization-manage#ai-space-instructions-organization-manage-settings)[text=editing the organization information]}, they are populated automatically.
+   - **Payer**: check the organization name, **INN**, and **KPP**. If the details were filled in in advance when [editing the organization information](../../organization/organization-manage#ai-space-instructions-organization-manage-settings), they are populated automatically.
 
      If you need to edit the payer's details, click **Edit** and edit the parameters:
 
@@ -51,11 +113,42 @@ You can top up the billing account only by bank transfer from a legal entity or 
 
 The manager will contact you, clarify the details, and issue an invoice. The invoice will be sent to the email address specified in the **Email for invoices and acts** parameter. The top-up appears in the list of transactions with the `Pending` status. Until the payment is received, the amount is not included in the balance. After the payment, the status changes to `Completed`, and the amount excluding VAT is credited to the billing account.
 
-## {heading(Viewing transactions)[id=ai-space-instructions-billing-balance-operations]}
+## Viewing transactions {params[number=1.3;position=prefix;anchor=ai-space-instructions-billing-balance-operations]}
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Open the **Balance** section in one of the following ways:
 
@@ -64,13 +157,44 @@ The manager will contact you, clarify the details, and issue an invoice. The inv
 
 1. Go to the **Transactions** tab. By default, transactions for the last month are shown.
 
-## {heading(Exporting a detailed statement)[id=ai-space-instructions-billing-balance-detail]}
+## Exporting a detailed statement {params[number=1.4;position=prefix;anchor=ai-space-instructions-billing-balance-detail]}
 
-The {linkto(../../../concepts/billing#ai-space-concepts-balance-control)[text=detailed statement]} helps you reconcile charges by models, users, and keys.
+The [detailed statement](../../../concepts/billing#ai-space-concepts-balance-control) helps you reconcile charges by models, users, and keys.
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Click the project name in the page header and select **Organization settings**.
 1. Go to the **Balance** section.

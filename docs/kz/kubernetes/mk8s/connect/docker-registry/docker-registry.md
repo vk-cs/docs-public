@@ -1,18 +1,25 @@
-# {heading(Docker реестріне қосылу)[id=mk8s-docker-registry]}
+# Docker реестріне қосылу {params[number=1;position=prefix;anchor=mk8s-docker-registry]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Кластерде сәйкес {linkto(../../concepts/addons-and-settings/addons#mk8s-addons)[text=аддон]} орнатылған болса, Docker реестріне қосыла аласыз.
 
-Аддонды {linkto(../../instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry)[text=орнату кезінде]} ол үшін Floating IP-мекенжайы бар стандартты жүктеме теңгергіші жасалады. Сондықтан Docker реестріне интернетке қолжетімділігі бар кез келген хосттан қосылуға болады.
+<info>
 
-## {heading(Дайындық қадамдары)[id=mk8s-docker-registry-before-work]}
 
-1. Кластерде Docker реестрінің (`docker-registry`) аддоны орнатылғанына {linkto(../../instructions/addons/manage-addons#mk8s-manage-addons-view)[text=көз жеткізіңіз]}.
-1. `kubectl` көмегімен кластерге қосыла алатыныңызға {linkto(../kubectl#mk8s-kubectl-check-connection)[text=көз жеткізіңіз]}.
-1. Docker реестріне қол жеткізу үшін {linkto(../../instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry-connect)[text=деректерді алыңыз]}.
+Жасанды интеллект көмегімен аударылған мақала.
 
-## {heading(Docker реестріне қосылу)[id=mk8s-docker-registry-connect]}
+</info>
+
+Кластерде сәйкес [аддон](../../concepts/addons-and-settings/addons#mk8s-addons) орнатылған болса, Docker реестріне қосыла аласыз.
+
+Аддонды [орнату кезінде](../../instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry) ол үшін Floating IP-мекенжайы бар стандартты жүктеме теңгергіші жасалады. Сондықтан Docker реестріне интернетке қолжетімділігі бар кез келген хосттан қосылуға болады.
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-docker-registry-before-work]}
+
+1. Кластерде Docker реестрінің (`docker-registry`) аддоны орнатылғанына [көз жеткізіңіз](../../instructions/addons/manage-addons#mk8s-manage-addons-view).
+1. `kubectl` көмегімен кластерге қосыла алатыныңызға [көз жеткізіңіз](../kubectl#mk8s-kubectl-check-connection).
+1. Docker реестріне қол жеткізу үшін [деректерді алыңыз](../../instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry-connect).
+
+## Docker реестріне қосылу {params[number=1.2;position=prefix;anchor=mk8s-docker-registry-connect]}
 
 Реестрге қосылу жоспарланған хостта:
 
@@ -42,9 +49,15 @@
 
    1. Docker Engine-ді қайта іске қосыңыз.
 
-      {tabs}
-
-      {tab(Linux)}
+      <tabs>
+      <tablist>
+      <tab>Linux</tab>
+      <tab>Windows</tab>
+      <tab>macOS</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       * Docker Engine серверлік нұсқасы үшін қайта іске қосу мақсатында келесі командалардың бірін орындаңыз:
 
@@ -58,21 +71,28 @@
 
       * Docker Desktop үшін [графикалық интерфейсті](https://docs.docker.com/desktop/settings/linux/#docker-engine) пайдаланыңыз.
 
-      {/tab}
-
-      {tab(Windows)}
-
-      Docker Desktop-тың [графикалық интерфейсін](https://docs.docker.com/desktop/settings/mac/#docker-engine) пайдаланыңыз.
-
-      {/tab}
-
-      {tab(macOS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Docker Desktop-тың [графикалық интерфейсін](https://docs.docker.com/desktop/settings/mac/#docker-engine) пайдаланыңыз.
 
-      {/tab}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
-      {/tabs}
+      Docker Desktop-тың [графикалық интерфейсін](https://docs.docker.com/desktop/settings/mac/#docker-engine) пайдаланыңыз.
+
+      
+      
+      </tabpanel>
+      </tabs>
 
 1. Реестрге кіріңіз:
 
@@ -86,7 +106,7 @@
 
 Реестрмен жұмыс туралы толығырақ [Docker ресми құжаттамасында](https://docs.docker.com/desktop/).
 
-## {heading(Kubernetes кластерінде Docker реестрін пайдалану)[id=mk8s-docker-registry-using]}
+## Kubernetes кластерінде Docker реестрін пайдалану {params[number=1.3;position=prefix;anchor=mk8s-docker-registry-using]}
 
 Docker реестріндегі образдарды пайдаланып кластерде жұмыс жүктемелерін (workloads) жаю үшін:
 
@@ -94,15 +114,24 @@ Docker реестріндегі образдарды пайдаланып кла
 
    Егер `--namespace` параметрі көрсетілмесе, құпия әдепкі (`default`) атаулар кеңістігінде (namespace) жасалады.
 
-   {note:warn}
+   <warn>
+
+   
 
    Құпия жұмыс жүктемесін жаю жоспарланған сол атаулар кеңістігінде орналасуы керек.
 
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Linux (bash) / macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash) / macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl create secret docker-registry k8s-registry-creds \ 
@@ -112,9 +141,12 @@ Docker реестріндегі образдарды пайдаланып кла
      --namespace=<ПРОСТРАНСТВО_ИМЕН>
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl create secret docker-registry k8s-registry-creds ` 
@@ -124,9 +156,10 @@ Docker реестріндегі образдарды пайдаланып кла
      --namespace=<ПРОСТРАНСТВО_ИМЕН>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Жұмыс жүктемесінің манифестінде мыналарды көрсетіңіз:
 
@@ -138,9 +171,19 @@ Docker реестріндегі образдарды пайдаланып кла
 
    Манифест мысалдары:
 
-   {tabs}
-
-   {tab(Pod)}
+   <tabs>
+   <tablist>
+   <tab>Pod</tab>
+   <tab>Deployment</tab>
+   <tab>ReplicaSet</tab>
+   <tab>StatefulSet</tab>
+   <tab>DaemonSet</tab>
+   <tab>Job</tab>
+   <tab>CronJob</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: v1
@@ -155,9 +198,12 @@ Docker реестріндегі образдарды пайдаланып кла
        image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(Deployment)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -175,9 +221,12 @@ Docker реестріндегі образдарды пайдаланып кла
 
    ```
 
-   {/tab}
-
-   {tab(ReplicaSet)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -194,9 +243,12 @@ Docker реестріндегі образдарды пайдаланып кла
            image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(StatefulSet)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -213,9 +265,12 @@ Docker реестріндегі образдарды пайдаланып кла
            image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(DaemonSet)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -232,9 +287,12 @@ Docker реестріндегі образдарды пайдаланып кла
            image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(Job)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: batch/v1
@@ -251,9 +309,12 @@ Docker реестріндегі образдарды пайдаланып кла
            image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(CronJob)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: batch/v1
@@ -272,6 +333,7 @@ Docker реестріндегі образдарды пайдаланып кла
                image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

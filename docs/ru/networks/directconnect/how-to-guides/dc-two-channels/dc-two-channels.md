@@ -1,14 +1,14 @@
-# {heading(Подключение к {var(cloud)} через два канала Cloud Direct Connect)[id=directconnect-dc-two-channels]}
+# Подключение к VK Cloud через два канала Cloud Direct Connect {params[number=1;position=prefix;anchor=directconnect-dc-two-channels]}
 
-Cloud Direct Connect позволяет подключать сети вашей локальной инфраструктуры к виртуальным сетям {var(cloud)}. Далее будет показано как создать подключение с помощью:
+Cloud Direct Connect позволяет подключать сети вашей локальной инфраструктуры к виртуальным сетям VK Cloud. Далее будет показано как создать подключение с помощью:
 
 - двух выделенных каналов связи Cloud Direct Connect;
 - продвинутого маршрутизатора с динамической маршрутизацией по протоколу [BGP](https://datatracker.ietf.org/doc/html/rfc1163);
 - дополнительного стандартного маршрутизатора.
 
-Два выделенных канала связи Cloud Direct Connect проложены независимыми кабелями до двух независимых ЦОД {var(cloud)} и образуют отказоустойчивую конфигурацию.
+Два выделенных канала связи Cloud Direct Connect проложены независимыми кабелями до двух независимых ЦОД VK Cloud и образуют отказоустойчивую конфигурацию.
 
-Продвинутый маршрутизатор в этом примере отвечает за интеграцию и обеспечивает связь с удаленной инфраструктурой. Сеть, где размещаются виртуальные машины, обслуживается стандартным маршрутизатором {var(cloud)}.
+Продвинутый маршрутизатор в этом примере отвечает за интеграцию и обеспечивает связь с удаленной инфраструктурой. Сеть, где размещаются виртуальные машины, обслуживается стандартным маршрутизатором VK Cloud.
 
 Рассматриваемый вариант подключения предполагает использование четырех виртуальных сетей:
 
@@ -18,18 +18,21 @@ Cloud Direct Connect позволяет подключать сети вашей
 
 Схема организации сетевой связности выглядит следующим образом:
 
-![Схема организации сетевой связности](../../../../networks/directconnect/how-to-guides/dc-two-channels/assets/cdc-p3.png){params[noBorder=true]}
+<img src="../../../../networks/directconnect/how-to-guides/dc-two-channels/assets/cdc-p3.png" alt="Схема организации сетевой связности" class="pp-img--align-left pp-img-noBorder" />
 
-{note:info}
-{var(cloud)} позволяет настроить разные {linkto(../../../../networks/vnet/concepts/onpremise-connect#vnet-onpremise-connect)[text=варианты подключения]} к удаленной инфраструктуре. Выбор варианта зависит от SDN проекта, доступа к интернету из удаленной инфраструктуры и требований к отказоустойчивости соединения.
-{/note}
+<info>
 
-## {heading(Подготовительные шаги)[id=directconnect-dc-two-channels-prep]}
 
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=Активируйте доступ по API]}, если этого еще не сделано.
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+VK Cloud позволяет настроить разные [варианты подключения](../../../../networks/vnet/concepts/onpremise-connect#vnet-onpremise-connect) к удаленной инфраструктуре. Выбор варианта зависит от SDN проекта, доступа к интернету из удаленной инфраструктуры и требований к отказоустойчивости соединения.
+
+</info>
+
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=directconnect-dc-two-channels-prep]}
+
+1. [Активируйте доступ по API](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate), если этого еще не сделано.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Убедитесь, что на вашем компьютере установлены пакеты [curl](https://curl.se/docs) и [jq](https://jqlang.org).
-1. Выберите или {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=создайте]} сеть в вашей локальной инфраструктуре. Сеть может не иметь доступа к интернету, но должна быть подключена к двум маршрутизаторам, которые:
+1. Выберите или [создайте](../../../../networks/vnet/instructions/net#vnet-net-add) сеть в вашей локальной инфраструктуре. Сеть может не иметь доступа к интернету, но должна быть подключена к двум маршрутизаторам, которые:
 
    - поддерживают соединение по BGP-протоколу;
    - (опционально) поддерживают BFD-протокол: это позволит сократить время восстановления маршрутизации в случае сбоя;
@@ -45,17 +48,17 @@ Cloud Direct Connect позволяет подключать сети вашей
 
    Для примера будет использована сеть с двумя виртуальными машинами Router OS 7.10 (MikroTik), выполняющими функции BGP-маршрутизаторов.
 
-1. Выберите или {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=создайте]} виртуальную сеть в вашем проекте в {var(cloud)}. Сеть не должна быть подключена к маршрутизатору.
+1. Выберите или [создайте](../../../../networks/vnet/instructions/net#vnet-net-add) виртуальную сеть в вашем проекте в VK Cloud. Сеть не должна быть подключена к маршрутизатору.
 
    Запишите следующую информацию:
 
    - имя и IP-адрес подсети;
    - имя сети, в которой находится подсеть.
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте виртуальную машину]} в выбранной сети. Запишите IP-адрес созданной ВМ.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Создайте]} транзитную виртуальную сеть в вашем проекте в {var(cloud)}. Сеть не должна быть подключена к маршрутизатору.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=Узнайте UUID]} транзитной сети. В этом примере: `323d97cf-aaaa-bbbb-cccc-deaa6a11ab25`.
-1. {linkto(../../../../networks/directconnect/connect#directconnect-connect)[text=Подключитесь]} к сервису Cloud Direct Connect, если этого еще не сделано.
+1. [Создайте виртуальную машину](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) в выбранной сети. Запишите IP-адрес созданной ВМ.
+1. [Создайте](../../../../networks/vnet/instructions/net#vnet-net-add) транзитную виртуальную сеть в вашем проекте в VK Cloud. Сеть не должна быть подключена к маршрутизатору.
+1. [Узнайте UUID](../../../../networks/vnet/instructions/net#vnet-net-view) транзитной сети. В этом примере: `323d97cf-aaaa-bbbb-cccc-deaa6a11ab25`.
+1. [Подключитесь](../../../../networks/directconnect/connect#directconnect-connect) к сервису Cloud Direct Connect, если этого еще не сделано.
 1. Узнайте UUID подключенных сетей сетевого стыка Cloud direct Connect:
 
    1. В [личном кабинете](https://msk.cloud.vk.ru/app/) перейдите в раздел **Виртуальные сети** → **Сети**.
@@ -65,47 +68,66 @@ Cloud Direct Connect позволяет подключать сети вашей
       - вторая сеть стыка `external-vni-10XX2`: `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`.
 1. Убедитесь, что собраны все сведения, необходимые для дальнейшей работы. Далее в качестве примера используются следующие данные:
 
-   [cols="1,1,1,1,1", options="header"]
-   |===
-   |Объект
-   |Клиентская сеть
-   |Виртуальная сеть
-   |Транзитная сеть
-   |Сеть Cloud Direct Connect
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   <col style="width: 20%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Объект</th>
+   <th class="tableblock halign-left valign-top">Клиентская сеть</th>
+   <th class="tableblock halign-left valign-top">Виртуальная сеть</th>
+   <th class="tableblock halign-left valign-top">Транзитная сеть</th>
+   <th class="tableblock halign-left valign-top">Сеть Cloud Direct Connect</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Сеть</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`customer-net`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-net`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`transit-net`, `323d97cf-aaaa-bbbb-cccc-deaa6a11ab25`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`external-vni-10XX1`, `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`
+   `external-vni-10XX2`, `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Подсеть</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`customer-subnet`, `10.0.0.0/24`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-subnet`, `172.17.0.0/24`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Виртуальная машина</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`client-vm`, `10.0.0.5`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-vm`, `172.17.0.8`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">BGP-маршрутизатор</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`MikroTik`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   </tbody>
+   </table>
 
-   |Сеть
-   |`customer-net`
-   |`vkcloud-net`
-   |`transit-net`, `323d97cf-aaaa-bbbb-cccc-deaa6a11ab25`
-   |`external-vni-10XX1`, `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`
-   `external-vni-10XX2`, `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`
+<info>
 
-   |Подсеть
-   |`customer-subnet`, `10.0.0.0/24`
-   |`vkcloud-subnet`, `172.17.0.0/24`
-   |![](../../../../assets/no.svg "inline")
-   |![](../../../../assets/no.svg "inline")
 
-   |Виртуальная машина
-   |`client-vm`, `10.0.0.5`
-   |`vkcloud-vm`, `172.17.0.8`
-   |![](../../../../assets/no.svg "inline")
-   |![](../../../../assets/no.svg "inline")
+Далее в примере будет рассматриваться вариант, в котором для сетевого стыка и транзитной сети используются подсети с маской `/30`. Вы можете также [создать](../../../../networks/vnet/instructions/net#vnet-net-subnet-add) стандартные подсети с маской `/24`.
 
-   |BGP-маршрутизатор
-   |`MikroTik`
-   |![](../../../../assets/no.svg "inline")
-   |![](../../../../assets/no.svg "inline")
-   |![](../../../../assets/no.svg "inline")
-   |===
+</info>
 
-{note:info}
-Далее в примере будет рассматриваться вариант, в котором для сетевого стыка и транзитной сети используются подсети с маской `/30`. Вы можете также {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-add)[text=создать]} стандартные подсети с маской `/24`.
-{/note}
+## 1. Добавьте подсети для Cloud Direct Connect {params[number=1.2;position=prefix;anchor=directconnect-dc-two-channels-add-cdc-subnets]}
 
-## {heading(1. Добавьте подсети для Cloud Direct Connect)[id=directconnect-dc-two-channels-add-cdc-subnets]}
-
-1. В сеть сетевого стыка Cloud Direct Connect `external-vni-10XX1` добавьте {linkto(../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=подсеть с маской `/30`]}.
+1. В сеть сетевого стыка Cloud Direct Connect `external-vni-10XX1` добавьте [подсеть с маской `/30`](../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet).
 При добавлении переменных окружения укажите параметры:
 
    - `N_CIDR="192.168.0.0/30"`;
@@ -119,7 +141,7 @@ Cloud Direct Connect позволяет подключать сети вашей
    - CIDR: `192.168.0.0/30`;
    - UUID: `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`.
 
-1. В сеть сетевого стыка Cloud Direct Connect `external-vni-10XX2` добавьте {linkto(../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=подсеть с маской `/30`]}.
+1. В сеть сетевого стыка Cloud Direct Connect `external-vni-10XX2` добавьте [подсеть с маской `/30`](../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet).
 При добавлении переменных окружения укажите параметры:
 
    - `N_CIDR="192.168.1.0/30"`;
@@ -133,9 +155,9 @@ Cloud Direct Connect позволяет подключать сети вашей
    - CIDR: `192.168.1.0/30`;
    - UUID: `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`.
 
-## {heading(2. Добавьте подсеть для транзитной сети)[id=directconnect-dc-two-channels-add-transit-subnet]}
+## 2. Добавьте подсеть для транзитной сети {params[number=1.3;position=prefix;anchor=directconnect-dc-two-channels-add-transit-subnet]}
 
-В транзитную сеть добавьте {linkto(../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=подсеть с маской `/30`]}.
+В транзитную сеть добавьте [подсеть с маской `/30`](../../../../networks/vnet/how-to-guides/custom-subnet#vnet-custom-subnet).
 При добавлении переменных окружения укажите параметры:
 
 - `N_CIDR="192.168.2.0/30"`;
@@ -146,46 +168,46 @@ Cloud Direct Connect позволяет подключать сети вашей
 
 Запишите имя и CIDR подсети. В этом примере: `transit-subnet`, `192.168.2.0/30`.
 
-## {heading(3. Добавьте стандартный маршрутизатор)[id=directconnect-dc-two-channels-add-standart-router]}
+## 3. Добавьте стандартный маршрутизатор {params[number=1.4;position=prefix;anchor=directconnect-dc-two-channels-add-standart-router]}
 
-{linkto(../../../../networks/vnet/instructions/router#vnet-router-add)[text=Создайте]} стандартный маршрутизатор со следующими параметрами:
+[Создайте](../../../../networks/vnet/instructions/router#vnet-router-add) стандартный маршрутизатор со следующими параметрами:
 
 - **SDN**: `Sprut`. Поле отображается, если к проекту подключены SDN Sprut и Neutron.
 - **Название**: в этом примере `Standard router`.
 - **Подключение к внешней сети**: опция включена.
 
-## {heading(4. Добавьте продвинутый маршрутизатор)[id=directconnect-dc-two-channels-add-advanced-router]}
+## 4. Добавьте продвинутый маршрутизатор {params[number=1.5;position=prefix;anchor=directconnect-dc-two-channels-add-advanced-router]}
 
-{linkto(../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=Создайте]} продвинутый маршрутизатор со следующими параметрами:
+[Создайте](../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add) продвинутый маршрутизатор со следующими параметрами:
 
 - **Название**: в этом примере `Advanced router`.
 - **SNAT**: опция выключена.
 
-## {heading(5. Настройте сетевые интерфейсы продвинутого маршрутизатора)[id=directconnect-dc-two-channels-advanced-network-configure]}
+## 5. Настройте сетевые интерфейсы продвинутого маршрутизатора {params[number=1.6;position=prefix;anchor=directconnect-dc-two-channels-advanced-network-configure]}
 
-1. {linkto(../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=Добавьте]} интерфейс продвинутого маршрутизатора, направленный в виртуальную сеть:
+1. [Добавьте](../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add) интерфейс продвинутого маршрутизатора, направленный в виртуальную сеть:
 
    - **Название**: `transit-net-iface`;
    - **Подсеть**: `transit-subnet`;
    - **IP-адрес интерфейса**: `192.168.2.1`.
 
-1. {linkto(../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=Добавьте]} интерфейс продвинутого маршрутизатора, направленный в сеть Cloud Direct Connect `external-vni-10XX1`:
+1. [Добавьте](../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add) интерфейс продвинутого маршрутизатора, направленный в сеть Cloud Direct Connect `external-vni-10XX1`:
 
    - **Название**: `dc-iface1`;
    - **Подсеть**: `dc-subnet1`;
    - **IP-адрес интерфейса**: `192.168.0.1`.
 
-1. {linkto(../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=Добавьте]} интерфейс продвинутого маршрутизатора, направленный в сеть Cloud Direct Connect `external-vni-10XX1`:
+1. [Добавьте](../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add) интерфейс продвинутого маршрутизатора, направленный в сеть Cloud Direct Connect `external-vni-10XX1`:
 
    - **Название**: `dc-iface2`;
    - **Подсеть**: `dc-subnet2`;
    - **IP-адрес интерфейса**: `192.168.1.1`.
 
-## {heading(6. Настройте сетевые интерфейсы BGP-маршрутизаторов клиентской сети)[id=directconnect-dc-two-channels-client-network-configure]}
+## 6. Настройте сетевые интерфейсы BGP-маршрутизаторов клиентской сети {params[number=1.7;position=prefix;anchor=directconnect-dc-two-channels-client-network-configure]}
 
 1. Добавьте сетевые интерфейсы для первого маршрутизатора:
 
-   - Направленный в сети Cloud Direct Connect `dc-subnet1`. Этот интерфейс поможет организовать связность между {var(cloud)} и клиентской сетью.
+   - Направленный в сети Cloud Direct Connect `dc-subnet1`. Этот интерфейс поможет организовать связность между VK Cloud и клиентской сетью.
    - Направленный в клиентскую сеть, где расположен BGP-маршрутизатор. Этот интерфейс используется для подключения к ресурсам внутри сети. Количество таких интерфейсов зависит от структуры сети.
 
    В этом примере:
@@ -201,7 +223,9 @@ Cloud Direct Connect позволяет подключать сети вашей
 
 1. (Опционально) Если маршрутизатор поддерживает BFD, настройте BFD-протокол.
 
-   {cut(Пример настройки для MikroTik)}
+   <details>
+   <summary>Пример настройки для MikroTik</summary>
+
 
    1. Для добавления сетевых интерфейсов подключитесь к MikroTik по SSH и выполните команду:
 
@@ -239,11 +263,12 @@ Cloud Direct Connect позволяет подключать сети вашей
       add disabled=no interfaces=ether1
       ```
 
-   {/cut}
+   
+   </details>
 
 1. Добавьте сетевые интерфейсы для второго маршрутизатора:
 
-   - Направленный в сети Cloud Direct Connect `dc-subnet2`. Этот интерфейс поможет организовать связность между {var(cloud)} и клиентской сетью.
+   - Направленный в сети Cloud Direct Connect `dc-subnet2`. Этот интерфейс поможет организовать связность между VK Cloud и клиентской сетью.
    - Направленный в клиентскую сеть, где расположен BGP-маршрутизатор. Этот интерфейс используется для подключения к ресурсам внутри сети. Количество таких интерфейсов зависит от структуры сети.
 
    В этом примере:
@@ -259,7 +284,9 @@ Cloud Direct Connect позволяет подключать сети вашей
 
 1. (Опционально) Если маршрутизатор поддерживает BFD, настройте BFD-протокол.
 
-   {cut(Пример настройки для MikroTik)}
+   <details>
+   <summary>Пример настройки для MikroTik</summary>
+
 
    1. Для добавления сетевых интерфейсов подключитесь к MikroTik по SSH и выполните команду:
 
@@ -297,9 +324,10 @@ Cloud Direct Connect позволяет подключать сети вашей
       add disabled=no interfaces=ether1
       ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(7. Подключите транзитную сеть к стандартному маршрутизатору)[id=directconnect-dc-two-channels-connect-transit-network]}
+## 7. Подключите транзитную сеть к стандартному маршрутизатору {params[number=1.8;position=prefix;anchor=directconnect-dc-two-channels-connect-transit-network]}
 
 1. В [личном кабинете](https://msk.cloud.vk.ru/app) перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя транзитной сети `transit-net` и перейдите на вкладку **Настройка сети**.
@@ -312,9 +340,9 @@ Cloud Direct Connect позволяет подключать сети вашей
    1. Нажмите на имя транзитной сети `transit-net`, затем на имя подсети `transit-subnet` и перейдите на вкладку **Порты**.
    1. Убедитесь, что порт с IP-адресом шлюза зарегистрирован в подсети и имеет статус **Подключен**.
 
-## {heading(8. Настройте eBGP-соседство для продвинутого маршрутизатора через первую сеть стыка)[id=directconnect-dc-two-channels-ebgp-advanced-first]}
+## 8. Настройте eBGP-соседство для продвинутого маршрутизатора через первую сеть стыка {params[number=1.9;position=prefix;anchor=directconnect-dc-two-channels-ebgp-advanced-first]}
 
-Чтобы настроить связь по BGP-протоколу, нужно добавить динамические маршруты и указать BGP-соседей. Для настройки динамической маршрутизации используйте приватные номера автономных сетей (ASN) из диапазона `64512`–`65534`.  Номера ASN на маршрутизаторах в {var(cloud)} и на стороне удаленной инфраструктуры должны отличаться. В примере будут использованы следующие номера:
+Чтобы настроить связь по BGP-протоколу, нужно добавить динамические маршруты и указать BGP-соседей. Для настройки динамической маршрутизации используйте приватные номера автономных сетей (ASN) из диапазона `64512`–`65534`.  Номера ASN на маршрутизаторах в VK Cloud и на стороне удаленной инфраструктуры должны отличаться. В примере будут использованы следующие номера:
 
 - `65512` для сети `customer-net`;
 - `64512` для сети `vkcloud-net`.
@@ -350,9 +378,9 @@ Cloud Direct Connect позволяет подключать сети вашей
 
 Все анонсы должны иметь зеленые маркеры.
 
-## {heading(9. Настройте eBGP-соседство для продвинутого маршрутизатора через вторую сеть стыка)[id=directconnect-dc-two-channels-ebgp-advanced-second]}
+## 9. Настройте eBGP-соседство для продвинутого маршрутизатора через вторую сеть стыка {params[number=1.10;position=prefix;anchor=directconnect-dc-two-channels-ebgp-advanced-second]}
 
-Чтобы настроить связь по BGP-протоколу, нужно добавить динамические маршруты и указать BGP-соседей. Для настройки динамической маршрутизации используйте приватные номера автономных сетей (ASN) из диапазона `64512`–`65534`.  Номера ASN на маршрутизаторах в {var(cloud)} и на стороне удаленной инфраструктуры должны отличаться. В примере будут использованы следующие номера:
+Чтобы настроить связь по BGP-протоколу, нужно добавить динамические маршруты и указать BGP-соседей. Для настройки динамической маршрутизации используйте приватные номера автономных сетей (ASN) из диапазона `64512`–`65534`.  Номера ASN на маршрутизаторах в VK Cloud и на стороне удаленной инфраструктуры должны отличаться. В примере будут использованы следующие номера:
 
 - `65512` для сети `customer-net`;
 - `64512` для сети `vkcloud-net`.
@@ -388,7 +416,7 @@ Cloud Direct Connect позволяет подключать сети вашей
 
 Все анонсы должны иметь зеленые маркеры.
 
-## {heading(10. Настройте BGP-соседство для маршрутизатора клиентской сети через первую сеть стыка)[id=directconnect-dc-two-channels-bgp-client-first]}
+## 10. Настройте BGP-соседство для маршрутизатора клиентской сети через первую сеть стыка {params[number=1.11;position=prefix;anchor=directconnect-dc-two-channels-bgp-client-first]}
 
 1. Подключитесь к маршрутизатору в вашей локальной сети.
 1. Укажите параметры для подключения по BGP-протоколу через сеть `external-vni-10XX1`:
@@ -403,7 +431,9 @@ Cloud Direct Connect позволяет подключать сети вашей
 1. Проверьте, что установлена связь с BGP-соседом. Если BGP-соединение установлено, в ответе должны прийти значения `keepalive-time` и `uptime`, отличные от нуля.
 1. Просмотрите все доступные BGP-маршруты. В списке маршрутов должны быть указаны сети `172.17.0.0/24` и `192.168.0.0/30`.
 
-{cut(Пример настройки для MikroTik)}
+<details>
+<summary>Пример настройки для MikroTik</summary>
+
 
 1. Подключитесь к MikroTik по SSH и выполните команду:
 
@@ -458,10 +488,9 @@ Cloud Direct Connect позволяет подключать сети вашей
    DAb 172.17.0.0/24  192.168.0.1        20
    D b 192.168.0.0/30 192.168.0.1        20
    ```
+</details>
 
-{/cut}
-
-## {heading(11. Настройте BGP-соседство для маршрутизатора клиентской сети через вторую сеть стыка)[id=directconnect-dc-two-channels-bgp-client-second]}
+## 11. Настройте BGP-соседство для маршрутизатора клиентской сети через вторую сеть стыка {params[number=1.12;position=prefix;anchor=directconnect-dc-two-channels-bgp-client-second]}
 
 1. Подключитесь к маршрутизатору в вашей локальной сети.
 1. Укажите параметры для подключения по BGP-протоколу через сеть `external-vni-10XX2`:
@@ -476,7 +505,9 @@ Cloud Direct Connect позволяет подключать сети вашей
 1. Проверьте, что установлена связь с BGP-соседом. Если BGP-соединение установлено, в ответе должны прийти значения `keepalive-time` и `uptime`, отличные от нуля.
 1. Просмотрите все доступные BGP-маршруты. В списке маршрутов должны быть указаны сети `172.17.0.0/24` и `192.168.0.0/30`.
 
-{cut(Пример настройки для MikroTik)}
+<details>
+<summary>Пример настройки для MikroTik</summary>
+
 
 1. Подключитесь к MikroTik по SSH и выполните команду:
 
@@ -533,10 +564,9 @@ Cloud Direct Connect позволяет подключать сети вашей
    DAb 172.17.0.0/24  192.168.1.1        20
    D b 192.168.1.0/30 192.168.1.1        20
    ```
+</details>
 
-{/cut}
-
-## {heading(12. Настройте статические маршруты в клиентскую сеть на стандартном маршрутизаторе)[id=directconnect-dc-two-channels-standart-static-routs]}
+## 12. Настройте статические маршруты в клиентскую сеть на стандартном маршрутизаторе {params[number=1.13;position=prefix;anchor=directconnect-dc-two-channels-standart-static-routs]}
 
 1. В [личном кабинете](https://msk.cloud.vk.ru/app/) перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Нажмите на имя стандартного маршрутизатора `Standard router` и перейдите на вкладку **Статические маршруты**.
@@ -545,7 +575,7 @@ Cloud Direct Connect позволяет подключать сети вашей
 1. Укажите промежуточный узел (Next HOP): IP-адрес продвинутого маршрутизатора.
 1. Нажмите кнопку **Добавить маршрут**.
 
-## {heading(13. Настройте статические маршруты в сеть виртуальных машин на продвинутом маршрутизаторе)[id=directconnect-dc-two-channels-advanced-static-routs]}
+## 13. Настройте статические маршруты в сеть виртуальных машин на продвинутом маршрутизаторе {params[number=1.14;position=prefix;anchor=directconnect-dc-two-channels-advanced-static-routs]}
 
 1. В [личном кабинете](https://msk.cloud.vk.ru/app/) перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Нажмите на имя продвинутого маршрутизатора `Advanced router` и перейдите на вкладку **Статические маршруты**.
@@ -554,7 +584,7 @@ Cloud Direct Connect позволяет подключать сети вашей
 1. Укажите промежуточный узел (Next HOP): IP-адрес стандартного маршрутизатора.
 1. Нажмите кнопку **Добавить**.
 
-## {heading(14. Добавьте статический маршрут в сеть виртуальных машин в BGP-анонс)[id=directconnect-dc-two-channels-bgp-static-route]}
+## 14. Добавьте статический маршрут в сеть виртуальных машин в BGP-анонс {params[number=1.15;position=prefix;anchor=directconnect-dc-two-channels-bgp-static-route]}
 
 1. В [личном кабинете](https://msk.cloud.vk.ru/app/) перейдите в раздел **Виртуальные сети** → **Маршрутизаторы**.
 1. Нажмите на имя продвинутого маршрутизатора `Advanced router` и перейдите на вкладку **Динамическая маршрутизация**.
@@ -568,7 +598,7 @@ Cloud Direct Connect позволяет подключать сети вашей
 1. Нажмите кнопку **Добавить**.
 1. Перезагрузите машины `172.17.0.8` и `10.0.0.5`, чтобы маршруты попали в их маршрутную сеть.
 
-## {heading(15. Проверьте работоспособность)[id=directconnect-dc-two-channels-check]}
+## 15. Проверьте работоспособность {params[number=1.16;position=prefix;anchor=directconnect-dc-two-channels-check]}
 
 Отправьте `ping` или `traceroute` из одной сети до машины в подключенной сети. Если из другой сети приходит ответ, то настройка связности сетей выполнена правильно.
 
@@ -583,10 +613,10 @@ Cloud Direct Connect позволяет подключать сети вашей
 
 IP-адрес должен отвечать на пинг.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=directconnect-dc-two-channels-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.17;position=prefix;anchor=directconnect-dc-two-channels-delete]}
 
 Если созданные ресурсы вам больше не нужны, удалите их:
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Удалите]} виртуальную машину.
-1. {linkto(../../../../networks/vnet/instructions/router#vnet-router-delete)[text=Удалите]} маршрутизаторы.
-1. Удалите {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=подсети]} и {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=сети]}: транзитную и для размещения виртуальных машин.
+1. [Удалите](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) виртуальную машину.
+1. [Удалите](../../../../networks/vnet/instructions/router#vnet-router-delete) маршрутизаторы.
+1. Удалите [подсети](../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) и [сети](../../../../networks/vnet/instructions/net#vnet-net-delete): транзитную и для размещения виртуальных машин.

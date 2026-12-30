@@ -1,21 +1,35 @@
-# {heading(Ports)[id=vnet-ports]}
+# Ports {params[number=1;position=prefix;anchor=vnet-ports]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 You can manage OpenStack ports: view ports, add, edit and delete them.
 
-{note:warn}
+<warn>
+
+
 
 - All of the following operations are not available on the external network.
 - You cannot manage `SNAT` device ports.
 
-{/note}
+</warn>
 
-## {heading(Viewing a list of ports and port information)[id=vnet-ports-view]}
+## Viewing a list of ports and port information {params[number=1.1;position=prefix;anchor=vnet-ports-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -29,9 +43,10 @@ You can manage OpenStack ports: view ports, add, edit and delete them.
 
    Its information will be displayed.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -75,15 +90,19 @@ openstack subnet list --help
 openstack port show --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Adding a port {params[number=1.2;position=prefix;anchor=vnet-ports-add]}
 
-## {heading(Adding a port)[id=vnet-ports-add]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -99,9 +118,10 @@ openstack port show --help
 
 1. Click the **Create port** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -117,17 +137,21 @@ For detailed information on supported parameters, run the command:
 openstack port create --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Enabling and disabling a port {params[number=1.3;position=prefix;anchor=vnet-ports-on-off]}
 
-## {heading(Enabling and disabling a port)[id=vnet-ports-on-off]}
+### Enabling a port {params[number=1.3.1;position=prefix;anchor=vnet-ports-on]}
 
-### {heading(Enabling a port)[id=vnet-ports-on]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 This is a group operation: you can enable multiple disabled ports at once, if necessary, by selecting them using the checkboxes.
 
@@ -149,9 +173,10 @@ This is a group operation: you can enable multiple disabled ports at once, if ne
      1. Click ![ ](/en/assets/more-icon.svg "inline") for the required port and select **Enable port**.
      1. Confirm the operation.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -169,17 +194,21 @@ For detailed information on supported parameters, run the command:
 openstack port set --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Disabling a port)[id=vnet-ports-off]}
+### Disabling a port {params[number=1.3.2;position=prefix;anchor=vnet-ports-off]}
 
 A disabled port does not allow any traffic to pass through.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: you can disable multiple enabled ports at once, if necessary, by selecting them using the checkboxes.
 
@@ -201,9 +230,10 @@ This is a group operation: you can disable multiple enabled ports at once, if ne
      1. Click ![ ](/en/assets/more-icon.svg "inline") for the required port and select **Disable port**.
      1. Confirm the operation.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -221,15 +251,19 @@ For detailed information on supported parameters, run the command:
 openstack port set --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing a port {params[number=1.4;position=prefix;anchor=vnet-ports-edit]}
 
-## {heading(Editing a port)[id=vnet-ports-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -245,9 +279,10 @@ openstack port set --help
 
 1. Click the **Save changes** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -279,27 +314,95 @@ For detailed information on supported parameters, run the command:
 openstack port set --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Configuring security groups for a port {params[number=1.5;position=prefix;anchor=vnet-ports-sg-manage]}
 
-## {heading(Configuring security groups for a port)[id=vnet-ports-sg-manage]}
+### Assigning a security group to a port {params[number=1.5.1;position=prefix;anchor=vnet-ports-sg-set]}
 
-### {heading(Assigning a security group to a port)[id=vnet-ports-sg-set]}
 
-{include(/en/_includes/_sg-port-set.md)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-### {heading(Unassigning a security group from a port)[id=vnet-ports-sg-unset]}
 
-{include(/en/_includes/_sg-port-unset.md)}
 
-## {heading(Configuring IP Source Guard for a port)[id=vnet-ports-ip-source-guard-manage]}
+1. Make sure the OpenStack client [is installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), and [authenticate](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. [Get the name or ID](../../../../networks/vnet/instructions/ports#vnet-ports-view) of the desired port.
+1. [Get the name or ID](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view) of the desired security group.
+1. Assign the security group to the port:
+
+   ```console
+   openstack port set --security-group <GROUP_NAME_OR_ID> <PORT_NAME_OR_ID>
+   ```
+
+</tabpanel>
+</tabs>
+
+
+### Unassigning a security group from a port {params[number=1.5.2;position=prefix;anchor=vnet-ports-sg-unset]}
+
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. Make sure the OpenStack client [is installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), and [authenticate](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. [Get the name or ID](../../../../networks/vnet/instructions/ports#vnet-ports-view) of the desired port.
+1. [Get the name or ID](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view) of the desired security group.
+1. Detach from the port:
+
+   <tabs>
+   <tablist>
+   <tab>One security group</tab>
+   <tab>All security groups</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   openstack port unset --security-group <GROUP_NAME_OR_ID> <PORT_NAME_OR_ID>
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   openstack port set --no-security-group <PORT_NAME_OR_ID>
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>
+
+</tabpanel>
+</tabs>
+
+
+## Configuring IP Source Guard for a port {params[number=1.6;position=prefix;anchor=vnet-ports-ip-source-guard-manage]}
 
 This mechanism allows only traffic for which the source IP address is in the `allowed-address` list to be allowed to leave the port.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -331,21 +434,27 @@ openstack port set --help
 openstack port unset --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a port {params[number=1.7;position=prefix;anchor=vnet-ports-delete]}
 
-## {heading(Deleting a port)[id=vnet-ports-delete]}
+<info>
 
-{note:info}
+
 
 It is not possible to delete a port if it is in use by the router.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: you can delete multiple ports at once, if necessary, by selecting them using the checkboxes.
 
@@ -367,9 +476,10 @@ This is a group operation: you can delete multiple ports at once, if necessary, 
      1. Click ![ ](/en/assets/more-icon.svg "inline") for the required port and select **Delete port**.
      1. Confirm the operation.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure the OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and you can [authorize](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in it.
 
@@ -387,6 +497,5 @@ For detailed information on supported parameters, run the command:
 openstack port delete --help
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

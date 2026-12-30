@@ -1,57 +1,85 @@
-# {heading(Terraform манифесті)[id=tf_manifest_steps]}
+# Terraform манифесті {params[number=1;position=prefix;anchor=tf_manifest_steps]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 image-based қолданбаның инфрақұрылым конфигурациясы `plans/<PLAN_NAME>/deployment/deploy.tf` Terraform манифесті арқылы `HashiCorp Configuration Language (HCL)` тілінде сипатталады (синтаксис — [ресми сайтта](https://developer.hashicorp.com/terraform/language/syntax/configuration)).
 
-`plans/<PLAN_NAME>/deployment/deploy.tf` манифестінде сервис инстансын орнатуға арналған инфрақұрылымды сипаттаңыз. {linkto(#tab_providers)[text=%number кестедегі]} провайдерлердің ресурстары мен деректер көздерін пайдаланыңыз.
+`plans/<PLAN_NAME>/deployment/deploy.tf` манифестінде сервис инстансын орнатуға арналған инфрақұрылымды сипаттаңыз. [1 кестедегі](#tab_providers) провайдерлердің ресурстары мен деректер көздерін пайдаланыңыз.
 
-{caption({counter(table)[id=numb_tab_providers]} кесте — Terraform провайдерлері)[align=right;position=above;id=tab_providers;number={const(numb_tab_providers)}]}
-[cols="2,5,2", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Манифесттегі белгіленуі
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_providers" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">1 кесте — Terraform провайдерлері</div>
+<div class="pp-caption-block__content">
 
-|VK CS
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 55.5555%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Манифесттегі белгіленуі</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Сервис инфрақұрылымын сипаттауға арналған ресурстар мен деректер көздерін қамтиды.
 
 Ресурстар мен деректер көздері [провайдердің ресми құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs) келтірілген.
 
-Ресурстарды жасауды сипаттайтын манифесттердің мазмұн мысалдары Terraform пайдалану бойынша [Практикалық нұсқаулар](/kz/tools-for-using-services/terraform/how-to-guides) бөліміндегі сценарийлерде келтірілген
-|
-`vkcs`
-
-|VK CS Infra (iVK CS)
-|
+Ресурстарды жасауды сипаттайтын манифесттердің мазмұн мысалдары Terraform пайдалану бойынша [Практикалық нұсқаулар](/kz/tools-for-using-services/terraform/how-to-guides) бөліміндегі сценарийлерде келтірілген</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`vkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS Infra (iVK CS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 VK CS провайдерінің мүмкіндіктерін кеңейтетін ресурстар мен деректер көздерін қамтиды. Мысалы, сервис инстансының күйін бақылауға, скрипттерді іске қосуға және олардың нәтижелерін орнату процесінде пайдалануға мүмкіндік беретін. Скрипттер үшін Bash және Python тілдері қолдау көрсетіледі.
 
-Ресурстар мен деректер көздері [VK CS Infra (iVK CS) провайдерінің анықтамалығы](../../../ivkcs) бөлімінде келтірілген
-|
-`ivkcs`
+Ресурстар мен деректер көздері [VK CS Infra (iVK CS) провайдерінің анықтамалығы](../../../ivkcs) бөлімінде келтірілген</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ivkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Null</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Провайдер ресурстары инфрақұрылым ресурстарымен тікелей байланыспайтын сыртқы процестерді немесе әрекеттерді іске қосу үшін пайдаланылады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`null`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Random</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Провайдер ресурстары (толығырақ — [провайдердің ресми құжаттамасында](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)) сервис инстансына кіру құпиясөздерін генерациялау үшін пайдаланылады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`random`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Провайдер ресурстары басқа ресурстар арасындағы өзара әрекеттесуді уақыт бойынша баптау үшін пайдаланылады. Мысалы, кідіріс немесе уақыт белгісін жасау</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`time`</p></td>
+</tr>
+</tbody>
+</table>
 
-|Null
-|
-Провайдер ресурстары инфрақұрылым ресурстарымен тікелей байланыспайтын сыртқы процестерді немесе әрекеттерді іске қосу үшін пайдаланылады
-|
-`null`
+</div>
+</div>
 
-|Random
-|
-Провайдер ресурстары (толығырақ — [провайдердің ресми құжаттамасында](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)) сервис инстансына кіру құпиясөздерін генерациялау үшін пайдаланылады
-|
-`random`
-
-|Time
-|
-Провайдер ресурстары басқа ресурстар арасындағы өзара әрекеттесуді уақыт бойынша баптау үшін пайдаланылады. Мысалы, кідіріс немесе уақыт белгісін жасау
-|
-`time`
-|===
-{/caption}
-
-## {heading(Terraform элементтері)[id=tf_elements]}
+## Terraform элементтері {params[number=1.1;position=prefix;anchor=tf_elements]}
 
 Манифестте Terraform негізгі элементтерін пайдаланыңыз:
 
@@ -60,61 +88,75 @@ VK CS провайдерінің мүмкіндіктерін кеңейтеті
 * `data-sources` — провайдерден белгілі бір ақпарат алуға мүмкіндік беретін деректер көздері. Мысалы, қолжетімді ВМ түрлерін алу немесе скрипттердің орындалу нәтижелерін алу.
 * `outputs` — шығыс параметрлері, манифесттің орындалу нәтижелері.
 
-## {heading(Terraform манифестіне арналған қадамдар)[id=tf_manifest_steps]}
+## Terraform манифестіне арналған қадамдар {params[number=1.2;position=prefix;anchor=tf_manifest_steps]}
 
-Terraform манифестінде сипатталатын негізгі және қосымша қадамдар {linkto(#pic_tf_steps)[text=%number суретте]} келтірілген.
+Terraform манифестінде сипатталатын негізгі және қосымша қадамдар [1 суретте](#pic_tf_steps) келтірілген.
 
-{caption({counter(pic)[id=numb_pic_tf_steps]} сурет — Terraform манифестіне арналған қадамдар)[align=center;position=under;id=pic_tf_steps;number={const(numb_pic_tf_steps)} ]}
-![pic1](../../../assets/steps_tf.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_tf_steps" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{note:err}
+<img src="../../../assets/steps_tf.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">1 сурет — Terraform манифестіне арналған қадамдар</div>
+</div>
+
+<err>
+
+
 
 Сервис орнатуын сипаттаудың нақты қадамдары қажетті инфрақұрылымға және нақты сервис үшін оның баптауларына байланысты.
 
-{/note}
+</err>
 
 Бұлттық платформада ВМ-де сервис орнатудың негізгі қадамдары:
 
-1. {linkto(../tf_manifest_variable#tf_manifest_variable)[text=Ресурстар конфигурациясына арналған кіріс айнымалыларды сипаттау]}.
-1. {linkto(../tf_manifest_image#tf_manifest_image)[text=Инфрақұрылымды сипаттау]}.
-1. {linkto(../tf_manifest_output#tf_manifest_output)[text=Шығыс параметрлерін сипаттау]}.
+1. [Ресурстар конфигурациясына арналған кіріс айнымалыларды сипаттау](../tf_manifest_variable#tf_manifest_variable).
+1. [Инфрақұрылымды сипаттау](../tf_manifest_image#tf_manifest_image).
+1. [Шығыс параметрлерін сипаттау](../tf_manifest_output#tf_manifest_output).
 
 Қосымша мүмкіндіктер:
 
-* {linkto(../tf_manifest_script#tf_manifest_script)[text=Скрипттерді пайдалану]}:
+* [Скрипттерді пайдалану](../tf_manifest_script#tf_manifest_script):
 
    * Сервис орнату немесе қайта орнату процесінде скрипттерді орындау.
    * Скрипттердің орындалу нәтижелерін манифесттің басқа ресурстарында пайдалану.
    * Скрипттердің орындалу нәтижелерін алу.
 
-* {linkto(../tf_manifest_monitoring#tf_manifest_monitoring)[text=%text]}.
+* [Мониторинг](../tf_manifest_monitoring#tf_manifest_monitoring).
 * Бұлттық платформаның DNS-ін пайдалану (толығырақ — [VK CS Infra (iVK CS) провайдерінің анықтамалығы](../../../ivkcs) бөлімінде).
 
-   {note:warn}
+   <warn>
+
+   
 
    Жасалған ресурс DNS-жазбаларын (мысалы, жоюды) бұлттық платформаның ЛК-нда басқару қолжетімсіз болады.
 
-   {/note}
-* {var(s3)} бакеттерін жасау (толығырақ — [VK CS Infra (iVK CS) провайдерінің анықтамалығы](../../../ivkcs) бөлімінде). Жасалған бакеттер бұлттық платформаның ЛК-нда көрсетіледі.
+   
+
+   </warn>
+* VK Object Storage бакеттерін жасау (толығырақ — [VK CS Infra (iVK CS) провайдерінің анықтамалығы](../../../ivkcs) бөлімінде). Жасалған бакеттер бұлттық платформаның ЛК-нда көрсетіледі.
 * Сервис орнату процесінде ВМ-ді қайта жүктеу (толығырақ — [VK CS Infra (iVK CS) провайдерінің анықтамалығы](../../../ivkcs) бөлімінде).
 
 Қосымша мүмкіндіктер iVK CS провайдерінің ресурстарымен қамтамасыз етіледі.
 
-{note:info}
+<info>
 
-iVK CS провайдерінің ресурстары үшін сервис орнату идентификаторын арнайы `instance_uuid` айнымалысы арқылы алыңыз (толығырақ — {linkto(../tf_manifest_variable#tf_manifest_variable)[text=%text]} бөлімінде).
 
-{/note}
 
-ВМ мониторингі мен скрипттерді пайдалану арнайы сервистермен қамтамасыз етіледі (толығырақ — {linkto(../../ibservice_upload/ibservice_upload_package#ibservice_upload_package)[text=%text]} бөлімінде), олармен iVK CS провайдері өзара әрекеттеседі:
+iVK CS провайдерінің ресурстары үшін сервис орнату идентификаторын арнайы `instance_uuid` айнымалысы арқылы алыңыз (толығырақ — [Ресурстар конфигурациясына арналған кіріс айнымалылары](../tf_manifest_variable#tf_manifest_variable) бөлімінде).
+
+</info>
+
+ВМ мониторингі мен скрипттерді пайдалану арнайы сервистермен қамтамасыз етіледі (толығырақ — [Сервистік пакетті дүкенге жүктеу](../../ibservice_upload/ibservice_upload_package#ibservice_upload_package) бөлімінде), олармен iVK CS провайдері өзара әрекеттеседі:
 
 * Конфигурацияларды басқару сервисі.
 * Агент.
 
 Дайын манифест сервис пакетінің құрамында орнату жүйесіне жүктеледі (толығырақ — [image-based қолданбаны дүкенге жүктеу](../../ibservice_upload) бөлімінде).
 
-## {heading(Terraform манифестінің мысалы)[id=tf_manifest_example]}
+## Terraform манифестінің мысалы {params[number=1.3;position=prefix;anchor=tf_manifest_example]}
 
 Төменде келесілерді пайдалана отырып, бір ВМ-де Grafana сервисін орнатуға арналған манифест келтірілген:
 
@@ -122,7 +164,10 @@ iVK CS провайдерінің ресурстары үшін сервис о�
 * Бұлттық платформаның DNS-і.
 * Адрестің қолжетімділігі мониторингі.
 
-{caption(Grafana сервисіне арналған манифест мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Grafana сервисіне арналған манифест мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 
 # --------------------variables--------------------
@@ -479,4 +524,6 @@ output "s3_backup" {
   value = try(ivkcs_s3.s3_backup[0].id, "n/a")
 }
 ```
-{/caption}
+
+</div>
+</div>

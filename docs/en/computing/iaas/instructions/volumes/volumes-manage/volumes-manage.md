@@ -1,35 +1,37 @@
-# {heading(Volume management)[id=iaas-volumes-manage]}
+# Volume management {params[number=1;position=prefix;anchor=iaas-volumes-manage]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
 
-## {heading(Increasing volume size)[id=iaas-volumes-manage-disk-size]}
-{/ifdef}
+<info>
 
-{ifdef(public)}
 
-## {heading(Increasing volume size with VM reboot)[id=iaas-volumes-manage-disk-size]}
-{/ifdef}
+This article was translated with the help of artificial intelligence.
 
-{ifdef(public,private,private-pg,private-pdf,private-pg-pdf)}
-{note:warn}
+</info>
+
+
+
+## Increasing volume size with VM reboot {params[number=1.1;position=prefix;anchor=iaas-volumes-manage-disk-size]}
+
+<warn>
+
+
 - The volume size cannot be reduced.
 - Volumes of the High IOPS SSD and Low Latency NVMe types that have snapshots cannot be resized.
-{/note}
-{/ifdef}
 
-{ifdef(private-cert)}
-{note:warn}
-The volume size cannot be reduced.
-{/note}
-{/ifdef}
+</warn>
 
-{tabs}
 
-{tab(Personal account)}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Open the page with the desired list of volumes.
 
    - All volumes: go to the **Cloud Computing** → **Volumes** section.
@@ -54,13 +56,14 @@ The volume size cannot be reduced.
 
 1. In the window that opens, specify the **Volume size**.
 1. Click **Save**.
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Reboot]} the VM.
+1. [Reboot](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) the VM.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
+
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 1. Output the list of volumes:
 
    ```console
@@ -70,29 +73,9 @@ The volume size cannot be reduced.
 1. Check the volume status in the `Status` column. Successful expansion is guaranteed only for volumes with the `available` or `in-use` status.
 1. Copy the volume ID.
 
-   {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-1. Stop the VM whose volume size needs to be changed:
-
-   ```console
-   openstack volume set --size <SIZE> <VOLUME_ID>
-   ```
-   
-1. Detach the volume from the instance or {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=replace the root volume]}.
-
-   {note:warn}
-   Replacing the root volume, including resizing it, can only be done through the management console.
-   {/note}
-
-   Command to detach the volume from the VM:
-
-   ```console
-   openstack server remove volume <VM_ID> <VOLUME_ID>
-   ```
-   {/ifdef}
 
 1. Increase the volume size by specifying the new size in gigabytes.
 
-   {ifdef(public)}
    - If the volume is detached from the VM (`Status`: `available`):
 
      ```console
@@ -104,45 +87,49 @@ The volume size cannot be reduced.
      ```console
      cinder extend <VOLUME_ID> <SIZE>
      ```
-   {/ifdef}
-   {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-   ```console
-   openstack volume set --size <SIZE> <VOLUME_ID>
-   ```
-   {/ifdef}
+   
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Reboot]} the VM.
+1. [Reboot](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) the VM.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{ifdef(public)}
+## Increasing volume size without VM reboot {params[number=1.2;position=prefix;anchor=iaas-volumes-manage-disk-size-not-restart]}
 
-## {heading(Increasing volume size without VM reboot)[id=iaas-volumes-manage-disk-size-not-restart]}
+<warn>
 
-{note:warn}
+
 - The volume size cannot be reduced.
 - Volumes of the High IOPS SSD and Low Latency NVMe types that have snapshots cannot be resized.
-{/note}
 
-1. {linkto(#iaas-volumes-manage-disk-size)[text=Increase]} the size of the virtual volume in the {var(cloud)} management console or via OpenStack CLI, but do not reboot the VM. This will change the volume size, but will not change the size of the volume partitions in the OS.
+</warn>
+
+1. [Increase](#iaas-volumes-manage-disk-size) the size of the virtual volume in the VK Cloud management console or via OpenStack CLI, but do not reboot the VM. This will change the volume size, but will not change the size of the volume partitions in the OS.
 1. Increase the size of the volume partitions in the VM operating system:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Windows)}
-
-   1. Connect to the VM via {linkto(../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-win#iaas-vm-connect-win)[text=RDP]} or through the {linkto(../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console)[text=console]}.
+   1. Connect to the VM via [RDP](../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-win#iaas-vm-connect-win) or through the [console](../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console).
    1. Open the Disk Management tool (`diskmgmt.msc`) with administrator rights.
    1. In the context menu of the desired partition, select **Extend Volume**.
    1. [Increase the disk size](https://learn.microsoft.com/en-us/windows-server/storage/disk-management/extend-a-basic-volume).
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Linux)}
-
-   1. Connect to the VM via {linkto(../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=SSH]} or through the {linkto(../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console)[text=console]}.
+   1. Connect to the VM via [SSH](../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) or through the [console](../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console).
    1. Find out which volume partitions exist on the VM and what file systems they use. To do this, run the command:
 
       ```console
@@ -161,41 +148,52 @@ The volume size cannot be reduced.
 
    1. Increase the file system size to the partition size. Depending on the file system of the directory, use the command:
 
-      {tabs}
-
-      {tab(Ext1, Ext2, Ext3, Ext4)}
+      <tabs>
+      <tablist>
+      <tab>Ext1, Ext2, Ext3, Ext4</tab>
+      <tab>XFS</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       sudo resize2fs /dev/vda1 # there must be no space before 1
       ```
 
-      {/tab}
-
-      {tab(XFS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       sudo xfs_growfs -d /dev/vda1
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Use the `df -Th` command to verify that the partition size has changed.
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+## Volume cloning {params[number=1.3;position=prefix;anchor=iaas-volumes-manage-clone-volume]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{/ifdef}
 
-## {heading(Volume cloning)[id=iaas-volumes-manage-clone-volume]}
 
-{tabs}
-
-{tab(Personal account)}
-
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Open the page with the desired list of volumes.
 
    - All volumes: go to the **Cloud Computing** → **Volumes** section.
@@ -221,12 +219,13 @@ The volume size cannot be reduced.
 1. On the page that opens, specify the parameters of the new volume.
 1. Click the **Create volume** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=Determine]}:
+
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. [Determine](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list):
 
    - the desired volume type;
    - its name in the API;
@@ -250,55 +249,24 @@ The volume size cannot be reduced.
    openstack volume create --type <VOLUME_TYPE_ID> --size <SIZE> --availability-zone <AVAILABILITY_ZONE> --source <VOLUME_ID> <NAME>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{ifndef(public)}
+## Changing the volume type {params[number=1.4;position=prefix;anchor=iaas-volumes-manage-chance-disk-type]}
 
-## {heading(Renaming a volume)[id=iaas_volumes_manage_rename]}
+To change the volume type to Low Latency NVMe, contact [technical support](/en/contacts) and request access to [high-performance configurations](../../../../../computing/iaas/concepts/vm/cpu-generation#iaas-cpu-generation) and volumes. The other [volume types](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) are available by default in all configurations.
 
-1. {linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]} the {var(cloud)} management console.
-1. Open the page with the desired list of volumes.
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-    - All volumes: go to the **Cloud Computing** → **Volumes** section.
-    - Volumes of a specific virtual machine:
 
-        1. Go to the **Cloud Computing** → **Virtual Machines** section.
-        1. In the list of virtual machines, click the name of the VM whose volume type needs to be changed.
-        1. On the VM page, go to the **Volumes** tab.
 
-1. Use one of the following methods to open the volume renaming window.
-
-   - Via the volume context menu:
-
-       1. In the list of volumes, click ![ ](../../../../../assets/more-icon.svg "inline") for the desired volume.
-       1. Select **Rename volume**.
-
-   - On the volume page:
-
-       1. Click the name of the volume whose type you want to change.
-       1. On the volume page, go to the **General Information** tab.
-       1. Above the table with volume parameters, click the **Rename volume** button.
-
-   {note:info}
-   If the **Rename volume** option is inactive, {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=detach the volume]} from the VM.
-   {/note}
-
-1. Enter the new volume name and click the **Save** button.
-{/ifndef}
-
-## {heading(Changing the volume type)[id=iaas-volumes-manage-chance-disk-type]}
-
-{ifndef(private-cert)}
-To change the volume type to Low Latency NVMe, contact {ifdef(public)}[technical support](/en/contacts) and request access to {linkto(../../../../../computing/iaas/concepts/vm/cpu-generation#iaas-cpu-generation)[text=high-performance configurations]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}the {var(cloud)} administrator and request access to high-performance configurations{/ifdef} and volumes. The other {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=volume types]} are available by default in all configurations.
-{/ifndef}
-
-{tabs}
-
-{tab(Personal account)}
-
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Open the page with the desired list of volumes.
 
    - All volumes: go to the **Cloud Computing** → **Volumes** section.
@@ -321,18 +289,23 @@ To change the volume type to Low Latency NVMe, contact {ifdef(public)}[technical
      1. On the volume page, go to the **General Information** tab.
      1. Above the table with volume parameters, click the **Change volume type** button.
 
-   {note:info}
-   If the **Change volume type** option is inactive, {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=detach the volume]} from the VM.
-   {/note}
+   <info>
+
+   
+   If the **Change volume type** option is inactive, [detach the volume](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) from the VM.
+   
+
+   </info>
 
 1. In the window that opens, select the **Volume type** and click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=Choose]} the new volume type and determine its name in the API.
+
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. [Choose](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) the new volume type and determine its name in the API.
 1. Review the list of available volume types and copy the ID of the type corresponding to the name in the API.
 
    ```console
@@ -351,19 +324,23 @@ To change the volume type to Low Latency NVMe, contact {ifdef(public)}[technical
    openstack volume set --type <VOLUME_TYPE_ID> --retype-policy on-demand <VOLUME_ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Changing the "bootable" attribute {params[number=1.5;position=prefix;anchor=iaas-volumes-manage-changing-bootable-attribute]}
 
-## {heading(Changing the "bootable" attribute)[id=iaas-volumes-manage-changing-bootable-attribute]}
+A [bootable volume](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-root-boot) must contain the components and system files required to start and run the VM operating system.
 
-A {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-root-boot)[text=bootable volume]} must contain the components and system files required to start and run the VM operating system.
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Personal account)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Open the page with the desired list of volumes.
 
    - All volumes: go to the **Cloud Computing** → **Volumes** section.
@@ -388,11 +365,12 @@ A {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-di
 
 1. In the window that opens, click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
+
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 1. Run the required command.
 
    - Make the volume bootable:
@@ -413,45 +391,65 @@ A {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-di
    openstack volume show <VOLUME_ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Setting billing labels {params[number=1.6;position=prefix;anchor=iaas-volumes-manage-labels]}
 
-{ifdef(public)}
-## {heading(Setting billing labels)[id=iaas-volumes-manage-labels]}
 
-{include(/en/_includes/_billing-labels.md)[tags=description]}
+[Billing labels](/en/intro/billing/concepts/balance#billing-details-labels) are key/value pairs that help you analyze expenses by VK Cloud resources and split them into logical groups. The key provides the category by which you group expenses (for example, a project or environment), and the value provides for the indicator within this category. Labels are displayed in the [granular report](/en/intro/billing/concepts/balance#consumption-report) on resource consumption.
 
-{tabs}
-{tab(Management console)}
+You can only set labels for existing resources. A resource can have more than one label.
 
-1. [Go to](https://msk.cloud.vk.com/app/) your {var(cloud)} management console.
+
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
 1. Go to **Cloud Computing** → **Volumes**.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required volume and select **Add billing labels**.
 1. Assign a billing label to the volume in one of the following ways:
 
-   {include(/en/_includes/_billing-labels.md)[tags=steps]}
+   
+   
+   - Add a new label: specify the label key and value and click the ![ ](/en/assets/plus-icon.svg "inline") icon.
+   - Use an existing label: enable the **Show created labels** option and select the labels you need.
+   
+   
 
 1. Click the **Add** button.
 
    The added label will be displayed in the **Billing labels** column in the volume row.
 
-{/tab}
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
-## {heading(Deleting a volume)[id=iaas-volumes-manage-delete]}
+## Deleting a volume {params[number=1.7;position=prefix;anchor=iaas-volumes-manage-delete]}
 
-{note:err}
+<err>
+
+
 When a volume is deleted, all its snapshots will be deleted as well.
-{/note}
 
-{tabs}
+</err>
 
-{tab(Personal account)}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=Detach the volume]} from the VM.
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
+
+
+1. [Detach the volume](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) from the VM.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Open the page with the desired list of volumes.
 
    - All volumes: go to the **Cloud Computing** → **Volumes** section.
@@ -481,13 +479,14 @@ When a volume is deleted, all its snapshots will be deleted as well.
 
 1. In the window that opens, verify the volume name and click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=Detach the volume]} from the VM.
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. Output the list of volumes using the `openstack volume list` command and check its status: if the volume is attached to a VM (`Status`: `in-use`), {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=detach it]}.
+
+1. [Detach the volume](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) from the VM.
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. Output the list of volumes using the `openstack volume list` command and check its status: if the volume is attached to a VM (`Status`: `in-use`), [detach it](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk).
 1. Copy the volume ID.
 1. Delete the volume.
 
@@ -495,6 +494,5 @@ When a volume is deleted, all its snapshots will be deleted as well.
    openstack volume delete <VOLUME_ID>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

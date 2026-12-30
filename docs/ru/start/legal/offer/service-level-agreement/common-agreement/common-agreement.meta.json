@@ -1,14 +1,8 @@
 {
-  "title": "Общее соглашение об уровне Услуг",
-  "shortDescription": "",
-  "metaDescription": "",
-  "sectionTitle": "Общее соглашение об уровне Услуг",
-  "icon": "",
-  "weight": 1,
-  "uuid": "cedee32e-f567-4328-a18d-fc85678384ef",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Общее соглашение об уровне Услуг",
+    "shortDescription": "",
+    "metaDescription": "",
+    "sectionTitle": "Общее соглашение об уровне Услуг",
+    "icon": "",
+    "weight": 1
 }

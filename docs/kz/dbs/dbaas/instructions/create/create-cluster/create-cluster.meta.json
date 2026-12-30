@@ -1,19 +1,8 @@
 {
-  "title": "Кластер конфигурациясы",
-  "shortDescription": "Кластер конфигурациясында ДҚ инстансын қалай жайылтуға болады",
-  "metaDescription": "Cloud Databases VK Cloud: Кластер конфигурациясында ДҚ инстансын құру",
-  "sectionTitle": "Кластер конфигурациясы",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "3d7d36a6-4e67-4152-bd76-74bc5ebed72b"
+    "title": "Кластер конфигурациясы",
+    "shortDescription": "Кластер конфигурациясында ДҚ инстансын қалай жайылтуға болады",
+    "metaDescription": "Cloud Databases VK Cloud: Кластер конфигурациясында ДҚ инстансын құру",
+    "sectionTitle": "Кластер конфигурациясы",
+    "icon": "",
+    "weight": 2
 }

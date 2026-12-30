@@ -1,13 +1,13 @@
-# {heading(Организация VPN-туннеля с использованием SDN Sprut)[id=vnet-site-to-site-vpn]}
+# Организация VPN-туннеля с использованием SDN Sprut {params[number=1;position=prefix;anchor=vnet-site-to-site-vpn]}
 
-С помощью {linkto(../../../../../networks/directconnect/how-to-guides/dc-advanced-router#directconnect-dc-advanced-router)[text=продвинутого маршрутизатора]} вы можете настроить VPN-туннель между сетью вашей локальной инфраструктуры и виртуальными сетями {var(cloud)}.
+С помощью [продвинутого маршрутизатора](../../../../../networks/directconnect/how-to-guides/dc-advanced-router#directconnect-dc-advanced-router) вы можете настроить VPN-туннель между сетью вашей локальной инфраструктуры и виртуальными сетями VK Cloud.
 
 Чтобы показать настройку продвинутого маршрутизатора, будут связаны две независимые сети:
 
 - Клиентская сеть — внутренняя сеть заказчика.
-- Виртуальная сеть — находится в {var(cloud)} и подключена к платформенному маршрутизатору.
+- Виртуальная сеть — находится в VK Cloud и подключена к платформенному маршрутизатору.
 
-Для демонстрации настройки соединения в личном кабинете {var(cloud)} будут созданы:
+Для демонстрации настройки соединения в личном кабинете VK Cloud будут созданы:
 
 - продвинутый маршрутизатор `vRouter01`;
 - интерфейс маршрутизатора для доступа в интернет с адресом `212.233.88.21`;
@@ -25,14 +25,14 @@
 
 Топология сети выглядит следующим образом:
 
-![Топология сети](./assets/net-topologie.png){params[noBorder=true]}
+<img src="./assets/net-topologie.png" alt="Топология сети" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(Подготовительные действия)[id=vnet-site-to-site-vpn-prep]}
+## Подготовительные действия {params[number=1.1;position=prefix;anchor=vnet-site-to-site-vpn-prep]}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
-1. {linkto(../../../../../networks/vnet/instructions/net#vnet-net-add)[text=Создайте]} сеть со следующими параметрами:
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. [Создайте](../../../../../networks/vnet/instructions/net#vnet-net-add) сеть со следующими параметрами:
 
    - **Название сети**: `priv_net_demo`.
    - **SDN**: `Sprut`.
@@ -47,14 +47,14 @@
      - **Пул DHCP IP-адресов**: `10.10.2.100 - 10.10.2.200`.
      - **Приватный DNS**: убедитесь, что эта опция выбрана.
 
-1. {linkto(../../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=Создайте]} продвинутый маршрутизатор со следующими параметрами:
+1. [Создайте](../../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add) продвинутый маршрутизатор со следующими параметрами:
 
    - **Тип маршрутизатора**: `Продвинутый`.
    - **Название**: `vRouter01`.
    - **Зона доступности**: `Москва ME1`.
    - **SNAT**: включите опцию.
 
-1. {linkto(../../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=Добавьте]} два интерфейса созданному маршрутизатору:
+1. [Добавьте](../../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add) два интерфейса созданному маршрутизатору:
 
    - для подключения к приватной подсети;
    - для подключения к подсети с доступом в интернет.
@@ -66,23 +66,23 @@
    - **Указать IP-адрес интерфейса**: включите опцию.
    - **IP-адрес интерфейса**: `10.10.2.1`.
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте]} виртуальную машину со следующими параметрами:
+1. [Создайте](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) виртуальную машину со следующими параметрами:
 
    - **Имя виртуальной машины**: `test-vm`.
    - **Сеть**: `priv_net_demo`.
    
    Запишите внутренний IP-адрес виртуальной машины. В примере будет использован `10.10.2.213`.
 
-1. {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add)[text=Создайте]} группу безопасности `permit-remote-cidr-in`.
+1. [Создайте](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add) группу безопасности `permit-remote-cidr-in`.
 
-1. В группе безопасности `permit-remote-cidr-in` {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule)[text=добавьте]} правило для входящего трафика со следующими параметрами:
+1. В группе безопасности `permit-remote-cidr-in` [добавьте](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) правило для входящего трафика со следующими параметрами:
 
    - **Тип**: `Все протоколы и все порты`.
    - В блоке **Удаленный адрес** перейдите на вкладку **Диапазон IP адресов** и укажите CIDR приватной подсети: `192.168.5.0/24`.
 
-1. {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg)[text=Примените]} группу безопасности `permit-remote-cidr-in` к ВМ `test-vm`.
+1. [Примените](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg) группу безопасности `permit-remote-cidr-in` к ВМ `test-vm`.
 
-## {heading(1. Настройте VPN-туннель на стороне облачной сети)[id=vnet-site-to-site-vpn-cloud-network-tunnel]}
+## 1. Настройте VPN-туннель на стороне облачной сети {params[number=1.2;position=prefix;anchor=vnet-site-to-site-vpn-cloud-network-tunnel]}
 
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 1. Нажмите кнопку **Добавить VPN** или **Добавить**.
@@ -140,15 +140,20 @@
 
 1. Нажмите кнопку **Создать VPN-туннель**.
 
-## {heading(2. Настройте VPN-туннель на стороне клиентской сети)[id=vnet-site-to-site-vpn-client-network-tunnel]}
+## 2. Настройте VPN-туннель на стороне клиентской сети {params[number=1.3;position=prefix;anchor=vnet-site-to-site-vpn-client-network-tunnel]}
 
 Настройте оборудование MikroTik с использованием WinBox 4 или CLI.
 
 1. Подготовьте IPSec Profile:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Перейдите в раздел **IP** → **IPsec**.
    1. Перейдите на вкладку **Profile**.
@@ -168,9 +173,12 @@
 
    1. Нажмите кнопку **ОК**.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Выполните команду:
 
@@ -179,17 +187,27 @@
    add dh-group=modp2048 enc-algorithm=aes-256 hash-algorithm=sha256 lifetime=8h name=vk-dc-prof
    ```
 
-   {note:info}Для некоторых параметров используются значения по умолчанию. Они не задаются в строке запроса.{/note}
+   <info>
 
-   {/tab}
+   Для некоторых параметров используются значения по умолчанию. Они не задаются в строке запроса.
 
-   {/tabs}
+   </info>
+
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Подготовьте IPSec Proposal:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Перейдите в раздел **IP** → **IPsec**.
    1. Перейдите на вкладку **Proposal**.
@@ -204,9 +222,12 @@
 
    1. Нажмите кнопку **ОК**.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Выполните команду:
 
@@ -215,17 +236,27 @@
    add auth-algorithms=sha256 enc-algorithms=aes-256-cbc lifetime=2h name=vk-dc-prop pfs-group=modp2048
    ```
 
-   {note:info}Для некоторых параметров используются значения по умолчанию. Они не задаются в строке запроса.{/note}
+   <info>
 
-   {/tab}
+   Для некоторых параметров используются значения по умолчанию. Они не задаются в строке запроса.
 
-   {/tabs}
+   </info>
+
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Настройте IPsec Peer:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Перейдите в раздел **IP** → **IPsec**.
    1. Перейдите на вкладку **Peer**.
@@ -242,9 +273,12 @@
 
    1. Нажмите кнопку **ОК**.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Выполните команду:
 
@@ -253,15 +287,21 @@
    add address=212.233.88.21/32 exchange-mode=ike2 local-address=62.176.10.113 name=vk-dc-peer profile=vk-dc-prof
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Настройте IPsec Identity:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Перейдите в раздел **IP** → **IPsec**.
    1. Перейдите на вкладку **Identities**.
@@ -275,9 +315,12 @@
 
    1. Нажмите кнопку **ОК**.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Выполните команду:
 
@@ -288,15 +331,21 @@
    
    Здесь `<PSK>` — значение параметра **Ключ совместного использования (PSK)**, заданное при настройке VPN-туннеля на стороне облачной сети.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Подготовьте IPSec Policy:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Перейдите в раздел **IP** → **IPsec**.
    1. Перейдите на вкладку **Policy**.
@@ -317,9 +366,12 @@
 
    1. Нажмите кнопку **ОК**.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Выполните команду:
 
@@ -328,9 +380,10 @@
    add dst-address=10.10.2.0/24 peer=vk-dc-peer proposal=vk-dc-prop src-address=192.168.5.0/24 tunnel=yes
    ```
    
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Настройте исключения:
 
@@ -345,7 +398,7 @@
       add action=accept chain=srcnat comment=srcnat_fix_for_vk_dc_router dst-address=10.10.2.0/24 src-address=192.168.5.0/24
       ```
 
-   1. Настройте разрешение Firewall в цепочке Forward, чтобы разрешить прохождение трафика по направлению из сети {var(cloud)} в локальную сеть через IPsec VPN-туннель.
+   1. Настройте разрешение Firewall в цепочке Forward, чтобы разрешить прохождение трафика по направлению из сети VK Cloud в локальную сеть через IPsec VPN-туннель.
 
       Разрешающее правило должно располагаться выше правила, которое запрещает неизвестный трафик, поступающий на интерфейс.
 
@@ -366,7 +419,7 @@
       add action=change-mss chain=forward dst-address=10.10.2.0/24 new-mss=1360 protocol=tcp src-address=192.168.5.0/24 tcp-flags=syn tcp-mss=!0-1360
       ```
 
-## {heading(3. Проверьте статус VPN-туннеля)[id=vnet-site-to-site-vpn-check]}
+## 3. Проверьте статус VPN-туннеля {params[number=1.4;position=prefix;anchor=vnet-site-to-site-vpn-check]}
 
 1. Проверьте статус на стороне облачной сети:
 
@@ -376,7 +429,9 @@
       openstack vpn service list
       ```
 
-      {cut(Пример вывода команды)}
+      <details>
+      <summary>Пример вывода команды</summary>
+
       ```console
       +--------------------------------------+------+--------------------------------------+--------+--------+-------+--------+
       | ID                                   | Name | Router                               | Subnet | Flavor | State | Status |
@@ -384,7 +439,8 @@
       | 7a60f4c3-5684-43d8-b5d7-a0********** |      | 9556d397-97e7-4daf-8ee4-f9********** | None   |        | True  | ACTIVE |
       +--------------------------------------+------+--------------------------------------+--------+--------+-------+--------+
       ```
-      {/cut}
+      
+      </details>
 
    1. Выведите детальную информацию о сервисе:
 
@@ -392,7 +448,9 @@
       openstack vpn service show 7a60f4c3-5684-43d8-b5d7-a0**********
       ```
 
-      {cut(Пример вывода команды)}
+      <details>
+      <summary>Пример вывода команды</summary>
+
       ```console
       +--------------+--------------------------------------+
       | Field        | Value                                |
@@ -414,23 +472,32 @@
       | updated_at   | 2024-12-27T18:36:27                  |
       +--------------+--------------------------------------+
       ```
-      {/cut}
+      
+      </details>
 
       Состояние `Active` означает, что сервис активен и трафик может передаваться между удаленными площадками.
 
 1. Проверьте статус на стороне клиентской сети:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Перейдите в раздел **IP** → **IPsec**.
    1. Перейдите на вкладку **Policy**.
    1. Проверьте статус настроенной политики: в столбце **PH2 State** должно отображаться `established`.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Выполните команду:
 
@@ -438,17 +505,21 @@
    ip ipsec policy print detail where peer=vk-dc-peer
    ```
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
    ```console
    Flags: T - template; B - backup; X - disabled, D - dynamic, I - invalid, A - active; * - default
    0   A  peer=vk-dc-peer tunnel=yes src-address=192.168.5.0/24 src-port=any dst-address=10.10.2.0/24 dst-port=any protocol=all action=encrypt level=require ipsec-protocols=esp
    sa-src-address=62.176.10.113 sa-dst-address=212.233.88.21 proposal=vk-dc-prop ph2-count=1 ph2-state=established
    ```
-   {/cut}
+   
+   </details>
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Проверьте связность между подсетями `192.168.5.0/24` и `10.10.2.0/24`, используя ICMP Ping:
 
@@ -459,7 +530,9 @@
       ping 10.10.2.213 -c 3
       ```
 
-      {cut(Пример вывода команды)}
+      <details>
+      <summary>Пример вывода команды</summary>
+
       ```console
       PING 10.10.2.213 (10.10.2.213) 56(84) bytes of data.
       64 bytes from 10.10.2.213: icmp_seq=1 ttl=64 time=4.715 ms
@@ -470,21 +543,25 @@
       3 packets transmitted, 3 received, 0% packet loss, time 2026ms
       rtt min/avg/max/mdev = 4.249/4.415/4.715/0.212 ms
       ```
-      {/cut}
+      
+      </details>
 
       IP-адрес должен отвечать на пинг.
 
-{note:info}
+<info>
+
+
 Если подключение установлено и его статус `established`, но трафик между узлами в подсетях не передается:
 
-- в личном кабинете {var(cloud)} проверьте настройки NAT и групп безопасности;
+- в личном кабинете VK Cloud проверьте настройки NAT и групп безопасности;
 - в клиентской сети проверьте настройки физического или виртуального оборудования, которое используется для организации IPsec VPN.
-{/note}
 
-## {heading(Удалите неиспользуемые ресурсы)[id=vnet-site-to-site-vpn-delete]}
+</info>
+
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=vnet-site-to-site-vpn-delete]}
 
 Если созданные ресурсы вам больше не нужны, удалите их:
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Удалите]} виртуальную машину.
-1. {linkto(../../../../../networks/vnet/instructions/router#vnet-router-delete)[text=Удалите]} маршрутизатор.
-1. Удалите {linkto(../../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=подсеть]} и {linkto(../../../../../networks/vnet/instructions/net#vnet-net-delete)[text=сеть]}, в которой была размещена ВМ.
+1. [Удалите](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) виртуальную машину.
+1. [Удалите](../../../../../networks/vnet/instructions/router#vnet-router-delete) маршрутизатор.
+1. Удалите [подсеть](../../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) и [сеть](../../../../../networks/vnet/instructions/net#vnet-net-delete), в которой была размещена ВМ.

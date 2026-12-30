@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The network of a load balancer cannot be changed, so you need to create a new load balancer in the SDN Sprut and configure it. To migrate a load balancer to SDN Sprut:
 

@@ -1,5 +1,12 @@
-# {heading(Cloud Alerting)[id=alerting]}
+# Cloud Alerting {params[number=1;position=prefix;anchor=alerting]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұлттық сервистердің негізгі метрикаларындағы өзгерістер туралы хабарландыру сервисі.

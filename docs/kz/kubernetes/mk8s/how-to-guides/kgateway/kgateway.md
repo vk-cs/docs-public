@@ -1,17 +1,24 @@
-# {heading(Kgateway пайдалану)[id=mk8s-kgateway]}
+# Kgateway пайдалану {params[number=1;position=prefix;anchor=mk8s-kgateway]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../../concepts/addons-and-settings/addons#mk8s-addons-kgateway)[text=Kgateway]} аддонын Kubernetes кластеріндегі трафикті [Gateway API](https://gateway-api.sigs.k8s.io/) арқылы бағыттау және сұрауларды тестілік қолданбаға жіберу үшін пайдаланыңыз.
 
-## {heading(Дайындық қадамдары)[id=mk8s-kgateway-prepare]}
+<info>
 
-1. Егер әлі жасалмаған болса, өзекті нұсқадағы кластерді {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=жасаңыз]}.
-1. Егер әлі жасалмаған болса, `kubectl` утилитасын {linkto(../../connect/kubectl#mk8s-kubectl)[text=орнатып, баптаңыз]}.
-1. `kubectl` көмегімен кластерге {linkto(../../connect/kubectl#mk8s-kubectl-check-connection)[text=қосылыңыз]}.
-1. Егер әлі жасалмаған болса, {linkto(../../instructions/addons/advanced-installation/install-advanced-kgateway#mk8s-install-advanced-kgateway)[text=Kgateway аддонын орнатыңыз]}.
 
-## {heading({counter(kgateway)}. Тестілік қолданбаны жасаңыз)[id=mk8s-kgateway-app]}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Kgateway](../../concepts/addons-and-settings/addons#mk8s-addons-kgateway) аддонын Kubernetes кластеріндегі трафикті [Gateway API](https://gateway-api.sigs.k8s.io/) арқылы бағыттау және сұрауларды тестілік қолданбаға жіберу үшін пайдаланыңыз.
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-kgateway-prepare]}
+
+1. Егер әлі жасалмаған болса, өзекті нұсқадағы кластерді [жасаңыз](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2).
+1. Егер әлі жасалмаған болса, `kubectl` утилитасын [орнатып, баптаңыз](../../connect/kubectl#mk8s-kubectl).
+1. `kubectl` көмегімен кластерге [қосылыңыз](../../connect/kubectl#mk8s-kubectl-check-connection).
+1. Егер әлі жасалмаған болса, [Kgateway аддонын орнатыңыз](../../instructions/addons/advanced-installation/install-advanced-kgateway#mk8s-install-advanced-kgateway).
+
+## 1. Тестілік қолданбаны жасаңыз {params[number=1.2;position=prefix;anchor=mk8s-kgateway-app]}
 
 1. `httpbin` тестілік қолданбасы үшін `httpbin.yaml` манифест файлын жасаңыз:
 
@@ -63,11 +70,14 @@
 
 Манифесті қолдану нәтижесінде `httpbin` тестілік қолданбасы `Deployment` түрінде іске қосылады, сондай-ақ осы қолданбаға ішкі қолжетімділік үшін сервис жасалады. Kgateway кейіннен сыртқы HTTP-трафикті қабылдап, оны бағыттап, осы сервиске қайта жібереді.
 
-## {heading({counter(kgateway)}. Gateway объектісін жасаңыз)[id=mk8s-kgateway-gateway]}
+## 2. Gateway объектісін жасаңыз {params[number=1.3;position=prefix;anchor=mk8s-kgateway-gateway]}
 
-{note:warn}
-Gateway объектісі үшін {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} және {linkto(/kz/networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-мекенжайы]} жасалады. Оларды пайдалану {linkto(../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеледі]}.
-{/note}
+<warn>
+
+
+Gateway объектісі үшін [стандартты жүктеме теңгергіші](../../../../networks/balancing/concepts/about#balancing-load-balancer-types) және [Floating IP-мекенжайы](/kz/networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip) жасалады. Оларды пайдалану [тарифтеледі](../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
 
 1. Gateway API [түріндегі](https://gateway-api.sigs.k8s.io/reference/api-types/gateway/) `Gateway` ресурсы үшін `my-gateway.yaml` манифест файлын жасаңыз:
 
@@ -91,9 +101,9 @@ Gateway объектісі үшін {linkto(../../../../networks/balancing/conce
    kubectl apply -f my-gateway.yaml
    ```
 
-Манифесті қолдану нәтижесінде Kgateway `LoadBalancer` түріндегі сервисті жасайды. {var(cloud)} трафикті қабылдау үшін стандартты жүктеме теңгергішін автоматты түрде жасап, оған жария Floating IP-мекенжайын тағайындайды.
+Манифесті қолдану нәтижесінде Kgateway `LoadBalancer` түріндегі сервисті жасайды. VK Cloud трафикті қабылдау үшін стандартты жүктеме теңгергішін автоматты түрде жасап, оған жария Floating IP-мекенжайын тағайындайды.
 
-## {heading({counter(kgateway)}. HTTPRoute объектісін жасаңыз)[id=mk8s-kgateway-route]}
+## 3. HTTPRoute объектісін жасаңыз {params[number=1.4;position=prefix;anchor=mk8s-kgateway-route]}
 
 1. Kgateway үшін HTTP-трафикті бағыттау ережесін сипаттайтын Gateway API [түріндегі](https://gateway-api.sigs.k8s.io/reference/api-types/httproute/) `HTTPRoute` ресурсы үшін `my-route.yaml` манифест файлын жасаңыз:
 
@@ -120,7 +130,7 @@ Gateway объектісі үшін {linkto(../../../../networks/balancing/conce
 
 Манифесті қолдану нәтижесінде HTTP-сұраулар `httpbin` сервисіне жіберіледі.
 
-## {heading({counter(kgateway)}. Kgateway жұмысын тексеріңіз)[id=mk8s-kgateway-check]}
+## 4. Kgateway жұмысын тексеріңіз {params[number=1.5;position=prefix;anchor=mk8s-kgateway-check]}
 
 1. Жүктеме теңгергіші сыртқы IP-мекенжайын алғанша бірнеше минут күтіңіз және оны білу үшін келесі команданы орындаңыз:
 
@@ -143,7 +153,9 @@ Gateway объектісі үшін {linkto(../../../../networks/balancing/conce
 
    Сұрауға сәтті жауап Kgateway Gateway API ресурстарын дұрыс өңдеп, трафикті `httpbin` сервисіне бағыттайтынын білдіреді.
 
-   {cut(Сәтті жауап үлгісі)}
+   <details>
+   <summary>Сәтті жауап үлгісі</summary>
+
 
    ```console
    {
@@ -162,9 +174,10 @@ Gateway объектісі үшін {linkto(../../../../networks/balancing/conce
     "url": "http://100.70.151.108:8080/get"
    }
    ```
-   {/cut}
+   
+   </details>
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=mk8s-kgateway-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.6;position=prefix;anchor=mk8s-kgateway-delete]}
 
 Жұмыс істеп тұрған кластер тарифтеледі және есептеу ресурстарын тұтынады. Егер Kgateway аддонының жұмысын тексеру үшін жасалған Kubernetes ресурстары енді қажет болмаса, оларды жойыңыз:
 
@@ -174,4 +187,5 @@ Gateway объектісі үшін {linkto(../../../../networks/balancing/conce
    kubectl delete namespace httpbin
    ```
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.

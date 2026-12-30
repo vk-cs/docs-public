@@ -1,6 +1,13 @@
-# {heading(Жасау)[id=adb-create-adb]}
+# Жасау {params[number=1;position=prefix;anchor=adb-create-adb]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Дерекқорды жасау үшін
 [жеке кабинеттегі "Аналитикалық БД" бөліміне](https://kz.cloud.vk.kz/app/services/analytic-databases/) өтіп, 

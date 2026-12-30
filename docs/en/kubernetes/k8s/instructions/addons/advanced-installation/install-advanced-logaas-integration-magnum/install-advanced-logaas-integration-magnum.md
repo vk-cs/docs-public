@@ -1,9 +1,11 @@
 ## Before you begin
 
-{include(/en/_includes/_addon-prep.md)}
+
+1. Review the [system requirements](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) of the add-on to make sure you have enough resources to install it.
+1. (Optional) Perform [manual scaling](/en/kubernetes/mk8s/instructions/scale#scale_worker_nodes) of worker node groups or set up [automatic scaling](/en/kubernetes/mk8s/instructions/scale#autoscale_worker_nodes).
 1. Enable the [Cloud Logging](/en/monitoring-services/logging) service for the project, if not done so already. To do this, [contact technical support](mailto:support@mcs.mail.ru).
 
-## {heading(Installing add-on)[id=installing_addon]}
+## Installing add-on {params[anchor=installing_addon]}
 
 [Several installation options](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-install-features) are available for the add-on:
 
@@ -12,15 +14,25 @@
 
 Regardless of the selected installation option, the add-on is installed as [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) to all nodes of the cluster, including the master nodes.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Standard installation</tab>
+<tab>Quick installation</tab>
+</tablist>
+<tabpanel>
 
-{tab(Standard installation)}
+
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -35,19 +47,26 @@ Regardless of the selected installation option, the add-on is installed as [Daem
       - the namespace where to install the add-on
       - the [add-on settings code](#editing_addon_settings_code_during_installation)
 
-        {note:warn}
+        <warn>
+
+        
 
         Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-        {/note}
+        
+
+        </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    [Documentation of the Terraform provider VK Cloud](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/index.md) contains an example of using the resource [vkcs_kubernetes_addon](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_addon.md), which describes a single add-on. Data sources related to add-ons are also documented:
 
@@ -56,29 +75,38 @@ Regardless of the selected installation option, the add-on is installed as [Daem
 
    For more information about working with the provider, see [Terraform](/en/tools-for-using-services/terraform).
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. (Optional) [View logs](/en/monitoring-services/logging/instructions/view-logs) in the Cloud Logging service to make sure that the add-on is working properly.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Quick installation)}
 
-{note:info}
+
+<info>
+
+
 
 During quick installation, the add-on settings code is not edited.
 
 If this does not suit you, perform the **standard installation**.
 
-{/note}
+</info>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -96,9 +124,12 @@ If this does not suit you, perform the **standard installation**.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    [Documentation of the Terraform provider VK Cloud](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/index.md) contains an example of using the resource [vkcs_kubernetes_addon](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_addon.md), which describes a single add-on. Data sources related to add-ons are also documented:
 
@@ -107,17 +138,17 @@ If this does not suit you, perform the **standard installation**.
 
    For more information about working with the provider, see [Terraform](/en/tools-for-using-services/terraform).
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. (Optional) [View logs](/en/monitoring-services/logging/instructions/view-logs) in the Cloud Logging service to make sure that the add-on is working properly.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Editing add-on settings code during installation)[id=editing_addon_settings_code_during_installation]}
+## Editing add-on settings code during installation {params[anchor=editing_addon_settings_code_during_installation]}
 
 Editing the add-on code is applicable for a standard installation.
 
@@ -128,13 +159,15 @@ The full add-on settings code along with the description of the fields is availa
 
 Also on [GitHub](https://github.com/fluent/helm-charts/blob/main/charts/fluent-bit/values.yaml ) the Fluent Bit settings code is available, which serves as the basis for this add-on.
 
-{note:warn}
+<warn>
+
+
 
 Do not delete the fields that are required for the correct installation and operation of the add-on, or the values specified in these fields.
 
 There are comments in the add-on settings code that allow you to find such fields.
 
-{/note}
+</warn>
 
 Read more about [pipeline](https://docs.fluentbit.io/manual/pipeline) and [configuration file settings](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode/configuration-file) in the official documentation of Fluent Bit.
 
@@ -144,7 +177,9 @@ Before sending logs to the Cloud Logging service, the add-on performs the follow
 
 1. Determines the severity level of individual log entries. This is done using Fluent Bit [parsers](https://docs.fluentbit.io/manual/pipeline/filters/parser).
 
-   {cut(Table of supported levels)}
+   <details>
+   <summary>Table of supported levels</summary>
+
 
    The levels are sorted in ascending order of severity.
 
@@ -157,11 +192,14 @@ Before sending logs to the Cloud Logging service, the add-on performs the follow
    | `ERROR` | 1                   | Error messages            |
    | `FATAL` | 0                   | Critical error messages |
 
-   {/cut}
+   
+   </details>
 
 1. Adds additional metadata to the logs, which makes it easier to work with cluster logs (for example, searching for the necessary logs in Cloud Logging). Special Fluent Bit filters are used for this, [written in Lua](https://docs.fluentbit.io/manual/pipeline/filters/lua). This metadata contains, among other things, the severity level of logged events.
 
-   {cut(Learn more about metadata for determining the source of logs)}
+   <details>
+   <summary>Learn more about metadata for determining the source of logs</summary>
+
 
    For each log entry, identifiers are set that allow you to determine the source of logs when using Cloud Logging:
 
@@ -200,9 +238,12 @@ Before sending logs to the Cloud Logging service, the add-on performs the follow
        kube-system.kube-controller-manager
        ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(Learn more about other metadata with additional information about logs)}
+   <details>
+   <summary>Learn more about other metadata with additional information about logs</summary>
+
 
    Metadata fields with additional information about the logged event are added to log entries, which allows you to search in Cloud Logging, including by log metadata:
 
@@ -211,13 +252,19 @@ Before sending logs to the Cloud Logging service, the add-on performs the follow
    - `severity_num`: the severity level of the logged event in number form.
    - All fields of the JSON message: if logs are written in JSON format, then all fields of the JSON message, except `msg`, are added as metadata.
 
-   {/cut}
+   
+   </details>
 
 You can fine-tune the behavior of the add-on when working with severity levels using:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Custom filters</tab>
+<tab>Custom patterns</tab>
+</tablist>
+<tabpanel>
 
-{tab(Custom filters)}
+
 
 Set one or more rules for custom `CustomFilter` filters in the add-on code so that only logs with the specified minimum severity level get into Cloud Logging. These rules can be configured at the level of a specific namespace and at the level of specific pods in the namespace:
 
@@ -244,7 +291,9 @@ customFilter:
 
 It is the prefix that is configured for the pods so that you can receive logs from several replica pods that relate to the same [workload](https://kubernetes.io/docs/concepts/workloads/controllers/).
 
-{cut(Examples)}
+<details>
+<summary>Examples</summary>
+
 
 - The only rule applies at the level of the `kube-system` namespace.
 
@@ -277,12 +326,12 @@ customFilter:
       - podprefix: example-pod
         min_level: WARN
 ```
+</details>
 
-{/cut}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Custom patterns)}
 
 Set one or more rules for custom `customRegexp` pattern in the add-on code to set the required severity level for logs bypassing the standard add-on mechanisms. If part of the log entry matches the specified Lua [pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1), then this record is assigned the severity level specified in the rule. If there are no matches, then the record is assigned a severity level determined using the Fluent Bit parsers. This can be useful if the automatic level detection mechanism used in the add-on incorrectly determines the log level of a particular application.
 
@@ -327,7 +376,9 @@ customRegexp:
 
 It is the prefix that is configured for the pods so that you can receive logs from several replica pods that relate to the same [workload](https://kubernetes.io/docs/concepts/workloads/controllers/).
 
-{cut(Examples)}
+<details>
+<summary>Examples</summary>
+
 
 - The only rule applies at the level of the `kube-system` namespace.
 
@@ -370,9 +421,7 @@ customRegexp:
       - level: DEBUG
         reg_exp: "Debug trace"
 ```
+</details>
 
-{/cut}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

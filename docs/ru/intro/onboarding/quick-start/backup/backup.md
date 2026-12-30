@@ -1,4 +1,4 @@
-# {heading(Cloud Backup: настройте резервное копирование)[id=onboarding-backup]}
+# Cloud Backup: настройте резервное копирование {params[number=1;position=prefix;anchor=onboarding-backup]}
 
 [Cloud Backup](/ru/storage/backups/concepts/about) — сервис для создания и хранения резервных копий виртуальных машин, баз данных и аналитических баз данных. Вы можете настроить регулярное резервное копирование, а также создавать резервные копии вручную перед важными изменениями.
 
@@ -7,11 +7,15 @@
 Начните работу с сервисом Cloud Backup любым удобным способом:
 
 - Воспользуйтесь [инструкцией](#onboarding-backup-guide), чтобы протестировать восстановление удаленной ВМ из резервной копии.
-- Посмотрите {linkto(#onboarding-backup-video)[text=видео]} о работе с сервисом Cloud Backup.
+- Посмотрите [видео](#onboarding-backup-video) о работе с сервисом Cloud Backup.
 
-{note:info}Облачные ресурсы, создаваемые при резервном копировании, тарифицируются.{/note}
+<info>
 
-## {heading(Настройте резервное копирование)[id=onboarding-backup-guide]}
+Облачные ресурсы, создаваемые при резервном копировании, тарифицируются.
+
+</info>
+
+## Настройте резервное копирование {params[number=1.1;position=prefix;anchor=onboarding-backup-guide]}
 
 Пройдя все шаги этой инструкции, вы:
 
@@ -19,9 +23,9 @@
 1. [Удалите](#onboarding-backup-vm-delete) ВМ.
 1. [Восстановите](#onboarding-backup-vm-restore) ВМ из резервной копии.
 
-### {heading(Подготовительные шаги)[id=onboarding-backup-prepare]}
+### Подготовительные шаги {params[number=1.1.1;position=prefix;anchor=onboarding-backup-prepare]}
 
-1. Для тестирования {linkto(../../../../intro/onboarding/quick-start/create-vm#onboarding-create-vm)[text=создайте]} новую ВМ на базе Linux с именем `test-vm`.
+1. Для тестирования [создайте](../../../../intro/onboarding/quick-start/create-vm#onboarding-create-vm) новую ВМ на базе Linux с именем `test-vm`.
 1. Создайте на ВМ файл с произвольным содержимым, который будет использоваться для проверки восстановления из резервной копии.
 
    Пример команды для создания файла:
@@ -30,21 +34,21 @@
    echo "Успех" > test.txt
    ```
 
-### {heading(1. Создайте резервную копию вручную)[id=onboarding-backup-backup-create]}
+### 1. Создайте резервную копию вручную {params[number=1.1.2;position=prefix;anchor=onboarding-backup-backup-create]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления → Виртуальные машины**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужной ВМ и выберите **Создать бэкап**.
 1. Нажмите кнопку **Создать бэкап**.
 
 Резервная копия для ВМ `test-vm` появится в разделе **Cloud Backup → Резервное копирование** на вкладке **Ручное**.
 
-### {heading(2. Удалите ВМ)[id=onboarding-backup-vm-delete]}
+### 2. Удалите ВМ {params[number=1.1.3;position=prefix;anchor=onboarding-backup-vm-delete]}
 
 1. В списке виртуальных машин нажмите ![ ](../../../../assets/more-icon.svg "inline") для тестовой ВМ, которую необходимо удалить.
 1. Выберите пункт **Удалить** и подтвердите действие.
 
-### {heading(3. Восстановите ВМ из резервной копии)[id=onboarding-backup-vm-restore]}
+### 3. Восстановите ВМ из резервной копии {params[number=1.1.4;position=prefix;anchor=onboarding-backup-vm-restore]}
 
 1. Перейдите в раздел **Cloud Backup → Резервное копирование**.
 1. Перейдите на вкладку **Ручное**.
@@ -78,9 +82,9 @@
    Успех
    ```
 
-### {heading(Удалите неиспользуемые ресурсы)[id=onboarding-backup-delete]}
+### Удалите неиспользуемые ресурсы {params[number=1.1.5;position=prefix;anchor=onboarding-backup-delete]}
 
-Восстановленная виртуальная машина `test-vm-restored` {linkto(../../../../computing/iaas/tariffication#iaas-tariffication)[text=тарифицируется]}, а резервная копия занимает дисковое пространство в платном хранилище сервиса {var(s3)}. Если они вам больше не нужны:
+Восстановленная виртуальная машина `test-vm-restored` [тарифицируется](../../../../computing/iaas/tariffication#iaas-tariffication), а резервная копия занимает дисковое пространство в платном хранилище сервиса VK Object Storage. Если они вам больше не нужны:
 
 1. Удалите виртуальную машину `test-vm-restored`:
 
@@ -93,63 +97,91 @@
    1. Перейдите в раздел **Cloud Backup → Резервное копирование** на вкладку **Ручное**.
    1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для ВМ `test-vm`, выберите **Удалить** и подтвердите действие.
 
-## {heading(Видеоинструкции)[id=onboarding-backup-video]}
+## Видеоинструкции {params[number=1.2;position=prefix;anchor=onboarding-backup-video]}
 
 На видео показано ручное и автоматическое резервное копирование в сервисе Cloud Backup, а также создание плана резервного копирования.
 
-{cut(Ручное резервное копирование)}
+<details>
+<summary>Ручное резервное копирование</summary>
 
-{caption()[id=position=above;align=right;id=video_create_backup]}
-{video(https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239764&hd=3)[type=vkvideo]}
-{/caption}
 
-{/cut}
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--under">
+<div id="video_create_backup" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{cut(Автоматическое резервное копирование)}
+<div class="pp-video-container pp-video pp-video--align-left"><iframe src="https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239764&hd=3" frameborder="0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe></div>
 
-{caption()[id=position=above;align=right;id=video_schedule]}
-{video(https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239765&hd=3)[type=vkvideo]}
-{/caption}
+</div>
+<div class="pp-caption pp-caption--right pp-caption--under"></div>
+</div>
+</details>
 
-{/cut}
+<details>
+<summary>Автоматическое резервное копирование</summary>
 
-{cut(Создание плана резервного копирования)}
 
-{caption()[id=position=above;align=right;id=video_create_plan]}
-{video(https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239766&hd=3)[type=vkvideo]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--under">
+<div id="video_schedule" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{/cut}
+<div class="pp-video-container pp-video pp-video--align-left"><iframe src="https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239765&hd=3" frameborder="0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe></div>
 
-## {heading(Вопросы и ответы)[id=onboarding-backup-faq]}
+</div>
+<div class="pp-caption pp-caption--right pp-caption--under"></div>
+</div>
+</details>
 
-{cut(С чего начать настройку резервного копирования моей инфраструктуры?)}
+<details>
+<summary>Создание плана резервного копирования</summary>
+
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--under">
+<div id="video_create_plan" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<div class="pp-video-container pp-video pp-video--align-left"><iframe src="https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239766&hd=3" frameborder="0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe></div>
+
+</div>
+<div class="pp-caption pp-caption--right pp-caption--under"></div>
+</div>
+</details>
+
+## Вопросы и ответы {params[number=1.3;position=prefix;anchor=onboarding-backup-faq]}
+
+<details>
+<summary>С чего начать настройку резервного копирования моей инфраструктуры?</summary>
+
 
 Ознакомьтесь с [лучшими практиками](/ru/storage/backups/concepts/best-practices) по настройке резервного копирования.
+</details>
 
-{/cut}
+<details>
+<summary>Какие стратегии резервного копирования подходят для сервиса Cloud Backup?</summary>
 
-{cut(Какие стратегии резервного копирования подходят для сервиса Cloud Backup?)}
 
 - [Стратегия](/ru/storage/backups/concepts/forward-incremental) с ограничением по максимальному числу хранимых копий.
 - [Стратегия](/ru/storage/backups/concepts/gfs-backup) GFS с ограничением по времени хранения копий.
 - [Стратегия](/ru/storage/backups/concepts/blocked-backup) создания резервных копий с блокировкой (защитой) от удаления.
+</details>
 
-{/cut}
+<details>
+<summary>Где хранятся резервные копии?</summary>
 
-{cut(Где хранятся резервные копии?)}
-В сервисе {var(s3)} (объектное хранилище S3). Бакеты для резервных копий создаются автоматически, их нельзя самостоятельно создать или удалить.
-{/cut}
+В сервисе VK Object Storage (объектное хранилище S3). Бакеты для резервных копий создаются автоматически, их нельзя самостоятельно создать или удалить.
+</details>
 
-{cut(Как автоматизировать удаление резервных копий?)}
+<details>
+<summary>Как автоматизировать удаление резервных копий?</summary>
+
 В плане резервного копирования настройте автоматическое удаление копий по одному из критериев:
 
 - По времени: включите опцию **Включить стратегию хранения полных копий (GFS)** и задайте срок хранения. По его истечении копии будут удалены.
 - По количеству: отключите опцию **Включить стратегию хранения полных копий (GFS)** и укажите максимальное количество полных копий. При превышении лимита самые старые копии удаляются.
+</details>
 
-{/cut}
+<details>
+<summary>Что тарифицируется в сервисе Cloud Backup?</summary>
 
-{cut(Что тарифицируется в сервисе Cloud Backup?)}
 Тарифицируется дисковое пространство, в котором хранятся:
 
 - Резервные копии. Стоимость рассчитывается по тарифам для Cloud Backup.
@@ -158,4 +190,4 @@
   Стоимость рассчитывается по тарифам для образов. В названии таких тарифов указано «Snapshot».
 
 Узнать актуальные тарифы можно в [прайс-листе](https://cloud.vk.ru/pricelist/).
-{/cut}
+</details>

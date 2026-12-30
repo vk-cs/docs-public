@@ -1,6 +1,6 @@
-# {heading(Хостинг статических сайтов)[id=s3-concepts-static-site-hosting]}
+# Хостинг статических сайтов {params[number=1;position=prefix;anchor=s3-concepts-static-site-hosting]}
 
-*Хостинг статических сайтов* (static site hosting) — дополнительная опция для {linkto(../about#s3-concepts-about-bucket)[text=бакета]} {var(s3)}, которая расширяет возможности доступа к статическому контенту. Без этой опции для получения содержания {linkto(../about#s3-concepts-about-object)[text=объекта]} используется URL, соответствующий его {linkto(../about#s3-concepts-about-object-key)[text=ключу]}. Хостинг статических сайтов позволяет комбинировать статический контент с правилами перенаправления, а также задавать индексную страницу (например, `index.html`) и страницу ошибки, возвращаемую при ошибках запроса (например, `404`).
+*Хостинг статических сайтов* (static site hosting) — дополнительная опция для [бакета](../about#s3-concepts-about-bucket) VK Object Storage, которая расширяет возможности доступа к статическому контенту. Без этой опции для получения содержания [объекта](../about#s3-concepts-about-object) используется URL, соответствующий его [ключу](../about#s3-concepts-about-object-key). Хостинг статических сайтов позволяет комбинировать статический контент с правилами перенаправления, а также задавать индексную страницу (например, `index.html`) и страницу ошибки, возвращаемую при ошибках запроса (например, `404`).
 
 Примеры использования:
 
@@ -10,44 +10,31 @@
 - перенаправление запросов,
 - документация.
 
-Статический сайт на основе {var(s3)} может состоять из:
+Статический сайт на основе VK Object Storage может состоять из:
 
 - статического контента: HTML, CSS, файлы медиа (изображения, аудио, видео), документы (PDF, TXT) и другие форматы, доступные для просмотра в браузере.
 - файлов сценариев (скриптов) на JavaScript, не требующих серверной обработки: раскрывающиеся меню, табы, аккордеоны и др.
 
-После {linkto(../../instructions/manage-static-site#s3-instructions-manage-static-site-setup)[text=установки]} конфигурации, cтатический сайт доступен по адресу:
+После [установки](../../instructions/manage-static-site#s3-instructions-manage-static-site-setup) конфигурации, cтатический сайт доступен по адресу:
 
 ```text
 https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 ```
 
-{ifdef(s3,s3-pdf)}
-
-{note:info}
-
-Формат ссылки может отличаться. Для уточнения обратитесь к администратору.
-
-{/note}
-
-{/ifdef}
 
 Здесь:
 
 - `<ИМЯ_БАКЕТА>` — имя бакета, для которого была установлена конфигурация статического сайта;
-{ifdef(public)}
-- `<ENDPOINT_HOSTNAME>` — имя хоста сервиса {var(s3)}, должен соответствовать [региону](/ru/tools-for-using-services/account/concepts/regions) аккаунта:
+- `<ENDPOINT_HOSTNAME>` — имя хоста сервиса VK Object Storage, должен соответствовать [региону](/ru/tools-for-using-services/account/concepts/regions) аккаунта:
 
   - `hb.vkcloud-storage.ru` или `hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
   - `hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-  {/ifdef}
-  {ifdef(s3,s3-pdf)}
-- `<ENDPOINT_HOSTNAME>` — имя хоста, которое используется в вашей инсталляции {var(s3)}.
-  {/ifdef}
+  
 - `<PREFIX>` — префикс ключа объекта индексной страницы. Может быть пустым.
 
-## {heading(JSON-конфигурация статического сайта)[id=s3-concepts-static-site-hosting-config]}
+## JSON-конфигурация статического сайта {params[number=1.1;position=prefix;anchor=s3-concepts-static-site-hosting-config]}
 
-Конфигурация предоставляется в формате JSON и используется при {linkto(../../instructions/manage-static-site#s3-instructions-manage-static-site)[text=управлении конфигурацией]} через AWS CLI.
+Конфигурация предоставляется в формате JSON и используется при [управлении конфигурацией](../../instructions/manage-static-site#s3-instructions-manage-static-site) через AWS CLI.
 
 Общая структура конфигурации:
 
@@ -82,56 +69,65 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 }
 ```
 
-### {heading(Параметры конфигурации индексной страницы)[id=s3-concepts-static-site-hosting-indexdocument]}
+### Параметры конфигурации индексной страницы {params[number=1.1.1;position=prefix;anchor=s3-concepts-static-site-hosting-indexdocument]}
 
 `IndexDocument` — элемент конфигурации, который задает индексную страницу.
 
-{ifdef(public)}
 Совместимость `IndexDocument` с другими элементами конфигурации:
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-{caption(Таблица {counter(table)[id=static-site-config-parameters]} — Совместимость IndexDocument с другими элементами конфигурации)[align=right;position=above;id=static-site-config-parameters;number={const(static-site-config-parameters)}]}
-{/ifdef}
 
-[cols="2,1,3", options="header"]
-|===
-|Элемент конфигурации
-|Совместимость
-|Функциональность
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Элемент конфигурации</th>
+<th class="tableblock halign-left valign-top">Совместимость</th>
+<th class="tableblock halign-left valign-top">Функциональность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ErrorDocument`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Страница ошибки](#s3-concepts-static-site-hosting-errordocument)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`RoutingRules`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Правила перенаправления](#s3-concepts-static-site-hosting-routingrules)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`RedirectAllRequestsTo`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Безусловное перенаправление](#s3-concepts-static-site-hosting-redirectallrequeststo)</p></td>
+</tr>
+</tbody>
+</table>
 
-|`ErrorDocument`
-|![](../../assets/check.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-errordocument)[text=Страница ошибки]}
-
-|`RoutingRules`
-|![](../../assets/check.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-routingrules)[text=Правила перенаправления]}
-
-|`RedirectAllRequestsTo`
-|![](../../assets/no.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-redirectallrequeststo)[text=Безусловное перенаправление]}
-|===
-{ifdef(s3,s3-pdf)}
-{/caption}
-{/ifdef}
-
-{ifdef(public)}
 Параметры `IndexDocument`:
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-{caption(Таблица {counter(table)[id=static-site-config-parameters]} — Параметры IndexDocument)[align=right;position=above;id=static-site-config-parameters;number={const(static-site-config-parameters)}]}
-{/ifdef}
-[cols="1,5", options="header"]
-|===
-|Имя
-|Описание
-
-2+|`IndexDocument` — элемент формата `object`
-
-|`Suffix`
-|Суффикс (имя) для объекта индексной страницы.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">`IndexDocument` — элемент формата `object`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Suffix`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Суффикс (имя) для объекта индексной страницы.
 
 Формат: `string`.
 
@@ -139,152 +135,171 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
 Не может содержать символ `/`.
 
-Полный путь: `IndexDocument` → `Suffix`
+Полный путь: `IndexDocument` → `Suffix`</p></td>
+</tr>
+</tbody>
+</table>
 
-|===
-{ifdef(s3,s3-pdf)}
-{/caption}
-{/ifdef}
+<details>
+<summary>Как обрабатываются запросы индексной страницы</summary>
 
-{cut(Как обрабатываются запросы индексной страницы)}
 
-Например, ваша индексная страница — это объект с именем `index.html`{ifdef(s3,s3-pdf)}, а URL вашей инсталляции имеет формат `https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>`{/ifdef}. В зависимости от конструкции запрашиваемого URL, {var(s3)} по-разному обработает запрос.
+Например, ваша индексная страница — это объект с именем `index.html`. В зависимости от конструкции запрашиваемого URL, VK Object Storage по-разному обработает запрос.
 
 - При обращении к домашней странице, например `https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>` или `https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/`, будет загружаться содержание объекта с ключом `index.html`.
 - Если путь в URL заканчивается на `/`, будет загружаться содержание объекта с ключом `<СУФФИКС>index.html`. Например, при обращении по `https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/images/photos/`, `<СУФФИКС>` имеет значение `images/photos/`. В итоге будет загружено содержимое объекта с ключом `images/photos/index.html`.
-- Если путь в URL заканчивается не на `/`, сначала ссылка интерпретируется как запрос к конкретному объекту и {var(s3)} попытается вернуть его содержимое. Если такого объекта нет, будет выполнено перенаправление на путь с `/` в конце. Например, при обращении к `https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/docs/billing` сначала будет запрошено содержимое объекта `docs/billing`. Если такого объекта нет, запрос будет перенаправлен на `https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/docs/billing/`.
+- Если путь в URL заканчивается не на `/`, сначала ссылка интерпретируется как запрос к конкретному объекту и VK Object Storage попытается вернуть его содержимое. Если такого объекта нет, будет выполнено перенаправление на путь с `/` в конце. Например, при обращении к `https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/docs/billing` сначала будет запрошено содержимое объекта `docs/billing`. Если такого объекта нет, запрос будет перенаправлен на `https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/docs/billing/`.
 - Если индексную страницу не удалось обнаружить или к ней нет доступа, будут возвращены HTTP-коды ошибки `404` и `403` соответственно.
+</details>
 
-{/cut}
+### Параметры конфигурации страницы ошибки {params[number=1.1.2;position=prefix;anchor=s3-concepts-static-site-hosting-errordocument]}
 
-### {heading(Параметры конфигурации страницы ошибки)[id=s3-concepts-static-site-hosting-errordocument]}
-
-`ErrorDocument` — элемент конфигурации, который задает страницу ошибки. Используется вместе с элементом конфигурации `IndexDocument`, который задает {linkto(#s3-concepts-static-site-hosting-indexdocument)[text=индексную страницу]}.
+`ErrorDocument` — элемент конфигурации, который задает страницу ошибки. Используется вместе с элементом конфигурации `IndexDocument`, который задает [индексную страницу](#s3-concepts-static-site-hosting-indexdocument).
 
 Например, при открытии несуществующей страницы возникнет ошибка `404`. Вместо несуществующей страницы загрузится содержание указанного объекта, например `errordoc/file.html`.
 
-{ifdef(public)}
 Совместимость `ErrorDocument` с другими элементами конфигурации:
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-{caption(Таблица {counter(table)[id=static-site-config-parameters]} — Совместимость ErrorDocument с другими элементами конфигурации)[align=right;position=above;id=static-site-config-parameters;number={const(static-site-config-parameters)}]}
-{/ifdef}
-[cols="2,1,3", options="header"]
-|===
-|Элемент конфигурации
-|Совместимость
-|Функциональность
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Элемент конфигурации</th>
+<th class="tableblock halign-left valign-top">Совместимость</th>
+<th class="tableblock halign-left valign-top">Функциональность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`IndexDocument`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Индексная страница](#s3-concepts-static-site-hosting-indexdocument)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`RoutingRules`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Правила перенаправления](#s3-concepts-static-site-hosting-routingrules)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`RedirectAllRequestsTo`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Безусловное перенаправление](#s3-concepts-static-site-hosting-redirectallrequeststo)</p></td>
+</tr>
+</tbody>
+</table>
 
-|`IndexDocument`
-(обязательный)
-|![](../../assets/check.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-indexdocument)[text=Индексная страница]}
-
-|`RoutingRules`
-|![](../../assets/check.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-routingrules)[text=Правила перенаправления]}
-
-|`RedirectAllRequestsTo`
-|![](../../assets/no.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-redirectallrequeststo)[text=Безусловное перенаправление]}
-|===
-{ifdef(s3,s3-pdf)}
-{/caption}
-{/ifdef}
-
-{ifdef(public)}
 Параметры `ErrorDocument`:
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-{caption(Таблица {counter(table)[id=static-site-config-parameters]} — Параметры ErrorDocument)[align=right;position=above;id=static-site-config-parameters;number={const(static-site-config-parameters)}]}
-{/ifdef}
-[cols="1,5", options="header"]
-|===
-|Имя
-|Описание
-
-2+|`ErrorDocument` — элемент формата `object`.
-
-|`Key`
-|Полный ключ объекта страницы с ошибкой.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">`ErrorDocument` — элемент формата `object`.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Полный ключ объекта страницы с ошибкой.
 
 Формат: `string`.
 
-При HTTP-ответе `4XX`, для которого в `RoutingRules` нет {linkto(#s3-concepts-static-site-hosting-routingrules)[text=правила перенаправления]}, будет загружаться содержание из объекта с указанным ключом. Перенаправление не выполняется.
+При HTTP-ответе `4XX`, для которого в `RoutingRules` нет [правила перенаправления](#s3-concepts-static-site-hosting-routingrules), будет загружаться содержание из объекта с указанным ключом. Перенаправление не выполняется.
 
-Полный путь: `ErrorDocument` → `Key`
+Полный путь: `ErrorDocument` → `Key`</p></td>
+</tr>
+</tbody>
+</table>
 
-|===
-{ifdef(s3,s3-pdf)}
-{/caption}
-{/ifdef}
+### Параметры конфигурации правил перенаправления {params[number=1.1.3;position=prefix;anchor=s3-concepts-static-site-hosting-routingrules]}
 
-### {heading(Параметры конфигурации правил перенаправления)[id=s3-concepts-static-site-hosting-routingrules]}
+`RoutingRules` — элемент конфигурации, который задает правила перенаправления. Используется вместе с элементом конфигурации `IndexDocument`, который задает [индексную страницу](#s3-concepts-static-site-hosting-indexdocument).
 
-`RoutingRules` — элемент конфигурации, который задает правила перенаправления. Используется вместе с элементом конфигурации `IndexDocument`, который задает {linkto(#s3-concepts-static-site-hosting-indexdocument)[text=индексную страницу]}.
+<warn>
 
-{note:warn}
+
 При составлении конфигурации избегайте правил, способных образовать бесконечный цикл перенаправления. Например, после перенаправления по правилу `RoutingRules[1]` новый запрос удовлетворяет `Condition` из `RoutingRules[2]`, которое перенаправляет на изначальный адрес, который соответствует `Condition` из `RoutingRules[1]`.
-{/note}
 
-{ifdef(public)}
+</warn>
+
 Совместимость `RoutingRules` с другими элементами конфигурации:
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-{caption(Таблица {counter(table)[id=static-site-config-parameters]} — Совместимость RoutingRules с другими элементами конфигурации)[align=right;position=above;id=static-site-config-parameters;number={const(static-site-config-parameters)}]}
-{/ifdef}
-[cols="2,1,3", options="header"]
-|===
-|Элемент конфигурации
-|Совместимость
-|Функциональность
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Элемент конфигурации</th>
+<th class="tableblock halign-left valign-top">Совместимость</th>
+<th class="tableblock halign-left valign-top">Функциональность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`IndexDocument`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Индексная страница](#s3-concepts-static-site-hosting-indexdocument)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ErrorDocument`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Страница ошибки](#s3-concepts-static-site-hosting-errordocument)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`RedirectAllRequestsTo`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Безусловное перенаправление](#s3-concepts-static-site-hosting-redirectallrequeststo)</p></td>
+</tr>
+</tbody>
+</table>
 
-|`IndexDocument`
-(обязательный)
-|![](../../assets/check.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-indexdocument)[text=Индексная страница]}
-
-|`ErrorDocument`
-|![](../../assets/check.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-errordocument)[text=Страница ошибки]}
-
-|`RedirectAllRequestsTo`
-|![](../../assets/no.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-redirectallrequeststo)[text=Безусловное перенаправление]}
-|===
-{ifdef(s3,s3-pdf)}
-{/caption}
-{/ifdef}
-
-{ifdef(public)}
 Параметры `RoutingRules`:
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-{caption(Таблица {counter(table)[id=static-site-config-parameters]} — Параметры RoutingRules)[align=right;position=above;id=static-site-config-parameters;number={const(static-site-config-parameters)}]}
-{/ifdef}
-[cols="3,8", options="header"]
-|===
-|Имя
-|Описание
-
-2+|`RoutingRules` — правила перенаправления в формате `array` (массив):
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 27.2727%;">
+<col style="width: 72.7273%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">`RoutingRules` — правила перенаправления в формате `array` (массив):
 - Каждый элемент массива `RoutingRules[i]` — отдельное правило в формате `object`, в котором задаются условие `Condition` и параметры перенаправления `Redirect`.
 - Правила применяются в том порядке, в котором они указаны в массиве `RoutingRules`.
-- Если правило сработало, формируется новый запрос, к которому также применяются правила `RoutingRules`
-
-|`Condition`
-|Условия срабатывания правила в формате `object`.
+- Если правило сработало, формируется новый запрос, к которому также применяются правила `RoutingRules`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Condition`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Условия срабатывания правила в формате `object`.
 
 Если не указано ни одного условия, перенаправление будет срабатывать для всех запросов. 
 
-Полный путь: `RoutingRules[i]` → `Condition`
-
-|`HttpErrorCodeReturnedEquals`
-|Код ошибки в формате `4XX` или `5XX`, при котором срабатывает правило.
+Полный путь: `RoutingRules[i]` → `Condition`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`HttpErrorCodeReturnedEquals`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Код ошибки в формате `4XX` или `5XX`, при котором срабатывает правило.
 
 Если используется вместе с `KeyPrefixEquals`, правило сработает только при соблюдении обоих условий.
 
@@ -292,10 +307,11 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
 При получении HTTP-ответа с указанным кодом ошибки срабатывает правило, указанное в `RoutingRules[i]` → `Redirect`.
 
-Полный путь: `RoutingRules[i]` → `Condition` → `HttpErrorCodeReturnedEquals`
-
-|`KeyPrefixEquals`
-|Префикс ключа запрошенного объекта. Если указать полный ключ, правило будет применяться только к этому объекту.
+Полный путь: `RoutingRules[i]` → `Condition` → `HttpErrorCodeReturnedEquals`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`KeyPrefixEquals`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Префикс ключа запрошенного объекта. Если указать полный ключ, правило будет применяться только к этому объекту.
 
 Если используется вместе с `HttpErrorCodeReturnedEquals`, правило сработает только при соблюдении обоих условий.
 
@@ -303,15 +319,17 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
 При открытии страницы с указанным ключом или префиксом срабатывает правило, указанное в `RoutingRules[i]` → `Redirect`.
 
-Полный путь: `RoutingRules[i]` → `Condition` → `KeyPrefixEquals`
+Полный путь: `RoutingRules[i]` → `Condition` → `KeyPrefixEquals`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Redirect`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Задает настройки перенаправления в формате `object`.
 
-|`Redirect`
-|Задает настройки перенаправления в формате `object`.
-
-Полный путь: `RoutingRules[i]` → `Redirect`
-
-|`HostName`
-|Имя того хоста, на который будет выполнено перенаправление.
+Полный путь: `RoutingRules[i]` → `Redirect`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`HostName`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя того хоста, на который будет выполнено перенаправление.
 
 Формат: `string`.
 
@@ -319,10 +337,11 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
 Если значение не указано, имя хоста не будет изменено.
 
-Полный путь: `RoutingRules[i]` → `Redirect` → `HostName`
-
-|`HttpRedirectCode`
-|HTTP-код в формате `3XX`, который будет возвращаться при перенаправлении.
+Полный путь: `RoutingRules[i]` → `Redirect` → `HostName`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`HttpRedirectCode`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HTTP-код в формате `3XX`, который будет возвращаться при перенаправлении.
 
 Формат: `string`.
 
@@ -330,10 +349,11 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
 Может использоваться совместно с другими параметрами `Redirect`.
 
-Полный путь: `RoutingRules[i]` → `Redirect` → `HttpRedirectCode`
-
-|`Protocol`
-|Указывается при необходимости изменить протокол.
+Полный путь: `RoutingRules[i]` → `Redirect` → `HttpRedirectCode`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Protocol`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Указывается при необходимости изменить протокол.
 
 Формат: `string`.
 
@@ -341,10 +361,11 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
 Может использоваться совместно с другими параметрами `Redirect`.
 
-Полный путь: `RoutingRules[i]` → `Redirect` → `Protocol`
-
-|`ReplaceKeyPrefixWith`
-|Префикс ключа объекта, на который необходимо заменить префикс запрошенного объекта.
+Полный путь: `RoutingRules[i]` → `Redirect` → `Protocol`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ReplaceKeyPrefixWith`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Префикс ключа объекта, на который необходимо заменить префикс запрошенного объекта.
 
 Формат: `string`.
 
@@ -356,10 +377,11 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
 Несовместимо с параметром `ReplaceKeyWith`.
 
-Полный путь: `RoutingRules[i]` → `Redirect` → `ReplaceKeyPrefixWith`
-
-|`ReplaceKeyWith`
-|Ключ объекта, на который нужно перенаправить.
+Полный путь: `RoutingRules[i]` → `Redirect` → `ReplaceKeyPrefixWith`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ReplaceKeyWith`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ключ объекта, на который нужно перенаправить.
 
 Формат: `string`.
 
@@ -367,77 +389,87 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
 Несовместимо с параметром `ReplaceKeyPrefixWith`.
 
-Полный путь: `RoutingRules[i]` → `Redirect` → `ReplaceKeyWith`
+Полный путь: `RoutingRules[i]` → `Redirect` → `ReplaceKeyWith`</p></td>
+</tr>
+</tbody>
+</table>
 
-|===
-{ifdef(s3,s3-pdf)}
-{/caption}
-{/ifdef}
-
-### {heading(Параметры конфигурации безусловного перенаправления)[id=s3-concepts-static-site-hosting-redirectallrequeststo]}
+### Параметры конфигурации безусловного перенаправления {params[number=1.1.4;position=prefix;anchor=s3-concepts-static-site-hosting-redirectallrequeststo]}
 
 `RedirectAllRequestsTo` — элемент конфигурации, который задает безусловные правила перенаправления для всех запросов сайта.
 
-{note:info}
+<info>
+
+
 
 Безусловное перенаправление может работать и с пустым бакетом.
 
-{/note}
+</info>
 
-{ifdef(public)}
 Совместимость `RedirectAllRequestsTo` с другими элементами конфигурации:
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-{caption(Таблица {counter(table)[id=static-site-config-parameters]} — Совместимость RedirectAllRequestsTo с другими элементами конфигурации)[align=right;position=above;id=static-site-config-parameters;number={const(static-site-config-parameters)}]}
-{/ifdef}
-[cols="2,1,3", options="header"]
-|===
-|Элемент конфигурации
-|Совместимость
-|Функциональность
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Элемент конфигурации</th>
+<th class="tableblock halign-left valign-top">Совместимость</th>
+<th class="tableblock halign-left valign-top">Функциональность</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`IndexDocument`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Индексная страница](#s3-concepts-static-site-hosting-indexdocument)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ErrorDocument`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Страница ошибки](#s3-concepts-static-site-hosting-errordocument)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`RoutingRules`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Правила перенаправления](#s3-concepts-static-site-hosting-routingrules)</p></td>
+</tr>
+</tbody>
+</table>
 
-|`IndexDocument`
-|![](../../assets/no.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-indexdocument)[text=Индексная страница]}
-
-|`ErrorDocument`
-|![](../../assets/no.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-errordocument)[text=Страница ошибки]}
-
-|`RoutingRules`
-|![](../../assets/no.svg "inline")
-|{linkto(#s3-concepts-static-site-hosting-routingrules)[text=Правила перенаправления]}
-|===
-{ifdef(s3,s3-pdf)}
-{/caption}
-{/ifdef}
-
-{ifdef(public)}
 Параметры `RedirectAllRequestsTo`:
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
-{caption(Таблица {counter(table)[id=static-site-config-parameters]} — Параметры RedirectAllRequestsTo)[align=right;position=above;id=static-site-config-parameters;number={const(static-site-config-parameters)}]}
-{/ifdef}
-[cols="1,5", options="header"]
-|===
-|Имя
-|Описание
-
-2+|`RedirectAllRequestsTo` — элемент формата `object`, задает безусловные правила перенаправления для всех запросов сайта
-
-|`HostName`
-|Имя того хоста, на который будет выполнено перенаправление. Обязательный параметр.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">`RedirectAllRequestsTo` — элемент формата `object`, задает безусловные правила перенаправления для всех запросов сайта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`HostName`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя того хоста, на который будет выполнено перенаправление. Обязательный параметр.
 
 Формат: `string`.
 
 Может использоваться совместно с `Protocol`.
 
-Полный путь: `RedirectAllRequestsTo` → `HostName`
-
-|`Protocol`
-|Указывается при необходимости изменить протокол.
+Полный путь: `RedirectAllRequestsTo` → `HostName`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Protocol`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Указывается при необходимости изменить протокол.
 
 Формат: `string`.
 
@@ -445,18 +477,16 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
 Может использоваться совместно с `HostName`.
 
-Полный путь: `RedirectAllRequestsTo` → `Protocol`
+Полный путь: `RedirectAllRequestsTo` → `Protocol`</p></td>
+</tr>
+</tbody>
+</table>
 
-|===
-{ifdef(s3,s3-pdf)}
-{/caption}
-{/ifdef}
-
-## {heading(Примеры конфигураций)[id=s3-concepts-static-site-hosting-examples]}
+## Примеры конфигураций {params[number=1.2;position=prefix;anchor=s3-concepts-static-site-hosting-examples]}
 
 Некоторые параметры несовместимы друг с другом, поэтому число их комбинаций ограничено. 
 
-- Только {linkto(#s3-concepts-static-site-hosting-indexdocument)[text=индексная страница]} `IndexDocument`:
+- Только [индексная страница](#s3-concepts-static-site-hosting-indexdocument) `IndexDocument`:
 
     ```json
     {
@@ -466,7 +496,7 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
     }
     ```
 
-- {linkto(#s3-concepts-static-site-hosting-indexdocument)[text=Индексная страница]} `IndexDocument` и {linkto(#s3-concepts-static-site-hosting-errordocument)[text=страница ошибки]} `ErrorDocument`:
+- [Индексная страница](#s3-concepts-static-site-hosting-indexdocument) `IndexDocument` и [страница ошибки](#s3-concepts-static-site-hosting-errordocument) `ErrorDocument`:
 
     ```json
     {
@@ -479,7 +509,7 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
     }
     ```
 
-- {linkto(#s3-concepts-static-site-hosting-indexdocument)[text=Индексная страница]} `IndexDocument` и {linkto(#s3-concepts-static-site-hosting-routingrules)[text=правила перенаправления]} `RoutingRules`:
+- [Индексная страница](#s3-concepts-static-site-hosting-indexdocument) `IndexDocument` и [правила перенаправления](#s3-concepts-static-site-hosting-routingrules) `RoutingRules`:
 
     ```json
     {
@@ -502,7 +532,7 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
     В приведенном примере все запросы с префиксом `docs/` будут перенаправляться на `documents/` и возвращать HTTP-код ответа `301`.
 
-- {linkto(#s3-concepts-static-site-hosting-indexdocument)[text=Индексная страница]} `IndexDocument`, {linkto(#s3-concepts-static-site-hosting-errordocument)[text=страница ошибки]} `ErrorDocument` и {linkto(#s3-concepts-static-site-hosting-routingrules)[text=правила перенаправления]} `RoutingRules`:
+- [Индексная страница](#s3-concepts-static-site-hosting-indexdocument) `IndexDocument`, [страница ошибки](#s3-concepts-static-site-hosting-errordocument) `ErrorDocument` и [правила перенаправления](#s3-concepts-static-site-hosting-routingrules) `RoutingRules`:
 
     ```json
     {
@@ -528,7 +558,7 @@ https://<ИМЯ_БАКЕТА>.hb-website.<ENDPOINT_HOSTNAME>/<PREFIX>
 
     В приведенном примере при HTTP-ошибке `404` запрос перенаправляется на `index.html`, при других ошибках возвращается содержимое `error.html`.
 
-- {linkto(#s3-concepts-static-site-hosting-redirectallrequeststo)[text=Безусловное перенаправление]} `RedirectAllRequestsTo` для всех запросов: 
+- [Безусловное перенаправление](#s3-concepts-static-site-hosting-redirectallrequeststo) `RedirectAllRequestsTo` для всех запросов: 
 
     ```json
     {

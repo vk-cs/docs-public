@@ -4,9 +4,12 @@ You can only move or delete a PV if it is not connected to a node group. If it i
 
 ## Moving PVs from a service project to a user project
 
-{note:warn}
+<warn>
+
+
 Once you move a PV to a user project, you cannot move it back to the [service](/en/kubernetes/mk8s/concepts/cluster-generations#service-projects) one.
-{/note}
+
+</warn>
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.

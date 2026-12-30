@@ -1,19 +1,8 @@
 {
-  "title": "OpenSearch",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud-тағы Cloud Databases: ашық бастапқы коды бар OpenSearch іздеу және аналитика пакеті",
-  "sectionTitle": "OpenSearch",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "0ad94a79-2928-4d12-8492-96f7ad49ae3c"
+    "title": "OpenSearch",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud-тағы Cloud Databases: ашық бастапқы коды бар OpenSearch іздеу және аналитика пакеті",
+    "sectionTitle": "OpenSearch",
+    "icon": "",
+    "weight": 4
 }

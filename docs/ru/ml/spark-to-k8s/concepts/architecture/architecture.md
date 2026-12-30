@@ -1,4 +1,4 @@
-# {heading(Архитектура сервиса)[id=mlspark-concepts-architecture]}
+# Архитектура сервиса {params[number=1;position=prefix;anchor=mlspark-concepts-architecture]}
 
 ![Архитектура сервиса](./assets/components_scheme.png)
 
@@ -9,7 +9,7 @@
 - [VK Object Storage](#mlspark-concepts-architecture-object_storage);
 - [сервис Cloud ML Platform](#mlspark-concepts-architecture-service_ml_platform).
 
-## {heading(Кластер Managed Spark)[id=mlspark-concepts-architecture-cluster_spark]}
+## Кластер Managed Spark {params[number=1.1;position=prefix;anchor=mlspark-concepts-architecture-cluster_spark]}
 
 Кластер Managed Spark — это кластер K8s, развернутый на базе сервиса Managed Containers. В состав кластера входят:
 
@@ -20,19 +20,19 @@
 - Authorization — сервис авторизации для Spark History Server.
 - API server — сервер, содержащий API для взаимодействия с компонентами Spark.
 
-## {heading(ВМ с Docker Registry)[id=mlspark-concepts-architecture-vm_docker_registry]}
+## ВМ с Docker Registry {params[number=1.2;position=prefix;anchor=mlspark-concepts-architecture-vm_docker_registry]}
 
 В [Docker Registry](/ru/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-registry) хранится используемый по умолчанию Docker-образ контейнера, который включает библиотеки, зависимости и настройки для развертывания кластера Managed Spark и запуска на нем пользовательских приложений.
 
 При необходимости пользователь может загрузить в Docker Registry собственные Docker-образы и затем использовать их в сервисе.
 
-## {heading(VK Object Storage)[id=mlspark-concepts-architecture-object_storage]}
+## VK Object Storage {params[number=1.3;position=prefix;anchor=mlspark-concepts-architecture-object_storage]}
 
-[VK Object Storage](/ru/storage/s3) — объектное хранилище платформы {var(cloud)} с поддержкой S3. При развертывании сервиса Managed Spark автоматически создается [бакет](/ru/storage/s3/concepts/about#s3-concepts-about-bucket), интегрированный с сервисом. Он используется по умолчанию для хранения логов для Spark History Server, для загрузки зависимостей, файлов с кодом пользовательских приложений и других артефактов, необходимых для выполнения заданий пользователя.
+[VK Object Storage](/ru/storage/s3) — объектное хранилище платформы VK Cloud с поддержкой S3. При развертывании сервиса Managed Spark автоматически создается [бакет](/ru/storage/s3/concepts/about#s3-concepts-about-bucket), интегрированный с сервисом. Он используется по умолчанию для хранения логов для Spark History Server, для загрузки зависимостей, файлов с кодом пользовательских приложений и других артефактов, необходимых для выполнения заданий пользователя.
 
 К сервису Managed Spark также можно подключить дополнительные бакеты.
 
-## {heading(Сервис Cloud ML Platform)[id=mlspark-concepts-architecture-service_ml_platform]}
+## Сервис Cloud ML Platform {params[number=1.4;position=prefix;anchor=mlspark-concepts-architecture-service_ml_platform]}
 
 Сервис Cloud ML Platform включает [встроенную Python-библиотеку](../../ml-platform-library), которая предоставляет методы для работы с кластером Managed Spark. Использование библиотеки позволяет:
 

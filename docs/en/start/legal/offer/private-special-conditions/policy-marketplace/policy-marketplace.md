@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This User Agreement (hereinafter referred to as the "User Agreement") sets out the terms of use of the "Application Marketplace" service (hereinafter referred to as the "Service") within the "VK Cloud" Platform.
 

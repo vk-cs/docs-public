@@ -1,123 +1,186 @@
-# {heading(Жобаны басқару)[id=tools-account-project-manage]}
+# Жобаны басқару {params[number=1;position=prefix;anchor=tools-account-project-manage]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public,private,private-pg,private-pdf,private-pg-pdf)}
-## {heading(Жобаны таңдау)[id=tools-account-project-select]}
 
-1. {ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {ifndef(private,private-pg,private-pdf,private-pg-pdf)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifndef} {var(cloud)} жеке кабинетіне.
-1. Жеке кабинеттің жоғарғы жағындағы {linkto(../../../concepts/projects#tools-account-concepts-projects)[text=жоба]} атауын басыңыз.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Жобаны таңдау {params[number=1.1;position=prefix;anchor=tools-account-project-select]}
+
+1.  [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. Жеке кабинеттің жоғарғы жағындағы [жоба](../../../concepts/projects#tools-account-concepts-projects) атауын басыңыз.
 
    Сіз қатысушы болып табылатын жобалардың тізімі ашылады.
 
-1. Жобаны таңдаңыз. Егер {var(cloud)} ішінде бесден көп жоба болса, мыналарды пайдаланыңыз:
+1. Жобаны таңдаңыз. Егер VK Cloud ішінде бесден көп жоба болса, мыналарды пайдаланыңыз:
 
    * жоба идентификаторы немесе атауы бойынша іздеу;
    * пайдаланушы рөлдері бойынша сүзгі.
-{/ifdef}
 
-## {heading(Жоба идентификаторын алу)[id=project-pid-view]}
+## Жоба идентификаторын алу {params[number=1.2;position=prefix;anchor=project-pid-view]}
 
-{include(../../../../../_includes/_project_pid_common.md)}
+
+Әр жобада `mcsNNNNNNNNNN` түріндегі бірегей PID идентификаторы болады, мысалы, **mcs0123456789**. Ол автоматты түрде тағайындалады және техникалық қолдауға жүгінген кезде пайдаланылады.
+
 
 Жоба идентификаторын алу үшін:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>VK Cloud Аккаунт</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
-{/ifdef}
 
-{include(../../../../../_includes/_project_pid_tab_lk.md)}
 
-{ifdef(public)}
-{/tab}
 
-{tab({var(cloud)} Аккаунт)}
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 
-{include(../../../../../_includes/_project_pid_tab_account.md)}
+1. Жеке кабинет тақырыбында жоба атауын басыңыз.
 
-{/tab}
+    Сіз қатысушы болып табылатын жобалардың тізімі ашылады.
 
-{/tabs}
-{/ifdef}
+1. Қажетті жобаның PID идентификаторын көшіру үшін тінтуір меңзерін жоба атауына апарып, оң жақта пайда болатын ![Көшіру](assets/copy-icon.svg "inline") белгішесін басыңыз.
 
-## {heading(Жоба атауын өзгерту)[id=project-name-edit]}
+</tabpanel>
+<tabpanel>
+
+
+
+
+1. [Өтіңіз](https://cloud.vk.kz/account) VK Cloud аккаунтына.
+1. Қажетті жобаның PID идентификаторын көшіріп алыңыз.
+
+</tabpanel>
+</tabs>
+
+## Жоба атауын өзгерту {params[number=1.3;position=prefix;anchor=project-name-edit]}
 
 Жоба атауын жобаның өмірлік циклінің кез келген кезеңінде өзгертуге болады.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>VK Cloud Аккаунт</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
-{/ifdef}
 
-{include(../../../../../_includes/_project_rename_tab_lk.md)}
 
-{ifdef(public)}
-{/tab}
 
-{tab({var(cloud)} Аккаунт)}
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 
-{include(../../../../../_includes/_project_rename_tab_account.md)}
+1. Жеке кабинет тақырыбында жоба атауын басыңыз.
 
-{/tab}
+    Сіз қатысушы болып табылатын жобалардың тізімі ашылады.
 
-{/tabs}
-{/ifdef}
+1. Қажетті жоба үшін ![](/kz/assets/more-icon.svg "inline") батырмасын басып, **Атауын өзгерту** тармағын таңдаңыз.
 
-{include(../../../../../_includes/_project_rename_common.md)}
+1. Жаңа атауды орнатыңыз.
 
-{ifdef(public)}
+    Атауға қойылатын талаптар:
 
-## {heading(Жоба иесін ауыстыру)[id=project-owner-edit]}
+   - ұзындығы 4-тен 63 таңбаға дейін;
+   - тек кіші латын әріптері, цифрлар және арнайы таңбалар рұқсат етіледі:
+      - `_`, `-` – соңғы таңбадан басқа;
+      - `.`, `+`, `@`, `#` — бірінші және соңғы таңбадан басқа.
 
-Жобаның тек бір ғана иесі болуы мүмкін. Басқа пайдаланушыны ие етіп тағайындағаннан кейін сіз онымен {linkto(../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=рөлдермен ауысасыз]}.
+1. **Сақтау** батырмасын басыңыз.
 
-Жеңілдікті ауыстырмас бұң алдын, жаңа ие {linkto(../../../../../access/iam/instructions/access-manage#iam-access-manage)[text=қатысушылар тізіміне қосылғанын]} және шақыруды қабылдағанын тексеріңіз: тізімде оның белсендіру күйі **Иә** болуы керек.
+</tabpanel>
+<tabpanel>
+
+
+
+
+1. [Өтіңіз](https://cloud.vk.kz/account) VK Cloud аккаунтына.
+1. Қажетті жоба үшін ![](/kz/assets/more-icon.svg "inline") батырмасын басып, **Қайта атау** тармағын таңдаңыз.
+1. Жаңа атауды орнатыңыз.
+
+    Атауға қойылатын талаптар:
+
+   - ұзындығы 4-тен 63 таңбаға дейін;
+   - тек кіші латын әріптері, цифрлар және арнайы таңбалар рұқсат етіледі:
+      - `_`, `-` – соңғы таңбадан басқа;
+      - `.`, `+`, `@`, `#` — бірінші және соңғы таңбадан басқа.
+
+1. **Сақтау** батырмасын басыңыз.
+
+</tabpanel>
+</tabs>
+
+
+Автоматты түрде жасалған жобаларда — мысалы, аккаунтты тіркеген кезде — әдепкі бойынша жоба атауы оның идентификаторымен сәйкес келеді.
+
+<info>
+
+
+
+Жоба атауын тек жоба иесінің [рөлі](/kz/access/iam/concepts/rolesandpermissions) бар пайдаланушылар немесе суперадминистратор өзгерте алады.
+
+</info>
+
+
+
+## Жоба иесін ауыстыру {params[number=1.4;position=prefix;anchor=project-owner-edit]}
+
+Жобаның тек бір ғана иесі болуы мүмкін. Басқа пайдаланушыны ие етіп тағайындағаннан кейін сіз онымен [рөлдермен ауысасыз](../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions).
+
+Жеңілдікті ауыстырмас бұң алдын, жаңа ие [қатысушылар тізіміне қосылғанын](../../../../../access/iam/instructions/access-manage#iam-access-manage) және шақыруды қабылдағанын тексеріңіз: тізімде оның белсендіру күйі **Иә** болуы керек.
 
 Қажет болса, жобадан төлем картасын [техникалық қолдауға](/kz/contacts) жүгініп ажыратыңыз.
 
-{note:info}
+<info>
+
+
 Иені ауыстыру жобаның балансының кез келген күйінде мүмкін.
-{/note}
+
+</info>
 
 Жоба иесін ауыстыру үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 
 1. Ағымдағы жоба иесі атынан [техникалық қолдауға](/kz/contacts) жүгініп, мыналарды көрсетіңіз:
 
-   - жобаның {linkto(#project-pid-view)[text=идентификаторын]} (PID);
+   - жобаның [идентификаторын](#project-pid-view) (PID);
    - жаңа иенің поштасын.
 
-1. Жоба иесі өзгергенін тексеріңіз. Ол үшін {linkto(../../../../../access/iam/instructions/access-manage#iam-access-manage-view-user)[text=қатысушылар тізімін ашып]}, **Жоба иесі** рөлі жаңа иеге тағайындалғанын тексеріңіз. Егер жаңа иенің суперәкімші, жоба әкімшісі немесе пайдаланушылар әкімшісі (IAM) рөлі болса, ол өз рөлін және сіздің рөліңізді осы тәсілмен тексере алады.
+1. Жоба иесі өзгергенін тексеріңіз. Ол үшін [қатысушылар тізімін ашып](../../../../../access/iam/instructions/access-manage#iam-access-manage-view-user), **Жоба иесі** рөлі жаңа иеге тағайындалғанын тексеріңіз. Егер жаңа иенің суперәкімші, жоба әкімшісі немесе пайдаланушылар әкімшісі (IAM) рөлі болса, ол өз рөлін және сіздің рөліңізді осы тәсілмен тексере алады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+Жаңа иеге, егер жобада байланыстырылған карта болмаса, [төлем картасын байланыстыру}] және {linkto(../../../../../intro/onboarding/account/create-account#onboarding-create-account-confirm-phone)[text](../../../../../intro/billing/instructions/add-card#billing-add-card-bind) қажет болуы мүмкін.
 
-Жаңа иеге, егер жобада байланыстырылған карта болмаса, {linkto(../../../../../intro/billing/instructions/add-card#billing-add-card-bind)[text=төлем картасын байланыстыру}] және {linkto(../../../../../intro/onboarding/account/create-account#onboarding-create-account-confirm-phone)[text=телефон нөмірін растау]} қажет болуы мүмкін.
+## Жобаны консервациялау {params[number=1.5;position=prefix;anchor=project-freeze]}
 
-{/ifdef}
-
-## {heading(Жобаны консервациялау)[id=project-freeze]}
-
-Егер жобадағы жұмысты тоқтатқыңыз келсе, қаражат есептен шығаруды тоқтату үшін жобаны консервациялаңыз.{ifdef(public)} Егер жоба минусқа кетсе, ол нысандар мен деректерді кейіннен жоюмен {linkto(../../../concepts/projects#projects-auto-freeze)[text=мұздатылады]}.{/ifdef}
+Егер жобадағы жұмысты тоқтатқыңыз келсе, қаражат есептен шығаруды тоқтату үшін жобаны консервациялаңыз. Егер жоба минусқа кетсе, ол нысандар мен деректерді кейіннен жоюмен [мұздатылады](../../../concepts/projects#projects-auto-freeze).
 
 Жобаны консервациялау үшін:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетына.
-{/ifdef}
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетына.
 
 1. Жобадан қандай деректерді сақтағыңыз келетінін анықтаңыз:
 
@@ -127,36 +190,62 @@
 1. Деректерін сақтағыңыз келетін барлық виртуалды машиналарды тоқтатыңыз.
 1. Барлық қажетті деректерді тасымалдаңыз немесе көшіріңіз.
 
-   Мысалы, алдыңғы қадамда тоқтатылған виртуалды машиналардың дискілерінің бейнелерін {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create)[text=жасаңыз]} және {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-export)[text=экспорттаңыз]}.
+   Мысалы, алдыңғы қадамда тоқтатылған виртуалды машиналардың дискілерінің бейнелерін [жасаңыз](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create) және [экспорттаңыз](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-export).
 
-1. Тарифтенетін немесе диск кеңістігін алатын барлық нысандарды жойыңыз — Floating IP-адрестер, дискілер, {ifdef(public)}бакеттер, {/ifdef}жүктеме балансирлеушілер және басқалары.
+1. Тарифтенетін немесе диск кеңістігін алатын барлық нысандарды жойыңыз — Floating IP-адрестер, дискілер, бакеттер, жүктеме балансирлеушілер және басқалары.
 
    Мұндай нысандардың толық тізімі — сонымен қатар **Баланс және төлемдер** бетінде.
 
-   Виртуалды машиналардың жүктеме дискілерін бөлек жоюға болмайтындықтан, виртуалды машиналарды {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=жойыңыз]}.
+   Виртуалды машиналардың жүктеме дискілерін бөлек жоюға болмайтындықтан, виртуалды машиналарды [жойыңыз](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
 
    Ресурстарды тұтынмайтын нысандарды — мысалы, желілер мен подсеттерді — жобада қалдыруға болады.
 
-{ifdef(public)}
-{/tab}
-{/tabs} 
-{/ifdef}
+</tabpanel>
+</tabs> 
 
 Сақталған деректерді жүктеп, инфрақұрылымды қалпына келтіру арқылы жобаны кез келген уақыт өткен соң қайта іске қоса аласыз.
 
-{ifdef(public)}
 
-## {heading(Жоба қызметтерінің бағаларын көру)[id=project-prices-view]}
+## Жоба қызметтерінің бағаларын көру {params[number=1.6;position=prefix;anchor=project-prices-view]}
 
-{include(/kz/_includes/_project_prices.md)[tags=prices]}
 
-## {heading(Жобаның SDN көрінісі)[id=project-sdn-view]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+
+1. Жоба параметрлерін келесі тәсілдердің бірімен ашыңыз:
+
+    - Жеке кабинеттің жоғарғы жағындағы жоба атауын басыңыз. Қажетті жоба үшін ![more-icon](/kz/assets/more-icon.svg "inline") басып, **Жоба параметрлері** тармағын таңдаңыз.
+    - Жеке кабинеттің жоғарғы жағындағы пайдаланушы атауын басып, **Жоба параметрлері** тармағын таңдаңыз.
+
+1. **Бағалар** қойындысына өтіңіз.
+
+   Қойындыда жобаның барлық қызметтерінің бағалары қолжетімді. Қызметтер [бағалар тізіміне](https://cloud.vk.ru/pricelist) немесе шарттың өзекті шарттарына сәйкес тарифтеледі.
+
+1. (Опционалды түрде) Қажетті қызметтің бағасын табу үшін іздеу жолағын пайдаланыңыз.
+
+</tabpanel>
+</tabs>
+
+
+## Жобаның SDN көрінісі {params[number=1.7;position=prefix;anchor=project-sdn-view]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Жоба параметрлерін келесі тәсілдердің бірімен ашыңыз:
 
    - Жеке кабинеттің жоғарғы жағындағы жоба атауын басыңыз. Қажетті жоба үшін ![more-icon](../../../../../assets/more-icon.svg "inline") басып, **Жоба параметрлері** тармағын таңдаңыз.
@@ -164,47 +253,42 @@
 
 1. **Виртуалды желілер** қойыншасына өтіңіз.
 
-Қойыншада әдепкі SDN және қосылған болса, жобаның қосымша {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=SDN]} көрсетіледі. Жобада тек SDN Neutron қолданылса, SDN Sprut қосу үшін [техникалық қолдау көрсету қызметіне](/kz/contacts) жүгініңіз.
+Қойыншада әдепкі SDN және қосылған болса, жобаның қосымша [SDN](../../../../../networks/vnet/concepts/sdn#vnet-sdn) көрсетіледі. Жобада тек SDN Neutron қолданылса, SDN Sprut қосу үшін [техникалық қолдау көрсету қызметіне](/kz/contacts) жүгініңіз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Жобаны жою {params[number=1.8;position=prefix;anchor=project-delete]}
 
-{/ifdef}
-
-## {heading(Жобаны жою)[id=project-delete]}
-
-{ifdef(public)}
 Жобаны жою теріс баланс кезінде де мүмкін.
 
 Жобаны жою үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Жобадан барлық қажетті деректерді ауыстырғаныңызға көз жеткізіңіз.
 1. Жоба иесі атынан [техникалық қолдау көрсету қызметіне](/kz/contacts) жүгініп, көрсетіңіз:
 
-   - {linkto(#project-pid-view)[text=идентификатор]} (PID);
-   - жойылатын жобаның {linkto(../../../concepts/regions#tools-account-concepts-regions)[text=өңірі]}.
-1. (Заңды тұлғалар үшін) Қандай кезеңге {linkto(../../../../../intro/billing/concepts/report#billing-report-legal-entities)[text=есептік құжаттар]} қажет екенін көрсетіңіз.
+   - [идентификатор](#project-pid-view) (PID);
+   - жойылатын жобаның [өңірі](../../../concepts/regions#tools-account-concepts-regions).
+1. (Заңды тұлғалар үшін) Қандай кезеңге [есептік құжаттар](../../../../../intro/billing/concepts/report#billing-report-legal-entities) қажет екенін көрсетіңіз.
 
     Жоюды растау үшін сізбен байланысқа шығады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{/ifdef}
+<err>
 
-{ifndef(public)}
-1. Байланған автоматты төлем тәсілдерінің жоқтығына көз жеткізіңіз.
-1. Барлық қажетті деректер жобадан экспортталғанын тексеріңіз.
-1. Жобаны жою туралы өтінішпен жоба иесі атынан {var(cloud)} әкімшісіне жүгініңіз.
-{/ifndef}
 
-{note:err}
 Расталғаннан кейін жоба және оның деректері қалпына келтіру мүмкіндігі жоқ күйде жойылады.
-{/note}
+
+</err>

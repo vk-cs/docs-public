@@ -1,3 +1,3 @@
-# {heading(Спецификация API)[id=tools-api-spec]}
+# Спецификация API {params[number=1;position=prefix;anchor=tools-api-spec]}
 
-Спецификации публичных API платформы {var(cloud)}.
+Спецификации публичных API платформы VK Cloud.

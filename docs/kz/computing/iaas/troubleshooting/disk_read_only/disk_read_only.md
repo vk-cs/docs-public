@@ -1,12 +1,19 @@
-# {heading(Диск read-only күйіне өтеді)[id=iaas-disk-read-only]}
+# Диск read-only күйіне өтеді {params[number=1;position=prefix;anchor=iaas-disk-read-only]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ВМ дискісі `read-only` күйіне өтеді.
 
 Бұл ОС-тың деректердің жоғалуынан немесе бүлінуінен қорғайтын механизмі. Мәселе әртүрлі себептерден туындауы мүмкін.
 
-### {heading(Шешім)[id=iaas-disk-read-only-decision]}
+### Шешім {params[anchor=iaas-disk-read-only-decision]}
 
 1. Жүйелік логтарда енгізу-шығару қателері (I/O error) бар-жоғын тексеріңіз. Қателерді іздеу үшін `dmesg` немесе `journalctl` командаларын пайдаланыңыз.
 1. Қайта жүктеу кезінде `fsck` утилитасымен тексеру жүргізіп, файлдық жүйенің тұтастығын тексеріңіз.

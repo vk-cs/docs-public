@@ -1,29 +1,43 @@
-# {heading(Ресурс ivkcs_agent_check)[id=ivkcs_agent_check]}
+# Ресурс ivkcs_agent_check {params[number=1;position=prefix;anchor=ivkcs_agent_check]}
 
 ## Аргументы ресурса
 
-[cols="2,5,2,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-|Пересоздание ресурса при изменении значения
-
-|
-`uuid`
-|Идентификатор инстанса сервиса
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`hosts`
-|Список имен хостов
-|list, элементы списка — string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+<th class="tableblock halign-left valign-top">Пересоздание ресурса при изменении значения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`uuid`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор инстанса сервиса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`hosts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Список имен хостов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, элементы списка — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
 В ресурсе указывается один или несколько способов мониторинга состояния инстансов сервиса. Поддерживаются следующие способы мониторинга:
 
@@ -31,206 +45,256 @@
 * Проверка доступности адреса — описывается в [блоке http_health](#http_health).
 * Проверка доступности инстансов сервиса с использованием скриптов — описывается в [блоке script_health](#script_health).
 
-### {heading(Блок port_health)[id=port_health]}
+### Блок port_health {params[anchor=port_health]}
 
 Каждый порт описывается отдельным блоком `port_health`.
 
-{cut(Аргументы для блока port_health)}
+<details>
+<summary>Аргументы для блока port_health</summary>
 
-[cols="2,5,2,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-|Пересоздание ресурса при изменении значения
 
-|
-`host`
-|
-IP-адрес или DNS-имя хоста
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`period`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+<th class="tableblock halign-left valign-top">Пересоздание ресурса при изменении значения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`host`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+IP-адрес или DNS-имя хоста</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`period`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Периодичность проверки доступности порта. Пример значений:
 
 * `1m`.
 * `15s`.
-* `1h`
+* `1h`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Проверяемый порт</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`port`
-|
-Проверяемый порт
-|integer
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-|===
-
-{/cut}
-
-### {heading(Блок http_health)[id=http_health]}
+### Блок http_health {params[anchor=http_health]}
 
 Каждая проверка адреса описывается отдельным блоком `http_health`.
 
-{cut(Аргументы для блока http_health)}
+<details>
+<summary>Аргументы для блока http_health</summary>
 
-[cols="2,5,2,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-|Пересоздание ресурса при изменении значения
 
-|
-`protocol`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+<th class="tableblock halign-left valign-top">Пересоздание ресурса при изменении значения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`protocol`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Протокол запроса. Возможные значения:
 
 * `http`.
-* `https`
-
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`method`
-|
+* `https`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`method`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Метод запроса. Возможные значения:
 
 * `GET`.
 * `POST`.
 * `PUT`.
 * `DELETE`.
-* `OPTIONS`
-
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`host`
-|
-IP-адрес или DNS-имя хоста
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`path`
-|
-Путь запроса (конечная точка (endpoint) метода)
-|string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`period`
-|
+* `OPTIONS`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`host`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+IP-адрес или DNS-имя хоста</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`path`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Путь запроса (конечная точка (endpoint) метода)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`period`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Периодичность проверки доступности адреса. Пример значений:
 
 * `1m`.
 * `15s`.
-* `1h`
-
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`port`
-|
-Проверяемый порт
-|integer
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`http_codes`
-|
-Ожидаемые коды ответа
-|list, элементы списка — integer
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`url`
-|
+* `1h`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`port`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Проверяемый порт</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`http_codes`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ожидаемые коды ответа</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">list, элементы списка — integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`url`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Полный адрес, включающий:
 
 * IP-адрес или DNS-имя хоста.
 * Порт.
-* Путь запроса (конечная точка (endpoint) метода)
+* Путь запроса (конечная точка (endpoint) метода)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-|===
+<warn>
 
-{note:warn}
+
 
 Если указан аргумент `url`, его значение будет иметь приоритет над значениями в аргументах `host`, `path` и `port`.
 
-{/note}
+</warn>
+</details>
 
-{/cut}
-
-### {heading(Блок script_health)[id=script_health]}
+### Блок script_health {params[anchor=script_health]}
 
 Каждый скрипт описывается отдельным блоком `script_health`.
 
-{cut(Аргументы для блока script_health)}
+<details>
+<summary>Аргументы для блока script_health</summary>
 
-[cols="2,5,2,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-|Пересоздание ресурса при изменении значения
 
-|
-`type`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+<th class="tableblock halign-left valign-top">Пересоздание ресурса при изменении значения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Язык скрипта. Возможные значения:
 
 * `bash`.
-* `python`
-
-|
-string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`options`
-|
-Параметры выполнения скрипта
-|
-set, аргументы списка — в таблице {linkto(../ivkcs_agent_exec/#tab_script_options)[text=Опции скрипта]}
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`script`
-|
-Тело скрипта
-|
-string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-|===
-{/cut}
+* `python`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`options`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Параметры выполнения скрипта</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+set, аргументы списка — в таблице [Опции скрипта](../ivkcs_agent_exec/#tab_script_options)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`script`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Тело скрипта</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
 ## Возвращаемые параметры
 
@@ -260,4 +324,45 @@ resource "ivkcs_agent_check" "check1" {
 * `<UUID>` — идентификатор инстанса сервиса.
 * `<СПИСОК_ИМЕН_ХОСТОВ>` — список имен хостов, на которых будет выполняться мониторинг. Имена хостов должны в точности соответствовать именам ВМ, определенным в вашей конфигурации Terraform (обычно в ресурсе `vkcs_compute_instance`).
 
-{include(../../../../../../_includes/_tf_hosts.md)}
+
+### Примеры указания имен хостов {params[anchor=if-hosts-names-examples]}
+
+- Указание с помощью локальной переменной (рекомендуемый способ):
+
+    ```hcl
+    locals {
+    hosts_name = "${substr(var.instance_uuid, 0, 8)}-myapp"
+    }
+
+    resource "ivkcs_agent_check" "health" {
+    hosts = [local.hosts_name]  # Используем значение из locals
+    uuid  = var.instance_uuid
+    # ...
+    }
+    ```
+
+- Прямое указание имени хоста:
+
+    ```hcl
+    resource "ivkcs_agent_check" "health" {
+    hosts = ["myapp-production-server"]  # Указываем фиксированное имя хоста
+    uuid  = var.instance_uuid
+    # ...
+    }
+    ```
+
+- Указание имени хоста через переменную в ресурсе `vkcs_compute_instance`:
+
+    ```hcl
+    resource "vkcs_compute_instance" "app_server" {
+    name = "app-production-vm"  # Определяем переменную, содержащую имя хоста
+    # ...
+    }
+
+    resource "ivkcs_agent_check" "health" {
+    hosts = [vkcs_compute_instance.app_server.name]  # Используем значение переменной с именем хоста
+    uuid  = var.instance_uuid
+    # ...
+    }
+    ```
+

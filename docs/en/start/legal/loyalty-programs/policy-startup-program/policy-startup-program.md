@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The Startup Support Program (hereinafter — the **"Program"**) has been developed by Digital Cloud Limited Liability Company (OGRN: 1197746546568) and VK Digital Technologies Limited Liability Company (OGRN: 5177746017158) and is intended to attract and retain on the "VK Cloud" and "VK WorkSpace" Platforms companies (legal entities or individual entrepreneurs) that develop digital products and services.
 
@@ -140,14 +147,24 @@ Upon expiration of 6 (six) months from the date the Participant joined the Progr
 
 6.2. The Organizers process information about Users in accordance with the conditions provided below:
 
-[cols="1,1", options="header"]
-|===
-| Information collected
-| Purpose of processing
-
-| a) company name; b) full name of the User's representative; c) phone number (if available); d) email address
-| Conclusion, execution, modification, support, and termination of the Rules with Users, taking into account the requirements of the current legislation
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Information collected</th>
+<th class="tableblock halign-left valign-top"> Purpose of processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> a) company name; b) full name of the User's representative; c) phone number (if available); d) email address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Conclusion, execution, modification, support, and termination of the Rules with Users, taking into account the requirements of the current legislation</p></td>
+</tr>
+</tbody>
+</table>
 
 6.3. The Organizers process Users' data by collecting, receiving, recording, systematizing, accumulating, storing, clarifying (updating, changing), comparing, using, blocking, deleting, and destroying the data.
 

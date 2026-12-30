@@ -1,27 +1,171 @@
-# {heading(Lens көмегімен кластерге қосылу)[id=k8s-lens]}
+# Lens көмегімен кластерге қосылу {params[number=1;position=prefix;anchor=k8s-lens]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Lens](https://k8slens.dev/) — Kubernetes кластерлерін визуализациялау және мониторинг жүргізуге арналған платформа. Ол кластерге қатысты ресурстардың, оқиғалардың, метрикалардың және басқа да деректердің күйін көруге арналған ыңғайлы интерфейс ұсынады.
 
-## {heading(Дайындық қадамдары)[id=k8s-lens-before-work]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-lens-before-work]}
 
-1. Қосылу қажет Kubernetes кластерін {linkto(../../instructions/create-cluster/create-webui#k8s-create-webui)[text=жасаңыз]} немесе [жеке кабинеттегі](https://kz.cloud.vk.kz/app/) **Kubernetes кластерлері → Kubernetes кластерлері** бетінде тізімнен қажетті кластерді таңдаңыз.
+1. Қосылу қажет Kubernetes кластерін [жасаңыз](../../instructions/create-cluster/create-webui#k8s-create-webui) немесе [жеке кабинеттегі](https://kz.cloud.vk.kz/app/) **Kubernetes кластерлері → Kubernetes кластерлері** бетінде тізімнен қажетті кластерді таңдаңыз.
 1. Кластерге қосылу жоспарланып отырған хостта, егер Lens әлі орнатылмаған болса, [Lens орнатыңыз](https://docs.lenshq.io/k8slens/getting-started/install-lens/).
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=API арқылы қолжетімділік белсендірілгеніне]} көз жеткізіңіз.
-1. {linkto(../../concepts/access-management#k8s-access-management)[text=Single Sign-On (SSO)]} арқылы кластерге қосылу үшін `client-keystone-auth` плагинін орнатыңыз:
+1. [API арқылы қолжетімділік белсендірілгеніне](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate) көз жеткізіңіз.
+1. [Single Sign-On (SSO)](../../concepts/access-management#k8s-access-management) арқылы кластерге қосылу үшін `client-keystone-auth` плагинін орнатыңыз:
 
-   {include(/kz/_includes/_client-keystone-auth.md)}
+   
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)</tab>
+   <tab>macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. `zip` және `unzip` пакеттері орнатылмаған болса, оларды орнатыңыз:
+   
+      ```console
+      sudo apt install zip unzip
+      ```
+   
+   1. Терминалда келесі пәрменді орындаңыз:
+   
+      ```console
+      curl -sSL \
+        https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+      | bash
+      ```
+   
+      `keystone-auth` утилитасын орнату басталады.
+   
+   1. Егер `bash`-тен өзгеше командалық қабықты пайдалансаңыз, утилитаға дейінгі жолды `PATH` орта айнымалысына қосыңыз.
+   
+   1. Командалық қабықты қайта іске қосыңыз немесе `source` пәрменін орындаңыз.
+   
+      Қажетті пәрмендер бойынша нұсқау орнату аяқталғаннан кейін көрсетіледі.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Терминалда келесі пәрменді орындаңыз:
+   
+      ```console
+      curl -sSL \
+        https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+      | bash
+      ```
+   
+      `keystone-auth` утилитасын орнату басталады.
+   
+   1. Егер `zsh`-тен өзгеше командалық қабықты пайдалансаңыз, утилитаға дейінгі жолды `PATH` орта айнымалысына қосыңыз.
+   
+   1. Командалық қабықты қайта іске қосыңыз немесе `source` пәрменін орындаңыз.
+   
+      Қажетті пәрмендер бойынша нұсқау орнату аяқталғаннан кейін көрсетіледі.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. PowerShell ішінде келесі пәрменді орындаңыз:
+   
+      ```console
+      iex (New-Object System.Net.WebClient).DownloadString( `
+      'https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/windows/client-install.ps1' `
+      )
+   
+      ```
+   
+      `keystone-auth` утилитасын орнату басталады.
+   
+   1. Сұрауға жауап ретінде `Y` енгізіп, утилита директориясын `PATH` орта айнымалысына қосуды растаңыз:
+   
+      ```text
+      Add client-keystone-auth installation dir to your PATH? [Y/n]
+      ```
+   
+   
+   
+   </tabpanel>
+   </tabs>
 
-## {heading(Кластерге қосылу)[id=k8s-lens-connect]}
+## Кластерге қосылу {params[number=1.2;position=prefix;anchor=k8s-lens-connect]}
 
-{include(/kz/_includes/_kubeconfig.md)[tags=novariables]}
+
+Кластерге қосылу жоспарланып отырған хостта мына әрекеттерді орындаңыз:
+
+1. Кластердің конфигурация файлын жүктеп алыңыз:
+
+    1. Кластерге қосылатын пайдаланушы аккаунтымен [VK Cloud жеке кабинетіне](https://kz.cloud.vk.kz/app/) өтіңіз.
+    1. Қажетті кластер орналасқан жобаны таңдаңыз.
+    1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
+    1. Қажетті кластер үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Кластерге қол жеткізу үшін Kubeconfig алу** тармағын таңдаңыз.
+
+   Конфигурация файлы әрбір жаңа кластер үшін автоматты түрде жасалады және `<кластер атауы>_kubeconfig.yaml` пішіміндегі атауға ие болады.
+
+   Бұдан әрі жүктеп алынған файлдың атауы `kubernetes-cluster-1234_kubeconfig.yaml` және ол `C:\Users\user\.kube` директориясында (Windows үшін) немесе `/home/user/.kube` директориясында (Linux және macOS үшін) орналасқан деп есептеледі. Қажет болса, төменде келтірілген командаларды түзетіңіз.   
+
+1. Конфигурация файлында басқа пайдаланушыларға қолжетімді болмауы тиіс сезімтал ақпарат бар. Сондықтан осы файлға қол жеткізу құқықтарын шектеңіз:
+
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   sudo chmod 0600 /home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   icacls.exe 'C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml' `
+     /c /t `
+     /Inheritance:d `
+     /Remove:g BUILTIN\Administrators Everyone Users `
+     /Grant:r ${env:UserName}:RW
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>   
+
 
 1. Кластерге қолжеткізу үшін құпиясөзді мына тәсілдердің бірімен көрсетіңіз:
 
-   {tabs}
-
-   {tab(kubeconfig)}
+   <tabs>
+   <tablist>
+   <tab>kubeconfig</tab>
+   <tab>Уақытша орта айнымалысы</tab>
+   <tab>Тұрақты орта айнымалысы</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Бұл тәсіл белгілі бір кластерге қосылу үшін құпиясөзді көрсетуге мүмкіндік береді.
 
@@ -36,17 +180,25 @@
          ```
       1. VK Cloud жеке кабинетінде авторизациядан өтуге арналған құпиясөзіңізді көрсетіңіз.
 
-   {/tab}
-
-   {tab(Уақытша орта айнымалысы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Бұл тәсіл құпиясөзді терминал сессиясында көрсетуге мүмкіндік береді. Құпиясөз бірнеше кластер үшін пайдаланылуы мүмкін, бірақ тек сессия жұмыс істеп тұрған уақытта ғана.
 
    Терминал сессиясын ашып, консольде құпиясөзді көрсетіңіз:
 
-      {tabs}
-
-      {tab(Windows)}
+      <tabs>
+      <tablist>
+      <tab>Windows</tab>
+      <tab>Linux</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       $env:OS_PASSWORD = "<ПАРОЛЬ>"
@@ -54,9 +206,12 @@
 
       Мұнда `<ПАРОЛЬ>` — VK Cloud жеке кабинетінде авторизациядан өтуге арналған құпиясөзіңіз.
 
-      {/tab}
-
-      {tab(Linux)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       export OS_PASSWORD=<ПАРОЛЬ>
@@ -64,19 +219,29 @@
 
       Мұнда `<ПАРОЛЬ>` — VK Cloud жеке кабинетінде авторизациядан өтуге арналған құпиясөзіңіз.
 
-      {/tab}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {/tabs}
-
-   {/tab}
-
-   {tab(Тұрақты орта айнымалысы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Бұл тәсіл құпиясөзді пайдаланушының тұрақты айнымалыларында көрсетуге мүмкіндік береді. Құпиясөз бірнеше кластерге қосылу үшін терминал сессиясына қарамастан пайдаланылуы мүмкін.
 
-      {tabs}
-
-      {tab(Windows)}
+      <tabs>
+      <tablist>
+      <tab>Windows</tab>
+      <tab>Linux</tab>
+      <tab>MacOS</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       1. Кластерге қосылу жоспарланып отырған хостта **Бастау** → **Параметрлер** тармағын ашыңыз.
       1. Іздеу жолағында **Ағымдағы пайдаланушының орта айнымалыларын өзгерту** тармағын таңдаңыз. 
@@ -85,9 +250,12 @@
          * **Атауы**: `OS_PASSWORD`;
          * **Мәні**: VK Cloud жеке кабинетінде авторизациядан өтуге арналған құпиясөзіңіз.
 
-      {/tab}
-
-      {tab(Linux)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       1. `~/.bashrc` файлын ашыңыз.
       1. Файлға мына жолды қосыңыз:
@@ -100,9 +268,12 @@
 
       1. Өзгерістерді сақтаңыз.
 
-      {/tab}
-
-      {tab(MacOS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       1. `.bashrc` немесе `.zshrc` файлын ашыңыз.
       1. Файлға мына жолды қосыңыз:
@@ -113,21 +284,27 @@
 
          Мұнда `<ПАРОЛЬ>` — VK Cloud жеке кабинетінде авторизациядан өтуге арналған құпиясөзіңіз.
 
-      {/tab}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {/tabs}
-
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Lens іске қосып, **Catalog** бөліміне өтіңіз.
 
-   {note:warn}
+   <warn>
+
+   
 
    Егер сіз құпиясөзді уақытша орта айнымалыларына қосқан болсаңыз, онда Lens бағдарламасын сол терминал сессиясынан `lens-desktop` пәрменімен іске қосу керек.
 
-   {/note}
+   
+
+   </warn>
 
 1. Кластерге мына тәсілдердің бірімен қосылыңыз:
 

@@ -1,17 +1,24 @@
-# {heading(MIG көмегімен GPU-ды аппараттық бөлу)[id=gpu-concepts-mig]}
+# MIG көмегімен GPU-ды аппараттық бөлу {params[number=1;position=prefix;anchor=gpu-concepts-mig]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-_MIG (Multi-Instance GPU)_ бір GPU жадын және есептеу ресурстарын _MIG-құрылғыларына_ бөлуге мүмкіндік береді. Бұл — есептеу ресурстары мен жадтың бөлінген үлесі бар, пайдаланылатын {linkto(#gpu-concepts-mig-profiles)[text=MIG-профиліне]} сәйкес аппараттық деңгейде оқшауланған логикалық GPU.
 
-{var(cloud)} {linkto(../../../../kubernetes/k8s/concepts/about#k8s-about)[text=Managed Containers]} сервисінде MIG-мен жұмыс істеуді қолдайды. {linkto(../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-gpu-operator)[text=GPU Operator аддоны]} арқылы MIG-құрылғылары жасалады, содан кейін оларды жеке подтарға тағайындауға болады. Аддонды баптау туралы толығырақ {linkto(../../how-to-guides/gpu-operator#gpu-operator)[text=%text]} нұсқаулығында.
+<info>
 
-### {heading(Шектеулер)[id=gpu-concepts-mig-limitations]}
 
-- GPU-дың тек белгілі бір модельдерінде қолдау көрсетіледі. Қолдау көрсетілетін әр модель үшін {linkto(#gpu-concepts-mig-profiles)[text=MIG-профильдерінің]} тұрақты жиынтығы бар, олардан өзіндік MIG-құрылғылары жиынтығы бар конфигурация жасауға болады.
-- MIG конфигурациясын тек бірде-бір MIG-құрылғысы пайдаланылмаған кезде ғана өзгертуге болады. Ол үшін {linkto(../../../../kubernetes/k8s/concepts/about#k8s-about)[text=Managed Containers]} кластерінде оларды пайдаланатын подтарды жою қажет. Конфигурация өзгертілгеннен кейін подтарды жаңа конфигурацияға сәйкес қайта жасау керек.
+Жасанды интеллект көмегімен аударылған мақала.
 
-## {heading(MIG-профильдер)[id=gpu-concepts-mig-profiles]}
+</info>
+
+_MIG (Multi-Instance GPU)_ бір GPU жадын және есептеу ресурстарын _MIG-құрылғыларына_ бөлуге мүмкіндік береді. Бұл — есептеу ресурстары мен жадтың бөлінген үлесі бар, пайдаланылатын [MIG-профиліне](#gpu-concepts-mig-profiles) сәйкес аппараттық деңгейде оқшауланған логикалық GPU.
+
+VK Cloud [Managed Containers](../../../../kubernetes/k8s/concepts/about#k8s-about) сервисінде MIG-мен жұмыс істеуді қолдайды. [GPU Operator аддоны](../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-gpu-operator) арқылы MIG-құрылғылары жасалады, содан кейін оларды жеке подтарға тағайындауға болады. Аддонды баптау туралы толығырақ [Управление ресурсами GPU в сервисе Managed Containers](../../how-to-guides/gpu-operator#gpu-operator) нұсқаулығында.
+
+### Шектеулер {params[anchor=gpu-concepts-mig-limitations]}
+
+- GPU-дың тек белгілі бір модельдерінде қолдау көрсетіледі. Қолдау көрсетілетін әр модель үшін [MIG-профильдерінің](#gpu-concepts-mig-profiles) тұрақты жиынтығы бар, олардан өзіндік MIG-құрылғылары жиынтығы бар конфигурация жасауға болады.
+- MIG конфигурациясын тек бірде-бір MIG-құрылғысы пайдаланылмаған кезде ғана өзгертуге болады. Ол үшін [Managed Containers](../../../../kubernetes/k8s/concepts/about#k8s-about) кластерінде оларды пайдаланатын подтарды жою қажет. Конфигурация өзгертілгеннен кейін подтарды жаңа конфигурацияға сәйкес қайта жасау керек.
+
+## MIG-профильдер {params[number=1.1;position=prefix;anchor=gpu-concepts-mig-profiles]}
 
 MIG-профильге қолжетімді ресурстар оның атауында `Xg.Ygb` форматында көрсетіледі:
 
@@ -20,7 +27,7 @@ MIG-профильге қолжетімді ресурстар оның атау
 
 Кейбір MIG-профильдердің `+me` (media extensions) жұрнағы бар. Ол медиа өңдеу технологияларын пайдалану үшін кеңейтілген квоталарды білдіреді: NVDEC, JPEG өңдеу кезіндегі аппараттық жеделдету, OFA (Optical Flow Accelerator).
 
-## {heading(H200 профильдері)[id=gpu-concepts-mig-h200]}
+## H200 профильдері {params[number=1.2;position=prefix;anchor=gpu-concepts-mig-h200]}
 
 - `1g.18gb` — әзірлеушілерге арналған Jupyter-орталар, шағын нейрожелілерді инференстеу (INT8 форматында 10–14 млрд параметрге дейін), компьютерлік көру міндеттері (объектілерді тану), аудио өңдеу.
 - `1g.18gb+me` — OFA көмегімен медиа өңдеуге арналған қосымша квотасы бар H200 профилі. Осындай квоталар `7g.141gb` конфигурациясында да қолжетімді.
@@ -36,11 +43,16 @@ INT8 және INT4 — жадты үнемдеуге мүмкіндік бере
 
 Толық сипаттамалар жеткізушінің [ресми құжаттамасында](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-mig-profiles.html#h200-mig-profiles) қолжетімді.
 
-{cut(H200 толық пайдаланылғандағы қолжетімді комбинациялар)}
+<details>
+<summary>H200 толық пайдаланылғандағы қолжетімді комбинациялар</summary>
 
-{note:info}
+
+<info>
+
+
 `1g.18gb` бар комбинацияларда осындай бір MIG-профильді `1g.18gb+me` профилімен ауыстыруға болады.
-{/note}
+
+</info>
 
 - `7g.141gb`
 
@@ -80,5 +92,4 @@ INT8 және INT4 — жадты үнемдеуге мүмкіндік бере
 - `2 × 1g.35gb` + `5 × 1g.18gb`
 - `3 × 1g.35gb` + `4 × 1g.18gb`
 - `4 × 1g.35gb` + `3 × 1g.18gb`
-
-{/cut}
+</details>

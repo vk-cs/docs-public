@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Clusters, like other PaaS objects, cannot be automatically migrated to a different SDN type, but can be recreated in the new network.
 

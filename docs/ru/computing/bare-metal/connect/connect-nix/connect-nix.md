@@ -1,14 +1,14 @@
-# {heading(Подключение к серверу Bare Metal с ОС Linux)[id=bare-metal-connect-nix]}
+# Подключение к серверу Bare Metal с ОС Linux {params[number=1;position=prefix;anchor=bare-metal-connect-nix]}
 
 SSH — самый распространенный и безопасный способ подключения к серверу с ОС Linux. Имеет два основных способа аутентификации:
 
-- По паролю: в образах {var(cloud)} по умолчанию отключено в целях безопасности.
-- С помощью SSH ключа: наиболее безопасный способ подключения. Используется по умолчанию в образах {var(cloud)}.
+- По паролю: в образах VK Cloud по умолчанию отключено в целях безопасности.
+- С помощью SSH ключа: наиболее безопасный способ подключения. Используется по умолчанию в образах VK Cloud.
 
-## {heading(Подготовительные шаги)[id=bare-metal-connect-server-preparatory-steps]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=bare-metal-connect-server-preparatory-steps]}
 
-1. Проверьте, что у вас есть файл приватного ключа `*.pem`, который скачивается при {linkto(../../../../computing/bare-metal/instructions/os-setup#bare-metal-os-setup)[text=установке ОС]} из образов {var(cloud)}.
-1. Убедитесь, что сервер Bare Metal запущен, и процесс загрузки ОС завершился, например, через {linkto(../../../../computing/bare-metal/connect/console#bare-metal-console)[text=VNC-консоль]}.
+1. Проверьте, что у вас есть файл приватного ключа `*.pem`, который скачивается при [установке ОС](../../../../computing/bare-metal/instructions/os-setup#bare-metal-os-setup) из образов VK Cloud.
+1. Убедитесь, что сервер Bare Metal запущен, и процесс загрузки ОС завершился, например, через [VNC-консоль](../../../../computing/bare-metal/connect/console#bare-metal-console).
 1. Если на сервере используются инструменты сетевой фильтрации (`ufw`, `nftables`, `iptables` и др.), добавьте правило для доступа по протоколу SSH (TCP-порт `22`).
 1. Убедитесь, что служба SSH на сервере Bare Metal запущена и работает. Проверить статус службы можно с помощью команды:
 
@@ -16,17 +16,24 @@ SSH — самый распространенный и безопасный сп
    sudo service sshd status
    ```
 
-{note:warn}
+<warn>
 
-Если подключение к виртуальной машине по SSH невозможно или недоступно, используйте {linkto(../../../../computing/bare-metal/connect/console#bare-metal-console)[text=VNC-консоль]}.
 
-{/note}
 
-## {heading(Подключение к серверу Bare Metal)[id=bare-metal-connect-server]}
+Если подключение к виртуальной машине по SSH невозможно или недоступно, используйте [VNC-консоль](../../../../computing/bare-metal/connect/console#bare-metal-console).
 
-{tabs}
+</warn>
 
-{tab(Linux/macOS)}
+## Подключение к серверу Bare Metal {params[number=1.2;position=prefix;anchor=bare-metal-connect-server]}
+
+<tabs>
+<tablist>
+<tab>Linux/macOS</tab>
+<tab>Windows 10/11</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Откройте терминал и настройте права доступа к файлу ключа:
 
@@ -44,9 +51,14 @@ SSH — самый распространенный и безопасный сп
 
 1. Подключитесь к серверу:
 
-   {tabs}
-
-   {tab(По внешнему IP-адресу)}
+   <tabs>
+   <tablist>
+   <tab>По внешнему IP-адресу</tab>
+   <tab>По внутреннему IP-адресу</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Если для вашего сервера настроено подключение по внешнему IP-адресу (например, через продвинутый маршрутизатор), выполните команду:
 
@@ -58,29 +70,42 @@ SSH — самый распространенный и безопасный сп
    Здесь:
 
    - `<ФАЙЛ_КЛЮЧА>` — путь до `*.pem` файла с приватным ключом.
-   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=используется в образах {var(cloud)}]}.
+   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое [используется в образах VK Cloud](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account).
    - `<ВНЕШНИЙ_IP-АДРЕС_СЕРВЕРА>` — IP-адрес, который настроен для подключения к серверу извне.
 
-   {include(../../../../_includes/_ssh-warning.md)[tags=new-host]}
+   
+   При первом подключении подтвердите подключение к неизвестному ранее хосту:
+   
+   ```txt
+   The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+   ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+   Are you sure you want to continue connecting (yes/no)?
+   ```
+   
+   Введите в терминале `yes` и нажмите ENTER.
+   
 
-   {/tab}
-
-   {tab(По внутреннему IP-адресу)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Если ваш сервер Bare Metal не имеет внешнего IP-адреса, подключитесь к нему через промежуточный сервер:
    
-   1. Настройте промежуточный сервер, если он еще не настроен. Промежуточным сервером может быть, например, {linkto(../../../../computing/iaas/concepts/vm#iaas-concepts-vm)[text=виртуальная машина]}, которая:
+   1. Настройте промежуточный сервер, если он еще не настроен. Промежуточным сервером может быть, например, [виртуальная машина](../../../../computing/iaas/concepts/vm#iaas-concepts-vm), которая:
 
       - находится к той же сети, что и сервер Bare Metal;
       - имеет внешний IP-адрес.
 
       Если у вас нет ВМ, соответствующей таким требованиям:
 
-      1. {linkto(../../../../computing/bare-metal/instructions/manage-server#bare-metal-server-get-info)[text=Узнайте]} к какой сети подключен ваш сервер Bare Metal и его внутренний IP-адрес.
-      1. {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте новую]} или {linkto(../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net)[text=подключите уже существующую]} ВМ с параметрами:
+      1. [Узнайте](../../../../computing/bare-metal/instructions/manage-server#bare-metal-server-get-info) к какой сети подключен ваш сервер Bare Metal и его внутренний IP-адрес.
+      1. [Создайте новую](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) или [подключите уже существующую](../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net) ВМ с параметрами:
 
          - **Сеть**: выберите ту же сеть, к которой подключен сервер Bare Metal.
-         - **Назначить внешний IP**: включите эту опцию. К ВМ будет подключен {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адрес]}.
+         - **Назначить внешний IP**: включите эту опцию. К ВМ будет подключен [Floating IP-адрес](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip).
 
       1. Проверьте, что подключение к промежуточному серверу по внешнему IP-адресу работает.
    
@@ -97,19 +122,31 @@ SSH — самый распространенный и безопасный сп
       Здесь:
 
       - `<ФАЙЛ_КЛЮЧА>` — путь до `*.pem` файла с приватным ключом.
-      - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=используется в образах {var(cloud)}]}. И для промежуточного, и для сервера Bare Metal, нужно ввести имя пользователя, соответствующее используемому в них образу ОС.
+      - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое [используется в образах VK Cloud](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account). И для промежуточного, и для сервера Bare Metal, нужно ввести имя пользователя, соответствующее используемому в них образу ОС.
       - `<IP-АДРЕС_ПРОМЕЖУТОЧНОГО_СЕРВЕРА>` — внешний IP-адрес промежуточного сервера.
       - `<ВНУТРЕННИЙ_IP-АДРЕС_СЕРВЕРА>` — внутренний IP-адрес вашего сервера Bare Metal.
 
-      {include(../../../../_includes/_ssh-warning.md)[tags=new-host]}
+      
+      При первом подключении подтвердите подключение к неизвестному ранее хосту:
+      
+      ```txt
+      The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+      ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+      Are you sure you want to continue connecting (yes/no)?
+      ```
+      
+      Введите в терминале `yes` и нажмите ENTER.
+      
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Windows 10/11)}
 
 1. Настройте права доступа к файлу приватного ключа:
 
@@ -122,9 +159,14 @@ SSH — самый распространенный и безопасный сп
 
 1. Подключитесь к серверу:
 
-   {tabs}
-
-   {tab(По внешнему IP-адресу)}
+   <tabs>
+   <tablist>
+   <tab>По внешнему IP-адресу</tab>
+   <tab>По внутреннему IP-адресу</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Если для вашего сервера настроено подключение по внешнему IP-адресу (например, через продвинутый маршрутизатор), выполните команду:
 
@@ -136,31 +178,44 @@ SSH — самый распространенный и безопасный сп
    Здесь:
 
    - `<ФАЙЛ_КЛЮЧА>` — путь до `*.pem` файла с приватным ключом.
-   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=используется в образах {var(cloud)}]}.
+   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое [используется в образах VK Cloud](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account).
    - `<ВНЕШНИЙ_IP-АДРЕС_СЕРВЕРА>` — IP-адрес, который настроен для подключения к серверу извне.
 
-   {include(../../../../_includes/_ssh-warning.md)[tags=new-host]}
+   
+   При первом подключении подтвердите подключение к неизвестному ранее хосту:
+   
+   ```txt
+   The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+   ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+   Are you sure you want to continue connecting (yes/no)?
+   ```
+   
+   Введите в терминале `yes` и нажмите ENTER.
+   
 
-   {/tab}
-
-   {tab(По внутреннему IP-адресу)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Если ваш сервер Bare Metal не имеет внешнего IP-адреса, подключитесь к нему через промежуточный сервер:
    
-   1. Настройте промежуточный сервер, если он еще не настроен. Промежуточным сервером может быть, например, {linkto(../../../../computing/iaas/concepts/vm#iaas-concepts-vm)[text=виртуальная машина]}, которая:
+   1. Настройте промежуточный сервер, если он еще не настроен. Промежуточным сервером может быть, например, [виртуальная машина](../../../../computing/iaas/concepts/vm#iaas-concepts-vm), которая:
       
       - находится к той же сети, что и сервер Bare Metal;
       - имеет внешний IP-адрес.
 
       Если у вас нет ВМ, соответствующей таким требованиям:
 
-      1. {linkto(../../../../computing/bare-metal/instructions/manage-server#bare-metal-server-get-info)[text=Узнайте]} к какой сети подключен ваш сервер Bare Metal и его внутренний IP-адрес.
-      1. {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте новую]} или {linkto(../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net)[text=подключите уже существующую]} ВМ с параметрами:
+      1. [Узнайте](../../../../computing/bare-metal/instructions/manage-server#bare-metal-server-get-info) к какой сети подключен ваш сервер Bare Metal и его внутренний IP-адрес.
+      1. [Создайте новую](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) или [подключите уже существующую](../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net) ВМ с параметрами:
 
          - **Сеть**: выберите ту же сеть, к которой подключен сервер Bare Metal.
-         - **Назначить внешний IP**: включите эту опцию. К ВМ будет подключен {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адрес]}.
+         - **Назначить внешний IP**: включите эту опцию. К ВМ будет подключен [Floating IP-адрес](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip).
 
-      1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-os)[text=Проверьте]} что подключение к промежуточному серверу по внешнему IP работает.
+      1. [Проверьте](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix-os) что подключение к промежуточному серверу по внешнему IP работает.
    
    1. Подключитесь к серверу Bare Metal.
 
@@ -175,16 +230,26 @@ SSH — самый распространенный и безопасный сп
       Здесь:
 
       - `<ФАЙЛ_КЛЮЧА>` — путь до `*.pem` файла с приватным ключом.
-      - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое {linkto(../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=используется в образах {var(cloud)}]}. И для промежуточного, и для сервера Bare Metal, нужно ввести имя пользователя, соответствующее используемому в них образу ОС.
+      - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое [используется в образах VK Cloud](../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account). И для промежуточного, и для сервера Bare Metal, нужно ввести имя пользователя, соответствующее используемому в них образу ОС.
       - `<IP-АДРЕС_ПРОМЕЖУТОЧНОГО_СЕРВЕРА>` — внешний IP-адрес промежуточного сервера.
       - `<ВНУТРЕННИЙ_IP-АДРЕС_СЕРВЕРА>` — внутренний IP-адрес вашего сервера Bare Metal.
 
-      {include(../../../../_includes/_ssh-warning.md)[tags=new-host]}
+      
+      При первом подключении подтвердите подключение к неизвестному ранее хосту:
+      
+      ```txt
+      The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+      ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+      Are you sure you want to continue connecting (yes/no)?
+      ```
+      
+      Введите в терминале `yes` и нажмите ENTER.
+      
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

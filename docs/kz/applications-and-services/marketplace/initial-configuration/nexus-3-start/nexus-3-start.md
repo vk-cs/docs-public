@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Кітапханалар мен артефактілер репозиторийлерін модульдік әзірлеуде пайдалану үшін [Nexus 3](https://kz.cloud.vk.kz/app/services/marketplace/v2/apps/service/73f3ac8a-5c6e-4ced-a2e3-6ed6caed0fb0/latest/info) сервисінің көмегімен өрістете аласыз. Бұл нұсқаулық VK Cloud-тағы ВМ-ге Nexus 3 сервисін өрістетуге, сервис консоліне кіруге және жаңа пайдаланушы құруға көмектеседі.
 
@@ -21,8 +28,10 @@ Nexus 3 сервисін пайдалану арқылы сіз [Marketplace](/k
 1. Ашылған терезеде `admin` логинін және пошта арқылы алынған `admin_password` құпиясөзін енгізіңіз.
 1. (Опционалды) [Ресми құжаттамадағы](https://help.sonatype.com/repomanager3/installation-and-upgrades/post-install-checklist) чек-парақтан өтіңіз.
 
-{note:info}
+<info>
+
+
 
 Сервистің кеңейтілген конфигурациясы үшін [Sonatype Nexus Repository 3](https://help.sonatype.com/repomanager3) ресми нұсқаулығын пайдаланыңыз.
 
-{/note}
+</info>

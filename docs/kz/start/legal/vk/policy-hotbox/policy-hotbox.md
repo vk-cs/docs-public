@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Осы құжат «ВК» ЖШҚ-ның (бұдан әрі — «Компания») Сізбен (бұдан әрі — «Тапсырыс беруші») осы Келісімде баяндалған талаптарда «VK Cloud» Платформасы (бұдан әрі — «Платформа») шеңберінде «Қызу деректерге арналған бұлт» Сервисіне қол жеткізу қызметтерін көрсету туралы пайдаланушы келісімін (бұдан әрі — «Келісім») жасасу жөніндегі ресми ұсынысы болып табылады, ол Интернет желісінде мына мекенжай бойынша қолжетімді: [https://cloud.vk.com/docs/start/legal/vk/policy-hotbox](/kz/start/legal/vk/policy-hotbox).
 
@@ -91,37 +98,52 @@
 
 Өтемақы мөлшері төменде келтірілген кесте (бұдан әрі — Кесте) негізінде айқындалады:
 
-[cols="1,2,3", options="header"]
-|===
-| Қолжетімділік уақыты (%)\*
-| Бір Есептік кезең ішіндегі жиынтық қолжетімсіздік уақыты (мин немесе сағ)
-| Өтемақы мөлшері
-
-| 99.95% және одан жоғары
-| 22 минуттан аз
-| төленбейді
-
-| 99,9%–99,95%
-| 22 минуттан 45 минутқа дейін
-| Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 3%-ы
-
-| 99,0%–99,9%
-| 45 минуттан 7,5 сағатқа дейін
-| Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 10%-ы
-
-| 95,0%–99,0%
-| 7,5 сағаттан 36 сағатқа дейін
-| Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 20%-ы
-
-| 90,0%–95,0%
-| 36 сағаттан 73 сағатқа дейін
-| Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 25%-ы
-
-| 90%-дан аз
-| 73 сағаттан артық
-| Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 50%-ы
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Қолжетімділік уақыты (%)\*</th>
+<th class="tableblock halign-left valign-top"> Бір Есептік кезең ішіндегі жиынтық қолжетімсіздік уақыты (мин немесе сағ)</th>
+<th class="tableblock halign-left valign-top"> Өтемақы мөлшері</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 99.95% және одан жоғары</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 22 минуттан аз</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> төленбейді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 99,9%–99,95%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 22 минуттан 45 минутқа дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 3%-ы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 99,0%–99,9%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 45 минуттан 7,5 сағатқа дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 10%-ы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 95,0%–99,0%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 7,5 сағаттан 36 сағатқа дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 20%-ы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 90,0%–95,0%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 36 сағаттан 73 сағатқа дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 25%-ы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 90%-дан аз</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 73 сағаттан артық</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Даунтайм болған Есептік кезең үшін Сервис бойынша Дербес теңгерімнен есептен шығарылған соманың 50%-ы</p></td>
+</tr>
+</tbody>
+</table>
 
 _\* Есептеу Есептік кезеңдегі 43 800 минут негізінде жүргізілген_
 

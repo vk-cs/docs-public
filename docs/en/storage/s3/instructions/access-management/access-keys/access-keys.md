@@ -1,26 +1,28 @@
-# {heading({var(s3)} Account and Its Access Keys)[id=s3-instructions-access-keys]}
+# VK Object Storage Account and Its Access Keys {params[number=1;position=prefix;anchor=s3-instructions-access-keys]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-To work with {var(s3)} via AWS CLI, API, and file managers, you need an access key. To obtain a key, create a {linkto(#s3-instructions-access-keys-new-account-access-key)[text={var(s3)} account]} to which it will be linked.
 
-{note:warn}
-Keys linked to an account grant access to all of the account's buckets. If you need to grant access to only one bucket or a portion of the objects in it, {linkto(../bucket-keys#s3-instructions-bucket-keys-add)[text=add]} separate access keys to that bucket.
-{/note}
+<info>
 
-## {heading(Creating an Account and an Access Key)[id=s3-instructions-access-keys-new-account-access-key]}
 
-{ifdef(public)}
+This article was translated with the help of artificial intelligence.
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+</info>
 
-{/ifdef}
+To work with VK Object Storage via AWS CLI, API, and file managers, you need an access key. To obtain a key, create a [VK Object Storage account](#s3-instructions-access-keys-new-account-access-key) to which it will be linked.
 
-{ifdef(s3,s3-pdf)}
+<warn>
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Sign in]} to the IAM Only management console.
 
-{/ifdef}
+Keys linked to an account grant access to all of the account's buckets. If you need to grant access to only one bucket or a portion of the objects in it, [add](../bucket-keys#s3-instructions-bucket-keys-add) separate access keys to that bucket.
+
+</warn>
+
+## Creating an Account and an Access Key {params[number=1.1;position=prefix;anchor=s3-instructions-access-keys-new-account-access-key]}
+
+
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
+
 
 1. Go to the **Object Storage** → **Accounts** section.
 1. Click **Add**.
@@ -32,25 +34,20 @@ Keys linked to an account grant access to all of the account's buckets. If you n
 
 1. A window will open containing the key identifier (**Access Key ID**) and the secret key (**Secret Key**). Copy the value of the **Secret Key** field and save it on your device.
 
-{note:warn}
+<warn>
+
+
 After the window is closed, the secret key cannot be recovered. If the key is lost, create a new one.
-{/note}
 
-## {heading(Adding an Access Key to an Existing Account)[id=s3-instructions-access-keys-existing-account-access-key]}
+</warn>
 
-If two keys have already been created for an account, adding new ones is unavailable. {linkto(#s3-instructions-access-keys-delete-access-key)[text=Delete]} one of the keys to add a new one.
+## Adding an Access Key to an Existing Account {params[number=1.2;position=prefix;anchor=s3-instructions-access-keys-existing-account-access-key]}
 
-{ifdef(public)}
+If two keys have already been created for an account, adding new ones is unavailable. [Delete](#s3-instructions-access-keys-delete-access-key) one of the keys to add a new one.
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
 
-{/ifdef}
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Sign in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. Go to the **Object Storage** → **Accounts** section.
 1. Add a key in one of the following ways:
@@ -62,19 +59,11 @@ If two keys have already been created for an account, adding new ones is unavail
 
 1. Copy the value of the **Secret Key** field and save it on your device. After the window is closed, the secret key cannot be recovered.
 
-## {heading(Deactivating an Access Key)[id=s3-instructions-access-keys-deactivate-access-key]}
+## Deactivating an Access Key {params[number=1.3;position=prefix;anchor=s3-instructions-access-keys-deactivate-access-key]}
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Sign in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. Go to the **Object Storage** → **Accounts** section.
 1. Click the name of the account to which the key is linked.
@@ -82,19 +71,11 @@ If two keys have already been created for an account, adding new ones is unavail
 
 If a key is deactivated, it cannot be used to access the service. Deactivated keys have no expiration date and can be activated at any time.
 
-## {heading(Deleting an Access Key)[id=s3-instructions-access-keys-delete-access-key]}
+## Deleting an Access Key {params[number=1.4;position=prefix;anchor=s3-instructions-access-keys-delete-access-key]}
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Sign in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. Go to the **Object Storage** → **Accounts** section.
 1. Click the name of the account for which you need to delete the access key.
@@ -103,23 +84,15 @@ If a key is deactivated, it cannot be used to access the service. Deactivated ke
 
 If a key is deleted, it cannot be used to access the service. Deleted access keys cannot be restored.
 
-## {heading(Deleting an Account)[id=s3-instructions-access-keys-delete-account]}
+## Deleting an Account {params[number=1.5;position=prefix;anchor=s3-instructions-access-keys-delete-account]}
 
 This is a group operation: if necessary, you can delete multiple accounts at once by selecting them using checkboxes and clicking the **Delete** button above the list of accounts.
 
 To delete an account and its keys:
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Sign in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. Go to the **Object Storage** → **Accounts** section.
 1. Select the account you want to delete and click the ![Delete](../../../assets/delete-icon.svg "inline") icon on the right.

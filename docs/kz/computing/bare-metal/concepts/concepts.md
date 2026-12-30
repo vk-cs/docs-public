@@ -1,3 +1,3 @@
-# {heading(Тұжырымдамалар)[id=bare-metal-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=bare-metal-concepts]}
 
-{var(cloud)} жүйесіндегі Bare Metal сервисінің жұмыс істеу және құрылу қағидаттарының сипаттамасы.
+VK Cloud жүйесіндегі Bare Metal сервисінің жұмыс істеу және құрылу қағидаттарының сипаттамасы.

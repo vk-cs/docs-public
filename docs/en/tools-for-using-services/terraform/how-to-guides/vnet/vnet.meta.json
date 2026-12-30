@@ -1,14 +1,8 @@
 {
-  "title": "Virtual networks",
-  "shortDescription": "How to use Terraform to manage the virtual network service objects",
-  "metaDescription": "",
-  "sectionTitle": "Virtual networks",
-  "icon": "",
-  "weight": 7,
-  "uuid": "533d83cb-42fb-40ec-aa5f-2edc18ccea46",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Virtual networks",
+    "shortDescription": "How to use Terraform to manage the virtual network service objects",
+    "metaDescription": "",
+    "sectionTitle": "Virtual networks",
+    "icon": "",
+    "weight": 7
 }

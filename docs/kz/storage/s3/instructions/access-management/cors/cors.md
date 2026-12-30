@@ -1,61 +1,62 @@
-# {heading(Кросс-домендік сұраныстар)[id=s3-instructions-cors]}
+# Кросс-домендік сұраныстар {params[number=1;position=prefix;anchor=s3-instructions-cors]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} кросс-домендік сұраныстар технологиясын ({linkto(../../../concepts/access/s3-cors#s3-concepts-cors)[text=CORS]}) қолдайды.
 
-Жеке кабинетте әрбір ережені бөлек орнатуға болады, ал {linkto(../../../api/cors#s3-api-cors)[text=API]} көмегімен — CORS ережелерінің конфигурациясын баптауға болады. Ережелер конфигурациясын баптау дегеніміз — бакет үшін барлық CORS ережелері бір сұраныста XML форматында {var(s3)}-ға беріледі.
+<info>
 
-## {heading(CORS ережелері конфигурациясын қарау)[id=s3-instructions-cors-view]}
 
-{tabs}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+</info>
 
-{ifdef(public)}
+VK Object Storage кросс-домендік сұраныстар технологиясын ([CORS](../../../concepts/access/s3-cors#s3-concepts-cors)) қолдайды.
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+Жеке кабинетте әрбір ережені бөлек орнатуға болады, ал [API](../../../api/cors#s3-api-cors) көмегімен — CORS ережелерінің конфигурациясын баптауға болады. Ережелер конфигурациясын баптау дегеніміз — бакет үшін барлық CORS ережелері бір сұраныста XML форматында VK Object Storage-ға беріледі.
 
-{/ifdef}
+## CORS ережелері конфигурациясын қарау {params[number=1.1;position=prefix;anchor=s3-instructions-cors-view]}
 
-{ifdef(s3,s3-pdf)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
 
-{/ifdef}
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
 1. Қажетті бакет үшін ![more-icon](../../../assets/more-icon.svg "inline") түймесін басып, **Баптаулар** тармағын таңдаңыз.
 1. **CORS** қойындысына өтіңіз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-`GET /?cors` әдісін {linkto(../../../api/cors#api-spec-s3-get-bucket-cors)[text=REST API сервисі]} арқылы қолданыңыз.
 
-{/tab}
+`GET /?cors` әдісін [REST API сервисі](../../../api/cors#api-spec-s3-get-bucket-cors) арқылы қолданыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(CORS ережелерін қосу)[id=s3-instructions-cors-add]}
+## CORS ережелерін қосу {params[number=1.2;position=prefix;anchor=s3-instructions-cors-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -63,41 +64,60 @@
 1. **CORS** қойындысына өтіңіз.
 1. **Ереже қосу** түймесін немесе бакетте CORS ережелері бұрыннан қосылған болса, ![plus-icon](../../../assets/plus-icon.svg "inline") **Жаңа ереже қосу** түймесін басыңыз.
 
-{include(../../../_includes/_cors.md)}
+
+1. **Негізгі** қойындысында негізгі параметрлердің мәндерін орнатыңыз:
+
+   - **AllowedOrigins** — бакетке қол жеткізуге рұқсат етілген URL тізімі. Үлгіні анықтау үшін `*` таңбасын пайдалануға болады.
+   - **AllowedMethods** — бакет объектілеріне сұрауда рұқсат етілген әдістер тізімі. Қолжетімді мәндер: `GET`, `PUT`, `HEAD`, `POST`, `DELETE`.
+   - (Міндетті емес) **MaxAgeSeconds** — браузер көрсетілген URL үшін жауапты кэште сақтайтын уақыт (секундпен).
+
+1. (Міндетті емес) **Тақырыптар** қойындысында тақырыптардың мәндерін орнатыңыз:
+
+   - **AllowedHeaders** — бакет объектілеріне сұрауда рұқсат етілген тақырыптар тізімі. Үлгіні анықтау үшін `*` таңбасын пайдалануға болады.
+   - **ExposeHeaders** — жауаптағы тақырыптар тізімі, оған пайдаланушылар өз қолданбаларынан қол жеткізе алады.
+
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 
 1. **Ереже қосу** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{note:warn}
+
+<warn>
+
+
 Ережелердің жаңа конфигурациясын қосу ағымдағы конфигурацияны, соның ішінде жеке кабинетте орнатылған ережелерді, жояды.
-{/note}
 
-`PUT /?cors` әдісін {linkto(../../../api/cors#api-spec-s3-put-bucket-cors)[text=REST API сервисі]} арқылы қолданыңыз.
+</warn>
 
-{/tab}
+`PUT /?cors` әдісін [REST API сервисі](../../../api/cors#api-spec-s3-put-bucket-cors) арқылы қолданыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(CORS ережелерін өңдеу)[id=s3-instructions-cors-edit]}
+## CORS ережелерін өңдеу {params[number=1.3;position=prefix;anchor=s3-instructions-cors-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -105,31 +125,47 @@
 1. **CORS** қойындысына өтіңіз.
 1. Ережені өңдеу үшін ![pencil-icon](../../../assets/pencil-icon.svg "inline") белгісін басыңыз.
 
-{include(../../../_includes/_cors.md)}
+
+1. **Негізгі** қойындысында негізгі параметрлердің мәндерін орнатыңыз:
+
+   - **AllowedOrigins** — бакетке қол жеткізуге рұқсат етілген URL тізімі. Үлгіні анықтау үшін `*` таңбасын пайдалануға болады.
+   - **AllowedMethods** — бакет объектілеріне сұрауда рұқсат етілген әдістер тізімі. Қолжетімді мәндер: `GET`, `PUT`, `HEAD`, `POST`, `DELETE`.
+   - (Міндетті емес) **MaxAgeSeconds** — браузер көрсетілген URL үшін жауапты кэште сақтайтын уақыт (секундпен).
+
+1. (Міндетті емес) **Тақырыптар** қойындысында тақырыптардың мәндерін орнатыңыз:
+
+   - **AllowedHeaders** — бакет объектілеріне сұрауда рұқсат етілген тақырыптар тізімі. Үлгіні анықтау үшін `*` таңбасын пайдалануға болады.
+   - **ExposeHeaders** — жауаптағы тақырыптар тізімі, оған пайдаланушылар өз қолданбаларынан қол жеткізе алады.
+
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 
 1. **Сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## CORS ережелерін жою {params[number=1.4;position=prefix;anchor=s3-instructions-cors-delete]}
 
-## {heading(CORS ережелерін жою)[id=s3-instructions-cors-delete]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -138,16 +174,19 @@
 1. Ережені жою үшін ![trash-icon](../../../assets/trash-icon.svg "inline") белгісін басыңыз.
 1. Жоюды растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{note:warn}
+
+<warn>
+
+
 Операция CORS ережелерінің ағымдағы конфигурациясын толық жояды, соның ішінде жеке кабинетте орнатылған ережелерді де.
-{/note}
 
-`DELETE /?cors` әдісін {linkto(../../../api/cors#api-spec-s3-delete-bucket-cors)[text=REST API сервисі]} арқылы қолданыңыз.
+</warn>
 
-{/tab}
+`DELETE /?cors` әдісін [REST API сервисі](../../../api/cors#api-spec-s3-delete-bucket-cors) арқылы қолданыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>

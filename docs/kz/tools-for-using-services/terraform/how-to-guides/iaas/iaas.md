@@ -1,7 +1,12 @@
-# {heading(Cloud Servers)[id=terraform-iaas]}
+# Cloud Servers {params[number=1;position=prefix;anchor=terraform-iaas]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
-Terraform арқылы {linkto(../../../../computing/iaas#iaas)[text=Cloud Servers сервисімен]} жұмыс істеу.
-{/ifdef}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Terraform арқылы [Cloud Servers сервисімен](../../../../computing/iaas#iaas) жұмыс істеу.

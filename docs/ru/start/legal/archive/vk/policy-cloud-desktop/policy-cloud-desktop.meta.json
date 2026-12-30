@@ -1,16 +1,10 @@
 {
-  "title": "Лицензионное соглашение для сервиса «Cloud Desktop»",
-  "shortDescription": "",
-  "metaDescription": "Лицензионное соглашение для сервиса «Cloud Desktop»",
-  "sectionTitle": "Лицензионное соглашение для сервиса «Cloud Desktop»",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 18,
-  "uuid": "979853f8-1168-475a-a5bc-2cd0f79e4f47",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Лицензионное соглашение для сервиса «Cloud Desktop»",
+    "shortDescription": "",
+    "metaDescription": "Лицензионное соглашение для сервиса «Cloud Desktop»",
+    "sectionTitle": "Лицензионное соглашение для сервиса «Cloud Desktop»",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 18
 }

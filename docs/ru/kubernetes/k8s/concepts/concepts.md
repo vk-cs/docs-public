@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=k8s-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=k8s-concepts]}
 
-{ifdef(public)}
 Подробное описание принципов функционирования и устройства кластеров сервиса Managed Containers.
-{/ifdef}

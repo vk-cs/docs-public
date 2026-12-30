@@ -1,6 +1,13 @@
-# {heading(Cloud Databases)[id=dbaas-dbaas]}
+# Cloud Databases {params[number=1;position=prefix;anchor=dbaas-dbaas]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Cloud Databases — бұлттық дерекқорлар (Database as a service). Сервис бұлтта MySQL, PostgreSQL, MongoDB, Redis,
 ClickHouse, Tarantool негізіндегі шешімдерді өрістетуге мүмкіндік береді. Дерекқорлар Single, Master-Replica және

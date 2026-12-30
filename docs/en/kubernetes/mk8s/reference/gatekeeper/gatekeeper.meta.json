@@ -1,14 +1,8 @@
 {
-  "title": "Gatekeeper",
-  "shortDescription": "How to use Gatekeeper in the cluster to create and enforce constraints.",
-  "metaDescription": "",
-  "sectionTitle": "Gatekeeper",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "9acd7a22-142e-4585-b42d-531f5704ee1a"
+    "title": "Gatekeeper",
+    "shortDescription": "How to use Gatekeeper in the cluster to create and enforce constraints.",
+    "metaDescription": "",
+    "sectionTitle": "Gatekeeper",
+    "icon": "",
+    "weight": 4
 }

@@ -1,57 +1,85 @@
-# {heading(Terraform manifest)[id=tf_manifest_steps]}
+# Terraform manifest {params[number=1;position=prefix;anchor=tf_manifest_steps]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The infrastructure configuration of an image-based application is described using a Terraform manifest `plans/<PLAN_NAME>/deployment/deploy.tf` written in `HashiCorp Configuration Language (HCL)` (for syntax, see the [official website](https://developer.hashicorp.com/terraform/language/syntax/configuration)).
 
-In the `plans/<PLAN_NAME>/deployment/deploy.tf` manifest, describe the infrastructure for deploying a service instance. Use the resources and data sources of the providers from {linkto(#tab_providers)[text=table %number]}.
+In the `plans/<PLAN_NAME>/deployment/deploy.tf` manifest, describe the infrastructure for deploying a service instance. Use the resources and data sources of the providers from [table 1](#tab_providers).
 
-{caption(Table {counter(table)[id=numb_tab_providers]} — Terraform providers)[align=right;position=above;id=tab_providers;number={const(numb_tab_providers)}]}
-[cols="2,5,2", options="header"]
-|===
-|Name
-|Description
-|Designation in the manifest
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_providers" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Table 1 — Terraform providers</div>
+<div class="pp-caption-block__content">
 
-|VK CS
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 55.5555%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Designation in the manifest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Contains resources and data sources for describing the service infrastructure.
 
 Resources and data sources are provided in the [official provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-Examples of manifest content describing resource creation are provided in the scenarios in the [How-To Guides](/en/tools-for-using-services/terraform/how-to-guides) section on using Terraform
-|
-`vkcs`
-
-|VK CS Infra (iVK CS)
-|
+Examples of manifest content describing resource creation are provided in the scenarios in the [How-To Guides](/en/tools-for-using-services/terraform/how-to-guides) section on using Terraform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`vkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS Infra (iVK CS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Contains resources and data sources that extend the capabilities of the VK CS provider. For example, they make it possible to monitor the state of a service instance, run scripts, and use their results during deployment. Bash and Python are supported for scripts.
 
-Resources and data sources are provided in the [VK CS Infra (iVK CS) provider reference](../../../ivkcs) section
-|
-`ivkcs`
+Resources and data sources are provided in the [VK CS Infra (iVK CS) provider reference](../../../ivkcs) section</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ivkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Null</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+The provider resources are used to run external processes or actions not directly related to infrastructure resources</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`null`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Random</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+The provider resources (for details, see the [official provider documentation](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)) are used to generate passwords for accessing a service instance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`random`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+The provider resources are used to configure time-based interaction between other resources. For example, creating a pause or a timestamp</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`time`</p></td>
+</tr>
+</tbody>
+</table>
 
-|Null
-|
-The provider resources are used to run external processes or actions not directly related to infrastructure resources
-|
-`null`
+</div>
+</div>
 
-|Random
-|
-The provider resources (for details, see the [official provider documentation](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)) are used to generate passwords for accessing a service instance
-|
-`random`
-
-|Time
-|
-The provider resources are used to configure time-based interaction between other resources. For example, creating a pause or a timestamp
-|
-`time`
-|===
-{/caption}
-
-## {heading(Terraform elements)[id=tf_elements]}
+## Terraform elements {params[number=1.1;position=prefix;anchor=tf_elements]}
 
 Use the main Terraform elements in the manifest:
 
@@ -60,61 +88,75 @@ Use the main Terraform elements in the manifest:
 * `data-sources` — data sources that allow obtaining specific information from the provider. For example, retrieving available VM types or getting script execution results.
 * `outputs` — output parameters, the results of the manifest execution.
 
-## {heading(Steps for the Terraform manifest)[id=tf_manifest_steps]}
+## Steps for the Terraform manifest {params[number=1.2;position=prefix;anchor=tf_manifest_steps]}
 
-The main and optional steps described in the Terraform manifest are shown in {linkto(#pic_tf_steps)[text=figure %number]}.
+The main and optional steps described in the Terraform manifest are shown in [figure 1](#pic_tf_steps).
 
-{caption(Figure {counter(pic)[id=numb_pic_tf_steps]} — Steps for the Terraform manifest)[align=center;position=under;id=pic_tf_steps;number={const(numb_pic_tf_steps)} ]}
-![pic1](../../../assets/steps_tf.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_tf_steps" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{note:err}
+<img src="../../../assets/steps_tf.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 1 — Steps for the Terraform manifest</div>
+</div>
+
+<err>
+
+
 
 The specific steps for describing a service deployment depend on the required infrastructure and its settings for a particular service.
 
-{/note}
+</err>
 
 The main steps for deploying a service on a VM in the cloud platform:
 
-1. {linkto(../tf_manifest_variable#tf_manifest_variable)[text=Describing input variables for resource configuration]}.
-1. {linkto(../tf_manifest_image#tf_manifest_image)[text=Describing the infrastructure]}.
-1. {linkto(../tf_manifest_output#tf_manifest_output)[text=Describing output parameters]}.
+1. [Describing input variables for resource configuration](../tf_manifest_variable#tf_manifest_variable).
+1. [Describing the infrastructure](../tf_manifest_image#tf_manifest_image).
+1. [Describing output parameters](../tf_manifest_output#tf_manifest_output).
 
 Additional capabilities:
 
-* {linkto(../tf_manifest_script#tf_manifest_script)[text=Using scripts]}:
+* [Using scripts](../tf_manifest_script#tf_manifest_script):
 
    * Executing scripts during service deployment or reinstallation.
    * Using script execution results by other manifest resources.
    * Retrieving script execution results.
 
-* {linkto(../tf_manifest_monitoring#tf_manifest_monitoring)[text=%text]}.
+* [Monitoring](../tf_manifest_monitoring#tf_manifest_monitoring).
 * Using the cloud platform DNS (for details, see the [VK CS Infra (iVK CS) provider reference](../../../ivkcs) section).
 
-   {note:warn}
+   <warn>
+
+   
 
    Managing the created resource DNS records (for example, deleting them) will not be available in the cloud platform management console.
 
-   {/note}
-* Creating {var(s3)} buckets (for details, see the [VK CS Infra (iVK CS) provider reference](../../../ivkcs) section). The created buckets will be displayed in the cloud platform management console.
+   
+
+   </warn>
+* Creating VK Object Storage buckets (for details, see the [VK CS Infra (iVK CS) provider reference](../../../ivkcs) section). The created buckets will be displayed in the cloud platform management console.
 * Rebooting the VM during service deployment (for details, see the [VK CS Infra (iVK CS) provider reference](../../../ivkcs) section).
 
 Additional capabilities are provided by the resources of the iVK CS provider.
 
-{note:info}
+<info>
 
-Obtain the service deployment identifier for the resources of the iVK CS provider using the special variable `instance_uuid` (for details, see the section {linkto(../tf_manifest_variable#tf_manifest_variable)[text=%text]}).
 
-{/note}
 
-VM monitoring and script usage are provided by special services (for details, see the section {linkto(../../ibservice_upload/ibservice_upload_package#ibservice_upload_package)[text=%text]}) that the iVK CS provider interacts with:
+Obtain the service deployment identifier for the resources of the iVK CS provider using the special variable `instance_uuid` (for details, see the section [Input variables for resource configuration](../tf_manifest_variable#tf_manifest_variable)).
+
+</info>
+
+VM monitoring and script usage are provided by special services (for details, see the section [Uploading a service package to the store](../../ibservice_upload/ibservice_upload_package#ibservice_upload_package)) that the iVK CS provider interacts with:
 
 * Configuration management service.
 * Agent.
 
 The prepared manifest is uploaded to the deployment system as part of a service package (for details, see the section [Uploading an image-based application to the store](../../ibservice_upload)).
 
-## {heading(Example of a Terraform manifest)[id=tf_manifest_example]}
+## Example of a Terraform manifest {params[number=1.3;position=prefix;anchor=tf_manifest_example]}
 
 Below is a manifest for deploying a Grafana service on a single VM using:
 
@@ -122,7 +164,10 @@ Below is a manifest for deploying a Grafana service on a single VM using:
 * Cloud platform DNS.
 * Address availability monitoring.
 
-{caption(Example manifest for the Grafana service)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example manifest for the Grafana service</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 
 # --------------------variables--------------------
@@ -479,4 +524,6 @@ output "s3_backup" {
   value = try(ivkcs_s3.s3_backup[0].id, "n/a")
 }
 ```
-{/caption}
+
+</div>
+</div>

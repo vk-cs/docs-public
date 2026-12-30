@@ -1,14 +1,8 @@
 {
-  "title": "MySQL",
-  "shortDescription": "",
-  "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған MySQL инстансын жайылту бойынша бейне-нұсқаулық",
-  "sectionTitle": "MySQL",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "c27bb52e-371b-44d1-93ef-7ad5ae8a8da1"
+    "title": "MySQL",
+    "shortDescription": "",
+    "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған MySQL инстансын жайылту бойынша бейне-нұсқаулық",
+    "sectionTitle": "MySQL",
+    "icon": "",
+    "weight": 3
 }

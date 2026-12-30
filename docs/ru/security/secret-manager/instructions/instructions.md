@@ -1,1 +1,1 @@
-# {heading(Менеджер секретов)[id=sm-instructions]}
+# Менеджер секретов {params[number=1;position=prefix;anchor=sm-instructions]}

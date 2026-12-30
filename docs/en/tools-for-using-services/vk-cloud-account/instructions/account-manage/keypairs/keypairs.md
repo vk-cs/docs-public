@@ -2,17 +2,23 @@ Key pairs are used to [connect to a VM via SSH](/en/computing/iaas/instructions/
 
 ## Viewing information about key pair
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(VK Cloud Account)}
+
 
 1. [Go to](https://cloud.vk.com/account) VK Cloud Account.
 1. Go to **SSH key pairs**.
 1. Click on the name of the required key pair. Information about it will be displayed.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 1. Run the command:
@@ -21,21 +27,27 @@ Key pairs are used to [connect to a VM via SSH](/en/computing/iaas/instructions/
    openstack keypair show <KEY PAIR NAME>
    ```
 
-{note:info}
+<info>
+
+
 
 To display data only about the public key, add the `--public-key` option to the command.
 
-{/note}
+</info>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Creating key pair
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(VK Cloud Account)}
+
 
 1. [Go to](https://cloud.vk.com/account) VK Cloud Account.
 1. Go to **SSH key pairs**.
@@ -44,9 +56,10 @@ To display data only about the public key, add the `--public-key` option to the 
 
    The private key will be downloaded to the local device.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 1. Run the command:
@@ -57,15 +70,19 @@ To display data only about the public key, add the `--public-key` option to the 
 
 1. Save the private key that appears on the screen to a file with the extension `.pem`.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Importing existing key
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(VK Cloud Account)}
+
 
 1. [Go to](https://cloud.vk.com/account) VK Cloud Account.
 1. Go to **SSH key pairs**.
@@ -78,9 +95,10 @@ To display data only about the public key, add the `--public-key` option to the 
 
 1. Click **Create**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Use the GitLab [official documentation](https://github.com/gitlabhq/gitlabhq/blob/master/doc/user/ssh.md#generate-an-ssh-key-pair) for local generation of a key pair.
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
@@ -90,25 +108,31 @@ To display data only about the public key, add the `--public-key` option to the 
    openstack keypair create --public-key <path to the public key file> <key pair name>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Key pair recovery
 
-{note:err}
+<err>
+
+
 
 The private key cannot be restored. Create a new key pair and upload the public key to the VM.
 
-{/note}
+</err>
 
 To restore access to a Linux virtual machine via SSH using a key pair, use the instructions from the article [VM management](/en/computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-recovery-access-key).
 
 ## Deleting key pair
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Account</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(VK Cloud Account)}
+
 
 This is a group operation: if necessary, you can delete several key pairs at once by selecting them using the checkboxes.
 
@@ -117,9 +141,10 @@ This is a group operation: if necessary, you can delete several key pairs at onc
 1. Click the ![Trash can](assets/trash-icon.svg "inline") icon in the line with the object to delete.
 1. Confirm the deletion.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 1. Run the command:
@@ -128,6 +153,5 @@ This is a group operation: if necessary, you can delete several key pairs at onc
    openstack keypair delete <KEY PAIR NAME>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

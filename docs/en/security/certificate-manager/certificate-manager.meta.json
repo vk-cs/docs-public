@@ -1,0 +1,9 @@
+{
+    "title": "Certificate Manager",
+    "shortDescription": "A service for storing and managing certificates",
+    "metaDescription": "What the certificate manager in VK Cloud is, what it is for, and how to work with it: adding, viewing, exporting, and deleting CA certificates with a chain and a private key.",
+    "sectionTitle": "Certificate Manager",
+    "isBeta": true,
+    "icon": "",
+    "weight": 4
+}

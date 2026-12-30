@@ -1,6 +1,13 @@
-# {heading(VPN)[id=vnet-vpn]}
+# VPN {params[number=1;position=prefix;anchor=vnet-vpn]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VPN (виртуалды жеке желі) — басқа желілердің үстінен бір немесе бірнеше қорғалған желілік қосылымды қамтамасыз етуге мүмкіндік беретін технология.
 
@@ -10,12 +17,12 @@ VPN (виртуалды жеке желі) — басқа желілердің �
 - деректердің қорғалу деңгейі әртүрлі болуы;
 - әртүрлі мақсаттарда пайдаланылуы (пайдаланушының корпоративтік желілерге қол жеткізуі, қашықтағы желілерді бір инфрақұрылымға біріктіру және т.б.).
 
-{var(cloud)} ішінде VPN сервисі (VPNaaS) келесі міндеттерді шешу үшін {var(cloud)} бір немесе бірнеше ішкі желісі мен клиенттің қашықтағы инфрақұрылымының (on-premises) ішкі желілері арасында қорғалған байланыс туннелін құруға мүмкіндік береді:
+VK Cloud ішінде VPN сервисі (VPNaaS) келесі міндеттерді шешу үшін VK Cloud бір немесе бірнеше ішкі желісі мен клиенттің қашықтағы инфрақұрылымының (on-premises) ішкі желілері арасында қорғалған байланыс туннелін құруға мүмкіндік береді:
 
-- Бұлттық инфрақұрылымға қол жеткізу үшін компания желісін {var(cloud)} желісіне қосу.
-- {var(cloud)} инфрақұрылымын басқаруға арналған қорғалған арнаны ұйымдастыру (мысалы, виртуалды машиналармен бірге telnet пайдалану үшін).
+- Бұлттық инфрақұрылымға қол жеткізу үшін компания желісін VK Cloud желісіне қосу.
+- VK Cloud инфрақұрылымын басқаруға арналған қорғалған арнаны ұйымдастыру (мысалы, виртуалды машиналармен бірге telnet пайдалану үшін).
 
-{var(cloud)} ішіндегі VPN сервисі IPsec және IKEv1, IKEv2 стегін пайдалана отырып, [StrongSwan](https://www.strongswan.org) негізінде іске асырылған. Келесі параметрлерге қолдау көрсетіледі:
+VK Cloud ішіндегі VPN сервисі IPsec және IKEv1, IKEv2 стегін пайдалана отырып, [StrongSwan](https://www.strongswan.org) негізінде іске асырылған. Келесі параметрлерге қолдау көрсетіледі:
 
 - Жұмыс режимдері: IKEv1, IKEv2 (ұсынылады).
 - Аутентификация: Pre-Shared Key (PSK).
@@ -24,15 +31,15 @@ VPN (виртуалды жеке желі) — басқа желілердің �
 - Хэштеу: SHA1, SHA256.
 - SA өмір сүру уақыты: 3600 секунд (әдепкі бойынша).
 
-VPN-сервис {var(cloud)} ішінде пайдаланылатын екі {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=SDN]} (Software Defined Network) түрінде де қолжетімді:
+VPN-сервис VK Cloud ішінде пайдаланылатын екі [SDN](../../../../networks/vnet/concepts/sdn#vnet-sdn) (Software Defined Network) түрінде де қолжетімді:
 
-- SDN Neutron: VPN-ді тек {linkto(../../../../networks/vnet/concepts/router#vnet-router-standard)[text=стандартты маршрутизаторға]} ғана қосуға болады.
-- SDN Sprut: VPN-ді тек {linkto(../../../../networks/vnet/concepts/router#vnet-router-advanced)[text=кеңейтілген маршрутизаторға]} ғана қосуға болады.
+- SDN Neutron: VPN-ді тек [стандартты маршрутизаторға](../../../../networks/vnet/concepts/router#vnet-router-standard) ғана қосуға болады.
+- SDN Sprut: VPN-ді тек [кеңейтілген маршрутизаторға](../../../../networks/vnet/concepts/router#vnet-router-advanced) ғана қосуға болады.
 
 SDN Sprut ішінде бұлт пен қашықтағы инфрақұрылым арасында VPN-ді интернет-қосылым үстінен немесе [Direct Connect](../../../../networks/directconnect) үстінен құруға болады. Direct Connect үстіндегі VPN қашықтағы инфрақұрылымнан интернетке қол жеткізуді талап етпейді және ең тұрақты байланысты қамтамасыз етеді.
 
 VPN баптауы туралы толығырақ:
 
-- {linkto(../../../../networks/vnet/instructions/vpn#vnet-vpn)[text=SDN Sprut және SDN Neutron ішіндегі VPN-туннельдерді басқару]}.
-- {linkto(../../../../networks/vnet/how-to-guides/onpremise-connect/dc-advanced-router#vnet-dc-advanced-router)[text=SDN Sprut ішінде VPN-туннелін құру мысалы]}.
-- {linkto(../../../../networks/vnet/how-to-guides/onpremise-connect/vpn-tunnel#vnet-vpn-tunnel)[text=SDN Neutron ішінде VPN-туннелін құру мысалы]}.
+- [SDN Sprut және SDN Neutron ішіндегі VPN-туннельдерді басқару](../../../../networks/vnet/instructions/vpn#vnet-vpn).
+- [SDN Sprut ішінде VPN-туннелін құру мысалы](../../../../networks/vnet/how-to-guides/onpremise-connect/dc-advanced-router#vnet-dc-advanced-router).
+- [SDN Neutron ішінде VPN-туннелін құру мысалы](../../../../networks/vnet/how-to-guides/onpremise-connect/vpn-tunnel#vnet-vpn-tunnel).

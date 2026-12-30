@@ -1,8 +1,8 @@
-# {heading(РЕД ОС)[id=vm-licenses-red-os]}
+# РЕД ОС {params[number=1;position=prefix;anchor=vm-licenses-red-os]}
 
-В рамках {var(cloud)} поддерживается установка виртуальных машин с поддержкой образов от компании [РЕД ОС](https://redos.red-soft.ru).
+В рамках VK Cloud поддерживается установка виртуальных машин с поддержкой образов от компании [РЕД ОС](https://redos.red-soft.ru).
 
-Доступные редакции операционной системы отображаются в раскрывающемся списке **Операционная система** при создании ВМ через [личный кабинет](https://msk.cloud.vk.ru/app/services/infra/servers/add) {var(cloud)}.
+Доступные редакции операционной системы отображаются в раскрывающемся списке **Операционная система** при создании ВМ через [личный кабинет](https://msk.cloud.vk.ru/app/services/infra/servers/add) VK Cloud.
 
 РЕД ОС – полностью отечественная операционная система, Linux дистрибутив RPM-формата. Внесена в реестр Российского Программного обеспечения Минцифры России (№3751) и имеет действующий сертификат ФСТЭК России. Дополнительные преимущества:
 
@@ -47,17 +47,17 @@
 
 - e2k (Эльбрус).
 
-## {heading(Условия использования)[id=vm-licenses-red-os-use-conditions]}
+## Условия использования {params[number=1.1;position=prefix;anchor=vm-licenses-red-os-use-conditions]}
 
 На одну ВМ может быть поставлена только одна лицензия.
 
 **Используя данный продукт, вы соглашаетесь с условиями использования следующих продуктов**: [РЕД ОС](https://redos.red-soft.ru/docs/%D0%A0%D0%95%D0%94_%D0%9E%D0%A1_%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B5_%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81_%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%BC_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%BC.pdf).
 
-## {heading(Цена)[id=vm-licenses-red-os-price]}
+## Цена {params[number=1.2;position=prefix;anchor=vm-licenses-red-os-price]}
 
 Цену за месяц использования ПО можно узнать:
 
 - в [прайс-листе](https://cloud.vk.ru/pricelist);
-- при {linkto(../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создании]} виртуальной машины;
+- при [создании](../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) виртуальной машины;
 - в [настройках проекта](https://msk.cloud.vk.ru/app/project/) на вкладке **Цены**.
 - в разделе **Баланс** [личного кабинета](https://msk.cloud.vk.ru/app/services/billing).

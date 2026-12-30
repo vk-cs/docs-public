@@ -1,66 +1,95 @@
-# {heading(Redis)[id=dbaas-redis]}
+# Redis {params[number=1;position=prefix;anchor=dbaas-redis]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(ДҚ инстансын іске қосу, қайта іске қосу және тоқтату)[id=dbaas-redis-start-restart]}
 
-{note:info}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## ДҚ инстансын іске қосу, қайта іске қосу және тоқтату {params[number=1.1;position=prefix;anchor=dbaas-redis-start-restart]}
+
+<info>
+
+
 
 **Cluster** конфигурациясындағы ДҚ инстансын іске қосуға, қайта іске қосуға немесе тоқтатуға болмайды.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
 1. **Дерекқорлар** → **Дерекқор инстанстары** бөліміне өтіңіз.
 1. Қажетті әрекетті орындаңыз:
 
-   {tabs}
-
-   {tab(Инстансты іске қосу)}
+   <tabs>
+   <tablist>
+   <tab>Инстансты іске қосу</tab>
+   <tab>Инстансты қайта іске қосу</tab>
+   <tab>Инстансты тоқтату</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Әрекеттердің бірін орындаңыз:
 
     - Жалаушалар арқылы бір немесе бірнеше ДҚ инстансын таңдаңыз, содан кейін **Іске қосу** түймесін басыңыз.
     - ДҚ инстансының хосты үшін ![](../../../../../assets/more-icon.svg "inline") батырмасын басып, **Іске қосу** тармағын таңдаңыз.
 
-   {/tab}
-
-   {tab(Инстансты қайта іске қосу)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Әрекеттердің бірін орындаңыз:
 
     - Жалаушалар арқылы бір немесе бірнеше ДҚ инстансын таңдаңыз, содан кейін **Қайта іске қосу** түймесін басыңыз.
     - ДҚ инстансының хосты үшін ![](../../../../../assets/more-icon.svg "inline") батырмасын басып, **Қайта іске қосу** тармағын таңдаңыз.
 
-   {/tab}
-
-   {tab(Инстансты тоқтату)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Әрекеттердің бірін орындаңыз:
 
     - Жалаушалар арқылы бір немесе бірнеше ДҚ инстансын таңдаңыз, содан кейін **Тоқтату** түймесін басыңыз.
     - ДҚ инстансының хосты үшін ![](../../../../../assets/more-icon.svg "inline") батырмасын басып, **Тоқтату** тармағын таңдаңыз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
-
-{/tabs}
-
-## {heading(ДҚ инстансы және оның хосттары туралы ақпарат алу)[id=dbaas-redis-get-info]}
+## ДҚ инстансы және оның хосттары туралы ақпарат алу {params[number=1.2;position=prefix;anchor=dbaas-redis-get-info]}
 
 Белсенді және тоқтатылған ДҚ инстанстары үшін әртүрлі ақпарат қолжетімді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -73,21 +102,24 @@
 
    Ақпарат бар бет ашылады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Резервтік көшірме жасау {params[number=1.3;position=prefix;anchor=dbaas-redis-create-backup]}
 
-## {heading(Резервтік көшірме жасау)[id=dbaas-redis-create-backup]}
+Операция [Резервтік көшірмені қолмен жасау](../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create) бөлімінде егжей-тегжейлі сипатталған.
 
-Операция {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Резервтік көшірмені қолмен жасау]} бөлімінде егжей-тегжейлі сипатталған.
-
-## {heading(Тік масштабтау)[id=dbaas-redis-vertical-scaling]}
+## Тік масштабтау {params[number=1.4;position=prefix;anchor=dbaas-redis-vertical-scaling]}
 
 **Single** конфигурациясында ДҚ инстансы хосты пайдаланатын виртуалды машинаның түрін өзгерте аласыз.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -96,24 +128,31 @@
 1. Қажетті санатты және виртуалды машина түрін таңдаңыз.
 1. **Өлшемді сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Диск өлшемін автомасштабтауды баптау {params[number=1.5;position=prefix;anchor=dbaas-redis-disk-autoscaling]}
 
-## {heading(Диск өлшемін автомасштабтауды баптау)[id=dbaas-redis-disk-autoscaling]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
 1. **Дерекқорлар** → **Дерекқор инстанстары** бөліміне өтіңіз.
 1. Деректер сақталатын диск өлшемінің автомасштабтауын баптаңыз:
 
-   {tabs}
-
-   {tab(Single конфигурациясы)}
+   <tabs>
+   <tablist>
+   <tab>Single конфигурациясы</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. Әрекеттердің бірін орындаңыз:
 
@@ -124,44 +163,56 @@
     1. Егер автомасштабтау опциясы қосулы болса, дискінің ең үлкен өлшемін орнатыңыз.
     1. **Растау** түймесін басыңыз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## ДҚ инстансын жою {params[number=1.6;position=prefix;anchor=dbaas-redis-delete-instance]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-## {heading(ДҚ инстансын жою)[id=dbaas-redis-delete-instance]}
 
-{tabs}
-
-{tab(Жеке кабинет)}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
 1. **Дерекқорлар** → **Дерекқор инстанстары** бөліміне өтіңіз.
 1. ДҚ инстансын жою үшін:
 
-   {tabs}
-
-   {tab(Single конфигурациясы)}
+   <tabs>
+   <tablist>
+   <tab>Single конфигурациясы</tab>
+   <tab>Кластер конфигурациясы</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. Қажетті ДҚ инстансы үшін ![](../../../../../assets/more-icon.svg "inline") батырмасын басып, **Жою** тармағын таңдаңыз.
     1. **Растау** түймесін басыңыз.
 
-   {/tab}
-
-   {tab(Кластер конфигурациясы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Қажетті ДҚ инстансы үшін ![](../../../../../assets/more-icon.svg "inline") батырмасын басып, **Кластерді жою
        ** тармағын таңдаңыз.
     1. **Растау** түймесін басыңыз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

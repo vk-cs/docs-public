@@ -1,12 +1,21 @@
-# {heading(Поды кластера находятся в состоянии Pending слишком долго)[id=mk8s-pods-pending]}
+# Поды кластера находятся в состоянии Pending слишком долго {params[number=1;position=prefix;anchor=mk8s-pods-pending]}
 
 Под находится в состоянии `Pending`, если он уже создан, но еще не запущен, то есть еще не перешел в состояние `Running`. Под ожидает выполнения определенных условий, чтобы начать работу на узле, и если эти условия не выполняются, зависает в состоянии `Pending`.
 
 У такого поведения может быть несколько причин. Последовательно выполните шаги, переходя от одного решения к другому, пока проблема не будет устранена.
 
-{cut(На узле недостаточно ресурсов для запуска пода)}
+<details>
+<summary>На узле недостаточно ресурсов для запуска пода</summary>
 
-{include(/ru/_includes/_pod_events_diagnostics.md)}
+
+
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
+1. Выведите события пода, в котором наблюдается проблема, с помощью команды:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. Проверьте, есть ли в разделе `Events` похожие записи:
 
    ```console
    0/3 nodes are available: 1 Insufficient cpu, 2 Insufficient memory
@@ -29,16 +38,24 @@
 
 1. Решите проблему одним из способов:
 
-   - {linkto(../../instructions/scale#mk8s-instructions-scale-vertical-worker-nodes)[text=Включите]} автоматическое масштабирование групп узлов или вручную {linkto(../../instructions/manage-node-group#mk8s-manage-node-group)[text=увеличьте]} количество узлов в группе, если существующих узлов недостаточно для размещения подов.
+   - [Включите](../../instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) автоматическое масштабирование групп узлов или вручную [увеличьте](../../instructions/manage-node-group#mk8s-manage-node-group) количество узлов в группе, если существующих узлов недостаточно для размещения подов.
    - Скорректируйте запросы на ресурсы в манифесте пода в блоке `resources.requests`, если запрашивается больше ресурсов, чем доступно на узле. 
    
-      Подробнее о ресурсах в разделе {linkto(../../reference/resource-limiting#mk8s-resource-limiting)[text=Ограничение использования ресурсов]} и [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
+      Подробнее о ресурсах в разделе [Ограничение использования ресурсов](../../reference/resource-limiting#mk8s-resource-limiting) и [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
+</details>
 
-{/cut}
+<details>
+<summary>На узле достигнуто максимальное количество подов</summary>
 
-{cut(На узле достигнуто максимальное количество подов)}
 
-{include(/ru/_includes/_pod_events_diagnostics.md)}
+
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
+1. Выведите события пода, в котором наблюдается проблема, с помощью команды:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. Проверьте, есть ли в разделе `Events` похожие записи:
 
    ```console
    0/3 nodes are available: 3 Insufficient pods
@@ -67,12 +84,20 @@
       ``` 
    - Увеличьте лимит подов на узле в параметре `maxPods` в конфигурационном файле для Kubelet. Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/).
    - Перераспределите поды по другим узлам. Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/). 
+</details>   
 
-{/cut}   
+<details>
+<summary>В пространстве имен достигнут лимит ресурсов, установленный объектами ResourceQuota или LimitRange</summary>
 
-{cut(В пространстве имен достигнут лимит ресурсов, установленный объектами ResourceQuota или LimitRange)}
 
-{include(/ru/_includes/_pod_events_diagnostics.md)}
+
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
+1. Выведите события пода, в котором наблюдается проблема, с помощью команды:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. Проверьте, есть ли в разделе `Events` похожие записи:
 
    ```console
    Forbidden: exceeded quota
@@ -83,9 +108,14 @@
 
 1. Просмотрите информацию о квотах и ограничениях ресурсов для подов:
 
-   {tabs}
-
-   {tab(Для объекта ResourceQuota)}
+   <tabs>
+   <tablist>
+   <tab>Для объекта ResourceQuota</tab>
+   <tab>Для объекта LimitRange</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    
    Выполните команду:
 
@@ -99,9 +129,12 @@
    - общий (`hard`) лимит по каждому типу ресурсов;
    - количество ресурсов, которое уже израсходовано и еще доступно для использования.
    
-   {/tab}
-
-   {tab(Для объекта LimitRange)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Выполните команду: 
    
@@ -115,27 +148,36 @@
    - минимальные, максимальные и значения по умолчанию для каждого типа ресурса, если они заданы;
    - время существования объекта.
    
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
    
 1. Решите проблему одним из способов:
 
    - В манифесте пода скорректируйте значения в блоках `resources.requests` и `resources.limits` в соответствии с установленными квотами и ограничениями. 
    
-      Подробнее о ресурсах и ограничениях в разделе {linkto(../../reference/resource-limiting#mk8s-resource-limiting)[text=Ограничение использования ресурсов]} и [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). 
+      Подробнее о ресурсах и ограничениях в разделе [Ограничение использования ресурсов](../../reference/resource-limiting#mk8s-resource-limiting) и [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). 
    - В манифесте объекта `ResourceQuota` увеличьте квоты в секции `spec.hard`. 
       
       Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/policy/resource-quotas/).
    - Удалите ненужные объекты `LimitRange` или в манифесте объекта `LimitRange` скорректируйте значения в секции `spec.limits`. 
      
       Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/policy/limit-range/).
+</details>
 
-{/cut}
+<details>
+<summary>У пода указаны требования и правила, которым не удовлетворяет ни один узел</summary>
 
-{cut(У пода указаны требования и правила, которым не удовлетворяет ни один узел)}
 
-{include(/ru/_includes/_pod_events_diagnostics.md)}
+
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
+1. Выведите события пода, в котором наблюдается проблема, с помощью команды:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. Проверьте, есть ли в разделе `Events` похожие записи:
 
    ```console
    0/3 nodes are available: 3 node(s) didn't match node selector.
@@ -147,36 +189,52 @@
 
 1. Решите проблему одним из способов: 
 
-   - {linkto(../../instructions/manage-node-group#mk8s-manage-node-group-labels-taints)[text=Cогласуйте]} правила пода с указанными правилами и требованиями.
-   - {linkto(../../instructions/manage-node-group#mk8s-manage-node-group)[text=Добавьте]} новую группу узлов, соответствующую указанным требованиям.
+   - [Cогласуйте](../../instructions/manage-node-group#mk8s-manage-node-group-labels-taints) правила пода с указанными правилами и требованиями.
+   - [Добавьте](../../instructions/manage-node-group#mk8s-manage-node-group) новую группу узлов, соответствующую указанным требованиям.
+</details>
 
-{/cut}
+<details>
+<summary>У пода проблемы с постоянным томом (PV) или PVC</summary>
 
-{cut(У пода проблемы с постоянным томом (PV) или PVC)}
 
-{include(/ru/_includes/_pod_events_diagnostics.md)}
+
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
+1. Выведите события пода, в котором наблюдается проблема, с помощью команды:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. Проверьте, есть ли в разделе `Events` похожие записи:
 
    ```console
    0/3 nodes are available: 1 pod has unbound immediate PersistentVolumeClaims
    0/3 nodes are available: no persistent volumes available for this claim
    ```
 
-   Если есть, у пода наблюдаются проблемы с {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)[text=PV или PVC]}. Примеры подобных проблем:
+   Если есть, у пода наблюдаются проблемы с [PV или PVC](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs). Примеры подобных проблем:
 
    - PVC не привязан к PV, потому что PV нет или он не подходит.
    - Нет подходящих PV, или компонент `Provisioner` не может создать подходящий PV.
-   - Не настроен {linkto(../../concepts/storage#mk8s-storage-storage-classes)[text=класс хранения]} (StorageClass) или он не совпадает с требованиями PVC. 
+   - Не настроен [класс хранения](../../concepts/storage#mk8s-storage-storage-classes) (StorageClass) или он не совпадает с требованиями PVC. 
 
 1. Решите проблему одним из способов:
 
-   - Создайте PV вручную или скорректируйте параметры для его {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs-prepare)[text=динамической подготовки]}. Подробнее о работе с постоянными томами в {linkto(../../how-to-guides/storage#mk8s-storage)[text=практическом руководстве]} и [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/). 
+   - Создайте PV вручную или скорректируйте параметры для его [динамической подготовки](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs-prepare). Подробнее о работе с постоянными томами в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/). 
    - Убедитесь, что класс хранения для PVC существует и указан, а также что его параметры соответствуют требованиям PVC (тип диска, зона доступности, размер и так далее).
+</details>
 
-{/cut}
+<details>
+<summary>У подов возникают конфликты при использовании настройки hostPort</summary>
 
-{cut(У подов возникают конфликты при использовании настройки hostPort)}
 
-{include(/ru/_includes/_pod_events_diagnostics.md)}
+
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
+1. Выведите события пода, в котором наблюдается проблема, с помощью команды:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. Проверьте, есть ли в разделе `Events` похожие записи:
 
    ```console
    Failed to create pod sandbox: networkPlugin cni failed
@@ -195,12 +253,20 @@
    - Если нельзя избежать использования `hostPort`:
       - Ограничьте количество реплик до 1. Это гарантирует, что на одном узле будет только один под, и конфликтов по портам не будет. Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/).  
       - Если нужно запускать несколько реплик с `hostPort`, разместите каждую реплику на отдельном узле с помощью [правил размещения](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity) (`affinity` или `anti-affinity`).
+</details>
 
-{/cut}
+<details>
+<summary>Под не может быть запланирован, потому что нарушается политика распределения подов по топологии</summary>
 
-{cut(Под не может быть запланирован, потому что нарушается политика распределения подов по топологии)}
 
-{include(/ru/_includes/_pod_events_diagnostics.md)}
+
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
+1. Выведите события пода, в котором наблюдается проблема, с помощью команды:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. Проверьте, есть ли в разделе `Events` похожие записи:
 
    ```console
    0/3 nodes are available: 3 node(s) didn't satisfy existing topology spread constraints
@@ -217,13 +283,21 @@
       Например, если необходимо распределить четыре пода по двум зонам доступности, при значении `maxSkew: 1` в каждой из зон будут размещены два пода (а не три пода в первой зоне доступности, и один оставшийся — во второй).
 
    - Если вы хотите, чтобы поды запускались даже при неидеальном распределении по топологии, добавьте параметр `whenUnsatisfiable: ScheduleAnyway`. Так под будет запланирован на любом доступном узле даже в нарушение топологических ограничений (например, в топологии, где уже слишком много подов, и параметр `maxSkew` не позволяет добавить еще один).
-   - {linkto(../../instructions/manage-node-group#mk8s-manage-node-group)[text=Увеличьте]} количество узлов (добавьте их в существующую группу или создайте новую).
+   - [Увеличьте](../../instructions/manage-node-group#mk8s-manage-node-group) количество узлов (добавьте их в существующую группу или создайте новую).
+</details>
 
-{/cut}
+<details>
+<summary>Под имеет низкий приоритет при высоком давлении на ресурсы</summary>
 
-{cut(Под имеет низкий приоритет при высоком давлении на ресурсы)}
 
-{include(/ru/_includes/_pod_events_diagnostics.md)}
+
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
+1. Выведите события пода, в котором наблюдается проблема, с помощью команды:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. Проверьте, есть ли в разделе `Events` похожие записи:
 
    ```console
    Preemption is not possible because the priority of the pod is the lowest
@@ -265,12 +339,20 @@
 
       1. Укажите для этого пода более высокий приоритет.
       1. (Опционально) Для подов, которые выполняют фоновые задачи, укажите более низкий приоритет и уменьшите запросы на ресурсы.  
+</details>
 
-{/cut}
+<details>
+<summary>У пода проблемы с доступом к Docker-образам</summary>
 
-{cut(У пода проблемы с доступом к Docker-образам)}
 
-{include(/ru/_includes/_pod_events_diagnostics.md)}
+
+1. [Подключитесь к кластеру](../../connect/kubectl#k8s-kubectl) с помощью `kubectl`.
+1. Выведите события пода, в котором наблюдается проблема, с помощью команды:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. Проверьте, есть ли в разделе `Events` похожие записи:
 
    ```console
    Failed to pull image "myrepo/myimage:latest": rpc error: code = Unknown desc = Error response from daemon: manifest for myrepo/myimage:latest not found: manifest unknown: manifest unknown
@@ -287,9 +369,14 @@
 
 1. Решите проблему одним из способов:
 
-   {tabs}
-
-   {tab(Публичный Docker-реестр)}
+   <tabs>
+   <tablist>
+   <tab>Публичный Docker-реестр</tab>
+   <tab>Приватный Docker-реестр</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Убедитесь, что в манифесте указаны корректный тег и имя образа. Для этого проверьте, существует ли указанный тег в соответствующем Docker-реестре, или используйте команду:
       
@@ -303,20 +390,26 @@
 
    Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/containers/images/). 
    
-   {/tab}
    
-   {tab(Приватный Docker-реестр)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
       
-   {linkto(../../connect/docker-registry#mk8s-docker-registry-using)[text=Исправьте или укажите]} секрет для доступа к реестру в манифесте. 
+   [Исправьте или укажите](../../connect/docker-registry#mk8s-docker-registry-using) секрет для доступа к реестру в манифесте. 
    
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
+</details>
 
-{/cut}
+<details>
+<summary>Ошибки интеграции с сетевыми сервисами (CNI) и сервисами хранения данных (CSI)</summary>
 
-{cut(Ошибки интеграции с сетевыми сервисами (CNI) и сервисами хранения данных (CSI))}
 
-1. {linkto(../../connect/kubectl#mk8s-kubectl)[text=Подключитесь к кластеру]} с помощью `kubectl`.
+1. [Подключитесь к кластеру](../../connect/kubectl#mk8s-kubectl) с помощью `kubectl`.
 
 1. Отобразите информацию о системных подах кластера в пространстве имен `kube-system` с помощью команды:
 
@@ -324,7 +417,7 @@
    kubectl get pods -n kube-system 
    ```
   
-   Если какие-либо системные поды находятся в состоянии `Pending` слишком долго, это может быть из-за проблем интеграции с {linkto(../../concepts/architecture#mk8s-architecture-platform-integration)[text=сетевыми сервисами (CNI) и сервисами хранения данных (CSI)]}.
+   Если какие-либо системные поды находятся в состоянии `Pending` слишком долго, это может быть из-за проблем интеграции с [сетевыми сервисами (CNI) и сервисами хранения данных (CSI)](../../concepts/architecture#mk8s-architecture-platform-integration).
 
 1. Отобразите информацию об узлах, поды которых находятся в состоянии `Pending`, с помощью команды:
 
@@ -334,28 +427,51 @@
 
 1. Просмотрите ошибки в блоке `Conditions` и исправьте их:
 
-   [cols="1,2a,2a", options="header"]
-   |===
-
-   | Ошибка
-   | Описание
-   | Как исправить
-
-   | `NetworkUnavailable`
-   | Сеть узла недоступна, так как произошел сбой в работе {linkto(../../concepts/network#mk8s-network-cni)[text=CNI]}
-   | 
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 20%;">
+   <col style="width: 40%;">
+   <col style="width: 40%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top"> Ошибка</th>
+   <th class="tableblock halign-left valign-top"> Описание</th>
+   <th class="tableblock halign-left valign-top"> Как исправить</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock"> `NetworkUnavailable`</p></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> Сеть узла недоступна, так как произошел сбой в работе [CNI](../../concepts/network#mk8s-network-cni)</p>
+   </div></div></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> 
    1. Убедитесь, что CNI-плагин Calico корректно настроен и запущен. 
-   1. Восстановите или перезапустите поды, обеспечивающие работу Calico
-
-   | `DiskPressure`
-   | На узле не хватает дискового пространства, поэтому Kubernetes не может новые запустить на нем новые поды
-   | [Увеличьте размер](/ru/computing/iaas/instructions/volumes/volumes-manage) дисков, очистите дисковое пространство (например, удалите старые логи и неиспользуемые образы)
-
-   | `PIDPressure`
-   | На узле запущено слишком много процессов, поэтому Kubernetes не может новые запустить на нем новые поды
-   | Увеличьте лимиты процессов, уменьшите количество одновременных процессов. Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/policy/pid-limiting/)
-   |===
-
-{/cut}
+   1. Восстановите или перезапустите поды, обеспечивающие работу Calico</p>
+   </div></div></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock"> `DiskPressure`</p></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> На узле не хватает дискового пространства, поэтому Kubernetes не может новые запустить на нем новые поды</p>
+   </div></div></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> [Увеличьте размер](/ru/computing/iaas/instructions/volumes/volumes-manage) дисков, очистите дисковое пространство (например, удалите старые логи и неиспользуемые образы)</p>
+   </div></div></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock"> `PIDPressure`</p></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> На узле запущено слишком много процессов, поэтому Kubernetes не может новые запустить на нем новые поды</p>
+   </div></div></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> Увеличьте лимиты процессов, уменьшите количество одновременных процессов. Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/policy/pid-limiting/)</p>
+   </div></div></td>
+   </tr>
+   </tbody>
+   </table>
+</details>
 
 Если проблема сохраняется, обратитесь в [техническую поддержку](/ru/contacts).

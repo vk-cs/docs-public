@@ -1,3 +1,3 @@
-# {heading(Қадамдық нұсқаулықтар)[id=1cgrm-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=1cgrm-instructions]}
 
 1С:ДЖО сервисінде негізгі операцияларды орындауға арналған қысқаша қадамдық нұсқаулықтар.

@@ -1,19 +1,8 @@
 {
-  "title": "Ресурсы",
-  "shortDescription": "Что такое ресурс в {var(cloud)}",
-  "metaDescription": "Ресурсы в VK Cloud: что это такое, как они связаны с проектами, квотами и балансом и как управлять доступом к ним.",
-  "sectionTitle": "Ресурсы",
-  "icon": "",
-  "weight": 0,
-  "uuid": "a9b904df-cdff-4bfe-a1fe-e51389fbf469",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Ресурсы",
+    "shortDescription": "Что такое ресурс в VK Cloud",
+    "metaDescription": "Ресурсы в VK Cloud: что это такое, как они связаны с проектами, квотами и балансом и как управлять доступом к ним.",
+    "sectionTitle": "Ресурсы",
+    "icon": "",
+    "weight": 0
 }

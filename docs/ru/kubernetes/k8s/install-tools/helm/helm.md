@@ -1,14 +1,11 @@
-# {heading(Установка Helm)[id=k8s-helm]}
+# Установка Helm {params[number=1;position=prefix;anchor=k8s-helm]}
 
 [Helm](https://helm.sh/docs/) — популярный менеджер пакетов для Kubernetes, который может быть использован в качестве надстройки над `kubectl` для быстрой установки и обновления приложений.
 
-{ifndef(public)}
-Helm доступен в созданных кластерах по умолчанию.
-{/ifndef}
 
-## {heading(Установка)[id=k8s-helm-install]}
+## Установка {params[number=1.1;position=prefix;anchor=k8s-helm-install]}
 
-1. {linkto(../../connect/kubectl#k8s-kubectl-check-connection)[text=Убедитесь]}, что вы можете подключаться к кластеру с помощью `kubectl` с хоста, на который планируется установить клиент Helm.
+1. [Убедитесь](../../connect/kubectl#k8s-kubectl-check-connection), что вы можете подключаться к кластеру с помощью `kubectl` с хоста, на который планируется установить клиент Helm.
 1. Установите клиент Helm на хост любым из способов, описанных в [официальной документации Helm](https://helm.sh/docs/intro/install/).
 
    Выберите наиболее актуальную версию Helm, совместимую с кластером, в котором вы планируете использовать клиент. Таблица совместимости версий Helm и Kubernetes приведена в [официальной документации Helm](https://helm.sh/docs/topics/version_skew/#supported-version-skew).
@@ -21,14 +18,18 @@ Helm доступен в созданных кластерах по умолча
    helm version
    ```
 
-{ifdef(public)}
-## {heading(Проверка работоспособности)[id=k8s-helm-check]}
+## Проверка работоспособности {params[number=1.2;position=prefix;anchor=k8s-helm-check]}
 
 1. Установите NGINX из репозитория Bitnami:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Windows (PowerShell))}
+   
 
    ```console
    helm repo add bitnami https://charts.bitnami.com/bitnami; `
@@ -36,9 +37,12 @@ Helm доступен в созданных кластерах по умолча
    helm install demo-helm-nginx bitnami/nginx
    ```
 
-   {/tab}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add bitnami https://charts.bitnami.com/bitnami
@@ -47,9 +51,10 @@ Helm доступен в созданных кластерах по умолча
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Проверьте работоспособность пода NGINX, выполнив команду:
 
@@ -68,18 +73,26 @@ Helm доступен в созданных кластерах по умолча
 
 1. Удалите установленный с помощью Helm NGINX и отключите репозиторий Bitnami:
 
-   {tabs}
-
-   {tab(Windows (PowerShell))}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm uninstall demo-helm-nginx; `
    helm repo remove bitnami
    ```
 
-   {/tab}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm uninstall demo-helm-nginx
@@ -87,12 +100,12 @@ Helm доступен в созданных кластерах по умолча
 
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-{/ifdef}
-
-## {heading(Удаление)[id=k8s-helm-delete]}
+## Удаление {params[number=1.3;position=prefix;anchor=k8s-helm-delete]}
 
 1. Удалите исполняемый файл клиента Helm.
 

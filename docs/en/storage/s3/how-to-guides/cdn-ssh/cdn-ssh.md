@@ -1,8 +1,15 @@
-# {heading(Deploying an Astro site to object storage with CDN)[id=cdn-ssh]}
+# Deploying an Astro site to object storage with CDN {params[number=1;position=prefix;anchor=cdn-ssh]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Using {var(s3)} and CDN, you can deploy a static site built with the Astro framework, with global content delivery and low latency. Object storage acts as serverless hosting for the frontend, while the CDN provides caching on edge servers and content delivery over HTTPS.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Using VK Object Storage and CDN, you can deploy a static site built with the Astro framework, with global content delivery and low latency. Object storage acts as serverless hosting for the frontend, while the CDN provides caching on edge servers and content delivery over HTTPS.
 
 The following data is used as an example:
 
@@ -11,12 +18,12 @@ The following data is used as an example:
 - Directory of the built project: `./dist`
 - Storage endpoint: `https://hb.ru-msk.vkcloud-storage.ru`
 
-## {heading(Preparation steps)[id=cdn-ssh-prepare]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=cdn-ssh-prepare]}
 
-1. Make sure that AWS CLI is {linkto(../../connect/s3-cli#s3-connect-cli)[text=installed and configured]}.
-1. {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket)[text=Create a bucket]} in {var(s3)} with the following parameters:
+1. Make sure that AWS CLI is [installed and configured](../../connect/s3-cli#s3-connect-cli).
+1. [Create a bucket](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket) in VK Object Storage with the following parameters:
 
-   - Name: `astro-site-bucket`. The bucket name must comply with the {linkto(../../concepts/about#s3-concepts-about-bucket-naming)[text=naming rules]}.
+   - Name: `astro-site-bucket`. The bucket name must comply with the [naming rules](../../concepts/about#s3-concepts-about-bucket-naming).
    - Storage class: `Hotbox` — suitable for quickly serving a large number of files.
 
 1. Install [Node.js](https://nodejs.org/) version 18 or higher, if not already installed.
@@ -28,7 +35,7 @@ The following data is used as an example:
 
 1. Make sure you have access to managing DNS records for the `astro.example.com` domain.
 
-## {heading(1. Build the Astro project)[id=cdn-ssh-step1]}
+## 1. Build the Astro project {params[number=1.2;position=prefix;anchor=cdn-ssh-step1]}
 
 1. Navigate to the Astro project directory.
 1. Make sure that static output is configured in the `astro.config.mjs` file:
@@ -51,10 +58,10 @@ The following data is used as an example:
 
 1. Make sure that the `index.html` and `404.html` files are present in the root of `./dist`. If the `404.html` file was not created automatically, create it manually.
 
-## {heading(2. Configure the bucket for static site hosting)[id=cdn-ssh-step2]}
+## 2. Configure the bucket for static site hosting {params[number=1.3;position=prefix;anchor=cdn-ssh-step2]}
 
-{linkto(../../instructions/manage-static-site#s3-instructions-manage-static-site-setup)[text=Configure]} the static site configuration. In the configuration, specify the index document and the error page for the bucket. 
-This can be done via a {linkto(../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config)[text=configuration file]} or directly in an AWS CLI command:
+[Configure](../../instructions/manage-static-site#s3-instructions-manage-static-site-setup) the static site configuration. In the configuration, specify the index document and the error page for the bucket. 
+This can be done via a [configuration file](../../concepts/static-site-hosting#s3-concepts-static-site-hosting-config) or directly in an AWS CLI command:
 
 ```console
 aws s3api put-bucket-website \
@@ -70,17 +77,25 @@ Here:
 
 After configuring, the static site will be available at: `https://astro-site-bucket.hb-website.hb.ru-msk.vkcloud-storage.ru`
 
-{note:info}
-Static website hosting in {var(s3)} is available over HTTP. HTTPS access is configured when {linkto(#cdn-ssh-step5)[text=setting up the CDN resource]}.
-{/note}
+<info>
 
-## {heading(3. Configure access permissions and CORS)[id=cdn-ssh-step3]}
+
+Static website hosting in VK Object Storage is available over HTTP. HTTPS access is configured when [setting up the CDN resource](#cdn-ssh-step5).
+
+</info>
+
+## 3. Configure access permissions and CORS {params[number=1.4;position=prefix;anchor=cdn-ssh-step3]}
 
 1. Configure public read access for the site objects. Use one of the following methods.
 
-   {tabs}
-
-   {tab(Access policy (recommended))}
+   <tabs>
+   <tablist>
+   <tab>Access policy (recommended)</tab>
+   <tab>ACL</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    
    1. Create a `policy.json` file with a policy that allows anonymous reading of objects:
    
@@ -108,9 +123,12 @@ Static website hosting in {var(s3)} is available over HTTP. HTTPS access is conf
       --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
       ```
    
-   {/tab}
-
-   {tab(ACL)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Set the standard `public-read` ACL for the bucket:
    
@@ -122,15 +140,20 @@ Static website hosting in {var(s3)} is available over HTTP. HTTPS access is conf
    ```
 
    When uploading objects, also specify the `--acl public-read` flag so that each object is readable.
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   <warn>
 
-   {note:warn}
+   
    Public read access allows any user to download objects from the bucket. Do not upload confidential data to this bucket. Charges for operations with the bucket are billed to its owner.
-   {/note}
+   
 
-1. {linkto(../../instructions/access-management/cors#s3-instructions-cors-add)[text=Configure CORS]} for the bucket if the site makes cross-domain requests to resources in the storage.
+   </warn>
+
+1. [Configure CORS](../../instructions/access-management/cors#s3-instructions-cors-add) for the bucket if the site makes cross-domain requests to resources in the storage.
 
    An example CORS XML configuration:
    
@@ -152,7 +175,7 @@ Static website hosting in {var(s3)} is available over HTTP. HTTPS access is conf
    - `AllowedMethods` — HTTP methods allowed in requests.
    - `MaxAgeSeconds` — the time the results of a preflight request are cached in the browser.
 
-## {heading(4. Upload the site files to the bucket)[id=cdn-ssh-step4]}
+## 4. Upload the site files to the bucket {params[number=1.5;position=prefix;anchor=cdn-ssh-step4]}
 
 1. Synchronize the contents of the `./dist` directory with the bucket using AWS CLI:
    
@@ -163,9 +186,13 @@ Static website hosting in {var(s3)} is available over HTTP. HTTPS access is conf
 
    The command uploads only new and modified files, which speeds up repeated deployments.
 
-   {note:info}
-   You can also use rclone or {linkto(../../connect/s3-file-managers#s3-connect-file-managers)[text=file managers]} (CyberDuck, WinSCP) for synchronization.
-   {/note}
+   <info>
+
+   
+   You can also use rclone or [file managers](../../connect/s3-file-managers#s3-connect-file-managers) (CyberDuck, WinSCP) for synchronization.
+   
+
+   </info>
 
 1. Make sure the files are uploaded:
    
@@ -174,31 +201,31 @@ Static website hosting in {var(s3)} is available over HTTP. HTTPS access is conf
      --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-## {heading(5. Connect the CDN and bind the domain)[id=cdn-ssh-step5]}
+## 5. Connect the CDN and bind the domain {params[number=1.6;position=prefix;anchor=cdn-ssh-step5]}
 
-1. {linkto(../../../../networks/cdn/instructions/create-resource#cdn-create-resource-bucket-ui)[text=Create]} a CDN resource via the interface of the `astro-site-bucket` bucket. Specify the following parameters:
+1. [Create](../../../../networks/cdn/instructions/create-resource#cdn-create-resource-bucket-ui) a CDN resource via the interface of the `astro-site-bucket` bucket. Specify the following parameters:
 
    * **Custom domain**: `astro.example.com`.
    * **Cache lifetime**: `4`. For a static site, a value from `1` to `7` days is recommended.
 
 1. Click **Go to CDN resource** to open the **CDN** section for further configuration.
 1. Save the service domain name of the CDN resource (for example, `cl-541e19d9.service.cdn.msk.vkcs.cloud`) — you will need it to create a CNAME record.
-1. {linkto(../../../../networks/cdn/instructions/manage-cdn/enable-cdn#cdn-enable-cdn)[text=Enable]} content access for end users. This is necessary so that you can then select [Let's Encrypt](https://letsencrypt.org/ru/) as the SSL certificate.
-1. {linkto(../../../../networks/cdn/instructions/manage-cdn/origin-settings#cdn-origin-settings-protocol)[text=Select]} HTTPS as the origin communication protocol for the CDN resource to ensure secure data transfer to users. This is also required to use Let's Encrypt as the SSL certificate.
+1. [Enable](../../../../networks/cdn/instructions/manage-cdn/enable-cdn#cdn-enable-cdn) content access for end users. This is necessary so that you can then select [Let's Encrypt](https://letsencrypt.org/ru/) as the SSL certificate.
+1. [Select](../../../../networks/cdn/instructions/manage-cdn/origin-settings#cdn-origin-settings-protocol) HTTPS as the origin communication protocol for the CDN resource to ensure secure data transfer to users. This is also required to use Let's Encrypt as the SSL certificate.
 1. In the CDN resource encryption settings, select the **Let's Encrypt** option — a free SSL certificate will be used, which is created automatically after the CNAME records are propagated in DNS (usually up to 30 minutes).
-For more information on managing SSL certificates, see the {linkto(../../../../networks/cdn/instructions/manage-cdn/ssl#cdn-ssl)[text=Using an SSL certificate]} section.
-1. Configure the DNS record: create a CNAME record for the `astro.example.com` domain, specifying the saved service domain name of the CDN resource as the alias. If you use the DNS service from {var(cloud)}, follow the {linkto(../../../../networks/dns/instructions/publicdns/records#dns-records-record-add)[text=instructions for adding DNS records]}.
+For more information on managing SSL certificates, see the [Using an SSL certificate](../../../../networks/cdn/instructions/manage-cdn/ssl#cdn-ssl) section.
+1. Configure the DNS record: create a CNAME record for the `astro.example.com` domain, specifying the saved service domain name of the CDN resource as the alias. If you use the DNS service from VK Cloud, follow the [instructions for adding DNS records](../../../../networks/dns/instructions/publicdns/records#dns-records-record-add).
 
-## {heading(6. Configure caching rules)[id=cdn-ssh-step6]}
+## 6. Configure caching rules {params[number=1.7;position=prefix;anchor=cdn-ssh-step6]}
 
-{linkto(../../../../networks/cdn/instructions/manage-cdn/caching#cdn-caching-cdn-resource)[text=Configure]} caching for the CDN resource. For more information about recommended TTL values for different content types, see the {linkto(../../../../networks/cdn/concepts/cache#cdn-cache)[text=Content caching]} section.
+[Configure](../../../../networks/cdn/instructions/manage-cdn/caching#cdn-caching-cdn-resource) caching for the CDN resource. For more information about recommended TTL values for different content types, see the [Content caching](../../../../networks/cdn/concepts/cache#cdn-cache) section.
 
-## {heading(7. Configure access to your content)[id=cdn-ssh-step8]}
+## 7. Configure access to your content {params[number=1.8;position=prefix;anchor=cdn-ssh-step8]}
 
-1. {linkto(../../../../networks/cdn/instructions/manage-cdn/security#cdn-security-access-policy-domain)[text=Configure]} a domain access policy to prevent other sites from using your resources.
-1. {linkto(../../../../networks/cdn/instructions/manage-cdn/security#cdn-security-access-policy-country)[text=Configure]} a country access policy for your origins to restrict content access based on geography.
+1. [Configure](../../../../networks/cdn/instructions/manage-cdn/security#cdn-security-access-policy-domain) a domain access policy to prevent other sites from using your resources.
+1. [Configure](../../../../networks/cdn/instructions/manage-cdn/security#cdn-security-access-policy-country) a country access policy for your origins to restrict content access based on geography.
 
-## {heading(8. Verify the setup)[id=cdn-ssh-check]}
+## 8. Verify the setup {params[number=1.9;position=prefix;anchor=cdn-ssh-check]}
 
 1. Open the site at `https://astro.example.com` in a browser. The main page of the Astro site should be displayed.
 
@@ -217,10 +244,10 @@ For more information on managing SSL certificates, see the {linkto(../../../../n
 
 1. Check that images and other static resources load correctly.
 
-## {heading(Delete unused resources)[id=cdn-ssh-delete]}
+## Delete unused resources {params[number=1.10;position=prefix;anchor=cdn-ssh-delete]}
 
-The created resources are {linkto(../../tariffication#s3-tariffication)[text=billed]}. If you no longer need them:
+The created resources are [billed](../../tariffication#s3-tariffication). If you no longer need them:
 
-1. {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=Delete the objects]} from the bucket.
-1. {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Delete the bucket]}.
-1. {linkto(../../../../networks/cdn/instructions/delete-resource#cdn-delete-resource)[text=Delete the CDN resource]}, if it is no longer needed.
+1. [Delete the objects](../../instructions/objects/manage-object#s3-instructions-manage-object-delete) from the bucket.
+1. [Delete the bucket](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).
+1. [Delete the CDN resource](../../../../networks/cdn/instructions/delete-resource#cdn-delete-resource), if it is no longer needed.

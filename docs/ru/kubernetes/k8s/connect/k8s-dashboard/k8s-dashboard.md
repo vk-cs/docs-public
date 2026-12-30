@@ -1,18 +1,17 @@
-# {heading(Подключение к кластеру с помощью Kubernetes Dashboard)[id=k8s-k8s-dashboard]}
+# Подключение к кластеру с помощью Kubernetes Dashboard {params[number=1;position=prefix;anchor=k8s-k8s-dashboard]}
 
 Kubernetes Dashboard — это универсальный веб-интерфейс для кластеров Kubernetes. Он позволяет пользователям управлять как самим кластером, так и работающими в нем приложениями. Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/).
 
-{ifdef(public)}
 Способ подключения к Kubernetes Dashboard зависит от IP-адреса кластера:
 
 * Если кластеру назначен внешний IP-адрес, то можно подключиться с любого хоста, имеющего доступ в интернет.
-* Если кластеру назначен только внутренний IP-адрес, то можно подключиться только с хоста в {var(cloud)} — виртуальной машины, которая находится в той же подсети, что и кластер.
+* Если кластеру назначен только внутренний IP-адрес, то можно подключиться только с хоста в VK Cloud — виртуальной машины, которая находится в той же подсети, что и кластер.
 
 Для подключения к Kubernetes Dashboard на хосте должен быть установлен браузер.
 
-## {heading(Подготовительные шаги)[id=k8s-k8s-dashboard-before-work]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=k8s-k8s-dashboard-before-work]}
 
-1. {linkto(../kubectl#k8s-kubectl-check-connection)[text=Убедитесь]}, что вы можете подключаться к кластеру с помощью `kubectl`.
+1. [Убедитесь](../kubectl#k8s-kubectl-check-connection), что вы можете подключаться к кластеру с помощью `kubectl`.
 
 1. На хосте, с которого планируется подключаться к кластеру, установите `kauthproxy`, если утилита еще не установлена:
 
@@ -29,11 +28,16 @@ Kubernetes Dashboard — это универсальный веб-интерфе
       * для Linux и macOS: в `/usr/local/bin`;
       * для Windows: в `C:\`.
 
-## {heading(Подключение к кластеру)[id=k8s-k8s-dashboard-connect-to-cluster]}
+## Подключение к кластеру {params[number=1.2;position=prefix;anchor=k8s-k8s-dashboard-connect-to-cluster]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Версия Kubernetes 1.23 и выше</tab>
+<tab>Версия Kubernetes 1.22 и ниже</tab>
+</tablist>
+<tabpanel>
 
-{tab(Версия Kubernetes 1.23 и выше)}
+
 
 1. На хосте в отдельной сессии терминала выполните команду:
 
@@ -41,24 +45,29 @@ Kubernetes Dashboard — это универсальный веб-интерфе
    kauthproxy -n kubernetes-dashboard https://kubernetes-dashboard.svc
    ```
 
-   {note:warn}
-   Не закрывайте эту сессию терминала, иначе доступ к веб-интерфейсу Kubernetes Dashboard пропадет.
-   {/note}
+   <warn>
 
-1. Введите пароль от личного кабинета {var(cloud)}, если он не вписан в файл конфигурации kubeconfig.
+   
+   Не закрывайте эту сессию терминала, иначе доступ к веб-интерфейсу Kubernetes Dashboard пропадет.
+   
+
+   </warn>
+
+1. Введите пароль от личного кабинета VK Cloud, если он не вписан в файл конфигурации kubeconfig.
 
    `kauthproxy` будет периодически повторно запрашивать этот пароль.
 
    Откроется браузер, и вы будете направлены в веб-интерфейс Kubernetes Dashboard.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Версия Kubernetes 1.22 и ниже)}
+
 
 1. Получите секрет:
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)} под аккаунтом пользователя, который будет подключаться к кластеру.
-   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud под аккаунтом пользователя, который будет подключаться к кластеру.
+   1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Получить Secret для входа в Kubernetes Dashboard**.
    1. Нажмите кнопку **Скопировать**.
@@ -71,9 +80,13 @@ Kubernetes Dashboard — это универсальный веб-интерфе
    kauthproxy -n kube-system https://kubernetes-dashboard.svc
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Не закрывайте эту сессию терминала, иначе доступ к веб-интерфейсу Kubernetes Dashboard пропадет.
-   {/note}
+   
+
+   </warn>
 
    Откроется браузер, и вы будете направлены на страницу авторизации Kubernetes Dashboard.
 
@@ -83,38 +96,5 @@ Kubernetes Dashboard — это универсальный веб-интерфе
 
    Откроется веб-интерфейс Kubernetes Dashboard.
 
-{/tab}
-
-{/tabs}
-{/ifdef}
-
-{ifndef(public)}
-## {heading(Подключение к кластеру версии Kubernetes 1.27 и выше)[id=k8s-k8s-dashboard-connect-to-cluster]}
-
-1. {linkto(../kubectl#k8s-kubectl)[text=Подключитесь к кластеру]}.
-1. На Портале самообслуживания нажмите на имя пользователя в шапке страницы и выберите пункт **Настройки проекта**.
-1. Перейдите на вкладку **Доступ по API** и скопируйте значение **Токен для доступа к API**.
-1. На хосте в отдельной сессии терминала выполните одну из команд в зависимости от настроек двухфакторной аутентификации:
-
-   {tabs}
-
-   {tab(Включена двухфакторная аутентификация)}
-   ```console
-   kubectl-auth_proxy -n kubernetes-dashboard https://kubernetes-dashboard.svc
-   ```
-   {/tab}
-
-   {tab(Отключена двухфакторная аутентификация)}
-   ```console
-   kubectl-auth_proxy -n kubernetes-dashboard https://kubernetes-dashboard.svc --token $<ТОКЕН>
-   ```
-   {/tab}
-
-   {/tabs}
-
-   Здесь `<ТОКЕН>` — значение токена для доступа к API.
-
-1. Введите пароль от учетной записи пользователя Портала самообслуживания, если он не вписан в файл конфигурации `kubeconfig`.
-
-Откроется браузер, и вы будете направлены в веб-интерфейс Kubernetes Dashboard.
-{/ifndef}
+</tabpanel>
+</tabs>

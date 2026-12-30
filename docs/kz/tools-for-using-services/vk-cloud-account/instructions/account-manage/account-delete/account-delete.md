@@ -1,14 +1,24 @@
-# {heading(Тіркелгіні жою)[id=vk-cloud-account-delete]}
+# Тіркелгіні жою {params[number=1;position=prefix;anchor=vk-cloud-account-delete]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Егер {var(cloud)} қызметтерін пайдалануды жалғастырмақ болмасаңыз, өз тіркелгіңізді жойыңыз. Онымен бірге сіз иесі болып табылатын барлық жобалар да жойылады.
 
-{note:err}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Егер VK Cloud қызметтерін пайдалануды жалғастырмақ болмасаңыз, өз тіркелгіңізді жойыңыз. Онымен бірге сіз иесі болып табылатын барлық жобалар да жойылады.
+
+<err>
+
+
 Жойылғаннан кейін тіркелгіні қалпына келтіру мүмкін емес.
-{/note}
 
-Қызметтерді пайдаланғаны үшін ақшаны шегеруді тоқтату үшін тіркелгіні жою міндетті емес. Ресурстарды тұтынатын жобаларды {linkto(../../../../account/instructions/project-settings/manage#project-freeze)[text=консервациялау]} немесе {linkto(../../../../account/instructions/project-settings/manage#project-delete)[text=жою]} жеткілікті.
+</err>
+
+Қызметтерді пайдаланғаны үшін ақшаны шегеруді тоқтату үшін тіркелгіні жою міндетті емес. Ресурстарды тұтынатын жобаларды [консервациялау](../../../../account/instructions/project-settings/manage#project-freeze) немесе [жою](../../../../account/instructions/project-settings/manage#project-delete) жеткілікті.
 
 Тіркелгіні жою үшін:
 
@@ -20,4 +30,4 @@
 
    Растау үшін сізбен байланысқа шығады. Жою тек пайдаланушымен оның тіркелген поштасынан хат алмасу болғаннан кейін ғана мүмкін.
 
-1. Қажет болса, {linkto(../../../../../intro/billing/instructions/refund#billing-refund)[text=ақшаны қайтаруды]} жүзеге асырыңыз.
+1. Қажет болса, [ақшаны қайтаруды](../../../../../intro/billing/instructions/refund#billing-refund) жүзеге асырыңыз.

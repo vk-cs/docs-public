@@ -1,14 +1,8 @@
 {
-  "title": "Concepts",
-  "shortDescription": "How the Load Balancing service is designed",
-  "metaDescription": "",
-  "sectionTitle": "Concepts",
-  "icon": "",
-  "weight": 10,
-  "uuid": "985389ba-80da-4fd7-993b-9fb203ee53dc",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Concepts",
+    "shortDescription": "How the Load Balancing service is designed",
+    "metaDescription": "",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 10
 }

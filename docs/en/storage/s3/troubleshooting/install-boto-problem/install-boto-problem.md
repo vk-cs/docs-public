@@ -1,11 +1,18 @@
-# {heading(SDK file upload does not work)[id=s3-install-boto-problem]}
+# SDK file upload does not work {params[number=1;position=prefix;anchor=s3-install-boto-problem]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 File upload using the Python SDK does not work.
 
 The issue may be caused by incompatibility with the current version of the boto3 library.
 
-### {heading(Solution)[id=s3-install-boto-problem-resolve]}
+### Solution {params[anchor=s3-install-boto-problem-resolve]}
 
 Install an older version of the boto3 library, for example 1.35.77.

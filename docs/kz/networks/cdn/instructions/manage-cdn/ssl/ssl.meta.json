@@ -1,14 +1,8 @@
 {
-  "title": "SSL-сертификатты пайдалану",
-  "shortDescription": "Let's Encrypt немесе өз SSL-сертификатыңызды CDN-ресурсына қалай қосуға болады",
-  "metaDescription": "Let's Encrypt немесе өз SSL-сертификатыңызды CDN-ресурсына қалай қосуға болады",
-  "sectionTitle": "SSL-сертификатты пайдалану",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "6a8fa5ba-2e55-4ac7-8420-2bf844f0ac44"
+    "title": "SSL-сертификатты пайдалану",
+    "shortDescription": "Let's Encrypt немесе өз SSL-сертификатыңызды CDN-ресурсына қалай қосуға болады",
+    "metaDescription": "Let's Encrypt немесе өз SSL-сертификатыңызды CDN-ресурсына қалай қосуға болады",
+    "sectionTitle": "SSL-сертификатты пайдалану",
+    "icon": "",
+    "weight": 3
 }

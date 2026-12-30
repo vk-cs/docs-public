@@ -1,12 +1,21 @@
-# {heading(Deployment of Apache Kafka)[id=kafka-start]}
+# Deployment of Apache Kafka {params[number=1;position=prefix;anchor=kafka-start]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-You can deploy an Apache Kafka cluster on dedicated virtual machines in {var(cloud)}. The cluster uses the modern built-in metadata management system (KRaft) and does not depend on ZooKeeper.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+You can deploy an Apache Kafka cluster on dedicated virtual machines in VK Cloud. The cluster uses the modern built-in metadata management system (KRaft) and does not depend on ZooKeeper.
 
 To ensure secure communication and access control in the Kafka cluster, the service uses a comprehensive approach: all data between the client and the broker is transmitted over the encrypted TLS protocol, and user identities are verified using the SCRAM-SHA-512 algorithm. To minimize risk, access rights are separated: the administrator, applications, and monitoring systems each have their own isolated accounts with different privilege levels.
 
-{cut(Minimum VM specifications for the service)}
+<details>
+<summary>Minimum VM specifications for the service</summary>
+
 
 - **vCPU**: 2.
 - **RAM**: 8 GB.
@@ -19,8 +28,7 @@ To ensure secure communication and access control in the Kafka cluster, the serv
 
   - The VM must have Internet access.
   - Private DNS must be disabled.
-
-{/cut}
+</details>
 
 By completing all steps in this guide, you will:
 
@@ -32,17 +40,17 @@ By completing all steps in this guide, you will:
 
 By using the Apache Kafka service, you agree to the license agreements of [Marketplace VK Cloud](../../../../start/legal/offer/private-special-conditions/policy-marketplace) and [Apache Kafka](https://github.com/apache/kafka/blob/trunk/LICENSE).
 
-## {heading(Preparation steps)[id=marketplace-kafka-prep]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=marketplace-kafka-prep]}
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Register]} in {var(cloud)} and [go to](https://msk.cloud.vk.com/app) your account.
+1. [Register](../../../../intro/onboarding/account/create-account#onboarding-create-account) in VK Cloud and [go to](https://msk.cloud.vk.com/app) your account.
 1. Configure the network so that the service is accessible from the Internet:
 
-   1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Create]} a network with Internet access if you have not already done so.
-   1. In the {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=subnet settings]} where the VMs with the deployed service will be located, disable the **Private DNS** option.
+   1. [Create](../../../../networks/vnet/instructions/net#vnet-net-add) a network with Internet access if you have not already done so.
+   1. In the [subnet settings](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit) where the VMs with the deployed service will be located, disable the **Private DNS** option.
 
-## {heading(1. Connect the Apache Kafka service)[id=kafka-start-install-service]}
+## 1. Connect the Apache Kafka service {params[number=1.2;position=prefix;anchor=kafka-start-install-service]}
 
-1. In your {var(cloud)} [account](https://msk.cloud.vk.com/app/), go to the **Application Store** section.
+1. In your VK Cloud [account](https://msk.cloud.vk.com/app/), go to the **Application Store** section.
 1. Click the **Apache Kafka** service card.
 
    If the **Apache Kafka** service card is not shown on the page, click **All solutions** and find the card in the catalog.
@@ -62,15 +70,15 @@ By using the Apache Kafka service, you agree to the license agreements of [Marke
 1. Specify the system disk and data disk parameters:
 
    - **Disk size**: specify the required VM disk size in gigabytes.
-   - **Disk type**: select {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=one of the disk types]}: `HDD`, `SSD`, or `High-IOPS SSD`.
+   - **Disk type**: select [one of the disk types](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list): `HDD`, `SSD`, or `High-IOPS SSD`.
 
 1. Click **Next step**.
 1. Configure access parameters:
 
    - **Client network**: enter `subnet` to open the brokers only from the selected subnet, or specify the network range where your applications run. Metrics are exposed without a password, so it is better to narrow this range.
    - **Internet access**: enable this option to access the service from the Internet. In this case, each node gets a public address and a domain name. Port `9094` is used for the connection.
-   - **Web console**: enable browser access to a page for viewing topics, messages, and consumer groups. You can {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-change)[text=change]} this setting after deployment.
-   - **Console management**: if **Web console** is enabled, enable this option to allow topic management from the console. You can {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-change)[text=change]} this mode after deployment.
+   - **Web console**: enable browser access to a page for viewing topics, messages, and consumer groups. You can [change](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-change) this setting after deployment.
+   - **Console management**: if **Web console** is enabled, enable this option to allow topic management from the console. You can [change](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-change) this mode after deployment.
    - **Shared console address**: for the **Cluster** tariff, enable this option to access the console through a single address via a load balancer. If the option is disabled, the number of console addresses matches the number of nodes with the console. Each console sees the entire cluster. This parameter can only be set during service deployment and cannot be changed later.
    - **Console domain and certificate**: enable this option so that the console receives a domain name in the `xaas.msk.bizmrg.com` zone, a trusted certificate, and a public address. In the **Cluster** plan, this option is used together with **Shared console address**. Without a domain, the console is available from the client network and is protected by an internal certificate authority certificate.
 
@@ -81,9 +89,9 @@ By using the Apache Kafka service, you agree to the license agreements of [Marke
 
    Cloud infrastructure deployment will start, and the service properties page will open. The process status is also displayed in **Application Store** → **My services**.
 
-   After successful deployment, messages will be sent to the email address associated with your {var(cloud)} account:
+   After successful deployment, messages will be sent to the email address associated with your VK Cloud account:
 
-   - a notification with a link to the service instance in your {var(cloud)} account;
+   - a notification with a link to the service instance in your VK Cloud account;
    - an email with a one-time link to the access data.
 
 1. Follow the one-time link from the email and save the service access data:
@@ -99,11 +107,15 @@ By using the Apache Kafka service, you agree to the license agreements of [Marke
    - `consoleURL`: web console address.
    - `consoleUser`, `consolePassword`: web console credentials.
 
-   {note:info}
-   If the access data is lost, {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=generate]} new credentials.
-   {/note}
+   <info>
 
-## {heading(2. Configure the client connection)[id=kafka-start-configure-client]}
+   
+   If the access data is lost, [generate](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) new credentials.
+   
+
+   </info>
+
+## 2. Configure the client connection {params[number=1.3;position=prefix;anchor=kafka-start-configure-client]}
 
 1. Save the `clusterCA` certificate to the `kafka-ca.pem` file.
 
@@ -117,9 +129,13 @@ By using the Apache Kafka service, you agree to the license agreements of [Marke
 
    Here, `<PASSWORD>` is the trust store password that you set yourself.
 
-   {note:info}
+   <info>
+
+   
    Go and Python clients read the PEM certificate directly.
-   {/note}
+   
+
+   </info>
 
 1. Make sure you use Kafka client library version `2.1` or later.
 1. Create a `client.properties` file with the client connection settings:
@@ -153,7 +169,7 @@ By using the Apache Kafka service, you agree to the license agreements of [Marke
 
    If the command returns a list of supported API versions, the connection is configured correctly.
 
-## {heading(3. Create a topic)[id=kafka-start-create-topic]}
+## 3. Create a topic {params[number=1.4;position=prefix;anchor=kafka-start-create-topic]}
 
 The `appUser` account can read and write existing topics, but cannot create them. To create a topic, use the administrator account.
 
@@ -172,11 +188,15 @@ The `appUser` account can read and write existing topics, but cannot create them
    - `<TOPIC_NAME>` is the name of your topic. The example below uses the name `orders`.
    - `6` is the number of partitions; specify a value that is a multiple of the number of brokers and includes spare capacity.
 
-   {note:info}
-   You do not need to specify the replication factor: the broker uses the default value for the selected tariff.
-   {/note}
+   <info>
 
-## {heading(4. Send and read test messages)[id=kafka-start-test-messages]}
+   
+   You do not need to specify the replication factor: the broker uses the default value for the selected tariff.
+   
+
+   </info>
+
+## 4. Send and read test messages {params[number=1.5;position=prefix;anchor=kafka-start-test-messages]}
 
 1. Send test messages to the `orders` topic:
 
@@ -197,20 +217,20 @@ The `appUser` account can read and write existing topics, but cannot create them
    kafka-console-consumer.sh --bootstrap-server <BROKER_ADDRESSES> --consumer.config client.properties --topic orders --from-beginning
    ```
 
-## {heading(5. Use the web console)[id=kafka-start-web-console]}
+## 5. Use the web console {params[number=1.6;position=prefix;anchor=kafka-start-web-console]}
 
 If you enabled the **Web console** option when deploying the service, you can access the service through the Kafbat UI web console. Test it:
 
 1. Open the web console at `consoleURL` from the email.
 1. Sign in using `consoleUser` and `consolePassword` from the email.
 
-## {heading(6. Optional: increase the data disk size)[id=kafka-start-resize-disk]}
+## 6. Optional: increase the data disk size {params[number=1.7;position=prefix;anchor=kafka-start-resize-disk]}
 
-You cannot change the data disk size through the tariff configuration wizard, but after deployment you can increase it {linkto(../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-disk-size)[text=manually]}.
+You cannot change the data disk size through the tariff configuration wizard, but after deployment you can increase it [manually](../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-disk-size).
 
 To do this, select the disk named `<id>-kafka-data-N`, where `<id>` is the instance identifier and `N` is the node number. After the change, the VM must be rebooted. In a cluster, reboot the nodes one at a time.
 
-## {heading(7. Optional: configure monitoring)[id=kafka-start-monitoring]}
+## 7. Optional: configure monitoring {params[number=1.8;position=prefix;anchor=kafka-start-monitoring]}
 
 The web console displays current broker performance metrics for your Kafka cluster as charts. To preserve metric history and configure alerts, connect your own monitoring system to the Apache Kafka service.
 

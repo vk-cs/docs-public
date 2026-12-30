@@ -1,19 +1,8 @@
 {
-  "title": "MySQL",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud дерекқорлары: MySQL инстанстарын басқару.",
-  "sectionTitle": "MySQL",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "2f01e6c8-2ff8-4133-a967-b89d02d95d58"
+    "title": "MySQL",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud дерекқорлары: MySQL инстанстарын басқару.",
+    "sectionTitle": "MySQL",
+    "icon": "",
+    "weight": 3
 }

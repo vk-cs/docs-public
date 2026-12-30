@@ -1,13 +1,7 @@
 {
-  "title": "image-based қолданбасын архивке көшіру",
-  "shortDescription": "",
-  "metaDescription": "image-based қолданбасын архивке көшіру",
-  "sectionTitle": "image-based қолданбасын архивке көшіру",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "96b8ed3f-ea14-4a2e-9c2e-234743341cea"
+    "title": "image-based қолданбасын архивке көшіру",
+    "shortDescription": "",
+    "metaDescription": "image-based қолданбасын архивке көшіру",
+    "sectionTitle": "image-based қолданбасын архивке көшіру",
+    "weight": 5
 }

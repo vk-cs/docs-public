@@ -15,9 +15,10 @@ A certificate issued with `cert-manager` will be available to other Kubernetes r
 
 It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kubernetes clusters. A self-signed certificate will also be issued to confirm `cert-manager` operability.
 
-## {heading(Before you begin)[id=k8s-case-certmanager-helm3-prepare]}
+## Before you begin {params[anchor=k8s-case-certmanager-helm3-prepare]}
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
 1. Determine the cluster's version.
 
@@ -31,7 +32,7 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
 
    Select the version of Helm that is [compatible](https://helm.sh/docs/topics/version_skew/) with the cluster.
 
-## {heading({counter(cert)}. Add the repository and select the version to install)[id=k8s-case-certmanager-helm3-add-repo]}
+## 1. Add the repository and select the version to install {params[anchor=k8s-case-certmanager-helm3-add-repo]}
 
 1. Add the `cert-manager` repository:
 
@@ -55,15 +56,19 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
 
    See the compatibility table for the `cert-manager` and Kubernetes [in the official cert-manager documentation](https://cert-manager.io/docs/installation/supported-releases/).
 
-   {note:info}
+   <info>
+
+   
 
    Next, the `1.11.3` version of `cert-manager` will be installed to additionally demonstrate the [upgrade](#k8s-case-certmanager-helm3-upd-cm) to `1.12.3` version.
 
    You could select any version that suits your needs. Adjust the commands listed below to match the selected version.
 
-   {/note}
+   
 
-## {heading({counter(cert)}. Install cert-manager)[id=k8s-case-certmanager-helm3-install-cm]}
+   </info>
+
+## 2. Install cert-manager {params[anchor=k8s-case-certmanager-helm3-install-cm]}
 
 1. Install the Custom Resource Definitions (CRDs) required by `cert-manager` to operate.
 
@@ -79,9 +84,14 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
 
    This command installs a release named `cert-manager` in the `cert-manager` namespace. If such a namespace does not exist in the cluster, then it will be created automatically.
 
-   {tabs}
-
-   {tab(Linux (bash) / macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash) / macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm install cert-manager jetstack/cert-manager \
@@ -90,9 +100,12 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
      --create-namespace
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm install cert-manager jetstack/cert-manager `
@@ -101,16 +114,19 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
      --create-namespace
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    On successful completion of the installation Helm will display the message with:
 
    - `STATUS`: `deployed`.
    - `NOTES`: `cert-manager v1.11.3 has been deployed successfully!`.
 
-   {cut(Example of the output)}
+   <details>
+   <summary>Example of the output</summary>
+
 
    ```text
    NAME: cert-manager
@@ -137,9 +153,10 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
    https://cert-manager.io/docs/usage/ingress/
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading({counter(cert)}. Confirm cert-manager operability)[id=k8s-case-certmanager-helm3-check-cm]}
+## 3. Confirm cert-manager operability {params[anchor=k8s-case-certmanager-helm3-check-cm]}
 
 1. Verify that all the necessary pods have been successfully created in the `cert-manager` namespace. The pods should be in the `Running` state:
 
@@ -147,7 +164,9 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
    kubectl get pods -n cert-manager
    ```
 
-   {cut(Example of the output)}
+   <details>
+   <summary>Example of the output</summary>
+
 
    ```text
    NAME                                       READY   STATUS    RESTARTS   AGE
@@ -156,13 +175,16 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
    cert-manager-webhook-...                   1/1     Running   0          3m20s
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Issue a self-signed certificate for testing:
 
    1. Create a manifest:
 
-      {cut(cert-manager-test-resources.yaml)}
+      <details>
+      <summary>cert-manager-test-resources.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -191,7 +213,8 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
           name: test-selfsigned
       ```
 
-      {/cut}
+      
+      </details>
 
       This manifest contains the descriptions of:
 
@@ -219,7 +242,9 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
       - `CertificateRequest` in the `READY: True` status.
       - `Secret` containing the certificate's data.
 
-      {cut(Example of the output)}
+      <details>
+      <summary>Example of the output</summary>
+
 
       ```text
       NAME                                     READY   AGE
@@ -234,7 +259,8 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
       NAME                         TYPE                DATA   AGE
       secret/selfsigned-cert-tls   kubernetes.io/tls   3      39m
       ```
-      {/cut}
+      
+      </details>
 
    1. Verify the certificate's status:
 
@@ -247,7 +273,9 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
       - Status information (`Status`) will contain the `Certificate is up to date and has not expired` string.
       - The `Events` list will contain the event with the `The certificate has been successfully issued` message.
 
-      {cut(Example of the partial output)}
+      <details>
+      <summary>Example of the partial output</summary>
+
 
       ```text
       ...
@@ -273,17 +301,20 @@ It will be shown how to install and upgrade `cert-manager` using Helm 3 in Kuber
         Normal  Issuing    3m16s  cert-manager-certificates-issuing          The certificate has been successfully issued
       ```
 
-      {/cut}
+      
+      </details>
 
    If the certificate has been successfully issued, then `cert-manager` is correctly installed and operates normally.
 
-## {counter(cert)}. (Optional) Back up the cert-manager resources
+## 4. (Optional) Back up the cert-manager resources
 
-{note:info}
+<info>
+
+
 
 Due to security reasons, it is [advised](https://cert-manager.io/docs/tutorials/backup) to create a backup before [upgrading](#k8s-case-certmanager-helm3-upd-cm) `cert-manager`
 
-{/note}
+</info>
 
 A backup of the `Issuer`, `ClusterIssuer` and `Certificate` reosurces will be created. The following resources are not the part of the backup:
 
@@ -291,17 +322,26 @@ A backup of the `Issuer`, `ClusterIssuer` and `Certificate` reosurces will be cr
 
 - Secrets that directly store the certificate's data, including private key.
 
-  {note:warn}
+  <warn>
+
+  
 
   During restoring from the backup, if no matching secret is found for the `Certificate` resource, then [the certificate will be reissued](https://cert-manager.io/docs/tutorials/backup/#backing-up-cert-manager-resource-configuration).
 
-  {/note}
+  
+
+  </warn>
 
 To create a backup, execute the command:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash) / macOS (zsh)</tab>
+<tab>Windows (PowerShell)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash) / macOS (zsh))}
+
 
 ```console
 kubectl get -o yaml \
@@ -310,9 +350,10 @@ kubectl get -o yaml \
 > cert-manager-backup.yaml
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (PowerShell))}
+
 
 ```console
 kubectl get -o yaml `
@@ -321,13 +362,12 @@ kubectl get -o yaml `
 > cert-manager-backup.yaml
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Read about advanced backups and restoring from backup [in the official cert-manager documentation](https://cert-manager.io/docs/tutorials/backup).
 
-## {heading({counter(cert)}. Upgrade cert-manager)[id=k8s-case-certmanager-helm3-upd-cm]}
+## 5. Upgrade cert-manager {params[anchor=k8s-case-certmanager-helm3-upd-cm]}
 
 1. Check the version of the installed `cert-manager` release:
 
@@ -355,13 +395,17 @@ Read about advanced backups and restoring from backup [in the official cert-mana
 
    See the compatibility table for the `cert-manager` and Kubernetes [in the official cert-manager documentation](https://cert-manager.io/docs/installation/supported-releases/).
 
-   {note:info}
+   <info>
+
+   
 
    Next, the `1.11.3` version of `cert-manager` will be upgraded to `1.12.3` version.
 
    If a different version of `cert-manager` has been installed earlier, then select the correct version to ugrade to, taking into account the recommendations given above.
 
-   {/note}
+   
+
+   </info>
 
 1. Upgrade the CRDs installed in the cluster.
 
@@ -373,9 +417,14 @@ Read about advanced backups and restoring from backup [in the official cert-mana
 
 1. Upgrade the `cert-manager` release to the selected version:
 
-   {tabs}
-
-   {tab(Linux (bash) / macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash) / macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm upgrade cert-manager jetstack/cert-manager \
@@ -383,9 +432,12 @@ Read about advanced backups and restoring from backup [in the official cert-mana
      --namespace cert-manager
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm upgrade cert-manager jetstack/cert-manager `
@@ -393,16 +445,19 @@ Read about advanced backups and restoring from backup [in the official cert-mana
      --namespace cert-manager
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    On successful completion of the upgrade, Helm will display the message with:
    - `Release "cert-manager" has been upgraded. Happy Helming!`.
    - `STATUS`: `deployed`.
    - `NOTES`: `cert-manager v1.12.3 has been deployed successfully!`.
 
-   {cut(Example of the output)}
+   <details>
+   <summary>Example of the output</summary>
+
 
    ```text
    Release "cert-manager" has been upgraded. Happy Helming!
@@ -430,9 +485,10 @@ Read about advanced backups and restoring from backup [in the official cert-mana
    https://cert-manager.io/docs/usage/ingress/
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(Delete unused resources)[id=k8s-case-certmanager-helm3-delete]}
+## Delete unused resources {params[anchor=k8s-case-certmanager-helm3-delete]}
 
 A running cluster consumes computing resources and is charged accordingly. If you no longer need the `cert-manager` tool and the Kubernetes resources you created to test it, delete them:
 
@@ -442,11 +498,15 @@ A running cluster consumes computing resources and is charged accordingly. If yo
    kubectl delete -f cert-manager-test-resources.yaml
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    This deleted the `cert-manager-test` namespace with all its contents, including additional resources automatically created by `cert-manager`.
 
-   {/note}
+   
+
+   </warn>
 
 1. Delete `cert-manager` and all resources associated with it:
 
@@ -476,4 +536,5 @@ A running cluster consumes computing resources and is charged accordingly. If yo
       kubectl delete -f https://github.com/cert-manager/cert-manager/releases/download/v1.12.3/cert-manager.crds.yaml
       ```
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

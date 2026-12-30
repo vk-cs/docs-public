@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Әртүрлі көздерден (дерекқорлар, Google Sheets) алынған деректерді визуализациялауға, сондай-ақ [Redash](https://kz.cloud.vk.kz/app/services/marketplace/v2/apps/service/7ee4cc28-6b2b-4595-b119-89c718af9e8b/latest/info) сервисінің көмегімен интерактивті есептер құруға болады. Бұл нұсқаулық VK Cloud-тағы ВМ-ге Redash 10.1.0 сервисін өрістетуге, сервис консоліне кіруге және жаңа пайдаланушы құруға көмектеседі.
 
@@ -19,11 +26,15 @@ Redash 10.1.0 сервисін пайдалану арқылы сіз [Marketpla
 1. Хаттағы сілтеме бойынша өтіңіз.
 1. Redash-қа кіру деректерін, соның ішінде `redash_url` мәнін сақтаңыз — оның пішімі `https://redash-<ID>.xaas.msk.vkcs.cloud`.
 
-   {note:info}
+   <info>
+
+   
 
    Егер кіру деректерін сақтамаған болсаңыз, жаңаларын [генерациялаңыз](../../instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access).
 
-   {/note}
+   
+
+   </info>
 
 1. `redash_url` сілтемесі бойынша Redash консоліне өтіңіз.
 1. Ашылған терезеде әкімшінің тіркеу деректерін орнатып, **Setup** батырмасын басыңыз.

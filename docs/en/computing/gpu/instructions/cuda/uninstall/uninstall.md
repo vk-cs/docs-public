@@ -1,34 +1,45 @@
-# {heading(Removing CUDA components)[id=gpu-instructions-cuda-uninstall]}
+# Removing CUDA components {params[number=1;position=prefix;anchor=gpu-instructions-cuda-uninstall]}
 
-{note:warn}
+<warn>
+
+
 
 This completely removes all installed CUDA components.
 
-{/note}
+</warn>
 
 1. [Connect](../../../../../computing/iaas/instructions/vm/vm-connect) to the VM with the GPU.
 1. Remove the CUDA components installed from the package manager:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt remove --purge -y "*cuda*" "*cublas*" "*cufft*" "*cufile*" "*curand*" "*cusolver*" "*cusparse*" "*gds-tools*" "*npp*" "*nvjpeg*" "nsight*" "*nvvm*"
    sudo apt autoremove --purge -y
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf remove "cuda*" "*cublas*" "*cufft*" "*cufile*" "*curand*" "*cusolver*" "*cusparse*" "*gds-tools*" "*npp*" "*nvjpeg*" "nsight*" "*nvvm*"
    sudo dnf autoremove -y
    ```
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Run `cuda-uninstaller` to remove components installed from a file with the `*.run` extension.
 

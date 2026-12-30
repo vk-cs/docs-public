@@ -1,56 +1,75 @@
 Extensions specific to [PostgreSQL](../../concepts/types/postgresql) are described. Read about extensions for monitoring DB instances in [node_exporter](../node-exporter), [postgres_exporter](../node-exporter) and [zabbix](../zabbix).
 
-{note:info}
+<info>
+
+
 
 Availability of the extensions depends on selected version of PostgreSQL.
 
-{/note}
+</info>
 
 ## JsQuery
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tab(Extension description)}
+
 
 The extension provides the [JsQuery](https://github.com/postgrespro/jsquery) query language that extends [jsonb](https://www.postgresql.org/docs/current/datatype-json.html) data type processing capabilities in PostgreSQL.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 `database`: the list of databases in which the extension should operate.
 
-{note:info}
+<info>
+
+
 
 When the extension is installed, it is not possible to remove existing entries from the `database` parameter, only to add the new ones.
 
-{/note}
+</info>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## pgBadger
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tab(Extension description)}
+
 
 The [pgBadger](https://pgbadger.darold.net/) extension allows analyzing PostgreSQL logs and building reports. These reports provide statistics on SQL queries and [Autovacuum](https://www.postgresql.org/docs/current/routine-vacuuming.html#AUTOVACUUM), as well other data. Read more about features in [the extension documentation](https://pgbadger.darold.net/documentation.html#FEATURE).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 - `s3_bucket`: name of [an object storage](/en/storage/s3) bucket where the reports will be stored. Required parameter.
 
   If the bucket with this name does not exist, then [create it](/en/storage/s3/instructions/buckets/create-bucket).
 
-  {note:warn}
+  <warn>
+
+  
 
   The bucket should have the default ACL setting set to `public-read-write`.
 
-  {/note}
+  
+
+  </warn>
 
   The reports for a particular DB instance will be stored in a directory with a name that matches the instance identifier. To get the identifier, explore the information about the DB instance.
 
@@ -68,23 +87,28 @@ The [pgBadger](https://pgbadger.darold.net/) extension allows analyzing PostgreS
 
   The default value is `0` (do not delete anything).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## PgBouncer {params[anchor=dbaas-extensions-postgresql-pgbouncer]}
 
-## {heading(PgBouncer)[id=dbaas-extensions-postgresql-pgbouncer]}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Extension description)}
 
 The [PgBouncer](https://www.pgbouncer.org) balancer works as a proxy, managing a pool of client connections to the DB server. It reuses connections, reducing the load on the server and improving performance.
 It supports three modes: session, transaction, and statement.
-Read more about working with the balancer extension in the {linkto(../../how-to-guides/tls-connect#dbaas-tls-connect)[text=Using the TLS protocol to connect to PostgreSQL]} section.
+Read more about working with the balancer extension in the [Using the TLS protocol to connect to PostgreSQL](../../how-to-guides/tls-connect#dbaas-tls-connect) section.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 - `pool_mode`: connection management mode.
   Possible values:
@@ -94,21 +118,26 @@ Read more about working with the balancer extension in the {linkto(../../how-to-
 - `max_client_conn`: limit on the number of client connections to prevent balancer overload.
 - `listen_port`: port for incoming connections.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## pg_hint_plan
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tab(Extension description)}
+
 
 When executing an SQL query, the PostgreSQL planner tries to select the best execution plan. However, the chosen plan is not always optimal, as the planner does not take into account some data properties, such as correlations between columns. The [pg_hint_plan](https://github.com/ossc-db/pg_hint_plan) allows adjusting query execution plans by giving hints to the PostgreSQL planner. Hints can be given as comments of a special form to SQL queries,  or as records in the special `hint_plan.hints` table.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 - `enable_hint_table`: specifies whether hints from the `hint_plan.hints` table are allowed to be used.
 
@@ -151,15 +180,19 @@ When executing an SQL query, the PostgreSQL planner tries to select the best exe
 
   The default value: `info`.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## pg_partman
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tab(Extension description)}
+
 
 The pg_partman extension is advanced table partitioning manager. Two partitioning methods are supported: partitioning based on `pg_partman` triggers, and native partitioning based on the PostgreSQL's built-in functionality. Read more [in the extension documentation](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md).
 
@@ -167,17 +200,22 @@ The `partman` schema is created alongside the extension. The extension then is i
 
 To do native partitioning, a `partman` user will be created and configured in PostgreSQL. It is possible to set a password for this user. To do partitioning based on `pg_partman` triggers, the `postgres` user should be used.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 - `database`: the list of databases in which the extension should operate.
 
-  {note:info}
+  <info>
+
+  
 
   When the extension is installed, it is not possible to remove existing entries from the `database` parameter, only to add the new ones.
 
-  {/note}
+  
+
+  </info>
 
 - `interval`: interval (in seconds) between running the [run_maintenance()](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md#maintenance-functions) function by the [background worker](https://github.com/pgpartman/pg_partman/blob/master/doc/pg_partman.md#background-worker) (BGW).
 
@@ -197,65 +235,82 @@ To do native partitioning, a `partman` user will be created and configured in Po
 
   The default value: `default`.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## pg_stat_kcache
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tab(Extension description)}
+
 
 The [pg_stat_kcache](https://github.com/powa-team/pg_stat_kcache) extension collects statistics about real reads and writes done by the filesystem layer.
 
-{note:info}
+<info>
+
+
 
 The extension requires the [pg_stat_statements](#pg_stat_statements) extension to be installed. If it is not already installed, then it will be installed automatically.
 
-{/note}
+</info>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 `database`: the list of databases in which the extension should operate.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## pg_stat_statements {params[anchor=pg_stat_statements]}
 
-## {heading(pg_stat_statements)[id=pg_stat_statements]}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Extension description)}
 
 The extension [pg_stat_statements](https://www.postgresql.org/docs/current/pgstatstatements.html) allows tracking planning and execution statistics of all SQL statements.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 `database`: the list of databases in which the extension should operate.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## PostGIS {params[anchor=postgis]}
 
-## {heading(PostGIS)[id=postgis]}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Extension description)}
 
 The [PostGIS](http://postgis.net/) extension adds capabilities of working with geographic data into PostgreSQL. It implements several geospatial data types, as well supports storing, indexing and processing geographic data.
 
 For more information abount using the extension, see [Using the PostGIS extension in PostgreSQL](../../how-to-guides/using-postgis).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 - `database`: the list of databases in which the extension should operate.
 
@@ -263,7 +318,9 @@ For more information abount using the extension, see [Using the PostGIS extensio
 
   The default value: no extension selected.
 
-  {cut(Additional extensions available to install)}
+  <details>
+  <summary>Additional extensions available to install</summary>
+
 
   <!-- prettier-ignore -->
   | Name    |  Description |
@@ -274,23 +331,29 @@ For more information abount using the extension, see [Using the PostGIS extensio
   | [postgis_topology](https://postgis.net/docs/Topology.html)                                  | Implements types and functions that are used to manage topological objects |
   | [pgrouting](http://pgrouting.org/)                                                          | Adds geospatial routing functionality |
 
-  {/cut}
+  
+  </details>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## postgres_extensions
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tab(Extension description)}
+
 
 A set of popular PostgreSQL extensions that require no additional configuration. You can select one or more extensions to install. They are listed on the **Extension parameters** tab.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 - `databases`: the list of databases in which the extension should operate.
 
@@ -298,7 +361,9 @@ A set of popular PostgreSQL extensions that require no additional configuration.
 
   The default value: all extensions are selected.
 
-  {cut(Installable extensions)}
+  <details>
+  <summary>Installable extensions</summary>
+
 
   <!-- prettier-ignore -->
   | Name    |  Description |
@@ -332,32 +397,39 @@ A set of popular PostgreSQL extensions that require no additional configuration.
   | [uuid-ossp](https://www.postgresql.org/docs/current/uuid-ossp.html)                     | Provides functions to generate universally unique identifiers (UUIDs) using the standard algorithms |
   | [xml2](https://www.postgresql.org/docs/current/xml2.html)                               | Provides functions to work with XML. It is possible to execute XPath queries and do XSLT transformations |
 
-  {/cut}
+  
+  </details>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## TimescaleDB
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Extension description</tab>
+<tab>Extension parameters</tab>
+</tablist>
+<tabpanel>
 
-{tab(Extension description)}
+
 
 The [TimescaleDB](https://docs.timescale.com/) extension adds advanced time-series data manipulating capabilities to PostgreSQL. It provides full support for standard PostgreSQL SQL syntax when working with time-series data that is stored in hypertables. Automatic partitioning of hypertables with time-series data by time and space is supported.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Extension parameters)}
+
 
 `database`: the list of databases in which the extension should operate.
 
-{note:info}
+<info>
+
+
 
 When the extension is installed, it is not possible to remove existing entries from the `database` parameter, only to add the new ones.
 
-{/note}
+</info>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

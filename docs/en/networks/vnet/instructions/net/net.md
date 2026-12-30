@@ -1,16 +1,23 @@
 In addition to the cloud network, you can create subnets. By default, one network with several subnets is already created in the project. Once a network and subnets are created, they become available to all virtual machines in the project at once.
 
-{note:warn}
+<warn>
+
+
 
 [Shared networks](../../concepts/net-types#shared_net) can be managed only from the owner project.
 
-{/note}
+</warn>
 
-## {heading(Viewing list of networks and subnets and information about them)[id=vnet-net-view]}
+## Viewing list of networks and subnets and information about them {params[anchor=vnet-net-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), where the net is located.
@@ -26,9 +33,10 @@ In addition to the cloud network, you can create subnets. By default, one networ
 
    A page detailing the network information will be displayed.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -62,15 +70,19 @@ In addition to the cloud network, you can create subnets. By default, one networ
    openstack subnet show <SUBNET_ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating network {params[anchor=vnet-net-add]}
 
-## {heading(Creating network)[id=vnet-net-add]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), where the IP is located.
@@ -79,20 +91,28 @@ In addition to the cloud network, you can create subnets. By default, one networ
 1. Set the network name.
 1. Select SDN: `Sprut` (default) or `Neutron`. The choice is available for projects where both SDN types are enabled.
 
-    {note:info}
+    <info>
+
+    
    
     SDN Neutron in VK Cloud is being deprecated and cannot be enabled for new projects. Also, SDN Neutron is not used in the [availability zone](/en/intro/start/concepts/architecture#architecture-az) `PA2`.
    
-    {/note}
+    
+
+    </info>
 
 1. (Optional) Enable the **Internet access** option to access the VM in the network from the Internet. Internet access is required for VPN, SNAT.
 1. (Optional) Enable the **Access to VK Cloud services** option to connect [Shadow port](../../concepts/ips-and-inet#shadow_port) to the network. This option allows you to locate Kubernetes clusters in private networks without internet access. This option is available if the Shadow port is added to the project and internet access is disabled for the network.
 
-   {note:info}
+   <info>
+
+   
 
    To connect the Shadow port to your project, contact [technical support](mailto:support@mcs.mail.ru).
 
-   {/note}
+   
+
+   </info>
 
 1. Select the [router](../../concepts/router) from the list. If the **Internet access** option is enabled, only routers connected to the [external network](../../concepts/net-types#external_net) will be listed.
 1. Specify the [zone](../../../dns/private-dns) for private DNS.
@@ -101,9 +121,10 @@ In addition to the cloud network, you can create subnets. By default, one networ
 
 Once a network is created, it will appear in the list of networks.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -113,15 +134,19 @@ Once a network is created, it will appear in the list of networks.
    openstack network create <NETWORK_NAME>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing network {params[anchor=vnet-net-edit]}
 
-## {heading(Editing network)[id=vnet-net-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), where the net is located.
@@ -131,9 +156,10 @@ Once a network is created, it will appear in the list of networks.
 1. Make any changes you want.
 1. Click the **Save changes** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -149,9 +175,14 @@ Once a network is created, it will appear in the list of networks.
 
 1. To apply the necessary settings to the network, run the command:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux/macOS (bash, zsh))}
+   
       
    ```console
    openstack network set <NETWORK_ID> \
@@ -159,9 +190,12 @@ Once a network is created, it will appear in the list of networks.
      --dns-domain <NEW_DNS_DOMAIN>
    ```
 
-   {/tab}
    
-   {tab(Windows (PowerShell))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    openstack network set <NETWORK_ID> `
@@ -169,31 +203,48 @@ Once a network is created, it will appear in the list of networks.
      --dns-domain <NEW_DNS_DOMAIN>
    ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting network {params[anchor=vnet-net-delete]}
 
-## {heading(Deleting network)[id=vnet-net-delete]}
+<warn>
 
-{note:warn}
+
 
 All the network subnets and ports will be deleted along with the network.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_delete_net.md)}
 
-{/tab}
 
-{tab(OpenStack CLI)}
+1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), where the net is located.
+1. Go to **Cloud Networks → Networks**.
+1. Delete the net with one of the following ways:
+
+   - Click ![more-icon](/en/assets/more-icon.svg "inline") for the net and select ![trash-icon](/en/assets/trash-icon.svg "inline") **Delete network**.
+   - Set the checkbox for the required net, then click ![trash-icon](/en/assets/trash-icon.svg "inline") **Delete** above the table.
+
+1. Confirm the deletion.
+
+</tabpanel>
+<tabpanel>
+
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -205,15 +256,19 @@ All the network subnets and ports will be deleted along with the network.
    openstack network delete <NETWORK_ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating subnet {params[anchor=vnet-net-subnet-add]}
 
-## {heading(Creating subnet)[id=vnet-net-subnet-add]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), where the net is located.
@@ -226,18 +281,23 @@ All the network subnets and ports will be deleted along with the network.
 1. Specify a pool of DHCP IP addresses.
 1. (Optional) By default, **Private DNS** is enabled. If it is disabled, specify DNS servers.
 
-   {note:info}
+   <info>
+
+   
    After creating a subnet, you can change the [private DNS](../../../dns/private-dns) server addresses only by creating a new subnet.
 
-   You can {linkto(#vnet-net-view)[text=edit]} the addresses of manually specified DNS servers using the OpenStack CLI.
-   {/note}
+   You can [edit](#vnet-net-view) the addresses of manually specified DNS servers using the OpenStack CLI.
+   
+
+   </info>
 
 1. (Optional) Enable **Show Static route field** to specify static routes.
 1. Click the **Create** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -253,9 +313,14 @@ All the network subnets and ports will be deleted along with the network.
 
 1. Run the command:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux/macOS (bash, zsh))}
+   
       
    ```console
    openstack subnet create <SUBNET_NAME> \
@@ -265,9 +330,12 @@ All the network subnets and ports will be deleted along with the network.
      --gateway <GATEWAY_ADDRESS>
    ```
 
-   {/tab}
    
-   {tab(Windows (PowerShell))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    openstack subnet create <SUBNET_NAME> `
@@ -277,19 +345,24 @@ All the network subnets and ports will be deleted along with the network.
      --gateway <GATEWAY_ADDRESS>
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Editing subnet {params[anchor=vnet-net-subnet-edit]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Editing subnet)[id=vnet-net-subnet-edit]}
 
-{tabs}
-
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), where the net is located.
@@ -299,9 +372,10 @@ All the network subnets and ports will be deleted along with the network.
 4. Make the necessary changes.
 5. Click the **Save** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -321,15 +395,24 @@ All the network subnets and ports will be deleted along with the network.
 
       Below is an example of editing subnet by changing DHCP pool, DNS server and static route.
 
-      {note:warn}
+      <warn>
+
+      
       Changing DNS settings may cause issues with PaaS services.
-      {/note}
+      
+
+      </warn>
 
    1. Run the command:
 
-      {tabs}
-
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
             
       ```console
       openstack subnet <SET_OR_UNSET> <SUBNET_ID> \
@@ -338,9 +421,12 @@ All the network subnets and ports will be deleted along with the network.
         --host-route destination=<ROUTE_DESTINATION_NETWORK_ADDRESS>,gateway=<ROUTE_GATEWAY_ADDRESS>
       ```
 
-      {/tab}
-
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```console
       openstack subnet <SET_OR_UNSET> <SUBNET_ID> `
@@ -349,9 +435,10 @@ All the network subnets and ports will be deleted along with the network.
         --host-route destination=<ROUTE_DESTINATION_NETWORK_ADDRESS>,gateway=<ROUTE_GATEWAY_ADDRESS>
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Here:
 
@@ -363,22 +450,28 @@ All the network subnets and ports will be deleted along with the network.
       - `<ROUTE_DESTINATION_NETWORK_ADDRESS>` — destination network address in a static route.
       - `<ROUTE_GATEWAY_ADDRESS>` — gateway address in a static route.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting subnet {params[anchor=vnet-net-subnet-delete]}
 
-## {heading(Deleting subnet)[id=vnet-net-subnet-delete]}
+<warn>
 
-{note:warn}
+
 
 There must be at least one subnet on the cloud network.
 Once a subnet is deleted, it cannot be restored.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), where the net is located.
@@ -387,9 +480,10 @@ Once a subnet is deleted, it cannot be restored.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the subnet you want to delete and select **Delete Subnet**.
 1. In the window that opens, click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -401,6 +495,5 @@ Once a subnet is deleted, it cannot be restored.
    openstack subnet delete <SUBNET_ID>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

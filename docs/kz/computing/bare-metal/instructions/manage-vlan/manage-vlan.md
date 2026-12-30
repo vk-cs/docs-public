@@ -1,17 +1,28 @@
-# {heading(VLAN басқару)[id=bare-metal-vlan]}
+# VLAN басқару {params[number=1;position=prefix;anchor=bare-metal-vlan]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{var(cloud)} Bare Metal серверлерінде желілік интерфейстер мен LAG интерфейстеріне өз VLAN-ыңызды тағайындауға болады.
 
-## {heading(VLAN жасау)[id=bare-metal-vlan-add]}
+<info>
 
-{tabs}
 
-{tab(Личный кабинет)}
+Жасанды интеллект көмегімен аударылған мақала.
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
-1. Егер VLAN Cloud Networks желісіндегі басқа {var(cloud)} сервистерімен байланыс үшін пайдаланылатын болса, желіні {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=дайындаңыз]}, егер бұл бұрын жасалмаған болса. Ол белгілі бір VLAN-ға байланады, бір желіні бірнеше VLAN-ға тағайындауға болмайды.
+</info>
+
+VK Cloud Bare Metal серверлерінде желілік интерфейстер мен LAG интерфейстеріне өз VLAN-ыңызды тағайындауға болады.
+
+## VLAN жасау {params[number=1.1;position=prefix;anchor=bare-metal-vlan-add]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. Егер VLAN Cloud Networks желісіндегі басқа VK Cloud сервистерімен байланыс үшін пайдаланылатын болса, желіні [дайындаңыз](../../../../networks/vnet/instructions/net#vnet-net-add), егер бұл бұрын жасалмаған болса. Ол белгілі бір VLAN-ға байланады, бір желіні бірнеше VLAN-ға тағайындауға болмайды.
 1. **Bare Metal** → **VLAN** бөліміне өтіңіз.
 1. **Қосу** түймесін басыңыз.
 1. VLAN параметрлерін көрсетіңіз:
@@ -22,53 +33,62 @@
    - **Сипаттама**: VLAN-ның еркін сипаттамасы.
    - **Түрі**: VLAN түрі.
 
-     - `Sprut` — VLAN {var(cloud)} бұлттық желісіне байланған. Мұндай VLAN-дағы серверлер таңдалған желідегі Cloud Servers виртуалды машиналарымен трафик алмаса алады.
+     - `Sprut` — VLAN VK Cloud бұлттық желісіне байланған. Мұндай VLAN-дағы серверлер таңдалған желідегі Cloud Servers виртуалды машиналарымен трафик алмаса алады.
      - `L2Only` — VLAN бұлттық желіге байланбаған, ол үшін ішкі желі көрсетілмейді. Мұндай VLAN-да тек Bare Metal серверлері бір-бірімен L2 деңгейінде трафик алмасады. Бір жобадағы барлық Bare Metal серверлері ортақ L2 желісіне қосылған. Мұндай VLAN-да интернетке қолжетімділік жоқ. Бұл түр серверлердің үстінде бұлттық желіге тәуелсіз өзіндік желілік инфрақұрылым құрылатын жағдайға жарайды.
 
    - **Желі және ішкі желі**: VLAN байланатын желі мен ішкі желі. Өріс тек `Sprut` түрі үшін қолжетімді. Әрбір VLAN үшін бірегей болуы керек.
 
-   {note:info}
-   Bare Metal желісінде {linkto(../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups)[text=қауіпсіздік топтары]} қолдау көрсетілмейді.
-   {/note}
+   <info>
+
+   
+   Bare Metal желісінде [қауіпсіздік топтары](../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups) қолдау көрсетілмейді.
+   
+
+   </info>
 
 1. **Қосу** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## VLAN атауы мен сипаттамасын өзгерту {params[number=1.2;position=prefix;anchor=bare-metal-vlan-edit-meta]}
 
-## {heading(VLAN атауы мен сипаттамасын өзгерту)[id=bare-metal-vlan-edit-meta]}
+Жасалған VLAN үшін тек атауы мен сипаттамасын өзгертуге болады. Басқа нөмірді, түрді немесе желіге байлауды пайдалану үшін жаңа VLAN [жасаңыз](#bare-metal-vlan-add).
 
-Жасалған VLAN үшін тек атауы мен сипаттамасын өзгертуге болады. Басқа нөмірді, түрді немесе желіге байлауды пайдалану үшін жаңа VLAN {linkto(#bare-metal-vlan-add)[text=жасаңыз]}.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Bare Metal** → **VLAN** бөліміне өтіңіз.
 1. VLAN тізімінде қажетті VLAN үшін ![ ](../../../../assets/more-icon.svg "inline") белгісін басыңыз.
 1. **Өңдеу** тармағын таңдаңыз.
 1. **Атауы** және **Сипаттама** өрістерінің мәндерін өзгертіңіз.
 1. **Сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## VLAN жою {params[number=1.3;position=prefix;anchor=bare-metal-vlan-delete]}
 
-## {heading(VLAN жою)[id=bare-metal-vlan-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Bare Metal** → **VLAN** бөліміне өтіңіз.
 1. VLAN тізімінде қажетті VLAN үшін ![ ](../../../../assets/more-icon.svg "inline") белгісін басыңыз.
 1. **Жою** тармағын таңдап, әрекетті растаңыз.
 
-   Егер серверлердің кемінде біреуі осы VLAN-ға қосылған болса, осындай серверлер тізімі бар терезе ашылады. Бұл жағдайда алдымен көрсетілген серверлердің желілік конфигурациясынан VLAN-ды {linkto(../manage-net#bare-metal-network-config-nic-or-bond)[text=алып тастаңыз]} да, жоюды қайталаңыз.
+   Егер серверлердің кемінде біреуі осы VLAN-ға қосылған болса, осындай серверлер тізімі бар терезе ашылады. Бұл жағдайда алдымен көрсетілген серверлердің желілік конфигурациясынан VLAN-ды [алып тастаңыз](../manage-net#bare-metal-network-config-nic-or-bond) да, жоюды қайталаңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

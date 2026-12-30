@@ -1,8 +1,15 @@
-# {heading(Audit logтарды SIEM ArcSight жүйесіне жүктеу және оқиғаларды іздеу)[id=audit-logs-arcsight]}
+# Audit logтарды SIEM ArcSight жүйесіне жүктеу және оқиғаларды іздеу {params[number=1;position=prefix;anchor=audit-logs-arcsight]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} және Cloud Audit қызметінің көмегімен {var(cloud)} платформасының audit logтарын қауіпсіздік саясатының талаптарына (PCI DSS, GDPR, 152-ФЗ) сәйкестік үшін ArcSight SIEM-жүйесіне жеткізуді конфигурациялауға болады. Cloud Audit қызметі {var(cloud)} бұлттық қызметтерінен және виртуалды машиналарынан қауіпсіздік оқиғаларын — басқару қабатын да (кім bucket жасады, кім баптауларды өзгертті), деректер қабатын да — жинап, оларды CEF (Common Event Format) форматында ArcSight жүйесіне жеткізеді.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage және Cloud Audit қызметінің көмегімен VK Cloud платформасының audit logтарын қауіпсіздік саясатының талаптарына (PCI DSS, GDPR, 152-ФЗ) сәйкестік үшін ArcSight SIEM-жүйесіне жеткізуді конфигурациялауға болады. Cloud Audit қызметі VK Cloud бұлттық қызметтерінен және виртуалды машиналарынан қауіпсіздік оқиғаларын — басқару қабатын да (кім bucket жасады, кім баптауларды өзгертті), деректер қабатын да — жинап, оларды CEF (Common Event Format) форматында ArcSight жүйесіне жеткізеді.
 
 Мысал ретінде кейін мына деректер қолданылады:
 
@@ -13,12 +20,12 @@
 - Пайдаланушының сынақ адресі: `admin@example.com`
 - Пайдаланушының сынақ IP-мекенжайы: `203.0.113.50`
 
-## {heading(Дайындық қадамдар)[id=audit-logs-arcsight-prepare]}
+## Дайындық қадамдар {params[number=1.1;position=prefix;anchor=audit-logs-arcsight-prepare]}
 
-1. {linkto(../../../../access/iam/instructions/access-manage#iam-access-manage-view-user)[text=Көріңіз]}, сізде {var(cloud)} жеке кабинетіне {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic)[text=негізгі рөлдердің]} бірі бар доступ бар ма: `Жоба иесі`, `Суперәкімші`, `Жоба әкімшісі` немесе `Бақылаушы`.
+1. [Көріңіз](../../../../access/iam/instructions/access-manage#iam-access-manage-view-user), сізде VK Cloud жеке кабинетіне [негізгі рөлдердің](../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic) бірі бар доступ бар ма: `Жоба иесі`, `Суперәкімші`, `Жоба әкімшісі` немесе `Бақылаушы`.
 
-1. {var(s3)} қызметіне аккаунт жасаңыз, егер бұрын жасалмаса:
-   1. {var(cloud)} жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Object Storage қызметіне аккаунт жасаңыз, егер бұрын жасалмаса:
+   1. VK Cloud жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
    1. Жобаны таңдаңыз.
    1. **Object Storage** → **Аккаунтар** бөліміне өтіңіз.
    1. **Аккаунт қосу** немесе **Қосу** түймесін басыңыз.
@@ -26,29 +33,37 @@
    1. **Жасау** түймесін басыңыз.
    1. Ашылған терезеде access кілтінің идентификаторын (**Access Key ID**) және құпия кілтті (**Secret Key**) көшіріп сақтаңыз.
 
-      {note:warn}
+      <warn>
+
+      
       Терезе жабылғаннан кейін құпия кілтті қалпына келтіру мүмкін болмайды. Кілт жоғалса, жаңасын жасаңыз.
-      {/note}
+      
 
-1. ArcSight SIEM-жүйесі орнатылғанын және {var(cloud)} жағынан желілік қосылуға қолжетімді екенін тексеріңіз.
-1. Сіздің SIEM-жүйеңіздің портын {var(cloud)} жүйесінен хабарламалар қабылдау үшін ашыңыз. Қажетті баптаулар туралы толығырақ ArcSight ресми құжаттамасында.
+      </warn>
 
-   {note:warn}
+1. ArcSight SIEM-жүйесі орнатылғанын және VK Cloud жағынан желілік қосылуға қолжетімді екенін тексеріңіз.
+1. Сіздің SIEM-жүйеңіздің портын VK Cloud жүйесінен хабарламалар қабылдау үшін ашыңыз. Қажетті баптаулар туралы толығырақ ArcSight ресми құжаттамасында.
+
+   <warn>
+
+   
    Деректерді жеткізу кезінде шифрлауды қолдану үшін сіздің провайдеріңізден PEM форматындағы TLS-кілтті дайындаңыз. Ол `TCP over TLS` хаттамасымен байланысты баптау кезінде қажет болады.
-   {/note}
+   
 
-1. (Қалауыңыз бойынша) Архивтік audit logтарды сақтау қажет болса, {var(s3)} жүйесінде {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=bucket жасаңыз]}. Logтардың өзгеріссіз болуын қамтамасыз ету үшін қатаң режимде (`COMPLIANCE`) {linkto(../../concepts/objects-lock#s3-concepts-object-lock)[text=объектілерді блокировкалауды]} қосыңыз.
+   </warn>
 
-## {heading(1. Жеке кабинетте SIEM-байланысын жасаңыз)[id=audit-logs-arcsight-create-connection]}
+1. (Қалауыңыз бойынша) Архивтік audit logтарды сақтау қажет болса, VK Object Storage жүйесінде [bucket жасаңыз](../../instructions/buckets/create-bucket#s3-instructions-create-bucket). Logтардың өзгеріссіз болуын қамтамасыз ету үшін қатаң режимде (`COMPLIANCE`) [объектілерді блокировкалауды](../../concepts/objects-lock#s3-concepts-object-lock) қосыңыз.
 
-1. {var(cloud)} жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app/).
+## 1. Жеке кабинетте SIEM-байланысын жасаңыз {params[number=1.2;position=prefix;anchor=audit-logs-arcsight-create-connection]}
+
+1. VK Cloud жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Мониторинг → Оқиғалар журналы** бөліміне өтіңіз.
 1. **Баптаулар** түймесін басып, **SIEM** қойындысына өтіңіз.
 1. **Байланыс жасау** түймесін басыңыз.
 1. Байланыс параметрлерін көрсетіңіз:
 
    - **Атауы**: `ArcSight-Production`.
-   - **Қосылу нүктесі**: `192.168.1.100:514` — сіздің ArcSight SIEM-жүйеңіздің IP-мекенжайы және {var(cloud)} жүйесінен хабарламалар қабылдауға ашық порт.
+   - **Қосылу нүктесі**: `192.168.1.100:514` — сіздің ArcSight SIEM-жүйеңіздің IP-мекенжайы және VK Cloud жүйесінен хабарламалар қабылдауға ашық порт.
    - **Деректерді жеткізу хаттамасы**: жіберілетін деректерді шифрлау үшін `TCP over TLS` таңдаңыз.
    - **TLS үшін кілт**: провайдеріңізден алған PEM форматындағы TLS кілтінің мәнін қойыңыз.
    - **Хабарлама форматы**: ArcSight қоса алғанда SIEM-жүйелерге қауіпсіздік оқиғаларын жеткізуге арналған стандартты формат `CEF (Common Event Format)` таңдаңыз. Балама ретінде `RAW (Syslog RFC5424)` форматы қолжетімді.
@@ -57,33 +72,40 @@
 
    - **Өшірулі** — барлық оқиғалар туралы ақпарат алу.
    - **Жүйелік фильтрлер** — оқиғаларды **Статус** немесе **Дереккөз** параметрлері бойынша таңдау. Қолжетімді мәндер: `Тек таңдалғанды жіберу`, `Басқа барлығын жіберу`.
-   - **Өз сұрауыңыз** — {linkto(../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language)[text=іздеу сұраулары тілінің]} көмегімен фильтр жасау.
+   - **Өз сұрауыңыз** — [іздеу сұраулары тілінің](../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language) көмегімен фильтр жасау.
 
 1. **Жасау** түймесін басыңыз.
 1. Байланысты тексеру аяқталғанын күтіп, **Белсендіру** түймесін басыңыз.
 
-   {note:info}
-   Белсенді тек бір ғана SIEM-байланысы болуы мүмкін. Жаңа байланысты белсендіргенде, алдыңғысы тоқтатылады. Тоқтатылған байланысты кейін {linkto(#audit-logs-arcsight-create-connection)[text=белсендіре]} аласыз.
-   {/note}
+   <info>
 
-## {heading(2. ArcSight жүйесінде оқиғаларды қабылдауды баптаңыз)[id=audit-logs-arcsight-configure-arcsight]}
+   
+   Белсенді тек бір ғана SIEM-байланысы болуы мүмкін. Жаңа байланысты белсендіргенде, алдыңғысы тоқтатылады. Тоқтатылған байланысты кейін [белсендіре](#audit-logs-arcsight-create-connection) аласыз.
+   
 
-{var(cloud)} жүйесінде байланыс белсендірілгеннен кейін оқиғалар TCP over TLS хаттамасы арқылы CEF форматында ArcSight жүйесіне түсе бастайды.
+   </info>
+
+## 2. ArcSight жүйесінде оқиғаларды қабылдауды баптаңыз {params[number=1.3;position=prefix;anchor=audit-logs-arcsight-configure-arcsight]}
+
+VK Cloud жүйесінде байланыс белсендірілгеннен кейін оқиғалар TCP over TLS хаттамасы арқылы CEF форматында ArcSight жүйесіне түсе бастайды.
 
 ArcSight жүйесінде оқиғаларды қабылдау үшін SmartConnector-ді (немесе ұқсас қабылдағышты) `514` портында CEF форматындағы TCP-трафигін тыңдауға баптаңыз. Нақты қадамдар ArcSight нұсқасына байланысты және Micro Focus құжаттамасында сипатталған.
 
-{note:warn}
-Желілік ережелердің (firewall, security groups) {var(cloud)} IP-мекенжайларынан `514` портына кіріс TCP-трафигіне рұқсат беретінін тексеріңіз.
-{/note}
+<warn>
 
-## {heading(3. ArcSight жүйесіне жеткізу үшін оқиғаларды фильтрлеуді баптаңыз)[id=audit-logs-arcsight-filter]}
+
+Желілік ережелердің (firewall, security groups) VK Cloud IP-мекенжайларынан `514` портына кіріс TCP-трафигіне рұқсат беретінін тексеріңіз.
+
+</warn>
+
+## 3. ArcSight жүйесіне жеткізу үшін оқиғаларды фильтрлеуді баптаңыз {params[number=1.4;position=prefix;anchor=audit-logs-arcsight-filter]}
 
 Жіберілетін деректердің көлемін азайту және ArcSight жүйесіне комплайенс талаптарына өзекті оқиғаларды ғана алу үшін Cloud Audit іздеу сұраулары тілінің көмегімен фильтрлеуді баптаңыз.
 
 1. **Мониторинг → Оқиғалар журналы** бөліміне өтіңіз.
 1. **Баптаулар** түймесін басып, **SIEM** қойындысына өтіңіз.
 1. `ArcSight-Production` байланысы үшін ![](../../../../assets/more-icon.svg "inline") түймесін басып, **Баптау** тармағын таңдаңыз.
-1. **Фильтрлеу түрі** бөлімінде **Өз сұрауыңыз** таңдап, фильтрді көрсетіңіз. Мысалы, {var(s3)} қызметіне қатысты оқиғаларды және критикалық оқиғаларды ғана жіберу үшін:
+1. **Фильтрлеу түрі** бөлімінде **Өз сұрауыңыз** таңдап, фильтрді көрсетіңіз. Мысалы, VK Object Storage қызметіне қатысты оқиғаларды және критикалық оқиғаларды ғана жіберу үшін:
 
    ```sql
    resource.type: "s3" OR severity >= WARNING
@@ -109,9 +131,9 @@ ArcSight жүйесінде оқиғаларды қабылдау үшін Smart
 1. **Өзгерістерді сақтау** түймесін басыңыз.
 1. Байланысты тексеру аяқталғанын күтіп, **Белсендіру** түймесін басыңыз.
 
-## {heading(4. Оқиғалар журналында күдікті белсенділікті іздеңіз)[id=audit-logs-arcsight-search]}
+## 4. Оқиғалар журналында күдікті белсенділікті іздеңіз {params[number=1.5;position=prefix;anchor=audit-logs-arcsight-search]}
 
-Cloud Audit қызметі оқиғалар журналында күдікті белсенділікті іздеу үшін {linkto(../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language)[text=іздеу сұраулары тілін]} ұсынады. ArcSight жүйесінде анықталған инциденттерді тергеу үшін немесе өз бетінше талдау жасау үшін {var(cloud)} жеке кабинетінде іздеу сұрауларын қолданыңыз.
+Cloud Audit қызметі оқиғалар журналында күдікті белсенділікті іздеу үшін [іздеу сұраулары тілін](../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language) ұсынады. ArcSight жүйесінде анықталған инциденттерді тергеу үшін немесе өз бетінше талдау жасау үшін VK Cloud жеке кабинетінде іздеу сұрауларын қолданыңыз.
 
 1. **Мониторинг → Оқиғалар журналы** бөліміне өтіңіз.
 1. **Іздеу және фильтрлер** түймесін басыңыз.
@@ -119,77 +141,88 @@ Cloud Audit қызметі оқиғалар журналында күдікті 
 
 Күдікті белсенділікті анықтауға арналған іздеу сұрауларының мысалдары:
 
-{cut(Жаңа IP-мекенжайдан кіру)}
+<details>
+<summary>Жаңа IP-мекенжайдан кіру</summary>
+
 
 `admin@example.com` пайдаланушысының күтілген `203.0.113.50` мекенжайынан өзге IP-мекенжайдан орындаған барлық оқиғаларын табыңыз:
 
 ```sql
 subject.metadata.email: "admin@example.com" AND subject.address <> "203.0.113.50"
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Критикалық оқиғалар және қателер</summary>
 
-{cut(Критикалық оқиғалар және қателер)}
 
 Белгілі бір кезеңдегі барлық критикалық оқиғаларды және қателі оқиғаларды табыңыз:
 
 ```sql
 severity >= ERROR AND timestamp >= "2025-01-01T00:00:00Z"
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Нақты қызметке қатысты оқиғалар</summary>
 
-{cut(Нақты қызметке қатысты оқиғалар)}
 
 Нақты қызметке қатысты барлық оқиғаларды табыңыз, мысалы IAM:
 
 ```sql
 source.id=iam AND (subject.address="203.0.113.50" OR status.code=500)
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Нақты ресурстағы оқиғалар</summary>
 
-{cut(Нақты ресурстағы оқиғалар)}
 
 Көрсетілген IP-мекенжайдан `2278584446` идентификаторы бар объектідегі орын алған барлық оқиғаларды табыңыз:
 
 ```sql
 timestamp > "2025-06-02T15:04:05Z03:00" AND source.address="203.0.113.50" AND resource.metadata.stream_id="2278584446"
 ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
-Фильтрлеу параметрлерінің, салыстыру операторларының және логикалық операторлардың толық сипаттамасы {linkto(../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language)[text=іздеу сұраулары тілінің құжаттамасында]} берілген.
-{/note}
 
-## {heading(5. Есептілік үшін оқиғаларды экспорттаңыз)[id=audit-logs-arcsight-export]}
+Фильтрлеу параметрлерінің, салыстыру операторларының және логикалық операторлардың толық сипаттамасы [іздеу сұраулары тілінің құжаттамасында](../../../../monitoring-services/event-log/concepts/search-language#event-log-search-language) берілген.
+
+</info>
+
+## 5. Есептілік үшін оқиғаларды экспорттаңыз {params[number=1.6;position=prefix;anchor=audit-logs-arcsight-export]}
 
 Қауіпсіздік стандарттарын сақтау бойынша есептер ұсыну үшін журналдан фильтрленген оқиғаларды жүктеңіз.
 
 1. **Мониторинг → Оқиғалар журналы** бөліміне өтіңіз.
-1. Іздеу сұрауы және фильтрлер көмегімен тізімнің мазмұнын {linkto(../../../../monitoring-services/event-log/instructions/view-event-log#event-log-filter)[text=баптаңыз]}.
+1. Іздеу сұрауы және фильтрлер көмегімен тізімнің мазмұнын [баптаңыз](../../../../monitoring-services/event-log/instructions/view-event-log#event-log-filter).
 1. (Қалауыңыз бойынша) Тізімді оқиғаның тіркелген уақыты бойынша сұрыптаңыз.
 1. **Жүктеу** түймесін басыңыз.
 
    TSV форматындағы файл жүктеледі. Файлдағы жазбалар іздеу сұрауын, фильтрлерді және сұрыптауды қолданумен анықталатын тәртіпте орналасады.
 
-   {note:warn}
+   <warn>
+
+   
    Сақталған файлдағы жазбалардың максималды саны — 1000.
-   {/note}
+   
 
-## {heading(Жұмысқа қабілеттілікті тексеріңіз)[id=audit-logs-arcsight-check]}
+   </warn>
 
-1. {var(cloud)} жүйесінде кез келген әрекет жасаңыз — мысалы, сынақ bucket {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=жасаңыз]} немесе бар bucket-ке объект {linkto(../../instructions/objects/upload-object#s3-instructions-upload-object)[text=жүктеңіз]}.
+## Жұмысқа қабілеттілікті тексеріңіз {params[number=1.7;position=prefix;anchor=audit-logs-arcsight-check]}
+
+1. VK Cloud жүйесінде кез келген әрекет жасаңыз — мысалы, сынақ bucket [жасаңыз](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) немесе бар bucket-ке объект [жүктеңіз](../../instructions/objects/upload-object#s3-instructions-upload-object).
 
 1. **Мониторинг → Оқиғалар журналы** бөліміне өтіп, жаңа оқиғаның журналда пайда болғанын тексеріңіз.
 1. Оқиғаның ArcSight жүйесіне түскенін тексеріңіз: ArcSight ESM консолін ашып, CEF форматындағы сәйкес жазбаны табыңыз.
 1. Оқиға параметрлерінің (пайдаланушының IP-мекенжайы, әрекет түрі, уақыт) ArcSight жүйесінде дұрыс көрсетілетініне көз жеткізіңіз.
 
-## {heading(Қолданылмайтын ресурстарды жойыңыз)[id=audit-logs-arcsight-delete]}
+## Қолданылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=audit-logs-arcsight-delete]}
 
-Жасалған ресурстар {linkto(../../tariffication#s3-tariffication)[text=тарифтеленеді]}. Егер олар сізге қажет болмаса:
+Жасалған ресурстар [тарифтеленеді](../../tariffication#s3-tariffication). Егер олар сізге қажет болмаса:
 
-1. Қажет болмаса, `ArcSight-Production` {linkto(../../../../monitoring-services/event-log/instructions/siem-integration#event-log-delete-siem-connection)[text=SIEM-байланысын жойыңыз]}.
+1. Қажет болмаса, `ArcSight-Production` [SIEM-байланысын жойыңыз](../../../../monitoring-services/event-log/instructions/siem-integration#event-log-delete-siem-connection).
 
-1. Егер архивтік logтарды сақтау үшін {var(s3)} жүйесінде bucket жасалған болса, {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=bucket-ті жойыңыз]}. Жою алдында онда сақталған деректердің енді қажет еместігіне көз жеткізіңіз.
+1. Егер архивтік logтарды сақтау үшін VK Object Storage жүйесінде bucket жасалған болса, [bucket-ті жойыңыз](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete). Жою алдында онда сақталған деректердің енді қажет еместігіне көз жеткізіңіз.

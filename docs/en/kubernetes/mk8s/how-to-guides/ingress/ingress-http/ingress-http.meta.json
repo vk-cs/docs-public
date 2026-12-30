@@ -1,14 +1,8 @@
 {
-  "title": "Deploying Ingress controller with HTTP load balancer",
-  "shortDescription": "How to configure the Ingress controller in conjunction with HTTP load balancer",
-  "metaDescription": "",
-  "sectionTitle": "Deploying Ingress controller with HTTP load balancer",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "1401485f-4e8a-4cc4-9153-c5df8e8737c3"
+    "title": "Deploying Ingress controller with HTTP load balancer",
+    "shortDescription": "How to configure the Ingress controller in conjunction with HTTP load balancer",
+    "metaDescription": "",
+    "sectionTitle": "Deploying Ingress controller with HTTP load balancer",
+    "icon": "",
+    "weight": 2
 }

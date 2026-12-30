@@ -1,30 +1,39 @@
-# {heading(Removing the GPU/vGPU driver)[id=gpu-instructions-driver-uninstall]}
+# Removing the GPU/vGPU driver {params[number=1;position=prefix;anchor=gpu-instructions-driver-uninstall]}
 
-## {heading(Removing the Linux GPU driver)[id=gpu-instructions-driver-uninstall-gpu-linux]}
+## Removing the Linux GPU driver {params[number=1.1;position=prefix;anchor=gpu-instructions-driver-uninstall-gpu-linux]}
 
 1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect) to the VM with the GPU.
 1. Remove the driver and its dependencies from the package manager:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt purge cuda-drivers 'nvidia-driver-*' 'libnvidia-*' 'nvidia-utils-*' 'nvidia-dkms-*' 'nvidia-kernel-*'  'xserver-xorg-video-nvidia*' 'nvidia-settings'
    sudo apt autoremove --purge
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf remove 'nvidia-driver*' 'nvidia-kmod*' 'cuda-drivers*' 'akmod-nvidia*' 'kmod-nvidia*' 'xorg-x11-drv-nvidia*' 'nvidia-settings' 'nvidia-persistenced' 'nvidia-modprobe' 'nvidia-xconfig'
    sudo dnf autoremove
    ```
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Run `nvidia-uninstall` or `nvidia-installer --uninstall`.
 
@@ -36,7 +45,7 @@
 
 1. Reboot the VM.
 
-## {heading(Removing the Linux vGPU driver)[id=gpu-instructions-driver-uninstall-vgpu-linux]}
+## Removing the Linux vGPU driver {params[number=1.2;position=prefix;anchor=gpu-instructions-driver-uninstall-vgpu-linux]}
 
 1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect) to the VM with vGPU.
 1. Remove the driver:
@@ -47,7 +56,7 @@
 
 1. Reboot the VM.
 
-## {heading(Removing the Windows GPU/vGPU driver)[id=gpu-instructions-driver-uninstall-vgpu-windows]}
+## Removing the Windows GPU/vGPU driver {params[number=1.3;position=prefix;anchor=gpu-instructions-driver-uninstall-vgpu-windows]}
 
 1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect) to the VM with vGPU.
 1. Press WIN + X.

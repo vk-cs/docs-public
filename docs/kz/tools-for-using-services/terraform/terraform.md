@@ -1,12 +1,19 @@
-# {heading(Terraform)[id=tools-terraform]}
+# Terraform {params[number=1;position=prefix;anchor=tools-terraform]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
-{var(cloud)} платформасын басқару үшін Terraform-провайдерін пайдалану, жылдам бастау және манифест мысалдары.
 
-{note:info}
-Провайдер және қолдау көрсетілетін ресурстар туралы қосымша ақпарат {var(cloud)} [GitHub-репозиторийінде](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs) орналасқан.
-{/note}
+<info>
 
-{/ifdef}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud платформасын басқару үшін Terraform-провайдерін пайдалану, жылдам бастау және манифест мысалдары.
+
+<info>
+
+
+Провайдер және қолдау көрсетілетін ресурстар туралы қосымша ақпарат VK Cloud [GitHub-репозиторийінде](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs) орналасқан.
+
+</info>

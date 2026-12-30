@@ -1,4 +1,4 @@
-# {heading(MySQL)[id=dbaas-concepts-mysql]}
+# MySQL {params[number=1;position=prefix;anchor=dbaas-concepts-mysql]}
 
 MySQL — реляционная СУБД с открытым исходным кодом, которая разрабатывается компанией Oracle при поддержке Open Source сообщества.
 
@@ -10,10 +10,10 @@ MySQL будет оптимальным решением, если:
 - от базы данных требуется хорошая горизонтальная масштабируемость и способность выдерживать много одновременных запросов на чтение;
 - важно, чтобы решение было простым в развертывании и настройке.
 
-Список версий MySQL, которые поддерживаются в {var(cloud)}, доступен при {linkto(../../../instructions/create#dbaas-create)[text=создании]} инстанса этой базы данных.
+Список версий MySQL, которые поддерживаются в VK Cloud, доступен при [создании](../../../instructions/create#dbaas-create) инстанса этой базы данных.
 
-## {heading(Что дальше?)[id=dbaas-concepts-mysql-whats-next]}
+## Что дальше? {params[number=1.1;position=prefix;anchor=dbaas-concepts-mysql-whats-next]}
 
 - [Изучите](https://dev.mysql.com/doc/) официальную документацию MySQL.
 - [Узнайте](https://dev.mysql.com/doc/refman/8.0/en/mysql-nutshell.html), в чем различия между версиями MySQL 5.7 и 8.0.
-- {linkto(../../../instructions/manage-instance/mysql#dbaas-mysql)[text=Познакомьтесь]} с основными операциями, которые доступны для инстансов этой СУБД в {var(cloud)}.
+- [Познакомьтесь](../../../instructions/manage-instance/mysql#dbaas-mysql) с основными операциями, которые доступны для инстансов этой СУБД в VK Cloud.

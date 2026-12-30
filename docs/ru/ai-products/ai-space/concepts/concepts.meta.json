@@ -1,14 +1,8 @@
 {
-  "title": "Концепции",
-  "shortDescription": "Принципы функционирования и устройство сервиса VK AI Space",
-  "metaDescription": "Узнайте концепции VK AI Space в VK Cloud: задачи сервиса, типы моделей, доступ, API-ключи, оплата моделей и контроль расходов.",
-  "sectionTitle": "Концепции",
-  "icon": "",
-  "weight": 2,
-  "uuid": "957d05aa-d416-473a-bacb-97558be9c07f",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Концепции",
+    "shortDescription": "Принципы функционирования и устройство сервиса VK AI Space",
+    "metaDescription": "Узнайте концепции VK AI Space в VK Cloud: задачи сервиса, типы моделей, доступ, API-ключи, оплата моделей и контроль расходов.",
+    "sectionTitle": "Концепции",
+    "icon": "",
+    "weight": 2
 }

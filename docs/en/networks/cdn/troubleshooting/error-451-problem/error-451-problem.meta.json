@@ -1,14 +1,8 @@
 {
-  "title": "Error 451 when using CDN",
-  "shortDescription": "What to do if error 451 occurs when using CDN",
-  "metaDescription": "What to do if error 451 occurs when using CDN in VK Cloud. Troubleshooting CDN resource connection issues",
-  "sectionTitle": "Error 451 when using CDN",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "bafbce6d-a6d7-4f78-9dc0-4c31b9fde0a3"
+    "title": "Error 451 when using CDN",
+    "shortDescription": "What to do if error 451 occurs when using CDN",
+    "metaDescription": "What to do if error 451 occurs when using CDN in VK Cloud. Troubleshooting CDN resource connection issues",
+    "sectionTitle": "Error 451 when using CDN",
+    "icon": "",
+    "weight": 4
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Kiali",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud-тағы Managed Containers сервисі: Kiali аддонын баптау және орнату.",
-  "sectionTitle": "Kiali",
-  "icon": "",
-  "weight": 14,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "7a011423-702d-4ece-88a4-109d862164b6"
+    "title": "Kiali",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud-тағы Managed Containers сервисі: Kiali аддонын баптау және орнату.",
+    "sectionTitle": "Kiali",
+    "icon": "",
+    "weight": 14
 }

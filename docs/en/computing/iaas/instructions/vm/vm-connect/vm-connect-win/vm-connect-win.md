@@ -1,6 +1,6 @@
 The recommended way to connect to a Windows VM is via the RDP (Remote Desktop Protocol).
 
-## {heading(1. Check ability of connecting via RDP)[id=iaas-vm-connect-win-rdp]}
+## 1. Check ability of connecting via RDP {params[anchor=iaas-vm-connect-win-rdp]}
 
 Make sure that the following conditions are met:
 
@@ -8,33 +8,45 @@ Make sure that the following conditions are met:
 - remote access via RDP protocol (TCP port `3389`) is allowed in the VM network settings;
 - the VM has an external (“floating”) IP address available for connection.
 
-   {note:info}
+   <info>
+
+   
 
    The external IP address of the VM can be viewed in [management console](https://msk.cloud.vk.com/app/en/) VK Cloud in the section **Cloud Servers → Virtual machines**.
 
-   {/note}
+   
+
+   </info>
 
 Instead of an external IP address, you can use the fully qualified domain name of the virtual machine (FQDN). Properly configured DNS records are required to connect using a fully qualified domain name.
 
-{note:info}
+<info>
+
+
 
 VK Cloud provides [DNS servers](/en/networks/dns/publicdns) to which you can delegate your domain.
 
-{/note}
+</info>
 
 If RDP connection to the VM is not possible or unavailable, use the [VNC console](../../vm-console#the_vnc_console).
 
-## {heading(2. Prepare credentials)[id=iaas-vm-connect-win-credentials]}
+## 2. Prepare credentials {params[anchor=iaas-vm-connect-win-credentials]}
 
 1. [Find out](../../../../concepts/about#default_account) the name of the default OS user.
 1. [Set](../../vm-manage#iaas-vm-manage-password) password to log in to the OS. Write down the username and password.
 1. If the password has been lost, [reset](../../vm-manage#iaas-vm-manage-password) it.
 
-## {heading(3. Connect to VM)[id=iaas-vm-connect-win-vm]}
+## 3. Connect to VM {params[anchor=iaas-vm-connect-win-vm]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>macOS</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux)}
+
 
 In Linux, use the Remmina utility to connect via RDP.
 
@@ -60,9 +72,10 @@ In Linux, use the Remmina utility to connect via RDP.
 
 4. Click **Save and Connect** to connect to the VM. The new connection will be saved in the list.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(macOS)}
+
 
 In macOS, use the Microsoft Remote Desktop program to connect via RDP. Specify the connection parameters manually or using the RDP configuration file.
 
@@ -95,21 +108,23 @@ Connect to the VM:
 
 3. Find a new connection in the list and double-click on it to connect to the VM.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 To connect via RDP, specify the connection parameters manually or using the RDP configuration file.
 
-{cut(How to get the RDP configuration file for VK Cloud VM)}
+<details>
+<summary>How to get the RDP configuration file for VK Cloud VM</summary>
+
 
 1. Go to [management console](https://msk.cloud.vk.com/app/en) VK Cloud.
 2. Go to **Cloud Servers → Virtual machines**.
 3. Click on the name of the VM you need to go to the VM page.
 3. Go to the **General information** tab and select the **Windows** tab at the bottom of the page.
 4. Click **Download RDP config**.
-
-{/cut}
+</details>
 
 Connect to the VM:
 
@@ -135,12 +150,13 @@ Connect to the VM:
       4. Press the button **Connect** and confirm the connection again in the window that opens.
       5. In the operating system authorization window, enter `<PASSWORD>`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 At the first connection, confirm the use of the certificate.
 
-{/note}
+</info>

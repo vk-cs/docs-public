@@ -1,6 +1,6 @@
-# {heading(Производительность дисков блочного хранения)[id=iaas-volume-sla]}
+# Производительность дисков блочного хранения {params[number=1;position=prefix;anchor=iaas-volume-sla]}
 
-В системе хранения данных на {var(cloud)} используются диски различных типов:
+В системе хранения данных на VK Cloud используются диски различных типов:
 
 - HDD;
 - SSD;
@@ -8,413 +8,558 @@
 - High-IOPS HA SSD;
 - Low Latency NVMe.
 
-Подробнее — в разделе о {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=дисках блочного хранения]} в {var(cloud)}.
+Подробнее — в разделе о [дисках блочного хранения](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types) в VK Cloud.
 
-Для каждого типа диска в таблице приведены ожидаемые характеристики производительности. Квоты и лимиты на количество и размер дисков приведены в статье {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоты и лимиты]}.
+Для каждого типа диска в таблице приведены ожидаемые характеристики производительности. Квоты и лимиты на количество и размер дисков приведены в статье [Квоты и лимиты](../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits).
 
-{note:info}
+<info>
+
+
 Значения задержки (latency) для всех типов дисков являются ожидаемыми и указаны для справки.
-{/note}
 
-[cols="2,1,1,1,1,1", options="header"]
-|===
-|Тип диска<br/>(название в API)
-|Чтение, IOPS<br/>мин.—макс.
-|Чтение,<br/>IOPS/ГБ
-|Запись, IOPS <br/>мин.—макс.
-|Запись,<br/>IOPS/ГБ
-|Задержка, мс<br/>макс.
+</info>
 
-|Сетевой HDD-диск<br/>(ceph-hdd)
-|300–2000
-|1
-|150–800
-|1
-|20
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2858%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Тип диска<br/>(название в API)</th>
+<th class="tableblock halign-left valign-top">Чтение, IOPS<br/>мин.—макс.</th>
+<th class="tableblock halign-left valign-top">Чтение,<br/>IOPS/ГБ</th>
+<th class="tableblock halign-left valign-top">Запись, IOPS <br/>мин.—макс.</th>
+<th class="tableblock halign-left valign-top">Запись,<br/>IOPS/ГБ</th>
+<th class="tableblock halign-left valign-top">Задержка, мс<br/>макс.</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сетевой HDD-диск<br/>(ceph-hdd)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300–2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150–800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">20</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сетевой SSD-диск<br/>(ceph-ssd)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000–16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500–8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High-IOPS SSD<br/>(high-iops)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000–45000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000–30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High-IOPS HA SSD<br/>(high-iops-ha)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500–35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000–12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Low Latency NVMe<br/>(ef-nvme)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000–75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000–50000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0,5</p></td>
+</tr>
+</tbody>
+</table>
 
-|Сетевой SSD-диск<br/>(ceph-ssd)
-|1000–16000
-|30
-|500–8000
-|15
-|3
+<info>
 
-|High-IOPS SSD<br/>(high-iops)
-|10000–45000
-|30
-|5000–30000
-|25
-|1
 
-|High-IOPS HA SSD<br/>(high-iops-ha)
-|7500–35000
-|25
-|2000–12000
-|15
-|1
-
-|Low Latency NVMe<br/>(ef-nvme)
-|10000–75000
-|75
-|5000–50000
-|35
-|0,5
-|===
-
-{note:info}
 Производительность диска зависит от его объема. В некоторых случаях для увеличения скорости обработки данных достаточно увеличить размер диска.
-{/note}
 
-## {heading(Сетевой HDD-диск)[id=iaas-volume-sla-hdd]}
+</info>
+
+## Сетевой HDD-диск {params[number=1.1;position=prefix;anchor=iaas-volume-sla-hdd]}
 
 Ниже даны ожидаемые характеристики производительности для сетевых HDD-дисков разного объема.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Размер, ГБ
-|Чтение, IOPS<br/>bs=4k,<br/>iodepth=32
-|Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16
-|Запись, IOPS<br/>bs=4k,<br/>iodepth=32
-|Запись, МБ/с<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Размер, ГБ</th>
+<th class="tableblock halign-left valign-top">Чтение, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Запись, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Запись, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">31</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">125</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|300
-|38
-|150
-|19
+Здесь `bs` и `iodepth` — параметры [тестирования производительности](#iaas-volume-sla-volume-test).
 
-|50
-|300
-|38
-|150
-|19
-
-|128
-|300
-|38
-|150
-|19
-
-|256
-|300
-|38
-|250
-|31
-
-|512
-|500
-|63
-|500
-|63
-
-|1024
-|1000
-|125
-|800
-|100
-
-|1540
-|1500
-|188
-|800
-|100
-
-|2048
-|2000
-|250
-|800
-|100
-|===
-
-Здесь `bs` и `iodepth` — параметры {linkto(#iaas-volume-sla-volume-test)[text=тестирования производительности]}.
-
-## {heading(Сетевой SSD-диск)[id=iaas-volume-sla-ssd]}
+## Сетевой SSD-диск {params[number=1.2;position=prefix;anchor=iaas-volume-sla-ssd]}
 
 Ниже даны ожидаемые характеристики производительности для сетевых SDD-дисков разного объема.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Размер, ГБ
-|Чтение, IOPS<br/>bs=4k,<br/>iodepth=32
-|Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16
-|Запись, IOPS<br/>bs=4k,<br/>iodepth=32
-|Запись, МБ/с<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Размер, ГБ</th>
+<th class="tableblock halign-left valign-top">Чтение, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Запись, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Запись, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">125</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">94</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|1000
-|125
-|500
-|63
+Здесь `bs` и `iodepth` — параметры [тестирования производительности](#iaas-volume-sla-volume-test).
 
-|50
-|1500
-|188
-|750
-|94
-
-|128
-|3000
-|375
-|1500
-|188
-
-|256
-|7500
-|400
-|3750
-|400
-
-|512
-|15000
-|400
-|7500
-|400
-
-|1024
-|16000
-|400
-|8000
-|400
-
-|1540
-|16000
-|400
-|8000
-|400
-
-|2048
-|16000
-|400
-|8000
-|400
-|===
-
-Здесь `bs` и `iodepth` — параметры {linkto(#iaas-volume-sla-volume-test)[text=тестирования производительности]}.
-
-## {heading(High-IOPS SSD)[id=iaas-volume-sla-high-iops-ssd]}
+## High-IOPS SSD {params[number=1.3;position=prefix;anchor=iaas-volume-sla-high-iops-ssd]}
 
 Ниже даны ожидаемые характеристики производительности для сетевых дисков High-IOPS SSD разного объема.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Размер, ГБ
-|Чтение, IOPS<br/>bs=4k,<br/>iodepth=32
-|Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16
-|Запись, IOPS<br/>bs=4k,<br/>iodepth=32
-|Запись, МБ/с<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Размер, ГБ</th>
+<th class="tableblock halign-left valign-top">Чтение, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Запись, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Запись, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">45000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">45000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|10000
-|500
-|5000
-|500
+Здесь `bs` и `iodepth` — параметры [тестирования производительности](#iaas-volume-sla-volume-test).
 
-|50
-|10000
-|500
-|5000
-|500
-
-|128
-|10000
-|500
-|5000
-|500
-
-|256
-|10000
-|500
-|6250
-|500
-
-|512
-|15000
-|500
-|12500
-|500
-
-|1024
-|30000
-|500
-|25000
-|500
-
-|1540
-|45000
-|500
-|30000
-|500
-
-|2048
-|45000
-|500
-|30000
-|500
-|===
-
-Здесь `bs` и `iodepth` — параметры {linkto(#iaas-volume-sla-volume-test)[text=тестирования производительности]}.
-
-## {heading(High-IOPS HA SSD)[id=iaas-volume-sla-high-iops-ha-ssd]}
+## High-IOPS HA SSD {params[number=1.4;position=prefix;anchor=iaas-volume-sla-high-iops-ha-ssd]}
 
 Ниже даны ожидаемые характеристики производительности для сетевых дисков High-IOPS HA SSD разного объема.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Размер, ГБ
-|Чтение, IOPS<br/>bs=4k,<br/>iodepth=32
-|Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16
-|Запись, IOPS<br/>bs=4k,<br/>iodepth=32
-|Запись, МБ/с<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Размер, ГБ</th>
+<th class="tableblock halign-left valign-top">Чтение, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Запись, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Запись, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|7500
-|375
-|2000
-|250
+Здесь `bs` и `iodepth` — параметры [тестирования производительности](#iaas-volume-sla-volume-test).
 
-|50
-|7500
-|375
-|2000
-|250
-
-|128
-|7500
-|375
-|2000
-|250
-
-|256
-|7500
-|375
-|3750
-|300
-
-|512
-|12500
-|375
-|7500
-|300
-
-|1024
-|25000
-|375
-|12000
-|300
-
-|1540
-|35000
-|375
-|12000
-|300
-
-|2048
-|35000
-|375
-|12000
-|300
-|===
-
-Здесь `bs` и `iodepth` — параметры {linkto(#iaas-volume-sla-volume-test)[text=тестирования производительности]}.
-
-## {heading(Low Latency NVMe)[id=iaas-volume-sla-llnvme]}
+## Low Latency NVMe {params[number=1.5;position=prefix;anchor=iaas-volume-sla-llnvme]}
 
 Ниже даны подробные ожидаемые характеристики производительности для локальных дисков Low Latency NVMe разного объема.
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Размер, ГБ
-|Чтение, IOPS<br/>bs=4k,<br/>iodepth=32
-|Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16
-|Запись, IOPS<br/>bs=4k,<br/>iodepth=32
-|Запись, МБ/с<br/>bs=1M,<br/>iodepth=16
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Размер, ГБ</th>
+<th class="tableblock halign-left valign-top">Чтение, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Чтение, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Запись, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Запись, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">18750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">586</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">37500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1172</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">547</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
+</tr>
+</tbody>
+</table>
 
-|10
-|10000
-|500
-|5000
-|500
+Здесь `bs` и `iodepth` — параметры [тестирования производительности](#iaas-volume-sla-volume-test).
 
-|50
-|10000
-|500
-|5000
-|500
-
-|128
-|10000
-|500
-|5000
-|500
-
-|256
-|18750
-|586
-|8750
-|500
-
-|512
-|37500
-|1172
-|17500
-|547
-
-|1024
-|75000
-|1200
-|35000
-|900
-
-|1540
-|75000
-|1200
-|50000
-|900
-
-|2048
-|75000
-|1200
-|50000
-|900
-|===
-
-Здесь `bs` и `iodepth` — параметры {linkto(#iaas-volume-sla-volume-test)[text=тестирования производительности]}.
-
-## {heading(Тестирование производительности дисков)[id=iaas-volume-sla-volume-test]}
+## Тестирование производительности дисков {params[number=1.6;position=prefix;anchor=iaas-volume-sla-volume-test]}
 
 1. Перед тестированием убедитесь, что выполняются условия:
 
-   - диск является {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=незагрузочным]};
+   - диск является [незагрузочным](../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace);
    - отсутствует нагрузка на диск со стороны операционной системы.
 
    При выполнении этих условий ожидаемые результаты измерений IOPS:
 
-   [cols="3,2", options="header"]
-   |===
-   |Тип тестирования
-   |Результат, IOPS
-
-   |Чтение и запись блоками по 4 КБ в 32 потока
-   |Соответствует целевой производительности
-
-   |Чтение и запись блоками по 8 КБ в 32 потока
-   |Не менее 75% от целевой производительности
-
-   |Чтение и запись блоками по 16 КБ в 32 потока
-   |Не менее 50% от целевой производительности
-   |===
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 60%;">
+   <col style="width: 40%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Тип тестирования</th>
+   <th class="tableblock halign-left valign-top">Результат, IOPS</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Чтение и запись блоками по 4 КБ в 32 потока</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Соответствует целевой производительности</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Чтение и запись блоками по 8 КБ в 32 потока</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Не менее 75% от целевой производительности</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Чтение и запись блоками по 16 КБ в 32 потока</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Не менее 50% от целевой производительности</p></td>
+   </tr>
+   </tbody>
+   </table>
 
 1. Протестируйте диск.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Windows)}
+   
       
    Чтобы измерить IOPS при чтении и записи, используйте утилиты DiskSpd или FIO.
 
-   {note:info}
+   <info>
+
+   
    Результаты измерений, полученные с помощью DiskSpd и FIO, могут отличаться. DiskSpd — утилита, созданная и рекомендованная Microsoft для тестирования дисков в ОС Windows.
-   {/note}
+   
+
+   </info>
 
    **DiskSpd**
 
@@ -461,13 +606,22 @@
 
       - Тест случайной записи блоками по 4 КБ:
 
-        {note:err}
-        Не указывайте в параметре `filename` имя файла с нужными данными! При тестах записи содержимое этого файла будет перезаписано.
-        {/note}
+        <err>
 
-        {tabs}
-         
-        {tab(PowerShell)}
+        
+        Не указывайте в параметре `filename` имя файла с нужными данными! При тестах записи содержимое этого файла будет перезаписано.
+        
+
+        </err>
+
+        <tabs>
+        <tablist>
+        <tab>PowerShell</tab>
+        <tab>Командная строка</tab>
+        </tablist>
+        <tabpanel>
+        
+        
                   
         ```console
         fio `
@@ -483,9 +637,12 @@
            --filename=C:\Users\ADMIN\test
         ```
 
-        {/tab}
-         
-        {tab(Командная строка)}
+        
+        
+        </tabpanel>
+        <tabpanel>
+        
+        
          
         ```console
         fio ^
@@ -501,15 +658,21 @@
            --filename=C:\Users\ADMIN\test
         ```
 
-        {/tab}
-
-        {/tabs}
+        
+        
+        </tabpanel>
+        </tabs>
 
       - Тест случайного чтения блоками по 4 КБ:
 
-        {tabs}
-         
-        {tab(PowerShell)}
+        <tabs>
+        <tablist>
+        <tab>PowerShell</tab>
+        <tab>Командная строка</tab>
+        </tablist>
+        <tabpanel>
+        
+        
                   
         ```console
         fio `
@@ -525,9 +688,12 @@
            --filename=C:\Users\ADMIN\test
         ```
 
-        {/tab}
-         
-        {tab(Командная строка)}
+        
+        
+        </tabpanel>
+        <tabpanel>
+        
+        
          
         ```console
         fio ^
@@ -543,19 +709,27 @@
            --filename=C:\Users\ADMIN\test
         ```
 
-        {/tab}
-         
-        {/tabs}
+        
+        
+        </tabpanel>
+        </tabs>
 
-   {/tab}
-
-   {tab(Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Чтобы измерить IOPS при чтении и записи, используйте утилиту FIO.
 
-   {note:info}
+   <info>
+
+   
    Эта методика применима только для тестирования разделов с файловой системой `ext2`, `ext3`, `ext4` или `xfs`.
-   {/note}
+   
+
+   </info>
 
    1. Обновите список пакетов:
 
@@ -580,9 +754,13 @@
 
       - Тест случайной записи блоками по 4 КБ:
 
-        {note:err}
+        <err>
+
+        
         Не указывайте в параметре `filename` имя файла с нужными данными! При тестах записи содержимое этого файла будет перезаписано.
-        {/note}
+        
+
+        </err>
 
         ```console
         fio \
@@ -616,9 +794,10 @@
            --filename=/home/user/test
         ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Если при выполнении всех условий результаты теста не соответствуют указанным значениям, обратитесь в [техническую поддержку](/ru/contacts).
-1. После завершения тестирования и обработки результатов удалите тестовые файлы большого размера, чтобы освободить место на диске. Квоты и лимиты на использование ресурсов {var(cloud)} приведены в статье {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоты и лимиты]}.
+1. После завершения тестирования и обработки результатов удалите тестовые файлы большого размера, чтобы освободить место на диске. Квоты и лимиты на использование ресурсов VK Cloud приведены в статье [Квоты и лимиты](../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits).

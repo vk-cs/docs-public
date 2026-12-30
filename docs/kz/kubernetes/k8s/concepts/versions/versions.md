@@ -1,5 +1,12 @@
-# {heading(Kubernetes нұсқалары мен компоненттері туралы)[id=k8s-versions]}
+# Kubernetes нұсқалары мен компоненттері туралы {params[number=1;position=prefix;anchor=k8s-versions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мұнда VK Cloud ішінде өрістетуге болатын Kubernetes-тің және компоненттердің қолжетімді нұсқалары туралы ақпарат берілген. Сондай-ақ нұсқаларды қолдау саясаты келтірілген.

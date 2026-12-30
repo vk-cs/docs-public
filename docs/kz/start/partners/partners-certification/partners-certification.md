@@ -1,14 +1,21 @@
-# {heading(Серіктестердің БЖ сертификаттауы)[id=partners-certification]}
+# Серіктестердің БЖ сертификаттауы {params[number=1;position=prefix;anchor=partners-certification]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Сертификаттау БЖ {linkto(../about-partners#start-about-partners)[text=серіктестерінің]} VK бұлттық экожүйесімен технологиялық үйлесімділігін растау үшін қажет. Сертификаттау арқылы серіктестік өнімді {var(cloud)} платформасына енгізу және пайдалану кезіндегі тәуекелдерден сақтай отырып, интеграцияны жеделдетуге болады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Сертификаттау БЖ [серіктестерінің](../about-partners#start-about-partners) VK бұлттық экожүйесімен технологиялық үйлесімділігін растау үшін қажет. Сертификаттау арқылы серіктестік өнімді VK Cloud платформасына енгізу және пайдалану кезіндегі тәуекелдерден сақтай отырып, интеграцияны жеделдетуге болады.
 
 Нәтижесінде серіктестік өнімнің үйлесімділіктің барлық белгіленген критерийлеріне сәйкестігін растайтын және промоматериалдарда пайдаланылуы мүмкін сертификат алады.
 
 VK Tech өнім сертификаттарын [арнайы бетте](https://cloud.vk.ru/sertifikatsiya-tekhnologicheskoy-sovmestimosti) жариялайды.
 
-## {heading(БЖ сертификаттау тәртібі)[id=partners-certification-order]}
+## БЖ сертификаттау тәртібі {params[number=1.1;position=prefix;anchor=partners-certification-order]}
 
 Сертификаттау кезінде VK Tech мамандары БЖ жеткізушісінің қызметкерлерімен бірге бағдарламалық өнімді қолмен тестілендіреді. Сертификаттау кезеңдері:
 
@@ -21,45 +28,52 @@ VK Tech өнім сертификаттарын [арнайы бетте](https:
 1. VK Tech компаниясы хаттама негізінде сертификаттау тесттерінен өту (немесе өтпеу) туралы шешім қабылдайды.
 1. Тесттер сәтті өткен жағдайда жеткізуші БЖ үйлесімділік сертификатын алады.
 
-## {heading(1. Сертификаттауға өтініш жіберіңіз)[id=partners-certification-request]}
+## 1. Сертификаттауға өтініш жіберіңіз {params[number=1.2;position=prefix;anchor=partners-certification-request]}
 
 БЖ сертификаттау процесін бастау үшін [форманы](https://cloud.vk.ru/partner/#partners-cert) толтырыңыз.
 
 Сізбен енгізілген деректерді нақтылау, сертификаттау мерзімдерін келісу және ұйымдастырушылық мәселелерді талқылау үшін VK Tech компаниясының қызметкері байланысады.
 
-## {heading(2. Сынақтар өткізу үшін стенд дайындаңыз)[id=partners-certification-stand]}
+## 2. Сынақтар өткізу үшін стенд дайындаңыз {params[number=1.3;position=prefix;anchor=partners-certification-stand]}
 
-Сертификаттау сынақтарын өткізу үшін {var(cloud)} платформасында бөлек жоба қажет.
+Сертификаттау сынақтарын өткізу үшін VK Cloud платформасында бөлек жоба қажет.
 
-{note:warn}
+<warn>
+
+
 
 Бұл жобаны басқа мақсаттарда пайдалануға болмайды.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Мен VK Cloud-те тіркелмегенмін</tab>
+<tab>Меніңде VK Cloud жеке кабинеті бар</tab>
+</tablist>
+<tabpanel>
 
-{tab(Мен {var(cloud)}-те тіркелмегенмін)}
 
-1. {var(cloud)} платформасында {linkto(../../../intro/onboarding/account#onboarding-account)[text=Тіркеліңіз]}.
 
-   Тіркелу кезінде барлық жаңа пайдаланушылар үшін жоба автоматты түрде жасалады. Сертификаттау сынақтарын өткізу үшін осы жобаны пайдалана аласыз немесе жаңа жоба {linkto(../../../tools-for-using-services/account/instructions/project-settings/create#tools-account-project-create)[text=жасай аласыз]}.
+1. VK Cloud платформасында [Тіркеліңіз](../../../intro/onboarding/account#onboarding-account).
 
-1. Жобаның {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=PID]} идентификаторын алыңыз. Ол сертификаттауға құжаттар топтамасын жіберу кезінде қажет болады.
+   Тіркелу кезінде барлық жаңа пайдаланушылар үшін жоба автоматты түрде жасалады. Сертификаттау сынақтарын өткізу үшін осы жобаны пайдалана аласыз немесе жаңа жоба [жасай аласыз](../../../tools-for-using-services/account/instructions/project-settings/create#tools-account-project-create).
 
-{/tab}
+1. Жобаның [PID](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) идентификаторын алыңыз. Ол сертификаттауға құжаттар топтамасын жіберу кезінде қажет болады.
 
-{tab(Меніңде {var(cloud)} жеке кабинеті бар)}
+</tabpanel>
+<tabpanel>
 
-1. Жаңа жоба {linkto(../../../tools-for-using-services/account/instructions/project-settings/create#tools-account-project-create)[text=жасаңыз]}.
-1. Жобаның {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=PID]} идентификаторын алыңыз.
+
+
+1. Жаңа жоба [жасаңыз](../../../tools-for-using-services/account/instructions/project-settings/create#tools-account-project-create).
+1. Жобаның [PID](../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) идентификаторын алыңыз.
 Ол сертификаттауға құжаттар топтамасын жіберу кезінде қажет болады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(3. Құжаттар топтамасын жіберіңіз)[id=partners-certification-send-docs]}
+## 3. Құжаттар топтамасын жіберіңіз {params[number=1.4;position=prefix;anchor=partners-certification-send-docs]}
 
 [tech-cert@vkteam.ru](mailto:tech-cert@vkteam.ru) мекенжайына немесе серіктестермен жұмыс жөніндегі менеджеріңізге хат жазып, құжаттар топтамасын тіркеп жіберіңіз.
 
@@ -71,7 +85,7 @@ VK Tech өнім сертификаттарын [арнайы бетте](https:
 
   {/cut}
 
-* Шешімнің {var(cloud)} платформасындағы архитектурасының сипаттамасы ([үлгі](../assets/architecture.pdf "download")).
+* Шешімнің VK Cloud платформасындағы архитектурасының сипаттамасы ([үлгі](../assets/architecture.pdf "download")).
 * Өнімнің сипаттамасы.
 * Сынақтар өткізу үшін жасалған жобаның PID идентификаторы.
 
@@ -82,7 +96,7 @@ VK Tech өнім сертификаттарын [арнайы бетте](https:
 * Сертификаттау кезінде үйлесімділігі расталатын VK Tech өнімдерін көрсетіңіз.
 * Сертификаттау тесттерінің басталуына қажетті мерзімдерді көрсетіңіз. VK Tech компаниясы тесттердің дәл осы мерзімдерде басталатынына кепілдік бермейді, алайда оларды сақтау үшін барлық күш-жігерін салады.
 
-## {heading(4. Құжаттарды өңдеу нәтижелерін күтіңіз)[id=partners-certification-wait-docs]}
+## 4. Құжаттарды өңдеу нәтижелерін күтіңіз {params[number=1.5;position=prefix;anchor=partners-certification-wait-docs]}
 
 Бұл кезеңде VK Tech мамандары сертификаттауға өтініште берілген құжаттарды тексереді. Тексеру сынақ стендтерінің архитектурасын, СБӘ-де келтірілген сценарийлердің толықтығын және өнімді орналастыру схемасын талдауды қамтиды.
 
@@ -90,30 +104,41 @@ VK Tech өнім сертификаттарын [арнайы бетте](https:
 
 Құжаттарды тексеру нәтижесі келесідей болуы мүмкін:
 
-[cols="1,2", options="header"]
-|===
-|Нәтиже
-|Түсініктемелер
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Нәтиже</th>
+<th class="tableblock halign-left valign-top">Түсініктемелер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Құжаттарды тексеру сәтті өтті</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Егер құжаттар топтамасы толық болса және СБӘ тест өткізуге жеткілікті болса, VK Tech мамандары сізге БЖ-ді сертификаттауға жіберілгені туралы хабарлайды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Құжаттарды тексеру сәтсіз өтті</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Егер өтініш дұрыс рәсімделмеген немесе келтірілген СБӘ толық болмаса, құжаттарды жетілдіру қажеттілігі туралы хабарлама аласыз</p></td>
+</tr>
+</tbody>
+</table>
 
-|Құжаттарды тексеру сәтті өтті
-|Егер құжаттар топтамасы толық болса және СБӘ тест өткізуге жеткілікті болса, VK Tech мамандары сізге БЖ-ді сертификаттауға жіберілгені туралы хабарлайды
-
-|Құжаттарды тексеру сәтсіз өтті
-|Егер өтініш дұрыс рәсімделмеген немесе келтірілген СБӘ толық болмаса, құжаттарды жетілдіру қажеттілігі туралы хабарлама аласыз
-|===
-
-## {heading(5. Инфрақұрылымды орналастырыңыз)[id=partners-certification-deploy]}
+## 5. Инфрақұрылымды орналастырыңыз {params[number=1.6;position=prefix;anchor=partners-certification-deploy]}
 
 Сынақ жобаңыздың балансына грант алғаннан кейін БЖ-ді СБӘ-де бекітілген архитектуралық схемаларға сәйкес орналастырыңыз. Инстанстар жасау және сервистерді орналастыру бойынша нұсқаулықтар құжаттама порталында қолжетімді, мысалдар:
 
-* {linkto(../../../kubernetes/k8s/instructions#k8s-instructions)[text=кластер жасау туралы барлық ақпарат]};
-* {linkto(../../../computing/iaas/instructions/vm#iaas-vm)[text=виртуалды машиналар туралы барлық ақпарат]};
-* {linkto(../../../computing/cloud-desktops/instructions#desktops-instructions)[text=виртуалды жұмыс үстелдері туралы барлық ақпарат]};
-* {linkto(../../../networks/vnet/instructions#vnet-instructions)[text=виртуалды желілер туралы барлық ақпарат]}.
+* [кластер жасау туралы барлық ақпарат](../../../kubernetes/k8s/instructions#k8s-instructions);
+* [виртуалды машиналар туралы барлық ақпарат](../../../computing/iaas/instructions/vm#iaas-vm);
+* [виртуалды жұмыс үстелдері туралы барлық ақпарат](../../../computing/cloud-desktops/instructions#desktops-instructions);
+* [виртуалды желілер туралы барлық ақпарат](../../../networks/vnet/instructions#vnet-instructions).
 
 Инфрақұрылым дайын болғанда, бұл туралы серіктестермен жұмыс жөніндегі менеджеріңізге хабарлап, сынақтар өткізу күні мен уақытын келісіңіз.
 
-## {heading(6. Сертификаттау сынақтарын өткізіңіз)[id=partners-certification-test]}
+## 6. Сертификаттау сынақтарын өткізіңіз {params[number=1.7;position=prefix;anchor=partners-certification-test]}
 
 Бұл кезеңде БЖ-ді бекітілген сынақ әдістемесіне сәйкес тестілендіру қажет.
 
@@ -121,31 +146,44 @@ VK Tech өнім сертификаттарын [арнайы бетте](https:
 
 Тесттерді орындау нәтижелері сынақ хаттамасында электронды немесе қағаз түрінде тіркеледі.
 
-## {heading(7. Сертификаттау сынақтарының нәтижелерін бағалауды күтіңіз)[id=partners-certification-wait-estimate]}
+## 7. Сертификаттау сынақтарының нәтижелерін бағалауды күтіңіз {params[number=1.8;position=prefix;anchor=partners-certification-wait-estimate]}
 
 VK Tech тестілендіру кезінде құрылған сынақ хаттамасын талдау негізінде өткізілген тесттерді сәтті деп таниды. Мамандар сынақ кезінде алынған БЖ метрикаларын күтілетін мәндермен салыстырады.
 
-{note:info}
+<info>
 
-Сертификаттау кезінде бағдарламалық өнімнің {var(cloud)} сервистерінің экожүйесімен үйлесімділігі ғана бағаланады. Өнімнің жұмыс сапасы, функционалдық толтырылуы және пайдалану ыңғайлылығы бағалауға әсер етпейді.
 
-{/note}
+
+Сертификаттау кезінде бағдарламалық өнімнің VK Cloud сервистерінің экожүйесімен үйлесімділігі ғана бағаланады. Өнімнің жұмыс сапасы, функционалдық толтырылуы және пайдалану ыңғайлылығы бағалауға әсер етпейді.
+
+</info>
 
 Сынақ хаттамасын талдаудың мүмкін нәтижелері:
 
-[cols="1,1", options="header"]
-|===
-|Қорытынды
-|Түсініктемелер
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Қорытынды</th>
+<th class="tableblock halign-left valign-top">Түсініктемелер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Алынған сипаттамалар күтілетін мәндерге сәйкес келеді</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сертификаттау тесттері сәтті өтті, бағдарламалық өнімге сәйкес сертификат беріледі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Алынған сипаттамалар күтілетін мәндерден алшақтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Өнім жетілдіру үшін БЖ жеткізушісіне қайтарылады</p></td>
+</tr>
+</tbody>
+</table>
 
-|Алынған сипаттамалар күтілетін мәндерге сәйкес келеді
-|Сертификаттау тесттері сәтті өтті, бағдарламалық өнімге сәйкес сертификат беріледі
-
-|Алынған сипаттамалар күтілетін мәндерден алшақтайды
-|Өнім жетілдіру үшін БЖ жеткізушісіне қайтарылады
-|===
-
-## {heading(Үйлесімділік сертификатын алыңыз)[id=partners-certification-get]}
+## Үйлесімділік сертификатын алыңыз {params[number=1.9;position=prefix;anchor=partners-certification-get]}
 
 Егер сертификаттау тесттері сәтті өтсе, бағдарламалық өнім үйлесімділік сертификатын алады. Сертификат БЖ-дің нақты нұсқасы және VK Tech компаниясының сәйкес сервисі үшін беріледі. Сертификаттың қолданылу мерзімі шектеулі, алайда VK Tech оны ұзарта алады.
 
@@ -155,9 +193,9 @@ VK Tech тестілендіру кезінде құрылған сынақ ха
 * сертификат берген ұйымның атауы және заңды мекенжайы;
 * БЖ жеткізушісінің атауы және заңды мекенжайы;
 * сертификатталатын БЖ-дің толық атауы;
-* бағдарламалық өнім {var(cloud)} сервистерінің тізіміне енетін атау;
+* бағдарламалық өнім VK Cloud сервистерінің тізіміне енетін атау;
 * қолданылу мерзімі.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=partners-certification-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.10;position=prefix;anchor=partners-certification-delete]}
 
-Жұмыс істеп тұрған инфрақұрылым есептеу ресурстарын тұтынады және тарифтенеді. Сертификаттау сынақтарын өткізу үшін жасалған жоба енді қажет болмаса, оны {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#project-delete)[text=жойыңыз]}.
+Жұмыс істеп тұрған инфрақұрылым есептеу ресурстарын тұтынады және тарифтенеді. Сертификаттау сынақтарын өткізу үшін жасалған жоба енді қажет болмаса, оны [жойыңыз](../../../tools-for-using-services/account/instructions/project-settings/manage#project-delete).

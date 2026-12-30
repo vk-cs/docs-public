@@ -1,23 +1,8 @@
 {
-  "title": "MLflow режимдері",
-  "shortDescription": "MLflow инстансының JupyterHub-пен бірге және бөлек жұмыс істеуі",
-  "metaDescription": "MLflow инстансының JupyterHub-пен бірге және бөлек жұмыс істеуі",
-  "sectionTitle": "MLflow режимдері",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "b6da7f82-96e1-4379-8f04-e222c49400dd"
+    "title": "MLflow режимдері",
+    "shortDescription": "MLflow инстансының JupyterHub-пен бірге және бөлек жұмыс істеуі",
+    "metaDescription": "MLflow инстансының JupyterHub-пен бірге және бөлек жұмыс істеуі",
+    "sectionTitle": "MLflow режимдері",
+    "icon": "",
+    "weight": 2
 }

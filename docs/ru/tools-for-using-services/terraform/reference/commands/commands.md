@@ -1,4 +1,4 @@
-# {heading(Основные команды Terraform)[id=tools-terraform-commands]}
+# Основные команды Terraform {params[number=1;position=prefix;anchor=tools-terraform-commands]}
 
 [Командная строка Terraform](https://www.terraform.io/cli/commands) — это команда `terraform`, которая принимает множество подкоманд.
 

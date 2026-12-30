@@ -1,14 +1,21 @@
-# {heading(ЖТ үшін жобаны қосымша баптау)[id=billing-corporate]}
+# ЖТ үшін жобаны қосымша баптау {params[number=1;position=prefix;anchor=billing-corporate]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Құжат айналымын баптау)[id=billing-corporate-setup]}
 
-{var(cloud)}-пен заңды тұлға ретінде жұмыс істейтін контрагент ай сайын өз жобалары бойынша {var(cloud)}-тен {linkto(../../concepts/report#billing-report)[text=есептік құжаттар]} пакетін алады. Құжат айналымы {linkto(../../concepts/report#billing-report-edm)[text=ЭДО]} арқылы немесе ЭДО бойынша жұмыс істеу мүмкін болмаса, қағаз түрінде жүргізіледі.
+<info>
 
-{var(cloud)}-пен құжат айналымын баптау үшін:
 
-1. {var(cloud)} құжат айналымы бөліміне [docs_vktech@vk.company](mailto:docs_vktech@vk.company) поштасына жазыңыз.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Құжат айналымын баптау {params[number=1.1;position=prefix;anchor=billing-corporate-setup]}
+
+VK Cloud-пен заңды тұлға ретінде жұмыс істейтін контрагент ай сайын өз жобалары бойынша VK Cloud-тен [есептік құжаттар](../../concepts/report#billing-report) пакетін алады. Құжат айналымы [ЭДО](../../concepts/report#billing-report-edm) арқылы немесе ЭДО бойынша жұмыс істеу мүмкін болмаса, қағаз түрінде жүргізіледі.
+
+VK Cloud-пен құжат айналымын баптау үшін:
+
+1. VK Cloud құжат айналымы бөліміне [docs_vktech@vk.company](mailto:docs_vktech@vk.company) поштасына жазыңыз.
 
 1. Мыналарды хабарлаңыз:
 
@@ -17,13 +24,13 @@
    - құжат айналымын жүргізу форматы (ЭДО немесе қағаз);
    - байланыс тұлғасының ТАӘ және телефоны.
 
-## {heading(Жеке шарт жасасу)[id=billing-corporate-individual_contract]}
+## Жеке шарт жасасу {params[number=1.2;position=prefix;anchor=billing-corporate-individual_contract]}
 
-Әдепкі бойынша ЮЛ және ИП {var(cloud)}-пен [жария оферта](/kz/start/legal/digital-cloud/legal-terms) шарттары негізінде жұмыс істейді. {var(cloud)}-пен жеке {linkto(../../concepts/physical-corporate#billing-physical-corporate-agreement-type)[text=шарт түріне]} ауысу мүмкіндігі бар.
+Әдепкі бойынша ЮЛ және ИП VK Cloud-пен [жария оферта](/kz/start/legal/digital-cloud/legal-terms) шарттары негізінде жұмыс істейді. VK Cloud-пен жеке [шарт түріне](../../concepts/physical-corporate#billing-physical-corporate-agreement-type) ауысу мүмкіндігі бар.
 
 Жеке шарт жасасу үшін:
 
-1. {var(cloud)} клиенттермен жұмыс істеу бөліміне [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru) поштасына жазыңыз.
+1. VK Cloud клиенттермен жұмыс істеу бөліміне [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru) поштасына жазыңыз.
 
 1. Мыналарды хабарлаңыз:
 
@@ -32,26 +39,29 @@
 
 Шарттың қалаған талаптарын нақтылау үшін сізбен менеджер хабарласады.
 
-Егер сіз жеке шарт жасасаңыз, {var(cloud)} жеке кабинетінде шартты рәсімдеу кезінде көрсетілген компанияңыз туралы деректер көрсетіледі. Бұл деректерді {var(cloud)} менеджері енгізеді және оларды жеке кабинет арқылы {linkto(#billing-corporate-company-edit)[text=өзгерту]} мүмкін емес.
+Егер сіз жеке шарт жасасаңыз, VK Cloud жеке кабинетінде шартты рәсімдеу кезінде көрсетілген компанияңыз туралы деректер көрсетіледі. Бұл деректерді VK Cloud менеджері енгізеді және оларды жеке кабинет арқылы [өзгерту](#billing-corporate-company-edit) мүмкін емес.
 
-## {heading(ЮЛ және ИП-ны қосымша тіркеу)[id=billing-corporate-registration-complete]}
+## ЮЛ және ИП-ны қосымша тіркеу {params[number=1.3;position=prefix;anchor=billing-corporate-registration-complete]}
 
-{var(cloud)}-те {linkto(../../../../intro/onboarding/account#onboarding-account)[text=тіркелгеннен]} кейін жоба баптауларына кіріп, деректемелеріңізді көрсету арқылы ЮЛ және ИП үшін қосымша тіркеуден өте аласыз. Егер жобалардың біреуі үшін қосымша тіркеуден өтсеңіз, аккаунтыңызға байланыстырылған қалған жобалар бұл қосымша тіркеуді мұралайды.
+VK Cloud-те [тіркелгеннен](../../../../intro/onboarding/account#onboarding-account) кейін жоба баптауларына кіріп, деректемелеріңізді көрсету арқылы ЮЛ және ИП үшін қосымша тіркеуден өте аласыз. Егер жобалардың біреуі үшін қосымша тіркеуден өтсеңіз, аккаунтыңызға байланыстырылған қалған жобалар бұл қосымша тіркеуді мұралайды.
 
-{note:info}
-Жеке кабинетте деректемелерді толтыру тек Москва {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңірінде]} және тек ресейлік ЮЛ мен ИП үшін қолжетімді.
-{/note}
+<info>
 
-Егер ұйым {var(cloud)}-пен {linkto(../../concepts/physical-corporate#billing-physical-corporate-prepay)[text=алдын ала төлем]} бойынша жұмыс істесе, қосымша тіркеуден кейін сіз жеке кабинеттен аванстық шоттарды {linkto(../bill-generation#billing-bill-generation)[text=қалыптастырып және жүктей]} аласыз.
+
+Жеке кабинетте деректемелерді толтыру тек Москва [өңірінде](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) және тек ресейлік ЮЛ мен ИП үшін қолжетімді.
+
+</info>
+
+Егер ұйым VK Cloud-пен [алдын ала төлем](../../concepts/physical-corporate#billing-physical-corporate-prepay) бойынша жұмыс істесе, қосымша тіркеуден кейін сіз жеке кабинеттен аванстық шоттарды [қалыптастырып және жүктей](../bill-generation#billing-bill-generation) аласыз.
 
 Қосымша тіркеуден өту үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app) VK Cloud жеке кабинетіне.
 1. Жоба баптауларын келесі тәсілдердің бірімен ашыңыз:
 
     - Басты беттегі **Компания туралы деректерді толтырыңыз** карточкасында **Толтыру** батырмасын басыңыз.
     - Жеке кабинет тақырыбында пайдаланушы атына басып, **Жоба баптаулары** тармағын таңдаңыз.
-    - {linkto(../payment#billing-payment-balance-charge)[text=балансты толықтыру]} бөліміне өтіп, **Деректерді қосу** батырмасын басыңыз.
+    - [балансты толықтыру](../payment#billing-payment-balance-charge) бөліміне өтіп, **Деректерді қосу** батырмасын басыңыз.
 
 1. Ашылған **Жалпы ақпарат** қойындысында **Қосу** батырмасын басыңыз.
 1. Ашылған терезеде ұйымның ИНН нөмірін аттас өріске енгізіңіз.
@@ -63,32 +73,43 @@
 
    Егер бұл өрістер ИНН енгізілгеннен кейін алдын ала толтырылған болса, қажет болған жағдайда оларды өңдей аласыз.
 
-   {note:info}
-   Егер ұйыммен {linkto(../../concepts/report#billing-report-originals-delivering)[text=қағаз құжат айналымы]} жүргізілсе, құжаттарды жіберер алдында {var(cloud)} оларды қай мекенжайға жолдау керектігін әрдайым нақтылайды.
-   {/note}
+   <info>
+
+   
+   Егер ұйыммен [қағаз құжат айналымы](../../concepts/report#billing-report-originals-delivering) жүргізілсе, құжаттарды жіберер алдында VK Cloud оларды қай мекенжайға жолдау керектігін әрдайым нақтылайды.
+   
+
+   </info>
 
 1. **Сақтау** батырмасын басыңыз.
 
-## {heading(Компания туралы деректерді өзгерту)[id=billing-corporate-company-edit]}
+## Компания туралы деректерді өзгерту {params[number=1.4;position=prefix;anchor=billing-corporate-company-edit]}
 
-{note:info}
-Егер компания туралы деректер {linkto(#billing-corporate-individual_contract)[text=жеке шарт жасасу]} кезінде енгізілген болса, оларды өңдей алмайсыз. Егер бұл деректерді өзгерту қажет болса, {var(cloud)} менеджеріне немесе [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru) поштасына хабарласыңыз.
-{/note}
+<info>
 
-Егер сіз {linkto(#billing-corporate-registration-complete)[text=қосымша тіркеуден]} өткен болсаңыз, бірақ компания туралы деректерді өзгерткіңіз келсе, мұны жоба баптаулары бетінде жасай аласыз:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app) {var(cloud)} жеке кабинетіне.
+Егер компания туралы деректер [жеке шарт жасасу](#billing-corporate-individual_contract) кезінде енгізілген болса, оларды өңдей алмайсыз. Егер бұл деректерді өзгерту қажет болса, VK Cloud менеджеріне немесе [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru) поштасына хабарласыңыз.
+
+</info>
+
+Егер сіз [қосымша тіркеуден](#billing-corporate-registration-complete) өткен болсаңыз, бірақ компания туралы деректерді өзгерткіңіз келсе, мұны жоба баптаулары бетінде жасай аласыз:
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app) VK Cloud жеке кабинетіне.
 1. Жоба баптауларын келесі тәсілдердің бірімен ашыңыз:
 
     - Басты беттегі **Компания туралы деректерді толтырыңыз** карточкасында **Толтыру** батырмасын басыңыз.
     - Жеке кабинет тақырыбында пайдаланушы атына басып, **Жоба баптаулары** тармағын таңдаңыз.
-    - {linkto(../payment#billing-payment-balance-charge)[text=балансты толықтыру]} бөліміне өтіп, !["Өңдеу"](../../../../assets/pencil-icon.svg "inline") белгішесін басыңыз.
+    - [балансты толықтыру](../payment#billing-payment-balance-charge) бөліміне өтіп, !["Өңдеу"](../../../../assets/pencil-icon.svg "inline") белгішесін басыңыз.
 
 1. Ашылған **Жалпы ақпарат** қойындысында **Өңдеу** батырмасын басыңыз.
 1. Қажетті деректерді өзгертіп, **Келесі қадам** батырмасын басыңыз.
 
-    {note:info}
+    <info>
+
+    
     ИНН-ды өңдеген кезде жаңа деректер бірден ескілерінің үстіне енгізіледі. Бұрынғы мәнді жою қажет емес.
-    {/note}
+    
+
+    </info>
 
 1. Компания мекенжайын өзгертіп, **Сақтау** батырмасын басыңыз.

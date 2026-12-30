@@ -1,50 +1,68 @@
-# {heading(Managing file storage)[id=iaas-fs-operations]}
+# Managing file storage {params[number=1;position=prefix;anchor=iaas-fs-operations]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Viewing the list of file storages)[id=iaas-fs-operations-list-view]}
 
-{tabs}
+<info>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. Выберите {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=проект]}, где находится нужное файловое хранилище.
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Viewing the list of file storages {params[number=1.1;position=prefix;anchor=iaas-fs-operations-list-view]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Выберите [проект](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**. Отобразится список файловых хранилищ.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Выполните команду:
 
    ```console
    openstack share list
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Viewing file storage information {params[number=1.2;position=prefix;anchor=iaas-fs-operations-info-view]}
 
-## {heading(Viewing file storage information)[id=iaas-fs-operations-info-view]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. Выберите {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=проект]}, где находится нужное файловое хранилище.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Выберите [проект](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**.
 1. Нажмите на имя нужного файлового хранилища. Отобразится информация о нем.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Выполните команду:
 
    ```console
@@ -53,28 +71,33 @@
 
    Здесь `<ХРАНИЛИЩЕ>` — имя или идентификатор файлового хранилища.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Increasing file storage size {params[number=1.3;position=prefix;anchor=iaas-fs-operations-size]}
 
-## {heading(Increasing file storage size)[id=iaas-fs-operations-size]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. Выберите {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=проект]}, где находится нужное файловое хранилище.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Выберите [проект](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного хранилища и выберите пункт **Изменить размер**.
 1. Введите значение и нажмите **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Выполните команду:
 
    ```console
@@ -86,36 +109,44 @@
    - `<ХРАНИЛИЩЕ>` — имя или идентификатор файлового хранилища.
    - `<РАЗМЕР>` — новый размер файлового хранилища в ГБ.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Размер файлового хранилища нельзя уменьшить.
-{/note}
 
-## {heading(Deleting a file storage and its network)[id=iaas-fs-operations-delete]}
+</info>
 
-Для удаления файлового хранилища необходимо сначала {linkto(../../../../../computing/iaas/instructions/fs-manage/fs-connect#iaas-fs-connect-unmount)[text=демонтировать]} его на виртуальных машинах и {linkto(../../../../../computing/iaas/instructions/fs-manage/fs-snapshots#iaas-fs-snapshots-deleting)[text=удалить]} все его снимки.
+## Deleting a file storage and its network {params[number=1.4;position=prefix;anchor=iaas-fs-operations-delete]}
 
-{tabs}
+Для удаления файлового хранилища необходимо сначала [демонтировать](../../../../../computing/iaas/instructions/fs-manage/fs-connect#iaas-fs-connect-unmount) его на виртуальных машинах и [удалить](../../../../../computing/iaas/instructions/fs-manage/fs-snapshots#iaas-fs-snapshots-deleting) все его снимки.
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
-1. Выберите {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=проект]}, где находится нужное файловое хранилище.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Выберите [проект](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects), где находится нужное файловое хранилище.
 1. Перейдите в раздел **Облачные вычисления** → **Файловое хранилище**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного хранилища и выберите пункт **Удалить**.
 1. Нажмите **Подтвердить**.
 
 Одновременно с файловым хранилищем будет удалена созданная для него сеть.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Убедитесь, что клиент Manila {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=установлен]}.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Убедитесь, что клиент Manila [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Чтобы удалить файловое хранилище, выполните команду:
 
    ```console
@@ -132,6 +163,5 @@
 
    Здесь `<ID_СЕТИ>` — идентификатор сети файлового хранилища, которую нужно удалить.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,2 +1,2 @@
-# {heading(SDK References)[id=captcha-concepts-reference-sdk]}
+# SDK References {params[number=1;position=prefix;anchor=captcha-concepts-reference-sdk]}
 

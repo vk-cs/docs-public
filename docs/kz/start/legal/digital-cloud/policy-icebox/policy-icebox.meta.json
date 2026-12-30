@@ -1,25 +1,10 @@
 {
-  "title": "«Суық деректерге арналған бұлт» (Icebox) сервисіне арналған пайдаланушы келісімі",
-  "shortDescription": "",
-  "metaDescription": "Осы құжат «Цифровое облако» ЖШҚ-ның (бұдан әрі – «Компания») Сізбен пайдаланушы келісімін (бұдан әрі – «Келісім») жасасу жөніндегі ресми ұсынысы болып табылады",
-  "sectionTitle": "«Суық деректерге арналған бұлт» (Icebox) сервисіне арналған пайдаланушы келісімі",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "1d044f2f-8a1e-4a77-b29e-bfcfc6844995"
+    "title": "«Суық деректерге арналған бұлт» (Icebox) сервисіне арналған пайдаланушы келісімі",
+    "shortDescription": "",
+    "metaDescription": "Осы құжат «Цифровое облако» ЖШҚ-ның (бұдан әрі – «Компания») Сізбен пайдаланушы келісімін (бұдан әрі – «Келісім») жасасу жөніндегі ресми ұсынысы болып табылады",
+    "sectionTitle": "«Суық деректерге арналған бұлт» (Icebox) сервисіне арналған пайдаланушы келісімі",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 2
 }

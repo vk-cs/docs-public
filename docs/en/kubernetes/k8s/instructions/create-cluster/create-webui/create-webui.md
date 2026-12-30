@@ -3,11 +3,14 @@ You can create a Kubernetes cluster not only via the management console but also
 Creating [first-generation](/en/kubernetes/k8s/concepts/cluster-generations) clusters from the management console is disabled for new users and is only available on request via [technical support](mailto:support@mcs.mail.ru). By default, only second-generation clusters are [available](/en/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2): they feature improved performance and stability.
 
 
-{note:warn}
-When installing a cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types). Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
-{/note}
+<warn>
 
-## {heading(Before you create a cluster)[id=k8s-create-webui-prepare]}
+
+When installing a cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types). Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
+
+</warn>
+
+## Before you create a cluster {params[anchor=k8s-create-webui-prepare]}
 
 1. Review the available resources and [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits#k8s) for the [region](/en/tools-for-using-services/account/concepts/regions) where you want to create the cluster. Different quotas may be configured for different regions.
 
@@ -21,7 +24,7 @@ When installing a cluster, VK Cloud creates a [service load balancer](/en/networ
    1. Click the **Add** button or **Create cluster** button, if there are no clusters in the selected project.
    1. Select the **Previous generation** option and click the **Continue** button.
 
-## {heading(Configure the cluster)[id=k8s-create-webui-config]}
+## Configure the cluster {params[anchor=k8s-create-webui-config]}
 
 1. In the **Configuration** block, select one of the [supported Kubernetes versions](/en/kubernetes/k8s/concepts/versions/version-support).
 
@@ -40,11 +43,15 @@ When installing a cluster, VK Cloud creates a [service load balancer](/en/networ
 
    - **Availability zone**: select the [availability zone(s)](/en/intro/start/concepts/architecture#architecture-az) for nodes. All three availability zones are automatically selected for fault-tolerant clusters and cannot be changed.
 
-     {note:info}
+     <info>
+
+     
 
      You can only select the `PA2` availability zone for the projects that use the [Sprut SDN](/en/networks/vnet/concepts/architecture#sdns_used).
 
-     {/note}
+     
+
+     </info>
 
   - **Category of virtual machine**: select the [VM category](/en/computing/iaas/concepts/about#flavors).
 
@@ -60,11 +67,15 @@ When installing a cluster, VK Cloud creates a [service load balancer](/en/networ
 
    - **Network**: select the network and subnet that host the cluster master and worker nodes. If the required network and subnet are not in the list, [create](/en/networks/vnet/instructions/net#vnet-net-add) them.
 
-      {note:info}
+      <info>
+
+      
 
       To create a cluster without internet access, select the network with the connected [Shadow port](/en/networks/vnet/concepts/ips-and-inet#shadow_port) from the list.
 
-      {/note}
+      
+
+      </info>
 
    - **Use load balancer network**: enable this option to use a separate subnet in the selected network for load balancers created by the cluster. If the required subnet is not in the list, [create](/en/networks/vnet/instructions/net#vnet-net-add) it. 
      
@@ -88,9 +99,13 @@ When installing a cluster, VK Cloud creates a [service load balancer](/en/networ
 
      The address you add is set for all nodes of the cluster, including those that you add after it is created. For more details on disabling the validation, refer to the [official Docker documentation](http://docs.docker.com/reference/cli/dockerd/#insecure-registries).
 
-     {note:warn}
+     <warn>
+
+     
      Do not add addresses of the registries that you are unsure of, as it can reduce the security of your connection.
-     {/note}
+     
+
+     </warn>
 
    - **Enable monitoring**: enable this option to install a metrics collection agent in the cluster.
 
@@ -108,7 +123,7 @@ When installing a cluster, VK Cloud creates a [service load balancer](/en/networ
 
    Once the cluster is created, its [configuration file](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) (kubeconfig) is automatically downloaded to your machine with the name in the following format: `<CLUSTER NAME>_kubeconfig.yaml`. You need this file to [connect](/en/kubernetes/k8s/connect) to the cluster.
 
-## {heading(What's next?)[id=k8s-create-webui-what-next]}
+## What's next? {params[anchor=k8s-create-webui-what-next]}
 
 - [Set up the environment](/en/kubernetes/k8s/connect) on the host from which you plan to connect to the cluster.
 - [Familiarize yourself with the usage scenarios](/en/kubernetes/k8s/how-to-guides) of the cluster.

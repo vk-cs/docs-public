@@ -1,23 +1,8 @@
 {
-  "title": "Сервис инстансын басқару",
-  "shortDescription": "Қосылған сервис инстанстарын басқару (SaaS және image-based)",
-  "metaDescription": "Marketplace VK Cloud: жайылған SaaS және image-based сервис инстанстарын басқару операциялары",
-  "sectionTitle": "Сервис инстансын басқару",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "c85856e6-b663-4095-9983-318cafb83046"
+    "title": "Сервис инстансын басқару",
+    "shortDescription": "Қосылған сервис инстанстарын басқару (SaaS және image-based)",
+    "metaDescription": "Marketplace VK Cloud: жайылған SaaS және image-based сервис инстанстарын басқару операциялары",
+    "sectionTitle": "Сервис инстансын басқару",
+    "icon": "",
+    "weight": 2
 }

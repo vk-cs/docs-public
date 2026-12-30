@@ -1,14 +1,8 @@
 {
-  "title": "Жылдам бастау",
-  "shortDescription": "MLflow Deploy сервисімен жұмысты бастау",
-  "metaDescription": "MLflow Deploy сервисімен жұмысты бастау",
-  "sectionTitle": "Жылдам бастау",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "f601967b-bfa5-4bb8-822e-9b6b6c3fbe75"
+    "title": "Жылдам бастау",
+    "shortDescription": "MLflow Deploy сервисімен жұмысты бастау",
+    "metaDescription": "MLflow Deploy сервисімен жұмысты бастау",
+    "sectionTitle": "Жылдам бастау",
+    "icon": "",
+    "weight": 1
 }

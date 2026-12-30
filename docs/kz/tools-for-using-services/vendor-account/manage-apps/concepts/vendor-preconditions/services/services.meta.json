@@ -1,13 +1,7 @@
 {
-  "title": "Сервистердің түрлері",
-  "shortDescription": "",
-  "metaDescription": "Сервистердің түрлері",
-  "sectionTitle": "Сервистердің түрлері",
-  "weight": 1,
-  "uuid": "7eb88211-df70-45d7-a9e0-16cf9a8ee48b",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Сервистердің түрлері",
+    "shortDescription": "",
+    "metaDescription": "Сервистердің түрлері",
+    "sectionTitle": "Сервистердің түрлері",
+    "weight": 1
 }

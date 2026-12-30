@@ -1,91 +1,112 @@
-# {heading(Управление приложением)[id=1cgrm-app-manage]}
+# Управление приложением {params[number=1;position=prefix;anchor=1cgrm-app-manage]}
 
-## {heading(Просмотр подключенных приложений)[id=1cgrm-app-manage-view]}
+## Просмотр подключенных приложений {params[number=1.1;position=prefix;anchor=1cgrm-app-manage-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **1С:Готовое рабочее место** → **Приложения**.
 
    Отобразится список всех подключенных приложений 1С.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Переход в приложение {params[number=1.2;position=prefix;anchor=1cgrm-app-manage-transition]}
 
-## {heading(Переход в приложение)[id=1cgrm-app-manage-transition]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **1С:Готовое рабочее место** → **Приложения**.
 
-{include(/ru/_includes/_1c_app.md)[tags=1c_app_transition]}
 
-1. Пройдите аутентификацию в приложении 1С. Для этого используйте логин и пароль учетной записи администратора приложения 1С, созданной при {linkto(../../../../applications-and-services/1cgrm/connect#1cgrm-connect-settings-1c)[text=подключении сервиса]}.
+
+1. Нажмите на имя нужного приложения.
+1. Нажмите кнопку **Перейти в приложение**.
+
+1. Пройдите аутентификацию в приложении 1С. Для этого используйте логин и пароль учетной записи администратора приложения 1С, созданной при [подключении сервиса](../../../../applications-and-services/1cgrm/connect#1cgrm-connect-settings-1c).
 1. Передайте пользователям, которые будет работать с приложением 1С, ссылку на него.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Заморозка приложения {params[number=1.3;position=prefix;anchor=1cgrm-app-manage-freezing]}
 
-## {heading(Заморозка приложения)[id=1cgrm-app-manage-freezing]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **1С:Готовое рабочее место** → **Приложения**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного приложения и выберите пункт **Остановить**.
 1. Подтвердите заморозку и дождитесь завершения операции.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+После заморозки приложения в VK Cloud приложение 1С будет недоступно для использования, но средства продолжают списываться с баланса лицевого счета проекта.
 
-После заморозки приложения в {var(cloud)} приложение 1С будет недоступно для использования, но средства продолжают списываться с баланса лицевого счета проекта.
+## Запуск приложения {params[number=1.4;position=prefix;anchor=1cgrm-app-manage-running]}
 
-## {heading(Запуск приложения)[id=1cgrm-app-manage-running]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **1С:Готовое рабочее место** → **Приложения**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного приложения и выберите пункт **Запустить**.
 1. Подтвердите запуск и дождитесь завершения операции.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+После запуска приложения в VK Cloud доступ к приложению 1С будет восстановлен для работы другим пользователям.
 
-После запуска приложения в {var(cloud)} доступ к приложению 1С будет восстановлен для работы другим пользователям.
+## Удаление приложения {params[number=1.5;position=prefix;anchor=1cgrm-app-manage-deleting]}
 
-## {heading(Удаление приложения)[id=1cgrm-app-manage-deleting]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **1С:Готовое рабочее место** → **Приложения**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного приложения и выберите пункт **Удалить приложение**.
 1. Подтвердите удаление и дождитесь завершения операции.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+После удаления приложения в VK Cloud все его данные будут удалены. Восстановить удаленное приложение невозможно.
 
-После удаления приложения в {var(cloud)} все его данные будут удалены. Восстановить удаленное приложение невозможно.
+Чтобы получить [резервные копии данных](../../../../applications-and-services/1cgrm/concepts/about#1cgrm-backup), обратитесь в [техническую поддержку](../../../../applications-and-services/1cgrm/concepts/about#1cgrm-support).
 
-Чтобы получить {linkto(../../../../applications-and-services/1cgrm/concepts/about#1cgrm-backup)[text=резервные копии данных]}, обратитесь в {linkto(../../../../applications-and-services/1cgrm/concepts/about#1cgrm-support)[text=техническую поддержку]}.
+<err>
 
-{note:err}
-После удаления приложения в {var(cloud)} резервные копии данных приложения 1С хранятся в течение 30 дней.
-{/note}
+
+После удаления приложения в VK Cloud резервные копии данных приложения 1С хранятся в течение 30 дней.
+
+</err>

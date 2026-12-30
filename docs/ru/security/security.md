@@ -1,1 +1,1 @@
-# {heading(Безопасность)[id=security]}
+# Безопасность {params[number=1;position=prefix;anchor=security]}

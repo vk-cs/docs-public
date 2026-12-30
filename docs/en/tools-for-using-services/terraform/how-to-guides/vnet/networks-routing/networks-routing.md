@@ -11,9 +11,9 @@ The infrastructure of the example:
 
   These machines are used to [test the routing settings between networks](#terraform-networks-routing-check): a successful ping between them will indicate the correct configuration.
 
-![Example Infrastructure Scheme](assets/infrastructure-scheme.png){params[noBorder=true]}
+<img src="assets/infrastructure-scheme.png" alt="Example Infrastructure Scheme" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(Before you start)[id=terraform-networks-routing-prepare]}
+## Before you start {params[anchor=terraform-networks-routing-prepare]}
 
 1. Check out the available resources and [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits) for the [region](/en/tools-for-using-services/account/concepts/regions) in which you plan to create a cluster. Different quotas can be set up for different regions.
 
@@ -58,9 +58,16 @@ The infrastructure of the example:
 
    If necessary, adjust the values of the variables. First find out their acceptable values:
 
-   {tabs}
-
-   {tab(image_flavor)}
+   <tabs>
+   <tablist>
+   <tab>image_flavor</tab>
+   <tab>compute_flavor</tab>
+   <tab>key_pair_name</tab>
+   <tab>availability_zone_name</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Using OpenStack CLI:
 
@@ -68,9 +75,12 @@ The infrastructure of the example:
    openstack image list
    ```
 
-   {/tab}
-
-   {tab(compute_flavor)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Using CLI:
 
@@ -78,9 +88,12 @@ The infrastructure of the example:
    openstack flavor list
    ```
 
-   {/tab}
-
-   {tab(key_pair_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Using CLI:
 
@@ -88,17 +101,21 @@ The infrastructure of the example:
    openstack keypair list
    ```
 
-   {/tab}
-
-   {tab(availability_zone_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    From the document on [availability zones](/en/intro/start/concepts/architecture#architecture-az).
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(1. Create files describing the basic network infrastructure)[id=terraform-networks-routing-net-files]}
+## 1. Create files describing the basic network infrastructure {params[anchor=terraform-networks-routing-net-files]}
 
 1. Create a Terraform configuration file `common-public.tf`. It describes:
 
@@ -161,7 +178,7 @@ The infrastructure of the example:
    }
    ```
 
-## {heading(2. Create a file describing the infrastructure for the virtual machine as a router)[id=terraform-networks-routing-infrastructure-file]}
+## 2. Create a file describing the infrastructure for the virtual machine as a router {params[anchor=terraform-networks-routing-infrastructure-file]}
 
 Create a Terraform configuration file `main.tf`. It describes:
 
@@ -276,7 +293,7 @@ resource "vkcs_compute_floatingip_associate" "fip-router" {
 }
 ```
 
-## {heading(3. Create a file with a description of the test VMs)[id=terraform-networks-routing-vm-file]}
+## 3. Create a file with a description of the test VMs {params[anchor=terraform-networks-routing-vm-file]}
 
 Create a Terraform configuration file `test-vms.tf`. It describes:
 
@@ -377,7 +394,7 @@ output "common-instance-private-ip" {
 }
 ```
 
-## {heading(4. Create the necessary resources using Terraform)[id=terraform-networks-routing-create]}
+## 4. Create the necessary resources using Terraform {params[anchor=terraform-networks-routing-create]}
 
 1. Place the created Terraform configuration files in one directory:
 
@@ -414,7 +431,7 @@ output "common-instance-private-ip" {
 
    Use these IP addresses when [checking the health of the example](#terraform-networks-routing-check).
 
-## {heading(5. Check the performance of the example)[id=terraform-networks-routing-check]}
+## 5. Check the performance of the example {params[anchor=terraform-networks-routing-check]}
 
 1. [Connect via SSH](/en/computing/iaas/instructions/vm/vm-connect/vm-connect-nix) to the virtual machine `common-instance-public`.
 
@@ -443,7 +460,7 @@ output "common-instance-private-ip" {
    rtt min/avg/max/mdev = 0.875/1.139/1.815/0.391 ms
    ```
 
-## {heading(Delete unused resources)[id=terraform-networks-routing-delete]}
+## Delete unused resources {params[anchor=terraform-networks-routing-delete]}
 
 If you no longer need the resources created with Terraform, delete them:
 

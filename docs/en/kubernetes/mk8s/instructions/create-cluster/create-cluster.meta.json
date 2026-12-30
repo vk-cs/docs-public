@@ -1,14 +1,8 @@
 {
-  "title": "Creating cluster",
-  "shortDescription": "The different ways to create a cluster.",
-  "metaDescription": "",
-  "sectionTitle": "Creating cluster",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "4983a1d4-a223-43d9-a314-52cd53eb50cc"
+    "title": "Creating cluster",
+    "shortDescription": "The different ways to create a cluster.",
+    "metaDescription": "",
+    "sectionTitle": "Creating cluster",
+    "icon": "",
+    "weight": 1
 }

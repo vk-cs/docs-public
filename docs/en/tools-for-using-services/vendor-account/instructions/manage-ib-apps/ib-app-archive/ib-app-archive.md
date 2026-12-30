@@ -1,6 +1,13 @@
-# {heading(Archiving an image-based application)[id=archive]}
+# Archiving an image-based application {params[number=1;position=prefix;anchor=archive]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 A specific revision of an image-based application located in the test namespace is moved to the archive.
 
@@ -10,11 +17,16 @@ Service instances created before the service revision was moved to the archive r
 
 To move a service revision to the archive:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Vendor Dashboard</tab>
+<tab>Infra API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Vendor Dashboard)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} personal dashboard.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud personal dashboard.
 1. In the **App Store** section, click the **Go to Vendor Dashboard** button.
 1. Go to the **Service Management** tab.
 1. Select the desired service from the list.
@@ -23,55 +35,64 @@ To move a service revision to the archive:
 
 The selected revision will show the `Archive` status in the list.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Infra API)}
 
-Make a request with the parameters{ifdef(public)}:{/ifdef}{ifndef(public)} given in {linkto(#tab_service_archiving)[text=table %number]}.{/ifndef}
 
-{ifndef(public)}
-{caption(Table {counter(table)[id=numb_tab_service_archiving]} — Service archiving request parameters)[align=right;position=above;id=tab_service_archiving;number={const(numb_tab_service_archiving)}]}
-{/ifndef}
-[cols="2,5", options="header"]
-|===
-|Parameter
-|Value
+Make a request with the parameters:
 
-|
-Request method
-|
-`POST`
-
-|
-Request path
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Request method</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Request path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/product/archive`
 
-Here `<CLOUD_HOST>` is the domain name of the cloud platform `https://cloud.vk.ru`
-
-|
-`Content-Type`
-|
-`application/json`
-
-|
-Request body (`--data`)
-|
+Here `<CLOUD_HOST>` is the domain name of the cloud platform `https://cloud.vk.ru`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`Content-Type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`application/json`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Request body (`--data`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 A list of services is passed in the request body.
 
 For each service, specify the following parameters:
 
 * `id` — the service ID in UUID4 format.
-* `revision` — the service revision
-
-|
-`x-service-token`
-|
-`<SERVICE_TOKEN>` — the service key
-|===
-{ifndef(public)}
-{/caption}
-{/ifndef}
+* `revision` — the service revision</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-service-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`<SERVICE_TOKEN>` — the service key</p></td>
+</tr>
+</tbody>
+</table>
 
 Example of a request to archive a service:
 
@@ -89,32 +110,38 @@ $ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/pr
 }'
 ```
 
-HTTP response codes{ifdef(public)}:{/ifdef}{ifndef(public)} are given in {linkto(#tab_http_response_codes1)[text=table %number]}.{/ifndef}
+HTTP response codes:
 
-{ifndef(public)}
-{caption(Table {counter(table)[id=numb_tab_http_response_codes1]} — HTTP response codes)[align=right;position=above;id=tab_http_response_codes1;number={const(numb_tab_http_response_codes1)}]}
-{/ifndef}
-[cols="2,5", options="header"]
-|===
-|Code
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Code</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">204</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The service has been moved to the archive</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request execution error</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authorization error</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service not found</p></td>
+</tr>
+</tbody>
+</table>
 
-|204
-|The service has been moved to the archive
-
-|400, 500
-|Request execution error
-
-|401
-|Authorization error
-
-|404
-|Service not found
-|===
-{ifndef(public)}
-{/caption}
-{/ifndef}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

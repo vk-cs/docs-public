@@ -1,5 +1,3 @@
-# {heading(Пошаговые инструкции)[id=marketplace-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=marketplace-instructions]}
 
-{ifdef(public)}
-Как подключить сервис из магазина приложений и как управлять инстансами сервисов через [личный кабинет](https://msk.cloud.vk.ru/app) {var(cloud)}. Первоначальная настройка конкретных сервисов описана в разделе {linkto(../../../applications-and-services/marketplace/initial-configuration#marketplace-initial-configuration)[text=Настройка сервисов магазина приложений]}.
-{/ifdef}
+Как подключить сервис из магазина приложений и как управлять инстансами сервисов через [личный кабинет](https://msk.cloud.vk.ru/app) VK Cloud. Первоначальная настройка конкретных сервисов описана в разделе [Настройка сервисов магазина приложений](../../../applications-and-services/marketplace/initial-configuration#marketplace-initial-configuration).

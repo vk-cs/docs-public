@@ -1,19 +1,8 @@
 {
-  "title": "PostgreSQL",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud дерекқорлары: PostgreSQL инстанстарын басқару",
-  "sectionTitle": "PostgreSQL",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "b4fbdb18-7119-4c57-8b8a-a1b6d87e3323"
+    "title": "PostgreSQL",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud дерекқорлары: PostgreSQL инстанстарын басқару",
+    "sectionTitle": "PostgreSQL",
+    "icon": "",
+    "weight": 4
 }

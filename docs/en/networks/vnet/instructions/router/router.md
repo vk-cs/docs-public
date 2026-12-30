@@ -1,12 +1,17 @@
-# {heading(Standard routers)[id=vnet-router]}
+# Standard routers {params[number=1;position=prefix;anchor=vnet-router]}
 
 You can manage routers: view, edit and delete them.
 
-## {heading(Viewing a list of routers and information about them)[id=vnet-router-view]}
+## Viewing a list of routers and information about them {params[number=1.1;position=prefix;anchor=vnet-router-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -18,9 +23,10 @@ You can manage routers: view, edit and delete them.
 
    A page with detailed information about the router will open. You can also [edit](#vnet-router-edit) router parameters on this page.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -46,15 +52,19 @@ You can manage routers: view, edit and delete them.
    - `interfaces_info`: information about [interfaces of the router](#vnet-router-interfaces-manage). A blank field means that no interfaces have been added.
    - `routes`: information about [static router routes](#vnet-router-static-routs-manage). An empty field means no static routes were added.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Adding a router {params[number=1.2;position=prefix;anchor=vnet-router-add]}
 
-## {heading(Adding a router)[id=vnet-router-add]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -71,9 +81,10 @@ You can manage routers: view, edit and delete them.
 
 1. Click the **Create** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -82,39 +93,52 @@ You can manage routers: view, edit and delete them.
 
 1. Create a router of the necessary type:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>With connection to external network</tab>
+   <tab>Without connection to the external network</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(With connection to external network)}
+   
       
    ```console
    openstack router create <router name> --external-gateway ext-net
    ```
 
-   {/tab}
    
-   {tab(Without connection to the external network)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    openstack router create <router name>
    ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
    A router with an external network connection will have Internet access and a public IP address. Create this type of router if you plan to assign floating IP addresses to ports on subnets connected to the router and provide Internet access from those subnets.
 
 1. Learn how to connect one or more interfaces to the router by either [editing the router](#vnet-router-edit) or [managing its interfaces](#vnet-router-interfaces-manage) directly.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing a router {params[number=1.3;position=prefix;anchor=vnet-router-edit]}
 
-## {heading(Editing a router)[id=vnet-router-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -133,17 +157,22 @@ You can manage routers: view, edit and delete them.
 
    - Manage the subnets connected to the router. You can add new subnets to the router by selecting them from the list, or remove already added subnets.
 
-     {note:info}
+     <info>
+
+     
 
      You can also add or remove subnets by changing the router interface.
 
-     {/note}
+     
+
+     </info>
 
 1. After editing the router, click the **Save** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -160,33 +189,47 @@ You can manage routers: view, edit and delete them.
 
    - Manage the connection to the external network:
 
-     {tabs}
+     <tabs>
+     <tablist>
+     <tab>Enable external network connection</tab>
+     <tab>Disable external network connection</tab>
+     </tablist>
+     <tabpanel>
      
-     {tab(Enable external network connection)}
+     
           
      ```console
      openstack router set <router ID> --external-gateway ext-net
      ```
 
-     {/tab}
      
-     {tab(Disable external network connection)}
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
      
      ```console
      openstack router unset <router ID> --external-gateway
      ```
 
-     {/tab}
      
-     {/tabs}
+     
+     </tabpanel>
+     </tabs>
 
      Connect the router to an external network if you plan to assign floating IP addresses to ports on subnets connected to the router and provide Internet access from those subnets.
 
    - Manage the subnets connected to the router. You can add new subnets to the router, or remove already added subnets.
 
-     {tabs}
+     <tabs>
+     <tablist>
+     <tab>Add a subnet</tab>
+     <tab>Remove a subnet</tab>
+     </tablist>
+     <tabpanel>
      
-     {tab(Add a subnet)}
+     
           
      1. Get the ID of the necessary subnet.
      1. Run the command:
@@ -200,9 +243,12 @@ You can manage routers: view, edit and delete them.
      - The selected subnet will be connected to the router.
      - Interfaces `INTERFACE_DISTRIBUTED` and (if the router is connected to an external network) `SNAT` related to this subnet will appear in the list of interfaces.
 
-     {/tab}
      
-     {tab(Remove a subnet)}
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
      
      ```console
      openstack router remove subnet <router ID> <subnet ID>
@@ -216,27 +262,36 @@ You can manage routers: view, edit and delete them.
 
      - The subnet, where those interfaces were located, will be removed from the router.
 
-     {/tab}
+     
+     
+     </tabpanel>
+     </tabs>
 
-     {/tabs}
+     <info>
 
-     {note:info}
+     
 
      You can also add or remove a subnet by [changing the interface](#vnet-router-interfaces-manage) of the router.
 
-     {/note}
+     
 
-{/tab}
+     </info>
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Managing an interface)[id=vnet-router-interfaces-manage]}
+## Managing an interface {params[number=1.4;position=prefix;anchor=vnet-router-interfaces-manage]}
 
 Router interface management is an alternative to [managing subnets](#vnet-router-edit) connected to it.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](#vnet-router-view) the router page and select tab **Interfaces**.
 
@@ -261,9 +316,10 @@ Router interface management is an alternative to [managing subnets](#vnet-router
     - The corresponding `SNAT` interface (if present) will also be removed.
     - The subnet that this interface was on will be disconnected from the router.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -286,11 +342,15 @@ Router interface management is an alternative to [managing subnets](#vnet-router
     - The selected subnet will be connected to the router.
     - The `INTERFACE_DISTRIBUTED` and (if the router is connected to an external network) `SNAT` interfaces related to this subnet will appear in the list of interfaces.
 
-   {note:info}
+   <info>
+
+   
 
    To get a list of interfaces, [see router details](#vnet-router-view) using the OpenStack CLI.
 
-   {/note}
+   
+
+   </info>
 
 1. To remove an interface:
 
@@ -309,15 +369,19 @@ Router interface management is an alternative to [managing subnets](#vnet-router
 
     - The subnet that these interfaces were on will be disconnected from the router.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Managing Static Routes {params[number=1.5;position=prefix;anchor=vnet-router-static-routs-manage]}
 
-## {heading(Managing Static Routes)[id=vnet-router-static-routs-manage]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](#vnet-router-view) the router page, then select the **Static Routes** tab.
 
@@ -330,9 +394,10 @@ Router interface management is an alternative to [managing subnets](#vnet-router
 
 1. To delete a static route, click ![ ](/en/assets/more-icon.svg "inline") for the required route and select **Delete Interface**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -362,21 +427,27 @@ Router interface management is an alternative to [managing subnets](#vnet-router
     openstack router set <router id> --no-route
     ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Removing the Router {params[number=1.6;position=prefix;anchor=vnet-router-delete]}
 
-## {heading(Removing the Router)[id=vnet-router-delete]}
+<warn>
 
-{note:warn}
+
 
 Before deleting the router, delete the [static routes](#vnet-router-static-routs-manage) and the configured [interfaces](#vnet-router-interfaces-manage) (if any) one by one before deleting the router.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: if necessary, you can delete several routers at once by selecting them using the checkboxes.
 
@@ -393,9 +464,10 @@ To remove a router:
 
 1. Confirm the removal of the router.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
@@ -410,6 +482,5 @@ To remove a router:
    openstack router delete <router ID>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

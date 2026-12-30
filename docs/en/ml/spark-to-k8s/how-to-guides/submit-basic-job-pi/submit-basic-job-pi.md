@@ -5,34 +5,48 @@ Spark jobs can be submitted to the cluster in different ways:
 
 As an example, an application will be used to calculate an approximate value of the number π.
 
-## {heading(Preparatory steps)[id=mlspark-htg-basic-prerequirements]}
+## Preparatory steps {params[anchor=mlspark-htg-basic-prerequirements]}
 
 1. Prepare the environment for working with Python in any convenient way:
 
-   {tabs}
-
-   {tab(Using VK Cloud)}
+   <tabs>
+   <tablist>
+   <tab>Using VK Cloud</tab>
+   <tab>By yourself</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    [Create a JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/create) on the VK Cloud platform. It already contains configured Python 3.x and pip, which you can work with from JupyterHub notebook.
 
-   {/tab}
-
-   {tab(By yourself)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Install Python 3.x and pip.
    1. If necessary, set up a virtual environment for Python.
 
    For example, you can use [conda](https://conda.io/projects/conda/en/latest/index.html) or perform the installation and configuration manually.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the Cloud ML Platform library for Python:
 
-   {tabs}
-
-   {tab(JupyterHub)}
+   <tabs>
+   <tablist>
+   <tab>JupyterHub</tab>
+   <tab>pip</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Connect to the JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/connect).
    1. In the JupyterHub notebook, create and execute a cell with the following contents:
@@ -41,9 +55,12 @@ As an example, an application will be used to calculate an approximate value of 
       %pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
       ```
 
-   {/tab}
-
-   {tab(pip)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Execute the command:
 
@@ -51,9 +68,10 @@ As an example, an application will be used to calculate an approximate value of 
    pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The up-to-date version of the library is always available at the link provided.
 
@@ -61,13 +79,17 @@ As an example, an application will be used to calculate an approximate value of 
 
    A token with both the `Administrator` role and the `User` role is suitable.
 
-   {note:err}
+   <err>
+
+   
 
    For simplicity, the token value is specified in the Python script examples in plain text.
 
    When working in a production environment, do not place the token in scripts in plain text. Use environment variables, vaults for secrets, or other tools to work with sensitive data.
 
-   {/note}
+   
+
+   </err>
 
 1. [Create](../../instructions/create) a Spark cluster.
 
@@ -88,11 +110,13 @@ As an example, an application will be used to calculate an approximate value of 
 
 1. Find and write down the ID of the created cluster (contained in the `id` field).
 
-## {heading(1. Create a file with the Spark application code)[id=mlspark-htg-basic-create-spark-file]}
+## 1. Create a file with the Spark application code {params[anchor=mlspark-htg-basic-create-spark-file]}
 
 This application calculates a Monte Carlo approximation of the number π by distributing the computation across the nodes of the Spark cluster.
 
-{cut(calculate-pi.py)}
+<details>
+<summary>calculate-pi.py</summary>
+
 
 ```python
 import sys
@@ -118,10 +142,9 @@ print("Pi is roughly %f" % (4.0 * count / n))
 
 spark.stop()
 ```
+</details>
 
-{/cut}
-
-## {heading(2. Send the Spark job to the cluster)[id=mlspark-htg-basic-send-to-cluster]}
+## 2. Send the Spark job to the cluster {params[anchor=mlspark-htg-basic-send-to-cluster]}
 
 Submit a job to the cluster by executing the script:
 
@@ -162,7 +185,7 @@ spark_job_info = mlp.spark_submit_job(CLUSTER_ID, spark_job_manifest, PY_FILE)
 
 The Cloud ML Platform library itself will adjust the manifest so that the code from the specified file can be executed.
 
-## {heading(3. Track the status of the Spark job)[id=mlspark-htg-basic-check-jobs]}
+## 3. Track the status of the Spark job {params[anchor=mlspark-htg-basic-check-jobs]}
 
 1. Make sure that the result of calculating the number π appears in the task logs. If the result does not appear, run the script to obtain the logs again: intermediate logs of the work can be displayed at the time when the task has not completed yet.
 
@@ -179,13 +202,16 @@ The Cloud ML Platform library itself will adjust the manifest so that the code f
    print(logs)
    ```
 
-   {cut(Example of partial output when the job completes successfully)}
+   <details>
+   <summary>Example of partial output when the job completes successfully</summary>
+
 
    ```text
    Pi is roughly 3.146360
    ```
 
-   {/cut}
+   
+   </details>
 
 1. (Optional) Get information about events in the cluster. Such information allows you to find out the current status of the cluster and jobs, for example, when investigating issues.
 
@@ -201,7 +227,7 @@ The Cloud ML Platform library itself will adjust the manifest so that the code f
    print(events)
    ```
 
-## {heading(Delete unused resources)[id=mlspark-htg-basic-delete-unused-resources]}
+## Delete unused resources {params[anchor=mlspark-htg-basic-delete-unused-resources]}
 
 If you no longer need the created resources, delete them:
 

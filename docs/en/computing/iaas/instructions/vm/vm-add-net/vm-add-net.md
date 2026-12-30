@@ -6,11 +6,16 @@ A virtual machine can be connected to the network using a port. Port — VM virt
 
 Learn more about networks and ports in the sections [Managing networks and subnets](/en/networks/vnet/instructions/net) and [Managing ports](/en/networks/vnet/instructions/ports).
 
-## {heading(Connecting the network to the VM)[id=iaas-vm-add-net-connect]}
+## Connecting the network to the VM {params[anchor=iaas-vm-add-net-connect]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. Go to [management console](https://msk.cloud.vk.com/app/en) VK Cloud.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -35,13 +40,14 @@ Learn more about networks and ports in the sections [Managing networks and subne
 
 7. Click **Save**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
-### {heading(Connecting to an existing port)[id=iaas-vm-add-net-connect-port]}
+### Connecting to an existing port {params[anchor=iaas-vm-add-net-connect-port]}
 
 1. Get the ID of the virtual machine that you plan to connect to the network:
 
@@ -73,7 +79,7 @@ Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/
    openstack port list --server <virtual machine ID>
    ```
 
-### {heading(Creating a new port)[id=iaas-vm-add-net-create-port]}
+### Creating a new port {params[anchor=iaas-vm-add-net-create-port]}
 
 1. Get a list of networks and their subnets:
 
@@ -140,15 +146,19 @@ Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/
    openstack port list --server <virtual machine ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a VM network {params[anchor=iaas-vm-add-net-delete]}
 
-## {heading(Deleting a VM network)[id=iaas-vm-add-net-delete]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. Go to [management console](https://msk.cloud.vk.com/app/en) VK Cloud.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -162,9 +172,10 @@ Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/
 
 The network connection to the VM will be deleted, but the previously created port will remain in the status **Not connected**. For more information about removing ports, see [Managing ports](/en/networks/vnet/instructions/ports).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 2. Get the VM ID:
@@ -185,6 +196,5 @@ The network connection to the VM will be deleted, but the previously created por
    openstack port delete <port name or ID>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,36 +1,47 @@
-# {heading(MLflow)[id=mlp-mlflow-quickstart]}
+# MLflow {params[number=1;position=prefix;anchor=mlp-mlflow-quickstart]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Жылдам бастау сізге MLflow сервисімен жұмысты бастауға және оның мүмкіндіктерімен танысуға көмектеседі.
 
 Жылдам бастаудың барлық қадамдарынан өткеннен кейін, сіз MLflow инстансын жасап, оған қосылуды үйренесіз.
 
-## {heading(1. MLflow инстансын жасаңыз)[id=mlp-mlflow-quickstart-1_create_mlflow]}
+## 1. MLflow инстансын жасаңыз {params[number=1.1;position=prefix;anchor=mlp-mlflow-quickstart-1_create_mlflow]}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** бөліміне өтіңіз.
 1. **MLflow** карточкасындағы **Инстанс жасау** түймесін басыңыз.
 1. **Конфигурация** қадамында **Бірлесіп жұмыс істеу үшін JupyterHub инстансын қосу** опциясын өшіріңіз.
 1. Инстанс әкімшісі үшін құпиясөз орнатыңыз. Пайдаланушы атын және құпиясөзді сақтап қойыңыз.
 
-    {note:err}
+    <err>
+
+    
 
     Әкімші құпиясөзін қалпына келтіру мүмкін емес.
 
-    {/note}
+    
+
+    </err>
 
 1. Қалған параметрлерді әдепкі мәндерде қалдырыңыз. **Келесі қадам** түймесін басыңыз.
 1. **Желіні таңдау** қадамында әдепкі желіні қалдырып, **Инстанс жасау** түймесін басыңыз.
 1. Инстанстың жасалуын күтіңіз. Әдетте бұл 10–15 минутты алады. Инстанс жасалғаннан кейін оның сипаттамалары бар бет ашылады.
 
-## {heading(2. Инстансқа қосылыңыз)[id=mlp-mlflow-quickstart-2_connect_instance]}
+## 2. Инстансқа қосылыңыз {params[number=1.2;position=prefix;anchor=mlp-mlflow-quickstart-2_connect_instance]}
 
 1. Жасалған инстанс үшін **DNS атауы** бағанындағы сілтемені басыңыз.
 1. Тіркелгі деректерін пайдаланып, инстанста авторизациядан өтіңіз.
 
 MLflow инстансының жұмыс үстелі ашылады.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=mlp-mlflow-quickstart-delete_unused]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.3;position=prefix;anchor=mlp-mlflow-quickstart-delete_unused]}
 
 MLflow инстанстары тарифтеледі. Егер инстанс енді қажет болмаса, оны [жойыңыз](../instructions/manage#mlplatform-jupyterhub-instructions-manage-delete).

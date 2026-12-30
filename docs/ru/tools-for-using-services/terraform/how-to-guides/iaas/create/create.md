@@ -1,4 +1,4 @@
-# {heading(Создание ВМ)[id=terraform-iaas-create]}
+# Создание ВМ {params[number=1;position=prefix;anchor=terraform-iaas-create]}
 
 С помощью Terraform можно создавать виртуальные машины. В качестве примера будет создана ВМ, доступная из внешней сети. Для доступа к ВМ будет использоваться уже существующая в проекте пара SSH-ключей.
 
@@ -6,17 +6,17 @@
 
 Полное описание параметров — в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Подготовительные шаги)[id=terraform-iaas-create-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=terraform-iaas-create-prepare]}
 
-1. Проверьте {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоты]}. Убедитесь, что в выбранном {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=регионе]} достаточно ресурсов для создания ВМ. Для разных регионов могут быть настроены разные квоты.
+1. Проверьте [квоты](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits). Убедитесь, что в выбранном [регионе](../../../../account/concepts/regions#tools-account-concepts-regions) достаточно ресурсов для создания ВМ. Для разных регионов могут быть настроены разные квоты.
 
-   При необходимости {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
+   При необходимости [увеличьте](../../../../account/instructions/project-settings/quotas#project-increase-quota) квоты.
 
-1. {linkto(../../../quick-start#terraform-quick-start)[text=Установите Terraform и настройте провайдер]}, если этого еще не сделано.
+1. [Установите Terraform и настройте провайдер](../../../quick-start#terraform-quick-start), если этого еще не сделано.
 
    Поместите настройки провайдера в файл конфигурации Terraform `provider.tf`.
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=установлен]}, и {linkto(../../../../cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../cli/openstack-cli#tools-cli-openstack), и [пройдите аутентификацию](../../../../cli/openstack-cli#openstack-authorize) в проекте.
 1. Создайте файл конфигурации Terraform `variables.tf` с переменными:
 
    ```hcl
@@ -44,24 +44,33 @@
 
    При необходимости скорректируйте значения переменных, уточнив их допустимые значения:
 
-   {tabs}
-
-   {tab(compute_flavor)}
+   <tabs>
+   <tablist>
+   <tab>compute_flavor</tab>
+   <tab>key_pair_name</tab>
+   <tab>availability_zone_name</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    C помощью OpenStack CLI:
 
    ```console
    openstack flavor list
    ```
-   {/tab}
-
-   {tab(key_pair_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Воспользуйтесь одним из способов:
 
     - Через личный кабинет:
 
-      1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+      1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
       1. Нажмите на имя пользователя в шапке страницы.
       1. Из выпадающего списка выберите **Ключевые пары**.
 
@@ -79,19 +88,23 @@
 
       1. Скопируйте имя нужной ключевой пары из списка.
 
-   {/tab}
-
-   {tab(availability_zone_name)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    В статье о [зонах доступности](../../../../../start/concepts/architecture#architecture-az).
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## 1. Создайте файл с описанием базовой сетевой инфраструктуры {params[number=1.2;position=prefix;anchor=terraform-iaas-create-net-file]}
 
-## {heading({counter(tf-vm)}. Создайте файл с описанием базовой сетевой инфраструктуры)[id=terraform-iaas-create-net-file]}
-
-1. {linkto(../../vnet/network#terraform-network)[text=Создайте файл]} `network.tf`.
+1. [Создайте файл](../../vnet/network#terraform-network) `network.tf`.
 
    В файле описаны ресурсы виртуальной сети, в которой будет работать ВМ.
 
@@ -102,21 +115,26 @@
    - `vkcs_networking_router`,
    - `vkcs_networking_router_interface`.
 
-## {heading({counter(tf-vm)}. (Опционально) Создайте группы безопасности)[id=terraform-iaas-create-secgroup-file]}
+## 2. (Опционально) Создайте группы безопасности {params[number=1.3;position=prefix;anchor=terraform-iaas-create-secgroup-file]}
 
-Для подключения к ВМ по SSH назначьте ей {linkto(../../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups)[text=преднастроенную группу безопасности]} `ssh`. Эта группа есть в проекте, если ранее создавались ВМ на ОС Linux с доступом по SSH.
+Для подключения к ВМ по SSH назначьте ей [преднастроенную группу безопасности](../../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups) `ssh`. Эта группа есть в проекте, если ранее создавались ВМ на ОС Linux с доступом по SSH.
 
-Если в проекте нет группы безопасности `ssh`, опишите ее в конфигурационном файле: {linkto(../../vnet/secgroups#terraform-secgroups)[text=создайте файл]} `secgroup.tf` и добавьте в него описание группы безопасности `ssh` с правилами прохождения трафика.
+Если в проекте нет группы безопасности `ssh`, опишите ее в конфигурационном файле: [создайте файл](../../vnet/secgroups#terraform-secgroups) `secgroup.tf` и добавьте в него описание группы безопасности `ssh` с правилами прохождения трафика.
 
-## {heading({counter(tf-vm)}. Создайте файл с описанием ВМ)[id=terraform-iaas-create-vm-file]}
+## 3. Создайте файл с описанием ВМ {params[number=1.4;position=prefix;anchor=terraform-iaas-create-vm-file]}
 
 Создайте файл `main.tf`.
 
 В зависимости от требуемого варианта конфигурации (ВМ без дополнительных настроек или ВМ с дополнительным диском), поместите в файл содержимое одной из вкладок ниже.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>ВМ без дополнительных настроек</tab>
+<tab>ВМ с дополнительным диском</tab>
+</tablist>
+<tabpanel>
 
-{tab(ВМ без дополнительных настроек)}
+
 
 В файле описаны:
 
@@ -189,9 +207,11 @@ output "instance_fip" {
   value = vkcs_networking_floatingip.fip.address
 }
 ```
-{/tab}
 
-{tab(ВМ с дополнительным диском)}
+</tabpanel>
+<tabpanel>
+
+
 
 В файле описаны:
 
@@ -280,17 +300,17 @@ output "instance_fip" {
   value = vkcs_networking_floatingip.fip.address
 }
 ```
-{/tab}
 
-{/tabs}
+</tabpanel>
+</tabs>
 
 Описание параметров приводится в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources).
 
-## {heading({counter(tf-vm)}. (Опционально) Включите конфигурационный диск)[id=terraform-iaas-create-config-drive]}
+## 4. (Опционально) Включите конфигурационный диск {params[number=1.5;position=prefix;anchor=terraform-iaas-create-config-drive]}
 
 Чтобы использовать конфигурационный диск для настройки сетевых параметров, а также передачи метаданных и пользовательских скриптов на ВМ, включите опцию `config_drive`.
 
-Это позволит настраивать работу ВМ в сетях, где отсутствует DHCP-сервер, или если виртуальная машина подключается к {linkto(../../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net)[text=внешней сети]}.
+Это позволит настраивать работу ВМ в сетях, где отсутствует DHCP-сервер, или если виртуальная машина подключается к [внешней сети](../../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net).
 
 В файле `main.tf` в описании ресурса `vkcs_compute_instance` добавьте параметр `config_drive = true`. Пример:
 
@@ -324,13 +344,16 @@ resource "vkcs_compute_instance" "compute" {
 }
 ```
 
-## {heading({counter(tf-vm)}. (Опционально) Настройте мониторинг на ВМ)[id=terraform-iaas-create-monitoring]}
+## 5. (Опционально) Настройте мониторинг на ВМ {params[number=1.6;position=prefix;anchor=terraform-iaas-create-monitoring]}
 
 Это позволит при создании ВМ автоматически включить передачу ее метрик в сервис Cloud Monitoring.
 
-{note:info}
+<info>
+
+
 Мониторинг невозможно подключить для ВМ, недоступных из внешней сети.
-{/note}
+
+</info>
 
 1. Укажите в файле `provider.tf` версию провайдера 0.9.0 или выше. Пример:
 
@@ -391,7 +414,7 @@ resource "vkcs_compute_instance" "compute" {
 
 Описание параметров подключения к сервису Cloud Monitoring приводится в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/compute_instance.md).
 
-## {heading({counter(tf-vm)}. Создайте ресурсы при помощи Terraform)[id=terraform-iaas-create-resource]}
+## 6. Создайте ресурсы при помощи Terraform {params[number=1.7;position=prefix;anchor=terraform-iaas-create-resource]}
 
 1. Поместите в одну директорию все файлы конфигурации Terraform:
 
@@ -421,9 +444,9 @@ resource "vkcs_compute_instance" "compute" {
 
 После завершения создания ресурсов в выводе Terraform `instance_fip` будет показан Floating IP-адрес, назначенный ВМ.
 
-## {heading({counter(tf-vm)}. Проверьте работоспособность примера)[id=terraform-iaas-create-check]}
+## 7. Проверьте работоспособность примера {params[number=1.8;position=prefix;anchor=terraform-iaas-create-check]}
 
-{linkto(../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь по SSH]} к виртуальной машине `compute-instance`.
+[Подключитесь по SSH](../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к виртуальной машине `compute-instance`.
 
 Для подключения используйте:
 
@@ -448,7 +471,7 @@ Swap usage: 0%
 ...
 ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=terraform-iaas-create-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.9;position=prefix;anchor=terraform-iaas-create-delete]}
 
 Некоторые объекты, созданные в этом сценарии, потребляют ресурсы. Если они вам больше не нужны, удалите их:
 

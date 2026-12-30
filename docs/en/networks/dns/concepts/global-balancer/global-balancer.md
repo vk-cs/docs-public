@@ -1,14 +1,24 @@
-# {heading(DNS balancing)[id=dns-global-balancer]}
+# DNS balancing {params[number=1;position=prefix;anchor=dns-global-balancer]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:info}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<info>
+
+
 To get access to the service, contact [technical support](/en/contacts).
-{/note}
 
-## {heading(Balancing groups)[id=dns-global-balancer-groups]}
+</info>
 
-Public DNS balancing groups in {var(cloud)} allow you to create infrastructure for a fault-tolerant geographically distributed application. The DNS balancing tool directs traffic to the customer's application backend servers located in different {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zones]}, depending on server availability metrics and balancing algorithms. If one of the data centers becomes unavailable, the DNS balancer will direct traffic to servers in other data centers.
+## Balancing groups {params[number=1.1;position=prefix;anchor=dns-global-balancer-groups]}
+
+Public DNS balancing groups in VK Cloud allow you to create infrastructure for a fault-tolerant geographically distributed application. The DNS balancing tool directs traffic to the customer's application backend servers located in different [availability zones](../../../../start/concepts/architecture#architecture-az), depending on server availability metrics and balancing algorithms. If one of the data centers becomes unavailable, the DNS balancer will direct traffic to servers in other data centers.
 
 A balancing group is a group of related A-records of a DNS zone, between which traffic is distributed based on the following parameters:
 
@@ -16,7 +26,7 @@ A balancing group is a group of related A-records of a DNS zone, between which t
 - server weight: the higher the weight, the more traffic is sent to that server;
 - server availability: if a host is unavailable, traffic is directed to other servers in the group.
 
-## {heading(Balancing algorithm)[id=dns-global-balancer-algorithm]}
+## Balancing algorithm {params[number=1.2;position=prefix;anchor=dns-global-balancer-algorithm]}
 
 The following balancing algorithms are available for the DNS balancer:
 

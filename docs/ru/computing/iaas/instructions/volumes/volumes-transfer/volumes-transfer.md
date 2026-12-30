@@ -1,12 +1,16 @@
-# {heading(Перемещение диска между проектами)[id=iaas-volumes-transfer]}
+# Перемещение диска между проектами {params[number=1;position=prefix;anchor=iaas-volumes-transfer]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Авторизуйтесь в проекте, из которого нужно переместить диск.
-1. {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=Отключите от ВМ]} диск, который нужно переместить.
+1. [Отключите от ВМ](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) диск, который нужно переместить.
 1. Просмотрите список дисков:
 
    ```console
@@ -55,6 +59,5 @@
   openstack volume transfer request delete <ID_ЗАПРОСА>
   ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

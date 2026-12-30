@@ -1,14 +1,8 @@
 {
-  "title": "Spark Connect арқылы Spark кластеріне қосылу",
-  "shortDescription": "Spark кластеріне қашықтан қалай қосылуға және онымен IDE немесе Jupyter Notebook арқылы қалай жұмыс істеуге болады",
-  "metaDescription": "Spark кластеріне қашықтан қалай қосылуға және онымен IDE немесе Jupyter Notebook арқылы қалай жұмыс істеуге болады",
-  "sectionTitle": "Spark Connect арқылы Spark кластеріне қосылу",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "a6a99a1a-4321-4f7d-801c-4c257b51d536"
+    "title": "Spark Connect арқылы Spark кластеріне қосылу",
+    "shortDescription": "Spark кластеріне қашықтан қалай қосылуға және онымен IDE немесе Jupyter Notebook арқылы қалай жұмыс істеуге болады",
+    "metaDescription": "Spark кластеріне қашықтан қалай қосылуға және онымен IDE немесе Jupyter Notebook арқылы қалай жұмыс істеуге болады",
+    "sectionTitle": "Spark Connect арқылы Spark кластеріне қосылу",
+    "icon": "",
+    "weight": 1
 }

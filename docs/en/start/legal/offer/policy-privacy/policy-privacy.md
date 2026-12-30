@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 1\. The subject of regulation of this Privacy Policy (hereinafter — the "Policy") is the relations between Digital Cloud Limited Liability Company (OGRN 1197746546568, Russia, 125167, Moscow, Khoroshevsky municipal district, Leningradsky Prospekt, 39, bldg. 80, room 1/9), hereinafter the "Company", providing Services within the VK Cloud Platform (hereinafter the "Platform", the "Services", or individually a "Service"), located on the Internet at [https://cloud.vk.ru](https://cloud.vk.ru), and You, hereinafter the "User", regarding the processing of information about the User, including personal data and other data, in the process of such person's use of the Services of the VK Cloud Platform (hereinafter — "Information").
 
@@ -11,19 +18,28 @@ All terms and definitions not specified in the Policy are contained in the relev
 
 4\. By accepting the terms of this Policy, as well as by using the Platform and (or) any of the Services of the Platform, Users accept and agree to the processing of Information that becomes available to the Company in the process of using the Platform or Services by such persons and includes:
 
-[cols="1,1", options="header"]
-|===
-
-| Collected information
-| Purpose of processing
-
-|Account data, namely: 1) Data about the User provided by the User to create an account during registration on the Platform: email address. 2) Additional information filled in by the User when editing their account in the process of using the Platform: email address, first and last name, company, position, phone number.
-| Fulfillment of the agreement with the User to provide access to the Platform, in particular, to confirm the ownership of the account by the applicant who requested the restoration of access to the account, for managing and administering services, and other purposes.
-
-| 3\) Other data related to the User that becomes available to the Company in the process of the User's interaction with the Platform, including, among other things, the following data: IP address, information about the User's browser (including interface language, screen dimensions, information about cookies files (enabled/disabled), information contained in cookies files, the browser's User Agent, etc.), dimensions and supported colors of the screen of the User's personal device, time zone, system language, information about the operating system, support by the User's device for certain technologies and protocols (Retina, WebSocket, HTTP2), presence/absence of a number of programs on the User's device, information about the User's activity during the use of the Service, namely clicks and transitions within the Service's interface.
-| Fulfillment of the agreement with the User to provide the Service, in particular, for internal control, improving the operation and content of the Service, preventing and suppressing any errors that may occur when using the Service, the need to notify the User of changes in the Service and to personalize the use of the Service.
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Collected information</th>
+<th class="tableblock halign-left valign-top"> Purpose of processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Account data, namely: 1) Data about the User provided by the User to create an account during registration on the Platform: email address. 2) Additional information filled in by the User when editing their account in the process of using the Platform: email address, first and last name, company, position, phone number.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Fulfillment of the agreement with the User to provide access to the Platform, in particular, to confirm the ownership of the account by the applicant who requested the restoration of access to the account, for managing and administering services, and other purposes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 3\) Other data related to the User that becomes available to the Company in the process of the User's interaction with the Platform, including, among other things, the following data: IP address, information about the User's browser (including interface language, screen dimensions, information about cookies files (enabled/disabled), information contained in cookies files, the browser's User Agent, etc.), dimensions and supported colors of the screen of the User's personal device, time zone, system language, information about the operating system, support by the User's device for certain technologies and protocols (Retina, WebSocket, HTTP2), presence/absence of a number of programs on the User's device, information about the User's activity during the use of the Service, namely clicks and transitions within the Service's interface.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Fulfillment of the agreement with the User to provide the Service, in particular, for internal control, improving the operation and content of the Service, preventing and suppressing any errors that may occur when using the Service, the need to notify the User of changes in the Service and to personalize the use of the Service.</p></td>
+</tr>
+</tbody>
+</table>
 
 5\. The Company does not verify the Account data provided by the User and cannot judge its reliability, or whether the User has sufficient legal capacity to provide the Account data. Nevertheless, the Company proceeds from the assumption that the User provides reliable and sufficient Account data and updates it in a timely manner. When registering in the corresponding Service or gaining access to it without registration, the User confirms that they have reached the permissible age for using such Service in accordance with applicable law.
 

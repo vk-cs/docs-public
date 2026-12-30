@@ -1,14 +1,8 @@
 {
-  "title": "Кластер мониторингі",
-  "shortDescription": "Kubernetes кластерінің күйін қалай бақылауға болады",
-  "metaDescription": "Managed Containers: Kubernetes кластерінің мониторингі, кластер күйін бақылау, Grafana және Prometheus пайдалану",
-  "sectionTitle": "Кластер мониторингі",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "959c0dbf-fccc-4214-b76a-a79d84f17c33"
+    "title": "Кластер мониторингі",
+    "shortDescription": "Kubernetes кластерінің күйін қалай бақылауға болады",
+    "metaDescription": "Managed Containers: Kubernetes кластерінің мониторингі, кластер күйін бақылау, Grafana және Prometheus пайдалану",
+    "sectionTitle": "Кластер мониторингі",
+    "icon": "",
+    "weight": 6
 }

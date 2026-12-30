@@ -1,18 +1,26 @@
-# {heading(Настройка зеркала Docker)[id=k8s-docker-mirror]}
+# Настройка зеркала Docker {params[number=1;position=prefix;anchor=k8s-docker-mirror]}
 
-{note:warn}
+<warn>
+
+
 Используйте сторонние зеркала Docker Hub с осторожностью. Владельцы зеркал могут подменять содержимое образа при загрузке.
 
-Команда {var(cloud)} работает над предоставлением официального зеркала hub.docker.com.
-{/note}
+Команда VK Cloud работает над предоставлением официального зеркала hub.docker.com.
+
+</warn>
 
 Чтобы настроить Docker Hub:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Приватный реестр с аддоном Docker Registry</tab>
+<tab>Daemonset для Managed Containers</tab>
+</tablist>
+<tabpanel>
 
-{tab(Приватный реестр с аддоном Docker Registry)}
 
-  1. {linkto(../../../k8s/instructions/addons/advanced-installation/install-advanced-registry#k8s-install-advanced-registry)[text=Установите аддон]} Docker Registry, если этого еще не сделано.
+
+  1. [Установите аддон](../../../k8s/instructions/addons/advanced-installation/install-advanced-registry#k8s-install-advanced-registry) Docker Registry, если этого еще не сделано.
   1. Скачайте нужный образ на локальный компьютер. Для этого выполните команду:
 
       ```console
@@ -21,11 +29,14 @@
   
   1. Загрузите скачанный образ в приватный репозиторий.
 
-  {/tab}
+  
 
-{tab(Daemonset для Managed Containers)}
+</tabpanel>
+<tabpanel>
 
-  Используйте зеркало в конфигурации [CRI-O](https://cri-o.io/) на рабочих узлах кластера. Для этого примените следующий манифест в кластере {linkto(../kubectl#k8s-kubectl)[text=с помощью kubectl]} или в {linkto(../../instructions/manage-resources#k8s-manage-resources)[text=личном кабинете]}:
+
+
+  Используйте зеркало в конфигурации [CRI-O](https://cri-o.io/) на рабочих узлах кластера. Для этого примените следующий манифест в кластере [с помощью kubectl](../kubectl#k8s-kubectl) или в [личном кабинете](../../instructions/manage-resources#k8s-manage-resources):
 
   ```yaml
 
@@ -114,6 +125,7 @@
             name: registries-conf-d
   ```
 
-  {/tab}
+  
 
-{/tabs}
+</tabpanel>
+</tabs>

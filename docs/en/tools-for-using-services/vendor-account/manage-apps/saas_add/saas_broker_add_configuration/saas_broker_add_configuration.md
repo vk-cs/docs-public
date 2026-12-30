@@ -1,6 +1,13 @@
-# {heading(Uploading service configuration to the broker)[id=saas_broker_add_configuration]}
+# Uploading service configuration to the broker {params[number=1;position=prefix;anchor=saas_broker_add_configuration]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Upload the service configuration to the broker. If the SaaS broker was created from a template, follow these steps:
 
@@ -21,7 +28,10 @@ Upload the service configuration to the broker. If the SaaS broker was created f
       }
       ```
 
-   {caption(Example contents of the `plan_mapping.json` file)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example contents of the `plan_mapping.json` file</div>
+   <div class="pp-caption-block__content">
+
    ```json
    {
      "VKT": {
@@ -32,7 +42,9 @@ Upload the service configuration to the broker. If the SaaS broker was created f
      }
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. In the broker directory, rename the `.env.example` file to `.env`.
 1. In the `.env` file, specify the service name in `BROKER_MODE`:
 

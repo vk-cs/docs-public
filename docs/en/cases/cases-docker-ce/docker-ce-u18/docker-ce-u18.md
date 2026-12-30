@@ -40,7 +40,9 @@ Make sure that:
 
    The command's output should contain the information about Docker repository's GPG key.
 
-   {cut(Example output)}
+   <details>
+   <summary>Example output</summary>
+
 
    ```text
    /etc/apt/trusted.gpg
@@ -53,7 +55,8 @@ Make sure that:
    ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Add the Docker repository:
 
@@ -75,7 +78,9 @@ Make sure that:
 
    The command's output should contain the information about the installation candidates for the `docker-ce` package.
 
-   {cut(Example output)}
+   <details>
+   <summary>Example output</summary>
+
 
    ```text
    docker-ce:
@@ -97,7 +102,8 @@ Make sure that:
        ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Install Docker CE:
 
@@ -119,7 +125,9 @@ Make sure that:
 
    The command's output should contain the information that the service is in `active (running)` state.
 
-   {cut(Example output)}
+   <details>
+   <summary>Example output</summary>
+
 
    ```text
    ● docker.service - Docker Application Container Engine
@@ -143,7 +151,8 @@ Make sure that:
    Mar 23 10:32:23 ubuntu18 dockerd[8981]: time="2023-03-23T10:32:23.360190638Z" level=info msg="API listen on /run/docker.sock"
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Get general information about the installed Docker CE:
 
@@ -151,7 +160,9 @@ Make sure that:
    sudo docker info
    ```
 
-   {cut(Example output)}
+   <details>
+   <summary>Example output</summary>
+
 
    ```text
    Client:
@@ -208,7 +219,8 @@ Make sure that:
    WARNING: No swap limit support
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Run the `hello-world` test container:
 
@@ -218,7 +230,9 @@ Make sure that:
 
    The container will display a greeting message and terminate.
 
-   {cut(Example output)}
+   <details>
+   <summary>Example output</summary>
+
 
    ```text
    Hello from Docker!
@@ -243,4 +257,5 @@ Make sure that:
     https://docs.docker.com/get-started/
    ```
 
-   {/cut}
+   
+   </details>

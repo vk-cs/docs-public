@@ -1,18 +1,27 @@
-# {heading(Жалпы ақпарат)[id=index]}
+# Жалпы ақпарат {params[number=1;position=prefix;anchor=index]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Сервислер орналастырылатын жүйенің толық атауы: {var(marketplace)} (XaaS).
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Сервислер орналастырылатын жүйенің толық атауы: Marketplace қосымшалар дүкені (XaaS).
 
 Жүйенің қысқа атаулары: Marketplace, қосымшалар дүкені, дүкен.
 
-Marketplace {var(cloud)} бұлтты платформасымен интеграцияланған. Marketplace бұлтты платформасының пайдаланушыларына онда орналастырылған сервислерге қол жеткізуді қамтамасыз етеді.
+Marketplace VK Cloud бұлтты платформасымен интеграцияланған. Marketplace бұлтты платформасының пайдаланушыларына онда орналастырылған сервислерге қол жеткізуді қамтамасыз етеді.
 
-{note:info}
+<info>
+
+
 
 Дүкенге қосылған сервислер бұлтты платформасының ЖК-дегі **Қосымшалар дүкені** бөлімінде көрсетіледі.
 
-{/note}
+</info>
 
 Дүкенмен өзара әрекеттесетін пайдаланушы рөлдері:
 
@@ -23,26 +32,34 @@ Marketplace {var(cloud)} бұлтты платформасымен интегр�
 
 Осы құжат сервистерді дүкенге қосу рәсімін сипаттайды.
 
-## {heading(Сервис түрлері)[id=xaas_vendor_index_type_services]}
+## Сервис түрлері {params[number=1.1;position=prefix;anchor=xaas_vendor_index_type_services]}
 
 Дүкен келесі сервис түрлерін орналастыруға мүмкіндік береді:
 
 * SaaS-қосымша — орталықтандырылған түрде орнатылған мультитенанттық өнім. Сервис жұмысына арналған инфрақұрылымды жеткізуші ұсынады. Жеткізуші сервисті үшінші тарап инфрақұрылымында да, бұлтты платформаның инфрақұрылымындағы өз жобасында да орналастырады. Пайдаланушыға сервис инстансына жеке тенант/аккаунт арқылы қол жеткізу беріледі.
-* Image-based қосымша — пайдаланушының бұлтты жобасындағы виртуалды машиналардың бейнелері (образ) негізінде орналастырылатын өнім. Сервис жұмысы үшін бұлтты платформаның қосымша инфрақұрылымы пайдаланылуы мүмкін: виртуалды желілер, жүктемені теңгерушілер, DBaaS кластерлері, {var(s3)}, резервтік көшірмелеу. Сервис жұмысына арналған инфрақұрылымды бұлтты платформа ұсынады. Сервис инстанстары пайдаланушының жобасында орналастырылады.
+* Image-based қосымша — пайдаланушының бұлтты жобасындағы виртуалды машиналардың бейнелері (образ) негізінде орналастырылатын өнім. Сервис жұмысы үшін бұлтты платформаның қосымша инфрақұрылымы пайдаланылуы мүмкін: виртуалды желілер, жүктемені теңгерушілер, DBaaS кластерлері, VK Object Storage, резервтік көшірмелеу. Сервис жұмысына арналған инфрақұрылымды бұлтты платформа ұсынады. Сервис инстанстары пайдаланушының жобасында орналастырылады.
 
    Marketplace бір ВМ-де де, кластерде де орналастырылатын image-based қосымшаларды орналастыруға мүмкіндік береді.
 
 Сервис ұсынатын қызметтер тарифтік жоспарлар мен опциялар арқылы сипатталады. Тарифтік опция — жоспардың нақты бір параметрі.
 
-Дүкеннің сервистермен өзара әрекеттесуі VK OSB протоколы бойынша брокерлер арқылы жүзеге асырылады ({linkto(#pic_xaas)[text=сурет %number]}). Брокер сервис конфигурациясын дүкенге жеткізуді қамтамасыз етеді: дүкен брокерді сервисдің ағымдағы конфигурациясы туралы мерзімді түрде сұрайды.
+Дүкеннің сервистермен өзара әрекеттесуі VK OSB протоколы бойынша брокерлер арқылы жүзеге асырылады ([сурет 1](#pic_xaas)). Брокер сервис конфигурациясын дүкенге жеткізуді қамтамасыз етеді: дүкен брокерді сервисдің ағымдағы конфигурациясы туралы мерзімді түрде сұрайды.
 
-{caption(Сурет {counter(pic)[id=numb_pic_xaas]} — Дүкеннің сервистермен өзара әрекеттесуі)[align=center;position=under;id=pic_xaas;number={const(numb_pic_xaas)} ]}
-![pic1](../../assets/XaaS.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_xaas" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../assets/XaaS.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 1 — Дүкеннің сервистермен өзара әрекеттесуі</div>
+</div>
 
 SaaS-брокер нақты бір SaaS-қосымшаның дүкенмен өзара әрекеттесуін қамтамасыз етеді. Image-based брокер image-based қосымшалардың дүкенмен өзара әрекеттесуін қамтамасыз етеді. Image-based брокердің ішінде бір жеткізушінің image-based қосымшаларын біріктіретін тенанттар бар.
 
-{note:warn}
+<warn>
+
+
 
 SaaS-қосымшаның жеткізушісі SaaS-брокерді әзірлейді.
 
@@ -50,7 +67,7 @@ Image-based қосымшаның жеткізушісі image-based брокер
 
 Image-based қосымшаларға арналған брокерді VK әзірлеген.
 
-{/note}
+</warn>
 
 Дүкеннің құрамына кіреді:
 
@@ -61,60 +78,99 @@ Image-based қосымшаларға арналған брокерді VK әзі
 
 Image-based қосымша үшін тесттік және ашық кеңістіктер (namespace) сервистік кілтте және image-based брокерде, ал SaaS-қосымша үшін — брокерді Marketplace-те тіркеу кезінде SaaS-брокерде белгіленеді.
 
-Сервисмен байланысты және дүкенмен интеграция кезінде пайдаланылатын сущностілер {linkto(#tab_entities)[text=кестеде %number]} келтірілген.
+Сервисмен байланысты және дүкенмен интеграция кезінде пайдаланылатын сущностілер [кестеде 1](#tab_entities) келтірілген.
 
-{caption(Кесте {counter(table)[id=numb_tab_entities]} — Сервисмен байланысты сущностілер)[align=right;position=above;id=tab_entities;number={const(numb_tab_entities)}]}
-[cols="2,5", options="header"]
-|===
-|Атауы
-|Сипаттамасы
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_entities" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Кесте 1 — Сервисмен байланысты сущностілер</div>
+<div class="pp-caption-block__content">
 
-|Сервис инстансы (Service instance)
-|
-Пайдаланушыда орналастырылған сервис данасы
-
-|Сервистік байланыстыру (Service binding)
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис инстансы (Service instance)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Пайдаланушыда орналастырылған сервис данасы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервистік байланыстыру (Service binding)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Брокерге бұлтты платформаның сұрауы негізінде сервис инстансы орналастырылғаннан кейін жасалатын және сервис инстансымен байланысатын сущность.
 
-Сервистік байланыстыру көбіне пайдаланушыға сервиске қол жеткізуге арналған құпия ақпаратты беруге қолданылады. Егер сервис дүкеннің қатысуынсыз қол жеткізу деректерін жібере алатын болса, бұл міндетке сервистік байланыстыруды қолданудың қажеті жоқ. Сервистік байланыстырулар қолданылатын міндеттер нақты бір сервиске байланысты
-|===
-{/caption}
+Сервистік байланыстыру көбіне пайдаланушыға сервиске қол жеткізуге арналған құпия ақпаратты беруге қолданылады. Егер сервис дүкеннің қатысуынсыз қол жеткізу деректерін жібере алатын болса, бұл міндетке сервистік байланыстыруды қолданудың қажеті жоқ. Сервистік байланыстырулар қолданылатын міндеттер нақты бір сервиске байланысты</p></td>
+</tr>
+</tbody>
+</table>
 
-{note:info}
+</div>
+</div>
+
+<info>
+
+
 
 SaaS-қосымшаның сервис инстансы — SaaS-қосымшаның тенанты/аккаунты. Мысалы, VK Testers SaaS-қосымшасының инстансы VK Testers-тегі бір компанияға сәйкес келеді.
 
-{/note}
+</info>
 
-## {heading(Тарифтік опциялардың түрлері)[id=xaas_option_types]}
+## Тарифтік опциялардың түрлері {params[number=1.2;position=prefix;anchor=xaas_option_types]}
 
-{linkto(#tab_tariff_options_types)[text=кестеде %number]} келтірілген тарифтік опция түрлері қолдау көрсетіледі.
+[кестеде 2](#tab_tariff_options_types) келтірілген тарифтік опция түрлері қолдау көрсетіледі.
 
-{caption(Кесте {counter(table)[id=numb_tab_tariff_options_types]} — Тарифтік опциялардың түрлері)[align=right;position=above;id=tab_tariff_options_types;number={const(numb_tab_tariff_options_types)}]}
-[cols="4,2,2", options="header"]
-|===
-|Тарифтік опция түрі
-|SaaS-қосымша
-|Image-based қосымша
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_tariff_options_types" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Кесте 2 — Тарифтік опциялардың түрлері</div>
+<div class="pp-caption-block__content">
 
-|Сандық (integer, number)
-| ![](../../../../../assets/check.svg "inline")
-| ![](../../../../../assets/check.svg "inline")
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Тарифтік опция түрі</th>
+<th class="tableblock halign-left valign-top">SaaS-қосымша</th>
+<th class="tableblock halign-left valign-top">Image-based қосымша</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сандық (integer, number)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жолдық (string)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Логикалық (boolean)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datasource</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|Жолдық (string)
-| ![](../../../../../assets/check.svg "inline")
-| ![](../../../../../assets/check.svg "inline")
-
-|Логикалық (boolean)
-| ![](../../../../../assets/check.svg "inline")
-| ![](../../../../../assets/check.svg "inline")
-
-|Datasource
-| ![](../../../../../assets/no.svg "inline")
-| ![](../../../../../assets/check.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
 `datasource` опция түрі бұлтты платформаның сущностілерімен байланысты опцияларды сипаттау үшін қолданылады. Мұндай түр бұлтты платформаның деректерін нақты уақыт режимінде пайдалануға мүмкіндік береді. Сервисді қосу немесе тарифтік жоспарды жаңарту кезінде опцияның мүмкін мәндері осы деректер негізінде қалыптастырылады.
 
@@ -125,7 +181,7 @@ SaaS-қосымшаның сервис инстансы — SaaS-қосымша�
 * Бұлтты платформаның жобасында қолжетімді виртуалды желілер.
 * Диск түрі.
 
-## {heading(Тарификация)[id=xaas_billing]}
+## Тарификация {params[number=1.3;position=prefix;anchor=xaas_billing]}
 
 Тарифтік жоспарлар ақылы немесе тегін болуы мүмкін.
 
@@ -136,32 +192,46 @@ SaaS-қосымшаның сервис инстансы — SaaS-қосымша�
 
 Тарифтік жоспарлар мен опциялардың құны сервис конфигурациясында сипатталады.
 
-Тарификация түрлерінің (төлем тәсілдерінің) сипаттамасы {linkto(#tab_tariff_types)[text=кестеде %number]} келтірілген.
+Тарификация түрлерінің (төлем тәсілдерінің) сипаттамасы [кестеде 3](#tab_tariff_types) келтірілген.
 
-{caption(Кесте {counter(table)[id=numb_tab_tariff_types]} — Тарификация түрлері)[align=right;position=above;id=tab_tariff_types;number={const(numb_tab_tariff_types)}]}
-[cols="2,5", options="header"]
-|===
-|Атауы
-|Сипаттамасы
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_tariff_types" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Кесте 3 — Тарификация түрлері</div>
+<div class="pp-caption-block__content">
 
-|Тегін (Free)
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тегін (Free)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Сервисді пайдаланғаны үшін төлем жоқ.
 
-Image-based қосымша үшін бұлтты платформаның инфрақұрылымы төленеді
-
-|Алдын ала төлемді (Upfront Commitment)
-|
-Сервис үшін төлем есепті кезеңде бір рет, сервис қосылған күні немесе тарифтік жоспар өзгерген күні алынады. Есепті кезеңнің ұзақтығы мен алу күні сервис конфигурациясында бапталады (толығырақ — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibplan#ibplan)[text=%text]}, {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_configure/saas_plan#saas_plan_param)[text=%text]} бөлімдерінде).
+Image-based қосымша үшін бұлтты платформаның инфрақұрылымы төленеді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Алдын ала төлемді (Upfront Commitment)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Сервис үшін төлем есепті кезеңде бір рет, сервис қосылған күні немесе тарифтік жоспар өзгерген күні алынады. Есепті кезеңнің ұзақтығы мен алу күні сервис конфигурациясында бапталады (толығырақ — [plan.yaml файлы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibplan#ibplan), [Тарифтік жоспардың параметрлері](/kz/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_configure/saas_plan#saas_plan_param) бөлімдерінде).
 
 Құны тұрақты.
 
 Егер алу сәтінде жобаның шотында қаражат жеткіліксіз болса, пайдаланушы мәжбүрлі түрде тегін тарифтік жоспарға ауыстырылады.
 
-Егер сервистің тегін тарифтік жоспары болмаса, сервис инстансы деактивацияланады және пайдаланушы оған қол жеткізуден айырылады
-
-|Кейін төлемді (Usage Based)
-|
+Егер сервистің тегін тарифтік жоспары болмаса, сервис инстансы деактивацияланады және пайдаланушы оған қол жеткізуден айырылады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Кейін төлемді (Usage Based)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Сервис үшін төлем есепті кезеңде сервис ресурстарының іс жүзінде пайдаланылған көлеміне байланысты есептеледі (мысалы, пайдаланылған қойма көлемі).
 
 Сервис ресурстарының (тарифтік опциялардың) пайдаланылуы үшін төлем дүкен алған метрикалар негізінде пайдалану фактісі бойынша жүргізіледі. Метрикаларды алу тәсілдері:
@@ -184,39 +254,52 @@ Image-based қосымша үшін бұлтты платформаның инф
 * Сервис инстансы деактивацияланады, пайдаланушы оған қол жеткізуден айырылады.
 * Пайдаланушыға шотты толтыру қажеттілігі туралы email-хабарлама жіберіледі, әйтпесе hard-кезең аяқталғаннан кейін сервис инстансы өшіріледі.
 
-{note:err}
+<err>
+
+
 
 Егер hard-кезең аяқталмай тұрып жобаның шот балансы оң мәнге дейін толтырылмаса, сервис инстансы өшіріледі.
 
-{/note}
+</err>
 
-{note:warn}
+<warn>
+
+
 
 Кейін төлемді алу тәсілі тек тегін тарифтік жоспардағы тарифтік опцияларға қолданылады.
 
-{/note}
+</warn></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BYOL (Bring Your Own License)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Сервистер үшін үшінші тарап лицензияларын пайдалану. Сервис инстансы лицензиясыз орналастырылады</p></td>
+</tr>
+</tbody>
+</table>
 
-|BYOL (Bring Your Own License)
-|
-Сервистер үшін үшінші тарап лицензияларын пайдалану. Сервис инстансы лицензиясыз орналастырылады
-|===
-{/caption}
+</div>
+</div>
 
-{note:warn}
+<warn>
+
+
 
 Бұлтты платформаның сервистері кейін төлем шарттарымен ұсынылатын жобаларда сервис инстанстарының деактивациясы қолданылмайды.
 
-{/note}
+</warn>
 
-### {heading(Кейін төлемді тарификацияның Pull-моделі)[id=billing_pull]}
+### Кейін төлемді тарификацияның Pull-моделі {params[number=1.3.1;position=prefix;anchor=billing_pull]}
 
-{note:warn}
+<warn>
+
+
 
 Кейін төлемді тарификацияның Pull-моделі тек SaaS-қосымшалар үшін қолдау көрсетіледі.
 
-{/note}
+</warn>
 
-Pull-модель — сервисден алынған есеп негізінде іс жүзінде пайдаланылған ресурстар бойынша метрикаларды алу тәсілі. Дүкен тарапынан белгіленген жиілікпен брокерге өңделмеген есептердің бар-жоғы туралы сұрау жіберіледі ({linkto(#pic_xaas_saas_broker_resource_usage)[text=сурет %number]}):
+Pull-модель — сервисден алынған есеп негізінде іс жүзінде пайдаланылған ресурстар бойынша метрикаларды алу тәсілі. Дүкен тарапынан белгіленген жиілікпен брокерге өңделмеген есептердің бар-жоғы туралы сұрау жіберіледі ([сурет 2](#pic_xaas_saas_broker_resource_usage)):
 
 1. Егер брокерде өңделмеген есептер болса, брокер оларды дүкенге жібереді.
 1. Егер брокерде өңделмеген есептер болмаса, келесі әрекеттер орындалады:
@@ -229,44 +312,65 @@ Pull-модель — сервисден алынған есеп негізін�
 1. Дүкен алынған есеп негізінде пайдаланылған ресурстардың құнын есептейді.
 1. Есеп өңделгеннен кейін (бұл есеп бойынша қаражат алынды немесе жоспарланды) дүкен брокерге осы есептің `batch_id`-ін хабарлайды. Әрі қарай брокер өңделген есептерді дүкенге жібермейді.
 
-Дүкеннен брокерге сұраулардың жіберілу жиілігі сервис конфигурациясындағы `billing_cycle_step` параметрінде бапталады (толығырақ — {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_configure/saas_plan#saas_plan_param)[text=%text]} бөлімінде).
+Дүкеннен брокерге сұраулардың жіберілу жиілігі сервис конфигурациясындағы `billing_cycle_step` параметрінде бапталады (толығырақ — [Тарифтік жоспардың параметрлері](/kz/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_configure/saas_plan#saas_plan_param) бөлімінде).
 
-{caption(Сурет {counter(pic)[id=numb_pic_xaas_saas_broker_resource_usage]} — Дүкен мен брокер арасындағы есеп берудің алмасуы)[align=center;position=under;id=pic_xaas_saas_broker_resource_usage;number={const(numb_pic_xaas_saas_broker_resource_usage)} ]}
-![pic1](../../assets/SaaS_broker_resource_usage.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_xaas_saas_broker_resource_usage" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-SaaS-брокерде дүкенге есеп жіберетін әдістер іске асырылуы тиіс. Есептің пішімі {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_broker#saas_broker)[text=%text]} бөлімінде келтірілген.
+<img src="../../assets/SaaS_broker_resource_usage.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
 
-### {heading(Кейін төлемді тарификацияның Push-моделі)[id=billing_push]}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 2 — Дүкен мен брокер арасындағы есеп берудің алмасуы</div>
+</div>
 
-Push-модель — сервис жіберетін API-сұрау арқылы іс жүзінде пайдаланылған ресурстар бойынша метрикаларды алу тәсілі. API-сұраудың параметрлері {linkto(#tab_metrics_request)[text=кестеде %number]} келтірілген.
+SaaS-брокерде дүкенге есеп жіберетін әдістер іске асырылуы тиіс. Есептің пішімі [2. SaaS-брокерді әзірлеңіз](/kz/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_broker#saas_broker) бөлімінде келтірілген.
 
-{caption(Кесте {counter(table)[id=numb_tab_metrics_request]} — Дүкенге метрикалар жіберу сұрауының параметрлері)[align=right;position=above;id=tab_metrics_request;number={const(numb_tab_metrics_request)}]}
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Мәні
+### Кейін төлемді тарификацияның Push-моделі {params[number=1.3.2;position=prefix;anchor=billing_push]}
 
-|
-Сұрау әдісі
-|
-`POST`
+Push-модель — сервис жіберетін API-сұрау арқылы іс жүзінде пайдаланылған ресурстар бойынша метрикаларды алу тәсілі. API-сұраудың параметрлері [кестеде 4](#tab_metrics_request) келтірілген.
 
-|
-Сұрау жолы
-|
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_metrics_request" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Кесте 4 — Дүкенге метрикалар жіберу сұрауының параметрлері</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Сұрау әдісі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Сұрау жолы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/usages`
 
-Мұнда `<CLOUD_HOST>` — `https://cloud.vk.ru` бұлтты платформасының домендік атауы
-
-|
-`Content-Type`
-|
-`application/json`
-
-|
-Сұрау денесі (`--data`)
-|
+Мұнда `<CLOUD_HOST>` — `https://cloud.vk.ru` бұлтты платформасының домендік атауы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`Content-Type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`application/json`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Сұрау денесі (`--data`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Сұрау денесінде сервис инстанстары бойынша метрикалар беріледі. Келесі параметрлерді көрсету қажет:
 
 * `base_date` — метрикаларды жіберу күні, RFC3339 пішімінде.
@@ -282,11 +386,12 @@ Push-модель — сервис жіберетін API-сұрау арқыл�
 
    * `usages.instance_uuid` — сервис инстансының ID-сі.
    * `usages.param` — тарифтік опцияның атауы. SaaS-қосымша үшін атау JSON-файлда көрсетілген атауға, ал image-based қосымша үшін опцияның YAML-файлының атауына сәйкес болуы тиіс.
-   * `usages.value` — тұтынылған тарифтік опция мөлшері
-
-|
-`x-service-token`
-|
+   * `usages.value` — тұтынылған тарифтік опция мөлшері</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-service-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `<SERVICE_TOKEN_USAGES>` — метрикаларды жіберу үшін арналған сервистік кілт. Метрикаларға арналған сервистік кілтті алу үшін [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) мекенжайына келесі ақпаратпен хат жіберіңіз:
 
 * Компания атауы.
@@ -294,15 +399,24 @@ Push-модель — сервис жіберетін API-сұрау арқыл�
 
 Әдепкі бойынша метрикаларға арналған сервистік кілттің қолданылу мерзімі — 1 жыл.
 
-{note:warn}
+<warn>
+
+
 
 Image-based қосымшаның сервистік пакетін жүктеу кезінде қолданылатын сервистік кілт арқылы дүкенге метрикалар жіберу мүмкін емес.
 
-{/note}
-|===
-{/caption}
+</warn></p></td>
+</tr>
+</tbody>
+</table>
 
-{caption(Дүкенге метрикалар жіберу сұрауының мысалы)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Дүкенге метрикалар жіберу сұрауының мысалы</div>
+<div class="pp-caption-block__content">
+
 ```console
 $ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/usages \
 -H "Content-Type: application/json" \
@@ -319,48 +433,80 @@ $ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/us
 }'
 ```
 
-{/caption}
 
-HTTP жауап кодтары {linkto(#tab_http_response_codes)[text=кестеде %number]} келтірілген.
+</div>
+</div>
 
-{caption(Кесте {counter(table)[id=numb_tab_http_response_codes]} — HTTP жауап кодтары)[align=right;position=above;id=tab_http_response_codes;number={const(numb_tab_http_response_codes)}]}
-[cols="2,5", options="header"]
-|===
-|Код
-|Сипаттамасы
+HTTP жауап кодтары [кестеде 5](#tab_http_response_codes) келтірілген.
 
-|200
-|Метрикалар жіберілді
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_http_response_codes" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Кесте 5 — HTTP жауап кодтары</div>
+<div class="pp-caption-block__content">
 
-|400, 500
-|Сұрауды орындау қатесі
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Метрикалар жіберілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрауды орындау қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Авторизация қатесі</p></td>
+</tr>
+</tbody>
+</table>
 
-|401
-|Авторизация қатесі
-|===
-{/caption}
+</div>
+</div>
 
-## {heading(Тарифтік жоспарлар матрицасы)[id=xaas_tariff_matrix]}
+## Тарифтік жоспарлар матрицасы {params[number=1.4;position=prefix;anchor=xaas_tariff_matrix]}
 
-Тарифтік жоспарлар матрицасы ({linkto(#pic_preview)[text=сурет %number]}) сервис туралы ақпаратты қараған кезде тарифтер бетінде көрсетіледі. Матрица негізінде пайдаланушы сервисдің тарифтерін бір-бірімен салыстыра алады: қандай опциялар қандай тарифтік жоспарға кіреді.
+Тарифтік жоспарлар матрицасы ([сурет 3](#pic_preview)) сервис туралы ақпаратты қараған кезде тарифтер бетінде көрсетіледі. Матрица негізінде пайдаланушы сервисдің тарифтерін бір-бірімен салыстыра алады: қандай опциялар қандай тарифтік жоспарға кіреді.
 
-{caption(Сурет {counter(pic)[id=numb_pic_preview]} — Тарифтік жоспарлар матрицасы)[align=center;position=under;id=pic_preview;number={const(numb_pic_preview)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_preview" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../assets/Preview.png)
-{/caption}
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 3 — Тарифтік жоспарлар матрицасы</div>
+</div>
 
 Тарифтік жоспарлар матрицасы сервис конфигурациясында сипатталады. Онда пайдаланушы тарифтік жоспарды таңдайтын сервисдің тарифтік опциялары көрсетіледі.
 
-## {heading(Тарифтік жоспар конфигурациясының шебері)[id=xaas_wizard]}
+## Тарифтік жоспар конфигурациясының шебері {params[number=1.5;position=prefix;anchor=xaas_wizard]}
 
 Сервисді қосу кезінде және тарифтік жоспарды жаңарту кезінде пайдаланушыға тарифтік жоспар конфигурациясының шебері көрсетіледі.
 
 Тарифтік жоспар конфигурациясының шебері пайдаланушыға нақты бір тарифтік жоспар үшін тарифтік опцияларды баптауға мүмкіндік береді.
 
-Дүкеннің интерфейсінде тарифтік жоспар конфигурациясының шебері жеке беттерге бөлінген ({linkto(#pic_xaas_wizard)[text=сурет %number]}). Әр бет тарифтік жоспарды баптаудың нақты бір кезеңін сипаттайды. Бетте осы кезеңде бапталатын тарифтік опциялар көрсетіледі. Опциялар топтарға біріктірілген.
+Дүкеннің интерфейсінде тарифтік жоспар конфигурациясының шебері жеке беттерге бөлінген ([сурет 4](#pic_xaas_wizard)). Әр бет тарифтік жоспарды баптаудың нақты бір кезеңін сипаттайды. Бетте осы кезеңде бапталатын тарифтік опциялар көрсетіледі. Опциялар топтарға біріктірілген.
 
-{caption(Сурет {counter(pic)[id=numb_pic_xaas_wizard]} — Тарифтік жоспар конфигурациясының шебері)[align=center;position=under;id=pic_xaas_wizard;number={const(numb_pic_xaas_wizard)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_xaas_wizard" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../assets/Wizard.png)
-{/caption}
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 4 — Тарифтік жоспар конфигурациясының шебері</div>
+</div>
 
 Тарифтік жоспар конфигурациясы шеберінің бірінші және соңғы беттері автоматты түрде қосылады. Қалған беттер сервис конфигурациясында сипатталады.
 

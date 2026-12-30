@@ -1,51 +1,59 @@
-# {heading(Вопросы и ответы)[id=marketplace-faq]}
+# Вопросы и ответы {params[number=1;position=prefix;anchor=marketplace-faq]}
 
-{cut(Что такое Marketplace?)}
+<details>
+<summary>Что такое Marketplace?</summary>
 
-Marketplace — подсистема {var(cloud)}, которая предоставляет клиентам доступ к сторонним сервисам разного рода, подробнее в статье {linkto(../../../applications-and-services/marketplace/concepts/about#marketplace-about)[text=О сервисе]}.
 
-{/cut}
+Marketplace — подсистема VK Cloud, которая предоставляет клиентам доступ к сторонним сервисам разного рода, подробнее в статье [О сервисе](../../../applications-and-services/marketplace/concepts/about#marketplace-about).
+</details>
 
-{cut(Какие сервисы и приложения доступны для подключения?)}
+<details>
+<summary>Какие сервисы и приложения доступны для подключения?</summary>
 
-Актуальный список сервисов и приложений вы можете посмотреть в личном кабинете {var(cloud)} в разделе [Магазин приложений](https://msk.cloud.vk.ru/app/services/marketplace).
 
-{/cut}
+Актуальный список сервисов и приложений вы можете посмотреть в личном кабинете VK Cloud в разделе [Магазин приложений](https://msk.cloud.vk.ru/app/services/marketplace).
+</details>
 
-{cut(Чем отличаются SaaS и image-based сервисы?)}
+<details>
+<summary>Чем отличаются SaaS и image-based сервисы?</summary>
 
-Сервисы различаются архитектурой и тарификацией, полный список отличий в статье {linkto(../../../applications-and-services/marketplace/concepts/about#marketplace-about-type-service)[text=О сервисе]}.
 
-{/cut}
+Сервисы различаются архитектурой и тарификацией, полный список отличий в статье [О сервисе](../../../applications-and-services/marketplace/concepts/about#marketplace-about-type-service).
+</details>
 
-{cut(Как подключить новый сервис?)}
+<details>
+<summary>Как подключить новый сервис?</summary>
 
-{linkto(../../../applications-and-services/marketplace/instructions/pr-instance-add#marketplace-pr-instance-add)[text=Воспользуйтесь инструкцией]} по подключению инстанса сервиса.
 
-{/cut}
+[Воспользуйтесь инструкцией](../../../applications-and-services/marketplace/instructions/pr-instance-add#marketplace-pr-instance-add) по подключению инстанса сервиса.
+</details>
 
-{cut(Что делать, если сервис не запустился при подключении?)}
+<details>
+<summary>Что делать, если сервис не запустился при подключении?</summary>
 
-1. {linkto(../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Проверьте]}, достаточно ли в проекте квот для развертывания сервиса. Освободите ресурсы или {linkto(../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
-1. При {linkto(../../../applications-and-services/marketplace/tariffication#marketplace-tariffication)[text=предоплатной системе оплаты]}: проверьте, достаточно ли средств на счете проекта.
-1. {linkto(../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-service)[text=Обновите]} инстанс сервиса.
 
-{/cut}
+1. [Проверьте](../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas), достаточно ли в проекте квот для развертывания сервиса. Освободите ресурсы или [увеличьте](../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) квоты.
+1. При [предоплатной системе оплаты](../../../applications-and-services/marketplace/tariffication#marketplace-tariffication): проверьте, достаточно ли средств на счете проекта.
+1. [Обновите](../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-service) инстанс сервиса.
+</details>
 
-{cut(Как тарифицируются SaaS и image-based сервисы?)}
+<details>
+<summary>Как тарифицируются SaaS и image-based сервисы?</summary>
 
-Набор тарифицируемых ресурсов отличается для разных типов сервисов, подробнее в статье {linkto(../../../applications-and-services/marketplace/tariffication#marketplace-tariffication)[text=Тарификация]}.
 
-{/cut}
+Набор тарифицируемых ресурсов отличается для разных типов сервисов, подробнее в статье [Тарификация](../../../applications-and-services/marketplace/tariffication#marketplace-tariffication).
+</details>
 
-{cut(Что случится с инстансом сервиса, если не производилась оплата?)}
+<details>
+<summary>Что случится с инстансом сервиса, если не производилась оплата?</summary>
 
-Если при постоплатном способе не производилась оплата, сервис будет удален, подробнее в статье {linkto(../../../applications-and-services/marketplace/tariffication#marketplace-tariffication)[text=Тарификация]}.
 
-{/cut}
+Если при постоплатном способе не производилась оплата, сервис будет удален, подробнее в статье [Тарификация](../../../applications-and-services/marketplace/tariffication#marketplace-tariffication).
+</details>
 
-{cut(Как занести новый сервис в Marketplace?)}
+<details>
+<summary>Как занести новый сервис в Marketplace?</summary>
+
 
 Напишите по адресу `marketplace@cloud.vk.com` с информацией о сервисе, который собираетесь добавить в Marketplace.
-
-{/cut}
+</details>

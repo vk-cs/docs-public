@@ -1,14 +1,8 @@
 {
-  "title": "Billing",
-  "shortDescription": "A set of tools for accounting for the use of resources, generating reports, interacting with payment systems and obtaining financial documents",
-  "metaDescription": "VK Cloud: the work of billing in the platform, balance management and the formation of accounting documents",
-  "sectionTitle": "Billing",
-  "icon": "",
-  "weight": 3,
-  "uuid": "3434e2b1-217e-4b66-9d2e-53c6dd1f5f67",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Billing",
+    "shortDescription": "A set of tools for accounting for the use of resources, generating reports, interacting with payment systems and obtaining financial documents",
+    "metaDescription": "VK Cloud: the work of billing in the platform, balance management and the formation of accounting documents",
+    "sectionTitle": "Billing",
+    "icon": "",
+    "weight": 3
 }

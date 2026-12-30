@@ -1,6 +1,6 @@
-# {heading(Работа с сетью)[id=dbaas-network]}
+# Работа с сетью {params[number=1;position=prefix;anchor=dbaas-network]}
 
-## {heading(Использование балансировщика нагрузки)[id=dbaas-network-using]}
+## Использование балансировщика нагрузки {params[number=1.1;position=prefix;anchor=dbaas-network-using]}
 
 Для каждого кластера PG/MySQL создается TCP-балансировщик, который имеет 3 порта. Они указывают на:
 
@@ -8,6 +8,6 @@
 - синхронную реплику;
 - асинхронную реплику.
 
-## {heading(Настройка групп безопасности)[id=dbaas-network-sg-settings]}
+## Настройка групп безопасности {params[number=1.2;position=prefix;anchor=dbaas-network-sg-settings]}
 
-Вы можете настроить группы безопасности как при {linkto(../../instructions/create#dbaas-create)[text=создании]} инстанса БД, так и после его развертывания через {linkto(../../../../networks/vnet/instructions/secgroups#vnet-secgroups)[text=раздел]} **Виртуальные сети** → **Настройки firewall**.
+Вы можете настроить группы безопасности как при [создании](../../instructions/create#dbaas-create) инстанса БД, так и после его развертывания через [раздел](../../../../networks/vnet/instructions/secgroups#vnet-secgroups) **Виртуальные сети** → **Настройки firewall**.

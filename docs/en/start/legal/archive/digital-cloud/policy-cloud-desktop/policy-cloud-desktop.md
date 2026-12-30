@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This License Agreement (hereinafter referred to as the "Agreement") governs the relationship between VK Digital Technologies LLC, hereinafter referred to as the Licensor, and you — a legal entity or individual entrepreneur (hereinafter referred to as the "Licensee") — regarding the use of the computer program "Cloud Desktop".
 

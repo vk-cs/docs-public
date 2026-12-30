@@ -1,20 +1,30 @@
-# {heading(Көшірмені OpenStack CLI және API арқылы жүктеп алу)[id=backup-download-cli-api]}
+# Көшірмені OpenStack CLI және API арқылы жүктеп алу {params[number=1;position=prefix;anchor=backup-download-cli-api]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Бұл тәсілді қолданғанда резервтік көшірмелердің ID-лары OpenStack CLI немесе {linkto(../../../../../tools-for-using-services/api/api-spec/backup-api#api-spec-karboii)[text=API Karboii]} арқылы анықталады, ал көшірме файлдары {var(s3)}-ден AWS CLI арқылы тікелей жүктеп алынады. Жүктеп алуды автоматтандыру үшін немесе жеке кабинет қолжетімсіз болғанда осы тәсілді қолданыңыз. Сондай-ақ көшірмені {linkto(../download-backup-lk#backup-download-lk)[text=жеке кабинет арқылы жүктеп алуға]} болады.
 
-{note:err}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Бұл тәсілді қолданғанда резервтік көшірмелердің ID-лары OpenStack CLI немесе [API Karboii](../../../../../tools-for-using-services/api/api-spec/backup-api#api-spec-karboii) арқылы анықталады, ал көшірме файлдары VK Object Storage-ден AWS CLI арқылы тікелей жүктеп алынады. Жүктеп алуды автоматтандыру үшін немесе жеке кабинет қолжетімсіз болғанда осы тәсілді қолданыңыз. Сондай-ақ көшірмені [жеке кабинет арқылы жүктеп алуға](../download-backup-lk#backup-download-lk) болады.
+
+<err>
+
+
 Жүктеп алғаннан кейін көшірмені Cloud Backup-тен өшіріңіз.
-{/note}
 
-## {heading(Көшірмені жүктеп алмас бұрын)[id=backup-download-cli-api-prepare]}
+</err>
 
-1. {linkto(../../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable)[text=Қосылуға]} API арқылы кіру мүмкіндігіне көз жеткізіңіз.
-1. Резервтік көшірмелер сақталған жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=OpenStack клиентін орнатыңыз және аутентификациядан өтіңіз]}. Аутентификация үшін {linkto(../../../../../access/iam/instructions/service-account-manage#service-account-download-rc-file)[text=OpenStack RC-файл]} немесе токен алудың басқа тәсілін қолданыңыз.
-1. Жобаның Project ID-сын алып, жазып алыңыз: ол API арқылы жұмыс істегенде және {var(s3)}-ден файлдарды жүктеп алғанда қажет болады.
+## Көшірмені жүктеп алмас бұрын {params[number=1.1;position=prefix;anchor=backup-download-cli-api-prepare]}
 
-   Project ID жеке кабинеттегі {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=жоба идентификаторымен]} сәйкес келмейді. Егер OpenStack RC-файл арқылы аутентификациядан өтсеңіз, мән `OS_PROJECT_ID` айнымалысында сақталады:
+1. [Қосылуға](../../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable) API арқылы кіру мүмкіндігіне көз жеткізіңіз.
+1. Резервтік көшірмелер сақталған жобада [OpenStack клиентін орнатыңыз және аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack). Аутентификация үшін [OpenStack RC-файл](../../../../../access/iam/instructions/service-account-manage#service-account-download-rc-file) немесе токен алудың басқа тәсілін қолданыңыз.
+1. Жобаның Project ID-сын алып, жазып алыңыз: ол API арқылы жұмыс істегенде және VK Object Storage-ден файлдарды жүктеп алғанда қажет болады.
+
+   Project ID жеке кабинеттегі [жоба идентификаторымен](../../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) сәйкес келмейді. Егер OpenStack RC-файл арқылы аутентификациядан өтсеңіз, мән `OS_PROJECT_ID` айнымалысында сақталады:
 
    ```console
    echo $OS_PROJECT_ID
@@ -26,7 +36,7 @@
    openstack token issue -c project_id -f value
    ```
 
-   Сондай-ақ Project ID-ны жеке кабинетте {linkto(../../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints-get-project-id)[text=алуға]} болады. Оны айнымалыға сақтаңыз:
+   Сондай-ақ Project ID-ны жеке кабинетте [алуға](../../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints-get-project-id) болады. Оны айнымалыға сақтаңыз:
 
    ```console
    export OS_PROJECT_ID=<ЖОБА_ID>
@@ -34,16 +44,22 @@
 
    Мұнда `<ЖОБА_ID>` — жобаның Project ID-сы.
 
-1. API арқылы жұмыс істеу үшін `jq` қолданбасын {linkto(../../../../../tools-for-using-services/api/rest-api/install-jq#rest-api-jq)[text=орнатыңыз]} және `curl` утилитасы орнатылғанына көз жеткізіңіз.
-1. Егер әлі жасалмаса, {var(s3)} аккаунтын {linkto(../../../../../storage/s3/instructions/access-management/access-keys#s3-instructions-access-keys)[text=жасаңыз]} және оның кіру кілтін алыңыз (`Access Key ID` және `Secret Key`).
-1. AWS CLI қолданбасын {linkto(../../../../../tools-for-using-services/cli/aws-cli#tools-cli-aws)[text=орнатыңыз]} және {var(s3)}-ге {linkto(../../../../../storage/s3/connect/s3-cli#s3-connect-cli-configure)[text=қосылуын баптаңыз]}.
-1. Жобаңыздың аймағы үшін {var(s3)} эндпоинтінің адресін анықтаңыз. Толығырақ {linkto(../../../../../storage/s3/connect/s3-cli#s3-connect-cli-check)[text=CLI арқылы {var(s3)}-ге қосылу]} бөлімінде.
+1. API арқылы жұмыс істеу үшін `jq` қолданбасын [орнатыңыз](../../../../../tools-for-using-services/api/rest-api/install-jq#rest-api-jq) және `curl` утилитасы орнатылғанына көз жеткізіңіз.
+1. Егер әлі жасалмаса, VK Object Storage аккаунтын [жасаңыз](../../../../../storage/s3/instructions/access-management/access-keys#s3-instructions-access-keys) және оның кіру кілтін алыңыз (`Access Key ID` және `Secret Key`).
+1. AWS CLI қолданбасын [орнатыңыз](../../../../../tools-for-using-services/cli/aws-cli#tools-cli-aws) және VK Object Storage-ге [қосылуын баптаңыз](../../../../../storage/s3/connect/s3-cli#s3-connect-cli-configure).
+1. Жобаңыздың аймағы үшін VK Object Storage эндпоинтінің адресін анықтаңыз. Толығырақ [CLI арқылы VK Object Storage-ге қосылу](../../../../../storage/s3/connect/s3-cli#s3-connect-cli-check) бөлімінде.
 1. Барлық кіру мүмкіндіктері жұмыс істейтінін тестілік дискте тексеріңіз.
 
-## {heading({counter(backup-download-cli-api)}. Жүктеп алу үшін көшірмелерді анықтаңыз)[id=backup-download-cli-api-get-ids]}
+## 1. Жүктеп алу үшін көшірмелерді анықтаңыз {params[number=1.2;position=prefix;anchor=backup-download-cli-api-get-ids]}
 
-{tabs}
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Жобаның резервтік көшірмелерінің тізімін алыңыз:
 
@@ -95,10 +111,12 @@
      openstack volume show <ДИСК_ID> -c size -f value
      ```
 
-{/tab}
-{tab(API)}
+</tabpanel>
+<tabpanel>
 
-1. {linkto(../../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token-gen)[text=Кіру токенін алыңыз]} және оны айнымалыға сақтаңыз:
+
+
+1. [Кіру токенін алыңыз](../../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token-gen) және оны айнымалыға сақтаңыз:
 
    ```console
    export TOKEN='<ТОКЕН_МӘНІ>'
@@ -106,7 +124,7 @@
 
    Мұнда `<ТОКЕН_МӘНІ>` — кіру токені.
 
-1. Резервтік көшірмелеуді қамтамасыз ететін `provider_id` қызметінің ID-сын {linkto(../../../how-to-guides/api-examples#backup-api-examples-get-provider-id)[text=алыңыз]}.
+1. Резервтік көшірмелеуді қамтамасыз ететін `provider_id` қызметінің ID-сын [алыңыз](../../../how-to-guides/api-examples#backup-api-examples-get-provider-id).
 1. Восстановление нүктелерінің (checkpoint) жаңадан ескіге қарай тізімін алыңыз:
 
    ```console
@@ -167,9 +185,13 @@
    - Толық көшірменің атауында `_full` суффиксі бар. Бұл жағдайда тек осы көшірмені жүктеп алу жеткілікті.
    - Инкременттік көшірменің атауында `_incremental` суффиксі бар. Бүкіл тізбекті жүктеп алыңыз: базалық толық көшірмені және одан кейінгі қажеттіге дейінгі барлық инкременттік көшірмелерді.
 
-   {note:info}
+   <info>
+
+   
    Ресурс ішіндегі `parent_id` өрісі алдыңғы көшірмеге емес, восстановление нүктесіндегі ВМ ресурсына сілтеме жасайды, сондықтан ол бойынша тізбекті анықтауға болмайды.
-   {/note}
+   
+
+   </info>
 
 1. Тізбектің барлық көшірмелерінің `external_id` мәндерін толықтан таңдалғанға дейінгі ретпен жазып алыңыз (толық көшірме үшін — бір мән). Жүктеп алғанда осы мәндерді `<КӨШІРМЕ_ID>` орнына қою қажет болады.
 1. Дискінің нақты өлшемін ГБ есебінде анықтап, жазып алыңыз, себебі ол дискті жинағанда қажет болады. Мұны келесі тәсілдердің бірімен жасауға болады:
@@ -190,17 +212,17 @@
 
      Мұнда `<БАСТАПҚЫ_ДИСК_ID>` — қажетті дискінің `original_id` мәні.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading({counter(backup-download-cli-api)}. Көшірме файлдары үшін машинаны дайындаңыз)[id=backup-download-cli-api-lin]}
+## 2. Көшірме файлдары үшін машинаны дайындаңыз {params[number=1.3;position=prefix;anchor=backup-download-cli-api-lin]}
 
 1. Файлдар жүктеп алынатын Linux ОС бар жұмыс машинасын таңдаңыз.
 1. Бұл машинада жеткілікті бос орын бар-жоғын тексеріңіз: әр көшірменің сығылған `content` файлы үшін және өлшемі дискінің өлшеміне тең түпкілікті RAW-файл үшін.
 
 RAW-файл жиналғаннан кейін бірден аз орын алуы мүмкін, бірақ көшіру және конвертация кезінде ол дискінің толық өлшемін алады.
 
-## {heading({counter(backup-download-cli-api)}. Көшірме файлдарын {var(s3)}-ден жүктеп алыңыз)[id=backup-download-cli-api-download]}
+## 3. Көшірме файлдарын VK Object Storage-ден жүктеп алыңыз {params[number=1.4;position=prefix;anchor=backup-download-cli-api-download]}
 
 Көшірме файлдары `volumebackups-<ЖОБА_ID>` жүйелік бакетінде сақталады. Қалтаның аты көшірменің ID-сымен сәйкес келеді.
 
@@ -212,7 +234,7 @@ aws --endpoint-url <S3_АДРЕСІ> s3 cp s3://volumebackups-<ЖОБА_ID>/<К�
 
 Мұнда:
 
-- `<S3_АДРЕСІ>` — {var(s3)} эндпоинтінің адресі, мысалы `https://hb.ru-msk.vkcloud-storage.ru`.
+- `<S3_АДРЕСІ>` — VK Object Storage эндпоинтінің адресі, мысалы `https://hb.ru-msk.vkcloud-storage.ru`.
 - `<ЖОБА_ID>` — бұрын алған жобаның Project ID-сы.
 - `<КӨШІРМЕ_ID>` — резервтік көшірменің ID-сы:
 
@@ -227,10 +249,51 @@ aws --endpoint-url <S3_АДРЕСІ> s3 cp s3://volumebackups-<ЖОБА_ID>/<К�
 - `sha_list`,
 - `volume_metadata`.
 
-Толығырақ {linkto(../../../concepts/download-features#backup-download-features-content)[text=ВМ дискілерінің резервтік көшірмелерін {var(cloud)} сыртына тасымалдау]} бөлімінде.
+Толығырақ [ВМ дискілерінің резервтік көшірмелерін VK Cloud сыртына тасымалдау](../../../concepts/download-features#backup-download-features-content) бөлімінде.
 
 Егер көшірмелер тізбегін жүктеп алатын болсаңыз, тізбектің әр көшірмесі үшін команданы орындаңыз.
 
-## {heading({counter(backup-download-cli-api)}. Жүктеп алынған файлдарды тексеріңіз)[id=backup-download-cli-api-check]}
+## 4. Жүктеп алынған файлдарды тексеріңіз {params[number=1.5;position=prefix;anchor=backup-download-cli-api-check]}
 
-{include(/kz/_includes/_backup-download-check.md)[tags=check]}
+
+
+1. Әрбір көшірменің папкасында барлық бес файлдың (`content`, `object_segments`, `volume_segments`, `sha_list` және `volume_metadata`) бар екеніне көз жеткізіңіз. Ол үшін мына пәрменді орындаңыз:
+
+   ```console
+   ls -l ./<ПАПКА_КОПИИ>/
+   ```
+
+   Мұндағы `<ПАПКА_КОПИИ>` — көшірме файлдары орналасқан папка.
+
+1. Егер `content` файлы бөліктермен (`content1`, `content2` және т.б.) жүктелсе, оларды табиғи сұрыптаумен біріктіріңіз:
+
+   ```console
+   cat $(ls ./<ПАПКА_КОПИИ>/content[0-9]* | sort -V) > ./<ПАПКА_КОПИИ>/content
+   ```
+
+   Мұндағы `<ПАПКА_КОПИИ>` — көшірме файлдары орналасқан папка.
+
+   <warn>
+
+   
+   `-V` параметрінсіз әдеттегі `sort` сұрыптауын пайдаланбаңыз: ол файл бөліктерінің ретін бұзады және диск деректерін зақымдайды.
+   
+
+   </warn>
+
+1. `content` файлының толық жүктелгеніне көз жеткізіңіз. Ол үшін `object_segments` файлындағы соңғы элементті алып, `object_offset` және `object_length` қосындысын `content` файлының өлшемімен салыстырыңыз:
+
+   ```console
+   python3 -I - <<'EOF'
+   import json, os
+   d = "./<ПАПКА_КОПИИ>"
+   seg = json.load(open(os.path.join(d, "object_segments")))
+   last = seg[-1]
+   print("карта бойынша:", last["object_offset"] + last["object_length"],
+         "файл:", os.path.getsize(os.path.join(d, "content")))
+   EOF
+   ```
+
+   Мұндағы `<ПАПКА_КОПИИ>` — көшірме файлдары орналасқан папка.
+
+   Егер сандар сәйкес келмесе, файл толық жүктелмеген — көшірмені қайта жүктеп алыңыз.

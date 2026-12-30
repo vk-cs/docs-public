@@ -1,27 +1,40 @@
-# {heading(ВМ-ді басқару)[id=iaas-vm-manage]}
+# ВМ-ді басқару {params[number=1;position=prefix;anchor=iaas-vm-manage]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} жүйесінде виртуалды машинаның параметрлері мен күйін {ifdef(public)}[жеке кабинетте](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}жеке кабинетте{/ifdef} немесе OpenStack CLI пәрмен жолы интерфейсінің көмегімен өзгертуге болады.
 
-## {heading(Виртуалды машинаның ID мәнін алу)[id=iaas-vm-manage-id-get]}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud жүйесінде виртуалды машинаның параметрлері мен күйін [жеке кабинетте](https://kz.cloud.vk.kz/app/) немесе OpenStack CLI пәрмен жолы интерфейсінің көмегімен өзгертуге болады.
+
+## Виртуалды машинаның ID мәнін алу {params[number=1.1;position=prefix;anchor=iaas-vm-manage-id-get]}
 
 ВМ-ді OpenStack CLI арқылы басқару үшін виртуалды машинаның идентификаторы қажет.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. ВМ тізімінде идентификаторын білу қажет виртуалды машинаның атауын басыңыз.
 1. **Жалпы ақпарат** қойындысында кестеден **Виртуалды машинаның ID мәні** жолын табыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack CLI клиентін {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
+
+1. OpenStack CLI клиентін [орнатыңыз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
 1. Әрекеттердің бірін орындаңыз.
 
    - Егер ВМ атауы белгілі болса, виртуалды машина туралы ақпаратты алып, `id` жолын табыңыз:
@@ -36,17 +49,28 @@
      openstack server list
      ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## ВМ-ді іске қосу, тоқтату, қайта жүктеу {params[number=1.2;position=prefix;anchor=iaas-vm-manage-start-stop-restart]}
 
-## {heading(ВМ-ді іске қосу, тоқтату, қайта жүктеу)[id=iaas-vm-manage-start-stop-restart]}
+<info>
 
-{tabs}
 
-{tab(Жеке кабинет)}
+[Үзілетін ВМ](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) тоқтатылғанда ол хосттан түсіріледі, сондықтан қайта іске қосу кепілдендірілмейді: бос ресурстар болмаса, іске қосу қатемен аяқталады. Егер ВМ-ді бұлт тоқтатса, ол `Бұлт тоқтатты` күйінде көрсетіледі. Мұндай ВМ-ді қолмен іске қосыңыз.
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+</info>
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. ВМ күйін тәсілдердің бірімен өзгертіңіз.
 
@@ -68,11 +92,12 @@
      1. ВМ параметрлері кестесінің оң жағының үстінде қажетті әрекет белгішесін басыңыз.
      1. Әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиентін {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
+
+1. OpenStack клиентін [орнатыңыз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
 1. Қажетті команданы орындаңыз.
 
    - ВМ-ді іске қосу:
@@ -93,23 +118,30 @@
      openstack server reboot <ID_ВМ>
      ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(ВМ-ді мәжбүрлі қайта іске қосу)[id=iaas-vm-manage-restart]}
+## ВМ-ді мәжбүрлі қайта іске қосу {params[number=1.3;position=prefix;anchor=iaas-vm-manage-restart]}
 
 Егер виртуалды машина жауап бермесе, мәжбүрлі қайта іске қосуды пайдаланыңыз.
 
-{note:info}
+<info>
+
+
 ВМ-ді мәжбүрлі қайта іске қосу қуатты өшіріп-қосуға (power cycling) сәйкес келеді.<br/>Қайта жүктеу виртуалды машинаның операциялық жүйесінің дұрыс аяқталуын (graceful shutdown) білдіреді.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. ВМ-ді мәжбүрлі қайта іске қосуды тәсілдердің бірімен орындаңыз.
 
@@ -125,11 +157,12 @@
      1. ВМ параметрлері кестесінің үстінде **Тағы** түймесін басыңыз.
      1. **Мәжбүрлі қайта іске қосу** түймесін басып, әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиентін {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
+
+1. OpenStack клиентін [орнатыңыз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
 
 1. ВМ-ді мәжбүрлі қайта іске қосыңыз:
 
@@ -137,21 +170,24 @@
    openstack server reboot --hard <ID_ВМ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(ВМ-ді бұғаттау және бұғаттан шығару)[id=iaas-vm-manage-block_unblock]}
+## ВМ-ді бұғаттау және бұғаттан шығару {params[number=1.4;position=prefix;anchor=iaas-vm-manage-block_unblock]}
 
 Виртуалды машинаның күйі мен параметрлерін өзгертуге тыйым салу қажет болса, оны бұғаттаңыз.
 
 Бұғатталған виртуалды машинаны іске қосу немесе тоқтату, сондай-ақ қайта жүктеу мүмкін емес. Бұғатталған ВМ-нің дисктерін ауыстыру және желілік интерфейстер баптауларын өзгерту мүмкін емес.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. ВМ-ді тәсілдердің бірімен бұғаттаңыз немесе бұғаттан шығарыңыз.
 
@@ -167,28 +203,32 @@
      1. ВМ параметрлері кестесінің үстінде **Тағы** түймесін басыңыз.
      1. Әрекетті таңдап, растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## ВМ-ді жою {params[number=1.5;position=prefix;anchor=iaas-vm-manage-delete]}
 
-## {heading(ВМ-ді жою)[id=iaas-vm-manage-delete]}
+VK Cloud жүйесінде виртуалды машина әдепкі бойынша root-дискімен бірге жойылады. Қосымша дисктердің жойылуы тиісті саясат баптауларына байланысты.
 
-{var(cloud)} жүйесінде виртуалды машина әдепкі бойынша root-дискімен бірге жойылады. Қосымша дисктердің жойылуы тиісті саясат баптауларына байланысты.
+<err>
 
-{note:err}
+
 Жою операциясы қайтымсыз! ВМ-ді жоймас бұрын қажетті деректерді сақтаңыз.
-{/note}
+
+</err>
 
 1. Виртуалды машинаны жоюға дайындаңыз.
 
-   - Root-дискті сақтау қажет болса, оны клондаңыз немесе {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=қажет емес дискіге ауыстырыңыз]}.
-   - Сақтау қажет қосымша дисктерді {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=ВМ-ден ажыратыңыз]}.
+   - Root-дискті сақтау қажет болса, оны клондаңыз немесе [қажет емес дискіге ауыстырыңыз](../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace).
+   - Сақтау қажет қосымша дисктерді [ВМ-ден ажыратыңыз](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk).
 
      Жою саясатында `delete_on_termination`: `False` қасиеті орнатылған қосымша дисктерді ВМ-ден ажыратпауға болады.
 
-     {cut(Дисктерді жою саясатын тексеру — OpenStack CLI)}
+     <details>
+     <summary>Дисктерді жою саясатын тексеру — OpenStack CLI</summary>
 
-     1. OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+     1. OpenStack клиенті [орнатылғанына](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
      1. Команданы орындаңыз:
 
         ```console
@@ -197,15 +237,21 @@
 
         `volumes_attached` жолын табыңыз. Онда дисктердің идентификаторлары тізімделген және олардың жою саясаты — `delete_on_termination` қасиеті (`True` немесе `False`) көрсетілген.
 
-     {/cut}
+     
+     </details>
 
 1. Қажетті деректерді сақтағаннан кейін виртуалды машинаны жойыңыз.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>OpenStack CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-   1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+   1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
    1. ВМ-ді тәсілдердің бірімен жойыңыз.
 
@@ -227,34 +273,46 @@
         1. ВМ параметрлері кестесінің оң жағының үстінде себет белгішесін басыңыз.
         1. Әрекетті растаңыз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(OpenStack CLI)}
-
-   1. OpenStack клиентін {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
+   1. OpenStack клиентін [орнатыңыз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
    1. ВМ-ді жойыңыз:
 
       ```console
       openstack server delete <ID_ВМ>
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## ВМ-ді қайта атау және түрін өзгерту {params[number=1.6;position=prefix;anchor=iaas-vm-manage-rename]}
 
-## {heading(ВМ-ді қайта атау және түрін өзгерту)[id=iaas-vm-manage-rename]}
+VK Cloud жүйесінде виртуалды машинаны қайта атауға, сондай-ақ ВМ түрін — процессорлар санын (vCPU) және жедел жад көлемін (RAM) өзгертуге болады.
 
-{var(cloud)} жүйесінде виртуалды машинаны қайта атауға, сондай-ақ ВМ түрін — процессорлар санын (vCPU) және жедел жад көлемін (RAM) өзгертуге болады.
+<info>
 
-{note:info}
+
 ВМ түрін өзгерту кезінде виртуалды машина қайта жүктеледі.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. ВМ атауын немесе түрін тәсілдердің бірімен өзгертіңіз.
 
@@ -272,11 +330,12 @@
      1. Әрекетті таңдаңыз.
      1. Енгізу өрісін толтырып, **Сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиентін {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
+
+1. OpenStack клиентін [орнатыңыз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
 1. Қажетті әрекетті орындаңыз.
 
    - ВМ-ді қайта атау:
@@ -299,55 +358,72 @@
         openstack server resize --flavor <ID_ШАБЛОНА> <ID_ВМ>
         ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Биллингке арналған белгілерді орнату {params[number=1.7;position=prefix;anchor=iaas-vm-manage-labels]}
 
-{ifdef(public)}
-## {heading(Биллингке арналған белгілерді орнату)[id=iaas-vm-manage-labels]}
 
-{include(/kz/_includes/_billing-labels.md)[tags=description]}
+[Биллингке арналған белгілер](/kz/intro/billing/concepts/balance#billing-details-labels) — VK Cloud ресурстары бойынша шығыстарды талдауға және оларды логикалық топтарға бөлуге көмектесетін кілт/мән жұптары. Кілт шығыстарды топтастыратын санатқа (мысалы, жоба немесе орта), ал мән осы санаттағы көрсеткішке жауап береді. Белгілер ресурстарды тұтыну туралы [гранулярлық есепте](/kz/intro/billing/concepts/balance#billing-details) көрсетіледі.
 
-{tabs}
-{tab(Жеке кабинет)}
+Белгілерді тек бұрыннан бар ресурстар үшін орнатуға болады. Ресурста бірнеше белгі болуы мүмкін.
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. Қажетті ВМ үшін ![ ](/kz/assets/more-icon.svg "inline") басып, **Биллинг белгілерін қосу** тармағын таңдаңыз.
 1. ВМ-ге биллингке арналған белгіні мына тәсілдердің бірімен тағайындаңыз:
 
-   {include(/kz/_includes/_billing-labels.md)[tags=steps]}
+   
+   
+   - Жаңа белгі қосыңыз: белгінің кілті мен мәнін көрсетіп, ![ ](/kz/assets/plus-icon.svg "inline") белгішесін басыңыз.
+   - Бар белгіні пайдаланыңыз: **Жасалған белгілерді көрсету** опциясын қосып, қажетті белгілерді таңдаңыз.
+   
+   
 
 1. Бұл белгі осы ВМ-мен байланысты барлық ресурстарға (желілерге, дискілерге және инфрақұрылымның басқа компоненттеріне) мұралануы үшін **Ресурстың барлық байланысты сервистеріне белгілерді қосу** опциясын қосыңыз. Осылайша бұл белгі гранулярлық есепте тек осы ВМ бар жолда ғана емес, онымен байланысты барлық ресурстар бар жолдарда да көрсетіледі.
 1. **Қосу** түймесін басыңыз.
 
    Қосылған белгі ВМ жолындағы **Биллинг белгілері** бағанында көрсетіледі.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-{/ifdef}
+## Тегтерді тағайындау {params[number=1.8;position=prefix;anchor=iaas-vm-manage-tags]}
 
-## {heading(Тегтерді тағайындау)[id=iaas-vm-manage-tags]}
+Тегтер виртуалды машиналар тізімін сүзгілеуге және қажетті ВМ-ді тезірек табуға мүмкіндік береді. Бар тегтерді пайдаланыңыз немесе жаңасын жасаңыз. Тегтің атауы мен түсі [талаптарға](../../../../../computing/iaas/concepts/vm/tags#iaas-tags) сәйкес келуі керек.
 
-Тегтер виртуалды машиналар тізімін сүзгілеуге және қажетті ВМ-ді тезірек табуға мүмкіндік береді. Бар тегтерді пайдаланыңыз немесе жаңасын жасаңыз. Тегтің атауы мен түсі {linkto(../../../../../computing/iaas/concepts/vm/tags#iaas-tags)[text=талаптарға]} сәйкес келуі керек.
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. Қажетті ВМ үшін ![ ](../../../../../assets/more-icon.svg "inline") басып, **Тегтерді басқару** тармағын таңдаңыз.
 1. Қажетті тегтерді жалаушалармен белгілеңіз.
 1. Жаңа тег қосу үшін **Тег жасау** түймесін басыңыз, оның атауын енгізіңіз, түсін таңдаңыз және **Тегті қосу** түймесін басыңыз.
 1. Өзгерістерді сақтаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиентін {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
+
+1. OpenStack клиентін [орнатыңыз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
 1. Қажетті команданы орындаңыз.
 
    - ВМ тегтерінің тізімін шығару:
@@ -374,106 +450,65 @@
      openstack server unset --all-tags <ID_ВМ>
      ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{ifndef(public)}
-## {heading(ВМ метадеректерін басқару)[id=iaas-vm-manage-metadata]}
+## Құпиясөзді орнату және өзгерту {params[number=1.9;position=prefix;anchor=iaas-vm-manage-password]}
 
-ВМ-ге `кілт=мән` форматында метадеректер қосуға болады.
-
-{tabs}
-
-{tab(Жеке кабинет)}
-
-1. {var(cloud)} жеке кабинетіне өтіңіз.
-1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
-1. ВМ атауын басыңыз.
-1. **Метадеректер** қойындысына өтіңіз.
-1. Қажетті әрекетті орындаңыз:
-
-   - ВМ метадеректерін қосу:
-
-     1. **Қосу** түймесін басыңыз.
-
-        {var(cloud)} жүйесінде жасалған метадеректер болмаса, түйменің атауы — **Метадеректерді қосу**.
-
-     1. Метадеректердің атауы мен мәнін толтырыңыз.
-     1. **Метадеректерді қосу** түймесін басыңыз.
-
-   - Метадеректер мәнін өзгерту:
-
-     1. Қажетті метадеректер үшін ![ ](../../../../../assets/more-icon.svg "inline") басыңыз.
-     1. Жаңа мәнді көрсетіп, **Өзгерістерді сақтау** түймесін басыңыз.
-
-   - Метадеректерді жою:
-
-     1. Қажетті метадеректерді жалаушалармен белгілеңіз.
-     1. **Жою** түймесін басыңыз.
-     1. Әрекетті растаңыз.
-
-{/tab}
-
-{tab(OpenStack CLI)}
-
-1. OpenStack клиентін {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
-1. ВМ метадеректерін қосыңыз:
-
-   ```console
-   openstack server set --property <КЛЮЧ>=<ЗНАЧЕНИЕ> <ID_ВМ>
-   ```
-
-{/tab}
-
-{/tabs}
-{/ifndef}
-
-## {heading(Құпиясөзді орнату және өзгерту)[id=iaas-vm-manage-password]}
-
-{linkto(../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=Әдепкі тіркелгінің]} құпиясөзін ОЖ-ге алғаш рет авторизацияланғанда өзіңіз орнатуыңыз қажет. Орнатылған құпиясөзді кейін өзгертуге болады.
+[Әдепкі тіркелгінің](../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account) құпиясөзін ОЖ-ге алғаш рет авторизацияланғанда өзіңіз орнатуыңыз қажет. Орнатылған құпиясөзді кейін өзгертуге болады.
 
 Құпиясөзді орнату шарттары:
 
 - виртуалды машина іске қосылған және ОЖ жүктелу процесі аяқталған;
 - QEMU гостевой агенті орнатылып, іске қосылған (күйі — `running`).
 
-{note:info}
-{var(cloud)} бейнесінен жасалған виртуалды машиналарда QEMU гостевой агенті әдепкі бойынша бар.
-{/note}
+<info>
+
+
+VK Cloud бейнесінен жасалған виртуалды машиналарда QEMU гостевой агенті әдепкі бойынша бар.
+
+</info>
 
 QEMU гостевой агентінің күйін тексеру командасы:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Windows</tab>
+<tab>Linux</tab>
+</tablist>
+<tabpanel>
 
-{tab(Windows)}
+
 
 ```console
 sc query qemu-ga
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Linux)}
-{/ifdef}
+
 
 ```console
 systemctl status qemu-guest-agent
 ```
-{ifdef(public)}
-{/tab}
 
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
 Құпиясөзді орнату үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. Мына тәсілдердің бірін қолданыңыз:
 
@@ -491,34 +526,32 @@ systemctl status qemu-guest-agent
      1. ВМ параметрлері кестесінің үстінде немесе консоль терезесінің үстінде **Құпиясөзді орнату** түймесін басыңыз.
      1. Жаңа құпиясөзді енгізіңіз немесе **Генерациялау** түймесін басыңыз.
 
-        {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-        {note:err}
-        Құпиясөзді сақтап қойыңыз. Жүйеде құпиясөзді қалпына келтіру мүмкіндігі жоқ.
-        {/note}
-        {/ifdef}
 
      1. **Құпиясөзді орнату** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиентін {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
+
+1. OpenStack клиентін [орнатыңыз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
 1. Команданы орындаңыз:
 
    ```console
    openstack server set --root-password <ID_ВМ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Құпиясөз ұзындығы кемінде 8 таңба болуы және латын әліпбиінің әріптерін, сандар мен арнайы таңбаларды `!`, `"`, `#`, `$`, `%`, `&`, `(`, `)`, `*`, `+`, `,`, `-`, `.`, `:`, `;`, `<`, `=`, `>`, `?`, `@`, `[`, `]`, `^`, `_`, `` ` ``, `{`, `}`, `~` қамтуы керек.
-{/note}
 
-## {heading(Кілт бойынша ВМ-ге қолжетімділікті қалпына келтіру)[id=iaas-vm-manage-recovery-access-key]}
+</info>
+
+## Кілт бойынша ВМ-ге қолжетімділікті қалпына келтіру {params[number=1.10;position=prefix;anchor=iaas-vm-manage-recovery-access-key]}
 
 Кілттік жұпты пайдаланып Linux виртуалды машинасына SSH арқылы қолжетімділікті қалпына келтіру үшін ОЖ пайдаланушысының құпиясөзін білу қажет.
 
@@ -534,18 +567,17 @@ systemctl status qemu-guest-agent
      - `<ПРИВАТНЫЙ_КЛЮЧ>` — жеке кілт файлының атауы.
      - `<ПУБЛИЧНЫЙ_КЛЮЧ>` — публикалық кілт файлының атауы.
 
-   - Жеке кілт файлы жоғалған болса, {ifdef(public)}{linkto(../../../../../tools-for-using-services/vk-cloud-account/instructions/account-manage/keypairs#vk-cloud-account-manage-keypairs-create)[text=жаңа кілттік жұп жасаңыз]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/account-manage-private/keypairs-private#vk-cloud-account-manage-keypairs-create)[text=жаңа кілттік жұп жасаңыз]}{/ifdef}.
+   - Жеке кілт файлы жоғалған болса, [жаңа кілттік жұп жасаңыз](../../../../../tools-for-using-services/vk-cloud-account/instructions/account-manage/keypairs#vk-cloud-account-manage-keypairs-create).
 
-   {ifdef(public)}
 1. Публикалық кілт файлына сілтеме жасаңыз.
 
-   1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+   1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
-   1. Бар бакетті пайдаланыңыз немесе {linkto(../../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=жаңасын жасаңыз]}.
-   1. Бакетке публикалық кілті бар файлды {linkto(../../../../../storage/s3/instructions/objects/upload-object#s3-instructions-upload-object)[text=қосыңыз]}.
-   1. Осы файлға сілтеме бойынша {linkto(../../../../../storage/s3/instructions/access-management/signed-url#s3-instructions-signed-url)[text=қолжетімділікті қосыңыз]}.
+   1. Бар бакетті пайдаланыңыз немесе [жаңасын жасаңыз](../../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket).
+   1. Бакетке публикалық кілті бар файлды [қосыңыз](../../../../../storage/s3/instructions/objects/upload-object#s3-instructions-upload-object).
+   1. Осы файлға сілтеме бойынша [қолжетімділікті қосыңыз](../../../../../storage/s3/instructions/access-management/signed-url#s3-instructions-signed-url).
    1. Публикалық кілт файлына сілтемені көшіріп алыңыз.
-   {/ifdef}
+   
 
 1. Публикалық кілтті виртуалды машинаға жүктеңіз.
 
@@ -581,64 +613,117 @@ systemctl status qemu-guest-agent
       - `<ЛОГИН>` — логин.
       - `<IP-АДРЕС>` — ВМ-нің сыртқы IP-мекенжайы.
 
-## {heading(Дискіні ВМ-ге қосу)[id=iaas-vm-manage-mount-disk]}
+## Дискіні ВМ-ге қосу {params[number=1.11;position=prefix;anchor=iaas-vm-manage-mount-disk]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
 1. Диск қосу қажет ВМ атауын басыңыз.
 1. **Дискілер** қойындысына өтіңіз.
 1. Дискіні ВМ-ге қосыңыз:
 
-   {tabs}
-
-   {tab(Бар диск)}
+   <tabs>
+   <tablist>
+   <tab>Бар диск</tab>
+   <tab>Жаңа диск</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. **Дискіні қосу** түймесін басыңыз.
    1. Ашылған терезеде ВМ-ге қосу қажет дискіні тізімнен таңдап, **Дискіні қосу** түймесін басыңыз.
 
-   {/tab}
-
-   {tab(Жаңа диск)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. **Дискіні жасау** түймесін басыңыз.
 
-   {include(../../../../../_includes/_disk_params.md)[tags=vm]}
+   
+   1. Дискі параметрлерін көрсетіңіз:
+   
+      - **Диск атауы**: міндетті өріс. Қажет болса, **Сипаттама қосу** түймесін басып, ашылған өріске мәтін енгізіңіз.
+      
+      - **Дереккөз**: параметр үшін тиісті опцияны таңдаңыз:
+   
+        - **Бос диск**: **Диск түрі** және **Қолжетімділік аймағы** параметрлерін толтырыңыз.
+        - **Диск снапшоты**: **Снапшоттар тізімі** өрісінде диск жасау қажет снапшотты таңдаңыз.
+        - **Диск образы**: **Диск түрі**, **Қолжетімділік аймағы** және **Диск образы** параметрлерін толтырыңыз.
+        - **Диск**: **Клондауға арналған диск** өрісінде қажетті дискіні таңдаңыз.
+      
+      - **Диск өлшемі**: диск өлшемін гигабайтпен көрсетіңіз.
+      
+   
+        Дискінің ең үлкен өлшемі [шектелген](/kz/tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-vm-no-quotas-limits). Көлемі үлкенірек дискісі бар ВМ жасау үшін [OpenStack CLI](/kz/tools-for-using-services/cli/openstack-cli#tools-cli-openstack) пайдаланыңыз.
+   
+      - **Жүктелетін диск**: дискіні жүктелетін ету қажет болса, осы опцияны қосыңыз.
+   
+        <info>
+
+        
+        Жүктелетін дискіні ВМ-нің root-дискісі ретінде пайдалануға немесе операциялық жүйе жүктелетін қосымша диск ретінде ВМ-ге қосуға болады.
+        
+
+        </info>
+      
+   
+   
+        
+      - **Дискіні инстансқа қосу** опциясын қосып, **Инстансты таңдаңыз** өрісінде қажетті ВМ-ді таңдаңыз.
+      
+   
 
    1. **Дискіні жасау** түймесін басыңыз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
-1. Диск жасалмаған болса, оны {linkto(../../../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create)[text=жасаңыз]}. Оның ID мәнін сақтаңыз.
-1. Дискіні ВМ-ге {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk)[text=қосыңыз]}.
+1. OpenStack клиенті [орнатылғанына](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+1. Диск жасалмаған болса, оны [жасаңыз](../../../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create). Оның ID мәнін сақтаңыз.
+1. Дискіні ВМ-ге [қосыңыз](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
-ВМ-ге байланыстырмай диск жасау {linkto(../../../../../computing/iaas/instructions/volumes#iaas-volumes)[text=Дискілер]} бөлімінде сипатталған.
-{/note}
 
-## {heading(Оқиғалар журналын қарау)[id=iaas-vm-manage-view-logs]}
+ВМ-ге байланыстырмай диск жасау [Дискілер](../../../../../computing/iaas/instructions/volumes#iaas-volumes) бөлімінде сипатталған.
+
+</info>
+
+## Оқиғалар журналын қарау {params[number=1.12;position=prefix;anchor=iaas-vm-manage-view-logs]}
 
 Оқиғалар журналында ВМ күйінің өзгеруі және пайдаланушы әрекеттері туралы ақпарат қамтылған.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиентін {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
+
+1. OpenStack клиентін [орнатыңыз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және егер бұрын жасалмаса, жобада аутентификациядан өтіңіз.
 1. Қажетті команданы орындаңыз.
 
    - Оқиғалар журналын қарау (кеңейтілген формат):
@@ -667,16 +752,15 @@ systemctl status qemu-guest-agent
 - `create` — ВМ жасау;
 - `live-migration` — ВМ миграциясы.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(ВМ-ді басқа жобаға көшіру)[id=iaas-vm-manage-transfer]}
+## ВМ-ді басқа жобаға көшіру {params[number=1.13;position=prefix;anchor=iaas-vm-manage-transfer]}
 
 Виртуалды машинаны жобалар арасында көшіру оның дискісінің көшірмесін жасау және осы көшірмеден жаңа ВМ іске қосу арқылы орындалады.
 
-1. ВМ дискісінің көшірмесін образ түрінде {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create)[text=жасаңыз]}.
-1. Жасалған образды кейіннен пайдалану үшін {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-export)[text=экспорттаңыз]}.
+1. ВМ дискісінің көшірмесін образ түрінде [жасаңыз](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create).
+1. Жасалған образды кейіннен пайдалану үшін [экспорттаңыз](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-export).
 1. ВМ-ді көшіру қажет жобаны таңдаңыз.
-1. Образды қажетті жобаға {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import)[text=импорттаңыз]}.
-1. Образдан жаңа ВМ {linkto(../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жайыңыз]}.
+1. Образды қажетті жобаға [импорттаңыз](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import).
+1. Образдан жаңа ВМ [жайыңыз](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create).

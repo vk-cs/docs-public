@@ -1,6 +1,13 @@
-# {heading(Образті өшіру кезіндегі 403 қатесі)[id=iaas-error-image-deleting]}
+# Образті өшіру кезіндегі 403 қатесі {params[number=1;position=prefix;anchor=iaas-error-image-deleting]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Образті өшіруге тырысқанда `403 Forbidden` қатесі пайда болады.
 
@@ -9,7 +16,7 @@
 - Образ қолданылуда. Одан осы образден жасалған дисктер немесе виртуалды машиналар тәуелді.
 - Образ ортақ (`shared`) және басқа жобаныкы. Оны тек ие болушы жоба өшіре алады.
 
-### {heading(Шешу)[id=iaas-error-image-deleting-solution]}
+### Шешу {params[anchor=iaas-error-image-deleting-solution]}
 
 1. Образті ол жасалған жобада өшіріп жатқаныңызға көз жеткізіңіз.
 

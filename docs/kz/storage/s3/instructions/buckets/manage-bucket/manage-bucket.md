@@ -1,24 +1,30 @@
-# {heading(Бакетті басқару)[id=s3-instructions-manage-bucket]}
+# Бакетті басқару {params[number=1;position=prefix;anchor=s3-instructions-manage-bucket]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Бакеттер тізімін көру)[id=s3-instructions-manage-bucket-view]}
 
-{tabs}
+<info>
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
+Жасанды интеллект көмегімен аударылған мақала.
 
-1. {var(cloud)} жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
+</info>
 
-{/ifdef}
+## Бакеттер тізімін көру {params[number=1.1;position=prefix;anchor=s3-instructions-manage-bucket-view]}
 
-{ifdef(s3,s3-pdf)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>AWS CLI</tab>
+<tab>Golang SDK</tab>
+<tab>Python SDK</tab>
+</tablist>
+<tabpanel>
 
-1. IAM Only жеке кабинетына {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
 
-{/ifdef}
+
+
+1. VK Cloud жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
+
 
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз. Жобадағы бакеттер тізімі ашылады.
@@ -27,34 +33,20 @@
    - Өсу реті бойынша сұрыптау тәртібі: `a`–`z` / `-` / `.` / `0`–`9`.
    - Кему реті бойынша сұрыптау тәртібі: `9`–`0` / `.` / `-` / `z`–`a`.
 
-   {note:warn}
+   <warn>
+
+   
    Сұрыптау тізімнің толық көлеміне емес, тек экранға шығарылған бөлігіне ғана әсер етеді.
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{ifdef(s3,s3-pdf)}
+</tabpanel>
+<tabpanel>
 
-{tab(Файлдық менеджер)}
 
-{note:warn}
-Осы жерде және әрі қарай біз «CloudBerry Explorer for Amazon S3» файлдық менеджерін пайдаланамыз. Егер сіз басқа файлдық менеджерді пайдалансаңыз, оның интерфейсі мен элементтерінің атаулары осы нұсқаулықта қолданылғаннан өзгеше болуы мүмкін.
-{/note}
 
-{var(s3)} бакеттерінің қасиеттерін, соның ішінде нұсқаларды басқару параметрлерін, тегтерді, әдепкі шифрлауды, журнал жүргізуді, хабарландыруларды және т.б. көруге және баптауға болады.
-
-Файлдық менеджер көмегімен бакет қасиеттерін көру үшін мына әрекеттерді орындаңыз:
-
-1. Жобаңыз ашылған файлдық менеджер панелінде қажетті бакетті таңдап, тінтуірдің оң жақ батырмасымен контекстік мәзірді шақырыңыз. Контекстік мәзірден **Properties** тармағын таңдаңыз.
-1. Ашылған терезеде бакеттің қасиеттерін көруге болады.
-
-{/tab}
-
-{/ifdef}
-
-{tab(AWS CLI)}
-
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз.
 1. Консолда команданы орындаңыз:
 
    ```console
@@ -63,17 +55,15 @@
 
    Мұнда:
 
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпоинтінің мекенжайы. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Бакеттер тізімін көру командасының мысалы)}
+   <details>
+   <summary>Бакеттер тізімін көру командасының мысалы</summary>
+
 
    Команда мысалы:
 
@@ -90,16 +80,18 @@
    2024-03-18 16:00:57 bucket-4
    ```
 
-   {/cut}
+   
+   </details>
 
 Бакеттер тізімін шығару командасының барлық параметрлерінің сипаттамасы [AWS CLI ресми құжаттамасында](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/ls.html) қолжетімді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Golang SDK)}
 
-1. Әлі орнатылмаған болса, Go үшін {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} орнатыңыз және баптаңыз.
-1. Бұрын жасалмаса, {var(s3)} қосылым деректерін {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=қоршаған орта айнымалыларына]} немесе баптау файлына қосыңыз.
+
+1. Әлі орнатылмаған болса, Go үшін [SDK](../../../connect/s3-sdk#s3-connect-sdk) орнатыңыз және баптаңыз.
+1. Бұрын жасалмаса, VK Object Storage қосылым деректерін [қоршаған орта айнымалыларына](../../../connect/s3-sdk#s3-connect-sdk) немесе баптау файлына қосыңыз.
 1. Өз жобаңызға код қосыңыз:
 
    ```go
@@ -132,8 +124,7 @@
 		   }
 	   }
    }
-   ```
-   {ifdef(public)} 
+   ``` 
    `vkCloudHotboxEndpoint` және `defaultRegion` айнымалыларының мәндері аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions) сәйкес болуы тиіс:
 
    - `vkCloudHotboxEndpoint`:
@@ -145,16 +136,17 @@
 
       - `ru-msk` — Мәскеу өңірі үшін;
       - `kz-ast` — Қазақстан өңірі үшін.
-   {/ifdef}
+   
 
 `ListBuckets` командасы [aws-sdk-go кітапханасының ресми құжаттамасында](https://docs.aws.amazon.com/sdk-for-go/api/service/s3/#S3.ListBuckets) толық сипатталған.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python SDK)}
 
-1. Әлі орнатылмаған болса, Python үшін {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} орнатыңыз және баптаңыз.
-1. Бұрын жасалмаса, {var(s3)} қосылым деректерін {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=қоршаған орта айнымалыларына]} немесе баптау файлына қосыңыз.
+
+1. Әлі орнатылмаған болса, Python үшін [SDK](../../../connect/s3-sdk#s3-connect-sdk) орнатыңыз және баптаңыз.
+1. Бұрын жасалмаса, VK Object Storage қосылым деректерін [қоршаған орта айнымалыларына](../../../connect/s3-sdk#s3-connect-sdk) немесе баптау файлына қосыңыз.
 1. Өз жобаңызға код қосыңыз:
 
    ```python
@@ -168,42 +160,40 @@
    for key in response['Buckets']:
      print(key['Name'])
    ```
-   {ifdef(public)}
-   `endpoint_url` айнымалысының мәні аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   `endpoint_url` айнымалысының мәні аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
    - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
    - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-   {/ifdef}
+   
 
 `list_buckets` командасы [boto3 кітапханасының ресми құжаттамасында](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/client/list_buckets.html) толық сипатталған.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Бакеттің нұсқаларын басқаруды баптау {params[number=1.2;position=prefix;anchor=s3-instructions-manage-bucket-versioning]}
 
-## {heading(Бакеттің нұсқаларын басқаруды баптау)[id=s3-instructions-manage-bucket-versioning]}
+VK Object Storage бакет нысандарының [нұсқаларын басқаруды](../../../concepts/versioning#s3-concepts-versioning) қосуға мүмкіндік береді, бұл өзгерістер тарихын сақтауға және кездейсоқ жою немесе қайта жазудан қорғануға мүмкіндік береді.
 
-{var(s3)} бакет нысандарының {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=нұсқаларын басқаруды]} қосуға мүмкіндік береді, бұл өзгерістер тарихын сақтауға және кездейсоқ жою немесе қайта жазудан қорғануға мүмкіндік береді.
+<warn>
 
-{note:warn}
+
 Нұсқаларды басқаруды қосқаннан кейін оны өшіру мүмкін емес, тек уақытша тоқтатуға болады.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
+1. VK Cloud жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
 
-1. IAM Only жеке кабинетына {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -217,16 +207,23 @@
 
    Нысандарды блоктау қосылған болса, бакеттің нұсқаларын басқаруды тоқтатуға болмайды.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз.
 1. Консольді ашып, қажетті әрекетті орындаңыз:
 
-   {tabs}
-
-   {tab(Қосу)}
+   <tabs>
+   <tablist>
+   <tab>Қосу</tab>
+   <tab>Уақытша тоқтату</tab>
+   <tab>Күйді білу</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    aws s3api put-bucket-versioning \
@@ -238,17 +235,15 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — нұсқаларды басқару күйін өзгерту қажет бакеттің аты.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпоинтінің мекенжайы. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Нұсқаларды басқаруды қосу командасының мысалы)}
+   <details>
+   <summary>Нұсқаларды басқаруды қосу командасының мысалы</summary>
+
 
    Команда мысалы:
 
@@ -261,11 +256,15 @@
 
    Команда жауап шығармайды.
 
-   {/cut}
+   
+   </details>
 
-   {/tab}
-
-   {tab(Уақытша тоқтату)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    aws s3api put-bucket-versioning \
@@ -277,17 +276,15 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — нұсқаларды басқару күйін өзгерту қажет бакеттің аты.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпоинтінің мекенжайы. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Нұсқаларды басқаруды уақытша тоқтату командасының мысалы)}
+   <details>
+   <summary>Нұсқаларды басқаруды уақытша тоқтату командасының мысалы</summary>
+
 
    Команда мысалы:
 
@@ -300,11 +297,15 @@
 
    Команда жауап шығармайды.
 
-   {/cut}
+   
+   </details>
 
-   {/tab}
-
-   {tab(Күйді білу)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    aws s3api get-bucket-versioning \
@@ -315,17 +316,15 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — нұсқаларды басқару күйін білу қажет бакеттің аты.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпоинтінің мекенжайы. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің нақты форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Команда мен жауаптың мысалы)}
+   <details>
+   <summary>Команда мен жауаптың мысалы</summary>
+
 
    Команда мысалы:
 
@@ -345,37 +344,34 @@
 
    Бакеттің нұсқаларын басқару ешқашан қосылмаған болса, жауапта `Status` өрісі болмайды.
 
-   {/cut}
+   
+   </details>
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
-
-{/tabs}
-
-## {heading(Домен байланыстыру)[id=s3-instructions-manage-bucket-domain]}
+## Домен байланыстыру {params[number=1.3;position=prefix;anchor=s3-instructions-manage-bucket-domain]}
 
 Доменді бакетке байланыстыру бакет нысандарына сіздің доменіңіз арқылы қол жеткізуге, сонымен қатар бакетті сайтыңыздың репозиторийі ретінде пайдалануға мүмкіндік береді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+
 
 1. Бұрын жасалмаса, кез келген домендік атаулар регистраторында доменді тіркеп алыңыз. Үшінші деңгейдегі және одан жоғары домендерді ғана байланыстыруға болады, мысалы: `mysite.mycompany.ru`, `my.site.mycompany.ru`.
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Cloud жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетына {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -388,45 +384,136 @@
 1. Ашылған терезеде `<ИМЯ_БАКЕТА>.<ENDPOINT_ДОМЕН>` түріндегі CNAME-жазба мәнін көшіріп алыңыз. Жазба мысалы: `mybucket.hb.ru-msk.vkcloud-storage.ru`.
 1. Доменіңіздің провайдерінің жеке кабинетына өтіңіз. Доменіңіз үшін кез келген CNAME-жазбаны қосыңыз, жазба мәні ретінде көшірілген мәтінді қойыңыз.
 1. Өзгерістер күшіне енгенін күтіңіз. Әдетте бұл 15–20 минутты алады.
-1. {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} жеке кабинетына қайта оралыңыз. **Домен** өрісінде доменіңіздің атын көрсетіңіз.
+1. VK Cloud жеке кабинетына қайта оралыңыз. **Домен** өрісінде доменіңіздің атын көрсетіңіз.
 
 Байланыстыруғаннан кейін бакет `http://<ИМЯ_БАКЕТА>.<ИМЯ_ДОМЕНА>` түріндегі сілтеме арқылы қолжетімді болады, мысалы `http://mybucket.mysite.mycompany.ru`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<warn>
 
-{note:warn}
+
 Егер бакет атында нүкте болса, ол тек HTTP хаттамасын пайдаланғанда ғана қолжетімді болады. HTTPS хаттамасын пайдалану үшін SSL-сертификат орнатыңыз.
-{/note}
 
-{ifdef(public)}
+</warn>
 
-## {heading(CDN пайдалану)[id=s3-instructions-manage-bucket-cdn]}
 
-{include(../../../_includes/_s3-create-cdn.md)[tags=s3_create_cdn_all,s3_create_cdn_s3]}
+## CDN пайдалану {params[number=1.4;position=prefix;anchor=s3-instructions-manage-bucket-cdn]}
 
-{/ifdef}
 
-## {heading(Жергілікті каталогты бакетпен синхрондау)[id=s3-instructions-manage-bucket-sync]}
 
-{var(s3)} бакет нысандарын жергілікті каталог файлдарымен синхрондауға мүмкіндік береді. Синхрондау кезінде {var(s3)} файлдың немесе нысанның бар-жоғын, олардың өлшемін және соңғы өзгеру күнін тексереді. Салыстыру команда немесе сұрау орындалған сәтте жүргізіледі. Командаға немесе сұрауға байланысты бакеттің немесе жергілікті каталогтың мазмұны жаңартылады.
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-### {heading(Жергілікті каталогты бакетке сәйкес жаңарту)[id=s3-instructions-manage-bucket-sync-local]}
 
-{tabs}
 
-{tab(AWS CLI)}
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. Қажетті бакет орналасқан жобаны таңдаңыз. Егер сізде әлі бакет болмаса, [оны жасаңыз](../../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket).
+1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
+1. Бакет баптауларына келесі тәсілдердің бірімен өтіңіз:
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
+   - Қажетті бакет үшін ![ ](../../../../../assets/more-icon.svg "inline") түймесін басып, **Баптаулар** тармағын таңдаңыз.
+   - Қажетті бакеттің атауын басыңыз, содан кейін бакет бетінде **Бакет баптаулары** түймесін басыңыз.
+
+
+1. **CDN** қойындысына өтіңіз.
+1. **Осы бакет үшін CDN пайдалану** опциясын таңдаңыз.
+
+   Бакет CDN-ресурс үшін дереккөз (origin) ретінде әрекет ете алуы үшін, осы бакетке [объектілерді қосу](../../../../../storage/s3/instructions/objects/upload-object#s3-instructions-upload-object) кезінде ACL `public-read` таңдаңыз.
+
+
+1. Бір немесе бірнеше персонал доменді баптаңыз.
+
+   1. CDN үшін пайдаланылатын домендерді көрсетіңіз. Осы домендер арқылы контент сұралғанда, контент CDN көмегімен жеткізіледі.
+
+      **Персонал домен** өрісінде бір доменді көрсетуге болады. Доменнің толық біліктелген атауын (FQDN) пайдаланыңыз. Оған түбірлік домен атауын қоспаңыз: `cdn.example.com` түріндегі жазба рұқсат етіледі, бірақ `cdn.example.com.` емес.
+
+      Бірнеше доменді көрсету үшін ![plus-icon](../../../../../assets/plus-icon.svg "inline") **Домен қосу** түймесін басыңыз. Қажет емес домендерді олардың жанындағы ![trash-icon](../../../../../assets/trash-icon.svg "inline") белгішесін басу арқылы жоюға болады.
+
+
+
+      <warn>
+
+      
+      CDN-ресурс жасалғаннан кейін бұл персонал домендерді өзгерту мүмкін болмайды.
+      
+
+      </warn>
+
+   1. Көрсетілген домендер үшін CNAME жазбасында көрсету қажет қызметтік домен атауын сақтаңыз.
+
+      Осы ақпарат бар кеңес төменде келтірілген.
+
+   1. Әрбір персонал домен үшін DNS-аймақ баптауларында CNAME жазбасын қосыңыз. Қызметтік домен атауын псевдоним ретінде пайдаланыңыз.
+
+      Егер сіз VK Cloud DNS сервисін пайдалансаңыз, [нұсқаулықты](../../../../../networks/dns/instructions/publicdns/records#dns-records-add) орындаңыз.
+
+
+      CNAME жазбаларын CDN-ресурс жасалғаннан кейін де қосуға болады.
+
+1. Ашылмалы тізімнен кэштің қажетті өмір сүру уақытын таңдаңыз.
+
+   Бұл параметр келесі HTTP статустары бар жауаптарды берілген уақыт ішінде кэштеуге мүмкіндік береді: [200](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200), [201](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201), [204](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/204), [206](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/206), [301](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301), [302](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302), [303](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/303), [304](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/304), [307](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/307), [308](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/308).
+
+   Басқа статустары бар жауаптар кэштелмейді.
+
+   (Міндетті емес) **Кэшлемеу** тармағын таңдау арқылы кэштеуді толық өшіруге болады.
+
+1. **Өзгерістерді сақтау** түймесін басыңыз.
+1. Бакет үшін дереккөздер тобы мен CDN-ресурс жасалғанын күтіңіз. Жасалған объектілер жеке кабинеттегі **CDN** бөлімінде қолжетімді болады.
+1. Host тақырыбын `<ИМЯ_БАКЕТА>.<ДОМЕН_СЕРВИСА>` форматында [орнатыңыз](../../../../../networks/cdn/instructions/manage-cdn/origin-settings#cdn-origin-settings-host-header).
+
+   Мұнда:
+
+   - `<ИМЯ_БАКЕТА>` — қажетті контенті бар VK Object Storage бакетінің атауы.
+   - `<ДОМЕН_СЕРВИСА>` — VK Object Storage сервисінің домені, аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
+     - `hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
+     - `hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
+
+</tabpanel>
+</tabs>
+
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Жергілікті каталогты бакетпен синхрондау {params[number=1.5;position=prefix;anchor=s3-instructions-manage-bucket-sync]}
+
+VK Object Storage бакет нысандарын жергілікті каталог файлдарымен синхрондауға мүмкіндік береді. Синхрондау кезінде VK Object Storage файлдың немесе нысанның бар-жоғын, олардың өлшемін және соңғы өзгеру күнін тексереді. Салыстыру команда немесе сұрау орындалған сәтте жүргізіледі. Командаға немесе сұрауға байланысты бакеттің немесе жергілікті каталогтың мазмұны жаңартылады.
+
+### Жергілікті каталогты бакетке сәйкес жаңарту {params[number=1.5.1;position=prefix;anchor=s3-instructions-manage-bucket-sync-local]}
+
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз.
 1. Консолда бакетпен синхрондау қажет жергілікті каталогқа өтіңіз.
-1. Консолда {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+1. Консолда [шифрлау режиміне](../../../concepts/encryption#s3-concepts-encryption) байланысты команданы орындаңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Шифрсыз немесе SSE-S3</tab>
+   <tab>SSE-C</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Шифрсыз немесе SSE-S3)}
-
-   Бакеттегі нысандар шифрланбаған болса немесе {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрланған болса, команданы пайдаланыңыз. Сұрауда кілтті көрсету қажет емес.
+   Бакеттегі нысандар шифрланбаған болса немесе [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) режимінде шифрланған болса, команданы пайдаланыңыз. Сұрауда кілтті көрсету қажет емес.
 
    ```console
    aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL>
@@ -435,16 +522,19 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — жергілікті директорияны синхрондау керек бакеттің атауы.
-   - `<ENDPOINT_URL>` — {var(s3)} эндпоинтінің мекенжайы. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпоинтінің мекенжайы. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-C)}
-
-   Бакеттегі нысандар {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрланған болса, команданы пайдаланыңыз. Сұрауда нысандарды шифрлау үшін қолданылған кілтті көрсету қажет.
+   Бакеттегі нысандар [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) режимінде шифрланған болса, команданы пайдаланыңыз. Сұрауда нысандарды шифрлау үшін қолданылған кілтті көрсету қажет.
 
    ```console
    aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL> --sse-c AES256 --sse-c-key fileb://<ФАЙЛ_КЛЮЧА>
@@ -453,23 +543,30 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — жергілікті каталогты синхрондау қажет бакеттің аты.
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-   - `--sse-c AES256` — жүктеп алынатын нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді. `--sse-c-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+   - `--sse-c AES256` — жүктеп алынатын нысандарды [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) шифрлау режимін көрсетеді. `--sse-c-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
 
-     {note:warn}
-     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
-     {/note}
+     <warn>
+
+     
+     Шифрлау кілті VK Object Storage қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     
+
+     </warn>
 
    - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — нысандарды шифрлау үшін қолданылған шифрлау кілті. `<ФАЙЛ_КЛЮЧА>` — ұзындығы 256 бит кілті бар файлға апаратын жол.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   <details>
+   <summary>Жергілікті каталогты бакетке сәйкес жаңарту командасының мысалы</summary>
 
-   {cut(Жергілікті каталогты бакетке сәйкес жаңарту командасының мысалы)}
 
    Команда мысалы:
 
@@ -483,27 +580,37 @@
    download: s3://example-bucket/my-object.pdf to .\my-object.pdf
    ```
 
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Бакетті жергілікті каталогқа сәйкес жаңарту {params[number=1.5.2;position=prefix;anchor=s3-instructions-manage-bucket-sync-bucket]}
 
-### {heading(Бакетті жергілікті каталогқа сәйкес жаңарту)[id=s3-instructions-manage-bucket-sync-bucket]}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз.
 1. Консолда бакетпен синхрондау қажет жергілікті каталогқа өтіңіз.
-1. Консолда {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрлау режиміне]} байланысты команданы орындаңыз:
+1. Консолда [шифрлау режиміне](../../../concepts/encryption#s3-concepts-encryption) байланысты команданы орындаңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Шифрсыз</tab>
+   <tab>SSE-S3</tab>
+   <tab>SSE-C</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Шифрсыз)}
-
-   Жүктелетін нысандарды шифрлау қажет болмаса, команданы пайдаланыңыз. Нысандар тек бакет үшін әдепкі SSE-S3 шифрлауы {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болғанда ғана шифрланады.
+   Жүктелетін нысандарды шифрлау қажет болмаса, команданы пайдаланыңыз. Нысандар тек бакет үшін әдепкі SSE-S3 шифрлауы [қосылған](../../buckets/manage-encryption#s3-instructions-manage-encryption) болғанда ғана шифрланады.
 
    ```console
    aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL>
@@ -512,16 +619,19 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — жергілікті каталогты синхрондау қажет бакеттің аты.
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-S3)}
-
-   Жүктелетін нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілттерін {var(s3)} басқарады, сондықтан кілтті көрсету қажет емес.
+   Жүктелетін нысандарды [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілттерін VK Object Storage басқарады, сондықтан кілтті көрсету қажет емес.
 
    ```console
    aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL> --sse AES256
@@ -530,17 +640,20 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — жергілікті каталогты синхрондау қажет бакеттің аты.
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-   - `--sse AES256` — жүктелетін нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлау режимін көрсетеді: нысандар {var(s3)} басқаратын кілттермен шифрланады. Бакет үшін әдепкі шифрлау {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=қосылған]} болса, параметр қажет емес.
+   - `--sse AES256` — жүктелетін нысандарды [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) шифрлау режимін көрсетеді: нысандар VK Object Storage басқаратын кілттермен шифрланады. Бакет үшін әдепкі шифрлау [қосылған](../../buckets/manage-encryption#s3-instructions-manage-encryption) болса, параметр қажет емес.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-C)}
-
-   Жүктелетін нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілтін өзіңіз жасап, өзіңіз сақтауыңыз керек.
+   Жүктелетін нысандарды [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) режимінде шифрлау үшін команданы пайдаланыңыз. Шифрлау кілтін өзіңіз жасап, өзіңіз сақтауыңыз керек.
 
    ```console
    aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL> --sse-c AES256 --sse-c-key fileb://<ФАЙЛ_КЛЮЧА>
@@ -549,23 +662,30 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — жергілікті каталогты синхрондау қажет бакеттің аты.
-   - `<ENDPOINT_URL>` — аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-   - `--sse-c AES256` — жүктелетін нысандарды {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлау режимін көрсетеді: нысандар сіз сұрауда беретін кілтпен шифрланады. `--sse-c-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
+   - `--sse-c AES256` — жүктелетін нысандарды [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) шифрлау режимін көрсетеді: нысандар сіз сұрауда беретін кілтпен шифрланады. `--sse-c-key` параметрімен бірге көрсету керек. SSE-C бар сұраулар тек HTTPS арқылы орындалады, сондықтан `https://` хаттамасы бар эндпоинтті пайдаланыңыз.
 
-     {note:warn}
-     Шифрлау кілті {var(s3)} қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
-     {/note}
+     <warn>
+
+     
+     Шифрлау кілті VK Object Storage қызметінде сақталмайды. Кілт жоғалса, деректерді қалпына келтіру мүмкін емес.
+     
+
+     </warn>
 
    - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — SSE-C шифрлау кілті. `<ФАЙЛ_КЛЮЧА>` — ұзындығы 256 бит кілті бар файлға апаратын жол. AWS CLI кілтті Base64 түрінде өзі кодтайды және оның MD5 хешін береді.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   <details>
+   <summary>Бакетті жергілікті каталогқа сәйкес жаңарту командасының мысалы</summary>
 
-   {cut(Бакетті жергілікті каталогқа сәйкес жаңарту командасының мысалы)}
 
    Команда мысалы:
 
@@ -579,43 +699,40 @@
    upload: .\my-file.svg to s3://example-bucket/my-file.svg
    ```
 
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Бакетті өшіру {params[number=1.6;position=prefix;anchor=s3-instructions-manage-bucket-delete]}
 
-## {heading(Бакетті өшіру)[id=s3-instructions-manage-bucket-delete]}
 
-{ifdef(public)}
+<warn>
 
-{note:warn}
+
 Backup сақтау класы бар бакетті өшіруге болмайды. Оның құрамындағы нысандарды резервтік көшірмелеу қызметі арқылы өшіруге болады.
-{/note}
 
-{/ifdef}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+
 
 Бұл топтық операция: қажет болған жағдайда бірнеше бакетті бірден өшіруге болады, оларды құсбелгілер арқылы таңдау арқылы.
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
-1. Өшіру қажет бакеттен бұрын өшілмеген болса, {linkto(../../objects/manage-object#s3-instructions-manage-object-delete)[text=нысандарды өшіріңіз]}.
+1. Өшіру қажет бакеттен бұрын өшілмеген болса, [нысандарды өшіріңіз](../../objects/manage-object#s3-instructions-manage-object-delete).
 1. Бакетті келесі тәсілдердің бірімен өшіріңіз:
 
    - Қажетті бакет үшін ![ ](../../../assets/more-icon.svg "inline") түймесін басып, **Өшіру** тармағын таңдаңыз.
@@ -623,26 +740,12 @@ Backup сақтау класы бар бакетті өшіруге болмай
 
 1. Өшіруді растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{ifdef(s3,s3-pdf)}
 
-{tab(Файлдық менеджер)}
 
-{note:warn}
-Осы жерде және әрі қарай біз «CloudBerry Explorer for Amazon S3» файлдық менеджерін қолданамыз. Егер сіз басқа файлдық менеджерді қолдансаңыз, оның интерфейсі және элементтерінің атаулары осы нұсқаулықта қолданылғандардан өзгеше болуы мүмкін.
-{/note}
-
-1. Жобаңыз ашылған файлдық менеджер панелінде қажетті бакетті таңдап, тінтуірдің оң жақ батырмасымен контекстік мәзірді шақырыңыз. Контекстік мәзірде **Delete** тармағын таңдаңыз.
-1. Содан кейін диалогтік терезеде **Yes** түймесін басып, өшіруді растаңыз.
-
-{/tab}
-
-{/ifdef}
-
-{tab(AWS CLI)}
-
-1. {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатылмаған болса, орнатып, баптаңыз.
+1. [AWS CLI](../../../connect/s3-cli#s3-connect-cli) орнатылмаған болса, орнатып, баптаңыз.
 1. Консольде команданы орындаңыз:
 
    ```console
@@ -652,18 +755,16 @@ Backup сақтау класы бар бакетті өшіруге болмай
    Мұнда:
 
    - (Қалауыңыз бойынша) `force` — бакетті және оның ішіндегі барлық нысандарды өшіреді. Бұл параметрсіз бакет нысандар құрамаса ғана өшеді.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} қызметінің домені, аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage қызметінің домені, аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
 
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — сіздің {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпоинт мекенжайы. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {cut(Бакетті және оның ішіндегі барлық нысандарды өшіру командасының мысалы)}
+   <details>
+   <summary>Бакетті және оның ішіндегі барлық нысандарды өшіру командасының мысалы</summary>
+
 
    Команда мысалы:
 
@@ -680,10 +781,10 @@ Backup сақтау класы бар бакетті өшіруге болмай
    remove_bucket: example-bucket
    ```
 
-   {/cut}
+   
+   </details>
 
 Бакетті өшіру командасының барлық параметрлерінің сипаттамасы [AWS CLI ресми құжаттамасында](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/rb.html) қолжетімді.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

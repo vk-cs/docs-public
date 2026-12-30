@@ -1,14 +1,8 @@
 {
-  "title": "DNS",
-  "shortDescription": "Public and private DNS, providing name resolution for VK Cloud platform services",
-  "metaDescription": "",
-  "sectionTitle": "DNS",
-  "icon": "",
-  "weight": 4,
-  "uuid": "ab0b7877-9e40-4406-b0f9-5adf0c57f577",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "DNS",
+    "shortDescription": "Public and private DNS, providing name resolution for VK Cloud platform services",
+    "metaDescription": "",
+    "sectionTitle": "DNS",
+    "icon": "",
+    "weight": 4
 }

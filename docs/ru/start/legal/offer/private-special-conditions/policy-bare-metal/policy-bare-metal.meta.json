@@ -1,16 +1,10 @@
 {
-  "title": "Условия использования услуги «Bare Metal» / «Сервис выделенных серверов»",
-  "shortDescription": "",
-  "metaDescription": "Условия использования услуги «Bare Metal» / «Сервис выделенных серверов»",
-  "sectionTitle": "Условия использования услуги «Bare Metal» / «Сервис выделенных серверов»",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 12,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "eb0915c2-2ea4-4872-92c5-8fd6c76ca1cd"
+    "title": "Условия использования услуги «Bare Metal» / «Сервис выделенных серверов»",
+    "shortDescription": "",
+    "metaDescription": "Условия использования услуги «Bare Metal» / «Сервис выделенных серверов»",
+    "sectionTitle": "Условия использования услуги «Bare Metal» / «Сервис выделенных серверов»",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 12
 }

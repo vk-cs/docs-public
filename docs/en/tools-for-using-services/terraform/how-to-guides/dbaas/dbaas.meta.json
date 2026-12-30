@@ -1,14 +1,8 @@
 {
-  "title": "Cloud Databases",
-  "shortDescription": "How to use Terraform to manage the DBMS service objects",
-  "metaDescription": "How to use Terraform to manage the DBMS service objects",
-  "sectionTitle": "Cloud Databases",
-  "icon": "",
-  "weight": 50,
-  "uuid": "eb5034ac-f26d-4abb-a050-74cdc3ab8018",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cloud Databases",
+    "shortDescription": "How to use Terraform to manage the DBMS service objects",
+    "metaDescription": "How to use Terraform to manage the DBMS service objects",
+    "sectionTitle": "Cloud Databases",
+    "icon": "",
+    "weight": 50
 }

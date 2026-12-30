@@ -1,14 +1,8 @@
 {
-  "title": "JupyterHub инстансін жасау",
-  "shortDescription": "",
-  "metaDescription": "Terraform қолдана отырып JupyterHub инстансін жасау мысалы",
-  "sectionTitle": "JupyterHub инстансін жасау",
-  "icon": "",
-  "weight": 1,
-  "uuid": "66fd85f6-5860-48e2-a2ce-73dfcacc8043",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "JupyterHub инстансін жасау",
+    "shortDescription": "",
+    "metaDescription": "Terraform қолдана отырып JupyterHub инстансін жасау мысалы",
+    "sectionTitle": "JupyterHub инстансін жасау",
+    "icon": "",
+    "weight": 1
 }

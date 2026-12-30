@@ -1,20 +1,35 @@
-# {heading(Fluent Bit)[id=k8s-install-advanced-fluent-bit]}
+# Fluent Bit {params[number=1;position=prefix;anchor=k8s-install-advanced-fluent-bit]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дайындық қадамдары)[id=k8s-install-advanced-fluent-bit-prepare]}
 
-{include(/kz/_includes/_addon-prep.md)}
+<info>
 
-## {heading(Аддонды орнату)[id=k8s-install-advanced-fluent-bit-install]}
 
-Аддон үшін тек {linkto(../../../../concepts/addons-and-settings/addons#k8s-addons-install-features)[text=стандартты орнату нұсқасы]} қолжетімді.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-install-advanced-fluent-bit-prepare]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=k8s-install-advanced-fluent-bit-install]}
+
+Аддон үшін тек [стандартты орнату нұсқасы](../../../../concepts/addons-and-settings/addons#k8s-addons-install-features) қолжетімді.
 
 Аддон master-түйіндерді қоса алғанда, кластердің барлық түйіндеріне [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) контроллері түрінде орнатылады.
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -30,21 +45,28 @@
       - таңдалған нұсқаны;
       - қолданба атауын;
       - аддон орнатылатын атаулар кеңістігінің атауын.
-   1. {linkto(#k8s-install-advanced-fluent-bit-edit-code)[text=Аддонды баптау кодын]} өңдеңіз: `Output` бөлімінде журналдарды таңдалған сервиске жеткізу параметрлерін орнатыңыз. Қалған параметрлерді өз қалауыңыз бойынша қалдырыңыз.
+   1. [Аддонды баптау кодын](#k8s-install-advanced-fluent-bit-edit-code) өңдеңіз: `Output` бөлімінде журналдарды таңдалған сервиске жеткізу параметрлерін орнатыңыз. Қалған параметрлерді өз қалауыңыз бойынша қалдырыңыз.
 
-        {note:warn}
+        <warn>
+
+        
 
         Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
 
-        {/note}
+        
+
+        </warn>
 
    1. **Аддонды орнату** батырмасын басыңыз.
 
       Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Егер бұл әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../../../tools-for-using-services/terraform/quick-start).
    1. Кластерді сипаттайтын Terraform конфигурация файлдарыңызға мыналарды қосыңыз:
@@ -55,9 +77,13 @@
 
       Қажет болса, сілтемелерде келтірілген ресурстар мен дереккөздерді пайдалану мысалдарын өз міндетіңізге және Terraform конфигурацияңызға бейімдеңіз. Мысалы, `vkcs_kubernetes_addon` ресурсын өзгерту арқылы аддонды баптау кодын өңдей аласыз.
 
-      {note:warn}
+      <warn>
+
+      
       Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-      {/note}
+      
+
+      </warn>
 
    1. Конфигурация файлдарының дұрыс екенін және қажетті өзгерістерді қамтитынын тексеріңіз:
 
@@ -71,11 +97,12 @@
       terraform apply
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=k8s-install-advanced-fluent-bit-edit-code]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=k8s-install-advanced-fluent-bit-edit-code]}
 
 Өрістер сипаттамасымен бірге аддонды баптаудың толық коды мына жерлерде қолжетімді:
 
@@ -86,7 +113,9 @@
 
 1. Кодтың `Output` бөлімінде таңдалған сервиске жеткізу параметрлерін орнатыңыз.
 
-   {cut(Elasticsearch-ке журналдарды жеткізуді баптау мысалы)}
+   <details>
+   <summary>Elasticsearch-ке журналдарды жеткізуді баптау мысалы</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -125,9 +154,12 @@
    ```
    Elasticsearch параметрлері туралы толық ақпаратты [ресми құжаттаманың бөлімінен] оқыңыз(https://docs.fluentbit.io/manual/pipeline/outputs/elasticsearch).
 
-   {/cut}
+   
+   </details>
 
-   {cut(Loki-ге журналдарды жеткізуді баптау мысалы)}
+   <details>
+   <summary>Loki-ге журналдарды жеткізуді баптау мысалы</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -147,18 +179,23 @@
 
    Loki параметрлері туралы толық ақпаратты [Fluent Bit ресми құжаттамасынан] оқыңыз(https://docs.fluentbit.io/manual/pipeline/outputs/loki).
 
-   {/cut}
+   
+   </details>
 
 1. (Опционалды түрде) Баптау кодының басқа параметрлерін өңдеңіз. Конфигурация файлының параметрлері туралы толығырақ [Fluent Bit ресми құжаттамасынан](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode/configuration-file) оқыңыз. Сондай-ақ [GitHub](https://github.com/fluent/helm-charts/blob/main/charts/fluent-bit/values.yaml)-та Fluent Bit баптау кодының мысалы қолжетімді.
 
-   {note:warn}
+   <warn>
+
+   
 
    Аддонды дұрыс орнату және оның жұмыс істеуі үшін қажет өрістерді немесе сол өрістерде берілген мәндерді өшірмеңіз.
 
    Аддонды баптау кодында мұндай өрістерді табуға мүмкіндік беретін түсіндірмелер бар.
 
-   {/note}
+   
 
-1. По завершении редактирования кода {linkto(#k8s-install-advanced-fluent-bit-install)[text=аддонды орнатуды жалғастырыңыз]}.
+   </warn>
+
+1. По завершении редактирования кода [аддонды орнатуды жалғастырыңыз](#k8s-install-advanced-fluent-bit-install).
 
 Пайплайн туралы толығырақ [ресми құжаттамадан](https://docs.fluentbit.io/manual/pipeline) оқуға болады.

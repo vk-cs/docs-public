@@ -1,14 +1,21 @@
-# {heading(ВМ желілік интерфейсін баптау)[id=iaas-interface-settings-check]}
+# ВМ желілік интерфейсін баптау {params[number=1;position=prefix;anchor=iaas-interface-settings-check]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ВМ-ге желілік интерфейс қосылғаннан кейін оны тексеріп, қажет болса ВМ операциялық жүйесінде оның баптауларын түзетіңіз.
 
-## {heading(Дайындық қадамдары)[id=iaas-interface-preparatory-steps]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=iaas-interface-preparatory-steps]}
 
 Виртуалды машинаның желілік интерфейс конфигурациясы туралы ақпаратты алыңыз:
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне өтіңіз.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне өтіңіз.
 1. Виртуалды машина орналасқан жобаны таңдаңыз.
 1. **Бұлтты есептеулер → Виртуалды машиналар** бөліміне өтіңіз.
 1. Қажетті виртуалды машинаның атауын басыңыз.
@@ -37,7 +44,7 @@
    | Firewall баптаулары                                 | `default`             |
    <!-- prettier-ignore-end -->
 
-## {heading(1. Желі интерфейсін дұрыс баптауын тексеріңіз)[id=iaas-interface-settings-check-correction]}
+## 1. Желі интерфейсін дұрыс баптауын тексеріңіз {params[number=1.2;position=prefix;anchor=iaas-interface-settings-check-correction]}
 
 1. Виртуалды машиинаның консоліне қосылыңыз және авторизациядан өтіңіз.
 1. Команданы орындаңыз:
@@ -46,7 +53,10 @@
     ip link show
    ```
 
-   {caption(Шығудың мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Шығудың мысалы</div>
+   <div class="pp-caption-block__content">
+
     ```text
     1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT                   group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -54,13 +64,19 @@
     link/ether fa:16:3e:aa:bb:cc brd ff:ff:ff:ff:ff:ff
     altname enp0s3
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Команда шығысынан `link/ether` параметрі бұрын алынған MAC-мекенжайымен сәйкес келетін интерфейс атауын табыңыз. Бұл мысалда — `ens3`.
 
-   {note:info}
+   <info>
+
+   
    Әртүрлі Linux дистрибутивтері үшін интерфейс атауы әртүрлі.
-   {/note}
+   
+
+   </info>
 
 1. Алдыңғы қадамда алынған интерфейс атауын қойып, команданы орындаңыз:
 
@@ -68,7 +84,10 @@
    ip address show ens3
    ```
 
-   {caption(Шығудың мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Шығудың мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```text
    2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
         link/ether fa:16:3e:aa:bb:cc brd ff:ff:ff:ff:ff:ff
@@ -78,7 +97,9 @@
         inet6 fe80::f816:3eff:feb4:d70f/64 scope link
            valid_lft forever preferred_lft forever
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Шығыста мыналар болуы керек:
 
@@ -91,11 +112,16 @@
    ip route show default
    ```
 
-   {caption(Шығудың мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Шығудың мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```text
    default via 10.0.0.1 dev ens3 proto dhcp src 10.0.0.5 metric 100
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Шығыста мыналар бар екенін тексеріңіз:
 
@@ -107,7 +133,7 @@
 
    Егер `ip address show` және `ip route show` командаларының шығысында келтірілген мәліметтер болмаса, онда желі интерфейсінің баптаулары дұрыс емес. Желі интерфейсін баптаңыз.
 
-## {heading(2. ВМ желілік интерфейсін баптаңыз)[id=iaas-interface-settings-check-vm]}
+## 2. ВМ желілік интерфейсін баптаңыз {params[number=1.3;position=prefix;anchor=iaas-interface-settings-check-vm]}
 
 Желі параметрлерін ОС желі конфигураторының көмегімен баптаңыз. ОС дистрибутивіне байланысты әртүрлі желі конфигураторлары қолданылады:
 
@@ -116,8 +142,16 @@
 - `network-scripts` — RHEL негізіндегі дистрибутивтерде қолданылады: CentOS, AlmaLinux және басқалар.
 - `wicked` — OpenSUSE дистрибутивінде қолданылатын желі конфигураторы.
 
-{tabs}
-{tab(netplan)}
+<tabs>
+<tablist>
+<tab>netplan</tab>
+<tab>ifupdown</tab>
+<tab>network-scripts</tab>
+<tab>wicked</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. `/etc/netplan/50-cloud-init.yaml` файлын келесі түрге келтіріңіз:
 
@@ -155,8 +189,10 @@
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{tab(ifupdown)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. `/etc/network/interfaces.d/50-cloud-init` файлын келесі түрге келтіріңіз:
 
@@ -195,8 +231,10 @@
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{tab(network-scripts)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. `/etc/sysconfig/network-scripts/ifcfg-<ИМЯ_ИНТЕРФЕЙСА>` файлын келесі түрге келтіріңіз:
 
@@ -239,8 +277,10 @@
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{tab(wicked)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. `/etc/sysconfig/network/ifcfg-<ИМЯ_ИНТЕРФЕЙСА>` файлын келесі түрге келтіріңіз:
 
@@ -282,10 +322,10 @@
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(3. ВМ-ге қолжетімділіктің бар екенін тексеріңіз)[id=iaas-interface-settings-check-access]}
+## 3. ВМ-ге қолжетімділіктің бар екенін тексеріңіз {params[number=1.4;position=prefix;anchor=iaas-interface-settings-check-access]}
 
 Виртуалды машинаға [қосылып көріңіз](/kz/computing/iaas/instructions/vm/vm-connect). 
 

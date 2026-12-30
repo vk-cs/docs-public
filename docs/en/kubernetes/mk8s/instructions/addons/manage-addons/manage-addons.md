@@ -1,12 +1,16 @@
 In Managed Containers, you can install [add-ons](/en/kubernetes/mk8s/concepts/addons-and-settings/addons) in Kubernetes clusters both when [creating a cluster using Terraform](/en/kubernetes/mk8s/instructions/create-cluster/create-terraform) and into an existing cluster. You can then view and delete installed add-ons.
 
-## {heading(Viewing add-ons)[id=viewing_addons]}
+## Viewing add-ons {params[anchor=viewing_addons]}
 
-### {heading(Add-ons available for installation)[id=addons_available_for_installation]}
+### Add-ons available for installation {params[anchor=addons_available_for_installation]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Select the [project](/en/tools-for-using-services/account/concepts/projects) where the cluster is placed.
@@ -19,17 +23,18 @@ In Managed Containers, you can install [add-ons](/en/kubernetes/mk8s/concepts/ad
 
 1. Click to the icon ![Information](/en/kubernetes/mk8s/instructions/addons/manage-addons/assets/info_icon.svg "inline") on the add-on card to view detailed information about it.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- Terraform tab removed; when working on the TF task, take it from k8s and substitute the required values -->
+### Installed add-ons {params[anchor=installed_addons]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-### {heading(Installed add-ons)[id=installed_addons]}
 
-{tabs}
-
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Select the [project](/en/tools-for-using-services/account/concepts/projects) where the cluster is placed.
@@ -42,29 +47,32 @@ In Managed Containers, you can install [add-ons](/en/kubernetes/mk8s/concepts/ad
    - add-on status information: `Installing`, `Installed`, `Error`, `Deleting`.
    - Additional information about the add-on.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- Terraform tab removed; when working on the TF task, take it from k8s and substitute the required values -->
+## Installing add-on {params[anchor=installing_addon]}
 
-{/tabs}
+<warn>
 
-## {heading(Installing add-on)[id=installing_addon]}
 
-{note:warn}
 
-When installing the Docker Registry and Ingress NGINX add-ons, VK Cloud creates [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) for them.
+When you install the Docker Registry add-on, VK Cloud creates a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) for it.
 
 Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 
-{/note}
+</warn>
 
 The procedure for installing add-ons is discussed in the [relevant section](/en/kubernetes/mk8s/instructions/addons/advanced-installation).
 
-## {heading(Editing add-on code)[id=editing_addon_code]}
+## Editing add-on code {params[anchor=editing_addon_code]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Select the [project](/en/tools-for-using-services/account/concepts/projects) where the cluster is placed.
@@ -76,15 +84,18 @@ The procedure for installing add-ons is discussed in the [relevant section](/en/
 1. Click the **Change settings** button.
 1. In the window that opens, confirm the operation.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 If the edit failed with an error:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. In the general list of [installed add-ons](#installed_addons), click the **Retry edit** button.
 1. Select one of the troubleshooting options:
@@ -96,23 +107,28 @@ If the edit failed with an error:
 1. Click the **Change settings** button.
 1. In the window that opens, confirm the operation.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Updating add-on version)[id=updating_addon_version]}
+## Updating add-on version {params[anchor=updating_addon_version]}
 
 Only an increase in the add-on version is available.
 
-{note:warn}
+<warn>
+
+
 
 To update some add-ons, you need to uninstall the previous version first.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Select the [project](/en/tools-for-using-services/account/concepts/projects) where the cluster is placed.
@@ -125,15 +141,18 @@ To update some add-ons, you need to uninstall the previous version first.
 1. Make the necessary changes to the add-on settings.
 1. Click the **Update** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 If the update failed with an error:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. In the general list of [installed add-ons](#installed_addons), click the **Retry update** button.
 1. Select one of the troubleshooting options:
@@ -144,15 +163,18 @@ If the update failed with an error:
 1. In the window that opens, make the necessary changes to the add-on settings.
 1. Click the **Update** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Removing add-on {params[anchor=removing_addon]}
 
-## {heading(Removing add-on)[id=removing_addon]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 This is a group operation: if necessary, you can delete several add-ons at once by selecting them using the checkboxes.
 
@@ -187,16 +209,17 @@ To remove the add-on:
 
 1. Confirm the action.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- Terraform tab removed; when working on the TF task, take it from k8s and substitute the required values -->
+<warn>
 
-{/tabs}
 
-{note:warn}
 Persistent volumes (PVs) created for add-ons are not removed automatically, as they can still contain important data. If necessary, remove them using one of the options:
 
 - [via your management console](/en/kubernetes/mk8s/instructions/manage-pvs)
 - by using a required [reclaim policy](/en/kubernetes/mk8s/concepts/storage#mk8s-storage-reclaim-policies)
-  {/note}
+  
+
+</warn>
 

@@ -68,30 +68,43 @@ f. иные сведения и информация, которая может 
 
 ## 4. Информация об Организаторе
 
-[cols="1,1", options="header"]
-|===
-
-|
-|
-
-| Сокращенное наименование предприятия
-| ООО «Цифровое Облако» 
-
-| ИНН 
-| 7751169490
-
-| ОГРН
-| 1197746546568 
-
-| Юридический адрес 
-| 125167, г. Москва, вн.тнр.г. муниципальный округ Хорошевский, пр-кт Ленинградский, д. 39, стр. 80, помещ. 1/9 
-
-| Телефоны 
-| (495) 725-63-57
-
-| Руководитель
-| Генеральный директор управляющей организации ПАО «ВК Технологии» Гонтарев Павел Александрович
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top"></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Сокращенное наименование предприятия</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ООО «Цифровое Облако»</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ИНН</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 7751169490</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ОГРН</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 1197746546568</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Юридический адрес</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 125167, г. Москва, вн.тнр.г. муниципальный округ Хорошевский, пр-кт Ленинградский, д. 39, стр. 80, помещ. 1/9</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Телефоны</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> (495) 725-63-57</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Руководитель</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Генеральный директор управляющей организации ПАО «ВК Технологии» Гонтарев Павел Александрович</p></td>
+</tr>
+</tbody>
+</table>
 
 Редакция: от 20.12.2024 г.

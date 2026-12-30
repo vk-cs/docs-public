@@ -1,14 +1,8 @@
 {
-  "title": "Getting started",
-  "shortDescription": "How to register in VK Cloud or how to get technical support. Base information about the cloud, legal information, and requisites",
-  "metaDescription": "VK Cloud (VK Cloud) platform provides the infrastructure for developing and operating applications",
-  "sectionTitle": "Getting started",
-  "icon": "",
-  "weight": 1,
-  "uuid": "bc47c6b5-472d-40ac-9d11-74f975e16814",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Getting started",
+    "shortDescription": "How to register in VK Cloud or how to get technical support. Base information about the cloud, legal information, and requisites",
+    "metaDescription": "VK Cloud (VK Cloud) platform provides the infrastructure for developing and operating applications",
+    "sectionTitle": "Getting started",
+    "icon": "",
+    "weight": 1
 }

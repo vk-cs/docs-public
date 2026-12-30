@@ -1,32 +1,61 @@
-# {heading(ivkcs_compute_instance_reboot ресурсы)[id=ivkcs_compute_instance_reboot]}
+# ivkcs_compute_instance_reboot ресурсы {params[number=1;position=prefix;anchor=ivkcs_compute_instance_reboot]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-`ivkcs_compute_instance_reboot` ресурсының аргументі {linkto(#tab_arguments)[text=%number кестеде]} келтірілген.
 
-{caption({counter(table)[id=numb_tab_arguments]} кесте — ivkcs_compute_instance_reboot ресурсының аргументі)[align=right;position=above;id=tab_arguments;number={const(numb_tab_arguments)}]}
-[cols="2,5,2,2,2", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Пішімі
-|Міндетті
-|Мән өзгергенде ресурсты қайта жасау
+<info>
 
-|
-`instance`
-|Қайта жүктелетін хосттың ID-ы.
 
-ID хостты жасайтын ресурс (VK CS провайдерінің `vkcs_compute_instance` ресурсы) арқылы есептеледі
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+`ivkcs_compute_instance_reboot` ресурсының аргументі [1 кестеде](#tab_arguments) келтірілген.
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_arguments" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">1 кесте — ivkcs_compute_instance_reboot ресурсының аргументі</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Пішімі</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+<th class="tableblock halign-left valign-top">Мән өзгергенде ресурсты қайта жасау</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`instance`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қайта жүктелетін хосттың ID-ы.
+
+ID хостты жасайтын ресурс (VK CS провайдерінің `vkcs_compute_instance` ресурсы) арқылы есептеледі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
 
 Егер қайта жүктеу ВМ жасалғаннан кейін бірден орындалса, жасау мен қайта жүктеу арасында кідірісті қолданыңыз. Кідіріс ВМ жасау кезінде жүріп жатқан барлық процестердің аяқталуын қамтамасыз етеді.
 
-{caption(`ivkcs_compute_instance_reboot` ресурсының кідіріспен мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`ivkcs_compute_instance_reboot` ресурсының кідіріспен мысалы</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 
 # Кідіріс жасау
@@ -63,4 +92,6 @@ resource "ivkcs_agent_exec" "start" {
   …
 }
 ```
-{/caption}
+
+</div>
+</div>

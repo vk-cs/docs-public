@@ -1,5 +1,12 @@
-# {heading(Практикалық нұсқаулықтар)[id=mlflowdeploy-htg]}
+# Практикалық нұсқаулықтар {params[number=1;position=prefix;anchor=mlflowdeploy-htg]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 MLflow Deploy сервисін пайдалану мысалдары.

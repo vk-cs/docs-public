@@ -1,1 +1,1 @@
-# {heading(Қадамдық нұсқаулықтар)[id=gpu-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=gpu-instructions]}

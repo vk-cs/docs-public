@@ -1,3 +1,3 @@
-# {heading({var(data-p)})[id=terraform-dataplatform]}
+# VK Data Platform {params[number=1;position=prefix;anchor=terraform-dataplatform]}
 
-Работа с {linkto(../../../../data-platform#data-platform-main)[text={var(data-p)}]} с использованием Terraform.
+Работа с [VK Data Platform](../../../../data-platform#data-platform-main) с использованием Terraform.

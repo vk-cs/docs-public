@@ -1,14 +1,8 @@
 {
-  "title": "Тарификация",
-  "shortDescription": "Стоимость сервиса и особенности его тарификации",
-  "metaDescription": "Стоимость сервиса Load Balancing и особенности его тарификации.",
-  "sectionTitle": "Тарификация",
-  "icon": "",
-  "weight": 4,
-  "uuid": "390f0a8e-971c-4882-8039-ef8c307cfe16",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Тарификация",
+    "shortDescription": "Стоимость сервиса и особенности его тарификации",
+    "metaDescription": "Стоимость сервиса Load Balancing и особенности его тарификации.",
+    "sectionTitle": "Тарификация",
+    "icon": "",
+    "weight": 4
 }

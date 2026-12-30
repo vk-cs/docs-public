@@ -1,22 +1,31 @@
-# {heading(Local testing of the Terraform manifest)[id=ibservice_upload_localtest]}
+# Local testing of the Terraform manifest {params[number=1;position=prefix;anchor=ibservice_upload_localtest]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Before local testing, make sure the OpenStack PID is included in the list of providers (for more details, see the section {linkto(../ibservice_upload_prepare#ibservice_upload_prepare)[text=%text]}).
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Before local testing, make sure the OpenStack PID is included in the list of providers (for more details, see the section [Preparatory operations](../ibservice_upload_prepare#ibservice_upload_prepare)).
 
 For local testing, use subnets of existing networks or create a new network and use its subnet (for more details, see the section [Networks and subnets](/en/networks/vnet/instructions/net)).
 
-{note:err}
+<err>
+
+
 
 Using external networks (such as `ext-net` or `internet`) and their subnets is prohibited.
 
-{/note}
+</err>
 
 To locally test the Terraform manifest `plans/<PLAN_NAME>/deployment/deploy.tf`:
 
 1. Install Terraform locally:
 
-   1. Download Terraform from [the official {var(cloud)} mirror](https://hashicorp-releases.mcs.mail.ru/terraform).
+   1. Download Terraform from [the official VK Cloud mirror](https://hashicorp-releases.mcs.mail.ru/terraform).
    1. Extract the archive and add the path to the extracted file to the `Path` environment variable.
    1. Run the command `terraform -help` to verify that Terraform has been installed successfully.
 
@@ -52,11 +61,15 @@ To locally test the Terraform manifest `plans/<PLAN_NAME>/deployment/deploy.tf`:
 1. Send an email to [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) to obtain the iVK CS provider plugin. In the email, specify the OS of the computer on which you will locally test the manifest and its architecture (for example, Linux on the amd64 architecture).
 1. If the CLI configuration file for Terraform is missing on the local computer or has been cleared, download the null provider plugin from [the official Terraform website](https://hashicorp-releases.mcs.mail.ru/terraform-provider-null/).
 
-   {note:info}
+   <info>
+
+   
 
    If the CLI configuration file for Terraform is configured to work with both mirrors and local providers at the same time, Terraform will download the null provider plugin automatically.
 
-   {/note}
+   
+
+   </info>
 1. In the `terraform.d` directory, create a `plugins` directory. The `terraform.d` directory is created on the computer automatically after Terraform installation; its path depends on the OS (for more details, see [the official Terraform documentation](https://developer.hashicorp.com/terraform/cli/config/config-file#implied-local-mirror-directories)).
 1. In the `plugins` directory, create the following directory structure:
 
@@ -95,18 +108,26 @@ To locally test the Terraform manifest `plans/<PLAN_NAME>/deployment/deploy.tf`:
    * `<PROVIDER_VERSION>` — the provider plugin version. The value is determined from the plugin file name. For example, for the `terraform-provider-vkcs_0.4.2` plugin the version is `0.4.2`, and for the `terraform-provider-null_v3.2.1_x5` plugin it is `3.2.1`.
    * `<OPERATING_SYSTEM>` — the OS of the computer. To determine the value, run the command `terraform --version`. The command output displays the current Terraform version and the OS with its architecture.
 
-      {caption(Example output)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Example output</div>
+      <div class="pp-caption-block__content">
+
       ```console
       Terraform v1.5.4
       on linux_amd64
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       In the example above, the value of `<OPERATING_SYSTEM>` is `linux_amd64`.
 
 1. Place the downloaded provider plugins in the corresponding `<OPERATING_SYSTEM>` directories.
 
-   {caption(Example of the `/home/user_name/.terraform.d/plugins` directory structure for Linux on the amd64 architecture)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example of the `/home/user_name/.terraform.d/plugins` directory structure for Linux on the amd64 architecture</div>
+   <div class="pp-caption-block__content">
+
    ```txt
    /home/user_name/.terraform.d
    │
@@ -130,7 +151,9 @@ To locally test the Terraform manifest `plans/<PLAN_NAME>/deployment/deploy.tf`:
                        └── linux_amd64
                            └── terraform-provider-vkcs_0.4.2
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Create a working directory for testing the manifest.
 1. In the working directory, create the `auth.tf` file.
 1. In the `auth.tf` file, describe the providers to be used.

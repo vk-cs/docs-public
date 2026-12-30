@@ -1,25 +1,41 @@
-# {heading(AWS CLI орнату)[id=tools-cli-aws]}
+# AWS CLI орнату {params[number=1;position=prefix;anchor=tools-cli-aws]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-AWS пәрмен жолы интерфейсі (AWS CLI) {var(cloud)} сервистерімен консоль арқылы жұмыс істеуге мүмкіндік береді.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+AWS пәрмен жолы интерфейсі (AWS CLI) VK Cloud сервистерімен консоль арқылы жұмыс істеуге мүмкіндік береді.
 
 AWS CLI екі нұсқада қолжетімді:
 
 - 2.X нұсқасы — ағымдағы жалпыға қолжетімді нұсқа, осы нұсқаны пайдалану ұсынылады.
 - 1.X нұсқасы — кері үйлесімдікті қамтамасыз ету үшін қолжетімді алдыңғы нұсқа.
 
-{note:info}
-{var(s3)} сервисі келесі AWS CLI нұсқаларын қолдайды: 1.36.40 және одан төмен, 2.22.35 және одан төмен.
-{/note}
+<info>
+
+
+VK Object Storage сервисі келесі AWS CLI нұсқаларын қолдайды: 1.36.40 және одан төмен, 2.22.35 және одан төмен.
+
+</info>
 
 AWS CLI пәрмендер жиыны мен қосымша баптаулар туралы толық ақпарат [әзірлеуші сайтында](https://docs.aws.amazon.com/cli/index.html) қолжетімді.
 
-## {heading({counter(aws-cli)}. AWS клиентін орнатыңыз)[id=aws-install]}
+## 1. AWS клиентін орнатыңыз {params[number=1.1;position=prefix;anchor=aws-install]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>macOS</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux)}
+
 Талаптар:
 
 - CentOS, Fedora, Ubuntu, Amazon Linux 1, Amazon Linux 2 and Linux ARM дистрибутивтерінің 64-разрядты нұсқалары;
@@ -42,9 +58,10 @@ unzip awscliv2.zip
 sudo ./aws/install
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(macOS)}
+
 
 Талаптар:
 
@@ -61,9 +78,10 @@ sudo ./aws/install
 
 1. Орнату шеберінің нұсқауларын орындаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 Талаптар:
 
@@ -80,11 +98,10 @@ sudo ./aws/install
 
 1. Орнату шеберінің нұсқауларын орындаңыз. Әдепкі бойынша AWS CLI `C:\\Program Files\\Amazon\\AWSCLIV2` каталогына орнатылады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(aws-cli)}. AWS орнатылуын тексеріңіз)[id=aws-check]}
+## 2. AWS орнатылуын тексеріңіз {params[number=1.2;position=prefix;anchor=aws-check]}
 
 Консольде пәрменді орындаңыз:
 

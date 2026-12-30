@@ -1,4 +1,11 @@
-# {heading(Веб-қосымшаға қосылу)[id=captcha-connect-web]}
+# Веб-қосымшаға қосылу {params[number=1;position=prefix;anchor=captcha-connect-web]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

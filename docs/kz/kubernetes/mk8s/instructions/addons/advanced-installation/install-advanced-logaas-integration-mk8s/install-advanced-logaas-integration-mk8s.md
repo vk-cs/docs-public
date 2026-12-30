@@ -1,28 +1,42 @@
-# {heading(Cloud Logging (logaas-integration) үшін Fluent Bit)[id=mk8s-install-advanced-logaas-integration-gen-2]}
+# Cloud Logging (logaas-integration) үшін Fluent Bit {params[number=1;position=prefix;anchor=mk8s-install-advanced-logaas-integration-gen-2]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дайындық қадамдары)[id=mk8s-install-advanced-logaas-integration-gen-2-preparation]}
 
-{include(/kz/_includes/_addon-prep.md)}
+<info>
 
-1. Жобада {linkto(../../../../../../monitoring-services/logging#logging)[text=Cloud Logging]} сервисін қосыңыз, егер бұл әлі жасалмаған болса. Ол үшін [техникалық қолдау қызметіне хабарласыңыз](/kz/contacts).
 
-1. {linkto(../../../../../../access/iam/instructions/service-account-manage#service-account-create)[text=Құрыңыз]} Cloud Logging сервисіне логтарды жазу құқықтары бар сервистік есептік жазбаны (СЕЖ). Бұл құқықтар қолжетімді болатын рөлдер {linkto(../../../../../../access/iam/concepts/rolesandpermissions#rolesandpermissions-logging)[text=Cloud Logging сервисіндегі құқықтар]} бөліміндегі **Сервистік пайдаланушыларды және сервистер атауларын жасау** бағанында көрсетілген. Осы СЕЖ үшін ұсынылатын рөл — `Аудитор Kubernetes`.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-logaas-integration-gen-2-preparation]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+1. Жобада [Cloud Logging](../../../../../../monitoring-services/logging#logging) сервисін қосыңыз, егер бұл әлі жасалмаған болса. Ол үшін [техникалық қолдау қызметіне хабарласыңыз](/kz/contacts).
+
+1. [Құрыңыз](../../../../../../access/iam/instructions/service-account-manage#service-account-create) Cloud Logging сервисіне логтарды жазу құқықтары бар сервистік есептік жазбаны (СЕЖ). Бұл құқықтар қолжетімді болатын рөлдер [Cloud Logging сервисіндегі құқықтар](../../../../../../access/iam/concepts/rolesandpermissions#rolesandpermissions-logging) бөліміндегі **Сервистік пайдаланушыларды және сервистер атауларын жасау** бағанында көрсетілген. Осы СЕЖ үшін ұсынылатын рөл — `Аудитор Kubernetes`.
 
    Аддонды орнату кезінде СЕЖ-ге қол жеткізу үшін оның құрылғаннан кейін алынған логині мен паролін пайдаланыңыз.  
 
-## {heading(Аддонды орнату)[id=mk8s-install-advanced-logaas-integration-gen-2-install]}
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-logaas-integration-gen-2-install]}
 
-Аддон үшін тек VK Cloud жеке кабинеті арқылы {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=стандартты орнату нұсқасы]} қолжетімді.
+Аддон үшін тек VK Cloud жеке кабинеті арқылы [стандартты орнату нұсқасы](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features) қолжетімді.
 
 Аддон кластердің барлық тораптарына, соның ішінде master-тораптарға [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) контроллері түрінде орнатылады.
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -45,45 +59,52 @@
         secretName: "logaas-credentials"
       ```
 
-   1. Қажет болса, аддонды баптау кодына қосымша өзгерістер {linkto(#mk8s-install-advanced-logaas-integration-gen-2-edit-code)[text=енгізіңіз]}.
+   1. Қажет болса, аддонды баптау кодына қосымша өзгерістер [енгізіңіз](#mk8s-install-advanced-logaas-integration-gen-2-edit-code).
 
-      {note:warn}
+      <warn>
+
+      
       Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-      {/note}
+      
+
+      </warn>
 
    1. **Аддонды орнату** түймесін басыңыз.
 
       Аддонды кластерге орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+1. (Опционалды түрде) аддонның жұмысқа қабілетті екеніне көз жеткізу үшін Cloud Logging сервисінде [логтарды қараңыз](../../../../../../monitoring-services/logging/instructions/view-logs#logging-view-logs).
 
-{/tabs}
-
-1. (Опционалды түрде) аддонның жұмысқа қабілетті екеніне көз жеткізу үшін Cloud Logging сервисінде {linkto(../../../../../../monitoring-services/logging/instructions/view-logs#logging-view-logs)[text=логтарды қараңыз]}.
-
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=mk8s-install-advanced-logaas-integration-gen-2-edit-code]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-logaas-integration-gen-2-edit-code]}
 
 Аддон кодын өңдеу стандартты орнатуға қолданылады.
 
 Өрістердің сипаттамасымен бірге аддонды баптаудың толық коды аддонды орнату кезінде жеке кабинетте қолжетімді. Сондай-ақ [GitHub](https://github.com/fluent/helm-charts/blob/main/charts/fluent-bit/values.yaml) сайтында осы аддонның негізі болып табылатын Fluent Bit баптау коды қолжетімді.
 
-{note:warn}
+<warn>
+
+
 
 Аддонды дұрыс орнату және оның жұмыс істеуі үшін қажет өрістерді немесе осы өрістерде берілген мәндерді жоймаңыз.
 
 Аддонды баптау кодында осындай өрістерді табуға мүмкіндік беретін түсіндірмелер бар.
 
-{/note}
+</warn>
 
 [pipeline](https://docs.fluentbit.io/manual/pipeline) пайплайны және [конфигурация файлының баптаулары](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode/configuration-file) туралы толығырақ Fluent Bit ресми құжаттамасынан оқыңыз.
 
-### {heading(Әртүрлі критикалық деңгейлермен жұмыс істеу кезінде аддонның мінез-құлқын дәл баптау)[id=mk8s-install-advanced-logaas-integration-gen-2-settings]}
+### Әртүрлі критикалық деңгейлермен жұмыс істеу кезінде аддонның мінез-құлқын дәл баптау {params[number=1.3.1;position=prefix;anchor=mk8s-install-advanced-logaas-integration-gen-2-settings]}
 
 Логтарды Cloud Logging сервисіне жіберер алдында аддон келесі әрекеттерді орындайды:
 
 1. Логтардағы жекелеген жазбалардың критикалық деңгейін (severity level) анықтайды. Бұл Fluent Bit парсерлері ([parsers](https://docs.fluentbit.io/manual/pipeline/filters/parser)) арқылы жасалады.
 
-   {cut(Қолдау көрсетілетін деңгейлер кестесі)}
+   <details>
+   <summary>Қолдау көрсетілетін деңгейлер кестесі</summary>
+
 
    Деңгейлер критикалылықтың өсу ретімен сұрыпталған.
 
@@ -96,11 +117,14 @@
    | `ERROR` | 1                   | Қате туралы хабарламалар        |
    | `FATAL` | 0                   | Критикалық қателер туралы хабарламалар |
 
-   {/cut}
+   
+   </details>
 
 1. Логтарға қосымша метадеректерді қосады, бұл Managed Containers кластерлерінің логтарымен жұмысты жеңілдетеді (мысалы, Cloud Logging ішінде қажетті логтарды іздеуді). Ол үшін Lua тілінде [жазылған](https://docs.fluentbit.io/manual/pipeline/filters/lua) арнайы Fluent Bit сүзгілері (filters) қолданылады. Бұл метадеректер, соның ішінде, журналға жазылатын оқиғалардың критикалық деңгейін қамтиды.
 
-   {cut(Логтар көзін анықтауға арналған метадеректер туралы толығырақ)}
+   <details>
+   <summary>Логтар көзін анықтауға арналған метадеректер туралы толығырақ</summary>
+
 
    Логтардағы әрбір жазба үшін Cloud Logging пайдаланған кезде логтар көзін анықтауға мүмкіндік беретін идентификаторлар беріледі:
 
@@ -115,7 +139,7 @@
        my-cluster-node-0.kubelet.service
        ```
 
-     - {linkto(../../../../reference/pods#mk8s-pods)[text=под]} (pod) үшін: `<атаулар кеңістігінің атауы (namespace)>.<атауы>`.
+     - [под](../../../../reference/pods#mk8s-pods) (pod) үшін: `<атаулар кеңістігінің атауы (namespace)>.<атауы>`.
 
        Алдымен атау келесі белгілерден (labels) ізделеді:
 
@@ -139,9 +163,12 @@
        kube-system.kube-controller-manager
        ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(Логтар туралы қосымша ақпараты бар басқа метадеректер туралы толығырақ)}
+   <details>
+   <summary>Логтар туралы қосымша ақпараты бар басқа метадеректер туралы толығырақ</summary>
+
 
    Логтардағы жазбаларға журналға жазылатын оқиға туралы қосымша ақпараты бар метадеректер өрістері қосылады, бұл Cloud Logging ішінде іздеуді лог метадеректері бойынша да орындауға мүмкіндік береді:
 
@@ -150,13 +177,19 @@
    - `severity_num`: журналға жазылатын оқиғаның критикалық деңгейі (severity level) сандық түрде.
    - JSON-хабарламасының барлық өрістері: егер логтар JSON пішімінде жазылса, `msg` өрісінен басқа JSON-хабарламасының барлық өрістері метадеректер түрінде қосылады.
 
-   {/cut}
+   
+   </details>
 
 Критикалық деңгейлермен жұмыс істеу кезінде аддонның мінез-құлқын дәл баптауды келесілерді пайдаланып орындай аласыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Пайдаланушы сүзгілері</tab>
+<tab>Пайдаланушы үлгілері</tab>
+</tablist>
+<tabpanel>
 
-{tab(Пайдаланушы сүзгілері)}
+
 
 Cloud Logging ішіне тек берілген ең төменгі критикалық деңгейі бар логтар түсуі үшін, аддон кодында `customFilter` пайдаланушы сүзгілері үшін бір немесе бірнеше ережені беріңіз. Бұл ережелерді белгілі бір атаулар кеңістігі деңгейінде және атаулар кеңістігіндегі белгілі бір подтар деңгейінде баптауға болады:
 
@@ -183,7 +216,9 @@ customFilter:
 
 Бір жұмыс жүктемесіне ([workload](https://kubernetes.io/docs/concepts/workloads/controllers/)) жататын бірнеше реплика-подтан логтар алуға болу үшін, подтар үшін дәл префикс бапталады.
 
-{cut(Мысалдар)}
+<details>
+<summary>Мысалдар</summary>
+
 
 - Жалғыз ереже `kube-system` атаулар кеңістігі деңгейінде қолданылады.
 
@@ -216,12 +251,12 @@ customFilter:
       - podprefix: example-pod
         min_level: WARN
 ```
+</details>
 
-{/cut}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Пайдаланушы үлгілері)}
 
 Стандартты аддон механизмдерін айналып өтіп, логтар үшін қажетті критикалық деңгейді орнату үшін, аддон кодында `customRegexp` пайдаланушы үлгілері үшін бір немесе бірнеше ережені беріңіз. Егер логтағы жазбаның бір бөлігі берілген Lua үлгісімен ([pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1)) сәйкес келсе, онда осы жазбаға ережеде берілген критикалық деңгей тағайындалады. Егер сәйкестіктер болмаса, жазбаға Fluent Bit парсерлері арқылы анықталған критикалық деңгей тағайындалады. Бұл аддонда қолданылатын деңгейді автоматты түрде анықтау механизмі белгілі бір қолданбаның логтар деңгейін қате анықтайтын болса, пайдалы болуы мүмкін.
 
@@ -266,7 +301,9 @@ customRegexp:
 
 Бір жұмыс жүктемесіне ([workload](https://kubernetes.io/docs/concepts/workloads/controllers/)) жататын бірнеше реплика-подтан логтар алуға болу үшін, подтар үшін дәл префикс бапталады.
 
-{cut(Мысалдар)}
+<details>
+<summary>Мысалдар</summary>
+
 
 - Жалғыз ереже `kube-system` атаулар кеңістігі деңгейінде қолданылады.
 
@@ -309,9 +346,7 @@ customRegexp:
       - level: DEBUG
         reg_exp: "Debug trace"
 ```
+</details>
 
-{/cut}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

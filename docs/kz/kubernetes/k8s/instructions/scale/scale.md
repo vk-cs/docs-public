@@ -1,59 +1,82 @@
-# {heading(Кластер түйіндерін масштабтау)[id=k8s-instructions-scale]}
+# Кластер түйіндерін масштабтау {params[number=1;position=prefix;anchor=k8s-instructions-scale]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Сіз Managed Containers {linkto(../../concepts/scale#k8s-scale)[text=кластерін масштабтауды]} қолмен орындай аласыз немесе кластерді жұмыс жүктемелерінің ([workloads](https://kubernetes.io/docs/concepts/workloads/)) өзгеріп отыратын қажеттіліктеріне бейімдеу үшін автоматты масштабтауды баптай аласыз.
 
-## {heading(Тік масштабтау)[id=k8s-instructions-scale-vertical]}
+<info>
 
-Масштабтаудың бұл түрі master-түйіндерге және worker-түйіндер топтарына қолданылады. Масштабтау барысында кластер түйіндері үшін {linkto(../../concepts/flavors#k8s-flavors)[text=виртуалды машиналар шаблондары]} өзгереді, ал түйіндер саны өзгеріссіз қалады. Егер топтағы worker-түйіндер санын өзгерту қажет болса, {linkto(#k8s-instructions-scale-horizontal)[text=көлденең масштабтауды орындаңыз]}.
 
-### {heading(Master-түйіндерді масштабтау)[id=k8s-instructions-scale-vertical-master-nodes]}
+Жасанды интеллект көмегімен аударылған мақала.
 
-1. {linkto(../../concepts/scale#k8s-scale)[text=Тік масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз]}.
+</info>
 
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
+Сіз Managed Containers [кластерін масштабтауды](../../concepts/scale#k8s-scale) қолмен орындай аласыз немесе кластерді жұмыс жүктемелерінің ([workloads](https://kubernetes.io/docs/concepts/workloads/)) өзгеріп отыратын қажеттіліктеріне бейімдеу үшін автоматты масштабтауды баптай аласыз.
+
+## Тік масштабтау {params[number=1.1;position=prefix;anchor=k8s-instructions-scale-vertical]}
+
+Масштабтаудың бұл түрі master-түйіндерге және worker-түйіндер топтарына қолданылады. Масштабтау барысында кластер түйіндері үшін [виртуалды машиналар шаблондары](../../concepts/flavors#k8s-flavors) өзгереді, ал түйіндер саны өзгеріссіз қалады. Егер топтағы worker-түйіндер санын өзгерту қажет болса, [көлденең масштабтауды орындаңыз](#k8s-instructions-scale-horizontal).
+
+### Master-түйіндерді масштабтау {params[number=1.1.1;position=prefix;anchor=k8s-instructions-scale-vertical-master-nodes]}
+
+1. [Тік масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз](../../concepts/scale#k8s-scale).
+
+1. [Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз](../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas).
 
 1. Масштабтауды орындаңыз.
 
-   {note:warn}
+   <warn>
+
+   
 
    Масштабтау барысында master-түйіндер орналасқан виртуалды машиналар кезекпен қайта іске қосылады.
 
-   Егер кластер {linkto(../../concepts/architecture#k8s-architecture-topology)[text=бір master-түйінді қамтыса]}, масштабтау кезінде Kubernetes API қолжетімсіз болады.
+   Егер кластер [бір master-түйінді қамтыса](../../concepts/architecture#k8s-architecture-topology), масштабтау кезінде Kubernetes API қолжетімсіз болады.
 
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
    1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
-   1. {linkto(../manage-cluster#k8s-manage-cluster-start)[text=Қажетті кластердің іске қосылғанына көз жеткізіңіз]}.
+   1. [Қажетті кластердің іске қосылғанына көз жеткізіңіз](../manage-cluster#k8s-manage-cluster-start).
    1. Қажетті кластер үшін ![](../../../../assets/more-icon.svg "inline") белгішесін басып, **Master виртуалды машинасының түрін өзгерту** тармағын таңдаңыз.
-   1. Қолжетімді {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-concepts-vm-flavor)[text=конфигурация үлгілерінің]} тізімін сүзу үшін виртуалды машина санатын таңдаңыз.
+   1. Қолжетімді [конфигурация үлгілерінің](../../../../computing/iaas/concepts/vm/flavor#iaas-concepts-vm-flavor) тізімін сүзу үшін виртуалды машина санатын таңдаңыз.
 
-      {note:info}
+      <info>
+
+      
 
       Жоғары өнімді CPU бар үлгілер [техникалық қолдау](/kz/contacts) қызметіне сұрау бойынша қолжетімді. Бұл үлгілерді пайдалану үшін **Жоғары өнімді CPU** опциясын таңдаңыз.
 
-      Толығырақ {linkto(../../concepts/flavors#k8s-flavors-vm-flavor)[text=Қолжетімді есептеу ресурстары]} бөлімінде.
+      Толығырақ [Қолжетімді есептеу ресурстары](../../concepts/flavors#k8s-flavors-vm-flavor) бөлімінде.
 
-      {/note}
+      
+
+      </info>
    1. Ашылмалы тізімнен қажетті виртуалды машина шаблонын таңдаңыз.
    1. **Сақтау** түймесін басыңыз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Terraform)}
-
-   1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобаға {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+   1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобаға [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
    1. Егер бұл әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../tools-for-using-services/terraform/quick-start).
 
-   1. {linkto(../manage-cluster#k8s-manage-cluster-start)[text=Қажетті кластердің іске қосылғанына көз жеткізіңіз]}.
+   1. [Қажетті кластердің іске қосылғанына көз жеткізіңіз](../manage-cluster#k8s-manage-cluster-start).
 
    1. Кластердің master-түйіндері үшін пайдаланылатын жаңа виртуалды машина түрін анықтаңыз:
 
@@ -102,64 +125,81 @@
       terraform apply
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+### Worker-түйіндер топтарын масштабтау {params[number=1.1.2;position=prefix;anchor=k8s-instructions-scale-vertical-worker-nodes]}
 
-### {heading(Worker-түйіндер топтарын масштабтау)[id=k8s-instructions-scale-vertical-worker-nodes]}
-
-1. {linkto(../../concepts/scale#k8s-scale)[text=Тік масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз]}.
+1. [Тік масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз](../../concepts/scale#k8s-scale).
 
 1. Масштабтауға дайындалыңыз:
 
-   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
+   1. [Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз](../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas).
    1. Егер есептеу ресурстарының көлемін азайтуды жоспарласаңыз, worker-түйіндер тобындағы ресурстардың қорытынды көлемі жұмыс жүктемесін орналастыру үшін жеткілікті болатынына көз жеткізіңіз.
    1. Жұмыс жүктемесі үшін репликация бапталғанына және репликалар түйіндер тобындағы бірнеше worker-түйінге бөлінгеніне көз жеткізіңіз.
 
-      Егер түйіндер тобында тек бір ғана worker-түйін болса, {linkto(#k8s-instructions-scale-horizontal)[text=топтағы түйіндер санын арттырыңыз]} және мүмкін болса, репликацияны баптаңыз.
+      Егер түйіндер тобында тек бір ғана worker-түйін болса, [топтағы түйіндер санын арттырыңыз](#k8s-instructions-scale-horizontal) және мүмкін болса, репликацияны баптаңыз.
 
 1. Масштабтауды орындаңыз.
 
-   {note:warn}
+   <warn>
+
+   
 
    Масштабтау барысында worker-түйіндер орналасқан виртуалды машиналар кезекпен қайта іске қосылады.
 
    Репликация бапталмаған жұмыс жүктемелері масштабтау кезінде қолжетімсіз болады.
 
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
    1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
-   1. {linkto(../manage-cluster#k8s-manage-cluster-start)[text=Қажетті кластердің іске қосылғанына көз жеткізіңіз]}.
+   1. [Қажетті кластердің іске қосылғанына көз жеткізіңіз](../manage-cluster#k8s-manage-cluster-start).
    1. Осы кластердегі қажетті түйіндер тобын табыңыз.
    1. Осы түйіндер тобы үшін ![](../../../../assets/more-icon.svg "inline") белгішесін басып, **Виртуалды машина түрін өзгерту** тармағын таңдаңыз.
-   1. Қолжетімді {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-concepts-vm-flavor)[text=конфигурация үлгілерінің]} тізімін сүзу үшін виртуалды машина санатын таңдаңыз. 
+   1. Қолжетімді [конфигурация үлгілерінің](../../../../computing/iaas/concepts/vm/flavor#iaas-concepts-vm-flavor) тізімін сүзу үшін виртуалды машина санатын таңдаңыз. 
 
-      {note:info}
+      <info>
+
+      
 
       Жоғары өнімді CPU бар үлгілер [техникалық қолдау](/kz/contacts) қызметіне сұрау бойынша қолжетімді. Бұл үлгілерді пайдалану үшін **Жоғары өнімді CPU** опциясын таңдаңыз.
 
-      Толығырақ {linkto(../../concepts/flavors#k8s-flavors-vm-flavor)[text=Қолжетімді есептеу ресурстары]} бөлімінде.
+      Толығырақ [Қолжетімді есептеу ресурстары](../../concepts/flavors#k8s-flavors-vm-flavor) бөлімінде.
 
-      {/note}
+      
+
+      </info>
 
    1. Ашылмалы тізімнен қажетті виртуалды машина шаблонын таңдаңыз.
    1. **Сақтау** түймесін басыңыз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Terraform)}
-
-   1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобаға {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+   1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобаға [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
    1. Егер бұл әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../tools-for-using-services/terraform/quick-start).
 
-   1. {linkto(../manage-cluster#k8s-manage-cluster-start)[text=Қажетті кластердің іске қосылғанына көз жеткізіңіз]}.
+   1. [Қажетті кластердің іске қосылғанына көз жеткізіңіз](../manage-cluster#k8s-manage-cluster-start).
 
    1. Кластер түйіндері тобындағы worker-түйіндер үшін пайдаланылатын жаңа виртуалды машина түрін анықтаңыз:
 
@@ -209,30 +249,36 @@
       terraform apply
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Көлденең масштабтау {params[number=1.2;position=prefix;anchor=k8s-instructions-scale-horizontal]}
 
-## {heading(Көлденең масштабтау)[id=k8s-instructions-scale-horizontal]}
+Масштабтаудың бұл түрі worker-түйіндер топтарына қолданылады. Масштабтау барысында топтағы worker-түйіндер саны өзгереді, ал worker-түйіндер үшін [виртуалды машиналар шаблондары](../../concepts/flavors#k8s-flavors) өзгеріссіз қалады. Егер осы шаблондарды master-түйіндер немесе worker-түйіндер үшін өзгерту қажет болса, [тік масштабтауды орындаңыз](#k8s-instructions-scale-vertical).
 
-Масштабтаудың бұл түрі worker-түйіндер топтарына қолданылады. Масштабтау барысында топтағы worker-түйіндер саны өзгереді, ал worker-түйіндер үшін {linkto(../../concepts/flavors#k8s-flavors)[text=виртуалды машиналар шаблондары]} өзгеріссіз қалады. Егер осы шаблондарды master-түйіндер немесе worker-түйіндер үшін өзгерту қажет болса, {linkto(#k8s-instructions-scale-vertical)[text=тік масштабтауды орындаңыз]}.
+### Worker-түйіндер топтарын масштабтау {params[number=1.2.1;position=prefix;anchor=k8s-instructions-scale-horizontal-worker-nodes]}
 
-### {heading(Worker-түйіндер топтарын масштабтау)[id=k8s-instructions-scale-horizontal-worker-nodes]}
+1. [Көлденең масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз](../../concepts/scale#k8s-scale).
 
-1. {linkto(../../concepts/scale#k8s-scale)[text=Көлденең масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз]}.
-
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
+1. [Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз](../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas).
 
 1. Масштабтауды орындаңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
    1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
-   1. {linkto(../manage-cluster#k8s-manage-cluster-start)[text=Қажетті кластердің іске қосылғанына көз жеткізіңіз]}.
+   1. [Қажетті кластердің іске қосылғанына көз жеткізіңіз](../manage-cluster#k8s-manage-cluster-start).
    1. Осы кластердегі қажетті түйіндер тобын табыңыз.
    1. Осы түйіндер тобы үшін ![](../../../../assets/more-icon.svg "inline") белгішесін басып, **Масштабтау баптаулары** тармағын таңдаңыз.
    1. Пайда болған терезеде:
@@ -241,13 +287,16 @@
       1. Қажетті түйіндер санын орнатыңыз. Оны көбейтуге де, азайтуға да болады.
       1. **Өзгерістерді сақтау** түймесін басыңыз.
 
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Егер бұл әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../tools-for-using-services/terraform/quick-start).
 
-   1. {linkto(../manage-cluster#k8s-manage-cluster-start)[text=Қажетті кластердің іске қосылғанына көз жеткізіңіз]}.
+   1. [Қажетті кластердің іске қосылғанына көз жеткізіңіз](../manage-cluster#k8s-manage-cluster-start).
 
    1. Terraform конфигурациясы файлында қажетті [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) ресурсін өзгертіңіз:
 
@@ -289,26 +338,32 @@
       terraform apply
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+### Worker-түйіндер топтарын автоматты масштабтауды баптау {params[number=1.2.2;position=prefix;anchor=k8s-instructions-scale-horizontal-autoscaling-worker-nodes]}
 
-### {heading(Worker-түйіндер топтарын автоматты масштабтауды баптау)[id=k8s-instructions-scale-horizontal-autoscaling-worker-nodes]}
+1. [Көлденең масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз](../../concepts/scale#k8s-scale).
 
-1. {linkto(../../concepts/scale#k8s-scale)[text=Көлденең масштабтау механизмі қалай жұмыс істейтінін оқып шығыңыз]}.
-
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз]}.
+1. [Масштабтау үшін квоталардың жеткілікті екеніне көз жеткізіңіз](../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas).
 
 1. Автоматты масштабтауды баптаңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
    1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
-   1. {linkto(../manage-cluster#k8s-manage-cluster-start)[text=Қажетті кластердің іске қосылғанына көз жеткізіңіз]}.
+   1. [Қажетті кластердің іске қосылғанына көз жеткізіңіз](../manage-cluster#k8s-manage-cluster-start).
    1. Осы кластердегі қажетті түйіндер тобын табыңыз.
    1. Осы түйіндер тобы үшін ![](../../../../assets/more-icon.svg "inline") белгішесін басып, **Масштабтау баптаулары** тармағын таңдаңыз.
    1. Пайда болған терезеде:
@@ -317,13 +372,16 @@
       1. Түйіндердің ең аз және ең көп санын орнатыңыз. Масштабтау осы шектерде орындалады.
       1. **Өзгерістерді сақтау** түймесін басыңыз.
 
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Егер бұл әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../tools-for-using-services/terraform/quick-start).
 
-   1. {linkto(../manage-cluster#k8s-manage-cluster-start)[text=Қажетті кластердің іске қосылғанына көз жеткізіңіз]}.
+   1. [Қажетті кластердің іске қосылғанына көз жеткізіңіз](../manage-cluster#k8s-manage-cluster-start).
 
    1. Terraform конфигурациясы файлында қажетті [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) ресурсін өзгертіңіз:
 
@@ -367,6 +425,7 @@
       terraform apply
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

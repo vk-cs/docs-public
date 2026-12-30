@@ -1,4 +1,11 @@
-# {heading(Сақтау орны)[id=storage]}
+# Сақтау орны {params[number=1;position=prefix;anchor=storage]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

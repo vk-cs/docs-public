@@ -1,8 +1,15 @@
-# {heading(NVIDIA Container Toolkit орнату)[id=gpu-instructions-container-toolkit]}
+# NVIDIA Container Toolkit орнату {params[number=1;position=prefix;anchor=gpu-instructions-container-toolkit]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-1. GPU бар ВМ-ге {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]} немесе бұрын жасалмаған болса, жаңасын {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасаңыз]}.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+1. GPU бар ВМ-ге [қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) немесе бұрын жасалмаған болса, жаңасын [жасаңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create).
 1. Docker орнатыңыз:
 
    ```console
@@ -12,9 +19,14 @@
 
 1. NVIDIA Container Toolkit орнатыңыз:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Қажетті тәуелділіктерді орнатыңыз:
 
@@ -42,9 +54,12 @@
       sudo apt install -y nvidia-container-toolkit
       ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Қажетті тәуелділіктерді орнатыңыз:
 
@@ -67,9 +82,10 @@
       sudo dnf install -y nvidia-container-toolkit
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Docker-ды NVIDIA Container Toolkit-пен пайдалану үшін баптаңыз:
 

@@ -1,6 +1,13 @@
-# {heading(Publishing a service image)[id=ibservice_upload_publish_image]}
+# Publishing a service image {params[number=1;position=prefix;anchor=ibservice_upload_publish_image]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To publish a service image in the cloud platform:
 
@@ -10,11 +17,15 @@ To publish a service image in the cloud platform:
 
    The specified image will be published. A reply email will contain the ID of the public service image.
 
-   {note:info}
+   <info>
+
+   
 
    The public service image will be available to all users of the cloud platform.
 
-   {/note}
+   
+
+   </info>
 1. In the `plans/<PLAN_NAME>/deployment/deploy.tf` manifests, replace the service image ID with the public service image ID.
 1. In the `service.yaml` file, specify a new service revision.
-1. To upload a service package with the public service image ID to the store, make a request to the Infra API service as described in the section {linkto(../ibservice_upload_package#ibservice_upload_package)[text=%text]}.
+1. To upload a service package with the public service image ID to the store, make a request to the Infra API service as described in the section [Uploading a service package to the store](../ibservice_upload_package#ibservice_upload_package).

@@ -1,9 +1,14 @@
-## {heading(Creating service account)[id=create]}
+## Creating service account {params[anchor=create]}
 
 Up to 300 service accounts can be created in a project.
 
-{tabs}
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Make sure your [project role](/en/access/iam/concepts/rolesandpermissions) has the [permissions to manage service accounts](/en/access/iam/concepts//service-accounts). Creating service accounts is available for the following roles:
@@ -23,25 +28,38 @@ Up to 300 service accounts can be created in a project.
 1. (Optional) Add a description (up to 256 characters).
 1. Make sure that the parameters of the service account are specified correctly and click the **Create** button.
 
-   {note:warn}
+   <warn>
+
+   
    Once created, the parameters of a service account cannot be changed.
-   {/note}
+   
+
+   </warn>
 
 1. In the window that opens, copy the login and password of the service account.
 
-   {note:warn}
+   <warn>
+
+   
    The login and password of a service account cannot be restored if they are lost.
-   {/note}
+   
+
+   </warn>
 
    You can see the new service account in the list on the **Service users** tab.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Viewing list of project service accounts)[id=view_list]}
+## Viewing list of project service accounts {params[anchor=view_list]}
 
-{tabs}
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Make sure your [project role](/en/access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) has the [permissions to manage service accounts](/en/access/iam/concepts//service-accounts).
@@ -51,17 +69,25 @@ Up to 300 service accounts can be created in a project.
 
 1. (Optional) Use the search bar to find the required service account.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Viewing service account card)[id=view_card]}
+## Viewing service account card {params[anchor=view_card]}
 
-{note:warn}
+<warn>
+
+
 Information in a service account's card is not editable.
-{/note}
 
-{tabs}
-{tab(Management console)}
+</warn>
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Make sure your [project role](/en/access/iam/concepts/rolesandpermissions#general_project_management_roles) has the [permissions to manage service accounts](/en/access/iam/concepts//service-accounts).
@@ -82,13 +108,18 @@ Information in a service account's card is not editable.
    - information about the creator of the service account: user email or service account name
    - description
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Downloading OpenStack RC file for working with API)[id=download_rc_file]}
+## Downloading OpenStack RC file for working with API {params[anchor=download_rc_file]}
 
-{tabs}
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Make sure your [project role](/en/access/iam/concepts/rolesandpermissions#general_project_management_roles) has the [permissions to manage service accounts](/en/access/iam/concepts//service-accounts).
@@ -100,13 +131,18 @@ Information in a service account's card is not editable.
 
    An OpenStack RC file with the name in the format of `<SERVICE_ACCOUNT_NAME>-openrc.sh` will be downloaded to your device. This is a script that sets the values ​​for the environment variables required to work with the API.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Authorizing in OpenStack CLI with service account)[id=authorize]}
+## Authorizing in OpenStack CLI with service account {params[anchor=authorize]}
 
-{tabs}
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install).
 1. Go to the `<PATH_TO_FILE>` directory with the previously [downloaded OpenStack RC file](#download_rc_file):
@@ -125,9 +161,13 @@ Information in a service account's card is not editable.
 
 1. Enter the password obtained when [creating the service account](#create).
 
-   {note:warn}
+   <warn>
+
+   
    No notification about the password verification result is displayed.
-   {/note}
+   
+
+   </warn>
 
 1. Check if the authorization was successful. To do this, perform any action you need in the OpenStack CLI, for example, run a command to create a network or disk.
 
@@ -135,15 +175,20 @@ Information in a service account's card is not editable.
 
    If you entered an incorrect password, the `401` authorization error is returned. If the requested action is not allowed for the role assigned to the service account at its creation, the `403` action validation error is returned.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Deleting service account)[id=delete]}
+## Deleting service account {params[anchor=delete]}
 
 This is a group operation: if necessary, you can delete several service accounts at once by selecting them using the checkboxes.
 
-{tabs}
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Make sure your [project role](/en/access/iam/concepts/rolesandpermissions#general_project_management_roles) has the [permissions to manage service accounts](/en/access/iam/concepts//service-accounts). Deleteng service users is available for the following roles:
@@ -164,9 +209,13 @@ This is a group operation: if necessary, you can delete several service accounts
 
 1. Confirm the deletion.
 
-   {note:warn}
-   The service account retains the access rights assigned at its creation for one hour after deletion.
-   {/note}
+   <warn>
 
-{/tab}
-{/tabs}
+   
+   The service account retains the access rights assigned at its creation for one hour after deletion.
+   
+
+   </warn>
+
+</tabpanel>
+</tabs>

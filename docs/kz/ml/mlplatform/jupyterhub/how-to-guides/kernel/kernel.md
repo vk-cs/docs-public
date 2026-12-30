@@ -1,6 +1,13 @@
-# {heading(Жеке kernel жасау)[id=mlplatform-jupyterhub-htg-kernel]}
+# Жеке kernel жасау {params[number=1;position=prefix;anchor=mlplatform-jupyterhub-htg-kernel]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Жеке kernel жасау үшін JupyterHub терминалында келесі командаларды орындау қажет:
 

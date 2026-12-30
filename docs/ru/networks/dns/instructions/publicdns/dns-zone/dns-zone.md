@@ -1,20 +1,26 @@
-# {heading(DNS-зоны)[id=dns-dns-zone]}
+# DNS-зоны {params[number=1;position=prefix;anchor=dns-dns-zone]}
 
-## {heading(Просмотр списка DNS-зон)[id=dns-dns-zone-list]}
+## Просмотр списка DNS-зон {params[number=1.1;position=prefix;anchor=dns-dns-zone-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `GET /v2/dns/`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/`.
 
 Пример запроса:
 
@@ -46,29 +52,37 @@ content-length: 329
 }]
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Создание DNS-зоны)[id=dns-dns-zone-add]}
+## Создание DNS-зоны {params[number=1.2;position=prefix;anchor=dns-dns-zone-add]}
 
 DNS-зона — логическое объединение доменных имен ваших ресурсов, содержащее их ресурсные записи.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите кнопку **Добавить зону**.
 1. Задайте параметры DNS-зоны:
 
    - **DNS-зона**: имя создаваемой зоны, например, домен, который был ранее приобретен.
 
-     {note:info}
+     <info>
+
+     
      Имя DNS-зоны должно содержать минимум одну точку, не должно оканчиваться точкой или цифрами.
-     {/note}
+     
+
+     </info>
 
    - **Контактный email**: почта администратора зоны.
    - **Time to expire**: время (в секундах), после которого вторичный NS-сервер перестает отвечать на запросы для этой зоны, если первичный NS-сервер не отвечает. Значение должно быть больше, чем сумма в полях **Time to refresh** и **Time to retry**.
@@ -77,13 +91,14 @@ DNS-зона — логическое объединение доменных и
    - **Time to live (TTL)**: время жизни кеша при отрицательном ответе на запрос в зоне.
 
 1. Нажмите кнопку **Добавить зону**.
-1. Обратитесь к владельцу [указанного](https://msk.cloud.vk.ru/app/services/dns/list) домена, чтобы делегировать управление зоной на DNS-сервера {var(cloud)}.
+1. Обратитесь к владельцу [указанного](https://msk.cloud.vk.ru/app/services/dns/list) домена, чтобы делегировать управление зоной на DNS-сервера VK Cloud.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `POST /v2/dns/`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `POST /v2/dns/`.
 
 Пример запроса:
 
@@ -125,30 +140,38 @@ content-length: 319
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 У большинства провайдеров возможно самостоятельно делегировать управление зоной. Если у вас возникли вопросы, как это сделать, обратитесь за помощью к владельцу [указанного](https://msk.cloud.vk.ru/app/services/dns/list) домена.
-{/note}
 
-## {heading(Просмотр DNS-зоны)[id=dns-dns-zone-view]}
+</info>
 
-{tabs}
+## Просмотр DNS-зоны {params[number=1.3;position=prefix;anchor=dns-dns-zone-view]}
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной зоны и выберите пункт **Редактировать**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `GET /v2/dns/<dns-uuid>`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/<dns-uuid>`.
 
 Пример запроса:
 
@@ -180,27 +203,32 @@ content-length: 321
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование DNS-зоны {params[number=1.4;position=prefix;anchor=dns-dns-zone-edit]}
 
-## {heading(Редактирование DNS-зоны)[id=dns-dns-zone-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной зоны и выберите пункт **Редактировать**.
 1. Внесите изменения и нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `PUT /v2/dns/<dns-uuid>`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `PUT /v2/dns/<dns-uuid>`.
 
 Пример запроса:
 
@@ -235,11 +263,10 @@ content-length: 330
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Создание подзоны DNS)[id=dns-dns-zone-subzone-add]}
+## Создание подзоны DNS {params[number=1.5;position=prefix;anchor=dns-dns-zone-subzone-add]}
 
 Подзона — это зона DNS, которая находится уровнем ниже текущей. Например, для домена `example.com` подзоной будет `subzone.example.com`.
 
@@ -248,37 +275,49 @@ content-length: 330
 - В том же проекте, где размещается основная зона. Этот подход применяется для отделения ресурсных записей подзоны от записей основной зоны.
 - У стороннего DNS-провайдера.
 
-{note:warn}
+<warn>
+
+
 Создать подзону для зоны в другом проекте нельзя.
-{/note}
 
-Чтобы создать подзону в проекте {var(cloud)}, [создайте](#dns-dns-zone-add) две ресурсные NS-записи с именем подзоны, повторно делегирующие подзону на DNS-сервера {var(cloud)}.
+</warn>
 
-{note:info}
+Чтобы создать подзону в проекте VK Cloud, [создайте](#dns-dns-zone-add) две ресурсные NS-записи с именем подзоны, повторно делегирующие подзону на DNS-сервера VK Cloud.
+
+<info>
+
+
 Если вы хотите создать подзону у стороннего провайдера, то созданные NS-записи должны будут указывать на DNS-сервера стороннего провайдера.
-{/note}
+
+</info>
 
 После создания NS-записей вы можете создать зону для делегированного поддомена.
 
-## {heading(Удаление DNS-зоны)[id=dns-dns-zone-delete]}
+## Удаление DNS-зоны {params[number=1.6;position=prefix;anchor=dns-dns-zone-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
+
 
 Это групповая операция: при необходимости можно удалить сразу несколько зон, выбрав их с помощью флажков.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной зоны и выберите пункт **Удалить**.
 1. Подтвердите действие.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `DELETE /v2/dns/<dns-uuid>`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `DELETE /v2/dns/<dns-uuid>`.
 
 Пример запроса:
 
@@ -294,6 +333,5 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/6f981b26
 HTTP/1.1 204 No Content
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

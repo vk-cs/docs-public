@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 ## 1. General Provisions
 
@@ -39,25 +46,36 @@ The Company reserves the right to adjust the Priority of a Request based on the 
 
 Table 1. "Criteria for determining Priority"
 
-[cols="1,3", options="header"]
-|===
-
-| Priority 
-| Description (definition) 
-
-| Critical
-| There is a complete inability to use the **main**\* functionality of the Service. 
-
-| High
-| Using the **main** functionality of the Service causes difficulties. There is a complete inability to use the **additional*** functionality of the Service.
-
-| Medium
-| Using the **additional** functionality of the Service causes difficulties. There is a complete inability to use the auxiliary functionality of the Services.
-
-| Low
-| The Request is not related to deviations in the operation of the Service. 
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Priority</th>
+<th class="tableblock halign-left valign-top"> Description (definition)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Critical</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> There is a complete inability to use the **main**\* functionality of the Service.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> High</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Using the **main** functionality of the Service causes difficulties. There is a complete inability to use the **additional*** functionality of the Service.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Using the **additional** functionality of the Service causes difficulties. There is a complete inability to use the auxiliary functionality of the Services.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Low</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request is not related to deviations in the operation of the Service.</p></td>
+</tr>
+</tbody>
+</table>
 
 \* The list of functionality for individual Services is provided in the Service documentation.
 
@@ -77,71 +95,90 @@ The Request processing procedure defines the sequence of steps and procedures ne
 
 Table 2. "Request Processing Procedure"
 
-[cols="1,1,1,1,1", options="header"]
-|===
-
-| **Step**
-| **Input**
-| **Description**
-| **Output**
-| **Responsible** 
-
-|1\. Request Classification 
-| Information has been received from the Initiator via an official communication channel
-| The Request is recorded in the SRM system with a unique identifier assigned, and the Initiator is notified of the registration. Based on the results of the primary analysis, the Request attributes are determined, such as:
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> **Step**</th>
+<th class="tableblock halign-left valign-top"> **Input**</th>
+<th class="tableblock halign-left valign-top"> **Description**</th>
+<th class="tableblock halign-left valign-top"> **Output**</th>
+<th class="tableblock halign-left valign-top"> **Responsible**</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1\. Request Classification</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Information has been received from the Initiator via an official communication channel</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request is recorded in the SRM system with a unique identifier assigned, and the Initiator is notified of the registration. Based on the results of the primary analysis, the Request attributes are determined, such as:
 
 -   Request Type;
 -   Product;
 -   Service;
 -   Priority;
--   Deadline.
-
-| The Request has been registered in the SRM system and classified
-| Technical Support Specialist 
-
-.2+|2\. Solution Search
-.2+| The Request has been registered in the SRM system and classified; Additional information has been provided upon request
-.2+| Analysis of the information and planning of the necessary work on the Request is performed
-| Additional information is required, a request has been sent to the Initiator
-.2+| Technical Support Specialist 
-
-| The necessary work on the Request has been identified 
-
-.2+|3\.  Information Provision
-.2+| Additional information is required, a request has been sent to the Initiator
-.2+| If necessary, a request for additional information is sent to the Initiator. After the information is received, Request processing resumes
-| Additional information has been provided upon request
-.2+| Initiator 
-
-| Information has not been provided upon request* 
-
-|4\. Work Execution
-| The necessary work on the Request has been identified
-| The Technical Support Specialist performs the necessary work on the Request or provides the Initiator with a consultation within the scope of the user documentation
-| Work on the Request has been completed
-| Technical Support Specialist 
-
-|5\. Report on Completed Work
-| Work on the Request has been completed
-| The Initiator is sent a message about the completion of work on the Request and a request for feedback
-| The Request has been completed, the message has been sent to the Initiator
-| Technical Support Specialist 
-
-.2+|6\.  Request Feedback
-.2+| The Request has been completed, the message has been sent to the Initiator
-.2+| The Initiator confirms receipt of the solution to the Request or returns the Request for rework within the established time limit
-| The Request has been sent for rework
-.2+| Initiator 
-
-| The solution has been confirmed\* 
-
-|7\.  Request Closure
-| The solution has been confirmed*; Information has not been provided upon request\*
-| The Request is moved to the "Closed" status. Request processing has been completed
-| **Process completed**
-| Technical Support Specialist
-
-|===
+-   Deadline.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request has been registered in the SRM system and classified</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Technical Support Specialist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">2\. Solution Search</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> The Request has been registered in the SRM system and classified; Additional information has been provided upon request</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Analysis of the information and planning of the necessary work on the Request is performed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Additional information is required, a request has been sent to the Initiator</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Technical Support Specialist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The necessary work on the Request has been identified</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">3\.  Information Provision</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Additional information is required, a request has been sent to the Initiator</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> If necessary, a request for additional information is sent to the Initiator. After the information is received, Request processing resumes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Additional information has been provided upon request</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Initiator</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Information has not been provided upon request*</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4\. Work Execution</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The necessary work on the Request has been identified</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Technical Support Specialist performs the necessary work on the Request or provides the Initiator with a consultation within the scope of the user documentation</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Work on the Request has been completed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Technical Support Specialist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5\. Report on Completed Work</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Work on the Request has been completed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Initiator is sent a message about the completion of work on the Request and a request for feedback</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request has been completed, the message has been sent to the Initiator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Technical Support Specialist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">6\.  Request Feedback</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> The Request has been completed, the message has been sent to the Initiator</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> The Initiator confirms receipt of the solution to the Request or returns the Request for rework within the established time limit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request has been sent for rework</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Initiator</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The solution has been confirmed\*</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7\.  Request Closure</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The solution has been confirmed*; Information has not been provided upon request\*</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request is moved to the "Closed" status. Request processing has been completed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Process completed**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Technical Support Specialist</p></td>
+</tr>
+</tbody>
+</table>
 
 \* When a request for clarification is sent to the Initiator, the countdown of the deadline for the Request is suspended. If the Initiator's response is not received within 4 business days, the Request is moved to the "Completed" status. The Initiator is sent a notification about the completion of work on the Request with a request for feedback and the ability to return the Request for rework. If feedback from the Initiator is not received within 5 business days, the Request moves to the "Closed" status, and Request processing is completed in this case. In this case, to resume work, the Initiator must register a new Request.
 
@@ -153,65 +190,86 @@ The current status of the Request is available to the Initiator in the list of R
 
 Table 3. "Request Life Cycle Statuses and Transitions Between Them"
 
-[cols="1,2,1,2", options="header"]
-|===
-
-|**Status**
-| **Status Description**
-| **Next Status**
-| **Transition Condition** 
-
-.2+| **Registered** **(Initial Status)**
-.2+| Assigned to the Request upon registration in the SRM system.
-| **In Progress**
-| The Request has been taken into work by the Technical Support Specialist 
-
-| **Merged**
-| The Request duplicates an existing one. Information from the new Request has been added to the existing one. The Request life cycle is completed 
-
-.3+| **In Progress**
-.3+| The Technical Support Specialist has started working on the Request
-| **Waiting for Customer**
-| Additional information from the Initiator is awaited 
-
-| **Scheduled**
-| Work on the Request has been postponed to a period agreed with the Customer
-
-| **Completed**
-| Work on the Request has been completed 
-
-| **Scheduled**
-| A date and time for performing work on the Request has been assigned
-| **In Progress**
-| The Request has been taken into work by the Technical Support Specialist
-
-.2+| **Waiting for Customer**
-.2+| Feedback from the Initiator is awaited, clarifying questions have been asked, and answers or any other actions are awaited
-| **In Progress**
-| The Request has been taken into work by the Technical Support Specialist
-
-| **Completed**
-| After 4 business days, if the Initiator has not responded to the information request 
-
-.2+| **Completed**
-.2+| All work on the Request has been completed, the Initiator has been sent a notification with the ability to return the Request for rework
-| **Return to Work**
-| The Initiator has returned the Request for rework.
-
-| **Closed**
-| Feedback has been received from the Initiator. The standard waiting period for feedback from the Initiator has expired 
-
-| **Return to Work**
-| The Request requires additional processing
-| **In Progress**
-| Request processing must be returned to work by the Technical Support Specialist 
-
-| **Closed**
-| The Request is closed. Work on the Request has been completed
-| 
-| The Request life cycle is completed 
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3335%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">**Status**</th>
+<th class="tableblock halign-left valign-top"> **Status Description**</th>
+<th class="tableblock halign-left valign-top"> **Next Status**</th>
+<th class="tableblock halign-left valign-top"> **Transition Condition**</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> **Registered** **(Initial Status)**</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Assigned to the Request upon registration in the SRM system.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **In Progress**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request has been taken into work by the Technical Support Specialist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Merged**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request duplicates an existing one. Information from the new Request has been added to the existing one. The Request life cycle is completed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="3"><p class="tableblock"> **In Progress**</p></td>
+<td class="tableblock halign-left valign-top" rowspan="3"><p class="tableblock"> The Technical Support Specialist has started working on the Request</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Waiting for Customer**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Additional information from the Initiator is awaited</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Scheduled**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Work on the Request has been postponed to a period agreed with the Customer</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Completed**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Work on the Request has been completed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Scheduled**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> A date and time for performing work on the Request has been assigned</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **In Progress**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request has been taken into work by the Technical Support Specialist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> **Waiting for Customer**</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> Feedback from the Initiator is awaited, clarifying questions have been asked, and answers or any other actions are awaited</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **In Progress**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request has been taken into work by the Technical Support Specialist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Completed**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> After 4 business days, if the Initiator has not responded to the information request</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> **Completed**</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock"> All work on the Request has been completed, the Initiator has been sent a notification with the ability to return the Request for rework</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Return to Work**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Initiator has returned the Request for rework.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Closed**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Feedback has been received from the Initiator. The standard waiting period for feedback from the Initiator has expired</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Return to Work**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request requires additional processing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **In Progress**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Request processing must be returned to work by the Technical Support Specialist</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> **Closed**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request is closed. Work on the Request has been completed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The Request life cycle is completed</p></td>
+</tr>
+</tbody>
+</table>
 
 ## 7. Requirements for Request Processing
 

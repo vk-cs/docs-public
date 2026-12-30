@@ -1,14 +1,8 @@
 {
-  "title": "Тарификация",
-  "shortDescription": "Стоимость сервиса и особенности его тарификации",
-  "metaDescription": "Стоимость сервиса Cloud Logging и особенности его тарификации.",
-  "sectionTitle": "Тарификация",
-  "icon": "",
-  "weight": 4,
-  "uuid": "3a17f84f-5b28-4b27-9837-6d5e1a239527",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Тарификация",
+    "shortDescription": "Стоимость сервиса и особенности его тарификации",
+    "metaDescription": "Стоимость сервиса Cloud Logging и особенности его тарификации.",
+    "sectionTitle": "Тарификация",
+    "icon": "",
+    "weight": 4
 }

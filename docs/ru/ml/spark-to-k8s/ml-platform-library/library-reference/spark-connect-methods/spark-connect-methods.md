@@ -1,61 +1,79 @@
-# {heading(Работа со Spark Connect)[id=mlspark-library-reference-spark-connect]}
+# Работа со Spark Connect {params[number=1;position=prefix;anchor=mlspark-library-reference-spark-connect]}
 
 Эти методы позволяют удаленно работать с кластером Managed Spark через клиент Spark Connect.
 
-{note:warn}
+<warn>
 
-Прежде чем использовать эти методы, {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=подключитесь к кластеру Managed Spark через Spark Connect]}.
 
-{/note}
 
-## {heading(add_spark_connect_jars)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars]}
+Прежде чем использовать эти методы, [подключитесь к кластеру Managed Spark через Spark Connect](../../../connect/spark-connect#mlspark-connect-spark-connect).
+
+</warn>
+
+## add_spark_connect_jars {params[number=1.1;position=prefix;anchor=mlspark-library-reference-spark-connect-add_spark_connect_jars]}
 
 Передать в кластер Managed Spark пути к jar-файлам, пакетам Maven и альтернативным репозиториям через Spark Connect.
 
-Необходимая роль токена: `Администратор`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
+Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars-arguments]}
+### Аргументы метода {params[number=1.1.1;position=prefix;anchor=mlspark-library-reference-spark-connect-add_spark_connect_jars-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор кластера Managed Spark.
 
-(обязательный)
-|`str`
-|Идентификатор кластера Managed Spark.
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jars`
 
-Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`list[str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Список путей к jar-файлам или значение `None`. Значение по умолчанию: `None`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`packages`
 
-|`jars`
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`list[str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Список путей к пакетам Maven или значение `None`. Значение по умолчанию: `None`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`repositories`
 
-(необязательный)
-|`list[str]`
-|Список путей к jar-файлам или значение `None`. Значение по умолчанию: `None`
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`list[str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Список путей к альтернативным репозиториям или значение `None`. Значение по умолчанию: `None`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`packages`
-
-(необязательный)
-|`list[str]`
-|Список путей к пакетам Maven или значение `None`. Значение по умолчанию: `None`
-
-|`repositories`
-
-(необязательный)
-|`list[str]`
-|Список путей к альтернативным репозиториям или значение `None`. Значение по умолчанию: `None`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars-result]}
+### Возвращаемое значение {params[number=1.1.2;position=prefix;anchor=mlspark-library-reference-spark-connect-add_spark_connect_jars-result]}
 
 Объект класса `K8sSparkConnectSettings`, который содержит информацию о настройках сервера Spark.
 
-### {heading(Сигнатура метода и пример использования)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars-signature]}
+### Сигнатура метода и пример использования {params[number=1.1.3;position=prefix;anchor=mlspark-library-reference-spark-connect-add_spark_connect_jars-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 add_spark_connect_jars(cluster_id: str,
@@ -65,25 +83,28 @@ add_spark_connect_jars(cluster_id: str,
                        **kwargs
                       ) -> mlplatform_client.serializers.spark_proxy.K8sSparkConnectSettings
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
-При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../authz#mlspark-library-authz)[text=Подробнее про токены]}.
+При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор`, если это еще не сделано.
-1. {linkto(../../../instructions/create#mlspark-instructions-create)[text=Создайте кластер Spark]}, если это еще не сделано.
+1. [Установите библиотеку](../../install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../authz#mlspark-library-authz) с ролью `Администратор`, если это еще не сделано.
+1. [Создайте кластер Spark](../../../instructions/create#mlspark-instructions-create), если это еще не сделано.
 1. [Загрузите в бакет](/ru/storage/s3/instructions/objects/upload-object) кластера Managed Spark jar-файлы, которые необходимо подключить через Spark Connect.
 1. Сохраните имя бакета. Далее в скрипте используется имя `spark-k8s-XXXX-bucket`.
-1. {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Подключитесь к кластеру Managed Spark через Spark Connect]}, если это еще не сделано.
+1. [Подключитесь к кластеру Managed Spark через Spark Connect](../../../connect/spark-connect#mlspark-connect-spark-connect), если это еще не сделано.
 1. Выполните скрипт Python:
 
    ```python
@@ -130,5 +151,4 @@ add_spark_connect_jars(cluster_id: str,
    spark.jars s3a://spark-k8s-XXXX-bucket/spark-files/example1.jar,s3a://spark-k8s-XXXX-bucket/spark-files/example2.jar
    spark.jars.packages ai.catboost:catboost-spark_3.4_2.12:1.2.2,com.databricks:spark-csv_2.10:1.3.0
    ```
-
-{/cut}
+</details>

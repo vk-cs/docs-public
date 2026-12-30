@@ -1,5 +1,3 @@
-# {heading(Мониторинг инстансов БД)[id=dbaas-monitoring]}
+# Мониторинг инстансов БД {params[number=1;position=prefix;anchor=dbaas-monitoring]}
 
-{ifdef(public)}
 Мониторинг состояния инстансов баз данных c предоставлением подробной информации о метриках отдельных хостов.
-{/ifdef}

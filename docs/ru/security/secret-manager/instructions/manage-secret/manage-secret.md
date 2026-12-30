@@ -1,25 +1,32 @@
-# {heading(Управление секретом)[id=sm-manage-secret]}
+# Управление секретом {params[number=1;position=prefix;anchor=sm-manage-secret]}
 
-## {heading(Просмотр списка секретов)[id=sm-manage-list]}
+## Просмотр списка секретов {params[number=1.1;position=prefix;anchor=sm-manage-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер секретов**. Откроется страница со списком всех секретов, созданных в проекте.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Создание секрета {params[number=1.2;position=prefix;anchor=sm-manage-create]}
 
-## {heading(Создание секрета)[id=sm-manage-create]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер секретов**.
 1. Нажмите кнопку **Создать**.
 1. Заполните поле **Название**.
@@ -51,33 +58,39 @@
 1. При необходимости выключите опцию **Защита от удаления**. По-умолчанию она включена.
 1. Нажмите кнопку **Создать**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Просмотр информации о секрете {params[number=1.3;position=prefix;anchor=sm-manage-view]}
 
-## {heading(Просмотр информации о секрете)[id=sm-manage-view]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер секретов**.
 1. В списке секретов нажмите на имя нужного секрета. Откроется карточка секрета на вкладке **Общая информация**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование параметров секрета {params[number=1.4;position=prefix;anchor=sm-manage-edit]}
 
-## {heading(Редактирование параметров секрета)[id=sm-manage-edit]}
+Отредактировать можно только параметры секрета. Чтобы обновить содержание секрета, [создайте](../versions#sm-versions-create) новую версию.
 
-Отредактировать можно только параметры секрета. Чтобы обновить содержание секрета, {linkto(../versions#sm-versions-create)[text=создайте]} новую версию.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер секретов**.
 1. Откройте окно редактирования одним из способов.
 
@@ -94,21 +107,27 @@
 1. Внесите необходимые изменения.
 1. Нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление секрета {params[number=1.5;position=prefix;anchor=sm-manage-delete]}
 
-## {heading(Удаление секрета)[id=sm-manage-delete]}
+<warn>
 
-{note:warn}
-Перед удалением секрета {linkto(#sm-manage-edit)[text=снимите]} защиту от удаления.
-{/note}
 
-{tabs}
+Перед удалением секрета [снимите](#sm-manage-edit) защиту от удаления.
 
-{tab(Личный кабинет)}
+</warn>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности** → **Менеджер секретов**.
 1. Удалите секрет одним из способов.
 
@@ -123,6 +142,5 @@
         1. На странице секрета нажмите ![ ](../../../../assets/more-icon.svg "inline").
         1. Выберите пункт **Удалить** и подтвердите действие.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

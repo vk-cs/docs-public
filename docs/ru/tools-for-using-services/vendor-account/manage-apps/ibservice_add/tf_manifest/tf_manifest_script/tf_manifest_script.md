@@ -1,4 +1,4 @@
-# {heading(Использование скриптов)[id=tf_manifest_script]}
+# Использование скриптов {params[number=1;position=prefix;anchor=tf_manifest_script]}
 
 Скрипты позволяют выполнять различные операции в процессе развертывания сервиса, например синхронизировать узлы при объединении в кластер.
 
@@ -7,7 +7,7 @@
 - через [cloud-init](https://cloudinit.readthedocs.io/en/latest);
 - через [агента Marketplace](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/ib_image_agent).
 
-## {heading(Выполнение скриптов через Cloud-init)[id=tf_script_userdata]}
+## Выполнение скриптов через Cloud-init {params[number=1.1;position=prefix;anchor=tf_script_userdata]}
 
 Cloud-init позволяет настроить очередность выполнения скриптов и задать момент их запуска на одном сервере. Например, скрипт может выполняться при каждой загрузке ОС или только один раз.
 
@@ -19,12 +19,12 @@ Cloud-init позволяет настроить очередность выпо
 Чтобы использовать скрипты через Cloud-init:
 
 1. (Опционально) Во входных переменных опишите содержимое скриптов. Поддерживаются языки Bash и Python.
-1. Опишите порядок и настройки выполнения скриптов в аргументе `user_script` ресурса `ivkcs_user_data`. Подробнее в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#ivkcs_user_data)[text=%text]}.
+1. Опишите порядок и настройки выполнения скриптов в аргументе `user_script` ресурса `ivkcs_user_data`. Подробнее в разделе [Ресурс ivkcs_user_data](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#ivkcs_user_data).
 1. Опишите содержимое скриптов с использованием переменных или напрямую в ресурсе. 
 
-В разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#user_script)[text=%text]} приведен пример описания скриптов в ресурсе `ivkcs_user_data` манифеста.
+В разделе [Аргумент user_script](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#user_script) приведен пример описания скриптов в ресурсе `ivkcs_user_data` манифеста.
 
-## {heading(Выполнение скриптов через агент)[id=tf_script_agentexec]}
+## Выполнение скриптов через агент {params[number=1.2;position=prefix;anchor=tf_script_agentexec]}
 
 Агент позволяет задавать зависимость запуска скрипта относительно других ресурсов Terraform, устанавливать тайм-аут, контролировать коды выхода и останавливать развертывание приложения при ошибках.
 
@@ -36,7 +36,7 @@ Cloud-init позволяет настроить очередность выпо
 - `running` — скрипт выполняется.
 - `failed` — скрипт завершен с ошибкой. [Просмотрите](../../ibservice_upload/ibservice_upload_deploysystemtest#agent_log) логи агента, чтобы определить ее причину.
 
-   Если получен статус `failed`, система развертывания запустит процесс развертывания сервиса повторно. Повторные попытки могут занимать до полутора часов и могут быть отключены в файле `settings.yaml` (подробнее — в разделе {linkto(../tf_manifest_settings/#tf_manifest_settings)[text=%text]}).
+   Если получен статус `failed`, система развертывания запустит процесс развертывания сервиса повторно. Повторные попытки могут занимать до полутора часов и могут быть отключены в файле `settings.yaml` (подробнее — в разделе [Файл settings.yaml](../tf_manifest_settings/#tf_manifest_settings)).
 
 Результаты выполнения скриптов можно передать в сервис управления конфигурациями в форматированном виде и использовать при выполнении других скриптов.
 
@@ -47,20 +47,22 @@ Cloud-init позволяет настроить очередность выпо
 
 Чтобы использовать скрипты через агент:
 
-1. Убедитесь, что в манифесте описана установка агента на ВМ. Если установка агента не описана, опишите ее (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#ivkcs_user_data)[text=%text]}).
+1. Убедитесь, что в манифесте описана установка агента на ВМ. Если установка агента не описана, опишите ее (подробнее — в разделе [Ресурс ivkcs_user_data](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data/#ivkcs_user_data)).
 1. (Опционально) Во входных переменных опишите содержимое скриптов. Поддерживаются языки Bash и Python.
 1. Опишите порядок и настройки выполнения скриптов. Используйте [ресурс ivkcs_agent_exec](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_agent_exec) или блок `locals`.
 
    Например, для скрипта можно определить тайм-аут выполнения, количество попыток выполнения скрипта до присвоения ему статуса `failed`.
 
-   Для каждого скрипта можно определить опции, описанные в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_agent_exec/#ivkcs_agent_exec)[text=%text]} (например, тайм-аут выполнения, количество попыток выполнения скрипта до определения его статуса как `failed`).
+   Для каждого скрипта можно определить опции, описанные в разделе [Ресурс ivkcs_agent_exec](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_agent_exec/#ivkcs_agent_exec) (например, тайм-аут выполнения, количество попыток выполнения скрипта до определения его статуса как `failed`).
 1. Опишите содержимое скриптов с использованием переменных или напрямую в ресурсе.
-1. (Опционально) Если требуется получить результаты скриптов, чтобы использовать их в выходных параметрах (подробнее — в разделе {linkto(../tf_manifest_output/#tf_manifest_output)[text=%text]}) или в других ресурсах манифеста, используйте источник данных `ivkcs_agent_script_result`.
+1. (Опционально) Если требуется получить результаты скриптов, чтобы использовать их в выходных параметрах (подробнее — в разделе [Описание выходных параметров](../tf_manifest_output/#tf_manifest_output)) или в других ресурсах манифеста, используйте источник данных `ivkcs_agent_script_result`.
 
-В разделе {linkto(../tf_manifest_steps/#tf_manifest_example)[text=%text]} приведен пример манифеста с применением скриптов в ресурсе `ivkcs_agent_exec`.
+В разделе [Пример манифеста Terraform](../tf_manifest_steps/#tf_manifest_example) приведен пример манифеста с применением скриптов в ресурсе `ivkcs_agent_exec`.
 
-{note:info}
+<info>
+
+
 
 Ресурсы и источники данных описаны в разделе [Справочник по провайдеру VK CS Infra (iVK CS)](../../../ivkcs).
 
-{/note}
+</info>

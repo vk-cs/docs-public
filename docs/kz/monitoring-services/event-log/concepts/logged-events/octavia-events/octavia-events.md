@@ -1,149 +1,210 @@
-# {heading(Octavia компонентінің оқиғалары)[id=event-log-octavia]}
+# Octavia компонентінің оқиғалары {params[number=1;position=prefix;anchor=event-log-octavia]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifndef(private-pdf,private-pg-pdf)}[Жүктемені теңгеру сервисі](/kz/networks/balancing){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../../networks/balancing#balancing)[text=жүктемені теңгеру сервисі]}{/ifdef} Cloud Audit-ке жіберетін оқиғалар.
 
-[cols="2,3", options="header"]
-|===
-|Оқиға
-|Сипаттамасы
+<info>
 
-|`batch-update-members`
-|Теңгергіш объектілері пакеттік түрде жаңартылды
 
-|`remove-member`
-|Теңгергіш объектісі жойылды
+Жасанды интеллект көмегімен аударылған мақала.
 
-|`remove-pool`
-|Пул жойылды
+</info>
+[Жүктемені теңгеру сервисі](/kz/networks/balancing) Cloud Audit-ке жіберетін оқиғалар.
 
-|`remove-listener`
-|Тыңдаушы жойылды
-
-|`create-flavor-profile`
-|Жүктеме теңгергішінің конфигурация нұсқасы (flavor profile) құрылды
-
-|`update-flavor-profile`
-|Жүктеме теңгергішінің конфигурация нұсқасы жаңартылды
-
-|`remove-flavor-profile`
-|Жүктеме теңгергішінің конфигурация нұсқасы жойылды
-
-|`configure-amphora`
-|Жүктеме теңгергішінің инстансы (Amphora) конфигурацияланды
-
-|`failover-amphora`
-|Жүктеме теңгергішінің инстансы қайта қосылды
-
-|`create-an-l7-policy`
-|L7 саясаты құрылды
-
-|`update-l7-policy`
-|L7 саясаты жаңартылды
-
-|`remove-l7-policy`
-|L7 саясаты жойылды
-
-|`remove-health-monitor`
-|Мониторинг объектісі жойылды
-
-|`reset-quota`
-|Квота қайта орнатылды
-
-|`remove-load-balancer`
-|Жүктеме теңгергіші жойылды
-
-|`failover-load-balancer`
-|Жүктеме теңгергіші қайта қосылды
-
-|`create-an-l7-rule`
-|L7 ережесі құрылды
-
-|`update-l7-rule`
-|L7 ережесі жаңартылды
-
-|`remove-l7-rule`
-|L7 ережесі жойылды
-
-|`create-flavor`
-|Жүктеме теңгергішінің типі (flavor) құрылды
-
-|`update-flavor`
-|Жүктеме теңгергішінің типі жаңартылды
-
-|`remove-flavor`
-|Жүктеме теңгергішінің типі жойылды
-
-|`create-load-balancer`
-|Жүктеме теңгергіші құрылды
-
-|`update-load-balancer`
-|Жүктеме теңгергіші жаңартылды
-
-|`delete-load-balancer`
-|Жүктеме теңгергіші жойылды
-
-|`delete-load-balancer-cascade`
-|Жүктеме теңгергіші каскадты түрде жойылды
-
-|`create-listener`
-|Тыңдаушы құрылды
-
-|`update-listener`
-|Тыңдаушы жаңартылды
-
-|`delete-listener`
-|Тыңдаушы жойылды
-
-|`create-pool`
-|Пул құрылды
-
-|`update-pool`
-|Пул жаңартылды
-
-|`delete-pool`
-|Пул жойылды
-
-|`create-health-monitor`
-|Мониторинг объектісі құрылды
-
-|`update-health-monitor`
-|Мониторинг объектісі жаңартылды
-
-|`delete-health-monitor`
-|Мониторинг объектісі жойылды
-
-|`create-member`
-|Пулға объект қосылды
-
-|`update-member`
-|Пул объектісі жаңартылды
-
-|`delete-member`
-|Пулдан объект жойылды
-
-|`create-layer-7-policy`
-|L7 деңгейінің саясаты құрылды
-
-|`update-layer-7-policy`
-|L7 деңгейінің саясаты жаңартылды
-
-|`delete-layer-7-policy`
-|L7 деңгейінің саясаты жойылды
-
-|`create-layer-7-rule`
-|L7 деңгейінің ережесі құрылды
-
-|`update-layer-7-rule`
-|L7 деңгейінің ережесі жаңартылды
-
-|`delete-layer-7-rule`
-|L7 деңгейінің ережесі жойылды
-
-|`update-quota`
-|Квота жаңартылды
-
-|`delete-quota`
-|Квота жойылды
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Оқиға</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`batch-update-members`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Теңгергіш объектілері пакеттік түрде жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Теңгергіш объектісі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пул жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тыңдаушы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-flavor-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің конфигурация нұсқасы (flavor profile) құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-flavor-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің конфигурация нұсқасы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-flavor-profile`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің конфигурация нұсқасы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`configure-amphora`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің инстансы (Amphora) конфигурацияланды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`failover-amphora`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің инстансы қайта қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-an-l7-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 саясаты құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-l7-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 саясаты жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-l7-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 саясаты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг объектісі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`reset-quota`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Квота қайта орнатылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`failover-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші қайта қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-an-l7-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 ережесі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-l7-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 ережесі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-l7-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 ережесі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің типі (flavor) құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің типі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`remove-flavor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергішінің типі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-load-balancer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-load-balancer-cascade`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші каскадты түрде жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тыңдаушы құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тыңдаушы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-listener`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тыңдаушы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пул құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пул жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-pool`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пул жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг объектісі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг объектісі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-health-monitor`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг объектісі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пулға объект қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пул объектісі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-member`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пулдан объект жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-layer-7-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 деңгейінің саясаты құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-layer-7-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 деңгейінің саясаты жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-layer-7-policy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 деңгейінің саясаты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-layer-7-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 деңгейінің ережесі құрылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-layer-7-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 деңгейінің ережесі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-layer-7-rule`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">L7 деңгейінің ережесі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-quota`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Квота жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-quota`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Квота жойылды</p></td>
+</tr>
+</tbody>
+</table>

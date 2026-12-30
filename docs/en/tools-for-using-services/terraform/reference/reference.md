@@ -1,5 +1,3 @@
-# {heading(Terraform reference)[id=tools-terraform-reference]}
+# Terraform reference {params[number=1;position=prefix;anchor=tools-terraform-reference]}
 
-{ifdef(public)}
 Basic Terraform commands and manifest examples.
-{/ifdef}

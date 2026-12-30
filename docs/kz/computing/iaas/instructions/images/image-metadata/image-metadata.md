@@ -1,16 +1,23 @@
-# {heading(Образдардың метатегтері)[id=iaas-image-metadata]}
+# Образдардың метатегтері {params[number=1;position=prefix;anchor=iaas-image-metadata]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Образда виртуалды машина мен қонақ операциялық жүйесінің конфигурациясына әсер ететін метатегтер болуы мүмкін. Метатегтер образды жасау немесе өңдеу кезінде беріледі.
 
-## {heading(Қолдау көрсетілетін образ метатегтері)[id=iaas-image-metadata-supported]}
+## Қолдау көрсетілетін образ метатегтері {params[number=1.1;position=prefix;anchor=iaas-image-metadata-supported]}
 
 ВМ образдарының метатег түрлері:
 
 - `os_*`: қонақ операциялық жүйесінің (ОЖ) баптаулары;
 - `hw_*`: виртуалды машинаның баптаулары;
-- `mcs_*`: {var(cloud)} жеке кабинетінде сұрыптау үшін пайдаланылатын ВМ қасиеттері;
+- `mcs_*`: VK Cloud жеке кабинетінде сұрыптау үшін пайдаланылатын ВМ қасиеттері;
 - образбен жұмыс істеуге әсер ететін қалған метатегтер.
 
 | Атауы | Сипаттамасы | Әдепкі мәні |
@@ -27,7 +34,7 @@
 | `hw_video_model` | Қонақ ОЖ үшін эмуляцияланатын бейнеадаптер моделі. vGPU бар ВМ-дегі Windows образдары үшін `none` мәні қажет, өйткені эмуляцияланатын бейнеадаптер vGPU-мен қақтығысады | Гипервизорға байланысты |
 | `mcs_name` | Жеке кабинет пайдаланушысына көрсетілетін образ атауы | |
 
-### {heading(os_distro және os_version толтыру)[id=iaas-image-metadata-find-param]}
+### os_distro және os_version толтыру {params[number=1.1.1;position=prefix;anchor=iaas-image-metadata-find-param]}
 
 `os_distro` және `os_version` метатегтерінің мәндерін табу үшін, мысалы, еркін [libosinfo](https://libosinfo.org) БҚ-сын пайдаланыңыз:
 
@@ -53,15 +60,22 @@
 
     1. `os_distro` метатегін анықтау үшін `Short ID` мәнін, ал `os_version` метатегі үшін `Version` мәнін пайдаланыңыз.
 
-{note:info}
+<info>
+
+
 Егер libosinfo деректер базасының жергілікті көшірмесінде ОЖ-нің қажетті нұсқасы туралы мәліметтер табылмаса, көшірме ескірген болуы мүмкін. libosinfo-пен жұмыс істеуге арналған пакетті жаңартып көріңіз.
-{/note}
 
-## {heading(Метатегті орнату)[id=iaas-image-metadata-install]}
+</info>
 
-{tabs}
+## Метатегті орнату {params[number=1.2;position=prefix;anchor=iaas-image-metadata-install]}
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Тізімнен образдың `ID` мәнін алыңыз:
 
@@ -83,11 +97,12 @@
    openstack image set --property <ИМЯ_МЕТАТЕГА>=<ЗНАЧЕНИЕ> <ID_ОБРАЗА>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<details>
+<summary>`virtio` драйверлері бар Windows ВМ образы үшін метатегтерді орнату мысалы</summary>
 
-{cut(`virtio` драйверлері бар Windows ВМ образы үшін метатегтерді орнату мысалы)}
 
 1. Windows ОЖ нұсқасын анықтаңыз:
 
@@ -120,14 +135,17 @@
    ```shell
    | properties | hw_vif_model=virtio, os_distro=win2k16, os_require_quiesce=yes, os_type=windows |
    ```
+</details>
 
-{/cut}
+## Метатегті жою {params[number=1.3;position=prefix;anchor=iaas-image-metadata-delete]}
 
-## {heading(Метатегті жою)[id=iaas-image-metadata-delete]}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(OpenStack CLI)}
 
 1. Тізімнен образдың `ID` мәнін алыңыз:
 
@@ -149,6 +167,5 @@
    openstack image unset --property <ИМЯ_МЕТАТЕГА> <ID_ОБРАЗА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

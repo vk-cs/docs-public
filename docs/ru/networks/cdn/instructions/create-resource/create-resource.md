@@ -1,19 +1,24 @@
-# {heading(Создание CDN-ресурса)[id=cdn-create-resource]}
+# Создание CDN-ресурса {params[number=1;position=prefix;anchor=cdn-create-resource]}
 
 Вы можете создать CDN-ресурс двумя способами:
 
-- {linkto(#cdn-create-resource-cdn-ui)[text=Через интерфейс сервиса CDN]}. Используйте этот вариант, если нужно указать сторонние {linkto(../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups)[text=источники контента]} или настроить SSL-сертификаты вручную.
+- [Через интерфейс сервиса CDN](#cdn-create-resource-cdn-ui). Используйте этот вариант, если нужно указать сторонние [источники контента](../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups) или настроить SSL-сертификаты вручную.
 
-- {linkto(#cdn-create-resource-bucket-ui)[text=Через интерфейс бакета]} в сервисе [VK Object Storage](/ru/storage/s3). Используйте этот вариант, чтобы бакет выступал в качестве источника контента. Соответствующий бакету CDN-ресурс будет создан автоматически, SSL-сертификаты также будут настроены автоматически.
+- [Через интерфейс бакета](#cdn-create-resource-bucket-ui) в сервисе [VK Object Storage](/ru/storage/s3). Используйте этот вариант, чтобы бакет выступал в качестве источника контента. Соответствующий бакету CDN-ресурс будет создан автоматически, SSL-сертификаты также будут настроены автоматически.
 
-## {heading(Создание через интерфейс сервиса CDN)[id=cdn-create-resource-cdn-ui]}
+## Создание через интерфейс сервиса CDN {params[number=1.1;position=prefix;anchor=cdn-create-resource-cdn-ui]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где нужно создать CDN-ресурс.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где нужно создать CDN-ресурс.
 1. Перейдите в раздел **CDN → CDN-ресурсы**.
 1. Нажмите кнопку **Создать ресурс**.
 1. В блоке **Настройка доступа и протокола** задайте необходимые настройки:
@@ -34,7 +39,9 @@
 
         - `С одного источника` — в поле **Источник контента** укажите URL, по которому нужно обращаться к источнику.
 
-            {cut(Требования к URL и примеры)}
+            <details>
+            <summary>Требования к URL и примеры</summary>
+
 
             Требования:
 
@@ -48,20 +55,23 @@
             - `203.0.113.222:8080`,
             - `images.example.com`.
 
-            {/cut}
+            
+            </details>
 
             В процессе создания CDN-ресурса будет автоматически создана группа источников, которая состоит из одного источника с указанными параметрами.
 
        - `С группы источников` — выберите группу из списка или добавьте новую, выбрав пункт ![plus-icon](./assets/plus-icon.svg "inline") **Добавить группу источников**.
 
-           При добавлении новой группы задайте ее имя и {linkto(/ru/networks/cdn/instructions/manage-origin-groups#cdn-manage-origin-groups-add-origin)[text=добавьте в нее источники]}. Для каждого источника укажите URL и тип (`Активный` или `Резервный`), а также отметьте включенными те источники, которые будут использоваться при запросе контента CDN-серверами.
+           При добавлении новой группы задайте ее имя и [добавьте в нее источники](/ru/networks/cdn/instructions/manage-origin-groups#cdn-manage-origin-groups-add-origin). Для каждого источника укажите URL и тип (`Активный` или `Резервный`), а также отметьте включенными те источники, которые будут использоваться при запросе контента CDN-серверами.
 
-           {cut(Требования к URL и примеры)}
+           <details>
+           <summary>Требования к URL и примеры</summary>
+
 
            Требования:
 
            - URL может содержать только латинские буквы, цифры и спецсимволы `.`, `-`.
-           - URL не должен содержать схему (`http://` или `https://`): она уже добавлена автоматически в виде `http(s)://`. Конкретный протокол определяется соответствующим параметром, который задается опцией **Протокол взаимодействия с источником** при {linkto(../../../../networks/cdn/instructions/create-resource#cdn-create-resource)[text=создании]} или изменении CDN-ресурса.
+           - URL не должен содержать схему (`http://` или `https://`): она уже добавлена автоматически в виде `http(s)://`. Конкретный протокол определяется соответствующим параметром, который задается опцией **Протокол взаимодействия с источником** при [создании](../../../../networks/cdn/instructions/create-resource#cdn-create-resource) или изменении CDN-ресурса.
            - В URL можно передать только доменное имя (FQDN).
            - Максимальная длина всего URL — 255 символов. Максимальная длина поддомена — 63 символа.
 
@@ -70,29 +80,40 @@
            - `example.org`,
            - `images.example.com`.
 
-           {/cut}
+           
+           </details>
         
            Убедитесь, что для доменов всех добавленных источников (в том числе выключенных) настроены DNS-записи.
 
-           {note:warn}
-           Если {var(cloud)} не сможет проверить доступность домена с помощью запроса к DNS, то группу источников создать не удастся.
-           {/note}
+           <warn>
+
+           
+           Если VK Cloud не сможет проверить доступность домена с помощью запроса к DNS, то группу источников создать не удастся.
+           
+
+           </warn>
 
     - **Персональный домен**: укажите персональный домен, который будет использоваться для CDN. При обращении к этому домену контент будет доставлен с помощью CDN. Используйте полное квалифицированное имя домена (FQDN). Не добавляйте к нему корневое доменное имя: допустима запись вида `cdn.example.com`, но не `cdn.example.com.`.
 
         Вы можете добавить несколько доменов с помощью кнопки ![plus-icon](./assets/plus-icon.svg "inline") **Добавить домен** или удалить ненужные домены, нажав на значок ![Удалить](./assets/trash-icon.svg "inline") рядом с ними.
 
-        {note:warn}
+        <warn>
+
+        
         После создания CDN-ресурса изменить персональные домены невозможно.
-        {/note}
+        
+
+        </warn>
 
         Имя оригинального домена необходимо сохранить,чтобы задать его в CNAME-записи.
 
-    - **Изменение заголовка Host**: выберите, {linkto(../../../../networks/cdn/instructions/manage-cdn/origin-settings#cdn-origin-settings-host-header)[text=изменять ли его значение]} при обращении к настроенным ранее источникам.
+    - **Изменение заголовка Host**: выберите, [изменять ли его значение](../../../../networks/cdn/instructions/manage-cdn/origin-settings#cdn-origin-settings-host-header) при обращении к настроенным ранее источникам.
     
         - `Не менять` — значение заголовка совпадает с первым CNAME, то есть, с именем первого настроенного персонального домена.
 
-            {cut(Пример)}
+            <details>
+            <summary>Пример</summary>
+
 
             Пусть настроена группа из двух источников:
 
@@ -106,11 +127,14 @@
 
             Тогда при обращении CDN-серверов к любому из этих источников будет использоваться заголовок `Host: cdn.contoso.com`.
 
-            {/cut}
+            
+            </details>
 
         - `Кастомный` — укажите домен или IP-адрес, который будет использоваться в качестве заголовка. Источник должен уметь обрабатывать запросы для указанного заголовка.
 
-            {cut(Пример)}
+            <details>
+            <summary>Пример</summary>
+
 
             Пусть настроена группа из двух источников:
 
@@ -121,11 +145,14 @@
 
             Тогда при обращении CDN-серверов к любому из этих источников будет использоваться заголовок `Host: content-source.example.org`.
 
-            {/cut}
+            
+            </details>
 
         - `Пересылать` — при запросе контента с источника отправляется тот же заголовок Host, что и при запросе к CDN.
 
-            {cut(Пример)}
+            <details>
+            <summary>Пример</summary>
+
 
             Пусть настроена группа из двух источников:
 
@@ -142,7 +169,8 @@
             - при обращении к `cdn.contoso.com` — `Host: cdn.contoso.com`;
             - при обращении к  `cdn.example.org` — `Host: cdn.example.org`.
 
-            {/cut}
+            
+            </details>
 
 1. В блоке **Настройки шифрования** выберите опцию, отвечающую за SSL-сертификат, который будет использоваться при доступе к настроенным ранее персональным доменам по HTTPS:
 
@@ -150,19 +178,24 @@
 
     - (По умолчанию) `Let's Encrypt` — будет использоваться бесплатный сертификат [Let's Encrypt](https://letsencrypt.org/ru). Сертификат будет создан после создания CDN-ресурса, когда станут доступны серверы-источники и в DNS будут распространены изменения, касающиеся CNAME-записей для персональных доменов. Обычно на это уходит до 30 минут.
 
-      {note:warn}
-      При выборе этой опции также необходимо включить опцию **Доступ к контенту конечным пользователям**.
-      {/note}
+      <warn>
 
-    -  `Свой сертификат` — выберите из списка сертификат, который будет использоваться для шифрования. Чтобы сертификат стал доступен для выбора, {linkto(../../../../networks/cdn/instructions/manage-certificates#cdn-manage-certificates)[text=добавьте его в хранилище сертификатов]}.
+      
+      При выборе этой опции также необходимо включить опцию **Доступ к контенту конечным пользователям**.
+      
+
+      </warn>
+
+    -  `Свой сертификат` — выберите из списка сертификат, который будет использоваться для шифрования. Чтобы сертификат стал доступен для выбора, [добавьте его в хранилище сертификатов](../../../../networks/cdn/instructions/manage-certificates#cdn-manage-certificates).
 
 1. Нажмите кнопку **Создать ресурс**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Чтобы создать CDN-ресурс, воспользуйтесь {linkto(../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn)[text=методом]} `POST /projects/{project_id}/resources/`.
+
+Чтобы создать CDN-ресурс, воспользуйтесь [методом](../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
 
 Пример запроса:
 
@@ -179,24 +212,103 @@ curl --location --request POST 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/
    ]
 }'
 ```
-{/tab}
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Создание через интерфейс бакета)[id=cdn-create-resource-bucket-ui]}
+## Создание через интерфейс бакета {params[number=1.2;position=prefix;anchor=cdn-create-resource-bucket-ui]}
 
-{include(../../../../storage/s3/_includes/_s3-create-cdn.md)[tags=s3_create_cdn_all,s3_create_cdn_net]}
 
-## {heading(Подготовка CDN-ресурса к работе)[id=cdn-create-resource-prepare]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет. Если у вас еще нет бакета, [создайте его](../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket).
+1. Перейдите в раздел **Object Storage** → **Бакеты**.
+1. Перейдите в настройки бакета одним из способов:
+
+
+   - Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного бакета и выберите пункт **Настройки**.
+   - Нажмите на имя нужного бакета, затем на странице бакета нажмите кнопку **Настройки бакета**.
+
+1. Перейдите на вкладку **CDN**.
+1. Выберите опцию **Использовать CDN для данного бакета**.
+
+
+   Чтобы бакет мог выступать в качестве источника для CDN-ресурса, выбирайте ACL `public-read` при [добавлении объектов в этот бакет](../../../../storage/s3/instructions/objects/upload-object#s3-instructions-upload-object).
+
+1. Настройте один или несколько персональных доменов.
+
+   1. Укажите домены, которые будут использоваться для CDN. При обращении к этим доменам за контентом контент будет доставлен с помощью CDN.
+
+      В поле **Персональный домен** можно указать один домен. Используйте полное квалифицированное имя домена (FQDN). Не добавляйте к нему корневое доменное имя: допустима запись вида `cdn.example.com`, но не `cdn.example.com.`.
+
+
+      Чтобы указать несколько доменов, нажмите ![plus-icon](../../../../assets/plus-icon.svg "inline") **Добавить домен**. Ненужные домены можно удалить, нажав на значок ![trash-icon](../../../../assets/trash-icon.svg "inline") рядом с ними.
+
+
+      <warn>
+
+      
+      После создания CDN-ресурса изменить эти персональные домены невозможно.
+      
+
+      </warn>
+
+   1. Сохраните имя служебного домена, которое нужно задать в CNAME-записи для указанных доменов.
+
+      Подсказка с этой информацией приведена ниже.
+
+   1. Добавьте для каждого персонального домена CNAME-запись в настройках DNS-зоны. Используйте имя служебного домена в качестве псевдонима.
+
+
+      Если вы используете сервис DNS от VK Cloud, следуйте [инструкции](../../../../networks/dns/instructions/publicdns/records#dns-records-add).
+
+      Добавить CNAME-записи можно и после создания CDN-ресурса.
+
+1. Выберите нужное время жизни кеша из выпадающего списка.
+
+   Этот параметр позволяет в течение заданного времени кешировать ответы со следующими статусами HTTP: [200](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200), [201](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201), [204](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/204), [206](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/206), [301](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301), [302](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302), [303](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/303), [304](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/304), [307](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/307), [308](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/308).
+
+   Ответы с другими статусами не кешируются.
+
+   (Опционально) Можно полностью выключить кеширование, выбрав пункт **Не кешировать**.
+
+1. Нажмите кнопку **Сохранить изменения**.
+1. Дождитесь создания группы источников и CDN-ресурса для бакета. Созданные объекты будут доступны в разделе **CDN** личного кабинета.
+1. [Установите](../../../../networks/cdn/instructions/manage-cdn/origin-settings#cdn-origin-settings-host-header) заголовок Host в формате `<ИМЯ_БАКЕТА>.<ДОМЕН_СЕРВИСА>`.
+
+   Здесь:
+
+   - `<ИМЯ_БАКЕТА>` — имя бакета VK Object Storage, содержащего нужный контент.
+   - `<ДОМЕН_СЕРВИСА>` — домен сервиса VK Object Storage, должен соответствовать [региону](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
+     - `hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
+     - `hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
+
+</tabpanel>
+</tabs>
+
+## Подготовка CDN-ресурса к работе {params[number=1.3;position=prefix;anchor=cdn-create-resource-prepare]}
 
 1. Создайте CNAME-запись для CDN-ресурса. Это позволит изменить URL-адрес. Например, если вы используете CDN-ресурс для предоставления изображений своего веб-сайта, создайте CNAME-запись типа `images.example.com`, которая будет указывать на CDN-ресурс типа `cl-541e19d9.service.cdn.msk.vkcs.cloud`.
 
-   Если вы используете сервис DNS от {var(cloud)}, следуйте {linkto(../../../../networks/dns/instructions/publicdns/records#dns-records-add)[text=инструкции]}.
+   Если вы используете сервис DNS от VK Cloud, следуйте [инструкции](../../../../networks/dns/instructions/publicdns/records#dns-records-add).
 
    Если вы не сохранили оригинальный домен при создании, вы можете найти его в информации об CDN-ресурсе:
 
-   {include(../../../../_includes/_open-cdn.md)}
+   
+   1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+   1. Перейдите в раздел **CDN → CDN-ресурсы**.
+   1. Нажмите на имя нужного персонального домена в списке.
+   
 
 1. Замените в пути до статических файлов оригинальный домен на персональный.
 
-1. {linkto(../upload-content#cdn-upload-content)[text=Загрузите контент]} в интерфейс {var(cloud)} (если CDN-ресурс создавался не из бакета).
+1. [Загрузите контент](../upload-content#cdn-upload-content) в интерфейс VK Cloud (если CDN-ресурс создавался не из бакета).

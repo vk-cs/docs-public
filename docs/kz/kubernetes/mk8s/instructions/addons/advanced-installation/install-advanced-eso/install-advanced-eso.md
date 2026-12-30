@@ -1,26 +1,46 @@
-# {heading(External Secrets Operator)[id=mk8s-install-advanced-eso]}
+# External Secrets Operator {params[number=1;position=prefix;anchor=mk8s-install-advanced-eso]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дайындық қадамдары)[id=mk8s-install-advanced-eso-prepare]}
 
-{include(/kz/_includes/_addon-prep.md)}
+<info>
 
-## {heading(Аддонды орнату)[id=mk8s-install-advanced-eso-install]}
 
-{linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-eso)[text=External Secrets Operator]} қосымшасы үшін бірнеше орнату {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=опциялары]} бар.
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tabs}
+</info>
 
-{tab(Стандартты орнату)}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-eso-prepare]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-eso-install]}
+
+[External Secrets Operator](../../../../concepts/addons-and-settings/addons#mk8s-addons-eso) қосымшасы үшін бірнеше орнату [опциялары](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features) бар.
+
+<tabs>
+<tablist>
+<tab>Стандартты орнату</tab>
+<tab>Бөлінген worker-түйіндерге орнату</tab>
+<tab>Жылдам орнату</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атауын басыңыз.
@@ -31,58 +51,73 @@
         - таңдалған нұсқаны;
         - қолданба атауын;
         - аддон орнатылатын атаулар кеңістігінің атауын;
-        - {linkto(#mk8s-install-advanced-eso-edit-code)[text=аддонды баптау кодын]}.
+        - [аддонды баптау кодын](#mk8s-install-advanced-eso-edit-code).
 
-          {note:warn}
+          <warn>
+
+          
           Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-          {/note}
+          
+
+          </warn>
 
     1. **Аддонды орнату** түймесін басыңыз.
 
        Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Қосымша) [External Secrets Operator ресми құжаттамасымен танысыңыз](https://external-secrets.io/v2.5.0/guides/introduction/).
-1. (Қосымша) {linkto(../../../../how-to-guides/external-secrets-operator#mk8s-external-secrets-operator)[text=External Secrets Operator жұмысының практикалық нұсқаулығымен танысыңыз]}.
+1. (Қосымша) [External Secrets Operator жұмысының практикалық нұсқаулығымен танысыңыз](../../../../how-to-guides/external-secrets-operator#mk8s-external-secrets-operator).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Бөлінген worker-түйіндерге орнату)}
+
 
 1. Егер әлі жасалмаған болса, аддонды орнату үшін бөлінген worker-түйіндер тобын дайындаңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Тізімнен қажетті кластерді табыңыз.
 
     1. Кластерде аддондар орналастырылатын бөлінген worker-түйіндер тобы бар екеніне көз жеткізіңіз.
 
-       Егер мұндай топ болмаса — оны {linkto(../../../manage-node-group#mk8s-manage-node-group-add-group)[text=қосыңыз]}.
+       Егер мұндай топ болмаса — оны [қосыңыз](../../../manage-node-group#mk8s-manage-node-group-add-group).
 
-    1. Егер әлі жасалмаған болса, осы түйіндер тобы үшін {linkto(../../../manage-node-group#mk8s-manage-node-group-labels-taints)[text=орнатыңыз]}:
+    1. Егер әлі жасалмаған болса, осы түйіндер тобы үшін [орнатыңыз](../../../manage-node-group#mk8s-manage-node-group-labels-taints):
 
         - Белгі (label): `addonNodes` кілті, `dedicated` мәні.
         - Шектеу (taint): `NoSchedule` әсері, `addonNodes` кілті, `dedicated` мәні.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атауын басыңыз.
@@ -93,13 +128,18 @@
         - таңдалған нұсқаны;
         - қолданба атауын;
         - аддон орнатылатын атаулар кеңістігінің атауын;
-        - {linkto(#mk8s-install-advanced-eso-edit-code)[text=аддонды баптау кодын]}.
+        - [аддонды баптау кодын](#mk8s-install-advanced-eso-edit-code).
 
     1. Аддонды баптау кодында қажетті ерекшеліктерді (tolerations) және түйін селекторларын (nodeSelector) орнатыңыз:
 
-       {tabs}
-
-       {tab(Ерекшеліктер)}
+       <tabs>
+       <tablist>
+       <tab>Ерекшеліктер</tab>
+       <tab>Түйін селекторлары</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```yaml
        tolerations:
@@ -111,9 +151,12 @@
 
        Бұл ерекшелікті `tolerations` өрісі үшін орнатыңыз.
 
-       {/tab}
-
-       {tab(Түйін селекторлары)}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```yaml
        nodeSelector:
@@ -122,42 +165,56 @@
 
        Бұл селекторды `nodeSelector` өрісі үшін орнатыңыз.
 
-       {/tab}
+       
+       
+       </tabpanel>
+       </tabs>
 
-       {/tabs}
+       <warn>
 
-       {note:warn}
+       
        Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-       {/note}
+       
+
+       </warn>
 
     1. **Аддонды орнату** түймесін басыңыз.
 
        Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Қосымша) [External Secrets Operator ресми құжаттамасымен танысыңыз](https://external-secrets.io/v2.5.0/guides/introduction/).
-1. (Қосымша) {linkto(../../../../how-to-guides/external-secrets-operator#mk8s-external-secrets-operator)[text=External Secrets Operator жұмысының практикалық нұсқаулығымен танысыңыз]}.
+1. (Қосымша) [External Secrets Operator жұмысының практикалық нұсқаулығымен танысыңыз](../../../../how-to-guides/external-secrets-operator#mk8s-external-secrets-operator).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Жылдам орнату)}
 
-{note:info}
+
+<info>
+
+
 Жылдам орнату кезінде аддонды баптау коды өңделмейді.
 
 Егер бұл сізге сәйкес келмесе, **стандартты орнатуды** немесе **бөлінген worker-түйіндерге орнатуды** орындаңыз.
-{/note}
+
+</info>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атауын басыңыз.
@@ -173,18 +230,18 @@
 
        Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Қосымша) [External Secrets Operator ресми құжаттамасымен танысыңыз](https://external-secrets.io/v2.5.0/guides/introduction/).
-1. (Қосымша) {linkto(../../../../how-to-guides/external-secrets-operator#mk8s-external-secrets-operator)[text=External Secrets Operator жұмысының практикалық нұсқаулығымен танысыңыз]}.
+1. (Қосымша) [External Secrets Operator жұмысының практикалық нұсқаулығымен танысыңыз](../../../../how-to-guides/external-secrets-operator#mk8s-external-secrets-operator).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=mk8s-install-advanced-eso-edit-code]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-eso-edit-code]}
 
 Аддон кодын өңдеу стандартты орнату және бөлінген worker-түйіндерге орнату үшін қолданылады.
 

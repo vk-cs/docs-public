@@ -1,19 +1,27 @@
-# {heading(cert-operator пайдалану)[id=mk8s-cert-operator]}
+# cert-operator пайдалану {params[number=1;position=prefix;anchor=mk8s-cert-operator]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Өздігінен қол қойылған сертификаттары бар контейнер тізілімдерінен образдарды жүктеу үшін {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator)[text=cert-operator]} аддонын пайдаланыңыз. Аддон тізілімге сенімді өзі қамтамасыз етеді.
 
-## {heading(Дайындық қадамдары)[id=mk8s-cert-operator-prepare]}
+<info>
 
-{include(/kz/_includes/_create-test-cluster.md)}
-1. `kubectl` көмегімен кластерге {linkto(../../connect/kubectl#mk8s-kubectl)[text=қосыла алатыныңызға көз жеткізіңіз]}.
-1. Егер бұл әлі жасалмаған болса, {linkto(../../instructions/addons/advanced-installation/install-advanced-cert-operator#mk8s-install-advanced-cert-operator)[text=cert-operator аддонын орнатыңыз]}.
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Өздігінен қол қойылған сертификаттары бар контейнер тізілімдерінен образдарды жүктеу үшін [cert-operator](../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator) аддонын пайдаланыңыз. Аддон тізілімге сенімді өзі қамтамасыз етеді.
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-cert-operator-prepare]}
+
+
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
+1. `kubectl` көмегімен кластерге [қосыла алатыныңызға көз жеткізіңіз](../../connect/kubectl#mk8s-kubectl).
+1. Егер бұл әлі жасалмаған болса, [cert-operator аддонын орнатыңыз](../../instructions/addons/advanced-installation/install-advanced-cert-operator#mk8s-install-advanced-cert-operator).
 1. Тізілімнің CA-сертификатын PEM пішімінде дайындаңыз. Тізбек қажет болса, бірнеше сертификатты қатарынан біріктіріңіз.
 
    Аддон тек CA-сертификаттармен және олардың тізбектерімен жұмыс істейді. Клиенттік сертификаттар, жабық кілттер және өзара TLS аутентификациясы (mutual TLS, mTLS) пайдаланылмайды.
 
-## {heading({counter(cert-operator)}. RegistryCertificate объектін жасаңыз)[id=mk8s-cert-operator-create]}
+## 1. RegistryCertificate объектін жасаңыз {params[number=1.2;position=prefix;anchor=mk8s-cert-operator-create]}
 
 1. Тізілімнің CA-сертификатын сипаттайтын `RegistryCertificate` түріндегі объект — `registry-certificate.yaml` манифестін жасаңыз:
 
@@ -49,7 +57,7 @@
 
    Аддон CA-сертификатты барлық worker-түйіндерге тасымалдайды. Әдепкіде бұл 30 секундтан аспайды. Кейінірек объектідегі CA-сертификатты өзгертсеңіз, аддон түйіндердегі бұрынғы сертификатты жаңасымен ауыстырады.
 
-## {heading({counter(cert-operator)}. Аддон жұмысын тексеріңіз)[id=mk8s-cert-operator-check]}
+## 2. Аддон жұмысын тексеріңіз {params[number=1.3;position=prefix;anchor=mk8s-cert-operator-check]}
 
 Аддонның CA-сертификатты қолданғанына мына команданы орындау арқылы көз жеткізіңіз:
 
@@ -62,9 +70,9 @@ kubectl describe regcert <ОБЪЕКТ_АТАУЫ>
 - `Synced` — CA-сертификат қолданылды.
 - `Failed` — CA-сертификат қолданылмады. Себебі `Message` өрісінде көрсетілген.
 
-`cert-operator` көмегімен CA-сертификаттарды қолданудың ерекшеліктері мен шектеулері туралы толығырақ {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator)[text=Аддондар]} бөлімінен оқыңыз.
+`cert-operator` көмегімен CA-сертификаттарды қолданудың ерекшеліктері мен шектеулері туралы толығырақ [Аддондар](../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator) бөлімінен оқыңыз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=mk8s-cert-operator-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.4;position=prefix;anchor=mk8s-cert-operator-delete]}
 
 Жұмыс істеп тұрған кластер тарифтеледі және есептеу ресурстарын тұтынады. Егер cert-operator аддонының жұмысын тексеру үшін жасалған Kubernetes ресурстары енді қажет болмаса, оларды жойыңыз:
 
@@ -76,8 +84,10 @@ kubectl describe regcert <ОБЪЕКТ_АТАУЫ>
 
    Аддон CA-сертификатты worker-түйіндерден жояды. Нәтижесінде CA-сертификат қолданылмайды, ал тізілім сенімді болудан қалады.
 
-1. (Қосымша) {linkto(../../instructions/addons/manage-addons#mk8s-manage-addons-delete)[text=Аддонды жойыңыз]}.
+1. (Қосымша) [Аддонды жойыңыз](../../instructions/addons/manage-addons#mk8s-manage-addons-delete).
 
-   Түйіндерге бұрыннан жазылған CA-сертификаттар қалады, бірақ `RegistryCertificate` объектілерін синхрондау тоқтайды. Синхрондауды жалғастыру үшін аддонды қайта {linkto(../../instructions/addons/advanced-installation/install-advanced-cert-operator#mk8s-install-advanced-cert-operator)[text=орнату]} қажет болады.
+   Түйіндерге бұрыннан жазылған CA-сертификаттар қалады, бірақ `RegistryCertificate` объектілерін синхрондау тоқтайды. Синхрондауды жалғастыру үшін аддонды қайта [орнату](../../instructions/addons/advanced-installation/install-advanced-cert-operator#mk8s-install-advanced-cert-operator) қажет болады.
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

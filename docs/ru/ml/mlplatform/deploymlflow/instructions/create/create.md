@@ -1,6 +1,6 @@
-# {heading(Создание инстанса MLflow Deploy)[id=mlflowdeploy-instructions-create]}
+# Создание инстанса MLflow Deploy {params[number=1;position=prefix;anchor=mlflowdeploy-instructions-create]}
 
-В статье описано, как создать инстанс MLflow Deploy через личный кабинет {var(cloud)}.
+В статье описано, как создать инстанс MLflow Deploy через личный кабинет VK Cloud.
 
 Создать инстанс можно также с помощью следующих инструментов:
 
@@ -17,7 +17,7 @@
 
 Чтобы создать инстанс MLflow Deploy:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **ML Platform**.
 1. Нажмите кнопку **Создать инстанс** на карточке **MLflow Deploy**.
 1. На шаге **Конфигурация** укажите параметры инстанса:

@@ -1,14 +1,8 @@
 {
-  "title": "Подключение Secure token",
-  "shortDescription": "Как защитить файлы CDN-ресурса от нежелательных загрузок с помощью опции Secure token",
-  "metaDescription": "Как защитить файлы CDN-ресурса от нежелательных загрузок с помощью технологии Secure token",
-  "sectionTitle": "Подключение Secure token",
-  "icon": "",
-  "weight": 8,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "3f101e4c-70d6-4744-b86a-79685367e0ad"
+    "title": "Подключение Secure token",
+    "shortDescription": "Как защитить файлы CDN-ресурса от нежелательных загрузок с помощью опции Secure token",
+    "metaDescription": "Как защитить файлы CDN-ресурса от нежелательных загрузок с помощью технологии Secure token",
+    "sectionTitle": "Подключение Secure token",
+    "icon": "",
+    "weight": 8
 }

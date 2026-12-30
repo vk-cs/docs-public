@@ -1,14 +1,8 @@
 {
-  "title": "Термины и определения",
-  "shortDescription": "",
-  "metaDescription": "Ключевые термины и определения, используемые на платформе VK Cloud",
-  "sectionTitle": "Термины и определения",
-  "icon": "",
-  "weight": 8,
-  "uuid": "8da8d461-dc2e-4fd3-a13e-e24e3d59d04b",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Термины и определения",
+    "shortDescription": "",
+    "metaDescription": "Ключевые термины и определения, используемые на платформе VK Cloud",
+    "sectionTitle": "Термины и определения",
+    "icon": "",
+    "weight": 8
 }

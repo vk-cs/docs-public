@@ -1,12 +1,19 @@
-# {heading(Серверді жасау кезіндегі 403 қатесі)[id=terraform-forbidden-error]}
+# Серверді жасау кезіндегі 403 қатесі {params[number=1;position=prefix;anchor=terraform-forbidden-error]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Terraform арқылы серверді жасау кезіндегі `Working with SDN=NEUTRON is not allowed` қатесі сіздің жобаңыз {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut)[text=SDN Sprut]} желілік архитектурасын пайдаланатынын, ал Terraform конфигурациясы {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron)[text=SDN Neutron]} ресурстарына жүгінуге тырысатынын көрсетеді.
 
-### {heading(Шешім)[id=terraform-forbidden-error-solution]}
+<info>
 
-1. {var(cloud)} провайдерінің өзекті нұсқасын пайдаланып жүргеніңізге көз жеткізіңіз. Нұсқаны `vkcs_provider.tf` файлынан тексеріңіз:
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Terraform арқылы серверді жасау кезіндегі `Working with SDN=NEUTRON is not allowed` қатесі сіздің жобаңыз [SDN Sprut](../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut) желілік архитектурасын пайдаланатынын, ал Terraform конфигурациясы [SDN Neutron](../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron) ресурстарына жүгінуге тырысатынын көрсетеді.
+
+### Шешім {params[anchor=terraform-forbidden-error-solution]}
+
+1. VK Cloud провайдерінің өзекті нұсқасын пайдаланып жүргеніңізге көз жеткізіңіз. Нұсқаны `vkcs_provider.tf` файлынан тексеріңіз:
 
    ```hcl
    terraform {

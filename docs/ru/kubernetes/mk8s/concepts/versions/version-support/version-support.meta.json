@@ -1,14 +1,8 @@
 {
-  "title": "Политика поддержки версий Kubernetes",
-  "shortDescription": "Какие версии Kubernetes поддерживаются в кластерах {var(cloud)} и по каким принципам",
-  "metaDescription": "Kubernetes,K8S,версия,политика,поддержка",
-  "sectionTitle": "Политика поддержки версий Kubernetes",
-  "icon": "",
-  "weight": 1,
-  "uuid": "63a4bc80-4b13-4760-a855-d5944237f5bf",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Политика поддержки версий Kubernetes",
+    "shortDescription": "Какие версии Kubernetes поддерживаются в кластерах VK Cloud и по каким принципам",
+    "metaDescription": "Kubernetes,K8S,версия,политика,поддержка",
+    "sectionTitle": "Политика поддержки версий Kubernetes",
+    "icon": "",
+    "weight": 1
 }

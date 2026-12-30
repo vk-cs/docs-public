@@ -1,6 +1,13 @@
-# {heading(How the service works in the cloud platform)[id=cloud_integration]}
+# How the service works in the cloud platform {params[number=1;position=prefix;anchor=cloud_integration]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To check how the service will function in the cloud platform, it is recommended to test the service before publishing it in the store. For this purpose, bonuses are issued and credited to the bonus account of the cloud platform project.
 

@@ -1,18 +1,27 @@
-# {heading(General information)[id=index]}
+# General information {params[number=1;position=prefix;anchor=index]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-The full name of the system hosting the services: {var(marketplace)} (XaaS).
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+The full name of the system hosting the services: Marketplace application store (XaaS).
 
 Short names of the system: Marketplace, application store, store.
 
-Marketplace is integrated with the {var(cloud)} cloud platform. Marketplace provides cloud platform users with access to the services hosted in it.
+Marketplace is integrated with the VK Cloud cloud platform. Marketplace provides cloud platform users with access to the services hosted in it.
 
-{note:info}
+<info>
+
+
 
 Services added to the store are displayed in the **Application Store** section of the cloud platform management console.
 
-{/note}
+</info>
 
 Roles of users interacting with the store:
 
@@ -23,26 +32,34 @@ This document is intended for providers.
 
 This document describes the procedure for adding services to the store.
 
-## {heading(Service types)[id=xaas_vendor_index_type_services]}
+## Service types {params[number=1.1;position=prefix;anchor=xaas_vendor_index_type_services]}
 
 The store supports hosting the following service types:
 
 * SaaS application — a centrally installed multitenant product. The infrastructure for the service is provided by the provider. The provider deploys the service either on third-party infrastructure or on the cloud platform infrastructure in their own project. The user is granted access to the service instance via a separate tenant/account.
-* Image-based application — a product deployed based on virtual machine images in the user's cloud project. The service may use additional cloud platform infrastructure: virtual networks, load balancers, DBaaS clusters, {var(s3)}, backups. The infrastructure for the service is provided by the cloud platform. Service instances are deployed in the user's project.
+* Image-based application — a product deployed based on virtual machine images in the user's cloud project. The service may use additional cloud platform infrastructure: virtual networks, load balancers, DBaaS clusters, VK Object Storage, backups. The infrastructure for the service is provided by the cloud platform. Service instances are deployed in the user's project.
 
    Marketplace allows hosting image-based applications deployed both on a single VM and in a cluster.
 
 The services provided by a service are described using tariff plans and options. A tariff option is a specific plan parameter.
 
-The store interacts with services via the VK OSB protocol using brokers ({linkto(#pic_xaas)[text=figure %number]}). The broker delivers the service configuration to the store: the store periodically polls the broker about the current service configuration.
+The store interacts with services via the VK OSB protocol using brokers ([figure 1](#pic_xaas)). The broker delivers the service configuration to the store: the store periodically polls the broker about the current service configuration.
 
-{caption( Figure {counter(pic)[id=numb_pic_xaas]} — Interaction between the store and services)[align=center;position=under;id=pic_xaas;number={const(numb_pic_xaas)} ]}
-![pic1](../../assets/XaaS.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_xaas" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../assets/XaaS.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under"> Figure 1 — Interaction between the store and services</div>
+</div>
 
 A SaaS broker provides the interaction of a specific SaaS application with the store. An image-based broker provides the interaction of image-based applications with the store. An image-based broker internally contains tenants that group image-based applications of a single provider.
 
-{note:warn}
+<warn>
+
+
 
 The SaaS application provider develops the SaaS broker.
 
@@ -50,7 +67,7 @@ The image-based application provider develops a service package for the image-ba
 
 The broker for image-based applications is developed by VK.
 
-{/note}
+</warn>
 
 The store includes:
 
@@ -61,60 +78,99 @@ Access to test namespaces is granted only to providers. If a user has access to 
 
 Test and public namespaces for an image-based application are specified in the service key and the image-based broker; for a SaaS application — in the SaaS broker when registering the broker in Marketplace.
 
-Entities associated with a service and used when integrating with the store are listed in {linkto(#tab_entities)[text=table %number]}.
+Entities associated with a service and used when integrating with the store are listed in [table 1](#tab_entities).
 
-{caption( Table {counter(table)[id=numb_tab_entities]} — Entities associated with a service)[align=right;position=above;id=tab_entities;number={const(numb_tab_entities)}]}
-[cols="2,5", options="header"]
-|===
-|Name
-|Description
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_entities" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above"> Table 1 — Entities associated with a service</div>
+<div class="pp-caption-block__content">
 
-|Service instance
-|
-An instance of the service deployed for the user
-
-|Service binding
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service instance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+An instance of the service deployed for the user</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Service binding</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 An entity created after deploying a service instance based on a request from the cloud platform to the broker and associated with the service instance.
 
-Most often, a service binding is used to pass sensitive information for accessing the service to the user. If the service can send access data without the store's involvement, using a service binding for this task is not required. The tasks for which service bindings are used depend on the specific service
-|===
-{/caption}
+Most often, a service binding is used to pass sensitive information for accessing the service to the user. If the service can send access data without the store's involvement, using a service binding for this task is not required. The tasks for which service bindings are used depend on the specific service</p></td>
+</tr>
+</tbody>
+</table>
 
-{note:info}
+</div>
+</div>
+
+<info>
+
+
 
 A service instance of a SaaS application is a tenant/account of the SaaS application. For example, a service instance of the VK Testers SaaS application corresponds to one company in VK Testers.
 
-{/note}
+</info>
 
-## {heading(Tariff option types)[id=xaas_option_types]}
+## Tariff option types {params[number=1.2;position=prefix;anchor=xaas_option_types]}
 
-The tariff option types listed in {linkto(#tab_tariff_options_types)[text=table %number]} are supported.
+The tariff option types listed in [table 2](#tab_tariff_options_types) are supported.
 
-{caption( Table {counter(table)[id=numb_tab_tariff_options_types]} — Tariff option types)[align=right;position=above;id=tab_tariff_options_types;number={const(numb_tab_tariff_options_types)}]}
-[cols="4,2,2", options="header"]
-|===
-|Tariff option type
-|SaaS application
-|Image-based application
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_tariff_options_types" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above"> Table 2 — Tariff option types</div>
+<div class="pp-caption-block__content">
 
-|Numeric (integer, number)
-| ![](../../../../../assets/check.svg "inline")
-| ![](../../../../../assets/check.svg "inline")
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Tariff option type</th>
+<th class="tableblock halign-left valign-top">SaaS application</th>
+<th class="tableblock halign-left valign-top">Image-based application</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Numeric (integer, number)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">String (string)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Boolean (boolean)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Datasource</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|String (string)
-| ![](../../../../../assets/check.svg "inline")
-| ![](../../../../../assets/check.svg "inline")
-
-|Boolean (boolean)
-| ![](../../../../../assets/check.svg "inline")
-| ![](../../../../../assets/check.svg "inline")
-
-|Datasource
-| ![](../../../../../assets/no.svg "inline")
-| ![](../../../../../assets/check.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
 The `datasource` option type is used to describe options related to cloud platform entities. This type allows using cloud platform data in real time. Based on this data, the possible option values are generated when connecting a service or updating a tariff plan.
 
@@ -125,7 +181,7 @@ Supported `datasource` types:
 * Virtual networks available in the cloud platform project.
 * Disk type.
 
-## {heading(Billing)[id=xaas_billing]}
+## Billing {params[number=1.3;position=prefix;anchor=xaas_billing]}
 
 Tariff plans can be paid or free.
 
@@ -136,32 +192,46 @@ Tariff plans can have paid tariff options. Paid options of the following types a
 
 The cost of tariff plans and options is described in the service configuration.
 
-The description of billing types (payment methods) is provided in {linkto(#tab_tariff_types)[text=table %number]}.
+The description of billing types (payment methods) is provided in [table 3](#tab_tariff_types).
 
-{caption( Table {counter(table)[id=numb_tab_tariff_types]} — Billing types)[align=right;position=above;id=tab_tariff_types;number={const(numb_tab_tariff_types)}]}
-[cols="2,5", options="header"]
-|===
-|Name
-|Description
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_tariff_types" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above"> Table 3 — Billing types</div>
+<div class="pp-caption-block__content">
 
-|Free
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Free</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 No payment for using the service.
 
-For an image-based application, the cloud platform infrastructure is paid for
-
-|Prepaid (Upfront Commitment)
-|
-Payment for the service is charged once per billing period on the service connection date or the tariff plan change date. The billing period duration and the charge date are configured in the service configuration (for details, see the sections {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibplan#ibplan)[text=%text]}, {linkto(/en/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_configure/saas_plan#saas_plan_param)[text=%text]}).
+For an image-based application, the cloud platform infrastructure is paid for</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Prepaid (Upfront Commitment)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Payment for the service is charged once per billing period on the service connection date or the tariff plan change date. The billing period duration and the charge date are configured in the service configuration (for details, see the sections [plan.yaml file](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibplan#ibplan), [Tariff plan parameters](/en/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_configure/saas_plan#saas_plan_param)).
 
 The cost is fixed.
 
 If there are insufficient funds in the project account at the time of charging, the user will be forcibly switched to a free tariff plan.
 
-If the service has no free tariff plan, the service instance will be deactivated and the user will lose access to it
-
-|Postpaid (Usage Based)
-|
+If the service has no free tariff plan, the service instance will be deactivated and the user will lose access to it</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Postpaid (Usage Based)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Payment for the service is calculated based on the actual amount of service resources used during the billing period (for example, the storage space used).
 
 Payment for the used service resources (tariff options) is made upon actual usage based on metrics received by the store. Methods for receiving metrics:
@@ -184,39 +254,52 @@ If the account has not been topped up by the required amount before the soft per
 * The service instance is deactivated, and the user loses access to it.
 * The user is sent an email notification about the need to top up the account, otherwise after the hard period ends the service instance will be deleted.
 
-{note:err}
+<err>
+
+
 
 If the project account balance is not topped up to a positive value before the hard period ends, the service instance will be deleted.
 
-{/note}
+</err>
 
-{note:warn}
+<warn>
+
+
 
 The postpaid charging method applies only to tariff options in a free tariff plan.
 
-{/note}
+</warn></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">BYOL (Bring Your Own License)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Using third-party licenses for services. The service instance is deployed without a license</p></td>
+</tr>
+</tbody>
+</table>
 
-|BYOL (Bring Your Own License)
-|
-Using third-party licenses for services. The service instance is deployed without a license
-|===
-{/caption}
+</div>
+</div>
 
-{note:warn}
+<warn>
+
+
 
 In projects where cloud platform services are provided on a postpaid basis, deactivation of service instances is not applied.
 
-{/note}
+</warn>
 
-### {heading(Pull model of postpaid billing)[id=billing_pull]}
+### Pull model of postpaid billing {params[number=1.3.1;position=prefix;anchor=billing_pull]}
 
-{note:warn}
+<warn>
+
+
 
 The pull model of postpaid billing is supported only for SaaS applications.
 
-{/note}
+</warn>
 
-The pull model is a method of obtaining metrics on actually used resources based on a report received from the service. The store sends a request to the broker at set intervals asking about unprocessed reports ({linkto(#pic_xaas_saas_broker_resource_usage)[text=figure %number]}):
+The pull model is a method of obtaining metrics on actually used resources based on a report received from the service. The store sends a request to the broker at set intervals asking about unprocessed reports ([figure 2](#pic_xaas_saas_broker_resource_usage)):
 
 1. If the broker has unprocessed reports, the broker sends them to the store.
 1. If the broker has no unprocessed reports, the following actions are performed:
@@ -229,44 +312,65 @@ The pull model is a method of obtaining metrics on actually used resources based
 1. The store calculates the cost of the used resources based on the received report.
 1. After processing the report (the funds have been charged for it or the charge is scheduled), the store notifies the broker of the `batch_id` of this report. Going forward, the broker will not send processed reports to the store.
 
-The frequency at which requests are sent from the store to the broker is configured in the `billing_cycle_step` parameter in the service configuration (for details, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_configure/saas_plan#saas_plan_param)[text=%text]}).
+The frequency at which requests are sent from the store to the broker is configured in the `billing_cycle_step` parameter in the service configuration (for details, see the section [Tariff plan parameters](/en/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_configure/saas_plan#saas_plan_param)).
 
-{caption( Figure {counter(pic)[id=numb_pic_xaas_saas_broker_resource_usage]} — Report transfer between the store and the broker)[align=center;position=under;id=pic_xaas_saas_broker_resource_usage;number={const(numb_pic_xaas_saas_broker_resource_usage)} ]}
-![pic1](../../assets/SaaS_broker_resource_usage.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_xaas_saas_broker_resource_usage" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-The SaaS broker must implement methods that send the report to the store. The report format is provided in the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_broker#saas_broker)[text=%text]}.
+<img src="../../assets/SaaS_broker_resource_usage.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
 
-### {heading(Push model of postpaid billing)[id=billing_push]}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under"> Figure 2 — Report transfer between the store and the broker</div>
+</div>
 
-The push model is a method of obtaining metrics on actually used resources via an API request sent by the service. The API request parameters are provided in {linkto(#tab_metrics_request)[text=table %number]}.
+The SaaS broker must implement methods that send the report to the store. The report format is provided in the section [2. Develop the SaaS broker](/en/tools-for-using-services/vendor-account/manage-apps/saas_add/saas_broker#saas_broker).
 
-{caption( Table {counter(table)[id=numb_tab_metrics_request]} — Parameters of the request for sending metrics to the store)[align=right;position=above;id=tab_metrics_request;number={const(numb_tab_metrics_request)}]}
-[cols="2,5", options="header"]
-|===
-|Parameter
-|Value
+### Push model of postpaid billing {params[number=1.3.2;position=prefix;anchor=billing_push]}
 
-|
-Request method
-|
-`POST`
+The push model is a method of obtaining metrics on actually used resources via an API request sent by the service. The API request parameters are provided in [table 4](#tab_metrics_request).
 
-|
-Request path
-|
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_metrics_request" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above"> Table 4 — Parameters of the request for sending metrics to the store</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Request method</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Request path</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/usages`
 
-Here `<CLOUD_HOST>` is the domain name of the cloud platform `https://cloud.vk.ru`
-
-|
-`Content-Type`
-|
-`application/json`
-
-|
-Request body (`--data`)
-|
+Here `<CLOUD_HOST>` is the domain name of the cloud platform `https://cloud.vk.ru`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`Content-Type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`application/json`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Request body (`--data`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 The request body contains metrics for the service instances. Specify the following parameters:
 
 * `base_date` — the date the metrics are sent, in RFC3339 format.
@@ -282,11 +386,12 @@ The request body contains metrics for the service instances. Specify the followi
 
    * `usages.instance_uuid` — the service instance ID.
    * `usages.param` — the name of the tariff option. For a SaaS application, the name must match the name specified in the JSON file; for an image-based application — the name of the option's YAML file.
-   * `usages.value` — the consumed amount of the tariff option
-
-|
-`x-service-token`
-|
+   * `usages.value` — the consumed amount of the tariff option</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-service-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `<SERVICE_TOKEN_USAGES>` — the service key for sending metrics. To obtain a service key for metrics, send an email to [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) with the following information:
 
 * Company name.
@@ -294,15 +399,24 @@ The request body contains metrics for the service instances. Specify the followi
 
 By default, the service key for metrics is valid for 1 year.
 
-{note:warn}
+<warn>
+
+
 
 The service key used when uploading the service package of an image-based application cannot be used to send metrics to the store.
 
-{/note}
-|===
-{/caption}
+</warn></p></td>
+</tr>
+</tbody>
+</table>
 
-{caption( Example of a request for sending metrics to the store)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above"> Example of a request for sending metrics to the store</div>
+<div class="pp-caption-block__content">
+
 ```console
 $ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/usages \
 -H "Content-Type: application/json" \
@@ -318,48 +432,80 @@ $ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/us
       ]
 }'
 ```
-{/caption}
 
-HTTP response codes are provided in {linkto(#tab_http_response_codes)[text=table %number]}.
+</div>
+</div>
 
-{caption( Table {counter(table)[id=numb_tab_http_response_codes]} — HTTP response codes)[align=right;position=above;id=tab_http_response_codes;number={const(numb_tab_http_response_codes)}]}
-[cols="2,5", options="header"]
-|===
-|Code
-|Description
+HTTP response codes are provided in [table 5](#tab_http_response_codes).
 
-|200
-|Metrics sent
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_http_response_codes" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above"> Table 5 — HTTP response codes</div>
+<div class="pp-caption-block__content">
 
-|400, 500
-|Request execution error
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Code</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Metrics sent</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Request execution error</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Authorization error</p></td>
+</tr>
+</tbody>
+</table>
 
-|401
-|Authorization error
-|===
-{/caption}
+</div>
+</div>
 
-## {heading(Tariff plan matrix)[id=xaas_tariff_matrix]}
+## Tariff plan matrix {params[number=1.4;position=prefix;anchor=xaas_tariff_matrix]}
 
-The tariff plan matrix ({linkto(#pic_preview)[text=figure %number]}) is displayed on the tariff page when viewing service information. Based on the matrix, the user can compare the service tariffs with each other: which options are included in which tariff plan.
+The tariff plan matrix ([figure 3](#pic_preview)) is displayed on the tariff page when viewing service information. Based on the matrix, the user can compare the service tariffs with each other: which options are included in which tariff plan.
 
-{caption( Figure {counter(pic)[id=numb_pic_preview]} — Tariff plan matrix)[align=center;position=under;id=pic_preview;number={const(numb_pic_preview)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_preview" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../assets/Preview.png)
-{/caption}
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under"> Figure 3 — Tariff plan matrix</div>
+</div>
 
 The tariff plan matrix is described in the service configuration. It specifies the service tariff options based on which the user will choose a tariff plan.
 
-## {heading(Tariff plan configuration wizard)[id=xaas_wizard]}
+## Tariff plan configuration wizard {params[number=1.5;position=prefix;anchor=xaas_wizard]}
 
 When connecting a service and when updating a tariff plan, the tariff plan configuration wizard is displayed to the user.
 
 The tariff plan configuration wizard allows the user to configure the tariff options for a specific tariff plan.
 
-In the store interface, the tariff plan configuration wizard is split into separate pages ({linkto(#pic_xaas_wizard)[text=figure %number]}). Each page describes a specific stage of tariff plan configuration. The page displays the tariff options configured at that stage. The options are grouped.
+In the store interface, the tariff plan configuration wizard is split into separate pages ([figure 4](#pic_xaas_wizard)). Each page describes a specific stage of tariff plan configuration. The page displays the tariff options configured at that stage. The options are grouped.
 
-{caption( Figure {counter(pic)[id=numb_pic_xaas_wizard]} — Tariff plan configuration wizard)[align=center;position=under;id=pic_xaas_wizard;number={const(numb_pic_xaas_wizard)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_xaas_wizard" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../assets/Wizard.png)
-{/caption}
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under"> Figure 4 — Tariff plan configuration wizard</div>
+</div>
 
 The first and last pages of the tariff plan configuration wizard are added automatically. The remaining pages are described in the service configuration.
 

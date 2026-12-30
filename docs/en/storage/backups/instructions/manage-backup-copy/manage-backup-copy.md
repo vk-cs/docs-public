@@ -14,9 +14,14 @@
 
 ## Viewing list of instance backup copies
 
-{tabs}
+<tabs>
+<tablist>
+<tab>List of copies created by plan</tab>
+<tab>List of copies created manually</tab>
+</tablist>
+<tabpanel>
 
-{tab(List of copies created by plan)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
@@ -24,11 +29,15 @@
 
    A list of all backup plans in your project will open.
 
-   {note:info}
+   <info>
+
+   
 
    For each plan, the list displays the total volume of VM backups included in the plan. Backups of DB and DBA instances are not included in the total volume calculation.
 
-   {/note}
+   
+
+   </info>
 
 1. To find the required plan more easily in the list:
 
@@ -42,9 +51,10 @@
 
 1. To open the list of instance backup copies, click the instance name or the ![ ](/en/assets/right-arrow-icon.svg "inline") icon.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(List of copies created manually)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
@@ -52,11 +62,15 @@
 
    This will open a list of all instances (VM, DB, and ADB instances) in your project that have been manually backed up.
 
-   {note:info}
+   <info>
+
+   
 
    For each VM, the list displays the total volume of its manual backups. For DB and ADB instances, no volume data is displayed.
 
-   {/note}
+   
+
+   </info>
 
 1. To find the required instance more easily in the list:
 
@@ -65,17 +79,21 @@
 
 1. To open the list of instance backup copies, click the link in the **Restore points** column for the required instance.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting instance backup copies {params[anchor=delete_backup_copy]}
 
-## {heading(Deleting instance backup copies)[id=delete_backup_copy]}
+<tabs>
+<tablist>
+<tab>Deleting copies created by plan</tab>
+<tab>Deleting copies created manually</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Deleting copies created by plan)}
 
-To delete all instance backup copies created within a plan at once, [delete](../manage-backup-plan#activate_stop_delete_backup_plan) that plan.
+To delete all instance backup copies created within a plan at once, [delete](../manage-backup-plan#backup-plan-activate-stop-delete) that plan.
 
 To delete individual instance backup copies:
 
@@ -98,27 +116,37 @@ To delete individual instance backup copies:
 1. To open the list of instance backup copies, click the instance name or the ![ ](/en/assets/right-arrow-icon.svg "inline") icon.
 1. Delete outdated backups using one of the methods:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>For several copies</tab>
+   <tab>For one copy</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(For several copies)}
+   
       
       1. In the list of backup copies, set the checkboxes for the required copies.
       1. Above the list of copies, click **Delete copy** and confirm the action.
 
-   {/tab}
    
-   {tab(For one copy)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
       1. Click ![ ](/en/assets/more-icon.svg "inline") for the copy you need to delete.
       1. Select **Delete copy** and confirm the action.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Deleting copies created manually)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
@@ -130,52 +158,71 @@ To delete individual instance backup copies:
 
 1. To delete all backup copies of one or more instances at once:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>For several instances</tab>
+   <tab>For one instance</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(For several instances)}
+   
       
       1. In the list of instances, set the checkboxes for the required instances.
       1. Above the list of instances, click **Delete** and confirm the action.
 
-   {/tab}
    
-   {tab(For one instance)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
       1. Click ![ ](/en/assets/more-icon.svg "inline") for the required instance and select **Delete**.
       1. Confirm the deletion.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. To delete individual instance backup copies:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>For several copies</tab>
+   <tab>For one copy</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(For several copies)}
+   
       
       1. Click the link in the **Restore points** column for the required instance.
       1. In the list of backup copies, set the checkboxes for the required copies.
       1. Above the list of copies, click **Delete** and confirm the action.
 
-   {/tab}
    
-   {tab(For one copy)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
       1. Click the link in the **Restore points** column for the required instance.
       1. Click ![ ](/en/assets/more-icon.svg "inline") for the copy you need to delete.
       1. Select **Delete copy** and confirm the action.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 Delete unnecessary backups promptly to save storage space.
 
-{/note}
+</info>

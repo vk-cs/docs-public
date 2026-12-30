@@ -1,30 +1,44 @@
-# {heading(Автоматты масштабтау агентінің журналдарын қарау)[id=k8s-autoscaler-logs]}
+# Автоматты масштабтау агентінің журналдарын қарау {params[number=1;position=prefix;anchor=k8s-autoscaler-logs]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../../concepts/cluster-autoscaler#k8s-cluster-autoscaler)[text=Kubernetes кластерінің]} {linkto(../../concepts/cluster-autoscaler#k8s-cluster-autoscaler)[text=автоматты масштабтау агенті]} (Cluster Autoscaler) кластердің worker-түйіндеріне түсетін жүктемені бақылайды және қажет болған жағдайда олардың санын азайтады немесе арттырады. Ақауларды диагностикалау үшін {linkto(../../concepts/scale#k8s-scale-autoscaling)[text=автоматты масштабтау]} журналдарын қарай аласыз.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Kubernetes кластерінің](../../concepts/cluster-autoscaler#k8s-cluster-autoscaler) [автоматты масштабтау агенті](../../concepts/cluster-autoscaler#k8s-cluster-autoscaler) (Cluster Autoscaler) кластердің worker-түйіндеріне түсетін жүктемені бақылайды және қажет болған жағдайда олардың санын азайтады немесе арттырады. Ақауларды диагностикалау үшін [автоматты масштабтау](../../concepts/scale#k8s-scale-autoscaling) журналдарын қарай аласыз.
 
 Автоматты масштабтау агенті және онымен жұмыс істеу туралы толығырақ Cluster Autoscaler-дің [ресми құжаттамасында](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md). 
 
-## {heading(Дайындық қадамдары)[id=k8s-autoscaler-logs-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-autoscaler-logs-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
-1. Егер бұл әлі жасалмаса, `kubectl` утилитасын {linkto(../../connect/kubectl#k8s-kubectl)[text=орнатып, баптаңыз]}.
-1. `kubectl` көмегімен кластерге {linkto(../../connect/kubectl#k8s-kubectl-check-connection)[text=қосылыңыз]}.
 
-## {heading(1. Автоматты масштабтау агенті подының атын анықтаңыз)[id=k8s-autoscaler-logs-review]}
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
+1. Егер бұл әлі жасалмаса, `kubectl` утилитасын [орнатып, баптаңыз](../../connect/kubectl#k8s-kubectl).
+1. `kubectl` көмегімен кластерге [қосылыңыз](../../connect/kubectl#k8s-kubectl-check-connection).
+
+## 1. Автоматты масштабтау агенті подының атын анықтаңыз {params[number=1.2;position=prefix;anchor=k8s-autoscaler-logs-review]}
 
 Автоматты масштабтау агенті подының атауы, әдетте, `cluster-autoscaler` деп басталады. Оны анықтау үшін тәсілдердің бірін пайдаланыңыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>kubectl</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-VK Cloud жеке кабинетінен кластер подтарының тізімін {linkto(../../instructions/manage-resources#k8s-manage-resources-view-resources)[text=қараңыз]}.
 
-{/tab}
+VK Cloud жеке кабинетінен кластер подтарының тізімін [қараңыз](../../instructions/manage-resources#k8s-manage-resources-view-resources).
 
-{tab(kubectl)}
+</tabpanel>
+<tabpanel>
+
+
 
 `kube-system` кеңістігіндегі подтар тізімін мына пәрменнің көмегімен қараңыз:
 
@@ -32,11 +46,10 @@ VK Cloud жеке кабинетінен кластер подтарының т�
    kubectl get pods -n kube-system | grep cluster-autoscaler
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(2. Автоматты масштабтау агенті подының журналдарын қараңыз)[id=k8s-autoscaler-logs-autoscaling-agent]}
+## 2. Автоматты масштабтау агенті подының журналдарын қараңыз {params[number=1.3;position=prefix;anchor=k8s-autoscaler-logs-autoscaling-agent]}
 
 Пәрменді орындаңыз: 
 
@@ -50,7 +63,7 @@ kubectl logs <ИМЯ_ПОДА> -n kube-system
 kubectl logs -f <ИМЯ_ПОДА> -n kube-system
 ```
 
-## {heading(3. Кластер оқиғаларын қараңыз)[id=k8s-autoscaler-logs-cluster-events]}
+## 3. Кластер оқиғаларын қараңыз {params[number=1.4;position=prefix;anchor=k8s-autoscaler-logs-cluster-events]}
 
 1. Кластерде болып жатқан оқиғалар туралы ақпаратты алыңыз:
 
@@ -66,6 +79,11 @@ kubectl logs -f <ИМЯ_ПОДА> -n kube-system
 
 Оқиғалармен жұмыс істеу туралы толығырақ Kubernetes-тің [ресми құжаттамасында](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_events/).
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-autoscaler-logs-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=k8s-autoscaler-logs-delete]}
 
-{include(/kz/_includes/_delete-test-cluster.md)}
+
+Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер сіз кластерді тестілеу мақсатында жасап, ол енді қажет болмаса:
+
+- [тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) оны кейінірек пайдалану үшін;
+- [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

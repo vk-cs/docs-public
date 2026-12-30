@@ -1,4 +1,4 @@
-# {heading(Порядок действий)[id=saas_add_steps]}
+# Порядок действий {params[number=1;position=prefix;anchor=saas_add_steps]}
 
 Чтобы добавить SaaS-приложение в магазин:
 

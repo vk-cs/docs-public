@@ -1,12 +1,21 @@
-# {heading(Spark кластерінде тапсырмаларды іске қосу)[id=mlspark-instructions-launch]}
+# Spark кластерінде тапсырмаларды іске қосу {params[number=1;position=prefix;anchor=mlspark-instructions-launch]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../create#mlspark-instructions-create)[text=Құрылған]} Managed Spark кластерінде тапсырманы іске қосу үшін:
 
-1. Cloud ML Platform кітапханасында {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=авторизациядан өтіңіз]}.
+<info>
 
-    {cut(Python скриптінің мысалы)}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Құрылған](../create#mlspark-instructions-create) Managed Spark кластерінде тапсырманы іске қосу үшін:
+
+1. Cloud ML Platform кітапханасында [авторизациядан өтіңіз](../../ml-platform-library/authz#mlspark-library-authz).
+
+    <details>
+    <summary>Python скриптінің мысалы</summary>
+
 
     ```python
     from mlplatform_client import MLPlatform
@@ -15,25 +24,32 @@
     mlp = MLPlatform(REFRESH_TOKEN)
     ```
 
-    {/cut}
+    
+    </details>
 
 1. `job_manifest` манифестін келесі тәсілдердің бірімен жасаңыз:
 
     - [get_default_manifest](../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_default_manifest) әдісі арқылы стандартты манифест алыңыз.
-    - YAML-файлдан манифесті {linkto(../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_manifest_from_yaml_file)[text=get_manifest_from_yaml_file]} әдісі арқылы жүктеңіз.
+    - YAML-файлдан манифесті [get_manifest_from_yaml_file](../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_manifest_from_yaml_file) әдісі арқылы жүктеңіз.
 
 1. (Опционалды) Файлдарды немесе тәуелділіктерді сақтау үшін қосымша бакеттер [жасаңыз](/kz/storage/s3/instructions/buckets/create-bucket).
 
-    {note:info}
+    <info>
 
-    Әдепкі бойынша Managed Spark кластері аты `s3_bucket_name` параметрінде көрсетілген бакетке қолжетімділікке ие. Бұл атауды {linkto(../../ml-platform-library/library-reference/clusters#mlspark-library-reference-clusters-get_clusters)[text=get_clusters]} әдісі арқылы немесе {var(cloud)} жеке кабинетінің **ML Platform → Spark в k8s** бөлімінде Managed Spark кластері қасиеттері бетінде алуға болады.
+    
 
-    {/note}
+    Әдепкі бойынша Managed Spark кластері аты `s3_bucket_name` параметрінде көрсетілген бакетке қолжетімділікке ие. Бұл атауды [get_clusters](../../ml-platform-library/library-reference/clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы немесе VK Cloud жеке кабинетінің **ML Platform → Spark в k8s** бөлімінде Managed Spark кластері қасиеттері бетінде алуға болады.
 
-1. (Опционалды) Қосымша жасалған бакеттерге Managed Spark кластеріне {linkto(../../instructions/buckets#mlspark-instructions-buckets)[text=қолжетімділік беріңіз]}.
+    
+
+    </info>
+
+1. (Опционалды) Қосымша жасалған бакеттерге Managed Spark кластеріне [қолжетімділік беріңіз](../../instructions/buckets#mlspark-instructions-buckets).
 1. (Опционалды) Spark тапсырмасын орындау үшін қажет файлдар мен тәуелділіктерді бакеттерге [жүктеңіз](/kz/storage/s3/instructions/objects/upload-object).
 
-    {cut(Python скриптінің мысалы)}
+    <details>
+    <summary>Python скриптінің мысалы</summary>
+
 
     ```python
     job_manifest.set_jars([f"s3a://<ИМЯ_БАКЕТА>/spark-files/test.jar"])
@@ -41,13 +57,16 @@
     job_manifest.add_pyfiles([f"s3a://<ИМЯ_БАКЕТА>/spark-files/python_file.py"])
     ```
 
-    {/cut}
+    
+    </details>
 
 1. (Опционалды) `job_manifest` манифестін тапсырма талаптарына сәйкес баптаңыз:
 
     - Айнымалыларды жасаңыз.
 
-      {cut(Python скриптінің мысалы)}
+      <details>
+      <summary>Python скриптінің мысалы</summary>
+
 
       ```python
       #Получить список кластеров Managed Spark
@@ -70,37 +89,50 @@
 
       ```
 
-      {/cut}
+      
+      </details>
 
     - Spark орындаушысының баптауларын өзгертіңіз.
 
-      {cut(Python скриптінің мысалы)}
+      <details>
+      <summary>Python скриптінің мысалы</summary>
+
 
       ```python
       job_manifest.set_executor_settings(
         {"instances": 2, "cores": 2, "memory": "1024m"})
       ```
 
-      {/cut}
+      
+      </details>
 
     - Spark драйверінің баптауларын өзгертіңіз.
 
-      {cut(Python скриптінің мысалы)}
+      <details>
+      <summary>Python скриптінің мысалы</summary>
+
 
       ```python
       job_manifest.set_driver_settings(
         {"coreLimit": "100m", "cores": 2, "memory": "1024m"})
       ```
 
-      {/cut}
+      
+      </details>
 
-    Манифесті баптаудың көбірек мысалдары {linkto(../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_default_manifest-signature)[text=get_default_manifest-signature]} әдісінің сипаттамасында келтірілген.
+    Манифесті баптаудың көбірек мысалдары [get_default_manifest-signature](../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-get_default_manifest-signature) әдісінің сипаттамасында келтірілген.
 
-1. Spark тапсырмасын кластерге {linkto(../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-spark_submit_job)[text=spark_submit_job]} әдісі арқылы жіберіңіз. Қолданба коды бар файлға жолды көрсету үшін тәсілдердің бірін пайдаланыңыз:
+1. Spark тапсырмасын кластерге [spark_submit_job](../../ml-platform-library/library-reference/spark-jobs#mlspark-library-reference-spark-jobs-spark_submit_job) әдісі арқылы жіберіңіз. Қолданба коды бар файлға жолды көрсету үшін тәсілдердің бірін пайдаланыңыз:
 
-    {tabs}
-
-    {tab(Локальный файл)}
+    <tabs>
+    <tablist>
+    <tab>Локальный файл</tab>
+    <tab>Файл в Docker-образе</tab>
+    <tab>Файл в бакете</tab>
+    </tablist>
+    <tabpanel>
+    
+    
     `spark_submit_job` әдісінің `pycode_file_path` аргументінде Python қолданбасы файлына жергілікті жолды көрсетіңіз.
 
     Python скриптінің мысалы:
@@ -109,9 +141,12 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest, pycode_file_path="<ИМЯ_ПРИЛОЖЕНИЯ>.py")
     ```
 
-    {/tab}
-
-    {tab(Файл в Docker-образе)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     Қолданба манифестінің `main_app_file` өрісінде Managed Spark кластерінің Docker-образына кірістірілген қолданба файлына жолды көрсетіңіз.
 
@@ -122,17 +157,26 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
-
-    {tab(Файл в бакете)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     Қолданба манифестінің `main_app_file` өрісінде бакетке жүктелген қолданба файлына жолды көрсетіңіз.
 
     Әртүрлі тілдерге арналған скрипт мысалы:
 
-    {tabs}
-
-    {tab(Scala)}
+    <tabs>
+    <tablist>
+    <tab>Scala</tab>
+    <tab>Java</tab>
+    <tab>Python</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```scala
     job_manifest.spec_type = "Scala"
@@ -142,9 +186,12 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
-
-    {tab(Java)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```java
     job_manifest.spec_type = "Java"
@@ -154,9 +201,12 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
-
-    {tab(Python)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```python
     job_manifest.main_app_file = f"s3a://{BUCKET_NAME}/spark-files/<ИМЯ_ПРИЛОЖЕНИЯ>.py"
@@ -164,18 +214,22 @@
     mlp.spark_submit_job(cluster_id=CLUSTER_ID, manifest=job_manifest)
     ```
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
     Мұнда `spark-files` — қолданба коды бар файлдар бұрын жүктелген бакет директориясы.
 
-    {/tab}
+    
+    
+    </tabpanel>
+    </tabs>
 
-    {/tabs}
+<info>
 
-{note:info}
 
-Spark тапсырмаларын іске қосудың толық мысалдары {linkto(../../how-to-guides/submit-basic-job-pi#mlspark-htg-basic)[text=Spark тапсырмаларымен базалық жұмыс]} және {linkto(../../how-to-guides/submit-advanced-job-clickhouse#mlspark-htg-advanced)[text=Spark тапсырмаларымен кеңейтілген жұмыс]} бөлімдерінде келтірілген.
 
-{/note}
+Spark тапсырмаларын іске қосудың толық мысалдары [Spark тапсырмаларымен базалық жұмыс](../../how-to-guides/submit-basic-job-pi#mlspark-htg-basic) және [Spark тапсырмаларымен кеңейтілген жұмыс](../../how-to-guides/submit-advanced-job-clickhouse#mlspark-htg-advanced) бөлімдерінде келтірілген.
+
+</info>

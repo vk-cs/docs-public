@@ -1,39 +1,62 @@
-# {heading(Windows ОС-ы бар ВМ образын жасау)[id=iaas-win-image]}
+# Windows ОС-ы бар ВМ образын жасау {params[number=1;position=prefix;anchor=iaas-win-image]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:info}
-{var(cloud)} ішіне көші-қон қолдау көрсетілетін Windows ОС тізімі [операциялық жүйелер](../../concepts/oper-system) бөлімінде келтірілген.
-{/note}
 
-{var(cloud)} ішіне ВМ образын жасау және жүктеу Windows Server 2016 Standard редакциясы мысалында қарастырылады. Образды дайындау үшін Windows 11 Pro ОС-ы бар компьютер пайдаланылады. Барлық командалар Windows PowerShell консолінде орындалады.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<info>
+
+
+VK Cloud ішіне көші-қон қолдау көрсетілетін Windows ОС тізімі [операциялық жүйелер](../../concepts/oper-system) бөлімінде келтірілген.
+
+</info>
+
+VK Cloud ішіне ВМ образын жасау және жүктеу Windows Server 2016 Standard редакциясы мысалында қарастырылады. Образды дайындау үшін Windows 11 Pro ОС-ы бар компьютер пайдаланылады. Барлық командалар Windows PowerShell консолінде орындалады.
 
 Образды дайындау үшін пайдаланылатын компьютерге қойылатын талаптар:
 
-[cols="1,3", options="header"]
-|===
-|Компонент
-|Компонентке қойылатын талаптар
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Компонент</th>
+<th class="tableblock halign-left valign-top">Компонентке қойылатын талаптар</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Операциялық жүйе</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Windows 10/11 (Home редакциясынан басқа), Windows Server 2012 R2 және жоғары</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процессор (CPU)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Виртуализация технологиясын қолдайтын 2–4 ядро (Intel VT-x немесе AMD-V)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жедел жад (RAM)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Виртуалды машиналармен және құралдармен жұмыс істеу үшін кемінде 8 ГБ. Windows образдарымен жайлы жұмыс істеу үшін, әсіресе бірнеше виртуалды машинаны пайдаланғанда, 16 ГБ және одан да көп ұсынылады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Дискілік кеңістік</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Windows образдары мен уақытша файлдарды сақтау үшін дискіде кемінде 50 ГБ бос орын. Файлдарды тезірек өңдеу және образдарды жасау үшін SSD пайдалану ұсынылады</p></td>
+</tr>
+</tbody>
+</table>
 
-|Операциялық жүйе
-|Windows 10/11 (Home редакциясынан басқа), Windows Server 2012 R2 және жоғары
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=iaas-win-image-preparatory-steps]}
 
-|Процессор (CPU)
-|Виртуализация технологиясын қолдайтын 2–4 ядро (Intel VT-x немесе AMD-V)
-
-|Жедел жад (RAM)
-|Виртуалды машиналармен және құралдармен жұмыс істеу үшін кемінде 8 ГБ. Windows образдарымен жайлы жұмыс істеу үшін, әсіресе бірнеше виртуалды машинаны пайдаланғанда, 16 ГБ және одан да көп ұсынылады
-
-|Дискілік кеңістік
-|Windows образдары мен уақытша файлдарды сақтау үшін дискіде кемінде 50 ГБ бос орын. Файлдарды тезірек өңдеу және образдарды жасау үшін SSD пайдалану ұсынылады
-|===
-
-## {heading(Дайындық қадамдары)[id=iaas-win-image-preparatory-steps]}
-
-1. {var(cloud)} ішіне көшіру жоспарланған Windows ОС-ының орнату ISO-образын жүктеп алыңыз. Образдың en-US нұсқасын пайдалану ұсынылады.
+1. VK Cloud ішіне көшіру жоспарланған Windows ОС-ының орнату ISO-образын жүктеп алыңыз. Образдың en-US нұсқасын пайдалану ұсынылады.
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-## {heading(1. Инструментарийді дайындаңыз)[id=iaas-win-image-toolkit-prepare]}
+## 1. Инструментарийді дайындаңыз {params[number=1.2;position=prefix;anchor=iaas-win-image-toolkit-prepare]}
 
 1. Hyper-V виртуализация механизмін қосыңыз.
 
@@ -64,7 +87,7 @@
 1. Windows-образтарын жасауды автоматтандыру құралы — Windows Imaging Tools репозиторийінің [жинақтамасын жүктеп алыңыз](https://github.com/cloudbase/windows-imaging-tools/archive/refs/heads/master.zip).
 1. Windows жаңартуларын басқару модулі — WindowsUpdateCLI репозиторийінің [жинақтамасын жүктеп алыңыз](https://github.com/cloudbase/WindowsUpdateCLI/archive/refs/heads/master.zip).
 
-## {heading(2. Hyper-V ішінде сыртқы виртуалды коммутатор жасаңыз)[id=iaas-win-image-switch-create]}
+## 2. Hyper-V ішінде сыртқы виртуалды коммутатор жасаңыз {params[number=1.3;position=prefix;anchor=iaas-win-image-switch-create]}
 
 Бұл дайындалған образдан жасалған виртуалды машиналарыңызға интернетке физикалық желілік адаптер арқылы қосылуға мүмкіндік береді.
 
@@ -80,7 +103,7 @@
 1. Егер бұл өзгерістер ағымдағы желілік қосылымды бұзуы мүмкін екені туралы ескерту көрсетілсе, жалғастыруға келісіңіз.
 1. **OK** батырмасын басып, виртуалды коммутаторды жасауды аяқтаңыз.
 
-## {heading(3. Windows Imaging Tools конфигурациясын дайындаңыз)[id=iaas-win-image-config-prepare]}
+## 3. Windows Imaging Tools конфигурациясын дайындаңыз {params[number=1.4;position=prefix;anchor=iaas-win-image-config-prepare]}
 
 1. Windows Imaging Tools репозиторийі архивін `C:` дискінің түбірлік директориясына шығарыңыз. Нәтижесінде `C:\windows-imaging-tools-master` директориясы жасалады.
 1. `C:\windows-imaging-tools-master` ішінде `ISO` және `IMG` директорияларын жасаңыз. `ISO` директориясы ISO-файлдар үшін, `IMG` — осы нұсқаулықты орындау нәтижесінде жасалатын Windows образын үшін пайдаланылады.
@@ -89,7 +112,7 @@
 
    ISO-файл виртуалды диск ретінде монталанады. Windows Explorer-де жаңа диск пайда болады, мысалы `E:`.
 
-## {heading(4. ОС-тың орнату WIM-файлын дайындаңыз)[id=iaas-win-image-file-prepare]}
+## 4. ОС-тың орнату WIM-файлын дайындаңыз {params[number=1.5;position=prefix;anchor=iaas-win-image-file-prepare]}
 
 Windows орнату ISO-образы операциялық жүйенің бірнеше редакциясын қамтуы мүмкін. Орнату автоматты режимде өтетіндіктен, қажетті редакцияны алдын ала таңдап, оны бөлек WIM-файлға экспорттаңыз. Ол үшін:
 
@@ -134,7 +157,7 @@ Windows орнату ISO-образы операциялық жүйенің бі
    - `SourceIndex` — экспортталатын редакцияның реттік нөмірі.
    - `DestinationImageFile` — экспортталатын редакцияны сақтау үшін толық жол.
 
-## {heading(5. Образды жергілікті түрде жинаңыз)[id=iaas-win-image-locally-assemble]}
+## 5. Образды жергілікті түрде жинаңыз {params[number=1.6;position=prefix;anchor=iaas-win-image-locally-assemble]}
 
 1. `C:\windows-imaging-tools-master` директориясына өтіп, образ жасауды автоматтандыруға арналған скрипттері бар модульдерді импорттаңыз:
 
@@ -184,9 +207,13 @@ Windows орнату ISO-образы операциялық жүйенің бі
    - `purge_updates=False` — жаңартулар орнатылғаннан кейін `WinSXS` директориясын тазалауға тыйым салу.
    - `disk_layout` — дискіні таңбалау түрі.
 
-   {note:info}
-   {var(cloud)} платформасы ОС-ты BIOS арқылы жүктеуге арналған таңбаланған жүктеу дискілерін қолдайды. UEFI арқылы жүктеуге арналған таңбалау қолдау көрсетілмейді.
-   {/note}
+   <info>
+
+   
+   VK Cloud платформасы ОС-ты BIOS арқылы жүктеуге арналған таңбаланған жүктеу дискілерін қолдайды. UEFI арқылы жүктеуге арналған таңбалау қолдау көрсетілмейді.
+   
+
+   </info>
 
 1. Команда көмегімен образды жергілікті құрастыруды іске қосыңыз:
 
@@ -196,7 +223,7 @@ Windows орнату ISO-образы операциялық жүйенің бі
 
 1. Операцияның аяқталуын күтіп, `C:\windows-imaging-tools-master\IMG\Win_Server_2016_img.raw` файлының жасалғанына көз жеткізіңіз.
 
-## {heading(6. Образды {var(cloud)} ішіне импорттаңыз)[id=iaas-win-image-import]}
+## 6. Образды VK Cloud ішіне импорттаңыз {params[number=1.7;position=prefix;anchor=iaas-win-image-import]}
 
 Образды импорттау үшін [OpenStack CLI пайдаланыңыз](../../instructions/images/images-manage#iaas-images-manage-import):
 
@@ -218,12 +245,15 @@ openstack image create \
 ```
 `<ИМЯ_ОБРАЗА>` мәнін өзекті мәнге ауыстырыңыз. `--property <КЛЮЧ>=<ЗНАЧЕНИЕ>` түріндегі аргументтер образға [метатегтерді](../../instructions/images/image-metadata) тағайындау үшін қолданылады.
 
-{note:warn}
+<warn>
+
+
 Егер образ vGPU бар ВМ үшін арналған болса, пәрменге `--property hw_video_model=none` метатегі бар аргументті қосыңыз. Әйтпесе гипервизор vGPU-мен қақтығысатын қосымша бейнеадаптерді эмуляциялайды.
-{/note}
 
-Операцияның аяқталуын күтіңіз. Образ жүктелгеннен кейін {var(cloud)} платформасының стандартты құралдарымен [ВМ жасауға](../../instructions/vm/vm-create) мүмкіндік пайда болады.
+</warn>
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=iaas-win-image-delete]}
+Операцияның аяқталуын күтіңіз. Образ жүктелгеннен кейін VK Cloud платформасының стандартты құралдарымен [ВМ жасауға](../../instructions/vm/vm-create) мүмкіндік пайда болады.
+
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=iaas-win-image-delete]}
 
 Егер импортталған образ енді қажет болмаса, оны [жойыңыз](../../instructions/images/images-manage#iaas-images-manage-delete).

@@ -1,1 +1,1 @@
-# {heading(Тұжырымдамалар)[id=sm-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=sm-concepts]}

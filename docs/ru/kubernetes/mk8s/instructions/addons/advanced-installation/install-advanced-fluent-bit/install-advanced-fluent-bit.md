@@ -1,20 +1,27 @@
-# {heading(Fluent Bit)[id=mk8s-install-advanced-fluent-bit]}
+# Fluent Bit {params[number=1;position=prefix;anchor=mk8s-install-advanced-fluent-bit]}
 
-## {heading(Подготовительные шаги)[id=mk8s-install-advanced-fluent-bit-prep]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-fluent-bit-prep]}
 
-{include(/ru/_includes/_addon-prep.md)}
 
-## {heading(Установка аддона)[id=mk8s-install-advanced-fluent-bit-install]}
+1. Ознакомьтесь с [системными требованиями](../../../../concepts/addons-and-settings/addons#k8s-addons-available) аддона, чтобы убедиться, что у вас достаточно ресурсов для его установки.
 
-Для аддона {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-fluent-bit)[text=Fluent Bit]} доступен только {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=стандартный вариант установки]}.
+1. (Опционально) [Выполните ручное масштабирование](../../../scale#k8s-instructions-scale-vertical-worker-nodes) групп worker-узлов или [настройте автоматическое масштабирование](../../../scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Установка аддона {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-fluent-bit-install]}
+
+Для аддона [Fluent Bit](../../../../concepts/addons-and-settings/addons#mk8s-addons-fluent-bit) доступен только [стандартный вариант установки](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features).
 
 Аддон будет установлен в виде контроллера [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) на все узлы кластера, включая master-узлы.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
- 1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+ 1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
  1. Выберите проект, где находится нужный кластер.
  1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
  1. Нажмите на имя нужного кластера.
@@ -26,21 +33,24 @@
      - название приложения;
      - название пространства имен, куда будет установлен аддон.
 
- 1. Отредактируйте {linkto(#mk8s-install-advanced-fluent-bit-edit-code)[text=код настройки аддона]}: в секции `Output` задайте параметры доставки логов в выбранный сервис. Другие параметры оставьте на свое усмотрение.
+ 1. Отредактируйте [код настройки аддона](#mk8s-install-advanced-fluent-bit-edit-code): в секции `Output` задайте параметры доставки логов в выбранный сервис. Другие параметры оставьте на свое усмотрение.
 
-     {note:warn}
+     <warn>
+
+     
      Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-     {/note}
+     
+
+     </warn>
 
  1. Нажмите кнопку **Установить аддон**.
 
     Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Редактирование кода настройки аддона при установке)[id=mk8s-install-advanced-fluent-bit-edit-code]}
+## Редактирование кода настройки аддона при установке {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-fluent-bit-edit-code]}
 
 Полный код настройки аддона вместе с описанием полей доступен в личном кабинете.
 
@@ -48,7 +58,9 @@
 
 1. В секции `Output` кода задайте параметры доставки в выбранный сервис.
 
-   {cut(Пример для настройки доставки логов в Elasticsearch)}
+   <details>
+   <summary>Пример для настройки доставки логов в Elasticsearch</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -87,9 +99,12 @@
    ```
    Подробно о параметрах для Elasticsearch читайте в [разделе официальной документации](https://docs.fluentbit.io/manual/pipeline/outputs/elasticsearch).
 
-   {/cut}
+   
+   </details>
 
-   {cut(Пример для настройки доставки логов в Loki )}
+   <details>
+   <summary>Пример для настройки доставки логов в Loki </summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -109,16 +124,21 @@
 
    Подробно о параметрах для Loki читайте в [официальной документации Fluent Bit](https://docs.fluentbit.io/manual/pipeline/outputs/loki).
 
-   {/cut}
+   
+   </details>
 
 1. (Опционально) Отредактируйте другие параметры кода настройки. Подробнее о параметрах  конфигурационного файла читайте в [официальной документации Fluent Bit](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode/configuration-file). Также на [GitHub](https://github.com/fluent/helm-charts/blob/main/charts/fluent-bit/values.yaml) доступен пример кода настройки Fluent Bit.
 
-   {note:warn}
+   <warn>
+
+   
    Не удаляйте поля, которые требуются для корректной установки и работы аддона, или заданные в этих полях значения.
 
    В коде настройки аддона есть комментарии, позволяющие найти такие поля.
-   {/note}
+   
 
-1. По завершении редактирования кода {linkto(#mk8s-install-advanced-fluent-bit-install)[text=продолжите установку аддона]}.
+   </warn>
+
+1. По завершении редактирования кода [продолжите установку аддона](#mk8s-install-advanced-fluent-bit-install).
 
 Подробнее о пайплайне можно прочитать в [официальной документации](https://docs.fluentbit.io/manual/pipeline).

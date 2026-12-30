@@ -1,19 +1,8 @@
 {
-  "title": "Жобалар",
-  "shortDescription": "{var(cloud)} қызметінде жоба дегеніміз не",
-  "metaDescription": "VK Cloud қызметінде жоба дегеніміз не.",
-  "sectionTitle": "Жобалар",
-  "icon": "",
-  "weight": 1,
-  "uuid": "85a4309a-60d7-4576-b594-a311c112ec08",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Жобалар",
+    "shortDescription": "VK Cloud қызметінде жоба дегеніміз не",
+    "metaDescription": "VK Cloud қызметінде жоба дегеніміз не.",
+    "sectionTitle": "Жобалар",
+    "icon": "",
+    "weight": 1
 }

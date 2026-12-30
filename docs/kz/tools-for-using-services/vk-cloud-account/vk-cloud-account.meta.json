@@ -1,14 +1,8 @@
 {
-  "title": "{var(cloud)} аккаунты",
-  "shortDescription": "{var(cloud)} пайдаланушысының аккаунты",
-  "metaDescription": "VK Cloud аккаунты — бұл пайдаланушы аккаунтын басқару интерфейсі.",
-  "sectionTitle": "{var(cloud)} аккаунты",
-  "icon": "",
-  "weight": 1,
-  "uuid": "69065e26-1407-46e5-a3dc-678fb90fd2eb",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "VK Cloud аккаунты",
+    "shortDescription": "VK Cloud пайдаланушысының аккаунты",
+    "metaDescription": "VK Cloud аккаунты — бұл пайдаланушы аккаунтын басқару интерфейсі.",
+    "sectionTitle": "VK Cloud аккаунты",
+    "icon": "",
+    "weight": 1
 }

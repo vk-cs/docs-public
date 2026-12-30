@@ -1,23 +1,23 @@
-# {heading(Создание VPN соединения)[id=terraform-vpn]}
+# Создание VPN соединения {params[number=1;position=prefix;anchor=terraform-vpn]}
 
 В статье приведен пример создания и настройки VPN-соединения при помощи Terraform.
 
 Пройдя шаги инструкции вы:
 
-1. {linkto(#terraform-vpn-create-file)[text=Создадите]} файл конфигурации.
-1. {linkto(#terraform-vpn-add-net)[text=Добавите]} ресурсы и источники данных для виртуальной сети.
-1. {linkto(#terraform-vpn-add-vpn)[text=Добавите]} ресурс для VPN-соединения.
-1. {linkto(#terraform-vpn-create-connection)[text=Создадите]} добавленные ресурсы.
+1. [Создадите](#terraform-vpn-create-file) файл конфигурации.
+1. [Добавите](#terraform-vpn-add-net) ресурсы и источники данных для виртуальной сети.
+1. [Добавите](#terraform-vpn-add-vpn) ресурс для VPN-соединения.
+1. [Создадите](#terraform-vpn-create-connection) добавленные ресурсы.
 
 Полное описание параметров — в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
 ## Подготовительные шаги
 
-1. Проверьте {linkto(/ru/tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоты]}. Убедитесь, что в выбранном {linkto(/ru/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=регионе]} достаточно ресурсов для создания сетей. В разных регионах могут действовать разные квоты.
+1. Проверьте [квоты](/ru/tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits). Убедитесь, что в выбранном [регионе](/ru/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) достаточно ресурсов для создания сетей. В разных регионах могут действовать разные квоты.
 
-   При необходимости {linkto(/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
+   При необходимости [увеличьте](/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) квоты.
 
-1. {linkto(../../../quick-start#terraform-quick-start)[text=Установите Terraform и настройте провайдер]}, если этого еще не сделано.
+1. [Установите Terraform и настройте провайдер](../../../quick-start#terraform-quick-start), если этого еще не сделано.
 1. Поместите файл с настройками провайдера в директорию, из которой вы будете работать с проектом, и из этой директории выполните команду:
 
     ```console
@@ -25,17 +25,22 @@
     ```
     Дождитесь завершения инициализации Terraform.
 
-## {heading({counter(terraform-vpn)}. Создайте файл конфигурации)[id=terraform-vpn-create-file]}
+## 1. Создайте файл конфигурации {params[number=1.1;position=prefix;anchor=terraform-vpn-create-file]}
 
 В директории, из которой вы будете работать с проектом, создайте файл `vpn.tf`. В этом файле будет описана конфигурация создаваемого подключения.
 
-## {heading({counter(terraform-vpn)}. Добавьте виртуальную сеть)[id=terraform-vpn-add-net]}
+## 2. Добавьте виртуальную сеть {params[number=1.2;position=prefix;anchor=terraform-vpn-add-net]}
 
-1. В зависимости от используемой {linkto(/ru/networks/vnet/concepts/sdn#vnet-sdn)[text=SDN]} скопируйте в файл `vpn.tf` содержимое одной из вкладок ниже.
+1. В зависимости от используемой [SDN](/ru/networks/vnet/concepts/sdn#vnet-sdn) скопируйте в файл `vpn.tf` содержимое одной из вкладок ниже.
 
-    {tabs}
-
-    {tab(Neutron)}
+    <tabs>
+    <tablist>
+    <tab>Neutron</tab>
+    <tab>Sprut</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```hcl
     data "vkcs_networking_network" "extnet" {
@@ -76,9 +81,12 @@
 
     - Источник данных (data source): [vkcs_networking_network](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_network.md) — внешняя сеть для получения публичного IP-адреса маршрутизатором, а также выделения Floating IP-адреса сущностям приватной сети.
 
-    {/tab}
-
-    {tab(Sprut)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```hcl
     data "vkcs_networking_network" "extnet" {
@@ -127,15 +135,16 @@
 
     - Источник данных (data source): [vkcs_networking_network](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_network.md) — внешняя сеть для получения публичного IP-адреса.
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
 1. Отредактируйте значения настроек для вашего подключения.
 
-Подробнее о создании виртуальных сетей с помощью Terraform — в практическом руководстве {linkto(/ru/tools-for-using-services/terraform/how-to-guides/vnet/network#terraform-network)[text=Создание сетей]}.
+Подробнее о создании виртуальных сетей с помощью Terraform — в практическом руководстве [Создание сетей](/ru/tools-for-using-services/terraform/how-to-guides/vnet/network#terraform-network).
 
-## {heading({counter(terraform-vpn)}. Добавьте VPN-соединение)[id=terraform-vpn-add-vpn]}
+## 3. Добавьте VPN-соединение {params[number=1.3;position=prefix;anchor=terraform-vpn-add-vpn]}
 
 1. Скопируйте в файл `vpn.tf` настройки VPN-соединения:
 
@@ -184,14 +193,17 @@
 
     - [vkcs_vpnaas_service](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/vpnaas_service.md) — управляет сервисом VPN внутри VK Cloud. Включает в себя параметр `router_id` — ID маршрутизатора. Изменив значение этого параметра, вы создадите новый сервис. Если необходимо использовать существующий маршрутизатор, укажите его ID (`data.vkcs_networking_router.router.id` или `data.vkcs_dc_router.router.id`), используя источник данных.
 
-      {cut(Пример)}
+      <details>
+      <summary>Пример</summary>
+
 
       ```hcl
       data "vkcs_networking_router" "router" {
         name = "router_1"
       }
       ```
-      {/cut}
+      
+      </details>
 
     - [vkcs_vpnaas_ipsec_policy](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/vpnaas_ipsec_policy.md) — управляет IPSec-политикой ресурса внутри VK Cloud. Включает в себя параметр `name` — имя создаваемой политики. Изменив значение этого параметра, вы поменяете имя существующей политики.
 
@@ -223,7 +235,7 @@
 
 1. Отредактируйте значения настроек для вашего подключения.
 
-## {heading({counter(terraform-vpn)}. Создайте VPN-соединение)[id=terraform-vpn-create-connection]}
+## 4. Создайте VPN-соединение {params[number=1.4;position=prefix;anchor=terraform-vpn-create-connection]}
 
 1. Перейдите в директорию с файлом `vpn.tf`.
 1. Убедитесь, что конфигурационные файлы корректны и содержат нужные изменения:
@@ -242,7 +254,7 @@
 
 1. Дождитесь завершения операции.  
 
-## {heading({counter(terraform-vpn)}. Проверьте применение конфигурации)[id=terraform-vpn-check]}
+## 5. Проверьте применение конфигурации {params[number=1.5;position=prefix;anchor=terraform-vpn-check]}
 
 Убедитесь, что сеть и инфраструктура были успешно созданы:
 

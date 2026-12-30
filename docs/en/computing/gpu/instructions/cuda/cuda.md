@@ -1,1 +1,1 @@
-# {heading(Working with CUDA components)[id=gpu-instructions-cuda]}
+# Working with CUDA components {params[number=1;position=prefix;anchor=gpu-instructions-cuda]}

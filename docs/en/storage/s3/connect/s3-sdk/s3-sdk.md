@@ -14,27 +14,36 @@ To connect to the object storage using the SDK:
 
 1. Create [account](../../instructions/account-management) and [bucket](../../instructions/buckets/create-bucket) if this has not been done before. Save the connection details:
 
-   {tabs}
-
-   {tab(Moscow region)}
+   <tabs>
+   <tablist>
+   <tab>Moscow region</tab>
+   <tab>Kazakhstan region</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    - Endpoint URL: `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru`.
    - Access Key ID: the key ID received when creating the account.
    - Secret Key: the secret key received when creating the account.
    - Default region name: `ru-msk`.
 
-   {/tab}
-
-   {tab(Kazakhstan region)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    - Endpoint url: `https://hb.kz-ast.vkcloud-storage.ru`.
    - Access Key ID: the key ID received when creating the account.
    - Secret Key: the secret key received when creating the account.
    - Default region name: `kz-ast`.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Configure the connection parameters to the object storage using one of the following methods:
 
@@ -44,9 +53,14 @@ To connect to the object storage using the SDK:
 
    - Specify the details in the environment variables:
 
-     {tabs}
-
-     {tab(Linux (bash) / MacOS (zsh))}
+     <tabs>
+     <tablist>
+     <tab>Linux (bash) / MacOS (zsh)</tab>
+     <tab>Windows (PowerShell)</tab>
+     </tablist>
+     <tabpanel>
+     
+     
 
      ```console
      export AWS_ACCESS_KEY_ID=<account key ID>
@@ -54,9 +68,12 @@ To connect to the object storage using the SDK:
      export AWS_DEFAULT_REGION=<default region name>
      ```
 
-     {/tab}
-
-     {tab(Windows (PowerShell))}
+     
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
 
      ```console
      $Env:AWS_ACCESS_KEY_ID="<account key ID>"
@@ -64,15 +81,20 @@ To connect to the object storage using the SDK:
      $Env:AWS_DEFAULT_REGION="<default region name>"
      ```
 
-     {/tab}
+     
+     
+     </tabpanel>
+     </tabs>
 
-     {/tabs}
+     <warn>
 
-     {note:warn}
+     
 
      Some tools and SDKs may not read the `AWS_DEFAULT_REGION` variable and require specifying the region in a different way — check the documentation of the required tool.
 
-     {/note}
+     
+
+     </warn>
 
    - Add the details directly to the source code.
 
@@ -80,7 +102,9 @@ To connect to the object storage using the SDK:
 
    In the examples below, upon successful connection, a list of storage buckets for the Moscow region is displayed.
 
-   {cut(Example on Python)}
+   <details>
+   <summary>Example on Python</summary>
+
 
      All parameters of connection to the object storage are specified in the source code.
 
@@ -101,9 +125,12 @@ To connect to the object storage using the SDK:
          print(key['Name'])
      ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(Example on Go)}
+   <details>
+   <summary>Example on Go</summary>
+
 
      The parameters `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY` are added to the environment variables, the rest are specified in the source code.
 
@@ -137,4 +164,5 @@ To connect to the object storage using the SDK:
      }
      ```
 
-   {/cut}
+   
+   </details>

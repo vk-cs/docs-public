@@ -89,37 +89,52 @@
 
 Размер Компенсации определяется на основании нижеприведенной таблицы (далее - Таблица):
 
-[cols="1,2,3", options="header"]
-|===
-| Время доступности (в %)\*
-| Время недоступности (мин или ч) в одном Отчетном периоде суммарно
-| Размер Компенсации
-
-| 99.95% и выше
-| менее 22 минут
-| не выплачивается
-
-| 99,9%–99,95%
-| от 22 до 45 минут
-| 3% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм
-
-| 99,0%–99,9%
-| от 45 минут до 7,5 часов
-| 10% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм
-
-| 95,0%–99,0%
-| от 7,5 часов до 36 часов
-| 20% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм
-
-| 90,0%–95,0%
-| от 36 часов до 73 часов
-| 25% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм
-
-| менее 90%
-| более 73 часов
-| 50% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 33.3333%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Время доступности (в %)\*</th>
+<th class="tableblock halign-left valign-top"> Время недоступности (мин или ч) в одном Отчетном периоде суммарно</th>
+<th class="tableblock halign-left valign-top"> Размер Компенсации</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 99.95% и выше</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> менее 22 минут</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> не выплачивается</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 99,9%–99,95%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> от 22 до 45 минут</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 3% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 99,0%–99,9%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> от 45 минут до 7,5 часов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 10% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 95,0%–99,0%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> от 7,5 часов до 36 часов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 20% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 90,0%–95,0%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> от 36 часов до 73 часов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 25% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> менее 90%</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> более 73 часов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 50% суммы, списанной с Лицевого баланса за Сервис за Отчётный период, в котором был Даунтайм</p></td>
+</tr>
+</tbody>
+</table>
 
 _\* Расчет произведен исходя из 43 800 минут в Отчетном периоде_
 

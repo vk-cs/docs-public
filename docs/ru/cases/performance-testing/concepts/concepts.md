@@ -2,30 +2,41 @@
 
 Чтобы сравнение производительности было объективным, используйте одинаковые методики тестирования на всех интересующих платформах.
 
-## {heading(Ресурсы и компоненты для тестирования)[id=test_item_selection]}
+## Ресурсы и компоненты для тестирования {params[anchor=test_item_selection]}
 
 Чтобы узнать, на что действительно способны компоненты платформы VK Cloud, используйте для тестирования высокопроизводительные процессоры. На платформе VK Cloud для этих целей доступны следующие ресурсы:
 
-[cols="3,1,2", options="header"]
-|===
-
-|Тип ресурса
-|Тактовая частота
-|Возможные конфигурации
-
-|FREQ высокочастотные агрегаты с процессором Intel(R) Xeon(R) Platinum 8380 CPU (Intel Ice Lake)
-|\~3,4 ГГц
-|до 24 vCPU, до 256 ГБ RAM
-
-|HEAVY агрегаты для высоконагруженных сервисов с процессором Intel(R) Xeon(R) Platinum 8380 CPU (Intel Ice Lake)
-|\~3 ГГц
-|до 64 vCPU, от 64 до 512 ГБ RAM
-
-|Выделенный хост с гипервизором и процессором Intel(R) Xeon(R) Platinum 8380 CPU (Intel Ice Lake)
-| ![](/en/assets/no.svg "inline")
-|до 148 vCPU, до 2 ТБ RAM
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Тип ресурса</th>
+<th class="tableblock halign-left valign-top">Тактовая частота</th>
+<th class="tableblock halign-left valign-top">Возможные конфигурации</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">FREQ высокочастотные агрегаты с процессором Intel(R) Xeon(R) Platinum 8380 CPU (Intel Ice Lake)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\~3,4 ГГц</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">до 24 vCPU, до 256 ГБ RAM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HEAVY агрегаты для высоконагруженных сервисов с процессором Intel(R) Xeon(R) Platinum 8380 CPU (Intel Ice Lake)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">\~3 ГГц</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">до 64 vCPU, от 64 до 512 ГБ RAM</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Выделенный хост с гипервизором и процессором Intel(R) Xeon(R) Platinum 8380 CPU (Intel Ice Lake)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">до 148 vCPU, до 2 ТБ RAM</p></td>
+</tr>
+</tbody>
+</table>
 
 Компоненты, доступные для тестирования на выделенных ресурсах:
 
@@ -34,17 +45,21 @@
 * дисковая подсистема;
 * сети.
 
-## {heading(Порядок проведения тестирования)[id=test_order]}
+## Порядок проведения тестирования {params[anchor=test_order]}
 
 1. Обратиться c запросом о выделении нужных ресурсов для проведения тестирования в техническую поддержку или к менеджеру по работе с клиентами от VK CLoud.
 1. Подготовить инфраструктуру для тестирования в личном кабинете VK Cloud (создать тестовую ВМ, настроить сеть, подключить нужные сервисы).
 1. Выполнить тестирование нужных компонентов.
 1. Зафиксировать результаты тестирования, чтобы иметь возможность затем сравнить их с производительностью других облачных платформ.
 
-    {note:warn}
+    <warn>
+
+    
 
     Чтобы сравнение производительности было объективным, используйте одинаковые методики тестирования на всех интересующих платформах.
 
-    {/note}
+    
+
+    </warn>
 
 1. Удалить созданные во время тестирования ресурсы, если они больше не нужны.

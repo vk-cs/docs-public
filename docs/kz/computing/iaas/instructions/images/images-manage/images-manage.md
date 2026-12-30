@@ -1,18 +1,30 @@
-# {heading(Образдарды басқару)[id=iaas-images-manage]}
+# Образдарды басқару {params[number=1;position=prefix;anchor=iaas-images-manage]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Образ — орнатылған операциялық жүйесі немесе басқа деректері бар виртуалды дискіні қамтитын файл. Образдар бұлтта виртуалды машиналарды жасау үшін қолданылады.
 
-## {heading(Образды жасау)[id=iaas-images-manage-create]}
+## Образды жасау {params[number=1.1;position=prefix;anchor=iaas-images-manage-create]}
 
-{var(cloud)} қолданыстағы виртуалды машинаның дискісінен образ жасауға мүмкіндік береді.
+VK Cloud қолданыстағы виртуалды машинаның дискісінен образ жасауға мүмкіндік береді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Образын жасау керек ВМ-ді тоқтатыңыз](../../../instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart).
 1. **Бұлтты есептеулер → Образдар** бөліміне өтіңіз.
 1. **Жасау** батырмасын басыңыз.
@@ -24,15 +36,18 @@
 
 1. **Образ жасау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:warn}
+
+<warn>
+
+
 
 Образ жасауға арналған диск виртуалды машинадан ажыратылған болуы және `available` мәртебесіне ие болуы керек.
 
-{/note}
+</warn>
 
 1. Дискінің `ID` мәнін алыңыз:
 
@@ -54,27 +69,34 @@
 
    Сәтті жасалған образ `active` мәртебесіне ие болуы керек.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Образды импорттау {params[number=1.2;position=prefix;anchor=iaas-images-manage-import]}
 
-## {heading(Образды импорттау)[id=iaas-images-manage-import]}
+VK Cloud операциялық жүйелер бойынша [кейбір шектеулері](/kz/computing/iaas/concepts/oper-system) бар виртуалды машиналардың жеке образдарын жүктеп алуды қолдайды.
 
-{var(cloud)} операциялық жүйелер бойынша [кейбір шектеулері](/kz/computing/iaas/concepts/oper-system) бар виртуалды машиналардың жеке образдарын жүктеп алуды қолдайды.
+<warn>
 
-{note:warn}
+
 Тек RAW форматындағы образдарға қолдау көрсетіледі. Егер образыңыз басқа форматта болса, [оны түрлендіріңіз](../../../how-to-guides/packer#iaas-packer-convert-image).
-{/note}
+
+</warn>
 
 Образды импорттаудың ұсынылатын тәсілі — CLI пайдалану.
 
 Жүктелетін файлдың өлшемі [шектеулі](/kz/tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-images-volumes).
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлтты есептеулер → Образдар** бөліміне өтіңіз.
 1. **Жасау** батырмасын басыңыз.
 1. Импорт параметрлерін орнатыңыз:
@@ -85,9 +107,10 @@
 
 1. **Образ жасау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 Образды импорттау командасының параметрлері резервтік көшіруді қолдау қажеттілігіне байланысты:
 
@@ -99,15 +122,19 @@
 
 - Қолдау қажет болса, жоғарыдағы пәрменге `--property hw_qemu_guest_agent=yes --property os_require_quiesce=yes` параметрлерін қосыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Образды экспорттау {params[number=1.3;position=prefix;anchor=iaas-images-manage-export]}
 
-## {heading(Образды экспорттау)[id=iaas-images-manage-export]}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+<tab>cURL</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(OpenStack CLI)}
 
 1. Тізімнен образдың `ID` мәнін және диск пішімін `Disk Format` алыңыз:
 
@@ -121,11 +148,12 @@
    openstack image save --file <ИМЯ_ФАЙЛА>.<ФОРМАТ_ОБРАЗА> <ID_ОБРАЗА>
    ```
 
-Егер экспортталған образ RAW форматында болмаса және оны {var(cloud)} платформасында ВМ жасау үшін пайдалануды жоспарласаңыз, [образды түрлендіріңіз](../../../how-to-guides/packer#iaas-packer-convert-image).
+Егер экспортталған образ RAW форматында болмаса және оны VK Cloud платформасында ВМ жасау үшін пайдалануды жоспарласаңыз, [образды түрлендіріңіз](../../../how-to-guides/packer#iaas-packer-convert-image).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(cURL)}
+
 
 1. `X-Auth-Token` қатынау токенін [алыңыз](/kz/tools-for-using-services/api/rest-api/case-keystone-token).
 1. Қажетті образдың `id` және `disk_format` мәндерін алыңыз:
@@ -140,42 +168,52 @@
    curl -H "X-Auth-Token:<ТОКЕН>" "https://infra.mail.ru:9292/v2/images/<ID_ОБРАЗА>/file" --output <ИМЯ_ФАЙЛА>.<ФОРМАТ_ОБРАЗА>
    ```
 
-Егер экспортталған образ RAW форматында болмаса және оны {var(cloud)} платформасында ВМ жасау үшін пайдалануды жоспарласаңыз, [образды түрлендіріңіз](../../../how-to-guides/packer#iaas-packer-convert-image).
+Егер экспортталған образ RAW форматында болмаса және оны VK Cloud платформасында ВМ жасау үшін пайдалануды жоспарласаңыз, [образды түрлендіріңіз](../../../how-to-guides/packer#iaas-packer-convert-image).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Образдың көріну мәртебесін өзгерту)[id=iaas-images-manage-status-edit]}
+## Образдың көріну мәртебесін өзгерту {params[number=1.4;position=prefix;anchor=iaas-images-manage-status-edit]}
 
 Образдың көріну мәртебесін өзгерту образға бірнеше жобадан қол жеткізуге мүмкіндік береді. Образға бірнеше жобада ортақ қолжетімділік виртуалды машиналарды өрістетуді жеделдетуге мүмкіндік береді.
 
-{var(cloud)} сервисінде пайдаланушыларға образдардың төменде келтірілген көріну мәртебелері қолжетімді. {ifdef(public)}төменде. {/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(#tab_images_status)[text=%number кестесінде]}.{/ifdef}
+VK Cloud сервисінде пайдаланушыларға образдардың төменде келтірілген көріну мәртебелері қолжетімді. төменде. 
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}
-{caption(Кесте {counter(table)[id=numb_tab_images_status]} — Образдың көріну мәртебелері)[align=right;position=above;id=tab_images_status;number={const(numb_tab_images_status)}]}{/ifdef}
-[cols="1,3", options="header"]
-|===
-| Мәртебе
-| Сипаттама
-
-| `private`
-| Тек жеке қолжетімділікке арналған образ
-
-| `shared`
-| Образды бірнеше жобада пайдалануға болады
-
-|===
-{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}
-{/caption}{/ifdef}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Мәртебе</th>
+<th class="tableblock halign-left valign-top"> Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `private`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тек жеке қолжетімділікке арналған образ</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `shared`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Образды бірнеше жобада пайдалануға болады</p></td>
+</tr>
+</tbody>
+</table>
 
 Әдепкі бойынша барлық образдар `private` мәртебесіне ие. Образды басқа жобалармен бөлісу үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлтты есептеулер → Образдар** бөліміне өтіңіз.
 1. Қажетті образ үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Образмен бөлісу** тармағын таңдаңыз.
 1. Ашылған терезеде образбен бөлісу қажет жоба түрін таңдаңыз:
@@ -190,9 +228,10 @@
 
 1. **Қолжетімділікке рұқсат беру** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Тізімнен образдың `ID` мәнін алыңыз:
 
@@ -232,17 +271,21 @@
 openstack image member list <ID_ОБРАЗА>
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Образды жою {params[number=1.5;position=prefix;anchor=iaas-images-manage-delete]}
 
-## {heading(Образды жою)[id=iaas-images-manage-delete]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлтты есептеулер → Образдар** бөліміне өтіңіз.
 1. Қажетті образ үшін келесі әрекеттердің бірін орындаңыз:
 
@@ -251,9 +294,10 @@ openstack image member list <ID_ОБРАЗА>
 
 1. **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 Жобаларға тіркелмеген образды жою үшін:
 
@@ -267,6 +311,5 @@ openstack image delete <ID_ОБРАЗА>
 openstack image remove project <ID_ОБРАЗА> <ID_ПРОЕКТА>
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,14 +1,8 @@
 {
-  "title": "Кластерге қосылу",
-  "shortDescription": "Managed Containers кластеріне қосылу тәсілдері",
-  "metaDescription": "Managed Containers кластеріне және оның құрамдастарына бірнеше тәсілмен қосылуға болады. VK Cloud-та Kubernetes кластеріне қосылу жөніндегі нұсқаулықтар",
-  "sectionTitle": "Кластерге қосылу",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "91685608-888f-4fac-8e7d-3c3e5f8397d6"
+    "title": "Кластерге қосылу",
+    "shortDescription": "Managed Containers кластеріне қосылу тәсілдері",
+    "metaDescription": "Managed Containers кластеріне және оның құрамдастарына бірнеше тәсілмен қосылуға болады. VK Cloud-та Kubernetes кластеріне қосылу жөніндегі нұсқаулықтар",
+    "sectionTitle": "Кластерге қосылу",
+    "icon": "",
+    "weight": 3
 }

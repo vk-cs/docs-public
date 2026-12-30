@@ -1,17 +1,18 @@
 Managed Containers provides environment for working with Kubernetes clusters on the VK Cloud platform. With its architecture based on [OpenStack](https://www.openstack.org/), Managed Containers offers extensive capabilities, fault tolerance, scalability, and integration with other platform services.
 
-{cut(How Managed Containers interacts with other VK Cloud services)}
+<details>
+<summary>How Managed Containers interacts with other VK Cloud services</summary>
+
 
 Managed Containers ensures the proper functioning of Kubernetes clusters, while:
 
 - [Cloud Servers](/en/computing/iaas) manages VMs on the nodes of the cluster.
 - [Cloud Networks](/en/networks/vnet) manages the network of the cluster.
 
-![Service architecture](/en/kubernetes/k8s/assets/k8s_arch.png){params[noBorder=true; width=50%]}
+<img src="/en/kubernetes/k8s/assets/k8s_arch.png" alt="Service architecture" class="pp-img--align-left pp-img-noBorder" width="50%" />
+</details>
 
-{/cut}
-
-## {heading(Cluster topologies)[id=k8s-architecture-topology]}
+## Cluster topologies {params[anchor=k8s-architecture-topology]}
 
 A Kubernetes cluster in Managed Containers consists of two types of nodes, master nodes and worker nodes:
 
@@ -29,25 +30,34 @@ High availability of a cluster depends on its number of master nodes and their d
 
   Such clusters are not highly available: even if there are several worker nodes, and they are organized into groups, once the single master node fails, the whole cluster becomes inoperable.
 
-  {cut(Node interaction scheme for a cluster with one master node)}
-  ![Cluster with one master node](/en/kubernetes/k8s/assets/cluster_types_1.png){params[noBorder=true; width=80%]}
-  {/cut}
+  <details>
+  <summary>Node interaction scheme for a cluster with one master node</summary>
+
+  <img src="/en/kubernetes/k8s/assets/cluster_types_1.png" alt="Cluster with one master node" class="pp-img--align-left pp-img-noBorder" width="80%" />
+  
+  </details>
 
 - Standard cluster with 3 or 5 master nodes.
 
   Such clusters are highly available at the availability zone level. If the availability zone remains stable and some of the master nodes are lost, it will remain operational as long as more than half of the master nodes are operating. When there is only one master node left, the cluster stops working.
 
-  {cut(Node interaction scheme for a standard cluster with 3 or 5 master node)}
-  ![Standard cluster with 3 or 5 master nodes](/en/kubernetes/k8s/assets/cluster_types_2.png){params[noBorder=true; width=80%]}
-  {/cut}   
+  <details>
+  <summary>Node interaction scheme for a standard cluster with 3 or 5 master node</summary>
+
+  <img src="/en/kubernetes/k8s/assets/cluster_types_2.png" alt="Standard cluster with 3 or 5 master nodes" class="pp-img--align-left pp-img-noBorder" width="80%" />
+  
+  </details>   
 
 - Fault-tolerant cluster with 3 or 5 master nodes.
 
   Master nodes of fault-tolerant clusters are distributed across all availability zones of a region. Such clusters are as highly available as possible: if one availability zone fails, the workload will be distributed among the master nodes located in other availability zones. However, as in standard clusters, fault-tolerant clusters remain operational while more than half of the master nodes are working, and stop working when only one master node remains.
 
-  {cut(Node interaction scheme for a fault-tolerant cluster with 3 or 5 master node)}
-  ![Fault-tolerant cluster with 3 or 5 master nodes](/en/kubernetes/k8s/assets/cluster_types_3.png){params[noBorder=true; width=80%]}
-  {/cut}
+  <details>
+  <summary>Node interaction scheme for a fault-tolerant cluster with 3 or 5 master node</summary>
+
+  <img src="/en/kubernetes/k8s/assets/cluster_types_3.png" alt="Fault-tolerant cluster with 3 or 5 master nodes" class="pp-img--align-left pp-img-noBorder" width="80%" />
+  
+  </details>
 
 Regardless of the cluster topology chosen, the master nodes use distributed key-value storage [etcd](https://etcd.io/) to store information about the state of the cluster:
 
@@ -57,7 +67,7 @@ Regardless of the cluster topology chosen, the master nodes use distributed key-
 
 For high availability at the worker node level, it is recommended to create several groups of worker nodes in different availability zones and place application replicas on these nodes so that the replicas are also in different availability zones.
 
-## {heading(Cluster environment)[id=k8s-architecture-cluster-environment]}
+## Cluster environment {params[anchor=k8s-architecture-cluster-environment]}
 
 Master and worker nodes use the AlmaLinux OS (starting with Kubernetes 1.31).
 
@@ -65,13 +75,13 @@ The cluster runs containers via Kubernetes [Container Runtime Interface](https:/
 
 See [Available Kubernetes versions and version support policy](/en/kubernetes/k8s/concepts/versions) for details.
 
-## {heading(Integration with the Kubernetes API)[id=kubernetes-api-integration]}
+## Integration with the Kubernetes API {params[anchor=kubernetes-api-integration]}
 
 All interaction with the cluster is through the [Kubernetes API](https://kubernetes.io/ru/docs/concepts/overview/kubernetes-api/).
 
 The cluster API endpoint in the Managed Containers service is placed behind [dedicated load balancer](/en/kubernetes/k8s/concepts/network), so the cluster API can be accessed via the same IP address regardless of the number of master nodes.
 
-## {heading(Integration with VK Cloud platform)[id=k8s-architecture-platform-integration]}
+## Integration with VK Cloud platform {params[anchor=k8s-architecture-platform-integration]}
 
 Integration with the VK Cloud platform is achieved through standard Kubernetes interfaces:
 
@@ -93,13 +103,13 @@ Integration with the VK Cloud platform is achieved through standard Kubernetes i
 
   Calico integrates with VK Cloud platform using SDN Sprut. See [Network in cluster](/en/kubernetes/k8s/concepts/network) for details.
 
-## {heading(Built-in support for the Open Policy Agent)[id=k8s-architecture-opa-gatekeeper]}
+## Built-in support for the Open Policy Agent {params[anchor=k8s-architecture-opa-gatekeeper]}
 
 [Pods](https://kubernetes.io/docs/concepts/workloads/pods/) can access various information and components of a Kubernetes cluster. With certain settings, pods themselves and the Kubernetes cluster in which they run can be vulnerable to attacks.
 
 [Open Policy Agent Gatekeeper](/en/kubernetes/k8s/reference/gatekeeper) is built into the cluster to increase the cluster's resistance to attacks. It allows you to apply constraints, which help to increase the security of deployed workload.
 
-## {heading(Cluster scaling options)[id=k8s-architecture-scaling-features]}
+## Cluster scaling options {params[anchor=k8s-architecture-scaling-features]}
 
 Managed Containers has built-in [scaling capabilities for master nodes and worker nodes](/en/kubernetes/k8s/concepts/scale) that automatically adjusts the number of nodes depending on the workload requirements:
 

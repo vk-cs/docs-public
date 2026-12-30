@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=tools-account-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=tools-account-concepts]}
 
-{ifdef(public)}
-Основные понятия платформы {var(cloud)}.
-{/ifdef}
+Основные понятия платформы VK Cloud.

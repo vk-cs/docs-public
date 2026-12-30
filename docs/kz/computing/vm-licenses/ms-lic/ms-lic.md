@@ -1,20 +1,30 @@
-# {heading(Microsoft)[id=vm-licenses-microsoft]}
+# Microsoft {params[number=1;position=prefix;anchor=vm-licenses-microsoft]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{var(cloud)} платформасы Microsoft Windows Server операциялық жүйелерінің алдын ала орнатылған лицензиялық көшірмелері бар виртуалды машиналарды жасауға, сондай-ақ Microsoft-тың қосымша бағдарламалық өнімдерін пайдалануға мүмкіндік береді — толық тізім [прайс-парақта](https://cloud.vk.kz/pricelist) қолжетімді.
 
-{note:warn}
-{var(cloud)} Microsoft БҚ-сын Service Provider License Agreement (SPLA) лицензиялық келісімі бойынша ұсынады. Осы келісім аясында Microsoft БҚ-сын тек {var(cloud)} бұлтындағы виртуалды машиналарда пайдалануға болады.
-{/note}
+<info>
 
-## {heading(Пайдалану шарттары)[id=vm-licenses-microsoft-use-conditions]}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud платформасы Microsoft Windows Server операциялық жүйелерінің алдын ала орнатылған лицензиялық көшірмелері бар виртуалды машиналарды жасауға, сондай-ақ Microsoft-тың қосымша бағдарламалық өнімдерін пайдалануға мүмкіндік береді — толық тізім [прайс-парақта](https://cloud.vk.kz/pricelist) қолжетімді.
+
+<warn>
+
+
+VK Cloud Microsoft БҚ-сын Service Provider License Agreement (SPLA) лицензиялық келісімі бойынша ұсынады. Осы келісім аясында Microsoft БҚ-сын тек VK Cloud бұлтындағы виртуалды машиналарда пайдалануға болады.
+
+</warn>
+
+## Пайдалану шарттары {params[number=1.1;position=prefix;anchor=vm-licenses-microsoft-use-conditions]}
 
 Microsoft БҚ-сын лицензиялау және пайдалану құқықтары бойынша сұрақтар туындаса, заң бөліміңізге немесе Microsoft сауда өкілдеріне жүгініңіз.
 
 Осы өнімді пайдалану арқылы сіз келесі өнімдерді пайдалану шарттарымен келісесіз: [Microsoft](https://www.microsoft.com/licensing/docs/view/Services-Provider-Use-Rights-SPUR?lang=1).
 
-## {heading(Бағасы)[id=vm-licenses-microsoft-price]}
+## Бағасы {params[number=1.2;position=prefix;anchor=vm-licenses-microsoft-price]}
 
 БҚ-ны бір ай пайдалану бағасын мына жерден білуге болады:
 
@@ -23,28 +33,31 @@ Microsoft БҚ-сын лицензиялау және пайдалану құқ�
 - [жоба баптауларында](https://kz.cloud.vk.kz/app/project/) **Бағалар** қойындысында.
 - [жеке кабинеттегі](https://kz.cloud.vk.kz/app/services/billing) **Баланс** бөлімінде.
 
-## {heading(Лицензияларды автоматты түрде белсендіру үшін ВМ-ге қойылатын талаптар)[id=vm-licenses-microsoft-requirements]}
+## Лицензияларды автоматты түрде белсендіру үшін ВМ-ге қойылатын талаптар {params[number=1.3;position=prefix;anchor=vm-licenses-microsoft-requirements]}
 
-{var(cloud)} компаниясынан сатып алынған Microsoft Windows Server және Microsoft Office өнімдеріне лицензияларды автоматты түрде белсендіру үшін:
+VK Cloud компаниясынан сатып алынған Microsoft Windows Server және Microsoft Office өнімдеріне лицензияларды автоматты түрде белсендіру үшін:
 
-- ВМ интернет арқылы қолжетімді болуы керек. Егер қолжетімділік {var(cloud)} ұсынған IP-мекенжай арқылы жүзеге асырылмаса, виртуалды машинаның IP-мекенжайын [техникалық қолдауға](/kz/contacts) хабарлау қажет.
+- ВМ интернет арқылы қолжетімді болуы керек. Егер қолжетімділік VK Cloud ұсынған IP-мекенжай арқылы жүзеге асырылмаса, виртуалды машинаның IP-мекенжайын [техникалық қолдауға](/kz/contacts) хабарлау қажет.
 - ВМ-де TCP 1688 порты ашық болуы керек.
 
 Windows ОС-і бар ВМ өзінің белсендіруін тұрақты түрде ұзартып отыратындықтан, ВМ өмір сүруінің бүкіл мерзімі ішінде белсендіру серверімен байланысты қамтамасыз ету қажет.
 
-## {heading(Windows Server)[id=vm-licenses-microsoft-windows-server]}
+## Windows Server {params[number=1.4;position=prefix;anchor=vm-licenses-microsoft-windows-server]}
 
 Microsoft Windows ОС-і бар ВМ жасау кезінде таңдалған редакциядағы ОС-тің лицензиялық көшірмесі автоматты түрде өрістетіледі. Егер [ВМ-ге қойылатын талаптар](#vm-licenses-microsoft-requirements) сақталса, лицензия ВМ қосылған кезде автоматты түрде белсендіріледі.
 
-Microsoft Windows Server жүйесінің қолжетімді редакциялары {var(cloud)} [жеке кабинет](https://kz.cloud.vk.kz/app/services/infra/servers/add) арқылы ВМ жасау кезінде **Операциялық жүйе** ашылмалы тізімінде көрсетіледі.
+Microsoft Windows Server жүйесінің қолжетімді редакциялары VK Cloud [жеке кабинет](https://kz.cloud.vk.kz/app/services/infra/servers/add) арқылы ВМ жасау кезінде **Операциялық жүйе** ашылмалы тізімінде көрсетіледі.
 
 Windows ОС-і бар виртуалды машинаның әр 2 vCPU-і үшін бір лицензияны пайдалану қажет. Мысалы, 5 vCPU бар ВМ жасағанда 3 Windows Server лицензиясы қажет болады. Виртуалды машинаның түрі өзгертілген кезде лицензиялар саны өзгертілген конфигурациядағы виртуалды ядролар санына сәйкес өзгертіледі.
 
-{note:info}
-Лицензиялар төлемі қосымша әрекеттерді талап етпейді және жасалған виртуалды машинаның конфигурациясына сәйкес автоматты түрде есептен шығарылады.
-{/note}
+<info>
 
-## {heading(Remote Desktop Services)[id=vm-licenses-microsoft-rds]}
+
+Лицензиялар төлемі қосымша әрекеттерді талап етпейді және жасалған виртуалды машинаның конфигурациясына сәйкес автоматты түрде есептен шығарылады.
+
+</info>
+
+## Remote Desktop Services {params[number=1.5;position=prefix;anchor=vm-licenses-microsoft-rds]}
 
 Әдепкі бойынша Windows Server ОС-ін орнатқаннан кейін виртуалды машинаға тек екі бір мезгілдегі қосылым қолжетімді болады (консоль және RDP).
 
@@ -62,11 +75,14 @@ Windows ОС-і бар виртуалды машинаның әр 2 vCPU-і үш
 
 Лицензия қашықтағы жұмыс үстелдері протоколын (RDP) пайдаланып қосылатын ОС-тің әрбір пайдаланушысы үшін қажет болады. Қашықтағы жұмыс үстелдері сервисін белсендіру әдепкі бойынша қолжетімді RDP арқылы қосылуды толық алмастырады. Клиенттік қол жеткізу лицензияларын белсендіру үшін [нұсқаулықты пайдаланыңыз](/kz/computing/iaas/instructions/vm/vm-lic-manage).
 
-{note:warn}
-Remote Desktop Services лицензиялары тек {var(cloud)} жүйесінде сатып алынған MS Windows операциялық жүйесінің лицензиялық көшірмесіне ғана берілуі мүмкін.
-{/note}
+<warn>
 
-## {heading(SQL Server)[id=vm-licenses-microsoft-sql]}
+
+Remote Desktop Services лицензиялары тек VK Cloud жүйесінде сатып алынған MS Windows операциялық жүйесінің лицензиялық көшірмесіне ғана берілуі мүмкін.
+
+</warn>
+
+## SQL Server {params[number=1.6;position=prefix;anchor=vm-licenses-microsoft-sql]}
 
 SQL Server деректер базасын басқару жүйесі SQL Server алдын ала орнатылған көшірмесі бар дайын бейне түрінде орнатуға қолжетімді. Ол пайдаланылатын ВМ идентификаторын [техникалық қолдауға](/kz/contacts) хабарлаңыз.
 

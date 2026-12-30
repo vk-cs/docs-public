@@ -1,16 +1,10 @@
 {
-  "title": "Правила программы «Облачный Старт»",
-  "shortDescription": "",
-  "metaDescription": "Программа, предусматривающая специальные условия использования платформ VK Cloud, VK WorkSpace и VK ID",
-  "sectionTitle": "Правила программы «Облачный Старт»",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 19,
-  "uuid": "392a9552-837b-4540-8737-ea7c4f061d48",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Правила программы «Облачный Старт»",
+    "shortDescription": "",
+    "metaDescription": "Программа, предусматривающая специальные условия использования платформ VK Cloud, VK WorkSpace и VK ID",
+    "sectionTitle": "Правила программы «Облачный Старт»",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 19
 }

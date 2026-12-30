@@ -1,77 +1,77 @@
-# {heading(Модели сотрудничества)[id=partners-cooperation-models]}
+# Модели сотрудничества {params[number=1;position=prefix;anchor=partners-cooperation-models]}
 
-Партнерская программа {var(cloud)} предполагает две модели сотрудничества:
+Партнерская программа VK Cloud предполагает две модели сотрудничества:
 
 - Партнер,
 - Агент.
 
-## {heading(Партнер)[id=partners-cooperation-models-partner]}
+## Партнер {params[number=1.1;position=prefix;anchor=partners-cooperation-models-partner]}
 
-Самостоятельно продавайте клиентам облачные сервисы {var(cloud)} и зарабатывайте за счет партнерской скидки.
+Самостоятельно продавайте клиентам облачные сервисы VK Cloud и зарабатывайте за счет партнерской скидки.
 
-Партнером может стать компания (юридическое лицо или ИП), готовая продвигать и перепродавать решения {var(cloud)}.
+Партнером может стать компания (юридическое лицо или ИП), готовая продвигать и перепродавать решения VK Cloud.
 
-### {heading(Как работает модель)[id=partners-cooperation-models-partner-how]}
+### Как работает модель {params[number=1.1.1;position=prefix;anchor=partners-cooperation-models-partner-how]}
 
 1. Вы привлекаете нового клиента.
-1. Вы получаете {linkto(#partners-cooperation-models-partner-discount)[text=партнерскую скидку]} на решения {var(cloud)}.
+1. Вы получаете [партнерскую скидку](#partners-cooperation-models-partner-discount) на решения VK Cloud.
 1. Вы продаете решение и зарабатываете за счет разницы в цене.
 
 Вы самостоятельно ведете юридическую и финансовую часть взаимоотношений с клиентом.
 
-При выборе этой модели сотрудничества возможна перепродажа ресурсов {var(cloud)} под вашим брендом по концепции White Label. Партнерам White Label доступна уникальная функциональность:
+При выборе этой модели сотрудничества возможна перепродажа ресурсов VK Cloud под вашим брендом по концепции White Label. Партнерам White Label доступна уникальная функциональность:
 
 - Настройка интерфейса клиента и документации под свой бренд.
 - Управление тарифами клиента и ценами, которые он видит в своем кабинете.
-- Изменение  {linkto(#partners-cooperation-models-payment-methods)[text=модели оплаты]} клиента, сокращение пути клиента до начала использования сервисов {var(cloud)}.
+- Изменение  [модели оплаты](#partners-cooperation-models-payment-methods) клиента, сокращение пути клиента до начала использования сервисов VK Cloud.
 
 Чтобы стать партнером White Label, свяжитесь с менеджером, который работает с вашей заявкой на партнерство, или напишите на почту [partner@mcs.mail.ru](mailto:partner@mcs.mail.ru).
 
-### {heading(От чего зависит партнерская скидка)[id=partners-cooperation-models-partner-discount]}
+### От чего зависит партнерская скидка {params[number=1.1.2;position=prefix;anchor=partners-cooperation-models-partner-discount]}
 
 Партнерская скидка складывается из двух частей:
 
 - Базовая часть скидки — 10%.
 - Скидка за регистрацию сделки — до 20%.
 
-Общая скидка может достигать до 30% от цены, указанной в [прайс-листе](https://cloud.vk.ru/pricelist) {var(cloud)}.
+Общая скидка может достигать до 30% от цены, указанной в [прайс-листе](https://cloud.vk.ru/pricelist) VK Cloud.
 
-### {heading(Модели оплаты)[id=partners-cooperation-models-payment-methods]}
+### Модели оплаты {params[number=1.1.3;position=prefix;anchor=partners-cooperation-models-payment-methods]}
 
 Для каждого клиента, которого партнер приглашает на платформу, можно выбрать одну из моделей оплаты:
 
 - Предоплата — клиент пополняет баланс, а затем потребляет ресурсы за счет средств на нем. Если баланс становится отрицательным, потребление невозможно: ресурсы проектов останавливаются, а затем удаляются через три дня.
 - Постоплата — клиент потребляет ресурсы не дожидаясь пополнения баланса. Потребление не ограничивается при отрицательном балансе, клиент оплачивает счет по итогам использования ресурсов.
 
-Вы выбираете модель оплаты в момент {linkto(../../../tools-for-using-services/partner-platform/instructions/invite-client#pp-invite-client-invite)[text=приглашения]} клиента и затем можете {linkto(../../../tools-for-using-services/partner-platform/instructions/client-management/payment-method#pp-payment-method)[text=изменить]} выбранную модель на платформе партнера. Модель изменяется для всех существующих проектов клиента, а новые проекты клиент создает с установленной вами моделью.
+Вы выбираете модель оплаты в момент [приглашения](../../../tools-for-using-services/partner-platform/instructions/invite-client#pp-invite-client-invite) клиента и затем можете [изменить](../../../tools-for-using-services/partner-platform/instructions/client-management/payment-method#pp-payment-method) выбранную модель на платформе партнера. Модель изменяется для всех существующих проектов клиента, а новые проекты клиент создает с установленной вами моделью.
 
-## {heading(Агент)[id=partners-cooperation-models-agent]}
+## Агент {params[number=1.2;position=prefix;anchor=partners-cooperation-models-agent]}
 
-Привлекайте новых клиентов к работе с облачными сервисами {var(cloud)} и получайте {linkto(#partners-cooperation-models-agent-reward)[text=вознаграждение]} за потребление клиентов.
+Привлекайте новых клиентов к работе с облачными сервисами VK Cloud и получайте [вознаграждение](#partners-cooperation-models-agent-reward) за потребление клиентов.
 
 Агентом может стать:
 
 - Юридическое лицо.
 - Индивидуальный предприниматель со сроком регистрации более 1 года.
 
-### {heading(Как работает модель)[id=partners-cooperation-models-agent-how]}
+### Как работает модель {params[number=1.2.1;position=prefix;anchor=partners-cooperation-models-agent-how]}
 
-1. Вы рекомендуете решения {var(cloud)} клиентам.
-1. {var(cloud)} продает решение клиенту.
+1. Вы рекомендуете решения VK Cloud клиентам.
+1. VK Cloud продает решение клиенту.
 1. Вы получаете вознаграждение за потребление клиентом ресурсов на платформе.
 
-Вся юридическая и финансовая часть взаимоотношений с клиентом ведется на стороне {var(cloud)}.
+Вся юридическая и финансовая часть взаимоотношений с клиентом ведется на стороне VK Cloud.
 
-### {heading(От чего зависит вознаграждение)[id=partners-cooperation-models-agent-reward]}
+### От чего зависит вознаграждение {params[number=1.2.2;position=prefix;anchor=partners-cooperation-models-agent-reward]}
 
 Вознаграждение агента складывается из двух частей:
 
-- Базовая часть вознаграждения — процент от оплаты услуг {var(cloud)} привлеченными клиентами.
+- Базовая часть вознаграждения — процент от оплаты услуг VK Cloud привлеченными клиентами.
 - Вознаграждение за проведение технического пресейла.
 
 Ваше вознаграждение фиксировано.
 
-## {heading(За что не получится получить вознаграждение)[id=partners-cooperation-models-no-reward]}
+## За что не получится получить вознаграждение {params[number=1.3;position=prefix;anchor=partners-cooperation-models-no-reward]}
 
 Независимо от выбранной модели сотрудничества, вознаграждения не будет за следующие покупки клиентов:
 

@@ -5,15 +5,24 @@ The Terraform manifest describes the infrastructure configuration for deploying 
 - [Assigning a fixed IP address](#tf_manifest_ip);
 - [Generating service instance access passwords](#tf_manifest_password).
 
-## {heading(Creating the instance VM)[id=tf_manifest_image]}
+## Creating the instance VM {params[anchor=tf_manifest_image]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Creating a VM from the service boot image includes the following components:
 
 1. Retrieving VM virtual network data from the `vkcs_networking_subnet` data source.
 
-   {cut(Example of retrieving virtual network data)}
+   <details>
+   <summary>Example of retrieving virtual network data</summary>
+
    ```hcl
    data "vkcs_networking_subnet" subnet {
 
@@ -21,14 +30,17 @@ Creating a VM from the service boot image includes the following components:
      id = var.ds-subnet
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. (Optional) Creating a security group using the resources:
 
    - `vkcs_networking_secgroup` — security group.
    - `vkcs_networking_secgroup_rule` — access rules for the security group.
 
-   {cut(Example of creating a security group)}
+   <details>
+   <summary>Example of creating a security group</summary>
+
    ```hcl
    resource "vkcs_networking_secgroup" "secgroup" {
      name = "security_group"
@@ -55,7 +67,8 @@ Creating a VM from the service boot image includes the following components:
      description = "secgroup_rule"
    }
     ```
-   {/cut}
+   
+   </details>
 
 1. Creating the root disk using the `vkcs_blockstorage_volume` resource.
 
@@ -68,7 +81,9 @@ Creating a VM from the service boot image includes the following components:
       metadata = { "sid" : "xaas", "product" : "<SERVICE_NAME>" }
       ```
 
-   {cut(Example of creating a root disk)}
+   <details>
+   <summary>Example of creating a root disk</summary>
+
    ```hcl
    resource "vkcs_blockstorage_volume" "boot" {
      name              = "root"
@@ -83,17 +98,24 @@ Creating a VM from the service boot image includes the following components:
      availability_zone = "ME1"
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. Creating a separate volume for storing service data using the `vkcs_blockstorage_volume` resource. In the resource, the disk metadata is specified in the same way as for the root disk.
 
-   {note:info}
+   <info>
+
+   
 
    A separate data storage volume is required to avoid losing service data when the service is reinstalled.
 
-   {/note}
+   
 
-   {cut(Example of creating a separate disk volume)}
+   </info>
+
+   <details>
+   <summary>Example of creating a separate disk volume</summary>
+
    ```hcl
    resource "vkcs_blockstorage_volume" "data" {
      name = "volume"
@@ -111,22 +133,28 @@ Creating a VM from the service boot image includes the following components:
      volume_type = "ceph-ssd"
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. Creating a VM key pair using the `ivkcs_ssh_keypair` resource.
 
-   {cut(Example of creating a key pair)}
+   <details>
+   <summary>Example of creating a key pair</summary>
+
    ```hcl
    resource "ivkcs_ssh_keypair" "keypair" {}
    ```
-   {/cut}
+   
+   </details>
 
 1. Creating a VM from the service boot image and installing the agent using the resources:
 
    - `vkcs_compute_instance`. In the resource, the VM metadata is specified in the same way as for the root disk. This is needed so that the service instance VM is displayed on the **Virtual machines** page of the personal dashboard in a separate block for Marketplace virtual machines.
    - `ivkcs_user_data`.
 
-    {cut(Example of creating a VM from the service boot image)}
+    <details>
+    <summary>Example of creating a VM from the service boot image</summary>
+
     ```hcl
 
     # Service deployment ID
@@ -200,13 +228,16 @@ Creating a VM from the service boot image includes the following components:
       }
     }
     ```
-    {/cut}
+    
+    </details>
 
     Before publishing the service, the service image ID in the `vkcs_compute_instance` resource must be replaced with the public ID. For more details, see the section on [publishing the service image](../../../instructions/manage-ib-apps/ib-add#publish_service_image).
 
 1. Attaching the separate data volume to the VM using the `vkcs_compute_volume_attach` resource.
 
-   {cut(Example of attaching a disk volume to a VM)}
+   <details>
+   <summary>Example of attaching a disk volume to a VM</summary>
+
    ```hcl
    resource "vkcs_compute_volume_attach" "attached" {
 
@@ -224,17 +255,20 @@ Creating a VM from the service boot image includes the following components:
      ]
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. Passing VM data (for example, the private SSH key) in the [output parameters](../tfmanifest_output).
 
-{note:info}
+<info>
+
+
 
 VM settings may vary depending on the specific service.
 
-{/note}
+</info>
 
-## {heading(Retrieving the SDN type and using it in Terraform resources)[id=tf_manifest_image_sdn]}
+## Retrieving the SDN type and using it in Terraform resources {params[anchor=tf_manifest_image_sdn]}
 
 The SDN type is set in the `sdn` parameter of the `vkcs_networking_subnet` resource. The parameter can take one of the following values:
 
@@ -280,13 +314,15 @@ resource "vkcs_networking_floatingip" "base_fip" {
 }
 ```
 
-{note:err}
+<err>
+
+
 
 If a specific value is specified in the `pool` parameter instead of using the `vkcs_networking_subnet` data source, this will cause an error when deploying the service instance in projects with a different SDN type.
 
-{/note}
+</err>
 
-## {heading(Assigning a fixed IP address)[id=tf_manifest_ip]}
+## Assigning a fixed IP address {params[anchor=tf_manifest_ip]}
 
 The IP address of the instance VM must be fixed so that it does not change when the service is reinstalled. Assigning a fixed IP address includes the following components:
 
@@ -328,7 +364,7 @@ The IP address of the instance VM must be fixed so that it does not change when 
     }
     ```
 
-## {heading(Generating service instance access passwords)[id=tf_manifest_password]}
+## Generating service instance access passwords {params[anchor=tf_manifest_password]}
 
 Service instance access passwords are generated using the `random_password` resource.
 

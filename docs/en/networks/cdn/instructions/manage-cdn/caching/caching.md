@@ -7,27 +7,48 @@ The option allows to define content storage parameters in the cache of a CDN res
 
 To configure the caching for the CDN resource:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **Caching** tab.
 1. Enable the **CDN caching on** option.
 1. Select a configuration option:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Origin settings</tab>
+   <tab>Settings</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Origin settings)}
+   
       
       The CDN resource will cache content for the duration set on the origin in the Cache-Control header.
 
       If no Cache-Control is specified on the origin, the default time (4 days) is used. To change this time, select a value in the **Default cache lifetime** parameter. The chosen value will apply for responses with codes 200, 201, 204, 206, 301, 302, 303, 304, 307, 308. Responses with other codes will not be cached.
 
-   {/tab}
    
-   {tab(Settings)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
       The CDN resource will cache the content for the time specified in its settings:
 
@@ -38,17 +59,22 @@ To configure the caching for the CDN resource:
          1. Select the response code. For all types of responses, select the `any` value.
          1. Select the caching time for this response.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `edge_cache_settings` parameter in the request body in the `options` block.
 
@@ -82,9 +108,8 @@ The example sets the caching settings for the CDN resource:
 - for 100 responses, content is cached for 1 hour
 - for 404 responses, content is not cached
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Browser сaching сonfigurations
 
@@ -92,43 +117,69 @@ The option allows to set parameters for storing content in the cache of end-user
 
 To set up user's browser caching:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **Caching** tab.
 1. Enable the **Browser caching** option.
 1. Select a configuration option:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Origin settings</tab>
+   <tab>Settings</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Origin settings)}
+   
       
       The browser will cache content for the duration set on the origin in the Cache-Control header.
 
       If no Cache-Control is specified on the origin, content is not cached.
 
-   {/tab}
    
-   {tab(Settings)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
       Caching settings for user browsers are specified in the CDN resource settings.
 
       Specify the cache lifetime. This value will apply to responses with codes 200, 201, 204, 206, 301, 302, 303, 304, 307, 308 if caching headers are not configured at the origin. Responses with other codes will not be cached.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `browser_cache_settings` parameter in the request body in the `options` block.
 
@@ -152,9 +203,8 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Ignoring Set-Cookie header when caching
 
@@ -162,21 +212,38 @@ Requests to a CDN server to get the same file may contain one path to the file b
 
 To have the CDN resource ignore `Set-Cookie` headers in HTTP requests:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **Caching** tab.
 1. Enable the **Ignore Set-Cookie** option.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `ignore_cookie` parameter in the request body in the `options` block.
 
@@ -200,9 +267,8 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Ignoring query parameters when caching
 
@@ -210,11 +276,24 @@ Requests to a CDN server to get the same file may contain one path to the file b
 
 To have the CDN resource ignore parameters in HTTP requests:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **Caching** tab.
 1. Enable the **Ignore request parameters** option.
@@ -227,11 +306,15 @@ To have the CDN resource ignore parameters in HTTP requests:
 1. For types **Ignore everything except** and **Ignore only** specify the parameters. Enter each parameter in a new line.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the following parameters in the request body in the `options` block:
 
@@ -239,7 +322,9 @@ Specify the following parameters in the request body in the `options` block:
 - To ignore specified parameters — `ignoreQueryString` (`value`=`false`), `query_params_blacklist`.
 - To ignore all parameters except specified — `ignoreQueryString` (`value`=`false`), `query_params_whitelist`.
 
-{cut(Example request to ignore all query parameters in HTTP requests)}
+<details>
+<summary>Example request to ignore all query parameters in HTTP requests</summary>
+
 
 ```json
 curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/examplef8f67/resources/175281'\
@@ -258,9 +343,10 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
     }
 }'
 ```
+</details>
+<details>
+<summary>Example request to ignore specified query parameters in HTTP requests</summary>
 
-{/cut}
-{cut(Example request to ignore specified query parameters in HTTP requests)}
 
 ```json
 curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/examplef8f67/resources/175281'\
@@ -286,9 +372,10 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
     }
 }'
 ```
+</details>
+<details>
+<summary>Example request to ignore all query parameters in HTTP requests except specified</summary>
 
-{/cut}
-{cut(Example request to ignore all query parameters in HTTP requests except specified)}
 
 ```json
 curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/examplef8f67/resources/175281'\
@@ -314,9 +401,7 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
     }
 }'
 ```
+</details>
 
-{/cut}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -2,12 +2,16 @@ The cluster has nodes that are underloaded, but they are not automatically remov
 
 There might be several possible reasons for this issue. Follow the instructions below one by one until the issue is resolved.
 
-{cut(The node has a pod that cannot be evicted due to the settings of the PodDisruptionBudget object)}
+<details>
+<summary>The node has a pod that cannot be evicted due to the settings of the PodDisruptionBudget object</summary>
+
 
 1. [Connect](/en/kubernetes/mk8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. Check whether the [Cluster Autoscaler logs](/en/kubernetes/mk8s/how-to-guides/autoscaler-logs) have warnings that contain `pdb blocking`. If present, this indicates that one or more ongoing operations are causing pod disruptions, and the number of these disruptions has exceeded the allowable threshold defined in the Pod Disruption Budget (PDB).
 
-   {cut(How PDB works)}
+   <details>
+   <summary>How PDB works</summary>
+
 
    PDB is configured at the cluster level and controls the number of simultaneous disruptions allowed in a set of pods. PDB ensures that the cluster always has the minimum number of running pods necessary for continuous service operation. When configuring a PDB object, the following parameters are specified:
 
@@ -16,7 +20,8 @@ There might be several possible reasons for this issue. Follow the instructions 
 
    Kubernetes checks the PDB state when any operation that can lead to a pod disruption is performed, including automatic scaling of the nodes. When the maximum number of disruptions specified by the `maxUnavailable` parameter is reached or exceeded, Kubernetes blocks this operation until sufficient resources are available for new disruptions.
    
-   {/cut}
+   
+   </details>
 
 1. Increase the number of pods that can be disrupted simultaneously by increasing the value of the `maxUnavailable` parameter:
    
@@ -34,10 +39,11 @@ There might be several possible reasons for this issue. Follow the instructions 
       ```
 
 For more details on disruptions and PDB, refer to the [official Kubernetes documentation](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/).
+</details>
 
-{/cut}
+<details>
+<summary>The node has system pods with no PDB configured</summary>
 
-{cut(The node has system pods with no PDB configured)}
 
 1. [Connect](/en/kubernetes/mk8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. Display information about the system pods of the cluster in the `kube-system` namespace:
@@ -53,10 +59,11 @@ For more details on disruptions and PDB, refer to the [official Kubernetes docum
    If PDB is not configured for these pods, the following message displays: `No resources found in kube-system namespace`.
 
 1. Forward the information about this issue to [technical support](mailto:support@mcs.mail.ru).   
+</details>
 
-{/cut}
+<details>
+<summary>The node has a pod without a workload controller</summary>
 
-{cut(The node has a pod without a workload controller)}
 
 1. [Connect](/en/kubernetes/mk8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. Display the manifest of the affected pod using the command:
@@ -69,10 +76,11 @@ For more details on disruptions and PDB, refer to the [official Kubernetes docum
    This can happen if the pod is created manually, not as part of [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) and other controllers. Such pods need to be managed manually, which can lead to issues with availability, updates, automatic scaling of applications, as well as automatic recovery after failures, as all these processes are controlled by workload controllers.
 
 1. Recreate the pod, specifying the required type of the workload controller in the `kind` parameter in the pod manifest.
+</details>
 
-{/cut}
+<details>
+<summary>The node is explicitly marked with an annotation that prohibits Cluster Autoscaler to remove it</summary>
 
-{cut(The node is explicitly marked with an annotation that prohibits Cluster Autoscaler to remove it)}
 
 1. [Connect](/en/kubernetes/mk8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. Check if the affected node is marked with an annotation that prohibits Cluster Autoscaler to remove it. Run the command:
@@ -92,10 +100,11 @@ For more details on disruptions and PDB, refer to the [official Kubernetes docum
 
    1. Verify that removing it will not lead to issues in the cluster.
    2. Remove the annotation.  
+</details>
 
-{/cut}
+<details>
+<summary>An empty node is still within its grace period before being deleted</summary>
 
-{cut(An empty node is still within its grace period before being deleted)}
 
 1. [Connect](/en/kubernetes/mk8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. Check whether the [Cluster Autoscaler logs](/en/kubernetes/mk8s/how-to-guides/autoscaler-logs) have warnings that contain the following line: 
@@ -104,7 +113,6 @@ For more details on disruptions and PDB, refer to the [official Kubernetes docum
    scale-down: node <NODE_NAME> is not marked as unneeded for deletion
    ``` 
    If they do, the grace period set for the node has not yet expired, so you do not need to do anything. If the node is empty for the specified time (all its pods are evicted), and no new pods appear, Cluster Autoscaler triggers the removal of this node. You can [view the grace period](/en/kubernetes/mk8s/instructions/manage-system-components#configure) set by default for your cluster in the management console.
-
-{/cut}
+</details>
 
 If the issue persists, contact [technical support](mailto:support@mcs.mail.ru).

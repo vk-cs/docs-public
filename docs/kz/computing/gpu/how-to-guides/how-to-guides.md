@@ -1,1 +1,1 @@
-# {heading(Тәжірибелік нұсқаулықтар)[id=gpu-how-to-guides]}
+# Тәжірибелік нұсқаулықтар {params[number=1;position=prefix;anchor=gpu-how-to-guides]}

@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 `display` секциясы [сервисті конфигурациялау JSON-файлында](../../../instructions/manage-saas-apps/saas-add#service_config) [тарифтік жоспарды конфигурациялау шеберінің](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard) сипаттамасын береді. Секцияның құрылымы мынадай:
 
@@ -34,50 +41,71 @@
 * `<ТОП_ПАРАМЕТРЛЕРІ>` — тарифтік опциялар тобының параметрлері.
 * `parameters` — бір топ аясындағы тарифтік опцияларды сипаттайтын секция.
 
-   {note:warn}
+   <warn>
+
+   
 
    Бір тарифтік опция тек бір топта көрсетілуі мүмкін.
 
-   {/note}
+   
+
+   </warn>
 * `<ОПЦИЯ_ПАРАМЕТРЛЕРІ>` — тарифтік опциялардың параметрлері.
 
 `display` секциясында тарифтік жоспарды конфигурациялау шеберінің бірінші және соңғы беттерінен басқа барлық беттері сипатталады. Беттердің максималды саны — 5.
 
 Беттердің, топтардың және топтардағы тарифтік опциялардың параметрлері бірдей және кестеде келтірілген.
 
-[cols="2,5,4,2", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Форматы
-|Міндетті
-
-|`name`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 30.7692%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 JSON-файлындағы беттің, топтың немесе тарифтік опцияның атауы.
 
-{note:warn}
+<warn>
+
+
 
 Дүкеннің интерфейсінде тарифтік опциялар [schemas секциясындағы](../schemas-section) осы опциялардың `description` параметрінде берілген атаулармен көрсетіледі.
 
-{/note}
-|
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 string.
 
 Беттің атауы — 32 таңбаға дейін.
 
-Топтың атауы — 255 таңбаға дейін
-| ![](../../../../../assets/check.svg "inline")
+Топтың атауы — 255 таңбаға дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`index`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Беттің, беттегі топтың немесе топтағы тарифтік опцияның реттік нөмірі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|`index`
-|
-Беттің, беттегі топтың немесе топтағы тарифтік опцияның реттік нөмірі
-|
-integer
-| ![](../../../../../assets/no.svg "inline")
-|===
+<details>
+<summary>display секциясының мысалы</summary>
 
-{cut(display секциясының мысалы)}
 
 ```json
 "display": {
@@ -117,16 +145,17 @@ integer
 `display` секциясының бұл мазмұнына суретте келтірілген тарифтік жоспарды конфигурациялау шебері сәйкес келеді:
 
 ![](../assets/Wizard_SaaS.png)
-
-{/cut}
+</details>
 
 Әдепкі бойынша тарифтік жоспарды конфигурациялау шеберінде тарифтік опциялардың барлық `groups` топтары көрсетіледі және бапталады. Топ белгілі бір шарттар орындалғанда ғана көрсетілсін дегенде, [when конструкциясын](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when) пайдаланыңыз.
 
-{note:warn}
+<warn>
+
+
 
 Брокер `when` конструкцияларында берілген шарттарды ескере отырып, сервистің инстансын жасауды қолдауы тиіс.
 
-{/note}
+</warn>
 
 JSON форматындағы `when` құрылымы:
 
@@ -161,7 +190,9 @@ JSON форматындағы `when` құрылымы:
 
 [pages секциясындағы when конструкциясы](/kz/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when_in_pages) image-based қосымшалардағыдай қолданылады.
 
-{cut(pages секциясында when конструкциясын қолдану мысалы)}
+<details>
+<summary>pages секциясында when конструкциясын қолдану мысалы</summary>
+
 
 ```json
 {
@@ -206,5 +237,4 @@ JSON форматындағы `when` құрылымы:
 
 * `when` конструкциясында — себебі тәуелділік иерархиясының бір ғана деңгейі қолдау көрсетеді.
 * `parameters` ішінде — себебі бір тарифтік опция тек бір топта көрсетілуі мүмкін.
-
-{/cut}
+</details>

@@ -1,14 +1,8 @@
 {
-  "title": "Практические руководства",
-  "shortDescription": "Примеры использования сервиса MLflow Deploy",
-  "metaDescription": "Примеры использования сервиса MLflow Deploy.",
-  "sectionTitle": "Практические руководства",
-  "icon": "",
-  "weight": 3,
-  "uuid": "eda04283-2969-4abe-8830-dfbaf5e7bf77",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Практические руководства",
+    "shortDescription": "Примеры использования сервиса MLflow Deploy",
+    "metaDescription": "Примеры использования сервиса MLflow Deploy.",
+    "sectionTitle": "Практические руководства",
+    "icon": "",
+    "weight": 3
 }

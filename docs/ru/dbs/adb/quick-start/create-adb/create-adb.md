@@ -1,4 +1,4 @@
-# {heading(Создание)[id=adb-create-adb]}
+# Создание {params[number=1;position=prefix;anchor=adb-create-adb]}
 
 Для создания базы данных следует перейти в [раздел личного кабинета "Аналитические БД"](https://msk.cloud.vk.ru/app/services/analytic-databases/), выбрать версию лицензии «Arenadata DB» и нажать «Создать БД».
 

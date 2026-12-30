@@ -1,12 +1,24 @@
-# {heading(iOS мобильді қосымшасына қосылу)[id=captcha-connect-ios]}
+# iOS мобильді қосымшасына қосылу {params[number=1;position=prefix;anchor=captcha-connect-ios]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 1. VK Капча SDK жүктеп алыңыз:
 
-   {tabs}
-
-   {tab(Swift Package Manager)}
+   <tabs>
+   <tablist>
+   <tab>Swift Package Manager</tab>
+   <tab>CocoaPods</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    `Package.swift` файлында кітапхананы тәуелділіктерге қосыңыз:
 
@@ -17,9 +29,12 @@
    ```
    Мұнда `<ВЕРСИЯ>` — iOS Swift Package Manager арналған VK Капча SDK нұсқасы (`1.0.0`).
 
-   {/tab}
-
-   {tab(CocoaPods)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Кітапхананы `Podfile` файлына қосыңыз:
 
@@ -34,30 +49,37 @@
       pod install --repo-update
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. [Бэкендтен](../connect-backend#captcha-connect-backend) капча виджетін іске қосуға арналған сілтемені алыңыз.
 
-1. {linkto(../connect-backend#captcha-connect-backend)[text=Бэкендтен]} капча виджетін іске қосуға арналған сілтемені алыңыз.
-
-1. Капча конфигурациясын жасаңыз. Ол үшін {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init)[text=VKCaptchaConfiguration(url:theme:language:)]} конфигурациялық нысанын пайдаланыңыз.
+1. Капча конфигурациясын жасаңыз. Ол үшін [VKCaptchaConfiguration(url:theme:language:)](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-init) конфигурациялық нысанын пайдаланыңыз.
 
 1. Пайдаланушыны тексеруді SDK әдістерінің бірімен іске қосыңыз:
 
-   - Көрінетін капчаны UIKit арқылы көрсету: {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show)[text=VKCaptcha.getCaptchaViewController(completion:)]} әдісімен контроллерді алыңыз және оны UIKit арқылы көрсетіңіз.
-   - Көрінетін капчаны SDK арқылы көрсету: {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-open)[text=VKCaptcha.openCaptcha(presenter:completion:)]} әдісін шақырыңыз және оған көрсету объектісін беріңіз.
-   - Көрінбейтін капча: {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-invisible)[text=VKCaptcha.openInvisibleCaptcha(presenter:completion:)]} әдісін шақырыңыз. Тексеру фондық режимде өтеді. Егер сервис пайдаланушыны күдікті деп бағаласа, VK Капча SDK автоматты түрде көрінетін капчаны көрсетеді.
+   - Көрінетін капчаны UIKit арқылы көрсету: [VKCaptcha.getCaptchaViewController(completion:)](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-show) әдісімен контроллерді алыңыз және оны UIKit арқылы көрсетіңіз.
+   - Көрінетін капчаны SDK арқылы көрсету: [VKCaptcha.openCaptcha(presenter:completion:)](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-open) әдісін шақырыңыз және оған көрсету объектісін беріңіз.
+   - Көрінбейтін капча: [VKCaptcha.openInvisibleCaptcha(presenter:completion:)](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-invisible) әдісін шақырыңыз. Тексеру фондық режимде өтеді. Егер сервис пайдаланушыны күдікті деп бағаласа, VK Капча SDK автоматты түрде көрінетін капчаны көрсетеді.
 
-1. Капчадан өту {linkto(../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-result)[text=нәтижесін өңдеңіз]}:
+1. Капчадан өту [нәтижесін өңдеңіз](../../concepts/reference-sdk/reference-sdk-ios#reference-sdk-ios-result):
 
    - Егер әдіс капчадан сәтті өту токенін қайтарса, оны валидациялау үшін бэкендке жіберіңіз.
    - Егер пайдаланушы капчаны жапса, бэкендке ештеңе жіберілмейді. Бұл жағдайда фронтендте не болатынын анықтаңыз.
 
 Swift тіліндегі код мысалдары:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Көрінетін капча: UIKit</tab>
+<tab>Көрінетін капча: SDK</tab>
+<tab>Көрінбейтін капча</tab>
+</tablist>
+<tabpanel>
 
-{tab(Көрінетін капча: UIKit)}
+
 
 ```swift
 import UIKit
@@ -97,9 +119,10 @@ final class ExampleViewController: UIViewController {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Көрінетін капча: SDK)}
+
 
 ```swift
 import UIKit
@@ -139,9 +162,10 @@ final class ExampleViewController: UIViewController {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Көрінбейтін капча)}
+
 
 ```swift
 import UIKit
@@ -181,6 +205,5 @@ final class ExampleViewController: UIViewController {
 }
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

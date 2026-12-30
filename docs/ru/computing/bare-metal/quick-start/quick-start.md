@@ -1,38 +1,41 @@
-# {heading(Быстрый старт)[id=bare-metal-quick-start]}
+# Быстрый старт {params[number=1;position=prefix;anchor=bare-metal-quick-start]}
 
 Быстрый старт поможет вам начать работу с сервисом Bare Metal и познакомиться с его возможностями. Настройка сервиса будет показана на примере сервера Bare Metal c установкой ОС Linux с подключением по SSH.
 
-{note:info}
+<info>
+
+
 ОС Windows не поддерживается.
-{/note}
+
+</info>
 
 Пройдя все шаги быстрого старта, вы:
 
-1. {linkto(#bare-metal-quick-start-net-setup)[text=Создадите]} сеть.
-1. {linkto(#bare-metal-quick-start-order)[text=Арендуете]} сервер Bare Metal.
-1. {linkto(#bare-metal-quick-start-jump-host)[text=Создадите]} отдельный промежуточный хост в виде виртуальной машины на Linux с внешним IP-адресом.
-1. {linkto(#bare-metal-quick-start-os-setup)[text=Установите ОС]} Linux на сервер Bare Metal.
-1. {linkto(#bare-metal-quick-start-connect)[text=Подключитесь]} к серверу Bare Metal по SSH через созданный ранее промежуточный хост.
+1. [Создадите](#bare-metal-quick-start-net-setup) сеть.
+1. [Арендуете](#bare-metal-quick-start-order) сервер Bare Metal.
+1. [Создадите](#bare-metal-quick-start-jump-host) отдельный промежуточный хост в виде виртуальной машины на Linux с внешним IP-адресом.
+1. [Установите ОС](#bare-metal-quick-start-os-setup) Linux на сервер Bare Metal.
+1. [Подключитесь](#bare-metal-quick-start-connect) к серверу Bare Metal по SSH через созданный ранее промежуточный хост.
 
-## {heading(Подготовительные шаги)[id=bare-metal-quick-start-preparings]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=bare-metal-quick-start-preparings]}
 
-1. {linkto(../../../intro/onboarding/account#onboarding-account)[text=Зарегистрируйтесь]} на платформе {var(cloud)}.
+1. [Зарегистрируйтесь](../../../intro/onboarding/account#onboarding-account) на платформе VK Cloud.
 1. Убедитесь, что баланса лицевого счета хватает для:
 
    - Аренды желаемой конфигурации сервера Bare Metal.
-   - Оплаты {linkto(../../../computing/iaas/concepts/vm#iaas-concepts-vm)[text=виртуальной машины]} с Linux в конфигурации с 1 vCPU, 1 ГБ RAM, 1 диском HDD на 10 ГБ и публичным IP-адресом Sprut.
+   - Оплаты [виртуальной машины](../../../computing/iaas/concepts/vm#iaas-concepts-vm) с Linux в конфигурации с 1 vCPU, 1 ГБ RAM, 1 диском HDD на 10 ГБ и публичным IP-адресом Sprut.
 
      Цены на указанные ресурсы доступны в [прайс-листе](https://cloud.vk.ru/pricelist/).
 
-1. Проверьте, хватает ли {linkto(../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квот]} для:
+1. Проверьте, хватает ли [квот](../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) для:
 
    - аренды одного сервера Bare Metal;
    - создания виртуальной машины минимальной конфигурации: 1 vCPU, 1 ГБ RAM, 1 диск;
    - добавления одного Floating IP-адреса Sprut.
 
-## {heading({counter(TOC-steps)}. Создайте сеть)[id=bare-metal-quick-start-net-setup]}
+## 1. Создайте сеть {params[number=1.2;position=prefix;anchor=bare-metal-quick-start-net-setup]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите кнопку **Создать**.
 1. Задайте параметры сети:
@@ -45,9 +48,9 @@
 
 1. Нажмите кнопку **Добавить сеть**.
 
-## {heading({counter(TOC-steps)}. Закажите сервер)[id=bare-metal-quick-start-order]}
+## 2. Закажите сервер {params[number=1.3;position=prefix;anchor=bare-metal-quick-start-order]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **Серверы**.
 1. Нажмите кнопку **Арендовать**.
 1. Задайте параметры заказа:
@@ -63,13 +66,18 @@
 
 1. Дождитесь, когда статус сервера в списке сменится на `Активный`.
 
-## {heading({counter(TOC-steps)}. Создайте промежуточный хост)[id=bare-metal-quick-start-jump-host]}
+## 3. Создайте промежуточный хост {params[number=1.4;position=prefix;anchor=bare-metal-quick-start-jump-host]}
 
 1. Сгенерируйте SSH ключ для промежуточного хоста:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows 10/11</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Выполните команду в терминале:
 
@@ -79,9 +87,12 @@
 
    В директории `~/.ssh/` будет создано два файла: `my_key` и `my_key.pub`.
 
-   {/tab}
-
-   {tab(Windows 10/11)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    В PowerShell выполните команду:
 
@@ -91,11 +102,12 @@
 
    В директории `%USERPROFILE%\.ssh\` будет создано два файла: `my_key` и `my_key.pub`.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Нажмите кнопку **Создать инстанс** или **Добавить**.
 1. Задайте параметры ВМ:
@@ -115,9 +127,14 @@
 
      Откроется форма для импорта ключа. Заполните поле **Название ключа** и скопируйте свой открытый ключ в поле **Публичный ключ**. Узнать его можно, прочитав файл `my_key.pub`:
 
-     {tabs}
-
-     {tab(Linux/macOS)}
+     <tabs>
+     <tablist>
+     <tab>Linux/macOS</tab>
+     <tab>Windows 10/11</tab>
+     </tablist>
+     <tabpanel>
+     
+     
 
      Выполните команду в терминале:
 
@@ -125,9 +142,12 @@
      cat ~/.ssh/my_key.pub
      ```
 
-     {/tab}
-
-     {tab(Windows 10/11)}
+     
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
 
      В PowerShell выполните команду:
 
@@ -135,9 +155,10 @@
      Get-Content "$env:USERPROFILE\.ssh\my_key.pub"
      ```
 
-     {/tab}
-
-     {/tabs}
+     
+     
+     </tabpanel>
+     </tabs>
 
    - **Настройки Firewall**: добавьте группу безопасности `ssh`.
    - **Назначить внешний IP**: включите опцию.
@@ -156,7 +177,7 @@
 
    Здесь:
 
-   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое {linkto(../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=используется в образах {var(cloud)}]}.
+   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое [используется в образах VK Cloud](../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account).
    - `<IP-АДРЕС_ПРОМЕЖУТОЧНОГО_ХОСТА>` — внешний IP-адрес промежуточного хоста.
 
    При первом подключении по SSH появится запрос подтверждения:
@@ -175,9 +196,9 @@
    quit
    ```
 
-## {heading({counter(TOC-steps)}. Установите ОС)[id=bare-metal-quick-start-os-setup]}
+## 4. Установите ОС {params[number=1.5;position=prefix;anchor=bare-metal-quick-start-os-setup]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **Серверы**.
 1. В списке серверов Bare Metal нажмите на имя нужного сервера.
 1. На странице сервера нажмите ![ ](../../../assets/more-icon.svg "inline") и выберите пункт **Установить операционную систему**.
@@ -194,15 +215,24 @@
 
    Открытая часть ключа будет автоматически добавлена на сервер.
 
-   {note:err}
+   <err>
+
+   
    Файл приватного ключа `*.pem` нельзя восстановить. В случае его утери вы не сможете подключиться к серверу с помощью ключевой пары.
-   {/note}
+   
 
-## {heading({counter(TOC-steps)}. Подключитесь к серверу)[id=bare-metal-quick-start-connect]}
+   </err>
 
-{tabs}
+## 5. Подключитесь к серверу {params[number=1.6;position=prefix;anchor=bare-metal-quick-start-connect]}
 
-{tab(Linux/macOS)}
+<tabs>
+<tablist>
+<tab>Linux/macOS</tab>
+<tab>Windows 10/11</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Откройте терминал и настройте права доступа к файлу ключа:
 
@@ -231,7 +261,7 @@
    Здесь:
 
    - `<ФАЙЛ_КЛЮЧА>` — путь до `*.pem` файла с приватным ключом.
-   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое {linkto(../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=используется в образах {var(cloud)}]}. И для промежуточного хоста, и для сервера Bare Metal нужно ввести имя пользователя, соответствующее используемому в них образу ОС.
+   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое [используется в образах VK Cloud](../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account). И для промежуточного хоста, и для сервера Bare Metal нужно ввести имя пользователя, соответствующее используемому в них образу ОС.
    - `<IP-АДРЕС_ПРОМЕЖУТОЧНОГО_ХОСТА>` — внешний IP-адрес промежуточного хоста.
    - `<ВНУТРЕННИЙ_IP-АДРЕС_СЕРВЕРА>` — внутренний IP-адрес вашего сервера Bare Metal.
 
@@ -245,9 +275,10 @@
 
    Введите в терминале `yes` и нажмите ENTER.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows 10/11)}
+
 
 1. Настройте права доступа к файлу приватного ключа:
 
@@ -271,7 +302,7 @@
    Здесь:
 
    - `<ФАЙЛ_КЛЮЧА>` — путь до `*.pem` файла с приватным ключом.
-   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое {linkto(../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=используется в образах {var(cloud)}]}. И для промежуточного, и для сервера Bare Metal нужно ввести имя пользователя, соответствующее используемому в них образу ОС.
+   - `<ИМЯ_ПОЛЬЗОВАТЕЛЯ>` — имя учетной записи по умолчанию, которое [используется в образах VK Cloud](../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account). И для промежуточного, и для сервера Bare Metal нужно ввести имя пользователя, соответствующее используемому в них образу ОС.
    - `<IP-АДРЕС_ПРОМЕЖУТОЧНОГО_ХОСТА>` — внешний IP-адрес промежуточного хоста.
    - `<ВНУТРЕННИЙ_IP-АДРЕС_СЕРВЕРА>` — внутренний IP-адрес вашего сервера Bare Metal.
 
@@ -285,14 +316,13 @@
 
    Введите в терминале `yes` и нажмите ENTER.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Удалите неиспользуемые ресурсы)[id=bare-metal-quick-start-clean-up]}
+## Удалите неиспользуемые ресурсы {params[number=1.7;position=prefix;anchor=bare-metal-quick-start-clean-up]}
 
 Созданные ресурсы тарифицируются и потребляют вычислительные ресурсы. Если они вам больше не нужны:
 
-- {linkto(../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Остановите]} промежуточный хост, чтобы воспользоваться им позже, или {linkto(../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=удалите]} его навсегда.
-- {linkto(../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete)[text=Откажитесь]} от аренды сервера Bare Metal.
-- {linkto(../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Удалите Floating IP-адрес]}, назначенный промежуточному хосту. Присутствующие в проекте Floating IP-адреса тарифицируются, даже если не привязаны к какому-либо сервису.
+- [Остановите](../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) промежуточный хост, чтобы воспользоваться им позже, или [удалите](../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) его навсегда.
+- [Откажитесь](../../../computing/bare-metal/instructions/manage-service#bare-metal-manage-service-delete) от аренды сервера Bare Metal.
+- [Удалите Floating IP-адрес](../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete), назначенный промежуточному хосту. Присутствующие в проекте Floating IP-адреса тарифицируются, даже если не привязаны к какому-либо сервису.

@@ -1,3 +1,3 @@
-# {heading(Step-by-step instructions)[id=alerting-instructions]}
+# Step-by-step instructions {params[number=1;position=prefix;anchor=alerting-instructions]}
 
-Instructions for working with the Cloud Alerting notification service on the {var(cloud)} platform.
+Instructions for working with the Cloud Alerting notification service on the VK Cloud platform.

@@ -19,9 +19,14 @@
 
 1. Install NGINX from the Bitnami repository:
 
-   {tabs}
-
-   {tab(Windows (PowerShell))}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add bitnami https://charts.bitnami.com/bitnami; `
@@ -29,9 +34,12 @@
    helm install demo-helm-nginx bitnami/nginx
    ```
 
-   {/tab}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add bitnami https://charts.bitnami.com/bitnami
@@ -40,9 +48,10 @@
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Verify that the NGINX pod is working by running the command:
 
@@ -61,18 +70,26 @@
 
 1. Uninstall NGINX installed with Helm and remove the Bitnami repository:
 
-   {tabs}
-
-   {tab(Windows (PowerShell))}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm uninstall demo-helm-nginx; `
    helm repo remove bitnami
    ```
 
-   {/tab}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm uninstall demo-helm-nginx
@@ -80,9 +97,10 @@
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 ## Deletion
 

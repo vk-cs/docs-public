@@ -1,48 +1,51 @@
-# {heading(Добавление объектов в бакет)[id=s3-instructions-upload-object]}
+# Добавление объектов в бакет {params[number=1;position=prefix;anchor=s3-instructions-upload-object]}
 
 В зависимости от размера объекта рекомендованы различные способы его загрузки в бакет:
 
-- До 1 ГБ — {linkto(#s3-instructions-upload-object-standard)[text=стандартная загрузка]} любым удобным способом: через личный кабинет, файловые менеджеры, CLI, SDK или API.
+- До 1 ГБ — [стандартная загрузка](#s3-instructions-upload-object-standard) любым удобным способом: через личный кабинет, файловые менеджеры, CLI, SDK или API.
 - Свыше 1 ГБ — CLI, SDK или API.
-- Свыше 32 ГБ — только {linkto(#s3-instructions-upload-object-multipart)[text=составная загрузка]} через CLI, SDK или API.
+- Свыше 32 ГБ — только [составная загрузка](#s3-instructions-upload-object-multipart) через CLI, SDK или API.
 
-При загрузке объекта ему назначается специальный идентификатор — {linkto(../../../concepts/about#s3-concepts-about-object-key)[text=ключ объекта]}.
+При загрузке объекта ему назначается специальный идентификатор — [ключ объекта](../../../concepts/about#s3-concepts-about-object-key).
 
-{note:err}
-Если ключ загружаемого файла совпадает с ключом объекта в бакете и этот объект не {linkto(../../../concepts/objects-lock#s3-concepts-object-lock)[text=защищен от перезаписи]}, {var(s3)} заменит существующий объект на новый.
-{/note}
+<err>
 
-## {heading(Стандартная загрузка)[id=s3-instructions-upload-object-standard]}
 
-Помимо личного кабинета, загружать объекты в хранилище можно с помощью AWS CLI и API. Загрузка отдельного объекта с {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=шифрованием]} доступна через AWS CLI и API. Также все объекты загружаются с шифрованием {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}, если для бакета {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование SSE-S3 по умолчанию.
+Если ключ загружаемого файла совпадает с ключом объекта в бакете и этот объект не [защищен от перезаписи](../../../concepts/objects-lock#s3-concepts-object-lock), VK Object Storage заменит существующий объект на новый.
 
-{tabs}
+</err>
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+## Стандартная загрузка {params[number=1.1;position=prefix;anchor=s3-instructions-upload-object-standard]}
 
-{ifdef(public)}
+Помимо личного кабинета, загружать объекты в хранилище можно с помощью AWS CLI и API. Загрузка отдельного объекта с [шифрованием](../../../concepts/encryption#s3-concepts-encryption) доступна через AWS CLI и API. Также все объекты загружаются с шифрованием [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3), если для бакета [включено](../../buckets/manage-encryption#s3-instructions-manage-encryption) шифрование SSE-S3 по умолчанию.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+<tab>Golang SDK</tab>
+<tab>Python SDK</tab>
+</tablist>
+<tabpanel>
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
 
-{/ifdef}
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+
 
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
-1. Нажмите на имя нужного бакета или создайте {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=новый]}.
+1. Нажмите на имя нужного бакета или создайте [новый](../../buckets/create-bucket#s3-instructions-create-bucket).
 1. (Опционально) Добавьте папку для хранения объекта:
 
    1. Нажмите кнопку **Новая папка**.
-   1. Введите имя папки. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имени папки, так как оно станет частью ключа объекта.
+   1. Введите имя папки. Следуйте [рекомендациям](../../../concepts/about#s3-concepts-about-object-key-rules) при выборе имени папки, так как оно станет частью ключа объекта.
    1. Нажмите кнопку **Создать**.
    1. Перейдите в созданную папку.
 
 1. Нажмите кнопку **Добавить файл**.
-1. Выберите необходимые {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=настройки ACL]} для загружаемых объектов.
+1. Выберите необходимые [настройки ACL](../../../concepts/access/s3-acl#s3-concepts-acl-pre-set) для загружаемых объектов.
 1. Чтобы загрузить один или несколько файлов, выполните одно из следующих действий:
 
    - Перетащите файлы в окно загрузки.
@@ -52,37 +55,26 @@
 
    Статус загрузки файлов отобразится в правом нижнем углу экрана, где вы можете отследить прогресс загрузки или отменить ее.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{ifdef(s3,s3-pdf)}
 
-{tab(Файловый менеджер)}
 
-{note:warn}
-Здесь и далее мы используем файловый менеджер «CloudBerry Explorer for Amazon S3». Если вы используете другой файловый менеджер, интерфейс и названия его элементов могут отличаться от используемых в данной инструкции.
-{/note}
+1. Установите и настройте [AWS CLI](../../../connect/s3-cli#s3-connect-cli), если он еще не установлен.
+1. Создайте [бакет](../../buckets/create-bucket#s3-instructions-create-bucket), если он еще не создан.
+1. В консоли выполните команду в зависимости от [режима шифрования](../../../concepts/encryption#s3-concepts-encryption):
 
-На левой панели вашего файлового менеджера откройте папки вашей операционной системы. На правой панели файлового менеджера откройте {var(s3)} и перейдите в нужный бакет.
+   <tabs>
+   <tablist>
+   <tab>Без шифрования</tab>
+   <tab>SSE-S3</tab>
+   <tab>SSE-C</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-На левой панели файлового менеджера найдите файл, которы вы планируете загрузить в бакет и с помощью мыши перетащите его на правую панель. Таким образом, в бакете будет создана копия файла из вашей ОС.
-
-Или используйте кнопки в левой панели файлового менеджера **Copy** или **Move**. Для этого выделите нужный файл или группу файлов и нажмите соответствующую кнопку. Функция «Copy» создает копию файла в бакете, функция «Move» перемещает файл в бакет.
-
-{/tab}
-
-{/ifdef}
-
-{tab(AWS CLI)}
-
-1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
-1. Создайте {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]}, если он еще не создан.
-1. В консоли выполните команду в зависимости от {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=режима шифрования]}:
-
-   {tabs}
-
-   {tab(Без шифрования)}
-
-   Используйте команду, если объект шифровать не нужно. Объект будет зашифрован, только если для бакета {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование SSE-S3 по умолчанию.
+   Используйте команду, если объект шифровать не нужно. Объект будет зашифрован, только если для бакета [включено](../../buckets/manage-encryption#s3-instructions-manage-encryption) шифрование SSE-S3 по умолчанию.
 
    ```console
    aws s3 cp <ПУТЬ> s3://<ИМЯ_БАКЕТА>/<КЛЮЧ_ОБЪЕКТА>
@@ -95,38 +87,41 @@
 
    - `<ПУТЬ>` — путь к локальному файлу.
    - `<ИМЯ_БАКЕТА>`  — имя бакета, в который нужно загрузить объект.
-   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
+   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него. Следуйте [рекомендациям](../../../concepts/about#s3-concepts-about-object-key-rules) при выборе имен.
 
-      При указании ключа объекта, который полностью совпадает с уже существующим в бакете с {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версионированием]}, будет создана новая версия объекта с загружаемым содержимым.
+      При указании ключа объекта, который полностью совпадает с уже существующим в бакете с [версионированием](../../../concepts/versioning#s3-concepts-versioning), будет создана новая версия объекта с загружаемым содержимым.
       
-      {note:warn}
-      Если ключ объекта полностью совпадает с уже существующим объектом в бакете, для которого версионирование приостановлено или никогда не включалось, объект будет перезаписан.
-      {/note}
+      <warn>
 
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+      
+      Если ключ объекта полностью совпадает с уже существующим объектом в бакете, для которого версионирование приостановлено или никогда не включалось, объект будет перезаписан.
+      
+
+      </warn>
+
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-     {/ifdef}
-   - (Опционально) `<КЛАСС_ХРАНЕНИЯ>` — задает {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=класс хранения]} объекта. Если не указано, класс хранения наследуется из бакета. Доступные значения:
+     
+   - (Опционально) `<КЛАСС_ХРАНЕНИЯ>` — задает [класс хранения](../../../concepts/about#s3-concepts-about-storage-class) объекта. Если не указано, класс хранения наследуется из бакета. Доступные значения:
 
      - `STANDARD` — соответствует классу хранения Hotbox;
      - `STANDARD_IA` — соответствует классу хранения Icebox.
-   - (Опционально) `<НАСТРОЙКА_ACL>` — задает {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=настройки ACL]}. Доступные значения:
+   - (Опционально) `<НАСТРОЙКА_ACL>` — задает [настройки ACL](../../../concepts/access/s3-acl#s3-concepts-acl-pre-set). Доступные значения:
 
      - `private` — значение по умолчанию, если настройка не указана;
      - `public-read`;
      - `public-read-write`.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-S3)}
-
-   Используйте команду, чтобы зашифровать объект в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}. Ключами шифрования управляет {var(s3)}, поэтому ключ указывать не нужно.
+   Используйте команду, чтобы зашифровать объект в режиме [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3). Ключами шифрования управляет VK Object Storage, поэтому ключ указывать не нужно.
 
    ```console
    aws s3 cp <ПУТЬ> s3://<ИМЯ_БАКЕТА>/<КЛЮЧ_ОБЪЕКТА>
@@ -140,39 +135,42 @@
 
    - `<ПУТЬ>` — путь к локальному файлу.
    - `<ИМЯ_БАКЕТА>`  — имя бакета, в который нужно загрузить объект.
-   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
+   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него. Следуйте [рекомендациям](../../../concepts/about#s3-concepts-about-object-key-rules) при выборе имен.
 
-      При указании ключа объекта, который полностью совпадает с уже существующим в бакете с {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версионированием]}, будет создана новая версия объекта с загружаемым содержимым.
+      При указании ключа объекта, который полностью совпадает с уже существующим в бакете с [версионированием](../../../concepts/versioning#s3-concepts-versioning), будет создана новая версия объекта с загружаемым содержимым.
       
-      {note:warn}
-      Если ключ объекта полностью совпадает с уже существующим объектом в бакете, для которого версионирование приостановлено или никогда не включалось, объект будет перезаписан.
-      {/note}
+      <warn>
 
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+      
+      Если ключ объекта полностью совпадает с уже существующим объектом в бакете, для которого версионирование приостановлено или никогда не включалось, объект будет перезаписан.
+      
+
+      </warn>
+
+   - `<ENDPOINT_URL>` — должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-     {/ifdef}
-   - (Опционально) `<КЛАСС_ХРАНЕНИЯ>` — задает {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=класс хранения]} объекта. Если не указано, класс хранения наследуется из бакета. Доступные значения:
+     
+   - (Опционально) `<КЛАСС_ХРАНЕНИЯ>` — задает [класс хранения](../../../concepts/about#s3-concepts-about-storage-class) объекта. Если не указано, класс хранения наследуется из бакета. Доступные значения:
 
      - `STANDARD` — соответствует классу хранения Hotbox;
      - `STANDARD_IA` — соответствует классу хранения Icebox.
-   - (Опционально) `<НАСТРОЙКА_ACL>` — задает {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=настройки ACL]}. Доступные значения:
+   - (Опционально) `<НАСТРОЙКА_ACL>` — задает [настройки ACL](../../../concepts/access/s3-acl#s3-concepts-acl-pre-set). Доступные значения:
 
      - `private` — значение по умолчанию, если настройка не указана;
      - `public-read`;
      - `public-read-write`.
-   - `--sse AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} объекта: объект шифруется ключами, которыми управляет {var(s3)}. Параметр не нужен, если для бакета {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование по умолчанию.
+   - `--sse AES256` — указывает режим шифрования [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) объекта: объект шифруется ключами, которыми управляет VK Object Storage. Параметр не нужен, если для бакета [включено](../../buckets/manage-encryption#s3-instructions-manage-encryption) шифрование по умолчанию.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-C)}
-
-   Используйте команду, чтобы зашифровать объект в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}. Создать ключ шифрования и хранить его нужно самостоятельно.
+   Используйте команду, чтобы зашифровать объект в режиме [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c). Создать ключ шифрования и хранить его нужно самостоятельно.
 
    ```console
    aws s3 cp <ПУТЬ> s3://<ИМЯ_БАКЕТА>/<КЛЮЧ_ОБЪЕКТА>
@@ -187,45 +185,52 @@
 
    - `<ПУТЬ>` — путь к локальному файлу.
    - `<ИМЯ_БАКЕТА>`  — имя бакета, в который нужно загрузить объект.
-   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
+   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, включая путь до него. Следуйте [рекомендациям](../../../concepts/about#s3-concepts-about-object-key-rules) при выборе имен.
 
-      При указании ключа объекта, который полностью совпадает с уже существующим в бакете с {linkto(../../../concepts/versioning#s3-concepts-versioning)[text=версионированием]}, будет создана новая версия объекта с загружаемым содержимым.
+      При указании ключа объекта, который полностью совпадает с уже существующим в бакете с [версионированием](../../../concepts/versioning#s3-concepts-versioning), будет создана новая версия объекта с загружаемым содержимым.
       
-      {note:warn}
-      Если ключ объекта полностью совпадает с уже существующим объектом в бакете, для которого версионирование приостановлено или никогда не включалось, объект будет перезаписан.
-      {/note}
+      <warn>
 
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+      
+      Если ключ объекта полностью совпадает с уже существующим объектом в бакете, для которого версионирование приостановлено или никогда не включалось, объект будет перезаписан.
+      
+
+      </warn>
+
+   - `<ENDPOINT_URL>` — должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-     {/ifdef}
-   - (Опционально) `<КЛАСС_ХРАНЕНИЯ>` — задает {linkto(../../../concepts/about#s3-concepts-about-storage-class)[text=класс хранения]} объекта. Если не указано, класс хранения наследуется из бакета. Доступные значения:
+     
+   - (Опционально) `<КЛАСС_ХРАНЕНИЯ>` — задает [класс хранения](../../../concepts/about#s3-concepts-about-storage-class) объекта. Если не указано, класс хранения наследуется из бакета. Доступные значения:
 
      - `STANDARD` — соответствует классу хранения Hotbox;
      - `STANDARD_IA` — соответствует классу хранения Icebox.
-   - (Опционально) `<НАСТРОЙКА_ACL>` — задает {linkto(../../../concepts/access/s3-acl#s3-concepts-acl-pre-set)[text=настройки ACL]}. Доступные значения:
+   - (Опционально) `<НАСТРОЙКА_ACL>` — задает [настройки ACL](../../../concepts/access/s3-acl#s3-concepts-acl-pre-set). Доступные значения:
 
      - `private` — значение по умолчанию, если настройка не указана;
      - `public-read`;
      - `public-read-write`.
-   - `--sse-c AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} объекта: объект шифруется ключом, который вы передаете в запросе. Нужно указывать вместе с `--sse-c-key`. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
+   - `--sse-c AES256` — указывает режим шифрования [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) объекта: объект шифруется ключом, который вы передаете в запросе. Нужно указывать вместе с `--sse-c-key`. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
 
-     {note:warn}
-     Ключ шифрования не хранится в сервисе {var(s3)}. При потере ключа восстановить данные невозможно.
-     {/note}
+     <warn>
+
+     
+     Ключ шифрования не хранится в сервисе VK Object Storage. При потере ключа восстановить данные невозможно.
+     
+
+     </warn>
 
    - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — ключ шифрования для SSE-C. `<ФАЙЛ_КЛЮЧА>` — путь к файлу с ключом длиной 256 бит. Чтобы сгенерировать ключ, выполните команду, например `openssl rand -out <ФАЙЛ_КЛЮЧА> 32`. Сохраните файл в надежном месте: ключ понадобится для скачивания и других операций с объектом. AWS CLI самостоятельно закодирует ключ в Base64 и передаст его хеш MD5.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+<details>
+<summary>Пример команды создания объекта</summary>
 
-{cut(Пример команды создания объекта)}
 
 Пример команды:
 
@@ -241,27 +246,28 @@ aws s3 cp ../pictures/picture.png s3://my-bucket/folder/my-picture.png
 ```console
 upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 ```
-{/cut}
+</details>
 
 Полное описание операций копирования и перемещения объектов и файлов доступно в [официальной документации AWS CLI](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/index.html#synopsis).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-1. Создайте {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]}, если он еще не создан.
-1. [Узнайте](https://msk.cloud.vk.ru/app/project/endpoints) эндпоинт для сервиса {var(s3)}.
-   {ifdef(public)}
-1. {linkto(../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro)[text=Сформируйте подпись]} запроса для аутентификации в API.
-   {/ifdef}
-1. Используйте метод {linkto(../../../api/object#api-spec-s3-put-object)[text=PutObject]} для загрузки объекта в бакет.
 
-{/tab}
+1. Создайте [бакет](../../buckets/create-bucket#s3-instructions-create-bucket), если он еще не создан.
+1. [Узнайте](https://msk.cloud.vk.ru/app/project/endpoints) эндпоинт для сервиса VK Object Storage.
+1. [Сформируйте подпись](../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro) запроса для аутентификации в API.
+   
+1. Используйте метод [PutObject](../../../api/object#api-spec-s3-put-object) для загрузки объекта в бакет.
 
-{tab(Golang SDK)}
+</tabpanel>
+<tabpanel>
 
-1. Установите и настройте {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} для Go, если он еще не установлен.
-1. Создайте {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]}, если он еще не создан.
+
+
+1. Установите и настройте [SDK](../../../connect/s3-sdk#s3-connect-sdk) для Go, если он еще не установлен.
+1. Создайте [бакет](../../buckets/create-bucket#s3-instructions-create-bucket), если он еще не создан.
 1. Добавьте код в свой проект:
 
    ```go
@@ -323,8 +329,7 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 		   log.Printf("File %q uploaded to bucket %q\n", fileName, bucket)
 	   }
    }
-   ```
-   {ifdef(public)}  
+   ```  
    Значения переменных `vkCloudHotboxEndpoint` и `defaultRegion` должны соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions) аккаунта:
 
    - `vkCloudHotboxEndpoint`:
@@ -336,16 +341,17 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 
       - `ru-msk` — для региона Москва;
       - `kz-ast` — для региона Казахстан.
-   {/ifdef}
+   
 
    Команда `PutObject` подробно описана в [официальной документации к библиотеке aws-sdk-go](https://docs.aws.amazon.com/sdk-for-go/api/service/s3/#S3.PutObject).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python SDK)}
 
-1. Установите и настройте {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} для Python, если он еще не установлен.
-1. Создайте {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]}, если он еще не создан.
+
+1. Установите и настройте [SDK](../../../connect/s3-sdk#s3-connect-sdk) для Python, если он еще не установлен.
+1. Создайте [бакет](../../buckets/create-bucket#s3-instructions-create-bucket), если он еще не создан.
 1. Добавьте код в свой проект:
 
    ```python
@@ -367,35 +373,46 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    #Загрузка локального файла в директорию внутри бакета
    s3_client.upload_file('some_test_file_from_local.txt', test_bucket_name, 'backup_dir/copy_some_test_file.txt')
    ```
-   {ifdef(public)}
-   Значение переменной `endpoint_url` должно соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   Значение переменной `endpoint_url` должно соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
    - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — домен региона Москва;
    - `https://hb.kz-ast.vkcloud-storage.ru` — домен региона Казахстан.
-   {/ifdef}
+   
 
    Команды `put_object` и `upload_file` подробно описаны в официальной документации к библиотеке boto3 по методам [PUT](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html?highlight=delete_objects#S3.Client.put_object) и [UPLOAD](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3.html?highlight=delete_objects#S3.Client.upload_file).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Составная загрузка {params[number=1.2;position=prefix;anchor=s3-instructions-upload-object-multipart]}
 
-## {heading(Составная загрузка)[id=s3-instructions-upload-object-multipart]}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+<tab>Go SDK</tab>
+<tab>Python SDK</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(AWS CLI)}
 
-1. Установите и настройте {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен. Установите выходной формат JSON, так как текстовые форматы не распознаются при выполнении команд составной загрузки.
-1. Создайте {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]}, если он еще не создан.
+1. Установите и настройте [AWS CLI](../../../connect/s3-cli#s3-connect-cli), если он еще не установлен. Установите выходной формат JSON, так как текстовые форматы не распознаются при выполнении команд составной загрузки.
+1. Создайте [бакет](../../buckets/create-bucket#s3-instructions-create-bucket), если он еще не создан.
 1. Разделите на части файл, который нужно загрузить в бакет. Например, в Linux-системах это можно сделать при помощи команды `split`.
-1. Инициируйте составную загрузку. В консоли выполните команду в зависимости от {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=режима шифрования]}:
+1. Инициируйте составную загрузку. В консоли выполните команду в зависимости от [режима шифрования](../../../concepts/encryption#s3-concepts-encryption):
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Без шифрования</tab>
+   <tab>SSE-S3</tab>
+   <tab>SSE-C</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Без шифрования)}
-
-   Используйте команду, если объект шифровать не нужно. Объект будет зашифрован, только если для бакета {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование SSE-S3 по умолчанию.
+   Используйте команду, если объект шифровать не нужно. Объект будет зашифрован, только если для бакета [включено](../../buckets/manage-encryption#s3-instructions-manage-encryption) шифрование SSE-S3 по умолчанию.
 
    ```console
    aws s3api create-multipart-upload \
@@ -407,22 +424,21 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    Здесь:
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, в который нужно загрузить объект.
-   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, для создания которого инициируется составная загрузка, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, для создания которого инициируется составная загрузка, включая путь до него. Следуйте [рекомендациям](../../../concepts/about#s3-concepts-about-object-key-rules) при выборе имен.
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-     {/ifdef}
+     
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-S3)}
-
-   Используйте команду, чтобы зашифровать объект в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}. Ключами шифрования управляет {var(s3)}, поэтому ключ указывать не нужно.
+   Используйте команду, чтобы зашифровать объект в режиме [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3). Ключами шифрования управляет VK Object Storage, поэтому ключ указывать не нужно.
 
    ```console
    aws s3api create-multipart-upload \
@@ -435,23 +451,22 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    Здесь:
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, в который нужно загрузить объект.
-   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, для создания которого инициируется составная загрузка, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, для создания которого инициируется составная загрузка, включая путь до него. Следуйте [рекомендациям](../../../concepts/about#s3-concepts-about-object-key-rules) при выборе имен.
+   - `<ENDPOINT_URL>` — должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-     {/ifdef}
-   - `--server-side-encryption AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} объекта: объект шифруется ключами, которыми управляет {var(s3)}. Параметр не нужен, если для бакета {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=включено]} шифрование по умолчанию.
+     
+   - `--server-side-encryption AES256` — указывает режим шифрования [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) объекта: объект шифруется ключами, которыми управляет VK Object Storage. Параметр не нужен, если для бакета [включено](../../buckets/manage-encryption#s3-instructions-manage-encryption) шифрование по умолчанию.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-C)}
-
-   Используйте команду, чтобы зашифровать объект в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}. Создать ключ шифрования и хранить его нужно самостоятельно.
+   Используйте команду, чтобы зашифровать объект в режиме [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c). Создать ключ шифрования и хранить его нужно самостоятельно.
 
    ```console
    aws s3api create-multipart-upload \
@@ -465,29 +480,32 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    Здесь:
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, в который нужно загрузить объект.
-   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, для создания которого инициируется составная загрузка, включая путь до него. Следуйте {linkto(../../../concepts/about#s3-concepts-about-object-key-rules)[text=рекомендациям]} при выборе имен.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, для создания которого инициируется составная загрузка, включая путь до него. Следуйте [рекомендациям](../../../concepts/about#s3-concepts-about-object-key-rules) при выборе имен.
+   - `<ENDPOINT_URL>` — должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — ссылка с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-     {/ifdef}
-   - `--sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} объекта: объект шифруется ключом, который вы передаете в запросе. Нужно указывать вместе с `--sse-customer-key`. Эти же параметры нужно указать при загрузке каждой части объекта. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
+     
+   - `--sse-customer-algorithm AES256` — указывает режим шифрования [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) объекта: объект шифруется ключом, который вы передаете в запросе. Нужно указывать вместе с `--sse-customer-key`. Эти же параметры нужно указать при загрузке каждой части объекта. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
 
-     {note:warn}
-     Ключ шифрования не хранится в сервисе {var(s3)}. При потере ключа восстановить данные невозможно.
-     {/note}
+     <warn>
+
+     
+     Ключ шифрования не хранится в сервисе VK Object Storage. При потере ключа восстановить данные невозможно.
+     
+
+     </warn>
 
    - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — ключ шифрования для SSE-C. `<ФАЙЛ_КЛЮЧА>` — путь к файлу с ключом длиной 256 бит.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   <details>
+   <summary>Пример команды создания составной загрузки</summary>
 
-   {cut(Пример команды создания составной загрузки)}
 
    Пример команды:
 
@@ -507,15 +525,21 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
       "UploadId": "example3K1xj3g1KUb2pKeDAfeT2zP6K74XiyJtceMeXH"
    }
    ```
-   {/cut}
+   
+   </details>
 
-1. Выполните загрузку первой части файла. Откройте консоль, перейдите в директорию файла для загрузки и выполните команду в зависимости от {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=режима шифрования]}:
+1. Выполните загрузку первой части файла. Откройте консоль, перейдите в директорию файла для загрузки и выполните команду в зависимости от [режима шифрования](../../../concepts/encryption#s3-concepts-encryption):
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Без шифрования или SSE-S3</tab>
+   <tab>SSE-C</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Без шифрования или SSE-S3)}
-
-   Используйте команду, если объект загружается без шифрования или в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]}: ключ в запросе указывать не нужно.
+   Используйте команду, если объект загружается без шифрования или в режиме [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3): ключ в запросе указывать не нужно.
 
    ```console
    aws s3api upload-part \
@@ -532,11 +556,14 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    - `<НОМЕР_ЧАСТИ>` — номер части в том порядке, в котором они будут собраны. Порядок загрузки части не важен.
    - `<ID_ЗАГРУЗКИ>` — идентификатор загрузки (`UploadId`), который был получен на предыдущем шаге.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-C)}
-
-   Используйте команду, если объект загружается в режиме {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]}: укажите тот же ключ, что и при инициировании составной загрузки.
+   Используйте команду, если объект загружается в режиме [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c): укажите тот же ключ, что и при инициировании составной загрузки.
 
    ```console
    aws s3api upload-part \
@@ -554,16 +581,19 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 
    - `<НОМЕР_ЧАСТИ>` — номер части в том порядке, в котором они будут собраны. Порядок загрузки части не важен.
    - `<ID_ЗАГРУЗКИ>` — идентификатор загрузки (`UploadId`), который был получен на предыдущем шаге.
-   - `--sse-customer-algorithm AES256` — указывает режим шифрования {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} объекта. Нужно указывать вместе с `--sse-customer-key` для каждой загружаемой части. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
+   - `--sse-customer-algorithm AES256` — указывает режим шифрования [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) объекта. Нужно указывать вместе с `--sse-customer-key` для каждой загружаемой части. Запросы с SSE-C выполняются только по HTTPS, поэтому используйте эндпоинт с протоколом `https://`.
    - `--sse-customer-key fileb://<ФАЙЛ_КЛЮЧА>` — ключ шифрования для SSE-C. Используйте тот же ключ, что при инициировании загрузки.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    В результате успешной загрузки в ответе вернется `ETag` загруженной части. Сохраните полученное значение, оно понадобится для завершения загрузки объекта.
 
-   {cut(Пример команды загрузки части файла)}
+   <details>
+   <summary>Пример команды загрузки части файла</summary>
+
 
    Пример команды:
 
@@ -584,7 +614,8 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
     "ETag": "\"example468bd2718bfe43af2bb\""
    }
    ```
-   {/cut}
+   
+   </details>
 
    Выполните команду для каждой части файла.
 
@@ -598,7 +629,9 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
       --endpoint-url <ENDPOINT_URL>
    ```
 
-   {cut(Пример выполнения команды)}
+   <details>
+   <summary>Пример выполнения команды</summary>
+
 
    Пример запроса:
 
@@ -652,11 +685,14 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
     "StorageClass": "STANDARD"
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. Создайте в текущей директории файл в формате JSON и укажите в нем `ETag` для каждой части файла.
 
-   {cut(Пример содержания JSON-файла)}
+   <details>
+   <summary>Пример содержания JSON-файла</summary>
+
 
    ```json
    {
@@ -678,7 +714,8 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
       }]
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. Завершите составную загрузку и объедините части файла в объект. В консоли выполните команду:
 
@@ -693,7 +730,9 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
 
    В результате успешного выполнения команды из отдельных частей будет создан объект с указанным ключом.
 
-   {cut(Пример команды завершения составной загрузки)}
+   <details>
+   <summary>Пример команды завершения составной загрузки</summary>
+
    Пример команды:
 
    ```console
@@ -715,7 +754,8 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
     "ETag": "\"example7e0a4a8ce5683bf54ee3dff96-4\""
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. Если по какой-то причине составную загрузку необходимо отменить, выполните команду:
 
@@ -732,41 +772,38 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    - `<ИМЯ_БАКЕТА>` — имя бакета, в который выполнялась составная загрузка.
    - `<КЛЮЧ_ОБЪЕКТА>` — полное имя объекта, для создания которого инициировалась составная загрузка, включая путь до него.
    - `<ID_ЗАГРУЗКИ>` — идентификатор загрузки (`UploadId`), который был получен при создании составной загрузки.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
      - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
      - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-     {/ifdef}
+     
 
    При успешном выполнении команда не выводит ответ, а все ранее загруженные части файлов удаляются.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-1. Создайте {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]}, если он еще не создан.
+
+1. Создайте [бакет](../../buckets/create-bucket#s3-instructions-create-bucket), если он еще не создан.
 1. Разделите на части файл, который нужно загрузить в бакет. Например, в Linux-системах это можно сделать при помощи команды `split`.
-   {ifdef(public)}
-1. {linkto(../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro)[text=Узнайте эндпоинт и сформируйте подпись]} запроса для аутентификации в API.
-   {/ifdef}
-1. Инициируйте составную загрузку при помощи запроса {linkto(../../../api/multipart#api-spec-s3-create-multipart-upload)[text=CreateMultipartUpload]}. На этом этапе создается ключ будущего объекта и добавляются все его пользовательские метаданные. В ответе вернется идентификатор загрузки `UploadId`, который понадобится для следующих этапов составной загрузки.
-1. Загрузите в бакет все части файла. Для загрузки каждой части отправьте отдельный запрос {linkto(../../../api/multipart#api-spec-s3-upload-part)[text=UploadPart]}. Для каждой части укажите номер. Номера не должны повторяться, иначе последняя загруженная часть перезапишет предыдущую с таким же номером. {var(s3)} будет собирать все части объекта в порядке возрастания их номеров.
+1. [Узнайте эндпоинт и сформируйте подпись](../../../../../tools-for-using-services/api/api-spec/s3-rest-api/intro#api-spec-s3-intro) запроса для аутентификации в API.
+   
+1. Инициируйте составную загрузку при помощи запроса [CreateMultipartUpload](../../../api/multipart#api-spec-s3-create-multipart-upload). На этом этапе создается ключ будущего объекта и добавляются все его пользовательские метаданные. В ответе вернется идентификатор загрузки `UploadId`, который понадобится для следующих этапов составной загрузки.
+1. Загрузите в бакет все части файла. Для загрузки каждой части отправьте отдельный запрос [UploadPart](../../../api/multipart#api-spec-s3-upload-part). Для каждой части укажите номер. Номера не должны повторяться, иначе последняя загруженная часть перезапишет предыдущую с таким же номером. VK Object Storage будет собирать все части объекта в порядке возрастания их номеров.
 
    В каждом ответе на запрос вернется `ETag` загруженной части. Сохраните значение `ETag` и соответствующий ему номер части.
 
-1. Проверьте, все ли части файла загружены в бакет. Для этого используйте запрос {linkto(../../../api/multipart#api-spec-s3-list-parts)[text=ListParts]}.
+1. Проверьте, все ли части файла загружены в бакет. Для этого используйте запрос [ListParts](../../../api/multipart#api-spec-s3-list-parts).
 
-1. Завершите загрузку и соберите объект при помощи запроса {linkto(../../../api/multipart#api-spec-s3-complete-multipart-upload)[text=CompleteMultipartUpload]}.
+1. Завершите загрузку и соберите объект при помощи запроса [CompleteMultipartUpload](../../../api/multipart#api-spec-s3-complete-multipart-upload).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Go SDK)}
 
-1. Создайте {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]}, если он еще не создан.
+
+1. Создайте [бакет](../../buckets/create-bucket#s3-instructions-create-bucket), если он еще не создан.
 
 1. Добавьте код в свой проект:
 
@@ -815,11 +852,12 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
    }
    ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python SDK)}
 
-1. Создайте {linkto(../../buckets/create-bucket#s3-instructions-create-bucket)[text=бакет]}, если он еще не создан.
+
+1. Создайте [бакет](../../buckets/create-bucket#s3-instructions-create-bucket), если он еще не создан.
 
 1. Добавьте код в свой проект:
 
@@ -897,6 +935,5 @@ upload: ../pictures/picture.png to s3://my-bucket/folder/my-picture.png
       return transfer_callback.thread_info
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

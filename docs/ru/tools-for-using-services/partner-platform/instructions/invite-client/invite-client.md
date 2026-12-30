@@ -1,9 +1,9 @@
-# {heading(Приглашение клиента)[id=partner-platform-invite-client]}
+# Приглашение клиента {params[number=1;position=prefix;anchor=partner-platform-invite-client]}
 
-## {heading(Приглашение клиента)[id=pp-invite-client-invite]}
+## Приглашение клиента {params[number=1.1;position=prefix;anchor=pp-invite-client-invite]}
 
 1. [Перейдите](https://partners.tech.vk.ru) в личный кабинет партнера VK Tech.
-1. На главной странице нажмите кнопку **Кабинет партнера** в карточке {var(cloud)}.
+1. На главной странице нажмите кнопку **Кабинет партнера** в карточке VK Cloud.
 1. Откройте форму добавления клиента одним из способов:
 
    - На главной странице нажмите **Добавить клиента**.
@@ -16,24 +16,24 @@
    - **Телефон**: телефон клиента. Заполняется при необходимости.
    - **Идентификатор**: уникальный идентификатор клиента. Вы можете взять его, например, из вашей CRM-системы, где вы регистрируете клиентов.
 
-1. Выберите из списка {linkto(../../../../start/partners/cooperation-models#partners-cooperation-models-payment-methods)[text=модель оплаты]}: предоплата или постоплата. В дальнейшем вы сможете {linkto(../client-management/payment-method#pp-payment-method)[text=изменить модель оплаты]} в личном кабинете партнера.
+1. Выберите из списка [модель оплаты](../../../../start/partners/cooperation-models#partners-cooperation-models-payment-methods): предоплата или постоплата. В дальнейшем вы сможете [изменить модель оплаты](../client-management/payment-method#pp-payment-method) в личном кабинете партнера.
 1. (Для партнеров White Label) Включите сервис **Облачные вычисления**, если хотите, чтобы клиент мог использовать сервисы, не подтверждая номер телефона.
 1. Нажмите кнопку **Добавить**.
 
-На указанную почту будет выслано приглашение. Клиент должен будет {linkto(../accept-invitation#partner-platform-accept-invitation)[text=принять приглашение]}, чтобы подключиться партнерскому проекту.
+На указанную почту будет выслано приглашение. Клиент должен будет [принять приглашение](../accept-invitation#partner-platform-accept-invitation), чтобы подключиться партнерскому проекту.
 
-В созданном для клиента проекте действуют базовые {linkto(../../../account/concepts/quotasandlimits#account-quotasandlimits-quotas)[text=квоты]}, которые вы можете {linkto(../client-management/manage-project#pp-manage-project-quota)[text=увеличить]}.
+В созданном для клиента проекте действуют базовые [квоты](../../../account/concepts/quotasandlimits#account-quotasandlimits-quotas), которые вы можете [увеличить](../client-management/manage-project#pp-manage-project-quota).
 
-## {heading(Управление приглашениями)[id=pp-invite-client-control]}
+## Управление приглашениями {params[number=1.2;position=prefix;anchor=pp-invite-client-control]}
 
-### {heading(Повторная отправка приглашения)[id=pp-invite-client-again]}
+### Повторная отправка приглашения {params[number=1.2.1;position=prefix;anchor=pp-invite-client-again]}
 
 1. [Перейдите](https://partners.tech.vk.ru) в личный кабинет партнера.
 1. Перейдите в раздел **Клиенты**.
 1. Перейдите на вкладку **Приглашения**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного приглашения и выберите пункт **Отправить инвайт еще раз**.
 
-### {heading(Удаление приглашения)[id=pp-invite-client-delete]}
+### Удаление приглашения {params[number=1.2.2;position=prefix;anchor=pp-invite-client-delete]}
 
 1. [Перейдите](https://partners.tech.vk.ru) в личный кабинет партнера.
 1. Перейдите в раздел **Клиенты**.

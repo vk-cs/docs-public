@@ -1,13 +1,7 @@
 {
-  "title": "Дайындық операциялар",
-  "shortDescription": "",
-  "metaDescription": "Дайындық операциялар",
-  "sectionTitle": "Дайындық операциялар",
-  "weight": 1,
-  "uuid": "b063424e-824d-418d-8228-49b62ad01d2b",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Дайындық операциялар",
+    "shortDescription": "",
+    "metaDescription": "Дайындық операциялар",
+    "sectionTitle": "Дайындық операциялар",
+    "weight": 1
 }

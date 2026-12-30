@@ -1,24 +1,35 @@
-# {heading(GPU-ортаны Machine Learning (ML) және Data Science (DS) үшін дайындау)[id=gpu-how-to-guides-ml-ds-env]}
+# GPU-ортаны Machine Learning (ML) және Data Science (DS) үшін дайындау {params[number=1;position=prefix;anchor=gpu-how-to-guides-ml-ds-env]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Бұл нұсқаулықпен танысқаннан кейін Machine Learning (ML) және Data Science (DS) сияқты міндеттерді орындау үшін ортаны {linkto(#gpu-how-to-guides-ml-ds-env-configure)[text=дайындауды]} үйренесіз, сонымен қатар [conda](https://docs.conda.io/projects/conda/en/latest/index.html)-ортасында LoRA бар LLM Llama-2-7B Fine-tuning конфигурациясын {linkto(#gpu-how-to-guides-ml-ds-env-fine-tuning)[text=іске қосасыз]}.
 
-## {heading(Дайындық қадамдары)[id=gpu-how-to-guides-ml-ds-env-preparation]}
+<info>
 
-1. Бұрын жасалмаса, жаңа {linkto(../../../../computing/gpu/concepts/about#gpu-about-flavors-model)[text=GPU бар виртуалды машинаны]} дайындаңыз.
 
-   1. Бұрын жасалмаса, {linkto(../../../../computing/gpu/connect#gpu-connect)[text=Cloud GPU қызметін қосыңыз]}.
-   1. {linkto(../../../../intro/onboarding/contact_support#onboarding-contact-support)[text=Техникалық қолдау көрсету]} қызметінен GPU негізіндегі ВМ конфигурациясының шаблонына квота сұраңыз.
-   1. Келесі параметрлерімен виртуалды машинаны {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасаңыз]}:
+Жасанды интеллект көмегімен аударылған мақала.
 
-      - GPU бар {linkto(../../../../computing/gpu/concepts/about#gpu-about-flavors-model)[text=конфигурация шаблоны]}.
+</info>
 
-         {note:warn}
+Бұл нұсқаулықпен танысқаннан кейін Machine Learning (ML) және Data Science (DS) сияқты міндеттерді орындау үшін ортаны [дайындауды](#gpu-how-to-guides-ml-ds-env-configure) үйренесіз, сонымен қатар [conda](https://docs.conda.io/projects/conda/en/latest/index.html)-ортасында LoRA бар LLM Llama-2-7B Fine-tuning конфигурациясын [іске қосасыз](#gpu-how-to-guides-ml-ds-env-fine-tuning).
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=gpu-how-to-guides-ml-ds-env-preparation]}
+
+1. Бұрын жасалмаса, жаңа [GPU бар виртуалды машинаны](../../../../computing/gpu/concepts/about#gpu-about-flavors-model) дайындаңыз.
+
+   1. Бұрын жасалмаса, [Cloud GPU қызметін қосыңыз](../../../../computing/gpu/connect#gpu-connect).
+   1. [Техникалық қолдау көрсету](../../../../intro/onboarding/contact_support#onboarding-contact-support) қызметінен GPU негізіндегі ВМ конфигурациясының шаблонына квота сұраңыз.
+   1. Келесі параметрлерімен виртуалды машинаны [жасаңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create):
+
+      - GPU бар [конфигурация шаблоны](../../../../computing/gpu/concepts/about#gpu-about-flavors-model).
+
+         <warn>
+
+         
 
          vGPU бар конфигурация шаблондары үшін осы нұсқаулықта сипатталған шешімдердің қолдау көрсетілуіне кепілдік берілмейді.
 
-         {/note}
+         
+
+         </warn>
 
       - Қажетті драйвер нұсқасын қолдайтын ОС. Қалаған дистрибутивіңізге қолжетімді нұсқаларды [NVIDIA CUDA репозиторийінен](https://developer.download.nvidia.com/compute/cuda/repos/) біліңіз.
 
@@ -32,50 +43,68 @@
 
       Қалған параметрлерді өз қалауыңыз бойынша орнатыңыз.
 
-1. ВМ-ға {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=қосылыңыз]}.
-1. NVIDIA драйверін {linkto(../../instructions/driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux)[text=орнатыңыз]} немесе {linkto(../../instructions/driver-update-linux#gpu-instructions-driver-update-linux)[text=жаңартыңыз]}.
+1. ВМ-ға [қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix).
+1. NVIDIA драйверін [орнатыңыз](../../instructions/driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux) немесе [жаңартыңыз](../../instructions/driver-update-linux#gpu-instructions-driver-update-linux).
 
-   {note:info}
+   <info>
+
+   
 
    Егер сіздің жұмыс міндеттеріңіз үшін NVIDIA компоненттерінің белгілі бір нұсқалары қолданылса, орнатуға немесе жаңартуға қажетті драйвер нұсқасын [үйлесімділік матрицасы](https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html) арқылы таңдаңыз.
 
-   {/note}
+   
 
-## {heading({counter(toc-counter)}. ML-ортасын дайындаңыз)[id=gpu-how-to-guides-ml-ds-env-configure]}
+   </info>
+
+## 1. ML-ортасын дайындаңыз {params[number=1.2;position=prefix;anchor=gpu-how-to-guides-ml-ds-env-configure]}
 
 ML-ортасын келесі тәсілдердің бірімен дайындауға болады:
 
 - CUDA компоненттерін ОС-қа орнату арқылы;
 - NVIDIA Container Toolkit көмегімен [дайын бейнеден](https://hub.docker.com/r/nvidia/cuda/tags) Docker-контейнерді іске қосу арқылы.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>CUDA компоненттерін жүйеге орнату</tab>
+<tab>NVIDIA Container Toolkit + Docker</tab>
+</tablist>
+<tabpanel>
 
-{tab(CUDA компоненттерін жүйеге орнату)}
+
 
 Орта тікелей виртуалды машинаның ОС-ында дайындалады. Жүйелік компоненттерге қолжетімділік қажет болса және CUDA компоненттерінің қажетті нұсқаларын өз бетінше орнатып, баптау қажет болса, осы тәсілді қолданыңыз.
 
-1. CUDA компоненттерін {linkto(../../instructions/cuda/install#gpu-instructions-cuda-install)[text=орнатыңыз]}.
+1. CUDA компоненттерін [орнатыңыз](../../instructions/cuda/install#gpu-instructions-cuda-install).
 1. Бұрын жасалмаса, Python орнатыңыз:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt install -y python3 python3-venv python3-pip
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf install -y python3 python3-pip
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Miniconda орнатыңыз:
 
@@ -146,13 +175,14 @@ ML-ортасын келесі тәсілдердің бірімен дайын�
       pip install -r requirements.txt
       ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(NVIDIA Container Toolkit + Docker)}
+
 
 Docker контейнері оқшауланған ортаны қамтамасыз етеді, ал NVIDIA Container Toolkit осы контейнердің ішінде GPU мүмкіндіктерін қолдануға мүмкіндік береді.
 
-1. NVIDIA Container Toolkit және Docker орнаттыңыз: {linkto(../../instructions/container-toolkit#gpu-instructions-container-toolkit)[text=орнатыңыз]}.
+1. NVIDIA Container Toolkit және Docker орнаттыңыз: [орнатыңыз](../../instructions/container-toolkit#gpu-instructions-container-toolkit).
 1. Dockerfile дайындаңыз:
 
    ```ini
@@ -179,7 +209,9 @@ Docker контейнері оқшауланған ортаны қамтамас
    - `<DOCKER_БЕЙНЕ>` — [Docker Hub-тағы бейненің](https://hub.docker.com/r/nvidia/cuda/tags) `nvidia/cuda/<БЕЙНЕ_АТЫ>` форматындағы дәл атауы. Мысалы, `nvidia/cuda/12.4.0-devel-ubuntu22.04`.
    - `<CUDA_ЖОЛЫ>` — `<DOCKER_БЕЙНЕ>` мәніндегі нұсқаға сәйкес `cu<НЕГІЗГІ_НҰСҚА><КОШЫМША_НҰСҚА>` форматындағы CUDA нұсқасы. Мысалы, `cu124`.
 
-   {cut(Dockerfile мысалы)}
+   <details>
+   <summary>Dockerfile мысалы</summary>
+
 
    ```ini
    FROM nvidia/cuda:12.4.0-devel-ubuntu22.04
@@ -200,7 +232,8 @@ Docker контейнері оқшауланған ортаны қамтамас
    CMD ["bash"]
    ```
 
-   {/cut} 
+   
+   </details> 
 
 1. GPU бар Docker-контейнерді іске қосыңыз:
 
@@ -211,11 +244,10 @@ Docker контейнері оқшауланған ортаны қамтамас
    my-ml-image
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(toc-counter)}. LoRA бар LLM Llama-2-7B Fine-tuning конфигурациясын іске қосыңыз)[id=gpu-how-to-guides-ml-ds-env-fine-tuning]}
+## 2. LoRA бар LLM Llama-2-7B Fine-tuning конфигурациясын іске қосыңыз {params[number=1.3;position=prefix;anchor=gpu-how-to-guides-ml-ds-env-fine-tuning]}
 
 1. LoRA моделін оқытуға дайындайтын `llama.py` Python-скриптін жасаңыз:
 
@@ -264,9 +296,14 @@ Docker контейнері оқшауланған ортаны қамтамас
 
 1. Скриптті іске қосыңыз:
 
-   {tabs}
-
-   {tab(CUDA компоненттерін жүйеге орнату)}
+   <tabs>
+   <tablist>
+   <tab>CUDA компоненттерін жүйеге орнату</tab>
+   <tab>NVIDIA Container Toolkit + Docker</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export HF_TOKEN="<HF_ТОКЕН>"
@@ -275,9 +312,12 @@ Docker контейнері оқшауланған ортаны қамтамас
 
    Мұнда `<HF_ТОКЕН>` — [Hugging Face-тегі токен](https://huggingface.co/docs/hub/security-tokens). Бұл токенді қолданатын аккаунтта [meta-llama/Llama-2-7b-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf) репозиторийіне қолжетімділік болуы керек.
 
-   {/tab}
-
-   {tab(NVIDIA Container Toolkit + Docker)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    docker run --rm --gpus all \
@@ -294,9 +334,10 @@ Docker контейнері оқшауланған ортаны қамтамас
    - `<HF_ТОКЕН>` — [Hugging Face-тегі токен](https://huggingface.co/docs/hub/security-tokens). Бұл токенді қолданатын аккаунтта [meta-llama/Llama-2-7b-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf) репозиторийіне қолжетімділік болуы керек.
    - `<DOCKER_БЕЙНЕ>` — Dockerfile-да қолданылған бейненің атауы.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Сәтті орындалған жағдайда команданың шығысында мына хабарлама болады:
 

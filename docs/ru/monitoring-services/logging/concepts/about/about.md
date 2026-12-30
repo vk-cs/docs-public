@@ -1,10 +1,8 @@
-# {heading(О сервисе)[id=logging-about]}
+# О сервисе {params[number=1;position=prefix;anchor=logging-about]}
 
-{ifdef(public)}
-## {heading(Описание сервиса)[id=logging-description]}
-{/ifdef}
+## Описание сервиса {params[number=1.1;position=prefix;anchor=logging-description]}
 
-Cloud Logging — сервис для работы с логами пользовательских приложений на ВМ и в облаке {var(cloud)}. Сбор, хранение, чтение, отображение и обработка логов в едином интерфейсе в облаке.
+Cloud Logging — сервис для работы с логами пользовательских приложений на ВМ и в облаке VK Cloud. Сбор, хранение, чтение, отображение и обработка логов в едином интерфейсе в облаке.
 
 Сервис централизует логи всей продуктовой системы в единой панели управления, хранит записи и позволяет их удобно искать и работать с ними. А также помогает контролировать работу приложений и проводить их отладку при необходимости.
 
@@ -13,20 +11,15 @@ Cloud Logging — сервис для работы с логами пользо�
 Сервис логирует события для следующих ресурсов:
 
 - Кластеров Kubernetes, на которых установлен аддон Fluent Bit.
-- Виртуальных машин, для которых при {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создании]} включено логирование или на которые позже {linkto(../../instructions/connect-plugin#logging-connect-plugin)[text=установлен]} агент Fluent Bit.
+- Виртуальных машин, для которых при [создании](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) включено логирование или на которые позже [установлен](../../instructions/connect-plugin#logging-connect-plugin) агент Fluent Bit.
 - Баз данных следующих типов:
 
   - PostgreSQL.
 
-    {ifdef(private-pg,private-pg-pdf)}
-  - Postgres Pro Standard.
-  - Postgres Pro Enterprise.
-    {/ifdef}
 
   - ClickHouse.
 
-{ifdef(public)}
-## {heading(Преимущества)[id=logging-advantage]}
+## Преимущества {params[number=1.2;position=prefix;anchor=logging-advantage]}
 
 **Оперативные данные**. Доступ к логам всех ваших приложений или сервисов в режиме реального времени.
 
@@ -39,4 +32,3 @@ Cloud Logging — сервис для работы с логами пользо�
 **Доступность и надежность**. Мы обеспечим работоспособность и отказоустойчивость сервиса и гарантируем его доступность по SLA.
 
 **Безопасность**. В Cloud Logging все данные надежно защищены: мы храним логи каждой группы приложений изолированно в облаке. ЦОДы уровня Tier III расположены в России.
-{/ifdef}

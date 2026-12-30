@@ -1,232 +1,300 @@
-# {heading(Эндпоинты API)[id=rest-api-endpoints]}
+# Эндпоинты API {params[number=1;position=prefix;anchor=rest-api-endpoints]}
 
-В личном кабинете вы можете посмотреть адреса доступных эндпоинтов API.{ifdef(public)} Список и адреса эндпоинтов различаются между {linkto(../../../account/concepts/regions#tools-account-concepts-regions)[text=регионами]}.
+В личном кабинете вы можете посмотреть адреса доступных эндпоинтов API. Список и адреса эндпоинтов различаются между [регионами](../../../account/concepts/regions#tools-account-concepts-regions).
 
-Для работы с {var(cloud)} через API {linkto(../enable-api#rest-api-enable)[text=активируйте доступ по API]}. Подробнее о работе с сервисами читайте в разделе {linkto(../../api-spec#tools-api-spec)[text=%text]}.{/ifdef}
+Для работы с VK Cloud через API [активируйте доступ по API](../enable-api#rest-api-enable). Подробнее о работе с сервисами читайте в разделе [Спецификация API](../../api-spec#tools-api-spec).
 
-## {heading(Просмотр списка эндпоинтов)[id=rest-api-endpoints-list]}
+## Просмотр списка эндпоинтов {params[number=1.1;position=prefix;anchor=rest-api-endpoints-list]}
 
-{ifdef(public)}
-Список доступен всем пользователям, вне зависимости от их {linkto(../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=роли]}.
-{/ifdef}
+Список доступен всем пользователям, вне зависимости от их [роли](../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions).
 
-Чтобы увидеть список эндпоинтов{ifdef(public)} для вашего региона{/ifdef}:
+Чтобы увидеть список эндпоинтов для вашего региона:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Нажмите на имя пользователя в шапке страницы и выберите **Настройки проекта**.
 1. Перейдите на вкладку **API endpoints**.
 
-{/tab}
-
-{ifndef(public)}
-{tab(OpenStack CLI)}
-
-1. {linkto(../../../cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack и пройдите аутентификацию в проекте.
-1. Выполните команду:
-
-   ```console
-   openstack catalog list
-   ```
-{/tab}
-{/ifndef}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 
-{ifdef(public)}
-## {heading(Эндпоинты региона Москва)[id=rest-api-endpoints-msk]}
+## Эндпоинты региона Москва {params[number=1.2;position=prefix;anchor=rest-api-endpoints-msk]}
 
-### {heading(Cloud Servers)[id=rest-api-endpoints-iaas]}
+### Cloud Servers {params[number=1.2.1;position=prefix;anchor=rest-api-endpoints-iaas]}
 
-[cols="1,2,2", options="header"]
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Адрес</th>
+<th class="tableblock halign-left valign-top">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nova</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru:8774/v2.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление [виртуальными машинами](../../../../computing/iaas/instructions/vm#iaas-vm)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cinder</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://public.infra.mail.ru:8776/v3/<project_id></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление [дисками](../../../../computing/iaas/instructions/volumes#iaas-volumes) и их снимками</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Glance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru:9292</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление [образами ВМ](../../../../computing/iaas/instructions/images#iaas-images)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Karboii</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/infra/karboii/v1
+ Управление [резервным копированием](../../api-spec/backup-api#api-spec-karboii) ВМ и инстансов баз данных</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manila</p></td>
+</tr>
+</tbody>
+</table>
 
-|Эндпоинт
-|Адрес
-|Назначение
+<info>
 
-|Nova
-|https://infra.mail.ru:8774/v2.1
-|Управление {linkto(../../../../computing/iaas/instructions/vm#iaas-vm)[text=виртуальными машинами]}
 
-|Cinder
-|https://public.infra.mail.ru:8776/v3/<project_id>
-|Управление {linkto(../../../../computing/iaas/instructions/volumes#iaas-volumes)[text=дисками]} и их снимками 
+В личном кабинете не отражен эндпоинт Cloud Logging (https://mcs.mail.ru/cloudlogs/v1/logs) — он позволяет [собирать логи ВМ](../../api-spec/logging#api-spec-logging).
 
-|Glance
-|https://infra.mail.ru:9292
-|Управление {linkto(../../../../computing/iaas/instructions/images#iaas-images)[text=образами ВМ]}
+</info>
 
-|Karboii
-|https://mcs.mail.ru/infra/karboii/v1
- Управление {linkto(../../api-spec/backup-api#api-spec-karboii)[text=резервным копированием]} ВМ и инстансов баз данных 
+<details>
+<summary>Остальные эндпоинты</summary>
 
-|Manila
-|https://public.infra.mail.ru:8786/v2/<project_id>
-|Управление {linkto(../../../../computing/iaas/instructions/fs-manage#iaas-fs-manage)[text=файловыми хранилищами]}
 
-|===
+### Managed Containers {params[number=1.2.2;position=prefix;anchor=rest-api-endpoints-k8s]}
 
-{note:info}
-В личном кабинете не отражен эндпоинт Cloud Logging (https://mcs.mail.ru/cloudlogs/v1/logs) — он позволяет {linkto(../../api-spec/logging#api-spec-logging)[text=собирать логи ВМ]}.
-{/note}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Адрес</th>
+<th class="tableblock halign-left valign-top">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Magnum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://msk.cloud.vk.ru/infra/kubernetes/v1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление кластерами Kubernetes [первого поколения](../../../../kubernetes/k8s#k8s-k8s) в сервисе Managed Containers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed Kubernetes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://msk.cloud.vk.ru/infra/container/managed-kubernetes/v1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление кластерами Kubernetes [второго поколения](../../../../kubernetes/mk8s#mk8s-k8s) в сервисе Managed Containers</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Magnum-addons</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/infra/container/addons</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление [аддонами](../../../../kubernetes/k8s/instructions/addons#k8s-addons) сервиса Managed Containers</p></td>
+</tr>
+</tbody>
+</table>
 
-{cut(Остальные эндпоинты)}
+### Cloud Networks {params[number=1.2.3;position=prefix;anchor=rest-api-endpoints-network]}
 
-### {heading(Managed Containers)[id=rest-api-endpoints-k8s]}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Адрес</th>
+<th class="tableblock halign-left valign-top">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neutron</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru:9696</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление всеми объектами [сетевой инфраструктуры](../../../../networks/vnet#vnet), кроме публичных DNS-зон и балансировщиков нагрузки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Octavia</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://public.infra.mail.ru:9876</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление [балансировщиками нагрузки](../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Publicdns</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/public-dns</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление публичными [DNS-зонами](../../../../networks/dns/instructions/publicdns#dns-publicdns)</p></td>
+</tr>
+</tbody>
+</table>
 
-[cols="1,2,2", options="header"]
-|===
+### Cloud Databases {params[number=1.2.4;position=prefix;anchor=rest-api-endpoints-dbaas]}
 
-|Эндпоинт
-|Адрес
-|Назначение
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Адрес</th>
+<th class="tableblock halign-left valign-top">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trove</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://msk.cloud.vk.ru/infra/database/v1.0/<project_id></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление [базами данных](../../../../dbs/dbaas#dbaas-dbaas)</p></td>
+</tr>
+</tbody>
+</table>
 
-|Magnum
-|https://msk.cloud.vk.ru/infra/kubernetes/v1
-|Управление кластерами Kubernetes {linkto(../../../../kubernetes/k8s#k8s-k8s)[text=первого поколения]} в сервисе Managed Containers
+### VK Object Storage {params[number=1.2.5;position=prefix;anchor=rest-api-endpoints-s3]}
 
-|Managed Kubernetes
-|https://msk.cloud.vk.ru/infra/container/managed-kubernetes/v1
-|Управление кластерами Kubernetes {linkto(../../../../kubernetes/mk8s#mk8s-k8s)[text=второго поколения]} в сервисе Managed Containers
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Адрес</th>
+<th class="tableblock halign-left valign-top">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Домен VK Object Storage</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://hb.ru-msk.vkcloud-storage.ru/</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление [VK Object Storage](../../api-spec/s3-rest-api#api-spec-s3)</p></td>
+</tr>
+</tbody>
+</table>
 
-|Magnum-addons
-|https://mcs.mail.ru/infra/container/addons
-|Управление {linkto(../../../../kubernetes/k8s/instructions/addons#k8s-addons)[text=аддонами]} сервиса Managed Containers
+### Cloud ML Platform {params[number=1.2.6;position=prefix;anchor=rest-api-endpoints-ml]}
 
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Адрес</th>
+<th class="tableblock halign-left valign-top">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mlplatform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://msk.cloud.vk.ru/infra/mlplatform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление [Cloud ML Platform](../../../../ml/mlplatform#mlplatform)</p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Cloud Networks)[id=rest-api-endpoints-network]}
+### Эндпоинты, не привязанные к сервисам {params[number=1.2.7;position=prefix;anchor=rest-api-endpoints-other]}
 
-[cols="1,2,2", options="header"]
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Адрес</th>
+<th class="tableblock halign-left valign-top">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Audit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/auditlogs/v1/<project_id></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сбор статистики действий пользователей в проекте</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Barbican</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://public.infra.mail.ru:9311</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Защищенное хранение секретов (SSH-ключей, токенов Keystone, сертификатов TLS)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Keystone</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru/infra/identity/v3/</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Управление пользователями проекта, авторизация пользователей на основе [токенов](../case-keystone-token#rest-api-keystone-token)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quota-manager</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/quota-manager</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Просмотр [квот](../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) проекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Heat</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru:8004/v1/<project_id></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Оркестрация облачных сервисов (эндпоинт устарел)</p></td>
+</tr>
+</tbody>
+</table>
 
-|Эндпоинт
-|Адрес
-|Назначение
+<info>
 
-|Neutron
-|https://infra.mail.ru:9696
-|Управление всеми объектами {linkto(../../../../networks/vnet#vnet)[text=сетевой инфраструктуры]}, кроме публичных DNS-зон и балансировщиков нагрузки
 
-|Octavia
-|https://public.infra.mail.ru:9876
-|Управление {linkto(../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb)[text=балансировщиками нагрузки]}
+В личном кабинете не отражен эндпоинт Service Users (https://msk.cloud.vk.ru/service-users/) — он позволяет управлять [сервисными учетными записями](../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts).
 
-|Publicdns
-|https://mcs.mail.ru/public-dns
-|Управление публичными {linkto(../../../../networks/dns/instructions/publicdns#dns-publicdns)[text=DNS-зонами]}
+</info>
+</details>
 
-|===
-
-### {heading(Cloud Databases)[id=rest-api-endpoints-dbaas]}
-
-[cols="1,2,2", options="header"]
-|===
-
-|Эндпоинт
-|Адрес
-|Назначение
-
-|Trove
-|https://msk.cloud.vk.ru/infra/database/v1.0/<project_id>
-|Управление {linkto(../../../../dbs/dbaas#dbaas-dbaas)[text=базами данных]}
-
-|===
-
-### {heading({var(s3)})[id=rest-api-endpoints-s3]}
-
-[cols="1,2,2", options="header"]
-|===
-
-|Эндпоинт
-|Адрес
-|Назначение
-
-|Домен {var(s3)}
-|https://hb.ru-msk.vkcloud-storage.ru/
-|Управление {linkto(../../api-spec/s3-rest-api#api-spec-s3)[text={var(s3)}]}
-
-|===
-
-### {heading(Cloud ML Platform)[id=rest-api-endpoints-ml]}
-
-[cols="1,2,2", options="header"]
-|===
-
-|Эндпоинт
-|Адрес
-|Назначение
-
-|Mlplatform
-|https://msk.cloud.vk.ru/infra/mlplatform
-|Управление {linkto(../../../../ml/mlplatform#mlplatform)[text=Cloud ML Platform]}
-
-|===
-
-### {heading(Эндпоинты, не привязанные к сервисам)[id=rest-api-endpoints-other]}
-
-[cols="1,2,2", options="header"]
-|===
-
-|Эндпоинт
-|Адрес
-|Назначение
-
-|Audit
-|https://mcs.mail.ru/auditlogs/v1/<project_id>
-|Сбор статистики действий пользователей в проекте
-
-|Barbican
-|https://public.infra.mail.ru:9311
-|Защищенное хранение секретов (SSH-ключей, токенов Keystone, сертификатов TLS)
-
-|Keystone
-|https://infra.mail.ru/infra/identity/v3/
-|Управление пользователями проекта, авторизация пользователей на основе {linkto(../case-keystone-token#rest-api-keystone-token)[text=токенов]}
-
-|Quota-manager
-|https://mcs.mail.ru/quota-manager
-|Просмотр {linkto(../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квот]} проекта
-
-|Heat
-|https://infra.mail.ru:8004/v1/<project_id>
-|Оркестрация облачных сервисов (эндпоинт устарел)
-
-|===
-
-{note:info}
-В личном кабинете не отражен эндпоинт Service Users (https://msk.cloud.vk.ru/service-users/) — он позволяет управлять {linkto(../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts)[text=сервисными учетными записями]}.
-{/note}
-
-{/cut}
-{/ifdef}
-
-## {heading(Получение Project ID)[id=rest-api-endpoints-get-project-id]}
+## Получение Project ID {params[number=1.3;position=prefix;anchor=rest-api-endpoints-get-project-id]}
 
 Адреса некоторых эндпоинтов содержат переменную `<project_id>`. При создании запроса замените эту переменную на Project ID текущего проекта.
 
-Project ID не совпадает с {linkto(../../../account/instructions/project-settings/manage#project-pid-view)[text=идентификатором проекта]} в личном кабинете. Это еще один идентификатор, который используется в конфигурационных файлах:
+Project ID не совпадает с [идентификатором проекта](../../../account/instructions/project-settings/manage#project-pid-view) в личном кабинете. Это еще один идентификатор, который используется в конфигурационных файлах:
 
 - В `openrc.sh`, как значение переменной `OS_PROJECT_ID`. Этот файл необходим для работы при помощи дополнительных инструментов, таких OpenStack CLI или cURL.
 - В `vkcs_provider.tf`, как значение параметра `project_id`. Этот файл необходим для работы через Terraform.
 
 Чтобы получить значение Project ID для проекта:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Откройте нужный проект, выбрав его из списка в шапке страницы личного кабинета.
 1. Нажмите на имя пользователя в шапке страницы и выберите **Настройки проекта**.
 1. Откройте вкладку **Доступ по API** или вкладку **Terraform**.
 
    Значение доступно на обеих вкладках, под заголовками **Project ID** и **Project ID / tenant_id**, соответственно.
-   {ifdef(public)}
    
-   {note:info}
+   <info>
+
+   
    На вкладке **Доступ по API** значение **Project ID** отображается, если доступ по API активирован.
-   {/note}
    
-   {/ifdef}
+
+   </info>
+   
+   

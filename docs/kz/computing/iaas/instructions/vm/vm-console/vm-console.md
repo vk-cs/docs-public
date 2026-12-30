@@ -1,14 +1,24 @@
-# {heading(ВМ диагностикасы)[id=vm-console]}
+# ВМ диагностикасы {params[number=1;position=prefix;anchor=vm-console]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Апаттық жағдайларда және желі арқылы [виртуалды машинаға қосылу](../vm-connect/vm-connect-nix#4_podklyuchites_k_vm) мүмкін болмаған кезде [VNC-консольді](#vnc-konsol) пайдаланыңыз немесе [ВМ хабарламаларының логтарын](#vm-console-logs) қарап шығыңыз.
 
-{note:info}
-Пайдаланушының ВМ-мен жасаған әрекеттері және оның күйінің өзгеруі туралы ақпарат OpenStack CLI-дің [оқиғалар журналында](../vm-manage#iaas-vm-manage-view-logs) қамтылған.
-{/note}
+<info>
 
-## {heading(VNC-консолі)[id=vm-console-vnc]}
+
+Пайдаланушының ВМ-мен жасаған әрекеттері және оның күйінің өзгеруі туралы ақпарат OpenStack CLI-дің [оқиғалар журналында](../vm-manage#iaas-vm-manage-view-logs) қамтылған.
+
+</info>
+
+## VNC-консолі {params[number=1.1;position=prefix;anchor=vm-console-vnc]}
 
 VNC-консоль — браузерде жұмыс істейтін виртуалды машиналарды диагностикалау және басқару құралы. VNC-консольді келесі жағдайларда пайдаланыңыз:
 
@@ -24,20 +34,28 @@ VNC-консольмен жұмыс істеу ерекшеліктері:
 
 VNC-консоль арқылы ВМ-ға қосылу үшін:
 
-1. {var(cloud)} жеке кабинетінде консольді ашыңыз немесе OpenStack CLI арқылы алынған мекенжайды пайдаланыңыз.
+1. VK Cloud жеке кабинетінде консольді ашыңыз немесе OpenStack CLI арқылы алынған мекенжайды пайдаланыңыз.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>OpenStack CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. **Бұлтты есептеулер → Виртуалды машиналар** бөліміне өтіңіз.
     1. Виртуалды машиналар тізімінде қажетті ВМ атауын басыңыз.
     1. ВМ бетінде **Консоль** қойындысына өтіңіз.
 
-   {/tab}
-
-   {tab(OpenStack CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
     1. VNC-консоль бетіне сілтемені алыңыз.
@@ -59,13 +77,18 @@ VNC-консоль арқылы ВМ-ға қосылу үшін:
 
     1. Браузерде VNC-консоль бетіне өту үшін сілтемені пайдаланыңыз.
 
-   {note:info}
+   <info>
+
+   
    Егер сілтеменің жарамдылық мерзімі аяқталса, жаңа сілтемені алу үшін команданы қайта орындаңыз.
-   {/note}
+   
 
-   {/tab}
+   </info>
 
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Егер виртуалды машина іске қосылмаған болса, қойындыдағы іске қосу түймесін басыңыз.
 1. Бұрын орнатылмаған болса, ОЖ-ға кіру үшін [құпиясөз орнатыңыз](../vm-manage#iaas-vm-manage-password). Тіркелгі атауын және құпиясөзді жазып алыңыз.
@@ -77,7 +100,7 @@ VNC-консоль арқылы ВМ-ға қосылу үшін:
 - **Send CtrAltDel** — түйменің әрекеті ВМ операциялық жүйесіне байланысты (қайта жүктеу, бұғаттау терезесін шақыру және т.б.).
 - **Обновить сессию** (**Update Session**) — VNC-консольге қайта қосылу үшін пайдаланыңыз.
 
-## {heading(ВМ хабарламаларының логтары)[id=vm-console-logs]}
+## ВМ хабарламаларының логтары {params[number=1.2;position=prefix;anchor=vm-console-logs]}
 
 OpenStack CLI-де ВМ-ның тізбекті порты арқылы жұмыс істейтін консольге қолдау іске асырылған. Бұл операциялық жүйенің күйіне және желі арқылы ВМ-ға қолжетімділікке қарамастан, жүктеу логтарын және басқа диагностикалық ақпаратты көруге мүмкіндік береді.
 
@@ -87,9 +110,13 @@ OpenStack CLI-де ВМ-ның тізбекті порты арқылы жұмы
 console=tty0 console=ttyS0,115200n8
 ```
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
@@ -105,6 +132,5 @@ console=tty0 console=ttyS0,115200n8
       openstack console log show --lines <кол-во записей> <ID виртуальной машины>
       ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

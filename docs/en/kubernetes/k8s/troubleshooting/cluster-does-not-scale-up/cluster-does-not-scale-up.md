@@ -2,7 +2,9 @@ New nodes are not added and the pods remain in the `Pending` state, even though 
 
 There might be several possible reasons for this issue. Follow the instructions below one by one until the issue is resolved.
 
-{cut(The pod has no requests for the required resources)}
+<details>
+<summary>The pod has no requests for the required resources</summary>
+
 
 1. [Connect](/en/kubernetes/k8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. Display the manifest of the affected pod using the command:
@@ -40,55 +42,87 @@ There might be several possible reasons for this issue. Follow the instructions 
    ```
    
 For more details on resources, refer to the [Resource limiting](/en/kubernetes/k8s/reference/resource-limiting) section and the [official Kubernetes documentation](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). 
+</details>
 
-{/cut}
+<details>
+<summary>The target node group already has the maximum number of nodes</summary>
 
-{cut(The target node group already has the maximum number of nodes)}
 
 1. View the number of nodes in the node group.
 
-   {tabs}
-   {tab(Management console)}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>kubectl</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
    1. Go to **Kubernetes Clusters → Kubernetes Clusters**.
    1. Go to the required cluster and locate the affected node group.
    1. Click ![ ](/ru/assets/more-icon.svg "inline") for the node group, select **Scaling settings**, and activate the **Enable autoscaling** option.
    1. In the window that opens, compare the values of the **Maximum number of nodes** and **Number of nodes** parameters. If they are equal, the node group already has the maximum number of nodes.
-   {/tab}
-
-   {tab(kubectl)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    1. [Connect](/en/kubernetes/k8s/connect/kubectl#connect) to the cluster via `kubectl`.
    1. Check whether the [Cluster Autoscaler logs](/en/kubernetes/k8s/how-to-guides/autoscaler-logs) have warnings that contain `max size reached`. If they do, the node group already has the maximum number of nodes.
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. [Increase](/en/kubernetes/k8s/instructions/scale#autoscale_worker_nodes) the maximum number of nodes as required.
 
 For more details, refer to the [Managing worker node group](/en/kubernetes/k8s/instructions/manage-node-group) section. 
+</details>
 
-{/cut}
+<details>
+<summary>The project is out of quotas for vCPUs, RAM, or virtual machines</summary>
 
-{cut(The project is out of quotas for vCPUs, RAM, or virtual machines)}
 
 1. View the quotas for vCPUs, RAM, and virtual machines in your VK Cloud project.
 
-   {tabs}
-   {tab(Management console)}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>kubectl</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
    
-   {include(/en/_includes/_project_quotas.md)[tags=viewquotas]}
    
-   {/tab}
    
-   {tab(kubectl)}
+   1. Click the username in the header of the management console and select **Quotas management** from the drop-down list. The quotas page opens.
+   
+      The same page is available if you select **Project settings** and go to the **Quotas** tab.
+   
+   1. Click ![Information](/en/tools-for-using-services/account/instructions/project-settings/manage/assets/i-icon.svg "inline") to the right of the required quota. This opens a window with the information on the quota: specifically, on which objects and in which services it is spent.
+   
+   
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. [Connect](/en/kubernetes/k8s/connect/kubectl#connect) to the cluster via `kubectl`.
    1. Check whether the [Cluster Autoscaler logs](/en/kubernetes/k8s/how-to-guides/autoscaler-logs) have warnings that contain `quota exceeded`. If they do, the project is out of quotas for the respective resources.
    
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. If there are no more quotas available, and the project needs additional ones, select one of the approaches:
 
@@ -96,10 +130,11 @@ For more details, refer to the [Managing worker node group](/en/kubernetes/k8s/i
    - [Increase](/en/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) quotas for your project. 
 
 For more details on quotas, refer to the [Quotas and limits](/en/tools-for-using-services/account/concepts/quotasandlimits) section.
+</details>
 
-{/cut}
+<details>
+<summary>Scheduler limitations: the pod has specific requirements and scheduling policies that none of the existing or potential new nodes can meet</summary>
 
-{cut(Scheduler limitations: the pod has specific requirements and scheduling policies that none of the existing or potential new nodes can meet)}
 
 1. [Connect](/en/kubernetes/k8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. Check whether the [Cluster Autoscaler logs](/en/kubernetes/k8s/how-to-guides/autoscaler-logs) have warnings that contain `predicate failed`. If they do, the issue is due to the scheduling policies applied to the cluster.
@@ -115,10 +150,11 @@ For more details on quotas, refer to the [Quotas and limits](/en/tools-for-using
    - [Add](/en/kubernetes/k8s/instructions/manage-node-group) a new node group that matches the specified policies.
    
 For more details on labels, taints, and tolerations, refer to the [Labels and taints](/en/kubernetes/k8s/reference/labels-and-taints) section.
+</details>
 
-{/cut}
+<details>
+<summary>The pod is bound to a persistent volume in a different availability zone, which causes a conflict</summary>
 
-{cut(The pod is bound to a persistent volume in a different availability zone, which causes a conflict)}
 
 1. [Connect](/en/kubernetes/k8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. Display the manifest of the affected pod using the command:
@@ -137,10 +173,11 @@ For more details on labels, taints, and tolerations, refer to the [Labels and ta
    ```
 
 For more details on persistent volumes, refer to the [Persitent volumes and PVCs](/en/kubernetes/k8s/reference/pvs-and-pvcs) section.
+</details>
 
-{/cut}
+<details>
+<summary>The pod requests more resources than any type of VM in the available node groups can provide</summary>
 
-{cut(The pod requests more resources than any type of VM in the available node groups can provide)}
 
 1. [Connect](/en/kubernetes/k8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. Display the manifest of the affected pod using the command:
@@ -154,7 +191,6 @@ For more details on persistent volumes, refer to the [Persitent volumes and PVCs
 1. If there are not enough resources, [add](/en/kubernetes/k8s/instructions/manage-node-group#add_group) a new node group with a [configuration template](/en/kubernetes/k8s/concepts/flavors) that matches the requested resources. 
 
 For more details, refer to the [Resource limiting](/en/kubernetes/k8s/reference/resource-limiting) section and the [official Kubernetes documentation](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
-
-{/cut}
+</details>
 
 If the issue persists, contact [technical support](mailto:support@mcs.mail.ru).

@@ -1,17 +1,29 @@
 
-# {heading(Коммутатор порттарын бақылау)[id=directconnect-port-monitoring]}
+# Коммутатор порттарын бақылау {params[number=1;position=prefix;anchor=directconnect-port-monitoring]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Коммутатор порттарының жағдайын қарау)[id=directconnect-port-state]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Коммутатор порттарының жағдайын қарау {params[number=1.1;position=prefix;anchor=directconnect-port-state]}
 
 Cloud Direct Connect қызметіне қосылу жүзеге асатын коммутатор порттарының параметрлерін жеке кабинетте немесе API сұранысы арқылы алуға болады.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өз кабинетіңізге өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)}.
+
+1. [Өз кабинетіңізге өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Direct Connect** бөліміне өтіңіз.
 
@@ -27,13 +39,14 @@ Cloud Direct Connect қызметіне қосылу жүзеге асатын �
    - секундтығы пакетпен өлшенетін кіріс және шығыс трафик жылдамдығы;
    - кіріс және шығыс сигналдарының оптикалық қуаты.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=API]} арқылы қолжетімділікті белсендіріңіз.
+
+1. [API](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate) арқылы қолжетімділікті белсендіріңіз.
 1. Егер орнатылмаған болса, [cURL](https://curl.se) және [jq](https://jqlang.org/) утилиталарын орнатыңыз.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token)[text=Алыңыз]} `X-Auth-Token` қолжетімділік токенын.
+1. [Алыңыз](../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token) `X-Auth-Token` қолжетімділік токенын.
 1. Барлық қосылыстардың тізімін алыңыз:
 
    ```console
@@ -44,7 +57,9 @@ Cloud Direct Connect қызметіне қосылу жүзеге асатын �
 
 1. Алынған жауаптан `uuid` параметрінің мәнін жазып алыңыз.
 
-   {cut(Жауап үлгісі)}
+   <details>
+   <summary>Жауап үлгісі</summary>
+
 
    ```json
 
@@ -82,7 +97,8 @@ Cloud Direct Connect қызметіне қосылу жүзеге асатын �
 
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Порт туралы толық ақпаратты алыңыз:
 
@@ -92,7 +108,9 @@ Cloud Direct Connect қызметіне қосылу жүзеге асатын �
 
    Мұнда `connectionUuid` — қосылыстар тізімін сұрау кезінде алынған `uuid` параметрінің мәні.
 
-   {cut(Жауап үлгісі)}
+   <details>
+   <summary>Жауап үлгісі</summary>
+
 
    ```json
    {
@@ -148,23 +166,30 @@ Cloud Direct Connect қызметіне қосылу жүзеге асатын �
    - `rx_power` — кіріс сигналдың оптикалық қуаты;
    - `tx_power` — шығыс сигналдың оптикалық қуаты.
 
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Коммутатор бұл параметрді қолдамаған жағдайда оптикалық қуат көрсетілмеуі мүмкін.
-{/note}
 
-## {heading(Жағдай графикаларын қарау)[id=directconnect-port-dashboards]}
+</info>
 
-{tabs}
+## Жағдай графикаларын қарау {params[number=1.2;position=prefix;anchor=directconnect-port-dashboards]}
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Өз кабинетіңізге өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)}.
+
+
+1. [Өз кабинетіңізге өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Direct Connect** бөліміне өтіңіз.
 
@@ -180,10 +205,13 @@ Cloud Direct Connect қызметіне қосылу жүзеге асатын �
    - секундтығы битпен өлшенетін кіріс және шығыс трафик жылдамдығы;
    - секундтығы пакетпен өлшенетін кіріс және шығыс трафик жылдамдығы;
    - кіріс және шығыс сигналдарының оптикалық қуаты.
-{/tab}
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-{note:info}
-Порттың жағдайындағы өзгерістер {linkto(../../../../monitoring-services/event-log/instructions/view-event-log#event-log-manage)[text=оқиғалар журналына]} Cloud Audit қызметінің де жазылады.
-{/note}
+<info>
+
+
+Порттың жағдайындағы өзгерістер [оқиғалар журналына](../../../../monitoring-services/event-log/instructions/view-event-log#event-log-manage) Cloud Audit қызметінің де жазылады.
+
+</info>

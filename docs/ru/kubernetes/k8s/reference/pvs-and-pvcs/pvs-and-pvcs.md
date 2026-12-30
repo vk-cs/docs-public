@@ -1,4 +1,4 @@
-# {heading(Постоянные тома и PVC)[id=k8s-pvs-and-pvcs]}
+# Постоянные тома и PVC {params[number=1;position=prefix;anchor=k8s-pvs-and-pvcs]}
 
 Постоянный том ([Persistent Volume](https://kubernetes.io/docs/concepts/storage/persistent-volumes/), PV) предоставляет возможности для длительного хранения данных в кластерах Kubernetes. Данные, хранящиеся на PV, не теряются при сбое отдельного контейнера или пода целиком.
 
@@ -19,11 +19,14 @@
   - либо примонтировать этот PV в режиме RWO одним узлом кластера;
   - либо примонтировать этот PV в режиме RWX несколькими узлами кластера.
 
-{note:info}
-В Managed Containers доступ к PVC в режиме RWX не реализован. Чтобы организовать общий доступ к данным из нескольких подов на разных узлах, разверните {linkto(../../../../computing/iaas/instructions/fs-manage#iaas-fs-manage)[text=NFS-сервер]} на отдельной виртуальной машине.
-{/note}
+<info>
 
-## {heading(Жизненный цикл PV и PVC)[id=k8s-pvs-and-pvcs-life-cycle]}
+
+В Managed Containers доступ к PVC в режиме RWX не реализован. Чтобы организовать общий доступ к данным из нескольких подов на разных узлах, разверните [NFS-сервер](../../../../computing/iaas/instructions/fs-manage#iaas-fs-manage) на отдельной виртуальной машине.
+
+</info>
+
+## Жизненный цикл PV и PVC {params[number=1.1;position=prefix;anchor=k8s-pvs-and-pvcs-life-cycle]}
 
 Жизненный цикл PV и PVC не зависит от жизненного цикла подов и [состоит](https://kubernetes.io/docs/concepts/storage/persistent-volumes/#lifecycle-of-a-volume-and-claim) из четырех последовательных этапов:
 
@@ -32,7 +35,7 @@
 1. Использование (using).
 1. Освобождение (reclaiming).
 
-### {heading(1. Подготовка)[id=k8s-pvs-and-pvcs-prepare]}
+### 1. Подготовка {params[number=1.1.1;position=prefix;anchor=k8s-pvs-and-pvcs-prepare]}
 
 Чтобы PV можно было запросить с помощью PVC, его нужно заранее подготовить одним из способов:
 
@@ -41,7 +44,7 @@
 
 Для динамической подготовки необходимо выполнение двух условий:
 
-- В кластере Kubernetes должны быть настроены классы хранения (storage classes). Кластеры Kubernetes в сервисе Managed Containers уже содержат {linkto(../../concepts/storage#k8s-storage-storage-classes)[text=преднастроенные классы хранения]}.
+- В кластере Kubernetes должны быть настроены классы хранения (storage classes). Кластеры Kubernetes в сервисе Managed Containers уже содержат [преднастроенные классы хранения](../../concepts/storage#k8s-storage-storage-classes).
 
 - Для PVC не должно быть найдено подходящих PV, которые уже существуют.
 
@@ -50,9 +53,9 @@
 - класс хранения, явно заданный в PVC;
 - класс хранения по умолчанию, если класс не задан в PVC явно.
 
-В кластерах Kubernetes, которые вы создаете в сервисе Managed Containers, класс хранения по умолчанию {linkto(../../concepts/storage#k8s-storage-storage-classes)[text=не настроен]}. Если вы не планируете явно задавать класс хранения в PVC, то перед созданием PVC [выберите вручную класс хранения по умолчанию](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/).
+В кластерах Kubernetes, которые вы создаете в сервисе Managed Containers, класс хранения по умолчанию [не настроен](../../concepts/storage#k8s-storage-storage-classes). Если вы не планируете явно задавать класс хранения в PVC, то перед созданием PVC [выберите вручную класс хранения по умолчанию](https://kubernetes.io/docs/tasks/administer-cluster/change-default-storage-class/).
 
-### {heading(2. Связывание)[id=k8s-pvs-and-pvcs-bound]}
+### 2. Связывание {params[number=1.1.2;position=prefix;anchor=k8s-pvs-and-pvcs-bound]}
 
 Для использования в рабочих нагрузках PV и PVC связываются по принципу «один к одному». Уже связанный PV нельзя использовать с другими PVC.
 
@@ -62,7 +65,9 @@
 
    Если нет доступных PV, которые в точности соответствуют заданным в PVC параметрам, может быть выбран PV с избыточными характеристиками. Следите за доступными PV и создаваемыми PVC, чтобы не допустить ситуации, когда все PV большого объема связаны с PVC, которые запрашивают небольшие объемы хранилища. Место на таких PV будет расходоваться нерационально и они не будут доступны для связывания, когда в кластере появятся PVC, требующие большого объема хранилища.
 
-   {cut(Пример выбора PV)}
+   <details>
+   <summary>Пример выбора PV</summary>
+
 
    Например, пусть в кластере существуют:
 
@@ -76,7 +81,8 @@
    - объем PV превышает запрошенный и PV поддерживает больше режимов, чем указано в PVC;
    - существует третий PV с таким же объемом, как у первого PV, но с более широким набором режимов доступа.
 
-   {/cut}
+   
+   </details>
 
 1. Kubernetes выполняет одно из действий:
 
@@ -85,11 +91,11 @@
 
 1. PVC, с которым не удалось связать ни один PV, находится в состоянии `Unbound`. Рабочие нагрузки не могут работать с таким PVC в качестве тома. Kubernetes будет периодически пытаться связать такой PVC с новыми PV, если они появятся в кластере.
 
-### {heading(3. Использование)[id=k8s-pvs-and-pvcs-using]}
+### 3. Использование {params[number=1.1.3;position=prefix;anchor=k8s-pvs-and-pvcs-using]}
 
 После того, как Kubernetes связал PVC с PV, этот PVC может использоваться рабочей нагрузкой как обычный том.
 
-### {heading(4. Освобождение)[id=k8s-pvs-and-pvcs-release]}
+### 4. Освобождение {params[number=1.1.4;position=prefix;anchor=k8s-pvs-and-pvcs-release]}
 
 Когда PVC больше не нужен и удаляется, то к PV, связанному с этим PVC, применяется заданная политика освобождения (reclaim policy).
 
@@ -108,16 +114,19 @@
 
   В зависимости от выбранного типа PV также может быть удалено связанное с PV нижележащее хранилище.
 
-  {note:warn}
+  <warn>
+
+  
   Используйте эту политику и реализующие ее классы хранения с осторожностью: возможна потеря данных.
-  В {var(cloud)}, благодаря {linkto(../../concepts/storage#k8s-storage-csi)[text=интеграции с Cinder CSI]}, при удалении PV также будет удален связанный облачный диск {var(cloud)}.
-  {/note}
+  В VK Cloud, благодаря [интеграции с Cinder CSI](../../concepts/storage#k8s-storage-csi), при удалении PV также будет удален связанный облачный диск VK Cloud.
+  
 
-В кластерах Kubernetes в сервисе Managed Containers выбранный тип хранилища влияет на {linkto(../../concepts/storage#k8s-storage-reclaim-policies)[text=доступные политики освобождения]}.
+  </warn>
 
-## {heading(Смотрите также)[id=k8s-pvs-and-pvcs-see-also]}
+В кластерах Kubernetes в сервисе Managed Containers выбранный тип хранилища влияет на [доступные политики освобождения](../../concepts/storage#k8s-storage-reclaim-policies).
 
-- {linkto(../../concepts/storage#k8s-storage)[text=Как устроено хранилище в Managed Containers]}.
-- {linkto(../../concepts/storage#k8s-storage-storage-classes)[text=Список преднастроенных классов хранения]}.
-- {linkto(../../how-to-guides/storage#k8s-storage)[text=Сценарий использования]}, демонстрирующий использование различных PVC.
+## Смотрите также {params[number=1.2;position=prefix;anchor=k8s-pvs-and-pvcs-see-also]}
+
+- [Как устроено хранилище в Managed Containers](../../concepts/storage#k8s-storage).
+- [Список преднастроенных классов хранения](../../concepts/storage#k8s-storage-storage-classes).
 - [Официальную документацию Kubernetes](https://kubernetes.io/docs/concepts/storage/persistent-volumes) с более подробной информацией про PVC и PV.

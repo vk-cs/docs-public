@@ -1,14 +1,8 @@
 {
-  "title": "Жылдам бастау",
-  "shortDescription": "JupyterHub сервисімен жұмысты бастау",
-  "metaDescription": "Жылдам бастау",
-  "sectionTitle": "Жылдам бастау",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "6e757a03-113f-4636-963e-f17279bb23b0"
+    "title": "Жылдам бастау",
+    "shortDescription": "JupyterHub сервисімен жұмысты бастау",
+    "metaDescription": "Жылдам бастау",
+    "sectionTitle": "Жылдам бастау",
+    "icon": "",
+    "weight": 1
 }

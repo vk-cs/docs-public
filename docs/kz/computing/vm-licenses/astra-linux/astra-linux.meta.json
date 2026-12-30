@@ -1,13 +1,7 @@
 {
-  "title": "Astra Linux",
-  "shortDescription": "Astra Linux өнімдерінің лицензиялары",
-  "metaDescription": "Отандық Astra Linux компаниясының өнімдерін лицензиялау",
-  "sectionTitle": "Astra Linux",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2236c067-df16-4401-a664-61da282a7e40"
+    "title": "Astra Linux",
+    "shortDescription": "Astra Linux өнімдерінің лицензиялары",
+    "metaDescription": "Отандық Astra Linux компаниясының өнімдерін лицензиялау",
+    "sectionTitle": "Astra Linux",
+    "weight": 3
 }

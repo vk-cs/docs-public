@@ -1,1 +1,1 @@
-# {heading(Практические руководства)[id=dns-how-to-guides]}
+# Практические руководства {params[number=1;position=prefix;anchor=dns-how-to-guides]}

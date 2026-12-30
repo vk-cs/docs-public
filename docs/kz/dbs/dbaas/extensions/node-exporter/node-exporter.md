@@ -1,8 +1,15 @@
-# {heading(Node Exporter)[id=dbaas-node-exporter]}
+# Node Exporter {params[number=1;position=prefix;anchor=dbaas-node-exporter]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Сипаттамасы)[id=dbaas-node-exporter-desc]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Сипаттамасы {params[number=1.1;position=prefix;anchor=dbaas-node-exporter-desc]}
 
 Кеңейтімдер дерекқорлардың функционалдығын арттырады және оларды кез келген уақытта орнатуға болады.
 
@@ -13,7 +20,7 @@ Exporters - деректерді жинауды және оларды Prometheus
 - Node_exporter - жүйелік метрикаларды жинау (процессор, жад және т.б.).
 - Mysqld_exporter - MySQL серверінің жұмыс метрикаларын жинау.
 
-## {heading(Серверлік метрикаларға арналған Prometheus (node_exporter))[id=dbaas-node-exporter-prometheus]}
+## Серверлік метрикаларға арналған Prometheus (node_exporter) {params[number=1.2;position=prefix;anchor=dbaas-node-exporter-prometheus]}
 
 Әр операциялық жүйеде жинағыштарға әртүрлі қолдау бар. Төмендегі кестелерде кейбір жинағыштар және қолдау көрсетілетін жүйелер берілген.
 
@@ -28,7 +35,7 @@ Exporters - деректерді жинауды және оларды Prometheus
 
 Барлық жинағыштардың толық тізімін [осы сілтеме бойынша ресми ресурстан](https://github.com/prometheus/node_exporter#collectors) көре аласыз.
 
-## {heading(Кеңейтімді орнату)[id=dbaas-node-exporter-install-ext]}
+## Кеңейтімді орнату {params[number=1.3;position=prefix;anchor=dbaas-node-exporter-install-ext]}
 
 Кеңейтімдерді орнату өте оңай. Ол үшін виртуалды машина карточкасындағы "Кеңейтімдер" қойындысында **Қосу** батырмасын басыңыз:
 

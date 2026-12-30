@@ -1,24 +1,27 @@
-# {heading(Тарификация)[id=bare-metal-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=bare-metal-tariffication]}
 
 Тарификация при использовании сервиса Bare Metal зависит от стоимости выбранной конфигурации, а также от стоимости дополнительных сервисов, если они используются.
 
-{include(/ru/_includes/_tariffication.md)[tags=prices]}
 
-## {heading(Тарифицируется)[id=bare-metal-tariffication-paid-resources]}
+
+Цены представлены в [настройках проекта](https://msk.cloud.vk.ru/app/project/prices) в соответствии с [прайс-листом](https://cloud.vk.ru/pricelist) или актуальными условиями договора. О том, как работают инструменты, связанные с оплатой сервисов VK Cloud, читайте в разделе [Биллинг](/ru/intro/billing#billing).
+
+
+## Тарифицируется {params[number=1.1;position=prefix;anchor=bare-metal-tariffication-paid-resources]}
 
 - Сервер Bare Metal: каждый час, исходя из месячной стоимости выбранной конфигурации.
     
   При недостаточном балансе для оплаты следующего часа аренды работа сервера приостанавливается.
 
-- {linkto(../../../computing/iaas/tariffication#iaas-tariffication)[text=Виртуальная машина]}: в качестве промежуточного хоста (если используется).
-- {linkto(../../../networks/vnet/tariffication#vnet-tariffication)[text=Публичный IP-адрес]}: для промежуточного хоста (если используется).
+- [Виртуальная машина](../../../computing/iaas/tariffication#iaas-tariffication): в качестве промежуточного хоста (если используется).
+- [Публичный IP-адрес](../../../networks/vnet/tariffication#vnet-tariffication): для промежуточного хоста (если используется).
 
-## {heading(Не тарифицируется)[id=bare-metal-non-tariffication-resources]}
+## Не тарифицируется {params[number=1.2;position=prefix;anchor=bare-metal-non-tariffication-resources]}
 
 - Входящий и исходящий трафик.
-- Образы Bare Metal от {var(cloud)}, не требующие дополнительной лицензии.
+- Образы Bare Metal от VK Cloud, не требующие дополнительной лицензии.
 
-## {heading(Пример расчета стоимости аренды)[id=bare-metal-billing-example]}
+## Пример расчета стоимости аренды {params[number=1.3;position=prefix;anchor=bare-metal-billing-example]}
 
 Начиная с момента передачи сервера в аренду с лицевого счета списывается стоимость аренды за каждый час использования из расчета 720 часов в месяц.
 

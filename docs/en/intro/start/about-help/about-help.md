@@ -2,7 +2,11 @@
 
 VK Cloud documentation contains the special **Bookmarks** section for the quick access to favorite articles.
 
-{note:info}Bookmarks are saved within the current browser only.{/note}
+<info>
+
+Bookmarks are saved within the current browser only.
+
+</info>
 
 To open the **Bookmarks** section, click the ![ ](../assets/bookmark-icon.svg "inline") icon in the page header.
 
@@ -40,11 +44,23 @@ VK Cloud Documentation uses several ways to highlight different information type
 
 There are three types of info boxes:
 
-{note:info}A hint with additional information that may be helpful.{/note}
+<info>
 
-{note:warn}Information that is important to know before proceeding.{/note}
+A hint with additional information that may be helpful.
 
-{note:err}Critical information related to possible security issues or data loss.{/note}
+</info>
+
+<warn>
+
+Information that is important to know before proceeding.
+
+</warn>
+
+<err>
+
+Critical information related to possible security issues or data loss.
+
+</err>
 
 ### Code blocks
 
@@ -61,9 +77,11 @@ console.log('Hello World');
 
 For large blocks of code and long examples, blocks of hidden text are used:
 
-{cut(A closed block looks like this)}
+<details>
+<summary>A closed block looks like this</summary>
+
 An example of hidden text.
-{/cut}
+</details>
 
 Click the block to see its contents. Click again if you want to hide the text back.
 
@@ -71,24 +89,29 @@ Click the block to see its contents. Click again if you want to hide the text ba
 
 Tabs are used for alternate instructions like commands for different operating systems terminals.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>First tab</tab>
+<tab>Second tab</tab>
+</tablist>
+<tabpanel>
 
-{tab(First tab)}
+
 
 This is what the text looks like on the first tab.
 
 Click the second tab to switch to it.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Second tab)}
+
 
 This is what the text looks like on the second tab.
 
 Click the first tab to switch to it.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 If the tabs contain instruction steps that are executed sequentially, the tabs are numbered.

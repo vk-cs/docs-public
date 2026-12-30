@@ -1,14 +1,8 @@
 {
-  "title": "Тарификация",
-  "shortDescription": "Особенности тарификации сервиса и расчет стоимости",
-  "metaDescription": "Особенности тарификации сервиса Arenadata DB, расчет стоимости.",
-  "sectionTitle": "Тарификация",
-  "icon": "",
-  "weight": 4,
-  "uuid": "e97e4269-6f9d-4c72-a299-892c144a0aff",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Тарификация",
+    "shortDescription": "Особенности тарификации сервиса и расчет стоимости",
+    "metaDescription": "Особенности тарификации сервиса Arenadata DB, расчет стоимости.",
+    "sectionTitle": "Тарификация",
+    "icon": "",
+    "weight": 4
 }

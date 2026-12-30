@@ -1,14 +1,8 @@
 {
-  "title": "Meilisearch орнату",
-  "shortDescription": "Деректерді іздеу және сүзгілеу тапсырмалары үшін Meilisearch орнату",
-  "metaDescription": "VK Cloud Marketplace: мақсатты жобада деректерді іздеу және сүзгілеу тапсырмалары үшін Meilisearch қызметін орнату қадамдары",
-  "sectionTitle": "Meilisearch орнату",
-  "icon": "",
-  "weight": 10,
-  "uuid": "fd9c7f36-0cfc-4d21-b99a-f2d2d46385de",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Meilisearch орнату",
+    "shortDescription": "Деректерді іздеу және сүзгілеу тапсырмалары үшін Meilisearch орнату",
+    "metaDescription": "VK Cloud Marketplace: мақсатты жобада деректерді іздеу және сүзгілеу тапсырмалары үшін Meilisearch қызметін орнату қадамдары",
+    "sectionTitle": "Meilisearch орнату",
+    "icon": "",
+    "weight": 10
 }

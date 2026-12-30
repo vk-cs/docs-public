@@ -1,12 +1,12 @@
 Cloud Networks service allows to work with several network types.
 
-## {heading(Standard network)[id=vnet-net-types-standard-net]}
+## Standard network {params[anchor=vnet-net-types-standard-net]}
 
 _Standard network_ provides access to the subnets with the private IP addresses and exists within a single project.
 
 The standard network, its subnets and ports [can be managed](../../instructions) via management console, OpenStack CLI or Terraform.
 
-## {heading(Shared network)[id=shared_net]}
+## Shared network {params[anchor=shared_net]}
 
 _Shared network_ also provides access to the subnets with the private IP addresses, but exists across several projects.
 
@@ -27,75 +27,98 @@ Only the owner of the network can delete a shared network. Before deleting, you 
 
 Shared network access matrix:
 
-[cols="1,2,2", options="header"]
-|===
-|Action
-|Network owner
-|Network user
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Action</th>
+<th class="tableblock halign-left valign-top">Network owner</th>
+<th class="tableblock halign-left valign-top">Network user</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Viewing a network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Editing a network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Providing access to other projects to a network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Disconnecting a project from a network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available. If the project has added VM ports or [PaaS services](/en/intro/start/concepts/architecture), an error message will appear. Remove all busy ports.
 
-|Viewing a network
-|Available
-|Available
+If the project has file storages, balancers or advanced routers, the shutdown will be performed. At the same time, the services will remain connected to the network, that is, network connectivity between projects will be preserved. It is recommended to remove all file storages, balancers and advanced routers from the disconnected network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deleting a network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available. If there are busy ports on the network (both the network owner's and the network user's projects ), an error message will appear. It is necessary to delete all occupied ports, including service ones</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Viewing subnets</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Creating, editing, deleting subnets</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Viewing ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available. All ports directed to all projects are visible</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available. All project ports are visible. Service ports that are created for file storages, balancers and advanced routers are not visible, since they belong to the network owner’s project</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Creating ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Editing ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Available</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not available</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Deleting ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">You can only delete ports in your project</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">You can only delete ports in your project</p></td>
+</tr>
+</tbody>
+</table>
 
-|Editing a network
-|Available
-|Not available
-
-|Providing access to other projects to a network
-|Available
-|Not available
-
-|Disconnecting a project from a network
-|Available. If the project has added VM ports or [PaaS services](/en/intro/start/concepts/architecture), an error message will appear. Remove all busy ports.
-
-If the project has file storages, balancers or advanced routers, the shutdown will be performed. At the same time, the services will remain connected to the network, that is, network connectivity between projects will be preserved. It is recommended to remove all file storages, balancers and advanced routers from the disconnected network
-|Not available
-
-|Deleting a network
-|Available. If there are busy ports on the network (both the network owner's and the network user's projects ), an error message will appear. It is necessary to delete all occupied ports, including service ones
-|Not available
-
-|Viewing subnets
-|Available
-|Available
-
-|Creating, editing, deleting subnets
-|Available
-|Not available
-
-|Viewing ports
-|Available. All ports directed to all projects are visible
-|Available. All project ports are visible. Service ports that are created for file storages, balancers and advanced routers are not visible, since they belong to the network owner’s project
-
-|Creating ports
-|Available
-|Available
-
-|Editing ports
-|Available
-|Not available
-
-|Deleting ports
-|You can only delete ports in your project
-|You can only delete ports in your project
-|===
-
-## {heading(External network)[id=external_net]}
+## External network {params[anchor=external_net]}
 
 _External network_ (`ext-net`, `internet`) provides access to the subnets with the public IP addresses and exists across all projects. It is used to provide services with the Internet access. See details in the [Network addressing and internet access](../ips-and-inet) section.
 
-{note:info}
+<info>
+
+
 
 In external networks, only IP addresses with a `/32` prefix are allocated.
 
-{/note}
+</info>
 
 It is not possible to edit or delete the subnets of that network. The following operations can be performed via management console, OpenStack CLI or Terraform:
 
 - Assigning the network to a virtual machine.
 - Assigning the network for a router external network connection.
 
-## {heading(Service network)[id=service_net]}
+## Service network {params[anchor=service_net]}
 
 _Service network_ provides network connection between VMs and VK Cloud internal resources. For example, using the service network, you can [connect](/en/networks/vnet/how-to-guides/s3-service-net) to VK Object Storage buckets from a VM without Internet access.
 

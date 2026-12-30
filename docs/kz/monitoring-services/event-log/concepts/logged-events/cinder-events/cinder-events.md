@@ -1,282 +1,394 @@
-# {heading(Cinder компонентінің оқиғалары)[id=event-log-cinder]}
-
-{include(/kz/_includes/_translated_by_ai.md)}
-
-Cloud Audit-ке {ifndef(private-pdf,private-pg-pdf)}[дискілерді және олардың снапшоттарын басқару сервисі](/kz/computing/iaas/instructions/volumes){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../../computing/iaas/instructions/volumes#iaas-volumes)[text=дискілерді және олардың снапшоттарын басқару сервисі]}{/ifdef} жіберетін оқиғалар.
-
-## {heading(Cinder компонентінің v2 оқиғалары)[id=event-log-cinder-v2]}
-
-[cols="2,3", options="header"]
-|===
-|Оқиға
-|Сипаттама
-
-|`force-delete-backup`
-|Резервтік көшірме мәжбүрлі түрде жойылды
-
-|`accept-volume-transfer`
-|Томды (volume transfer) бір пайдаланушыдан екіншісіне беру рұқсат етілді
-
-|`create-volume-transfer`
-|Томды беру жасалды
-
-|`delete-volume-transfer`
-|Томды беру жойылды
-
-|`create-backup`
-|Резервтік көшірме жасалды
-
-|`delete-backup`
-|Резервтік көшірме жойылды
-
-|`restore-backup`
-|Резервтік көшірмеден қалпына келтіру орындалды
-
-|`reset-snapshot-status`
-|Снапшот күйі қалпына келтірілді
-
-|`create-snapshot`
-|Снапшот жасалды
-
-|`update-snapshot-metadata`
-|Снапшот метадеректері жаңартылды
-
-|`update-snapshot`
-|Снапшот жаңартылды
-
-|`delete-snapshot`
-|Снапшот жойылды
-
-|`volume-type-action`
-|Том түрімен әрекет орындалды
-
-|`create-consistency-group`
-|Снапшоттар жасауға арналған консистенттілік тобы жасалды
-
-|`create-consistency-group-from-source`
-|Консистенттілік тобы дереккөзден жасалды
-
-|`delete-consistency-group`
-|Консистенттілік тобы жойылды
-
-|`update-consistency-group`
-|Консистенттілік тобы жаңартылды
-
-|`extend-volume-size`
-|Том өлшемі ұлғайтылды
-
-|`manage-existing-volume`
-|Қолданыстағы том Cinder басқаруына берілді
-
-|`unset-keys-in-qos-specification`
-|QoS спецификациясының кілттері өшірілді
-
-|`set-keys-in-qos-specification`
-|QoS спецификациясының кілттері орнатылды
-
-|`delete-qos-specification`
-|QoS спецификациясы жойылды
-
-|`create-qos-specification`
-|QoS спецификациясы жасалды
-
-|`update-quotas-for-user`
-|Пайдаланушы квоталары жаңартылды
-
-|`delete-quotas-for-user`
-|Пайдаланушы квоталары жойылды
-
-|`update-quotas`
-|Квоталар жаңартылды
-
-|`delete-quotas`
-|Квоталар жойылды
-
-|`create-volume`
-|Том жасалды
-
-|`update-volume`
-|Том жаңартылды
-
-|`delete-volume`
-|Том жойылды
-
-|`create-volume-metadata`
-|Том метадеректері жасалды
-
-|`update-volume-metadata`
-|Том метадеректері жаңартылды
-
-|`delete-consistency-group-snapshot`
-|Консистенттілік тобының снапшоты жойылды
-
-|`create-consistency-group-snapshot`
-|Консистенттілік тобының снапшоты жасалды
-
-|`update-volume-type`
-|Том түрі жаңартылды
-
-|`delete-volume-type`
-|Том түрі жойылды
-
-|`create-volume-type`
-|Том түрі жасалды
-
-|`action-volume`
-|Томмен әрекет орындалды
-|===
-
-## {heading(Cinder компонентінің v3 оқиғалары)[id=event-log-cinder-v3]}
-
-[cols="2,3", options="header"]
-|===
-|Оқиға
-|Сипаттама
-
-|`accept-volume-transfer`
-|Томды (volume transfer) бір пайдаланушыдан екіншісіне беру рұқсат етілді
-
-|`create-volume-transfer`
-|Томды беру жасалды
-
-|`delete-volume-transfer`
-|Томды беру жойылды
-
-|`force-delete-backup`
-|Резервтік көшірме мәжбүрлі түрде жойылды
-
-|`delete-group-snapshot`
-|Топ снапшоты жойылды
-
-|`create-group-snapshot`
-|Топ снапшоты жасалды
-
-|`create-backup`
-|Резервтік көшірме жасалды
-
-|`delete-backup`
-|Резервтік көшірме жойылды
-
-|`restore-backup`
-|Резервтік көшірмеден қалпына келтіру орындалды
-
-|`add-private-volume-type-access-to-project`
-|Жобаға томның жеке түріне қолжетімділік қосылды
-
-|`create-consistency-group`
-|Снапшоттар жасауға арналған консистенттілік тобы жасалды
-
-|`create-consistency-group-from-source`
-|Консистенттілік тобы дереккөзден жасалды
-
-|`delete-consistency-group`
-|Консистенттілік тобы жойылды
-
-|`update-consistency-group`
-|Консистенттілік тобы жаңартылды
-
-|`unset-keys-in-qos-specification`
-|QoS спецификациясының кілттері өшірілді
-
-|`set-keys-in-qos-specification`
-|QoS спецификациясының кілттері орнатылды
-
-|`delete-qos-specification`
-|QoS спецификациясы жойылды
-
-|`create-qos-specification`
-|QoS спецификациясы жасалды
-
-|`extend-volume-size`
-|Том өлшемі ұлғайтылды
-
-|`create-volume`
-|Том жасалды
-
-|`update-volume`
-|Том жаңартылды
-
-|`delete-volume`
-|Том жойылды
-
-|`create-metadata-for-volume`
-|Том метадеректері жасалды
-
-|`update-volume-metadata`
-|Том метадеректері жаңартылды
-
-|`manage-an-existing-volume`
-|Қолданыстағы том Cinder басқаруына берілді
-
-|`reset-snapshot-status`
-|Снапшот күйі қалпына келтірілді
-
-|`update-group-type`
-|Топ түрі өзгертілді
-
-|`create-group-specs-for-group-type`
-|Топ түрі үшін топ спецификациялары жасалды
-
-|`delete-group-type`
-|Топ түрі жойылды
-
-|`create-group-type`
-|Топ түрі жасалды
-
-|`update-quotas-for-user`
-|Пайдаланушы квоталары жаңартылды
-
-|`delete-quotas-for-user`
-|Пайдаланушы квоталары жойылды
-
-|`update-quotas-for-project`
-|Жобаға арналған квоталар жаңартылды
-
-|`delete-quotas-for-project`
-|Жобаға арналған квоталар жойылды
-
-|`update-volume-type`
-|Том түрі жаңартылды
-
-|`delete-volume-type`
-|Том түрі жойылды
-
-|`create-volume-type`
-|Том түрі жасалды
-
-|`create-an-encryption-type`
-|Шифрлау түрі жасалды
-
-|`update-an-encryption-type`
-|Шифрлау түрі жаңартылды
-
-|`create-group`
-|Топ жасалды
-
-|`create-group-from-source`
-|Топ дереккөзден жасалды
-
-|`delete-group`
-|Топ жойылды
-
-|`update-group`
-|Топ жаңартылды
-
-|`create-snapshot`
-|Снапшот жасалды
-
-|`update-snapshot-metadata`
-|Снапшот метадеректері жаңартылды
-
-|`update-snapshot`
-|Снапшот жаңартылды
-
-|`delete-snapshot`
-|Снапшот жойылды
-
-|`delete-consistency-group-snapshot`
-|Консистенттілік тобының снапшоты жойылды
-
-|`create-consistency-group-snapshot`
-|Консистенттілік тобының снапшоты жасалды
-|===
+# Cinder компонентінің оқиғалары {params[number=1;position=prefix;anchor=event-log-cinder]}
+
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Cloud Audit-ке [дискілерді және олардың снапшоттарын басқару сервисі](/kz/computing/iaas/instructions/volumes) жіберетін оқиғалар.
+
+## Cinder компонентінің v2 оқиғалары {params[number=1.1;position=prefix;anchor=event-log-cinder-v2]}
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Оқиға</th>
+<th class="tableblock halign-left valign-top">Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`force-delete-backup`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Резервтік көшірме мәжбүрлі түрде жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`accept-volume-transfer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Томды (volume transfer) бір пайдаланушыдан екіншісіне беру рұқсат етілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-volume-transfer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Томды беру жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-volume-transfer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Томды беру жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-backup`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Резервтік көшірме жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-backup`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Резервтік көшірме жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`restore-backup`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Резервтік көшірмеден қалпына келтіру орындалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`reset-snapshot-status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот күйі қалпына келтірілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-snapshot-metadata`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот метадеректері жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`volume-type-action`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том түрімен әрекет орындалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-consistency-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшоттар жасауға арналған консистенттілік тобы жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-consistency-group-from-source`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобы дереккөзден жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-consistency-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-consistency-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`extend-volume-size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том өлшемі ұлғайтылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`manage-existing-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қолданыстағы том Cinder басқаруына берілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unset-keys-in-qos-specification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS спецификациясының кілттері өшірілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`set-keys-in-qos-specification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS спецификациясының кілттері орнатылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-qos-specification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS спецификациясы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-qos-specification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS спецификациясы жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-quotas-for-user`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пайдаланушы квоталары жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-quotas-for-user`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пайдаланушы квоталары жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-quotas`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Квоталар жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-quotas`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Квоталар жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-volume-metadata`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том метадеректері жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-volume-metadata`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том метадеректері жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-consistency-group-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобының снапшоты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-consistency-group-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобының снапшоты жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-volume-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том түрі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-volume-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том түрі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-volume-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том түрі жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`action-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Томмен әрекет орындалды</p></td>
+</tr>
+</tbody>
+</table>
+
+## Cinder компонентінің v3 оқиғалары {params[number=1.2;position=prefix;anchor=event-log-cinder-v3]}
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 40%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Оқиға</th>
+<th class="tableblock halign-left valign-top">Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`accept-volume-transfer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Томды (volume transfer) бір пайдаланушыдан екіншісіне беру рұқсат етілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-volume-transfer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Томды беру жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-volume-transfer`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Томды беру жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`force-delete-backup`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Резервтік көшірме мәжбүрлі түрде жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-group-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ снапшоты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-group-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ снапшоты жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-backup`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Резервтік көшірме жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-backup`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Резервтік көшірме жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`restore-backup`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Резервтік көшірмеден қалпына келтіру орындалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`add-private-volume-type-access-to-project`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жобаға томның жеке түріне қолжетімділік қосылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-consistency-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшоттар жасауға арналған консистенттілік тобы жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-consistency-group-from-source`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобы дереккөзден жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-consistency-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-consistency-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобы жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unset-keys-in-qos-specification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS спецификациясының кілттері өшірілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`set-keys-in-qos-specification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS спецификациясының кілттері орнатылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-qos-specification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS спецификациясы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-qos-specification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">QoS спецификациясы жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`extend-volume-size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том өлшемі ұлғайтылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-metadata-for-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том метадеректері жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-volume-metadata`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том метадеректері жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`manage-an-existing-volume`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қолданыстағы том Cinder басқаруына берілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`reset-snapshot-status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот күйі қалпына келтірілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-group-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ түрі өзгертілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-group-specs-for-group-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ түрі үшін топ спецификациялары жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-group-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ түрі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-group-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ түрі жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-quotas-for-user`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пайдаланушы квоталары жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-quotas-for-user`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пайдаланушы квоталары жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-quotas-for-project`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жобаға арналған квоталар жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-quotas-for-project`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жобаға арналған квоталар жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-volume-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том түрі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-volume-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том түрі жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-volume-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Том түрі жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-an-encryption-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шифрлау түрі жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-an-encryption-type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шифрлау түрі жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-group-from-source`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ дереккөзден жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-group`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Топ жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-snapshot-metadata`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот метадеректері жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`update-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Снапшот жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`delete-consistency-group-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобының снапшоты жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`create-consistency-group-snapshot`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консистенттілік тобының снапшоты жасалды</p></td>
+</tr>
+</tbody>
+</table>

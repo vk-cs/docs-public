@@ -1,14 +1,8 @@
 {
-  "title": "Kubernetes анықтамалығы",
-  "shortDescription": "Kubernetes-тің негізгі ұғымдары мен объектілері, олармен өзара әрекеттесу мысалдары",
-  "metaDescription": "VK Cloud платформасындағы Managed Containers сервисінің негізгі ұғымдары мен объектілері. Олардың жұмыс істеу қағидаттары және олармен өзара әрекеттесу мысалдары",
-  "sectionTitle": "Kubernetes анықтамалығы",
-  "icon": "",
-  "weight": 8,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "cd621763-2deb-4b4c-8ce2-ac5314f943ba"
+    "title": "Kubernetes анықтамалығы",
+    "shortDescription": "Kubernetes-тің негізгі ұғымдары мен объектілері, олармен өзара әрекеттесу мысалдары",
+    "metaDescription": "VK Cloud платформасындағы Managed Containers сервисінің негізгі ұғымдары мен объектілері. Олардың жұмыс істеу қағидаттары және олармен өзара әрекеттесу мысалдары",
+    "sectionTitle": "Kubernetes анықтамалығы",
+    "icon": "",
+    "weight": 8
 }

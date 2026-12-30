@@ -1,14 +1,8 @@
 {
-  "title": "Практикалық нұсқаулықтар",
-  "shortDescription": "MLflow Deploy сервисін пайдалану мысалдары",
-  "metaDescription": "MLflow Deploy сервисін пайдалану мысалдары.",
-  "sectionTitle": "Практикалық нұсқаулықтар",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "1b595225-e05a-4dd1-bb16-48956b2b6841"
+    "title": "Практикалық нұсқаулықтар",
+    "shortDescription": "MLflow Deploy сервисін пайдалану мысалдары",
+    "metaDescription": "MLflow Deploy сервисін пайдалану мысалдары.",
+    "sectionTitle": "Практикалық нұсқаулықтар",
+    "icon": "",
+    "weight": 3
 }

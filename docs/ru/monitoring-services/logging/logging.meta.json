@@ -1,18 +1,8 @@
 {
-  "title": "Cloud Logging",
-  "shortDescription": "Сервис для сбора и анализа логов",
-  "metaDescription": "Cloud Logging: сбор, хранение и обработка логов в облаке VK Cloud",
-  "sectionTitle": "Cloud Logging",
-  "icon": "",
-  "weight": 1,
-  "uuid": "4271db39-4e48-4408-9f51-c69cfc6a4e8c",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Cloud Logging",
+    "shortDescription": "Сервис для сбора и анализа логов",
+    "metaDescription": "Cloud Logging: сбор, хранение и обработка логов в облаке VK Cloud",
+    "sectionTitle": "Cloud Logging",
+    "icon": "",
+    "weight": 1
 }

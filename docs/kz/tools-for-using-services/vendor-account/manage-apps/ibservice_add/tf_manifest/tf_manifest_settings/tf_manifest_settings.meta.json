@@ -1,13 +1,7 @@
 {
-  "title": "settings.yaml файлы",
-  "shortDescription": "",
-  "metaDescription": "settings.yaml файлы",
-  "sectionTitle": "settings.yaml файлы",
-  "weight": 1,
-  "uuid": "8987cf7f-ddc4-4d22-b950-567678bbacc6",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "settings.yaml файлы",
+    "shortDescription": "",
+    "metaDescription": "settings.yaml файлы",
+    "sectionTitle": "settings.yaml файлы",
+    "weight": 1
 }

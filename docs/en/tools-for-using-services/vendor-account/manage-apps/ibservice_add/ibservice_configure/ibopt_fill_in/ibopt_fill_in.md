@@ -1,14 +1,21 @@
-# {heading(Filling in YAML files of tariff options)[id=IB_option_fill_in]}
+# Filling in YAML files of tariff options {params[number=1;position=prefix;anchor=IB_option_fill_in]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-In the `parameters/<OPTION_NAME>.yaml` files, describe all tariff options (for details, see the section {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)[text=%text]}) that will be used in at least one tariff plan.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+In the `parameters/<OPTION_NAME>.yaml` files, describe all tariff options (for details, see the section [Tariff option types](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)) that will be used in at least one tariff plan.
 
 Each separate YAML file corresponds to one tariff option. It describes the tariff option settings, and for paid options — the cost.
 
 A detailed description of the parameters used to describe tariff options is provided in the section [YAML file of a tariff option](../iboption).
 
-## {heading(Free constant tariff option of the integer type)[id=option_int_const]}
+## Free constant tariff option of the integer type {params[number=1.1;position=prefix;anchor=option_int_const]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -20,7 +27,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `type` — the type of the tariff option. Specify `integer`.
    * `const` — the value of the tariff option.
 
-{caption(Example of describing a constant option of the `integer` type, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing a constant option of the `integer` type, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -32,15 +42,23 @@ schema:
   type: integer
   const: 20
 ```
-{/caption}
 
-{linkto(#pic_option_int_const)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_const]} — Constant tariff option of the integer type)[align=center;position=under;id=pic_option_int_const;number={const(numb_pic_option_int_const)} ]}
-![pic1](../../../assets/Option_int_const_example.png){params[width=40%]}
-{/caption}
+[Figure 1](#pic_option_int_const) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Free tariff option of the integer type with selecting a value from a list)[id=option_int_enum]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_const" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_const_example.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 1 — Constant tariff option of the integer type</div>
+</div>
+
+## Free tariff option of the integer type with selecting a value from a list {params[number=1.2;position=prefix;anchor=option_int_enum]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -53,7 +71,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `enum` — the possible values of the tariff option.
    * `default` — the default value.
 
-{caption(Example of describing an option of the `integer` type with selecting a value from a list, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing an option of the `integer` type with selecting a value from a list, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -65,15 +86,23 @@ schema:
   enum: [3, 5, 7]
   default: 5
 ```
-{/caption}
 
-{linkto(#pic_option_int_enum)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_enum]} — Tariff option of the integer type with selecting a value from a list)[align=center;position=under;id=pic_option_int_enum;number={const(numb_pic_option_int_enum)} ]}
-![pic1](../../../assets/Option_int_enum_example.png){params[width=60%]}
-{/caption}
+[Figure 2](#pic_option_int_enum) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Free tariff option of the integer type with a change step of 1)[id=option_int_step]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_enum" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_enum_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 2 — Tariff option of the integer type with selecting a value from a list</div>
+</div>
+
+## Free tariff option of the integer type with a change step of 1 {params[number=1.3;position=prefix;anchor=option_int_step]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -88,7 +117,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
       If the parameter is not set, the default value will be `0`.
    * `minimum` and `maximum` — the maximum and minimum values of the tariff option (optional).
 
-{caption(Example of describing a free option of the `integer` type with a change step of 1, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing a free option of the `integer` type with a change step of 1, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -101,19 +133,33 @@ schema:
   default: 20
   minimum: 20
 ```
-{/caption}
+
+</div>
+</div>
 
 Figures 3 and 4 show how the option described above will be displayed in the tariff plan configuration wizard.
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_step]} — Free tariff option of the integer type with a change step of 1)[align=center;position=under;id=pic_option_int_step;number={const(numb_pic_option_int_step)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/Option_int_with_step_standart.png)
-{/caption}
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_step_plus]} — Free tariff option of the integer type with a change step of 1, the value increased by 1 step)[align=center;position=under;id=pic_option_int_step_plus;number={const(numb_pic_option_int_step_plus)} ]}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 3 — Free tariff option of the integer type with a change step of 1</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_plus" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/Option_int_with_step_standart1.png)
-{/caption}
 
-## {heading(Free tariff option of the integer type with a custom change step)[id=option_int_with_user_step_free]}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 4 — Free tariff option of the integer type with a change step of 1, the value increased by 1 step</div>
+</div>
+
+## Free tariff option of the integer type with a custom change step {params[number=1.4;position=prefix;anchor=option_int_with_user_step_free]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -125,7 +171,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `unit.size` — the size of the change step.
    * `unit.measurement` — the units of measurement of the tariff option (optional).
 
-   {caption(Example of filling in the `billing` section)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example of filling in the `billing` section</div>
+   <div class="pp-caption-block__content">
+
    ```yaml
    billing:
      base: 25
@@ -133,7 +182,9 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
      unit:
         size: 100
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. In the `schema` section, set the following parameters:
 
    * `description` — the name of the tariff option.
@@ -141,28 +192,49 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `type` — the type of the tariff option. Specify `integer`.
    * `default` — the default value (optional). It is set relative to the standard value of the option:
 
-      * Do not specify the `default` parameter or specify `0` so that the default value equals the standard value ({linkto(#pic_option_int_with_user_step_free)[text=figure %number]}).
+      * Do not specify the `default` parameter or specify `0` so that the default value equals the standard value ([figure 5](#pic_option_int_with_user_step_free)).
 
-         {caption(Figure {counter(pic)[id=numb_pic_option_int_with_user_step_free]} — Free tariff option of the integer type with a custom change step (billing.base = 25, schema.default = 0, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_with_user_step_free;number={const(numb_pic_option_int_with_user_step_free)} ]}
+         <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+         <div id="pic_option_int_with_user_step_free" class="pp-caption-block__anchor"></div>
+         <div class="pp-caption-block__content">
+
          ![pic1](../../../assets/Option_int_with_user_step_free.png)
-         {/caption}
-      * Specify `n` so that the default value is calculated using the formula based on the standard value and the value of `n` ({linkto(#pic_option_int_with_user_step_free1)[text=figure %number]}, {linkto(#pic_option_int_with_user_step_free2)[text=figure %number]}):
+         
+         </div>
+         <div class="pp-caption pp-caption--center pp-caption--under">Figure 5 — Free tariff option of the integer type with a custom change step (billing.base = 25, schema.default = 0, billing.unit.size = 100)</div>
+         </div>
+      * Specify `n` so that the default value is calculated using the formula based on the standard value and the value of `n` ([figure 6](#pic_option_int_with_user_step_free1), [figure 7](#pic_option_int_with_user_step_free2)):
 
          ```txt
          billing.base + n * billing.unit.size
          ```
 
-         {caption(Figure {counter(pic)[id=numb_pic_option_int_with_user_step_free1]} — Free tariff option of the integer type with a custom change step (billing.base = 25, schema.default = 1, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_with_user_step_free1;number={const(numb_pic_option_int_with_user_step_free1)} ]}
-         ![pic1](../../../assets/Option_int_with_user_step_free1.png)
-         {/caption}
+         <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+         <div id="pic_option_int_with_user_step_free1" class="pp-caption-block__anchor"></div>
+         <div class="pp-caption-block__content">
 
-         {caption(Figure {counter(pic)[id=numb_pic_option_int_with_user_step_free2]} — Free tariff option of the integer type with a custom change step (billing.base = 25, schema.default = 2, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_with_user_step_free2;number={const(numb_pic_option_int_with_user_step_free2)} ]}
+         ![pic1](../../../assets/Option_int_with_user_step_free1.png)
+         
+         </div>
+         <div class="pp-caption pp-caption--center pp-caption--under">Figure 6 — Free tariff option of the integer type with a custom change step (billing.base = 25, schema.default = 1, billing.unit.size = 100)</div>
+         </div>
+
+         <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+         <div id="pic_option_int_with_user_step_free2" class="pp-caption-block__anchor"></div>
+         <div class="pp-caption-block__content">
+
          ![pic1](../../../assets/Option_int_with_user_step_free2.png)
-         {/caption}
+         
+         </div>
+         <div class="pp-caption pp-caption--center pp-caption--under">Figure 7 — Free tariff option of the integer type with a custom change step (billing.base = 25, schema.default = 2, billing.unit.size = 100)</div>
+         </div>
 
    * `minimum` and `maximum` — the maximum and minimum values of the tariff option (optional). They are set in the same way as the default value.
 
-{caption(Example of describing a free option of the `integer` type with a custom change step, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing a free option of the `integer` type with a custom change step, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -180,27 +252,34 @@ schema:
   type: integer
   default: 0
 ```
-{/caption}
 
-{note:info}
+</div>
+</div>
 
-A detailed description of the parameters of the `billing` and `schema` sections is provided in the sections {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]} and {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)[text=%text]} respectively.
+<info>
 
-{/note}
 
-## {heading(Prepaid tariff option of the integer type with a change step)[id=option_int_step_prepayed]}
+
+A detailed description of the parameters of the `billing` and `schema` sections is provided in the sections [The billing section](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing) and [The schema section](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema) respectively.
+
+</info>
+
+## Prepaid tariff option of the integer type with a change step {params[number=1.5;position=prefix;anchor=option_int_step_prepayed]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
 1. Specify the `actions` parameter.
-1. In the `billing` section, set the following parameters ({linkto(#pic_option_int_step_prepayed)[text=figure %number]}, {linkto(#pic_option_int_step_prepayed1)[text=figure %number]}, {linkto(#pic_option_int_step_prepayed2)[text=figure %number]}):
+1. In the `billing` section, set the following parameters ([figure 8](#pic_option_int_step_prepayed), [figure 9](#pic_option_int_step_prepayed1), [figure 10](#pic_option_int_step_prepayed2)):
 
    * `base` — the standard value. The standard value is included in the cost of the tariff plan.
    * `cost` — the cost of the change step.
    * `unit.size` — the size of the change step.
    * `unit.measurement` — the units of measurement of the tariff option (optional).
 
-      {caption(Example of filling in the `billing` section)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Example of filling in the `billing` section</div>
+      <div class="pp-caption-block__content">
+
       ```yaml
       billing:
         base: 25
@@ -208,42 +287,72 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
         unit:
            size: 100
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       In the example above, every 100 units of the option in addition to the standard value cost 150 monetary units.
 
-   {caption(Figure {counter(pic)[id=numb_pic_option_int_step_prepayed]} — Paid tariff option of the integer type with a change step (billing.base = 25, billing.cost = 150, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_step_prepayed;number={const(numb_pic_option_int_step_prepayed)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Figure 8 — Paid tariff option of the integer type with a change step (billing.base = 25, billing.cost = 150, billing.unit.size = 100)</div>
+   </div>
 
-   {caption(Figure {counter(pic)[id=numb_pic_option_int_step_prepayed1]} — Paid tariff option of the integer type with a change step, the value increased by 1 step (billing.base = 25, billing.cost = 150, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_step_prepayed1;number={const(numb_pic_option_int_step_prepayed1)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed1" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed1.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Figure 9 — Paid tariff option of the integer type with a change step, the value increased by 1 step (billing.base = 25, billing.cost = 150, billing.unit.size = 100)</div>
+   </div>
 
-   {caption(Figure {counter(pic)[id=numb_pic_option_int_step_prepayed2]} — Paid tariff option of the integer type with a change step, the value increased by 2 steps (billing.base = 25, billing.cost = 150, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_step_prepayed2;number={const(numb_pic_option_int_step_prepayed2)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed2" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed2.png)
-   {/caption}
-1. Fill in the `schema` section in the same way as for a free tariff option with a custom change step (for details, see the section {linkto(../ibopt_fill_in#option_int_with_user_step_free)[text=%text]}).
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Figure 10 — Paid tariff option of the integer type with a change step, the value increased by 2 steps (billing.base = 25, billing.cost = 150, billing.unit.size = 100)</div>
+   </div>
+1. Fill in the `schema` section in the same way as for a free tariff option with a custom change step (for details, see the section [Free tariff option of the integer type with a custom change step](../ibopt_fill_in#option_int_with_user_step_free)).
 
-   If the default value of a tariff option is not equal to the standard value (`schema.default ≠ 0`), then when the user opens the tariff plan configuration wizard, the cost of such a tariff option will be displayed ({linkto(#pic_option_int_step_prepayed3)[text=figure %number]}). The user can reduce the option value to the standard one, which is included in the cost of the tariff plan.
+   If the default value of a tariff option is not equal to the standard value (`schema.default ≠ 0`), then when the user opens the tariff plan configuration wizard, the cost of such a tariff option will be displayed ([figure 11](#pic_option_int_step_prepayed3)). The user can reduce the option value to the standard one, which is included in the cost of the tariff plan.
 
-   {caption(Figure {counter(pic)[id=numb_pic_option_int_step_prepayed3]} — Paid tariff option of the integer type with a change step (billing.base = 25, billing.cost = 150, billing.unit.size = 100, schema.default = 1))[align=center;position=under;id=pic_option_int_step_prepayed3;number={const(numb_pic_option_int_step_prepayed3)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed3" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed3.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Figure 11 — Paid tariff option of the integer type with a change step (billing.base = 25, billing.cost = 150, billing.unit.size = 100, schema.default = 1)</div>
+   </div>
 
-{note:info}
+<info>
 
-A detailed description of the parameters of the `billing` and `schema` sections is provided in the sections {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]} and {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)[text=%text]} respectively.
 
-{/note}
 
-## {heading(Postpaid tariff option of the integer or number type)[id=option_postpayed_ib]}
+A detailed description of the parameters of the `billing` and `schema` sections is provided in the sections [The billing section](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing) and [The schema section](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema) respectively.
 
-{note:warn}
+</info>
 
-The name of the YAML file of a postpaid tariff option must match the `param` value in the API request for submitting metrics (for details, see the section {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)[text=%text]}).
+## Postpaid tariff option of the integer or number type {params[number=1.6;position=prefix;anchor=option_postpayed_ib]}
 
-{/note}
+<warn>
+
+
+
+The name of the YAML file of a postpaid tariff option must match the `param` value in the API request for submitting metrics (for details, see the section [Push model of postpaid billing](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)).
+
+</warn>
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -260,7 +369,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `hint` — the description of the tariff option (optional).
    * `type` — the type of the tariff option. Specify `integer` or `number`.
 
-{caption(Example of describing a postpaid numeric tariff option)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing a postpaid numeric tariff option</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - resource_usages
@@ -275,15 +387,23 @@ schema:
   description: Storage in the Cyberprotect data center for Cloud Backup products
   type: number
 ```
-{/caption}
 
-{linkto(#pic_option_postpayed_ib)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard. One unit of the tariff option costs 7 monetary units.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_postpayed_ib]} — Postpaid tariff option)[align=center;position=under;id=pic_option_postpayed_ib;number={const(numb_pic_option_postpayed_ib)} ]}
-![pic1](../../../assets/option_postpayed_ib.png){params[width=75%]}
-{/caption}
+[Figure 12](#pic_option_postpayed_ib) shows how the option described above will be displayed in the tariff plan configuration wizard. One unit of the tariff option costs 7 monetary units.
 
-## {heading(Free constant tariff option of the string type)[id=option_string]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_postpayed_ib" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/option_postpayed_ib.png" alt="pic1" class="pp-img--align-left" width="75%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 12 — Postpaid tariff option</div>
+</div>
+
+## Free constant tariff option of the string type {params[number=1.7;position=prefix;anchor=option_string]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -295,7 +415,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `type` — the type of the tariff option. Specify `string`.
    * `const` — the value of the tariff option.
 
-{caption(Example of describing a constant option of the `string` type, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing a constant option of the `string` type, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -306,15 +429,23 @@ schema:
   type: string
   const: admin@example.ru
 ```
-{/caption}
 
-{linkto(#pic_option_string)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_string]} — Constant tariff option of the string type)[align=center;position=under;id=pic_option_string;number={const(numb_pic_option_string)} ]}
-![pic1](../../../assets/Option_string_const_example.png){params[width=60%]}
-{/caption}
+[Figure 13](#pic_option_string) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Free tariff option of the string type with value input)[id=option_string_input]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_string" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_string_const_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 13 — Constant tariff option of the string type</div>
+</div>
+
+## Free tariff option of the string type with value input {params[number=1.8;position=prefix;anchor=option_string_input]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -325,9 +456,12 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `hint` — the description of the tariff option (optional).
    * `type` — the type of the tariff option. Specify `string`.
    * `default` — the default value.
-   * Additional parameters provided in the section {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_string)[text=%text]} (optional).
+   * Additional parameters provided in the section [The schema section for a tariff option of the string type](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_string) (optional).
 
-{caption(Example of describing an option of the `string` type with value input, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing an option of the `string` type with value input, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -338,15 +472,23 @@ schema:
   hint: Email for issuing an SSL certificate
   type: string
 ```
-{/caption}
 
-{linkto(#pic_option_string_input)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_string_input]} — Tariff option of the string type with value input)[align=center;position=under;id=pic_option_string_input;number={const(numb_pic_option_string_input)} ]}
-![pic1](../../../assets/Option_string_input.png){params[width=40%]}
-{/caption}
+[Figure 14](#pic_option_string_input) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Free tariff option of the string type with selecting a value from a list)[id=option_string_enum]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_string_input" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_string_input.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 14 — Tariff option of the string type with value input</div>
+</div>
+
+## Free tariff option of the string type with selecting a value from a list {params[number=1.9;position=prefix;anchor=option_string_enum]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -359,7 +501,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `enum` — the possible values of the tariff option.
    * `default` — the default value.
 
-{caption(Example of describing an option of the `string` type with selecting a value from a list, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing an option of the `string` type with selecting a value from a list, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -372,15 +517,23 @@ schema:
   enum: ["Ubuntu 20.4", "Windows 8.1", "Windows 10"]
   default: Windows 8.1
 ```
-{/caption}
 
-{linkto(#pic_option_string_enum)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_string_enum]} — Tariff option of the string type with selecting a value from a list)[align=center;position=under;id=pic_option_string_enum;number={const(numb_pic_option_string_enum)} ]}
-![pic1](../../../assets/Option_string_enum_example.png){params[width=55%]}
-{/caption}
+[Figure 15](#pic_option_string_enum) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Free constant tariff option of the boolean type)[id=option_bool_const]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_string_enum" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_string_enum_example.png" alt="pic1" class="pp-img--align-left" width="55%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 15 — Tariff option of the string type with selecting a value from a list</div>
+</div>
+
+## Free constant tariff option of the boolean type {params[number=1.10;position=prefix;anchor=option_bool_const]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -392,7 +545,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `type` — the type of the tariff option. Specify `boolean`.
    * `const` — the value of the tariff option.
 
-{caption(Example of describing a constant option of the `boolean` type, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing a constant option of the `boolean` type, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -404,15 +560,23 @@ schema:
   type: boolean
   const: false
 ```
-{/caption}
 
-{linkto(#pic_option_bool_const)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_bool_const]} — Constant tariff option of the boolean type (const = false))[align=center;position=under;id=pic_option_bool_const;number={const(numb_pic_option_bool_const)} ]}
-![pic1](../../../assets/Option_bool_const.png){params[width=40%]}
-{/caption}
+[Figure 16](#pic_option_bool_const) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Free boolean toggle tariff option)[id=option_bool]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool_const" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_bool_const.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 16 — Constant tariff option of the boolean type (const = false)</div>
+</div>
+
+## Free boolean toggle tariff option {params[number=1.11;position=prefix;anchor=option_bool]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -426,7 +590,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
       If the `default` parameter is not set, the default value will be `false`.
 
-{caption(Example description of a free `boolean` toggle option, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example description of a free `boolean` toggle option, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -438,15 +605,23 @@ schema:
   type: boolean
   default: true
 ```
-{/caption}
 
-{linkto(#pic_option_bool)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_bool]} — Boolean toggle tariff option)[align=center;position=under;id=pic_option_bool;number={const(numb_pic_option_bool)} ]}
-![pic1](../../../assets/Option_bool.png){params[width=50%]}
-{/caption}
+[Figure 17](#pic_option_bool) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Prepaid boolean toggle tariff option)[id=option_bool_paid]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_bool.png" alt="pic1" class="pp-img--align-left" width="50%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 17 — Boolean toggle tariff option</div>
+</div>
+
+## Prepaid boolean toggle tariff option {params[number=1.12;position=prefix;anchor=option_bool_paid]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -462,7 +637,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
 1. In the `billing` section, set the `cost` parameter — the cost of the option when the toggle is in the active position.
 
-{caption(Example description of a paid `boolean` toggle option, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example description of a paid `boolean` toggle option, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -477,15 +655,23 @@ schema:
 billing:
   cost: 50
 ```
-{/caption}
 
-{linkto(#pic_option_bool_paid)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_bool_paid]} — Paid boolean toggle tariff option)[align=center;position=under;id=pic_option_bool_paid;number={const(numb_pic_option_bool_paid)} ]}
-![pic1](../../../assets/option_bool_paid.png){params[width=90%]}
-{/caption}
+[Figure 18](#pic_option_bool_paid) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Datasource tariff option (VM type))[id=option_datasource_flavor]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool_paid" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/option_bool_paid.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 18 — Paid boolean toggle tariff option</div>
+</div>
+
+## Datasource tariff option (VM type) {params[number=1.13;position=prefix;anchor=option_datasource_flavor]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -496,9 +682,12 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `hint` — the description of the tariff option (optional).
    * `type` — the type of the tariff option. Specify `string`.
    * `datasource.type` — the type of the cloud platform entity. Specify `flavor`.
-   * `datasource.filter` — filters (optional). The available filters are described in the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+   * `datasource.filter` — filters (optional). The available filters are described in the section [The schema section for a datasource-type tariff option](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
 
-{caption(Example description of a `datasource` option for the VM type, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example description of a `datasource` option for the VM type, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -510,15 +699,23 @@ schema:
   datasource:
     type: flavor
 ```
-{/caption}
 
-{linkto(#pic_option_datasource_flavor)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_datasource_flavor]} — Datasource tariff option (VM type))[align=center;position=under;id=pic_option_datasource_flavor;number={const(numb_pic_option_datasource_flavor)} ]}
-![pic1](../../../assets/Option_datasource_flavor.png){params[width=45%]}
-{/caption}
+[Figure 19](#pic_option_datasource_flavor) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Datasource tariff option (availability zone))[id=option_datasource_az]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_flavor" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_flavor.png" alt="pic1" class="pp-img--align-left" width="45%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 19 — Datasource tariff option (VM type)</div>
+</div>
+
+## Datasource tariff option (availability zone) {params[number=1.14;position=prefix;anchor=option_datasource_az]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -528,10 +725,13 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `description` — the name of the tariff option.
    * `hint` — the description of the tariff option (optional).
    * `type` — the type of the tariff option. Specify `string`.
-   * `default` — the default value (optional). The available values are described in the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+   * `default` — the default value (optional). The available values are described in the section [The schema section for a datasource-type tariff option](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
    * `datasource.type` — the type of the cloud platform entity. Specify `az`.
 
-{caption(Example description of a `datasource` option for the availability zone, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example description of a `datasource` option for the availability zone, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -544,15 +744,23 @@ schema:
   datasource:
     type: az
 ```
-{/caption}
 
-{linkto(#pic_option_datasource_az)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_datasource_az]} — Datasource tariff option (availability zone))[align=center;position=under;id=pic_option_datasource_az;number={const(numb_pic_option_datasource_az)} ]}
-![pic1](../../../assets/Option_datasource_az.png){params[width=45%]}
-{/caption}
+[Figure 20](#pic_option_datasource_az) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Datasource tariff option (subnet))[id=option_datasource_subnet]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_az" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_az.png" alt="pic1" class="pp-img--align-left" width="45%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 20 — Datasource tariff option (availability zone)</div>
+</div>
+
+## Datasource tariff option (subnet) {params[number=1.15;position=prefix;anchor=option_datasource_subnet]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -564,7 +772,10 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `type` — the type of the tariff option. Specify `string`.
    * `datasource.type` — the type of the cloud platform entity. Specify `subnet`.
 
-{caption(Example description of a `datasource` option for the subnet, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example description of a `datasource` option for the subnet, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -576,15 +787,23 @@ schema:
   datasource:
     type: subnet
 ```
-{/caption}
 
-{linkto(#pic_option_datasource_subnet)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_datasource_subnet]} — Datasource tariff option (subnet))[align=center;position=under;id=pic_option_datasource_subnet;number={const(numb_pic_option_datasource_subnet)} ]}
-![pic1](../../../assets/Option_datasource_subnet.png){params[width=40%]}
-{/caption}
+[Figure 21](#pic_option_datasource_subnet) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Datasource tariff option (network))[id=option_datasource_net]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_subnet" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_subnet.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 21 — Datasource tariff option (subnet)</div>
+</div>
+
+## Datasource tariff option (network) {params[number=1.16;position=prefix;anchor=option_datasource_net]}
 
 Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
 
@@ -598,9 +817,12 @@ Fill in the `parameters/<OPTION_NAME>.yaml` file as follows:
    * `datasource.value_is` — the type of information output. The available values are:
       * `uuid` — display the network UUID.
       * `name` — display the network name.
-   * `datasource.filter` — filters (optional). The available filters are described in the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+   * `datasource.filter` — filters (optional). The available filters are described in the section [The schema section for a datasource-type tariff option](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
 
-{caption(Example description of a `datasource` option for the network, `YAML` format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example description of a `datasource` option for the network, `YAML` format</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -617,15 +839,23 @@ schema:
       kind: private
       shared: false
 ```
-{/caption}
 
-{linkto(#pic_option_datasource_net)[text=Figure %number]} shows how the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_datasource_net]} — Datasource tariff option (network))[align=center;position=under;id=pic_option_datasource_net;number={const(numb_pic_option_datasource_net)} ]}
-![pic1](../../../assets/Option_datasource_net.png){params[width=55%]}
-{/caption}
+[Figure 22](#pic_option_datasource_net) shows how the option described above will be displayed in the tariff plan configuration wizard.
 
-## {heading(Describing a disk using tariff option files)[id=IBoption_fill_in_volume]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_net" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_net.png" alt="pic1" class="pp-img--align-left" width="55%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 22 — Datasource tariff option (network)</div>
+</div>
+
+## Describing a disk using tariff option files {params[number=1.17;position=prefix;anchor=IBoption_fill_in_volume]}
 
 A disk is described by two tariff options (two separate YAML files):
 
@@ -642,14 +872,17 @@ To describe a disk:
       * `description` — the name of the tariff option.
       * `hint` — the description of the tariff option (optional).
       * `type` — the type of the tariff option. Specify `string`.
-      * `default` — the default value (optional). The available values are described in the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+      * `default` — the default value (optional). The available values are described in the section [The schema section for a datasource-type tariff option](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
       * `tag` — a tag. The tag links the option describing the disk type with the option describing the disk size.
       * `datasource.type` — the type of the cloud platform entity. Specify `volume_type`.
-      * `datasource.filter` — filters (optional). The available filters are described in the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+      * `datasource.filter` — filters (optional). The available filters are described in the section [The schema section for a datasource-type tariff option](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
 
          If no filters are specified, all disk types supported by the cloud platform will be displayed.
 
-   {caption(Example description of a `datasource` option for the disk type, `YAML` format)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example description of a `datasource` option for the disk type, `YAML` format</div>
+   <div class="pp-caption-block__content">
+
    ```yaml
    actions:
    - create
@@ -666,7 +899,9 @@ To describe a disk:
          disk_class:
            enum: ["ssd", "hdd"]
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. In a separate `parameters/<OPTION_NAME>.yaml` file, describe the disk size using an `integer` type tariff option with a change step of 1:
 
    1. Specify the `actions` parameter.
@@ -679,13 +914,20 @@ To describe a disk:
       * `maximum` and `minimum` — the maximum and minimum values (optional).
       * `tag` — a tag. The value must be the same as in the file describing the disk type.
 
-      {note:info}
+      <info>
+
+      
 
       Disk size is measured in GB.
 
-      {/note}
+      
 
-   {caption(Example description of the disk size using an `integer` type tariff option with a change step of 1, `YAML` format)[align=left;position=above]}
+      </info>
+
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example description of the disk size using an `integer` type tariff option with a change step of 1, `YAML` format</div>
+   <div class="pp-caption-block__content">
+
    ```yaml
    actions:
    - create
@@ -698,16 +940,26 @@ To describe a disk:
      minimum: 100
      tag: disk1
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
-{note:warn}
+<warn>
+
+
 
 The cost of the disk is determined by the cloud platform tariffs, so it cannot be set in the tariff option description.
 
-{/note}
+</warn>
 
-{linkto(#pic_option_fill_in_volume)[text=Figure %number]} shows how the options described above (disk type and size) will be displayed in the tariff plan configuration wizard.
+[Figure 23](#pic_option_fill_in_volume) shows how the options described above (disk type and size) will be displayed in the tariff plan configuration wizard.
 
-{caption(Figure {counter(pic)[id=numb_pic_option_fill_in_volume]} — Integer and datasource type tariff options that allow configuring the disk size and type)[align=center;position=under;id=pic_option_fill_in_volume;number={const(numb_pic_option_fill_in_volume)} ]}
-![pic1](../../../assets/Option_datasource_volume.png){params[width=40%]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_fill_in_volume" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_volume.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 23 — Integer and datasource type tariff options that allow configuring the disk size and type</div>
+</div>

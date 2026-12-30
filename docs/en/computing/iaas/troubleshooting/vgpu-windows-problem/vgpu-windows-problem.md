@@ -1,6 +1,13 @@
-# {heading(Video adapter error code 12 on a VM with vGPU)[id=iaas-vgpu-windows-problem]}
+# Video adapter error code 12 on a VM with vGPU {params[number=1;position=prefix;anchor=iaas-vgpu-windows-problem]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 On a VM with [vGPU](/en/computing/gpu/concepts/vgpu) and Windows built from a custom image, Device Manager shows an error in the video adapter properties:
 
@@ -10,7 +17,7 @@ This device cannot find enough free resources that it can use (Code 12)
 
 The problem occurs if the image does not have the `hw_video_model=none` [meta tag](/en/computing/iaas/instructions/images/image-metadata) set. In this case, the hypervisor additionally emulates a built-in video adapter for the VM, which conflicts with the vGPU video adapter during resource allocation. Because of the conflict, the vGPU driver cannot initialize correctly.
 
-### {heading(Solution)[id=iaas-vgpu-windows-problem-decision]}
+### Solution {params[anchor=iaas-vgpu-windows-problem-decision]}
 
 You cannot change the meta tag for an existing VM. You need to recreate the VM from an image with the meta tag set.
 

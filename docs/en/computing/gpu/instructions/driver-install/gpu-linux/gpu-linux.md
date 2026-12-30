@@ -1,14 +1,16 @@
-# {heading(Installing the Linux GPU driver)[id=gpu-instructions-driver-install-gpu-linux]}
+# Installing the Linux GPU driver {params[number=1;position=prefix;anchor=gpu-instructions-driver-install-gpu-linux]}
 
-{note:info}
+<info>
+
+
 
 Installing the GPU driver on a VM with Windows OS is done interactively using an installer file from the [manufacturer's website](https://www.nvidia.com/en-us/drivers/).
 
-{/note}
+</info>
 
 1. Check your VM's configuration type:
 
-   1. [Go](https://msk.cloud.vk.com/app/en/) to your {var(cloud)} management console.
+   1. [Go](https://msk.cloud.vk.com/app/en/) to your VK Cloud management console.
    1. Go to **Cloud Computing** → **Virtual Machines**.
    1. In the list, find the VM for which you need to install the GPU driver. Make sure the **Type** column shows a dedicated GPU configuration flavor.
 
@@ -22,20 +24,29 @@ Installing the GPU driver on a VM with Windows OS is done interactively using an
    The following results are possible:
 
    - A `No such file or directory` error means the driver is not installed.
-   - The command output shows a driver version. This means the driver is already installed and the NVIDIA stack was initialized successfully. Go to {linkto(../../driver-update-linux#gpu-instructions-driver-update-linux)[text=%text]}.
-   - `nvidia-smi` runs, but the output shows a `... couldn't communicate with the NVIDIA driver` error. This means the driver is damaged or an incorrect version is used (for example, for [vGPU](../../../concepts/vgpu#flavors)). Reinstall the driver: first {linkto(../../driver-uninstall#gpu-instructions-driver-uninstall-gpu-linux)[text=remove]} the GPU driver, then install it again by repeating the steps in this instruction.
+   - The command output shows a driver version. This means the driver is already installed and the NVIDIA stack was initialized successfully. Go to [Updating the Linux GPU driver](../../driver-update-linux#gpu-instructions-driver-update-linux).
+   - `nvidia-smi` runs, but the output shows a `... couldn't communicate with the NVIDIA driver` error. This means the driver is damaged or an incorrect version is used (for example, for [vGPU](../../../concepts/vgpu#flavors)). Reinstall the driver: first [remove](../../driver-uninstall#gpu-instructions-driver-uninstall-gpu-linux) the GPU driver, then install it again by repeating the steps in this instruction.
 
 1. Install the driver:
 
-   {note:info}
+   <info>
+
+   
 
    The driver is installed from the [NVIDIA CUDA repository](https://developer.download.nvidia.com/compute/cuda/repos/).
 
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Determine your distribution version:
 
@@ -79,9 +90,12 @@ Installing the GPU driver on a VM with Windows OS is done interactively using an
 
       Here `<BRANCH_VERSION>` is the major version number of the driver you need to install. For example, `550`.
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Determine the Red Hat Enterprise Linux version your distribution is based on:
 
@@ -126,9 +140,10 @@ Installing the GPU driver on a VM with Windows OS is done interactively using an
 
       Here `<DRIVER_PACKAGE>` is the package name from the list obtained in the previous step. For example, `cuda-drivers-3:570.211.01-1.el9.x86_64`.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    1. Check that the driver is installed:
 

@@ -1,72 +1,44 @@
-# {heading(Конфигурации инстансов БД)[id=dbaas-work-configs]}
+# Конфигурации инстансов БД {params[number=1;position=prefix;anchor=dbaas-work-configs]}
 
-На платформе {var(cloud)} доступны три типа конфигураций инстансов СУБД. Тип конфигурации определяет, какое количество инстансов БД будет создано и их архитектуру.
+На платформе VK Cloud доступны три типа конфигураций инстансов СУБД. Тип конфигурации определяет, какое количество инстансов БД будет создано и их архитектуру.
 
-{ifdef(public)}
-Для любого типа конфигурации может быть создана реплика — дополнительный инстанс для {linkto(../../instructions/replication#dbaas-replication)[text=репликации]}. Тип диска реплики и его размер может отличаться от мастера и задается отдельно.
+Для любого типа конфигурации может быть создана реплика — дополнительный инстанс для [репликации](../../instructions/replication#dbaas-replication). Тип диска реплики и его размер может отличаться от мастера и задается отдельно.
 
 Реплика может быть преобразована в мастер. В этом случае репликация прекратится, и инстанс превратится в независимый мастер-инстанс, доступный для чтения и записи. Новый мастер-инстанс будет содержать те же данные, что и реплика до конвертации в мастер.
 
 По умолчанию реплики и мастер размещаются в одном ЦОД. Чтобы перенести один из инстансов в другой ЦОД, обратитесь в [техническую поддержку](/ru/contacts).
-{/ifdef}
 
-{ifndef(public)}
-{ifdef(private-pdf, private-pg-pdf)}
-Варианты конфигураций БД приведены в {linkto(#tab_db_config_types)[text=таблице %number]}.
 
-{caption(Таблица {counter(table)[id=numb_tab_db_config_types]} — Типы конфигураций)[align=right;position=above;id=tab_db_config_types;number={const(numb_tab_db_config_types)}]}
-{/ifdef}
-[cols="1,2,2", options="header"]
-|===
-|Конфигурация
-|Описание
-|Использование
-
-|Single
-|Конфигурация содержит единичный инстанс СУБД без реплики
-|Используется для разработки и тестирования
-
-|Master-Replica
-|Конфигурация содержит два инстанса СУБД с репликацией в режиме Master-Replica (active-passive)
-|Используется для ускорения запросов на чтение и запись
-
-|Кластер
-|Кластер БД с синхронной репликацией данных в режиме Master-Master
-|Используется при наличии повышенных требований к надежности и отказоустойчивости системы
-|===
-{ifdef(private-pdf, private-pg-pdf)}
-{/caption}
-{/ifdef}
-{/ifndef}
-
-{ifdef(public)}
-## {heading(Single)[id=dbaas-work-configs-single]}
+## Single {params[number=1.1;position=prefix;anchor=dbaas-work-configs-single]}
 
 Одна виртуальная машина с установленным сервером СУБД выбранного типа. В такой конфигурации инстанс можно останавливать, запускать и перезапускать.
 
-## {heading(Master-Replica)[id=dbaas-work-configs-master-replica]}
+## Master-Replica {params[number=1.2;position=prefix;anchor=dbaas-work-configs-master-replica]}
 
 Две виртуальные машины с установленными серверами СУБД выбранного типа. Инстансы поддерживают синхронную репликацию в режиме `master-replica` (active-passive) и масштабируются отдельно.
 
 Инстанс в конфигурации Master-Replica можно останавливать, запускать и перезапускать.
 
-## {heading(Кластер)[id=dbaas-work-configs-cluster]}
+## Кластер {params[number=1.3;position=prefix;anchor=dbaas-work-configs-cluster]}
 
 Группа виртуальных машин с установленными серверами СУБД выбранного типа, поддерживающие синхронную и асинхронную репликацию данных, с балансировщиком нагрузки. При недоступности мастер-инстанса сработает автоматическое переключение: одна из реплик конвертируется в мастер, а вместо нее будет создана еще одна реплика.
 
-Чтобы повысить отказоустойчивость кластера PostgreSQL, синхронные и асинхронные реплики можно распределять по другим зонам, выбрав {linkto(#dbaas-work-configs-multi-az)[text=мультизональную конфигурацию]}. Для обеспечения высокой доступности кластера PostgreSQL используется служба [Patroni](https://patroni.readthedocs.io/en/latest/index.html).
+Чтобы повысить отказоустойчивость кластера PostgreSQL, синхронные и асинхронные реплики можно распределять по другим зонам, выбрав [мультизональную конфигурацию](#dbaas-work-configs-multi-az). Для обеспечения высокой доступности кластера PostgreSQL используется служба [Patroni](https://patroni.readthedocs.io/en/latest/index.html).
 
 При увеличении размера диска или вертикальном масштабировании изменения применяются ко всем инстансам кластера.
 
 В этой конфигурации инстанс нельзя запустить, перезапустить или остановить.
 
-## {heading(Мультизональный кластер)[id=dbaas-work-configs-multi-az]}
+## Мультизональный кластер {params[number=1.4;position=prefix;anchor=dbaas-work-configs-multi-az]}
 
-{note:info}
+<info>
+
+
 Конфигурация мультизонального кластера доступна только для инстансов PostgreSQL версий 16 и 18.
-{/note}
 
-Отказоустойчивое решение, аналогичное конфигурации {linkto(#dbaas-work-configs-cluster)[text=Кластер]}. Группа виртуальных машин с установленными серверами СУБД распределена между {linkto(../../../../start/concepts/architecture#architecture-az)[text=зонами доступности]}.
+</info>
+
+Отказоустойчивое решение, аналогичное конфигурации [Кластер](#dbaas-work-configs-cluster). Группа виртуальных машин с установленными серверами СУБД распределена между [зонами доступности](../../../../start/concepts/architecture#architecture-az).
 
 Такая конфигурация обеспечивает максимальную доступность и автоматическое восстановление даже при сбое всего ЦОД, что критично для высоконагруженных проектов и сохранности данных.
 
@@ -76,83 +48,66 @@
 - Если количество оставшихся узлов больше, чем количество вышедших из строя узлов, образуется большинство. Назначается новый master-узел, кластер продолжает работу.
 
 Нечетное количество узлов позволяет минимизировать вероятность возникновения ситуации, при которой большинство не образуется.
-{/ifdef}
 
-## {heading(Доступные конфигурации для типов СУБД)[id=dbaas-work-configs-available-configs]}
+## Доступные конфигурации для типов СУБД {params[number=1.5;position=prefix;anchor=dbaas-work-configs-available-configs]}
 
-{ifdef(private-pdf, private-pg-pdf)}
-Конфигурации для БД приведены в {linkto(#tab-db-types)[text=таблице %number]}.
-
-{caption(Таблица {counter(table)[id=numb-tab-db-types]} — Доступные конфигурации для типов СУБД)[align=right;position=above;id=tab-db-types;number={const(numb-tab-db-types)}]}
-{/ifdef}
-[cols="1,1,1,1", options="header"]
-|===
-| Тип СУБД 
-| Single 
-| Master-Replica 
-| Кластер
-
-{ifdef(public)}
-| MySQL
-| ![](../../../../assets/check.svg "inline") 
-| ![](../../../../assets/check.svg "inline") 
-| ![](../../../../assets/check.svg "inline")
-
-| Tarantool
-| ![](../../../../assets/check.svg "inline") 
-| ![](../../../../assets/no.svg "inline") 
-| ![](../../../../assets/check.svg "inline")
-{/ifdef}
-
-| PostgreSQL
-| ![](../../../../assets/check.svg "inline") 
-| ![](../../../../assets/check.svg "inline") 
-| ![](../../../../assets/check.svg "inline") 
-
-| ClickHouse
-| ![](../../../../assets/check.svg "inline") 
-| ![](../../../../assets/no.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-
-{ifdef(public)}
-| Redis
-| ![](../../../../assets/check.svg "inline") 
-| ![](../../../../assets/no.svg "inline") 
-| ![](../../../../assets/check.svg "inline")
-{/ifdef}
-
-{ifndef(public)}
-| Redis
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/no.svg "inline")
-| ![](../../../../assets/no.svg "inline")
-{/ifndef}
-
-{ifdef(public)}
-| MongoDB
-| ![](../../../../assets/check.svg "inline") 
-| ![](../../../../assets/no.svg "inline") 
-| ![](../../../../assets/check.svg "inline")
-
-| OpenSearch
-| ![](../../../../assets/no.svg "inline") 
-| ![](../../../../assets/no.svg "inline") 
-| ![](../../../../assets/check.svg "inline")
-{/ifdef}
-
-{ifdef(private-pg, private-pg-pdf)}
-|Postgres Pro Standard
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/no.svg "inline")
-| ![](../../../../assets/no.svg "inline")
-
-| Postgres Pro Enterprise
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-{/ifdef}
-|===
-
-{ifdef(private-pdf, private-pg-pdf)}
-{/caption}
-{/ifdef}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Тип СУБД</th>
+<th class="tableblock halign-left valign-top"> Single</th>
+<th class="tableblock halign-left valign-top"> Master-Replica</th>
+<th class="tableblock halign-left valign-top"> Кластер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MySQL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Tarantool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PostgreSQL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ClickHouse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Redis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MongoDB</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> OpenSearch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>

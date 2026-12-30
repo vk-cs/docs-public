@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is an official offer of LLC "Digital Cloud" (hereinafter — the "Company") to conclude a user agreement (hereinafter — the "Agreement") with you (hereinafter — the "Customer") for the provision of services granting access to the Cloud Desktop Service (hereinafter — the Service) within the "VK Cloud" Platform (hereinafter — the "Platform"), under the terms set forth in this Agreement.
 

@@ -1,14 +1,8 @@
 {
-  "title": "Kgateway пайдалану",
-  "shortDescription": "Кіріс HTTP-трафигін тестілік қолданбаға қайта бағыттау үшін Kgateway қалай пайдалану керек",
-  "metaDescription": "Managed Containers ішіндегі Kgateway аддонын қалай баптау керек: Gateway және HTTPRoute жасау, трафикті бағыттау және httpbin сервисін тексеру",
-  "sectionTitle": "Kgateway пайдалану",
-  "icon": "",
-  "weight": 14,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "72ccb266-4769-4901-abcd-e9dfaf931ebc"
+    "title": "Kgateway пайдалану",
+    "shortDescription": "Кіріс HTTP-трафигін тестілік қолданбаға қайта бағыттау үшін Kgateway қалай пайдалану керек",
+    "metaDescription": "Managed Containers ішіндегі Kgateway аддонын қалай баптау керек: Gateway және HTTPRoute жасау, трафикті бағыттау және httpbin сервисін тексеру",
+    "sectionTitle": "Kgateway пайдалану",
+    "icon": "",
+    "weight": 14
 }

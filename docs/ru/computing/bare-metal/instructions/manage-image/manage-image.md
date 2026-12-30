@@ -1,17 +1,22 @@
-# {heading(Работа с ISO-образами)[id=bare-metal-manage-image]}
+# Работа с ISO-образами {params[number=1;position=prefix;anchor=bare-metal-manage-image]}
 
 Загрузка ISO-образов в Bare Metal позволит:
 
 - самостоятельно устанавливать желаемую ОС;
 - использовать утилиты, работающие в загрузочной среде. 
 
-## {heading(Загрузка ISO-образа)[id=bare-metal-image-upload]}
+## Загрузка ISO-образа {params[number=1.1;position=prefix;anchor=bare-metal-image-upload]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Образы**.
 1. Нажмите **Создать**.
 1. Выберите **Файл** для параметра **Источник**.
@@ -23,11 +28,12 @@
 
    Во избежание ошибки не закрывайте окно до окончания загрузки.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Загрузите ISO-образ:
 
    ```console
@@ -44,7 +50,9 @@
    - `<НАЗВАНИЕ_ОБРАЗА>` — название, под которым образ будет отображаться в списке образов.
    - `<ПУТЬ_К_ФАЙЛУ>` — полный путь к ISO-файлу на устройстве, включая имя файла. Например, для файла в домашней директории: `~/ubuntu-24.04-live-server-amd64.iso` или `/home/<ИМЯ_ПОЛЬЗОВАТЕЛЯ>/ubuntu-24.04-live-server-amd64.iso`.
 
-   {cut(Пример команды загрузки ISO-образа)}
+   <details>
+   <summary>Пример команды загрузки ISO-образа</summary>
+
 
    Загрузка образа `ubuntu-24.04-live-server-amd64.iso` из текущей директории:
 
@@ -57,7 +65,8 @@
      --private
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Дождитесь завершения загрузки образа.
 
@@ -73,6 +82,5 @@
 
    Загруженный образ можно определить по идентификатору `id` из вывода команды `openstack image create` или по имени, указанному при загрузке вместо `<НАЗВАНИЕ_ОБРАЗА>`.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

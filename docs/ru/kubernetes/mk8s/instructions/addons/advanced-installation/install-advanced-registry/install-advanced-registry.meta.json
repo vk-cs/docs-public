@@ -1,14 +1,8 @@
 {
-  "title": "Docker Registry",
-  "shortDescription": "",
-  "metaDescription": "Настройка и установка аддона реестра Docker.",
-  "sectionTitle": "Docker Registry",
-  "icon": "",
-  "weight": 50,
-  "uuid": "a7d0eb8d-b988-47bb-b2a6-c79956949b16",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Docker Registry",
+    "shortDescription": "",
+    "metaDescription": "Настройка и установка аддона реестра Docker.",
+    "sectionTitle": "Docker Registry",
+    "icon": "",
+    "weight": 50
 }

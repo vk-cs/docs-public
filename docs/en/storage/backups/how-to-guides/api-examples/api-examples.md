@@ -43,7 +43,9 @@ curl -X GET \
 https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans
 ```
 
-{cut(Response example)}
+<details>
+<summary>Response example</summary>
+
 
 ```json
 {
@@ -65,8 +67,7 @@ https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans
     ]
 }
 ```
-
-{/cut}
+</details>
 
 ## Create new backup plan for VM
 
@@ -81,7 +82,9 @@ curl -X GET \
     https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/providers
 ```
 
-{cut(Response example)}
+<details>
+<summary>Response example</summary>
+
 
 ```json
 {
@@ -95,8 +98,7 @@ curl -X GET \
     ]
 }
 ```
-
-{/cut}
+</details>
 
 ### 2. Create backup plan
 
@@ -127,7 +129,9 @@ curl -X POST \
         https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans
 ```
 
-{cut(Response example)}
+<details>
+<summary>Response example</summary>
+
 
 ```json
 {
@@ -148,8 +152,7 @@ curl -X POST \
     }
 }
 ```
-
-{/cut}
+</details>
 
 ### 3. Create trigger
 
@@ -174,7 +177,9 @@ curl -s -X POST \
     https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/triggers
 ```
 
-{cut(Response example)}
+<details>
+<summary>Response example</summary>
+
 
 ```json
 {
@@ -191,5 +196,4 @@ curl -s -X POST \
     }
 }
 ```
-
-{/cut}
+</details>

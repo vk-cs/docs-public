@@ -1,8 +1,15 @@
-# {heading(Preparatory operations)[id=ibservice_upload_prepare]}
+# Preparatory operations {params[number=1;position=prefix;anchor=ibservice_upload_prepare]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-The user uploading the service package to the marketplace must have an account (management console) in the cloud platform. Registration instructions are provided in the section [Registration in {var(cloud)}](/en/intro/onboarding/account).
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+The user uploading the service package to the marketplace must have an account (management console) in the cloud platform. Registration instructions are provided in the section [Registration in VK Cloud](/en/intro/onboarding/account).
 
 Send an email to [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) with the following information:
 
@@ -16,8 +23,10 @@ Send an email to [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) wit
 
    A service key will be sent in the reply email. By default, its validity period is 1 year. The service key contains the marketplace test and public namespaces in which the service will be available.
 
-{note:info}
+<info>
+
+
 
 The OpenStack PID must be in the list of providers in order to test the Terraform manifests locally and with the deployment system.
 
-{/note}
+</info>

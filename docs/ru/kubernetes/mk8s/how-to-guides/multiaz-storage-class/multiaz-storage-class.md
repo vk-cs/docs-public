@@ -1,14 +1,17 @@
-# {heading(Использование мультизональных классов хранения)[id=mk8s-multiaz-storage-class]}
+# Использование мультизональных классов хранения {params[number=1;position=prefix;anchor=mk8s-multiaz-storage-class]}
 
-Используйте преднастроенные мультизональные {linkto(../../concepts/storage#mk8s-storage-storage-classes)[text=классы хранения]}, чтобы Kubernetes при планировании пода {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs-prepare)[text=динамически подготавливал]} для него {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)[text=постоянный том (PV)]}, расположенный в той же зоне доступности, что и сам под. В Kubernetes за такое планирование пода отвечает механизм [Topology Spread Constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/). Он помогает повысить отказоустойчивость и обеспечить высокую доступность (high availability) кластера за счет распределения рабочей нагрузки ([workload](https://kubernetes.io/docs/concepts/workloads/)) между разными {linkto(../../../../start/concepts/architecture#architecture-az)[text=зонами доступности]}.
+Используйте преднастроенные мультизональные [классы хранения](../../concepts/storage#mk8s-storage-storage-classes), чтобы Kubernetes при планировании пода [динамически подготавливал](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs-prepare) для него [постоянный том (PV)](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs), расположенный в той же зоне доступности, что и сам под. В Kubernetes за такое планирование пода отвечает механизм [Topology Spread Constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/). Он помогает повысить отказоустойчивость и обеспечить высокую доступность (high availability) кластера за счет распределения рабочей нагрузки ([workload](https://kubernetes.io/docs/concepts/workloads/)) между разными [зонами доступности](../../../../start/concepts/architecture#architecture-az).
 
-## {heading(Подготовительные шаги)[id=mk8s-multiaz-storage-class-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-multiaz-storage-class-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=managed]}
-1. {linkto(../../connect/kubectl#mk8s-kubectl)[text=Установите и настройте]} `kubectl`, если это еще не сделано.
-1. {linkto(../../connect/kubectl#mk8s-kubectl-check-connection)[text=Подключитесь]} к кластеру при помощи `kubectl`.
 
-## {heading(1. Добавьте мультизональный класс хранения (StorageClass) для PV)[id=maz-storageclass]}
+
+
+1. [Создайте](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер актуальной версии, если это еще не сделано.
+1. [Установите и настройте](../../connect/kubectl#mk8s-kubectl) `kubectl`, если это еще не сделано.
+1. [Подключитесь](../../connect/kubectl#mk8s-kubectl-check-connection) к кластеру при помощи `kubectl`.
+
+## 1. Добавьте мультизональный класс хранения (StorageClass) для PV {params[number=1.2;position=prefix;anchor=maz-storageclass]}
 
 1. Создайте файл манифеста для `StorageClass`, например `csi-ceph-ssd.yaml`, и добавьте в него следующее содержимое:
 
@@ -25,7 +28,7 @@
    allowVolumeExpansion: true
    ```
    Здесь: 
-   - `type: ceph-ssd` описывает {linkto(../../concepts/storage#mk8s-storage-storage-classes)[text=тип диска]} для PV. 
+   - `type: ceph-ssd` описывает [тип диска](../../concepts/storage#mk8s-storage-storage-classes) для PV. 
    - `volumeBindingMode: WaitForFirstConsumer` откладывает создание и привязку PV до момента, когда будет создан первый под, использующий соответствующий PVC. Так этот под будет сначала запланирован на узел, и только после этого Kubernetes создаст для него PV той же зоне доступности, что и узел. Это позволит избежать ситуации, при которой под и PV окажутся в разных зонах доступности.
 
       Если после первого запуска вы попытаетесь перенести этот под в другую зону доступности, вы получите ошибку, содержащую похожий текст:
@@ -42,11 +45,13 @@
    kubectl apply -f csi-ceph-ssd.yaml
    ```
 
-## {heading(2. Создайте приложение)[id=mk8s-multiaz-storage-class-app]}
+## 2. Создайте приложение {params[number=1.3;position=prefix;anchor=mk8s-multiaz-storage-class-app]}
 
 1. Создайте файл манифеста для контроллера рабочей нагрузки типа `StatefulSet` для пространства имен `test-statefulset`:
 
-   {cut(test-statefulset.yaml)}
+   <details>
+   <summary>test-statefulset.yaml</summary>
+
    ```yaml
    apiVersion: v1
    kind: Namespace
@@ -95,7 +100,8 @@
                storage: 1Gi
            storageClassName: csi-ceph-ssd
    ```
-   {/cut}
+   
+   </details>
 
    Здесь:
 
@@ -147,26 +153,38 @@
       pvc-f32f486e-75e9-4ba5-b553-ffbbad180b91   ...   Bound     csi-ceph-ssd   ...   test-multiaz-node-group-ud1-1
       ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-multiaz-storage-class-delete-resources]}
+## Удалите неиспользуемые ресурсы {params[number=1.4;position=prefix;anchor=mk8s-multiaz-storage-class-delete-resources]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы мультизональных классов хранения, вам больше не нужны, удалите их:
 
 1. Удалите созданное пространство имен `test-statefulset` и связанные с ним ресурсы:
 
-   {tabs}
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns test-statefulset
    ```
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns test-statefulset; `
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-1. {linkto(../../concepts/storage#mk8s-storage-reclaim-policies)[text=Удалите]} созданные PV.
+1. [Удалите](../../concepts/storage#mk8s-storage-reclaim-policies) созданные PV.
 
-{include(/ru/_includes/_delete-test-cluster-short.md)}
+
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

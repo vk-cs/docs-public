@@ -1,12 +1,22 @@
-# {heading(Connection to {var(cloud)} via Cloud Direct Connect in a fault-tolerant VRRP configuration)[id=directconnect-dc-vrrp]}
+# Connection to VK Cloud via Cloud Direct Connect in a fault-tolerant VRRP configuration {params[number=1;position=prefix;anchor=directconnect-dc-vrrp]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:info}
-{var(cloud)} allows you to configure different {linkto(../../../vnet/concepts/onpremise-connect#vnet-onpremise-connect)[text=connection options]} to remote infrastructure. The choice of option depends on the project SDN, internet access from the remote infrastructure, and the connection fault tolerance requirements.
-{/note}
 
-Cloud Direct Connect allows you to establish a connection between {var(cloud)} virtual networks and external network infrastructure (for example, your local networks) using a fault-tolerant L3 connection based on the VRRP protocol. For this purpose, a virtual IP address of the network gateway is used (VRRP VIP). If the active router fails, traffic directed to the VRRP VIP is switched to the backup router.
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<info>
+
+
+VK Cloud allows you to configure different [connection options](../../../vnet/concepts/onpremise-connect#vnet-onpremise-connect) to remote infrastructure. The choice of option depends on the project SDN, internet access from the remote infrastructure, and the connection fault tolerance requirements.
+
+</info>
+
+Cloud Direct Connect allows you to establish a connection between VK Cloud virtual networks and external network infrastructure (for example, your local networks) using a fault-tolerant L3 connection based on the VRRP protocol. For this purpose, a virtual IP address of the network gateway is used (VRRP VIP). If the active router fails, traffic directed to the VRRP VIP is switched to the backup router.
 
 Fault tolerance of the L2 connection is ensured by physically duplicating the communication channel in two independent points of presence.
 
@@ -32,13 +42,13 @@ All together, this makes it possible to build a reliable fault-tolerant network 
 
 The network connectivity scheme looks as follows:
 
-![Network connectivity scheme](./assets/cdc-p4.png){params[noBorder=true]}
+<img src="./assets/cdc-p4.png" alt="Network connectivity scheme" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(Preparation steps)[id=directconnect-dc-vrrp-prep]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=directconnect-dc-vrrp-prep]}
 
-1. {linkto(../../../../networks/directconnect/connect#directconnect-connect)[text=Connect]} to the Cloud Direct Connect service if you have not done so already.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=Activate API access]} if you have not done so already.
-1. Make sure the OpenStack client is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]}, and {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
+1. [Connect](../../../../networks/directconnect/connect#directconnect-connect) to the Cloud Direct Connect service if you have not done so already.
+1. [Activate API access](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate) if you have not done so already.
+1. Make sure the OpenStack client is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), and [authenticate](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 1. Make sure the [curl](https://curl.se/docs) and [jq](https://jqlang.org) packages are installed on your computer.
 1. Find out the UUIDs of the connected Cloud Direct Connect network junction networks:
 
@@ -56,44 +66,60 @@ The network connectivity scheme looks as follows:
 
 1. Write down the IP address of the machine in the local infrastructure that will be used to verify connectivity between the networks.
 
-1. Select or {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=create]} a virtual network in your project in {var(cloud)}. The network must not be connected to a router.
+1. Select or [create](../../../../networks/vnet/instructions/net#vnet-net-add) a virtual network in your project in VK Cloud. The network must not be connected to a router.
 
     Write down the following information:
 
     - The subnet name and CIDR.
-    - The IP address that is defined as the default gateway, for example `172.17.0.1`. This address will be used when {linkto(#directconnect-dc-vrrp-set-vrrp)[text=configuring VRRP]}.
+    - The IP address that is defined as the default gateway, for example `172.17.0.1`. This address will be used when [configuring VRRP](#directconnect-dc-vrrp-set-vrrp).
     - The name of the network where the subnet resides.
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Create]} a virtual machine in the selected network. Write down the IP address assigned to it.
+1. [Create](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) a virtual machine in the selected network. Write down the IP address assigned to it.
 1. Make sure all the information required for further work has been collected. In the following steps, the example uses the following data:
 
-   [cols="1,1,1", options="header"]
-   |===
-   |Object
-   |Cloud network
-   |Cloud Direct Connect network
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 33.3333%;">
+   <col style="width: 33.3333%;">
+   <col style="width: 33.3334%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Object</th>
+   <th class="tableblock halign-left valign-top">Cloud network</th>
+   <th class="tableblock halign-left valign-top">Cloud Direct Connect network</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Network</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-net`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">- `external-vni-10XX1`, `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`;
+- `external-vni-10XX2`, `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Subnet</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-subnet`, `172.17.0.0/24`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Virtual machine</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`vkcloud-vm`, `172.17.0.8`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+   </tr>
+   </tbody>
+   </table>
 
-   |Network
-   |`vkcloud-net`
-   |- `external-vni-10XX1`, `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`;
-- `external-vni-10XX2`, `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`
+<info>
 
-   |Subnet
-   |`vkcloud-subnet`, `172.17.0.0/24`
-   |![](../../../../assets/no.svg "inline")
 
-   |Virtual machine
-   |`vkcloud-vm`, `172.17.0.8`
-   |![](../../../../assets/no.svg "inline")
-   |===
+In the example below, an option is considered in which subnets with a `/30` mask are used for the network junction. You can also [create](../../../vnet/instructions/net#vnet-net-subnet-add) standard subnets with a `/24` mask.
 
-{note:info}
-In the example below, an option is considered in which subnets with a `/30` mask are used for the network junction. You can also {linkto(../../../vnet/instructions/net#vnet-net-subnet-add)[text=create]} standard subnets with a `/24` mask.
-{/note}
+</info>
 
 After completing the steps described below, the resulting network connectivity scheme, taking addressing into account, should look as follows:
 
-![Network connectivity scheme with addressing](./assets/cdc-p4address.png){params[noBorder=true]}
+<img src="./assets/cdc-p4address.png" alt="Network connectivity scheme with addressing" class="pp-img--align-left pp-img-noBorder" />
 
 Here:
 
@@ -105,9 +131,9 @@ Here:
 - `Adv.R2` (`AdvancedRouter2`) is the second advanced router in the cloud;
 - `172.17.0.0/24` is the announced CIDR from the cloud.
 
-## {heading({counter(dc-vrrp)}. Add subnets for Cloud Direct Connect)[id=directconnect-dc-vrrp-add-cdc-subnets]}
+## 1. Add subnets for Cloud Direct Connect {params[number=1.2;position=prefix;anchor=directconnect-dc-vrrp-add-cdc-subnets]}
 
-1. To the Cloud Direct Connect network junction network `external-vni-10XX1`, add a {linkto(../../../vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=subnet with a `/30` mask]}.
+1. To the Cloud Direct Connect network junction network `external-vni-10XX1`, add a [subnet with a `/30` mask](../../../vnet/how-to-guides/custom-subnet#vnet-custom-subnet).
 When adding environment variables, specify the parameters:
 
     - `N_CIDR="192.168.0.0/30"`;
@@ -121,7 +147,7 @@ When adding environment variables, specify the parameters:
     - CIDR: `192.168.0.0/30`;
     - UUID: `b2b8468e-aaaa-bbbb-cccc-327c8c2670d4`.
 
-1. To the Cloud Direct Connect network junction network `external-vni-10XX2`, add a {linkto(../../../vnet/how-to-guides/custom-subnet#vnet-custom-subnet)[text=subnet with a `/30` mask]}.
+1. To the Cloud Direct Connect network junction network `external-vni-10XX2`, add a [subnet with a `/30` mask](../../../vnet/how-to-guides/custom-subnet#vnet-custom-subnet).
 When adding environment variables, specify the parameters:
 
     - `N_CIDR="192.168.1.0/30"`;
@@ -135,42 +161,42 @@ When adding environment variables, specify the parameters:
     - CIDR: `192.168.1.0/30`;
     - UUID: `a2b8967e-aaaa-bbbb-cccc-327f9a2670e5`.
 
-## {heading({counter(dc-vrrp)}. Add advanced routers)[id=directconnect-dc-vrrp-add-routers]}
+## 2. Add advanced routers {params[number=1.3;position=prefix;anchor=directconnect-dc-vrrp-add-routers]}
 
-1. {linkto(../../../vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=Create]} the first advanced router with the following parameters:
+1. [Create](../../../vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add) the first advanced router with the following parameters:
 
     - **Name**: in this example, `AdvancedRouter1`;
     - **SNAT**: the option is disabled.
-1. {linkto(../../../vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=Create]} the second advanced router with the following parameters:
+1. [Create](../../../vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add) the second advanced router with the following parameters:
 
     - **Name**: in this example, `AdvancedRouter2`;
     - **SNAT**: the option is disabled.
 
-## {heading({counter(dc-vrrp)}. Configure the network interfaces of the advanced routers)[id=directconnect-dc-vrrp-set-advanced-routers]}
+## 3. Configure the network interfaces of the advanced routers {params[number=1.4;position=prefix;anchor=directconnect-dc-vrrp-set-advanced-routers]}
 
-1. {linkto(../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=Add]} an interface of the first advanced router directed to the cloud network:
+1. [Add](../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add) an interface of the first advanced router directed to the cloud network:
 
     - **Name**: `vkcloud-net-iface1`;
     - **Subnet**: `vkcloud-subnet`;
     - **Interface IP address**: `172.17.0.253`.
-1. {linkto(../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=Add]} an interface of the first advanced router directed to the Cloud Direct Connect network `external-vni-10XX1`:
+1. [Add](../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add) an interface of the first advanced router directed to the Cloud Direct Connect network `external-vni-10XX1`:
 
     - **Name**: `dc-iface1`;
     - **Subnet**: `dc-subnet1`;
     - **Interface IP address**: `192.168.0.1`.
-1. {linkto(../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=Add]} an interface of the second advanced router directed to the cloud network:
+1. [Add](../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add) an interface of the second advanced router directed to the cloud network:
 
     - **Name**: `vkcloud-net-iface2`;
     - **Subnet**: `vkcloud-subnet`;
     - **Interface IP address**: `172.17.0.254`.
 
-1. {linkto(../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=Add]} an interface of the second advanced router directed to the Cloud Direct Connect network `external-vni-10XX2`:
+1. [Add](../../../vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add) an interface of the second advanced router directed to the Cloud Direct Connect network `external-vni-10XX2`:
 
     - **Name**: `dc-iface2`;
     - **Subnet**: `dc-subnet2`;
     - **Interface IP address**: `192.168.1.1`.
 
-## {heading({counter(dc-vrrp)}. Configure the network interfaces of the local network BGP routers)[id=directconnect-dc-vrrp-set-client-routers]}
+## 4. Configure the network interfaces of the local network BGP routers {params[number=1.5;position=prefix;anchor=directconnect-dc-vrrp-set-client-routers]}
 
 1. Make sure the interfaces of the local infrastructure routers (`ClientRouter1`, `ClientRouter2`) connected to the Cloud Direct Connect service are active.
 1. Configure static IP addressing on the routers using free IP addresses from the CIDRs of the Cloud Direct Connect networks.
@@ -182,13 +208,17 @@ When adding environment variables, specify the parameters:
 
 1. (Optional) If the router supports BFD, configure the BFD protocol.
 
-   {note:info}
-   The {var(cloud)} virtual routers support the BFD protocol, which can be used on routers in the local infrastructure to speed up convergence.
-   {/note}
+   <info>
 
-## {heading({counter(dc-vrrp)}. Configure eBGP peering for the first advanced router via the first junction network)[id=directconnect-dc-vrrp-set-first-bgp]}
+   
+   The VK Cloud virtual routers support the BFD protocol, which can be used on routers in the local infrastructure to speed up convergence.
+   
 
-To establish a BGP connection, you need to add dynamic routes and specify BGP neighbors. To configure dynamic routing, use private autonomous system numbers (ASN) from the range `64512`–`65534`. The ASN numbers on the routers in {var(cloud)} and on the remote infrastructure side must be different. The example uses the following numbers:
+   </info>
+
+## 5. Configure eBGP peering for the first advanced router via the first junction network {params[number=1.6;position=prefix;anchor=directconnect-dc-vrrp-set-first-bgp]}
+
+To establish a BGP connection, you need to add dynamic routes and specify BGP neighbors. To configure dynamic routing, use private autonomous system numbers (ASN) from the range `64512`–`65534`. The ASN numbers on the routers in VK Cloud and on the remote infrastructure side must be different. The example uses the following numbers:
 
 - `65512` for the local infrastructure network;
 - `64512` for the cloud network `vkcloud-net`.
@@ -222,9 +252,9 @@ To configure dynamic routes on the advanced router via the junction network `ext
 
     All announcements must have green markers.
 
-## {heading({counter(dc-vrrp)}. Configure eBGP peering for the second advanced router via the second junction network)[id=directconnect-dc-vrrp-set-second-bgp]}
+## 6. Configure eBGP peering for the second advanced router via the second junction network {params[number=1.7;position=prefix;anchor=directconnect-dc-vrrp-set-second-bgp]}
 
-To establish a BGP connection, you need to add dynamic routes and specify BGP neighbors. To configure dynamic routing, use private autonomous system numbers (ASN) from the range `64512`–`65534`. The ASN numbers on the routers in {var(cloud)} and on the remote infrastructure side must be different. The example uses the following numbers:
+To establish a BGP connection, you need to add dynamic routes and specify BGP neighbors. To configure dynamic routing, use private autonomous system numbers (ASN) from the range `64512`–`65534`. The ASN numbers on the routers in VK Cloud and on the remote infrastructure side must be different. The example uses the following numbers:
 
 - `65512` for the local network;
 - `64512` for the cloud network `vkcloud-net`.
@@ -258,7 +288,7 @@ To configure dynamic routes on the advanced router via the junction network `ext
 
     All announcements must have green markers.
 
-## {heading({counter(dc-vrrp)}. Configure BGP peering for the first local network router via the first junction network)[id=directconnect-dc-vrrp-set-third-bgp]}
+## 7. Configure BGP peering for the first local network router via the first junction network {params[number=1.8;position=prefix;anchor=directconnect-dc-vrrp-set-third-bgp]}
 
 1. Connect to the router in your local network.
 1. Specify the parameters for connecting via the BGP protocol through the network `external-vni-10XX1`:
@@ -266,16 +296,20 @@ To configure dynamic routes on the advanced router via the junction network `ext
     - Local network ASN: `65512`.
     - (Optional) Router ID: `192.168.0.2`.
 
-       {note:warn}
+       <warn>
+
+       
        The ID can be assigned only once.
-       {/note}
+       
+
+       </warn>
     - External network ASN: `64512`.
     - BGP neighbor ID: `192.168.0.1`.
     - Use BFD — enable the option if you previously enabled it for the advanced routers of the cloud network. If the BFD protocol is used, make sure the BFD session is established.
 1. Verify that a connection with the BGP neighbor has been established. If the BGP connection is established, the response should contain non-zero `keepalive-time` and `uptime` values.
 1. View all available BGP routes. The route list should include the networks `172.17.0.0/24` and `192.168.0.0/30`.
 
-## {heading({counter(dc-vrrp)}. Configure BGP peering for the second local network router via the second junction network)[id=directconnect-dc-vrrp-set-fourth-bgp]}
+## 8. Configure BGP peering for the second local network router via the second junction network {params[number=1.9;position=prefix;anchor=directconnect-dc-vrrp-set-fourth-bgp]}
 
 1. Connect to the router in your local network.
 1. Specify the parameters for connecting via the BGP protocol through the network `external-vni-10XX2`:
@@ -283,38 +317,42 @@ To configure dynamic routes on the advanced router via the junction network `ext
     - Local network ASN: `65512`.
     - (Optional) Router ID: `192.168.1.2`.
 
-       {note:warn}
+       <warn>
+
+       
        The ID can be assigned only once.
-       {/note}
+       
+
+       </warn>
     - External network ASN: `64512`.
     - BGP neighbor ID: `192.168.1.1`.
     - Use BFD — enable the option if you previously enabled it for the advanced routers of the cloud network. If the BFD protocol is used, make sure the BFD session is established.
 1. Verify that a connection with the BGP neighbor has been established. If the BGP connection is established, the response should contain non-zero `keepalive-time` and `uptime` values.
 1. View all available BGP routes. The route list should include the networks `172.17.0.0/24` and `192.168.0.0/30`.
 
-## {heading({counter(dc-vrrp)}. Configure iBGP peering between the advanced routers)[id=directconnect-dc-vrrp-set-bgp-advanced-routers]}
+## 9. Configure iBGP peering between the advanced routers {params[number=1.10;position=prefix;anchor=directconnect-dc-vrrp-set-bgp-advanced-routers]}
 
 1. In the [management console](https://msk.cloud.vk.com/app/), go to the **Virtual networks** → **Routers** section.
 1. Configure BGP peering for the first advanced router:
 
     1. Open the advanced router `AdvancedRouter1` and go to the **Dynamic routing** tab.
-    1. Open the {linkto(#directconnect-dc-vrrp-set-first-bgp)[text=previously added]} BGP router and go to the **BGP neighbors** tab.
+    1. Open the [previously added](#directconnect-dc-vrrp-set-first-bgp) BGP router and go to the **BGP neighbors** tab.
     1. Specify the parameters:
         - **Name**: a logical name that makes it easy to identify the BGP neighbor, in this example `to-AdvancedRouter2`;
-        - **Remote neighbor**: the IP address of the BGP neighbor in {var(cloud)}, in this example `172.17.0.254`;
-        - **Remote ASN**: the remote ASN number used on the router in {var(cloud)}, in this example `64512`.
+        - **Remote neighbor**: the IP address of the BGP neighbor in VK Cloud, in this example `172.17.0.254`;
+        - **Remote ASN**: the remote ASN number used on the router in VK Cloud, in this example `64512`.
     1. Click the **Create** button.
 1.	Configure BGP peering for the second advanced router:
 
     1. Open the advanced router `AdvancedRouter2` and go to the **Dynamic routing** tab.
-    1. Open the {linkto(#directconnect-dc-vrrp-set-second-bgp)[text=previously added]} BGP router and go to the **BGP neighbors** tab.
+    1. Open the [previously added](#directconnect-dc-vrrp-set-second-bgp) BGP router and go to the **BGP neighbors** tab.
     1. Specify the parameters:
         - **Name**: a logical name that makes it easy to identify the BGP neighbor, in this example `to-AdvancedRouter1`;
-        - **Remote neighbor**: the IP address of the BGP neighbor in {var(cloud)}, in this example `172.17.0.253`;
-        - **Remote ASN**: the remote ASN number used on the router in {var(cloud)}, in this example `64512`.
+        - **Remote neighbor**: the IP address of the BGP neighbor in VK Cloud, in this example `172.17.0.253`;
+        - **Remote ASN**: the remote ASN number used on the router in VK Cloud, in this example `64512`.
     1. Click the **Create** button.
 
-## {heading({counter(dc-vrrp)}. Configure the VRRP address)[id=directconnect-dc-vrrp-set-vrrp]}
+## 10. Configure the VRRP address {params[number=1.11;position=prefix;anchor=directconnect-dc-vrrp-set-vrrp]}
 
 1.	In the [management console](https://msk.cloud.vk.com/app/), go to the **Virtual Networks** → **Routers** section.
 1.	Go to the **VRRP** tab and click the **Add VRRP group** button.
@@ -340,7 +378,7 @@ To configure dynamic routes on the advanced router via the junction network `ext
 1.	(Optional) Specify the name of the virtual IP address.
 1. Specify the IP address that will be used as the virtual IP address of the VRRP group. Use the IP address that was set as the default gateway when creating the subnet. In this example, `172.17.0.1`.
 
-## {heading({counter(dc-vrrp)}. Verify operability)[id=directconnect-dc-vrrp-check]}
+## 11. Verify operability {params[number=1.12;position=prefix;anchor=directconnect-dc-vrrp-check]}
 
 Send a `ping` or `traceroute` from one network to a machine in the connected network. If a response comes from the other network, the network connectivity setup was performed correctly.
 
@@ -355,10 +393,10 @@ For example, ping from the machine `172.17.0.8` in the virtual network to the ma
 
 The IP address should respond to the ping.
 
-## {heading(Delete unused resources)[id=directconnect-dc-vrrp-delete]}
+## Delete unused resources {params[number=1.13;position=prefix;anchor=directconnect-dc-vrrp-delete]}
 
 If you no longer need the created resources, delete them:
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Delete]} the virtual machine.
-1. {linkto(../../../../networks/vnet/instructions/router#vnet-router-delete)[text=Delete]} the routers.
-1. Delete the {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=subnets]} and {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=networks]}: the transit one and the one for hosting virtual machines.
+1. [Delete](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) the virtual machine.
+1. [Delete](../../../../networks/vnet/instructions/router#vnet-router-delete) the routers.
+1. Delete the [subnets](../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) and [networks](../../../../networks/vnet/instructions/net#vnet-net-delete): the transit one and the one for hosting virtual machines.

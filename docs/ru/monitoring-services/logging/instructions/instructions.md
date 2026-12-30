@@ -1,5 +1,3 @@
-# {heading(Пошаговые инструкции)[id=logging-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=logging-instructions]}
 
-{ifdef(public)}
 Краткие пошаговые инструкции по выполнению базовых операций в сервисе.
-{/ifdef}

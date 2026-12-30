@@ -4,7 +4,7 @@ You can connect several SIEM systems to VK Cloud, and also set up several connec
 
 In your management console, you can change [parameters](#event_log_edit_siem_connection) and [activity status](#event_log_activate_siem_connection) of connections, as well as [delete](#event_log_delete_siem_connection) unnecessary connections.
 
-## {heading(Creating SIEM connections)[id=event_log_create_siem_connections]}
+## Creating SIEM connections {params[anchor=event_log_create_siem_connections]}
 
 1. Open the port of your SIEM system to receive messages from VK Cloud. For more information about other necessary settings, read the documentation of the SIEM system.
 1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
@@ -17,7 +17,7 @@ In your management console, you can change [parameters](#event_log_edit_siem_con
    - **Connection point**: enter the IP address of your SIEM system and the port open to receive messages from VK Cloud.
    - **Data transfer protocol**: select the protocol for transferring data to the SIEM system. Available options: `TCP`, `UDP`, `TCP over TLS`. To use data encryption, select `TCP over TLS`.
    - **TLS key**: enter the TLS key value from your provider in PEM format. This option is available when `TCP over TLS` is selected.
-   - **Message format**: {linkto(../../concepts/siem-export-format#event-log-siem-export-format)[text=select the format]} in which data will be provided to the SIEM system. Available options: `RAW (Syslog RFC5424)`, `CEF (Common Event Format)`.
+   - **Message format**: [select the format](../../concepts/siem-export-format#event-log-siem-export-format) in which data will be provided to the SIEM system. Available options: `RAW (Syslog RFC5424)`, `CEF (Common Event Format)`.
 
 1. (Optional) Select the type of message filtering:
 
@@ -28,13 +28,15 @@ In your management console, you can change [parameters](#event_log_edit_siem_con
 1. Click the **Create** button.
 1. Wait for the connection check to complete and click the **Activate** or **Save as inactive** button.
 
-{note:info}
+<info>
+
+
 
 Only one SIEM connection can be active. If you activate a new connection, the previous one will be stopped. You can [activate](#event_log_activate_siem_connection) the stopped connection later.
 
-{/note}
+</info>
 
-## {heading(Editing SIEM connection settings)[id=event_log_edit_siem_connection]}
+## Editing SIEM connection settings {params[anchor=event_log_edit_siem_connection]}
 
 1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to the **Monitoring → Event log** section.
@@ -47,7 +49,7 @@ A page with the settings of the selected SIEM connection will open.
    - **Connection point**: enter the IP address of your SIEM system and the port open to receive messages from VK Cloud.
    - **Data transfer protocol**: select the protocol for transferring data to the SIEM system. Available options: `TCP`, `UDP`, `TCP over TLS`. To use data encryption, select `TCP over TLS`.
    - **TLS key**: enter the TLS key value from your provider in PEM format. This option is available when `TCP over TLS` is selected.
-   - **Message format**: {linkto(../../concepts/siem-export-format#event-log-siem-export-format)[text=select the format]} in which data will be provided to the SIEM system. Available options: `RAW (Syslog RFC5424)`, `CEF (Common Event Format)`.
+   - **Message format**: [select the format](../../concepts/siem-export-format#event-log-siem-export-format) in which data will be provided to the SIEM system. Available options: `RAW (Syslog RFC5424)`, `CEF (Common Event Format)`.
 
 1. (Optional) Select the type of message filtering:
 
@@ -58,13 +60,15 @@ A page with the settings of the selected SIEM connection will open.
 1. Click the **Create** button.
 1. Wait for the connection check to complete and click the **Activate** or **Save as inactive** button.
 
-{note:info}
+<info>
+
+
 
 Only one SIEM connection can be active. If you activate a new connection, the previous one will be stopped. You can [activate](#event_log_activate_siem_connection) the stopped connection later.
 
-{/note}
+</info>
 
-## {heading(Activating or disactivating the SIEM connection)[id=event_log_activate_siem_connection]}
+## Activating or disactivating the SIEM connection {params[anchor=event_log_activate_siem_connection]}
 
 1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to the **Monitoring → Event log** section.
@@ -85,7 +89,7 @@ Only one SIEM connection can be active. If you activate a new connection, the pr
    - Click ![](/en/assets/more-icon.svg "inline") for the connection and select **Stop**.
    - Set the checkbox for the connection and click the **Stop** button.
 
-## {heading(Deleting SIEM connection)[id=event_log_delete_siem_connection]}
+## Deleting SIEM connection {params[anchor=event_log_delete_siem_connection]}
 
 This is a group operation: if necessary, you can delete several connections at once by setting the checkboxes.
 

@@ -1,14 +1,8 @@
 {
-  "title": "Менеджер секретов",
-  "shortDescription": "OpenAPI-спецификация менеджер секретов",
-  "metaDescription": "Справка по менеджеру секретов API",
-  "sectionTitle": "Менеджер секретов",
-  "icon": "",
-  "weight": 15,
-  "uuid": "cae638ac-1f03-4aa2-8626-c3a433b1811d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Менеджер секретов",
+    "shortDescription": "OpenAPI-спецификация менеджера секретов",
+    "metaDescription": "Справка по менеджеру секретов API",
+    "sectionTitle": "Менеджер секретов",
+    "icon": "",
+    "weight": 15
 }

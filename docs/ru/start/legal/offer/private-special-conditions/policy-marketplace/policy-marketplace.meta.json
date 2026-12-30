@@ -1,16 +1,10 @@
 {
-  "title": "Пользовательское соглашение для сервиса «Магазин приложений»",
-  "shortDescription": "",
-  "metaDescription": "Настоящий документ представляет собой условия использования сервиса «Магазин приложений» в рамках Платформы «VK Cloud». ",
-  "sectionTitle": "Пользовательское соглашение для сервиса «Магазин приложений»",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 4,
-  "uuid": "2ccea5ae-ecd3-4c10-bf92-98fd9e257a65",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Пользовательское соглашение для сервиса «Магазин приложений»",
+    "shortDescription": "",
+    "metaDescription": "Настоящий документ представляет собой условия использования сервиса «Магазин приложений» в рамках Платформы «VK Cloud».",
+    "sectionTitle": "Пользовательское соглашение для сервиса «Магазин приложений»",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 4
 }

@@ -1,10 +1,10 @@
-# {heading(Запуск, подключение и загрузка данных)[id=adb-launch-adb]}
+# Запуск, подключение и загрузка данных {params[number=1;position=prefix;anchor=adb-launch-adb]}
 
-## {heading(Подключение к инстансу)[id=adb-launch-adb-connect]}
+## Подключение к инстансу {params[number=1.1;position=prefix;anchor=adb-launch-adb-connect]}
 
-Для подключения к инстансу ADB, воспользуйтесь {linkto(../../../dbaas/connect#dbaas-connect)[text=инструкцией по подключению к инстансу базы данных]}.
+Для подключения к инстансу ADB, воспользуйтесь [инструкцией по подключению к инстансу базы данных](../../../dbaas/connect#dbaas-connect).
 
-## {heading(Загрузка данных)[id=adb-launch-adb-data-download]}
+## Загрузка данных {params[number=1.2;position=prefix;anchor=adb-launch-adb-data-download]}
 
 После того, как выбран коннектор для подключения к базе данных и установлено соединение, можно приступать к загрузке данных.
 

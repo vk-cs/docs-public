@@ -1,29 +1,35 @@
-# {heading(Access management)[id=ai-space-concepts-roles]}
+# Access management {params[number=1;position=prefix;anchor=ai-space-concepts-roles]}
 
-{note:info}
-Access in VK AI Space is defined by its own role-based model for the organization and project. The service does not use {var(cloud)} IAM roles and permissions.
-{/note}
+<info>
 
-Roles in VK AI Space are predefined sets of permissions. They determine which actions a user can perform in the {linkto(../organization#ai-space-concepts-organization)[text=organization and project]}: manage staff and finances, configure a project, or only access models.
+
+Access in VK AI Space is defined by its own role-based model for the organization and project. The service does not use VK Cloud IAM roles and permissions.
+
+</info>
+
+Roles in VK AI Space are predefined sets of permissions. They determine which actions a user can perform in the [organization and project](../organization#ai-space-concepts-organization): manage staff and finances, configure a project, or only access models.
 
 There are two levels of roles:
 
-- {linkto(#ai-space-concepts-roles-org)[text=Roles in the organization]} — actions at the organization level: projects, invitations, spending limits, billing account, and statistics.
-- {linkto(#ai-space-concepts-roles-project)[text=Roles in the project]} — actions within the project: project members, virtual users, API keys, and working with models.
+- [Roles in the organization](#ai-space-concepts-roles-org) — actions at the organization level: projects, invitations, spending limits, billing account, and statistics.
+- [Roles in the project](#ai-space-concepts-roles-project) — actions within the project: project members, virtual users, API keys, and working with models.
 
 Roles in the organization and in the project are independent of each other and are not inherited. The exception is the organization administrator: this user can perform project administrator actions in any project of the organization, even without being a member of it. The project administrator role does not include any organization-level actions.
 
 Organization roles are assigned by the organization owner and administrators. Project roles are assigned by the project owner and administrators, as well as organization administrators. New permissions take effect immediately after the role selection is saved.
 
-{note:info}
-When choosing roles, follow the principle of least privilege: grant users only the permissions without which they cannot complete their tasks.
-{/note}
+<info>
 
-## {heading(Roles in the organization)[id=ai-space-concepts-roles-org]}
+
+When choosing roles, follow the principle of least privilege: grant users only the permissions without which they cannot complete their tasks.
+
+</info>
+
+## Roles in the organization {params[number=1.1;position=prefix;anchor=ai-space-concepts-roles-org]}
 
 The `Owner`, `Administrator`, and `Member` roles are available in an organization. The role is determined separately for each organization. If a user belongs to several organizations, the user can have a different role in each.
 
-### {heading(Owner)[id=ai-space-concepts-roles-org-owner]}
+### Owner {params[number=1.1.1;position=prefix;anchor=ai-space-concepts-roles-org-owner]}
 
 The role with the maximum set of permissions in the organization. There is always only one owner in an organization. This is the user who created the organization. This role cannot be assigned through an invitation or a status change. It can be passed to another user only manually.
 
@@ -34,7 +40,7 @@ A user with this role can:
 
 The owner cannot be demoted or removed from the organization.
 
-### {heading(Administrator)[id=ai-space-concepts-roles-org-admin]}
+### Administrator {params[number=1.1.2;position=prefix;anchor=ai-space-concepts-roles-org-admin]}
 
 A user with this role can:
 
@@ -54,7 +60,7 @@ A user with this role cannot:
 - Change their own role — this is done by another administrator or the organization owner.
 - Remove themselves or the owner from the organization.
 
-### {heading(Member)[id=ai-space-concepts-roles-org-member]}
+### Member {params[number=1.1.3;position=prefix;anchor=ai-space-concepts-roles-org-member]}
 
 The default role for invited users.
 
@@ -73,13 +79,13 @@ A user with this role cannot:
 
 If a user has been invited to an organization but has not yet been added to any project, the user cannot access models until they are added to a project or create their own.
 
-## {heading(Roles in the project)[id=ai-space-concepts-roles-project]}
+## Roles in the project {params[number=1.2;position=prefix;anchor=ai-space-concepts-roles-project]}
 
 The `Owner`, `Administrator`, and `Member` roles are available in a project. When the `Administrator` role is assigned, the service asks the assigning user for additional confirmation.
 
-### {heading(Owner)[id=ai-space-concepts-roles-project-owner]}
+### Owner {params[number=1.2.1;position=prefix;anchor=ai-space-concepts-roles-project-owner]}
 
-There is always only one owner in a project. This is the user who created the project or the user to whom ownership was transferred. The role cannot be assigned manually, but it can be {linkto(../../instructions/access/project-transfer#ai-space-instructions-access-project-transfer)[text=transferred]} to another active user of the project. Through the organization settings, ownership is transferred immediately; through the project settings, after the new owner confirms via the link.
+There is always only one owner in a project. This is the user who created the project or the user to whom ownership was transferred. The role cannot be assigned manually, but it can be [transferred](../../instructions/access/project-transfer#ai-space-instructions-access-project-transfer) to another active user of the project. Through the organization settings, ownership is transferred immediately; through the project settings, after the new owner confirms via the link.
 
 A user with this role can:
 
@@ -88,7 +94,7 @@ A user with this role can:
 
 The owner cannot be removed from a project. To remove a project owner from the organization, first transfer ownership of all their projects to another user. The project owner's permissions in the organization are determined only by their role in the organization.
 
-### {heading(Administrator)[id=ai-space-concepts-roles-project-admin]}
+### Administrator {params[number=1.2.2;position=prefix;anchor=ai-space-concepts-roles-project-admin]}
 
 A user with this role can:
 
@@ -106,7 +112,7 @@ A user with this role cannot:
 - Manage the organization.
 - View the balance.
 
-### {heading(Member)[id=ai-space-concepts-roles-project-member]}
+### Member {params[number=1.2.3;position=prefix;anchor=ai-space-concepts-roles-project-member]}
 
 The default role when a user is added to a project.
 
@@ -124,21 +130,27 @@ A user with this role cannot:
 - Create and manage virtual users and their API keys.
 - View the usage of the entire project.
 
-## {heading(Virtual users)[id=ai-space-concepts-roles-sa]}
+## Virtual users {params[number=1.3;position=prefix;anchor=ai-space-concepts-roles-sa]}
 
-{linkto(../../instructions/users/service-accounts#ai-space-instructions-users-sa-create)[text=Virtual user]} — a service account for integrations. The integration is not tied to a specific employee, so it continues to work even if the employee leaves the team. A virtual user does not work through the service interface and accesses models only with its own API keys.
+[Virtual user](../../instructions/users/service-accounts#ai-space-instructions-users-sa-create) — a service account for integrations. The integration is not tied to a specific employee, so it continues to work even if the employee leaves the team. A virtual user does not work through the service interface and accesses models only with its own API keys.
 
 A virtual user has its own role in the project (`Member` by default) and its own spending limits. Keys act with the virtual user's permissions and continue to work after employees leave, as long as the account is active. If the virtual user is disabled, all of its keys stop working.
 
 The project owner and administrators, as well as organization administrators, can create virtual users and manage their keys. An organization administrator can set spending limits for the virtual users of all projects, and disable and enable them.
 
-## {heading(Relationship between organization and project roles)[id=ai-space-concepts-roles-examples]}
+## Relationship between organization and project roles {params[number=1.4;position=prefix;anchor=ai-space-concepts-roles-examples]}
 
 A user's resulting permissions consist of the user's role in the organization and role in each project. Typical combinations are given below.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Organization management</tab>
+<tab>Project administration</tab>
+<tab>Working with models</tab>
+</tablist>
+<tabpanel>
 
-{tab(Organization management)}
+
 
 Role in the organization: `Owner` or `Administrator`.
 
@@ -150,9 +162,10 @@ A user with these roles can:
 - Perform project administrator actions in any project of the organization, even without being a member of it.
 - View the balance and top up the organization's billing account.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Project administration)}
+
 
 Role in the organization: `Member`. Role in the project: `Administrator` or `Owner`.
 
@@ -169,9 +182,10 @@ A user with these roles cannot:
 - Manage the organization and the billing account.
 - Invite new users to the organization.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Working with models)}
+
 
 Role in the organization: `Member`. Role in the project: `Member`.
 
@@ -190,6 +204,5 @@ A user with these roles cannot:
 - Manage virtual users.
 - Manage the organization and the billing account.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,28 +1,46 @@
-# {heading(Использование SSL-сертификата)[id=cdn-ssl]}
+# Использование SSL-сертификата {params[number=1;position=prefix;anchor=cdn-ssl]}
 
-{note:info}
-Управление SSL-сертификатами подробнее описано в {linkto(../../../../../networks/cdn/instructions/manage-certificates#cdn-manage-certificates)[text=соответствующем разделе]}.
-{/note}
+<info>
 
-{tabs}
 
-{tab(Личный кабинет)}
+Управление SSL-сертификатами подробнее описано в [соответствующем разделе](../../../../../networks/cdn/instructions/manage-certificates#cdn-manage-certificates).
 
-{include(../../../../../_includes/_open-cdn.md)}
+</info>
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
+
+
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Основные настройки**.
 1. Раскройте блок **Настройки шифрования** и выберите опцию, отвечающую за использование SSL-сертификата:
 
     - `Не использовать` — сертификат не будет использоваться: к персональным доменам можно будет обращаться только по HTTP.
-    - (По умолчанию) `Let's Encrypt` — будет использоваться бесплатный сертификат [Let's Encrypt](https://letsencrypt.org/ru/). Сертификат будет создан после создания CDN-ресурса, когда станут доступны серверы-источники и в DNS будут распространены изменения, касающиеся CNAME-записей для персональных доменов. Обычно на это уходит до 30 минут. При выборе этой опции также необходимо включить опцию {linkto(../../../../../networks/cdn/instructions/manage-cdn/enable-cdn#cdn-enable-cdn)[text=Доступ к контенту конечным пользователям]}.
-    - `Свой сертификат` — будет использоваться выбранный из выпадающего списка сертификат. Чтобы сертификат стал доступен для выбора, {linkto(../../../../../networks/cdn/instructions/manage-certificates#cdn-manage-certificates)[text=добавьте его в хранилище сертификатов]}.
+    - (По умолчанию) `Let's Encrypt` — будет использоваться бесплатный сертификат [Let's Encrypt](https://letsencrypt.org/ru/). Сертификат будет создан после создания CDN-ресурса, когда станут доступны серверы-источники и в DNS будут распространены изменения, касающиеся CNAME-записей для персональных доменов. Обычно на это уходит до 30 минут. При выборе этой опции также необходимо включить опцию [Доступ к контенту конечным пользователям](../../../../../networks/cdn/instructions/manage-cdn/enable-cdn#cdn-enable-cdn).
+    - `Свой сертификат` — будет использоваться выбранный из выпадающего списка сертификат. Чтобы сертификат стал доступен для выбора, [добавьте его в хранилище сертификатов](../../../../../networks/cdn/instructions/manage-certificates#cdn-manage-certificates).
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса пропишите параметры:
 
@@ -32,9 +50,9 @@
   - `"ssl_automated": true` — сертификат Let’s Encrypt будет обновляться автоматически по истечении срока его действия;
   - `"ssl_automated": false` — сертификат Let’s Encrypt не будет обновляться автоматически.
   
-  Для создания или настройки Let's Encrypt сертификата воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn)[text=методами]} раздела **Сертификаты Let's Encrypt**.
+  Для создания или настройки Let's Encrypt сертификата воспользуйтесь [методами](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) раздела **Сертификаты Let's Encrypt**.
 
-- Чтобы использовать свой SSL-сертификат, укажите параметр `"sslEnabled": true`, а также пропишите идентификатор сертификата в параметре `sslData`. Для создания или настройки своего сертификата воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn)[text=методами]} раздела **SSL-Сертификаты**.
+- Чтобы использовать свой SSL-сертификат, укажите параметр `"sslEnabled": true`, а также пропишите идентификатор сертификата в параметре `sslData`. Для создания или настройки своего сертификата воспользуйтесь [методами](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) раздела **SSL-Сертификаты**.
 
 Пример запроса для использования своего SSL-сертификата:
 
@@ -48,6 +66,5 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

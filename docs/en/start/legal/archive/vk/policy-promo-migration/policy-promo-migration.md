@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 These Rules of the Promotion «Migrate to the VK Cloud cloud platform for free» (hereinafter — the «**Promotion Rules**») constitute an agreement between You (hereinafter — the «**Participant**») and the Promotion Organizer, the subject of which is participation in the Promotion, establishment of the rights and obligations of Participants of the Promotion, as well as the procedure for organizing and holding the Promotion. By participating in the Promotion, You unconditionally and fully accept the Promotion Rules.
 

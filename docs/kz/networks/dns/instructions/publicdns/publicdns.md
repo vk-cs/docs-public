@@ -1,5 +1,12 @@
-# {heading(Публичный DNS)[id=dns-publicdns]}
+# Публичный DNS {params[number=1;position=prefix;anchor=dns-publicdns]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Публичный DNS интернеттен қолжетімді домендерді басқаруға мүмкіндік береді (мысалы, example.com).

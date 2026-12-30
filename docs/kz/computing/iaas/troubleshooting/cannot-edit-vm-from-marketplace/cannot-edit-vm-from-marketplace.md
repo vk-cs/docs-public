@@ -1,10 +1,17 @@
-# {heading(ВМ бейнесі Marketplace-тен алынған ВМ конфигурациясын өзгерту мүмкін болмайда)[id=iaas-cannot-edit-vm-from-marketplace]}
+# ВМ бейнесі Marketplace-тен алынған ВМ конфигурациясын өзгерту мүмкін болмайда {params[number=1;position=prefix;anchor=iaas-cannot-edit-vm-from-marketplace]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Marketplace-тегі кейбір қосымшалар стандартты тәсілмен өзгертуге болмайтын бекітілген конфигурациямен орнатылады.
 
-### {heading(Шешім)[id=iaas-cannot-edit-vm-from-marketplace-decision]}
+### Шешім {params[anchor=iaas-cannot-edit-vm-from-marketplace-decision]}
 
 1. Ағымдағы ВМ дискісінің [снимогін жасаңыз](/kz/computing/iaas/instructions/volumes/volumes-snapshots#iaas-volumes-snapshots-create).
 1. Осы снимоктен үлкенірек жад көлемі бар қажетті [конфигурация шаблонын](/kz/computing/iaas/concepts/vm/flavor) таңдап, жаңа ВМ [жасаңыз](/kz/computing/iaas/instructions/volumes/volumes-snapshots#iaas-volumes-snapshots-vm-create).

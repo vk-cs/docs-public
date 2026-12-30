@@ -1,37 +1,27 @@
-# {heading(Управление дисками)[id=iaas-volumes-manage]}
+# Управление дисками {params[number=1;position=prefix;anchor=iaas-volumes-manage]}
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-## {heading(Увеличение размера диска)[id=iaas-volumes-manage-disk-size]}
-{/ifdef}
 
-{ifdef(public)}
-## {heading(Увеличение размера диска с перезагрузкой ВМ)[id=iaas-volumes-manage-disk-size]}
-{/ifdef}
+## Увеличение размера диска с перезагрузкой ВМ {params[number=1.1;position=prefix;anchor=iaas-volumes-manage-disk-size]}
 
-{ifdef(public)}
-{note:warn}
+<warn>
+
+
 - Размер диска нельзя уменьшить.
 - Если у дисков с типом High IOPS SSD и Low Latency NVMe есть снимки, увеличить размер этих дисков нельзя.
-{/note}
-{/ifdef}
-{ifndef(public,private-cert)}
-{note:warn}
-- Размер диска нельзя уменьшить.
-- Если у дисков с типом High IOPS SSD и LLD есть снимки, увеличить размер этих дисков нельзя.
-{/note}
-{/ifndef}
 
-{ifdef(private-cert)}
-{note:warn}
-Размер диска нельзя уменьшить.
-{/note}
-{/ifdef}
+</warn>
 
-{tabs}
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Откройте страницу с нужным списком дисков.
 
    - Все диски: перейдите в раздел **Облачные вычисления** → **Диски**.
@@ -56,13 +46,14 @@
 
 1. В открывшемся окне укажите **Размер диска**.
 1. Нажмите кнопку **Сохранить**.
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Перезагрузите]} ВМ.
+1. [Перезагрузите](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) ВМ.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Выведите список дисков:
 
    ```console
@@ -72,29 +63,9 @@
 1. Проверьте статус диска в колонке `Status`. Успешное расширение гарантируется только для дисков со статусом `available` или `in-use`.
 1. Скопируйте идентификатор диска.
 
-   {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-1. Остановите ВМ, размер диска которого необходимо изменить:
-
-   ```console
-   openstack volume set --size <РАЗМЕР> <ID_ДИСКА>
-   ```
-
-1. Отключите диск от инстанса или {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=замените root-диск]}.
-
-   {note:warn}
-   Замену root-диска, включая изменение его размера, можно выполнить только через личный кабинет.
-   {/note}
-
-   Команда отключения диска от ВМ:
-
-   ```console
-   openstack server remove volume <ID_ВИРТУАЛЬНОЙ_МАШИНЫ> <ID_ДИСКА>
-   ```
-   {/ifdef}
 
 1. Увеличьте диск, указав новый размер в гигабайтах.
 
-   {ifdef(public)}
    - Если диск отключен от ВМ (`Status`: `available`):
 
      ```console
@@ -106,44 +77,48 @@
      ```console
      cinder extend <ID_ДИСКА> <РАЗМЕР>
      ```
-   {/ifdef}
-   {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-   ```console
-   openstack volume set --size <РАЗМЕР> <ID_ДИСКА>
-   ```
-   {/ifdef}
+   
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Перезагрузите]} ВМ.
+1. [Перезагрузите](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) ВМ.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Увеличение размера диска без перезагрузки ВМ {params[number=1.2;position=prefix;anchor=iaas-volumes-manage-disk-size-not-restart]}
 
-{ifdef(public)}
-## {heading(Увеличение размера диска без перезагрузки ВМ)[id=iaas-volumes-manage-disk-size-not-restart]}
+<warn>
 
-{note:warn}
+
 - Размер диска нельзя уменьшить.
 - Если у дисков с типом High IOPS SSD и Low Latency NVMe есть снимки, увеличить размер этих дисков нельзя.
-{/note}
 
-1. {linkto(#iaas-volumes-manage-disk-size)[text=Увеличьте]} размер виртуального диска в личном кабинете {var(cloud)} или через OpenStack CLI, но не перезагружайте ВМ. Это изменит размер диска, но не изменит размер разделов диска в ОС.
+</warn>
+
+1. [Увеличьте](#iaas-volumes-manage-disk-size) размер виртуального диска в личном кабинете VK Cloud или через OpenStack CLI, но не перезагружайте ВМ. Это изменит размер диска, но не изменит размер разделов диска в ОС.
 1. Увеличьте размер разделов диска в операционной системе ВМ:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Windows)}
-
-   1. Подключитесь к ВМ по {linkto(../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-win#iaas-vm-connect-win)[text=RDP]} или через {linkto(../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console)[text=консоль]}.
+   1. Подключитесь к ВМ по [RDP](../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-win#iaas-vm-connect-win) или через [консоль](../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console).
    1. Откройте средство управления дисками (`diskmgmt.msc`) с правами администратора.
    1. В контекстном меню нужного раздела выберите **Расширить том**.
    1. [Увеличьте размер диска](https://learn.microsoft.com/ru-ru/windows-server/storage/disk-management/extend-a-basic-volume).
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Linux)}
-
-   1. Подключитесь к ВМ по {linkto(../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=SSH]} или через {linkto(../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console)[text=консоль]}.
+   1. Подключитесь к ВМ по [SSH](../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) или через [консоль](../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console).
    1. Узнайте, какие на ВМ есть разделы диска и какие у них файловые системы. Для этого выполните команду:
 
       ```console
@@ -162,41 +137,52 @@
 
    1. Увеличьте размер файловой системы до размера раздела. В зависимости от файловой системы каталога используйте команду:
 
-      {tabs}
-
-      {tab(Ext1, Ext2, Ext3, Ext4)}
+      <tabs>
+      <tablist>
+      <tab>Ext1, Ext2, Ext3, Ext4</tab>
+      <tab>XFS</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       sudo resize2fs /dev/vda1 # перед 1 не должно быть пробела
       ```
 
-      {/tab}
-
-      {tab(XFS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       sudo xfs_growfs -d /dev/vda1
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. При помощи команды `df -Th` проверьте, что размер раздела изменился.
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+## Клонирование диска {params[number=1.3;position=prefix;anchor=iaas-volumes-manage-clone-volume]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{/ifdef}
 
-## {heading(Клонирование диска)[id=iaas-volumes-manage-clone-volume]}
 
-{tabs}
-
-{tab(Личный кабинет)}
-
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Откройте страницу с нужным списком дисков.
 
    - Все диски: перейдите в раздел **Облачные вычисления** → **Диски**.
@@ -222,12 +208,13 @@
 1. На открывшейся странице укажите параметры нового диска.
 1. Нажмите кнопку **Создать диск**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=Определите]}:
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. [Определите](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list):
 
    - нужный тип диска;
    - его название в API;
@@ -251,57 +238,24 @@
    openstack volume create --type <ID_ТИПА_ДИСКА> --size <РАЗМЕР> --availability-zone <ЗОНА_ДОСТУПНОСТИ> --source <ID_ДИСКА> <НАЗВАНИЕ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{ifndef(public)}
-## {heading(Изменение имени диска)[id=iaas_volumes_manage_rename]}
+## Изменение типа диска {params[number=1.4;position=prefix;anchor=iaas-volumes-manage-chance-disk-type]}
 
-1. {linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]} в личный кабинет {var(cloud)}.
-1. Откройте страницу с нужным списком дисков.
+Чтобы изменить тип диска на Low Latency NVMe, обратитесь в [техническую поддержку](/ru/contacts) и запросите доступ к [высокопроизводительным конфигурациям](../../../../../computing/iaas/concepts/vm/cpu-generation#iaas-cpu-generation) и дискам. Остальные [типы диска](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) доступны по умолчанию во всех конфигурациях.
 
-    - Все диски: перейдите в раздел **Облачные вычисления** → **Диски**.
-    - Диски определенной виртуальной машины:
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-        1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
-        1. В списке виртуальных машин нажмите на имя ВМ, тип диска которой нужно изменить.
-        1. На странице ВМ перейдите на вкладку **Диски**.
 
-1. Используйте один из способов, чтобы открыть окно изменения имени диска.
 
-   - Через контекстное меню диска:
-
-       1. В списке дисков нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужного диска.
-       1. Выберите пункт **Переименовать диск**.
-
-   - На странице диска:
-
-       1. Нажмите на имя диска, тип которого нужно изменить.
-       1. На странице диска перейдите на вкладку **Общая информация**.
-       1. Над таблицей с параметрами диска нажмите кнопку **Переименовать диск**.
-
-   {note:info}
-   Если опция **Переименовать диск** неактивна, {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=отключите диск]} от ВМ.
-   {/note}
-
-1. Введите новое имя диска и нажмите кнопку **Сохранить**.
-{/ifndef}
-
-## {heading(Изменение типа диска)[id=iaas-volumes-manage-chance-disk-type]}
-
-{ifdef(public)}
-Чтобы изменить тип диска на Low Latency NVMe, обратитесь в [техническую поддержку](/ru/contacts) и запросите доступ к {linkto(../../../../../computing/iaas/concepts/vm/cpu-generation#iaas-cpu-generation)[text=высокопроизводительным конфигурациям]} и дискам. Остальные {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=типы диска]} доступны по умолчанию во всех конфигурациях.
-{/ifdef}
-{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-Тип диска LLD (`ef-nvme`) по умолчанию недоступен в проекте. Чтобы получить к нему доступ, обратитесь к администратору {var(cloud)}. Остальные {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=типы диска]} доступны по умолчанию во всех конфигурациях.
-{/ifdef}
-
-{tabs}
-
-{tab(Личный кабинет)}
-
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Откройте страницу с нужным списком дисков.
 
    - Все диски: перейдите в раздел **Облачные вычисления** → **Диски**.
@@ -324,18 +278,23 @@
      1. На странице диска перейдите на вкладку **Общая информация**.
      1. Над таблицей с параметрами диска нажмите кнопку **Изменить тип диска**.
 
-   {note:info}
-   Если опция **Изменить тип диска** неактивна, {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=отключите диск]} от ВМ.
-   {/note}
+   <info>
+
+   
+   Если опция **Изменить тип диска** неактивна, [отключите диск](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) от ВМ.
+   
+
+   </info>
 
 1. В открывшемся окне выберите **Тип диска** и нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=Выберите]} новый тип диска и определите его название в API.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. [Выберите](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) новый тип диска и определите его название в API.
 1. Просмотрите список доступных типов дисков и скопируйте ID типа, соответствующий названию в API.
 
    ```console
@@ -354,19 +313,23 @@
    openstack volume set --type <ID_ТИПА_ДИСКА> --retype-policy on-demand <ID_ДИСКА>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Изменение атрибута «загрузочный» {params[number=1.5;position=prefix;anchor=iaas-volumes-manage-changing-bootable-attribute]}
 
-## {heading(Изменение атрибута «загрузочный»)[id=iaas-volumes-manage-changing-bootable-attribute]}
+[Загрузочный диск](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-root-boot) должен содержать компоненты и системные файлы, необходимые для запуска и работы операционной системы ВМ.
 
-{linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-root-boot)[text=Загрузочный диск]} должен содержать компоненты и системные файлы, необходимые для запуска и работы операционной системы ВМ.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Откройте страницу с нужным списком дисков.
 
    - Все диски: перейдите в раздел **Облачные вычисления** → **Диски**.
@@ -391,11 +354,12 @@
 
 1. В открывшемся окне нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Выполните нужную команду.
 
    - Сделать диск загрузочным:
@@ -416,45 +380,65 @@
    openstack volume show <ID_ДИСКА>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Установка меток для биллинга {params[number=1.6;position=prefix;anchor=iaas-volumes-manage-labels]}
 
-{ifdef(public)}
-## {heading(Установка меток для биллинга)[id=iaas-volumes-manage-labels]}
 
-{include(/ru/_includes/_billing-labels.md)[tags=description]}
+[Метки для биллинга](/ru/intro/billing/concepts/balance#billing-details-labels) — это пары ключ/значение, которые помогают анализировать расходы по ресурсам VK Cloud и разделять их на логические группы. Ключ отвечает за категорию, по которой вы группируете расходы (например, проект или среда), а значение — за показатель внутри этой категории. Метки отображаются в [гранулярном отчете](/ru/intro/billing/concepts/balance#billing-details) о потреблении ресурсов.
 
-{tabs}
-{tab(Личный кабинет)}
+Метки можно установить только для уже существующих ресурсов. У ресурса может быть более одной метки.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Диски**.
 1. Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного диска и выберите пункт **Добавить метки биллинга**.
 1. Назначьте диску метку для биллинга одним из способов:
 
-   {include(/ru/_includes/_billing-labels.md)[tags=steps]}
+   
+   
+   - Добавьте новую метку: укажите ключ и значение метки и нажмите на значок ![ ](/ru/assets/plus-icon.svg "inline").
+   - Используйте существующую метку: включите опцию **Показать созданные метки** и отметьте нужные метки.
+   
+   
 
 1. Нажмите кнопку **Добавить**.
 
    Добавленная метка отобразится в столбце **Метки биллинга** в строке с диском.
 
-{/tab}
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
-## {heading(Удаление диска)[id=iaas-volumes-manage-delete]}
+## Удаление диска {params[number=1.7;position=prefix;anchor=iaas-volumes-manage-delete]}
 
-{note:err}
+<err>
+
+
 При удалении диска будут удалены все его снимки.
-{/note}
 
-{tabs}
+</err>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=Отключите диск]} от ВМ.
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+
+1. [Отключите диск](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) от ВМ.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Откройте страницу с нужным списком дисков.
 
    - Все диски: перейдите в раздел **Облачные вычисления** → **Диски**.
@@ -484,13 +468,14 @@
 
 1. В открывшемся окне проверьте имя диска и нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=Отключите диск]} от ВМ.
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. Выведите список дисков с помощью команды `openstack volume list` и проверьте его статус: если диск подключен к ВМ (`Status`: `in-use`), {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=отключите его]}.
+
+1. [Отключите диск](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) от ВМ.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. Выведите список дисков с помощью команды `openstack volume list` и проверьте его статус: если диск подключен к ВМ (`Status`: `in-use`), [отключите его](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk).
 1. Скопируйте идентификатор диска.
 1. Удалите диск.
 
@@ -498,6 +483,5 @@
    openstack volume delete <ID_ДИСКА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

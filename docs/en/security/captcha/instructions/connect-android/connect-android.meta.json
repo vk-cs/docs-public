@@ -1,14 +1,8 @@
 {
-  "title": "Connecting to a mobile application on Android",
-  "shortDescription": "Integrating VK Капча with the frontend of your Android mobile application",
-  "metaDescription": "How to add captcha to a mobile application — step-by-step integration of VK Капча SDK for Android, configuration, and result processing.",
-  "sectionTitle": "Connecting to a mobile application on Android",
-  "icon": "",
-  "weight": 4,
-  "uuid": "814e69d0-677e-4b85-b063-5a48cc95c3b0",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Connecting to a mobile application on Android",
+    "shortDescription": "Integrating VK Капча with the frontend of your Android mobile application",
+    "metaDescription": "How to add captcha to a mobile application — step-by-step integration of VK Капча SDK for Android, configuration, and result processing.",
+    "sectionTitle": "Connecting to a mobile application on Android",
+    "icon": "",
+    "weight": 4
 }

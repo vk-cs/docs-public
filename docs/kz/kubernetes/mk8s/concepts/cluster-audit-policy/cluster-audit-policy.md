@@ -1,8 +1,15 @@
-# {heading(Кластерлердің аудит саясаты)[id=mk8s-cluster-audit-policy]}
+# Кластерлердің аудит саясаты {params[number=1;position=prefix;anchor=mk8s-cluster-audit-policy]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Managed Containers сервисіндегі Kubernetes кластерлері үшін аудит саясаты ([audit policy](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/#audit-policy)) бапталған. Ол кластердегі {linkto(../architecture#mk8s-architecture-kubernetes-api-integration)[text=Kubernetes API]} оқиғаларының қайсысы және қандай көлемде VK Cloud платформасындағы {linkto(../../../../monitoring-services/event-log/concepts/about#event-log-about)[text=Cloud Audit]} аудит журналына жазылатынын анықтайды. Аудит саясаты Managed Containers сервисінде жасайтын барлық кластерлер үшін бапталған және оны өзгертуге болмайды.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Managed Containers сервисіндегі Kubernetes кластерлері үшін аудит саясаты ([audit policy](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/#audit-policy)) бапталған. Ол кластердегі [Kubernetes API](../architecture#mk8s-architecture-kubernetes-api-integration) оқиғаларының қайсысы және қандай көлемде VK Cloud платформасындағы [Cloud Audit](../../../../monitoring-services/event-log/concepts/about#event-log-about) аудит журналына жазылатынын анықтайды. Аудит саясаты Managed Containers сервисінде жасайтын барлық кластерлер үшін бапталған және оны өзгертуге болмайды.
 
 Аудит саясаты мыналарға көмектеседі:
 
@@ -12,11 +19,13 @@ Managed Containers сервисіндегі Kubernetes кластерлері ү
 
 Аудит саясаты кластердегі барлық оқиғалар дәйекті түрде өтетін ережелерді анықтайды. Егер оқиға қандай да бір ережеге сәйкес келсе, сол ереже қолданылады. Оқиғаның журналға жазылуы белгіленген аудит деңгейіне және қосымша баптауларға байланысты.
 
-## {heading(Аудит саясатының құрылымы)[id=mk8s-cluster-audit-policy-structure]}
+## Аудит саясатының құрылымы {params[number=1.1;position=prefix;anchor=mk8s-cluster-audit-policy-structure]}
 
 Төменде Kubernetes кластерлерінің аудит саясатының баптаулары бар толық файл берілген.
 
-{cut(Аудит саясаты файлы)}
+<details>
+<summary>Аудит саясаты файлы</summary>
+
 ```yaml
 apiVersion: audit.k8s.io/v1
 kind: Policy
@@ -113,7 +122,7 @@ rules:
   - level: Metadata
     verbs: ["get", "list", "watch"]
 ```
-{/cut}
+</details>
 
 Мұнда:
 
@@ -136,7 +145,7 @@ rules:
    - `verbs` — пайдаланушы немесе пайдаланушылар тобы орындайтын (`watch`, `create`, `update`, `patch`, `delete`) операциялар, олар деңгейге байланысты аудит журналына жазылуы немесе жазылмауы керек. Бұл операциялар туралы толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/reference/using-api/api-concepts/#api-verbs) берілген.
    - `resources` — ереже қолданылатын кластер ресурстары.
 
-## {heading(Қандай оқиғалар аудит журналына түседі)[id=mk8s-cluster-audit-policy-events]}
+## Қандай оқиғалар аудит журналына түседі {params[number=1.2;position=prefix;anchor=mk8s-cluster-audit-policy-events]}
 
 - `RequestResponse` деңгейіндегі өзгертуге арналған (`create`, `update`, `patch`, `delete`) барлық сұраулар:
 
@@ -147,7 +156,7 @@ rules:
 - Басқа ережелерге түспеген ресурстардың көпшілігі үшін `Metadata` деңгейіндегі ақпаратты оқу (`get`, `list`, `watch`) сұраулары.
 - Басқа ережелерге түспеген ресурстар үшін `Request` деңгейіндегі қалған барлық өзгерту (`create`, `update`, `patch`, `delete`) сұраулары.
 
-## {heading(Қандай оқиғалар аудит журналынан шығарылады)[id=mk8s-cluster-audit-policy-excluded-events]}
+## Қандай оқиғалар аудит журналынан шығарылады {params[number=1.3;position=prefix;anchor=mk8s-cluster-audit-policy-excluded-events]}
 
 - `kube-proxy` жүйелік пайдаланушысынан `endpoints`, `services`, `services/status` ресурстарын бақылауға (`watch`) арналған сұраулар.   
 - kubelet қызметтерінен `nodes`, `nodes/status` ресурстары туралы ақпаратты алуға (`get`) арналған сұраулар.

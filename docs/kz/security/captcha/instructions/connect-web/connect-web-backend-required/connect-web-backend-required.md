@@ -1,8 +1,15 @@
-# {heading(Бэкенд сұрауы бойынша капчаны көрсету)[id=captcha-connect-web-backend-first]}
+# Бэкенд сұрауы бойынша капчаны көрсету {params[number=1;position=prefix;anchor=captcha-connect-web-backend-first]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-1. {linkto(../connect-web-install#captcha-connect-web-install)[text=Орнатыңыз]} VK Капча SDK.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+1. [Орнатыңыз](../connect-web-install#captcha-connect-web-install) VK Капча SDK.
 
 1. Фронтендке `checkCaptchaError` функциясының импортын қосыңыз:
 
@@ -14,7 +21,7 @@
 
 1. Жауапты `checkCaptchaError()` функциясына беріңіз. Функция жауапты талдап, егер капча қажет болса, капча виджетін іске қосу сілтемесін қайтарады.
 
-1. Пайдаланушыға капчаны көрсетіңіз. SDK-ның {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-show)[text=captchaWidget.show()]} әдісін пайдаланыңыз.
+1. Пайдаланушыға капчаны көрсетіңіз. SDK-ның [captchaWidget.show()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-show) әдісін пайдаланыңыз.
 
    Әдіс капчадан өту нәтижесі бар promise-объектіні қайтарады: егер пайдаланушы капчадан өтсе — капчадан сәтті өту токенін, ал егер пайдаланушы капчаны жапса — қателікті қайтарады.
 

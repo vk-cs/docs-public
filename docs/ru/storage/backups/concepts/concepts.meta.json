@@ -1,19 +1,8 @@
 {
-  "title": "Концепции",
-  "shortDescription": "Принципы работы сервиса Cloud Backup",
-  "metaDescription": "Принципы работы Cloud Backup в VK Cloud: стратегии резервного копирования, блокировка от удаления, перенос копий дисков ВМ, квоты и лимиты.",
-  "sectionTitle": "Концепции",
-  "icon": "",
-  "weight": 0,
-  "uuid": "75406afc-6c81-4b7c-9cc8-ad15489b9222",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Концепции",
+    "shortDescription": "Принципы работы сервиса Cloud Backup",
+    "metaDescription": "Принципы работы Cloud Backup в VK Cloud: стратегии резервного копирования, блокировка от удаления, перенос копий дисков ВМ, квоты и лимиты.",
+    "sectionTitle": "Концепции",
+    "icon": "",
+    "weight": 1
 }

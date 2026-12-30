@@ -1,6 +1,6 @@
 In a simplified form, the Cloud Databases architecture (database as a service) is shown in the picture below:
 
-![Cloud Databases architecture](./assets/dbaas_architecture.png){params[width=30%; noBorder=true]}
+<img src="./assets/dbaas_architecture.png" alt="Cloud Databases architecture" class="pp-img--align-left pp-img-noBorder" width="30%" />
 
 A virtual machine or cluster with pre-installed database management tools is deployed in the VK Cloud control panel. When creating a virtual machine or cluster, you can choose whether to create a replica (for the Master-Replica configuration), or the number of nodes (for the "Cluster" configuration).
 

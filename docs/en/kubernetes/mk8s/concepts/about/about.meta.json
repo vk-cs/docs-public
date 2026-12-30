@@ -1,14 +1,8 @@
 {
-  "title": "About service",
-  "shortDescription": "A brief description of the service's features and examples of tasks that can be solved with it.",
-  "metaDescription": "",
-  "sectionTitle": "About service",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "8c3a32ce-c3d4-4e73-82f5-51ec3becbf8a"
+    "title": "About service",
+    "shortDescription": "A brief description of the service's features and examples of tasks that can be solved with it.",
+    "metaDescription": "",
+    "sectionTitle": "About service",
+    "icon": "",
+    "weight": 1
 }

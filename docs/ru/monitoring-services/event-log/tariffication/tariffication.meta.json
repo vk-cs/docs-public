@@ -1,14 +1,8 @@
 {
-  "title": "Тарификация",
-  "shortDescription": "Стоимость сервиса и особенности его тарификации",
-  "metaDescription": "Стоимость сервиса Cloud Audit и особенности его тарификации.",
-  "sectionTitle": "Тарификация",
-  "icon": "",
-  "weight": 4,
-  "uuid": "d72c2ae8-1cc0-4fc4-bd50-883b309859d6",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Тарификация",
+    "shortDescription": "Стоимость сервиса и особенности его тарификации",
+    "metaDescription": "Стоимость сервиса Cloud Audit и особенности его тарификации.",
+    "sectionTitle": "Тарификация",
+    "icon": "",
+    "weight": 4
 }

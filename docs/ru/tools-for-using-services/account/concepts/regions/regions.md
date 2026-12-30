@@ -1,53 +1,71 @@
-# {heading(Регионы)[id=tools-account-concepts-regions]}
+# Регионы {params[number=1;position=prefix;anchor=tools-account-concepts-regions]}
 
-Регион — географическая область, объединяющая {linkto(../../../../start/concepts/architecture#architecture-az)[text=зоны доступности]}.
+Регион — географическая область, объединяющая [зоны доступности](../../../../start/concepts/architecture#architecture-az).
 
-Регион назначается каждому {linkto(../projects#tools-account-concepts-projects)[text=проекту]} автоматически и зависит от URL сайта, на котором владелец проекта {linkto(../../../../intro/onboarding/account#onboarding-account)[text=зарегистрировал]} свой аккаунт.
+Регион назначается каждому [проекту](../projects#tools-account-concepts-projects) автоматически и зависит от URL сайта, на котором владелец проекта [зарегистрировал](../../../../intro/onboarding/account#onboarding-account) свой аккаунт.
 
 Создавать объекты (например, виртуальные машины) можно только в зоне доступности региона, в котором был создан проект.
 
-{note:warn}
+<warn>
+
+
 Все регионы имеют единую базу пользователей. Невозможно зарегистрировать учетные записи с одной и той же почтой в разных регионах.
-{/note}
+
+</warn>
 
 Доступны следующие регионы:
 
-[cols="1,1,1,1", options="header"]
-|===
-| Регион
-| Зоны доступности
-| URL сайта
-| Валюта проектов
-
-| Москва
-| `GZ1`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Регион</th>
+<th class="tableblock halign-left valign-top"> Зоны доступности</th>
+<th class="tableblock halign-left valign-top"> URL сайта</th>
+<th class="tableblock halign-left valign-top"> Валюта проектов</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Москва</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `GZ1`
 
 `MS1`
 
 `ME1`
 
-`PA2`
-| https://cloud.vk.ru
-| Рубли
+`PA2`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> https://cloud.vk.ru</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Рубли</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Казахстан</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `QAZ`
 
-| Казахстан
-| `QAZ`
+`KTP`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> https://vkcloud.kz
 
-`KTP`
-| https://vkcloud.kz
-
-https://kz.cloud.vk.kz
-| Тенге
-
-|===
+https://kz.cloud.vk.kz</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тенге</p></td>
+</tr>
+</tbody>
+</table>
 
 У проектов, созданных в разных регионах, различаются:
 
 - набор доступных сервисов;
-- набор {linkto(../quotasandlimits#tools-account-concepts-quotasandlimits)[text=квот]};
-- адреса {linkto(../../../api/rest-api/endpoints#rest-api-endpoints)[text=эндпоинтов {var(cloud)} API]};
-- имя региона в файлах конфигурации {linkto(../../../cli/openstack-cli#openstack-authorize)[text=openrc]} и {linkto(../../../terraform/quick-start#terraform-quick-start)[text=Terraform]}.
+- набор [квот](../quotasandlimits#tools-account-concepts-quotasandlimits);
+- адреса [эндпоинтов VK Cloud API](../../../api/rest-api/endpoints#rest-api-endpoints);
+- имя региона в файлах конфигурации [openrc](../../../cli/openstack-cli#openstack-authorize) и [Terraform](../../../terraform/quick-start#terraform-quick-start).
 
-{note:warn}
-Объединить виртуальные сети проектов из разных регионов стандартными способами невозможно. Сетевую связность между такими проектами можно настроить при помощи {linkto(../../../../networks/vnet/how-to-guides/onpremise-connect/vpn-tunnel#vnet-vpn-tunnel)[text=VPN-туннеля]}.
-{/note}
+<warn>
+
+
+Объединить виртуальные сети проектов из разных регионов стандартными способами невозможно. Сетевую связность между такими проектами можно настроить при помощи [VPN-туннеля](../../../../networks/vnet/how-to-guides/onpremise-connect/vpn-tunnel#vnet-vpn-tunnel).
+
+</warn>

@@ -1,7 +1,12 @@
-# {heading(Қадамдық нұсқаулар)[id=backup-instructions]}
+# Қадамдық нұсқаулар {params[number=1;position=prefix;anchor=backup-instructions]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Виртуалды машиналар мен деректер қорларының резервтік көшірме жоспарларымен және резервтік көшірмелерімен жұмыс істеу нұсқаулары.
-{/ifdef}

@@ -1,4 +1,6 @@
-{note:info}
+<info>
+
+
 
 More terms can be found in the corresponding section:
 
@@ -6,7 +8,7 @@ More terms can be found in the corresponding section:
 - [Cloud Networks](/en/networks/vnet/concepts).
 - [Managed Containers](/en/kubernetes/mk8s/reference).
 
-{/note}
+</info>
 
 ## Instances
 

@@ -1,23 +1,30 @@
-# {heading(Creating an image using a local VM)[id=iaas-linux-image]}
+# Creating an image using a local VM {params[number=1;position=prefix;anchor=iaas-linux-image]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 An image of a cloud VM can be created using a local virtual machine.
 
 As an example, this guide covers creating and configuring a VM image with the Arch Linux OS.
 
-## {heading(Preparatory steps)[id=iaas-linux-image-preparatory-steps]}
+## Preparatory steps {params[number=1.1;position=prefix;anchor=iaas-linux-image-preparatory-steps]}
 
 1. Create a virtual machine on your local computer in a minimal configuration with a single disk and no additional logical partitions.
 1. Connect the VM to a network with Internet access.
 1. Configure an SSH connection to the VM.
 
-## {heading(1. Install the target OS)[id=iaas-linux-image-custom-install]}
+## 1. Install the target OS {params[number=1.2;position=prefix;anchor=iaas-linux-image-custom-install]}
 
 1. Install the target OS on the local VM as described in the [official Arch Linux documentation](https://wiki.archlinux.org/title/Installation_guide_(Русский)).
 1. Connect to the VM via SSH.
 
-## {heading(2. Install software for cloud virtualization)[id=iaas-linux-image-custom-install-po]}
+## 2. Install software for cloud virtualization {params[number=1.3;position=prefix;anchor=iaas-linux-image-custom-install-po]}
 
 1. Install and configure the software for cloud initialization of the virtual machine:
 
@@ -43,7 +50,7 @@ As an example, this guide covers creating and configuring a VM image with the Ar
       systemctl enable qemu-guest-agent
       ```
 
-## {heading(3. (Optional) Perform additional settings on the local VM)[id=iaas-linux-image-custom-settings]}
+## 3. (Optional) Perform additional settings on the local VM {params[number=1.4;position=prefix;anchor=iaas-linux-image-custom-settings]}
 
 1. Disable all data sources in `cloud-init` except OpenStack. To do this, create the `/etc/cloud/cloud.cfg.d/15_datasource.cfg` configuration file with the following content:
 
@@ -66,7 +73,7 @@ As an example, this guide covers creating and configuring a VM image with the Ar
    rpm-ostree cleanup -b -p -r -m
    ```
 
-## {heading(4. Import the local VM disk image into {var(cloud)})[id=iaas-linux-image-custom-import]}
+## 4. Import the local VM disk image into VK Cloud {params[number=1.5;position=prefix;anchor=iaas-linux-image-custom-import]}
 
 1. Make a copy of the local VM hard drive:
 
@@ -76,8 +83,8 @@ As an example, this guide covers creating and configuring a VM image with the Ar
 
    This will create an `Arch.raw` file containing the VM image in RAW format.
 
-1. {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=Install]} the OpenStack client on the local VM and {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in your {var(cloud)} project.
-1. Upload the `Arch.raw` image to {var(cloud)} under the name `Arch`:
+1. [Install](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) the OpenStack client on the local VM and [authenticate](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in your VK Cloud project.
+1. Upload the `Arch.raw` image to VK Cloud under the name `Arch`:
 
    ```console
    openstack image create \
@@ -93,14 +100,14 @@ As an example, this guide covers creating and configuring a VM image with the Ar
        Arch
    ```
 
-   Here, arguments of the form `--property <KEY>=<VALUE>` are used to assign {ifdef(public)}{linkto(../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata)[text=metatags]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}metatags{/ifdef} to the image.
+   Here, arguments of the form `--property <KEY>=<VALUE>` are used to assign [metatags](../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata) to the image.
 
-## {heading(5. Verify that the image was uploaded successfully)[id=iaas-linux-image-custom-download-success]}
+## 5. Verify that the image was uploaded successfully {params[number=1.6;position=prefix;anchor=iaas-linux-image-custom-download-success]}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Cloud Computing** → **Images** section.
 1. Make sure that the list contains the image named `Arch`.
 
-## {heading(Delete unused resources)[id=iaas-linux-image-custom-delete]}
+## Delete unused resources {params[number=1.7;position=prefix;anchor=iaas-linux-image-custom-delete]}
 
-If you no longer need the uploaded image, {linkto(../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete)[text=delete it]}.
+If you no longer need the uploaded image, [delete it](../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete).

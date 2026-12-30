@@ -11,7 +11,7 @@ Tariffication specifics:
 - When the cluster is stopped, the tariffication process for each node ceases once the node is stopped.
 - The tariffication for a cluster ends when its deletion process begins.
 
-## {heading(What is charged)[id=mk8s-tariffication-yes]}
+## What is charged {params[anchor=mk8s-tariffication-yes]}
 
 - CPU (vCPU) — for each core. 1 vCPU corresponds to 1 physical core of the virtualization server.
 - Random access memory (RAM) — for each 1 GB of RAM.
@@ -20,7 +20,7 @@ Tariffication specifics:
 - [Service load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types).
 - [Floating IP addresses](/en/networks/vnet/concepts/ips-and-inet#floating-ip).
 
-## {heading(What is not charged)[id=mk8s-tariffication-no]}
+## What is not charged {params[anchor=mk8s-tariffication-no]}
 
 - Incoming and outgoing traffic.
 - Monitoring.

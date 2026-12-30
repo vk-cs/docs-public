@@ -1,23 +1,8 @@
 {
-  "title": "JupyterHub инстансын басқару",
-  "shortDescription": "Пайдаланушыларды қалай қосуға, инстанс баптауларын өзгертуге, инстансты тоқтатуға және қайта жүктеуге, басқа пайдаланушылармен деректер алмасуға, инстансты жоюға болады",
-  "metaDescription": "JupyterHub инстансын басқару",
-  "sectionTitle": "JupyterHub инстансын басқару",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "3417f765-03e0-4fee-9820-72ae2a10fc55"
+    "title": "JupyterHub инстансын басқару",
+    "shortDescription": "Пайдаланушыларды қалай қосуға, инстанс баптауларын өзгертуге, инстансты тоқтатуға және қайта жүктеуге, басқа пайдаланушылармен деректер алмасуға, инстансты жоюға болады",
+    "metaDescription": "JupyterHub инстансын басқару",
+    "sectionTitle": "JupyterHub инстансын басқару",
+    "icon": "",
+    "weight": 4
 }

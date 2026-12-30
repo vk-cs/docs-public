@@ -1,17 +1,8 @@
 {
-  "title": "Account management",
-  "shortDescription": "VK Cloud account management operations: viewing and changing profile data, 2FA and password, SSH key pairs and API access",
-  "metaDescription": "VK Cloud account management operations: viewing and changing profile data, 2FA and password, SSH key pairs and API access.",
-  "sectionTitle": "Account management",
-  "icon": "",
-  "weight": 1,
-  "additionalUuids": [
-    "7b2efa98-c9e9-419f-b0ef-21c09ec104de"
-  ],
-  "uuid": "7eb6f40a-22f9-4f59-8f6b-90e12c25add7",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Account management",
+    "shortDescription": "VK Cloud account management operations: viewing and changing profile data, 2FA and password, SSH key pairs and API access",
+    "metaDescription": "VK Cloud account management operations: viewing and changing profile data, 2FA and password, SSH key pairs and API access.",
+    "sectionTitle": "Account management",
+    "icon": "",
+    "weight": 1
 }

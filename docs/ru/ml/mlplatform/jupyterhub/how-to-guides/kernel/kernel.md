@@ -1,4 +1,4 @@
-# {heading(Создание индивидуального kernel)[id=mlplatform-jupyterhub-htg-kernel]}
+# Создание индивидуального kernel {params[number=1;position=prefix;anchor=mlplatform-jupyterhub-htg-kernel]}
 
 Для создания индивидуального kernel, в терминале JupyterHub необходимо выполнить следующие команды:
 

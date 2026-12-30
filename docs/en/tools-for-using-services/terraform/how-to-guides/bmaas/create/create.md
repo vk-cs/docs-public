@@ -1,4 +1,4 @@
-# {heading(Creating a Bare Metal server)[id=terraform-bmaas-create]}
+# Creating a Bare Metal server {params[number=1;position=prefix;anchor=terraform-bmaas-create]}
 
 Using Terraform, you can create (rent) Bare Metal servers. As an example, a server with a basic network interface configuration will be created.
 
@@ -26,7 +26,7 @@ When creating the server, the following are used:
   - [vkcs_baremetal_oses](https://github.com/v-trofimov/terraform-provider-vkcs/blob/741eec9ba10c1faf3846cf651ee5c10af1e3f0d4/docs/data-sources/baremetal_oses.md) — allows you to get information about OSes available for a Bare Metal server;
   - [vkcs_baremetal_server](https://github.com/v-trofimov/terraform-provider-vkcs/blob/741eec9ba10c1faf3846cf651ee5c10af1e3f0d4/docs/data-sources/baremetal_server.md) — allows you to get information about a Bare Metal server.
 
-## {heading(Preparation steps)[id=terraform-bmaas-create-prepare]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=terraform-bmaas-create-prepare]}
 
 1. Contact [technical support](mailto:support@mcs.mail.ru) to enable the ability to rent Bare Metal servers in your project, if this has not been done yet.
 1. Make sure your account balance is sufficient to rent the desired Bare Metal server configuration.
@@ -34,7 +34,7 @@ When creating the server, the following are used:
 
    Put the provider settings into the Terraform configuration file `provider.tf`.
 
-## {heading({counter(tf-vm)}. Create a file describing the server)[id=terraform-bmaas-create-server-file]}
+## 1. Create a file describing the server {params[number=1.2;position=prefix;anchor=terraform-bmaas-create-server-file]}
 
 Create the `main.tf` file.
 
@@ -112,7 +112,7 @@ The file describes:
   - the server OS — Ubuntu version 22.04 installed without using a software array;
   - the network and subnet where the server will be hosted — a new network named `tf_test_network` and a subnet with default parameters are created.
 
-## {heading({counter(tf-vm)}. Create resources using Terraform)[id=terraform-bmaas-create-resource]}
+## 2. Create resources using Terraform {params[number=1.3;position=prefix;anchor=terraform-bmaas-create-resource]}
 
 1. Place all Terraform configuration files in one directory:
 
@@ -135,7 +135,7 @@ The file describes:
 
 1. Wait for the operation to complete.
 
-## {heading({counter(tf-vm)}. Verify that the server is operational)[id=terraform-bmaas-create-check]}
+## 3. Verify that the server is operational {params[number=1.4;position=prefix;anchor=terraform-bmaas-create-check]}
 
 Connect to the server using the private SSH key from the created key pair `terraform-bmaas`.
 
@@ -157,7 +157,7 @@ Swap usage: 0%
 ...
 ```
 
-## {heading(Delete unused resources)[id=terraform-bmaas-create-delete]}
+## Delete unused resources {params[number=1.5;position=prefix;anchor=terraform-bmaas-create-delete]}
 
 A Bare Metal server consumes resources and is billed. If you no longer need it, delete it:
 

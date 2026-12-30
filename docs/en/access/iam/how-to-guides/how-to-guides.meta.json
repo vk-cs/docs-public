@@ -1,14 +1,8 @@
 {
-  "title": "How-to guides",
-  "shortDescription": "Scenarios for using the VK Cloud Identity and Access Management",
-  "metaDescription": "Scenarios for using the VK Cloud Identity and Access Management: tutorials on how to use IAM service in VK Cloud",
-  "sectionTitle": "How-to guides",
-  "icon": "",
-  "weight": 3,
-  "uuid": "741576f6-7f34-403c-a828-386fa9d9686d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "How-to guides",
+    "shortDescription": "Scenarios for using the VK Cloud Identity and Access Management",
+    "metaDescription": "Scenarios for using the VK Cloud Identity and Access Management: tutorials on how to use IAM service in VK Cloud",
+    "sectionTitle": "How-to guides",
+    "icon": "",
+    "weight": 3
 }

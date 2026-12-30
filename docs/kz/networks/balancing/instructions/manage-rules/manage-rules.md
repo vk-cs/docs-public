@@ -1,16 +1,28 @@
-# {heading(Теңгеру ережелерін басқару)[id=balancing-manage-rules]}
+# Теңгеру ережелерін басқару {params[number=1;position=prefix;anchor=balancing-manage-rules]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Таңдалған жүктеме теңгергішінің теңгеру ережелерін басқара аласыз: оларды қарап шығу, қосу, өңдеу және жою.
 
-## {heading(Ережені қосу)[id=balancing-manage-rules-add]}
+## Ережені қосу {params[number=1.1;position=prefix;anchor=balancing-manage-rules-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 1. Теңгергіштің атауын басыңыз.
@@ -57,18 +69,28 @@
 
    - **Келесі инстанстарға қолдану**: жүктеме теңгергіші үшін бэкендтер ретінде әрекет ететін виртуалды машиналар инстанстарын таңдауға арналған құралдар. Инстансты тізімнен таңдау арқылы да, инстансқа тағайындалған тегті таңдау арқылы да қосуға болады.
 
-      {note:info}
+      <info>
+
+      
 
       Таңдалған виртуалды машиналар үшін қауіпсіздік топтары тағайындалу порты мен протоколына трафикке рұқсат беретіндей етіп бапталуы керек.
 
-      {/note}
+      
+
+      </info>
 
    - **Сертификат** (тек TERMINATED_HTTPS протоколы үшін): SSL-қосылымдарын терминациялау үшін теңгергіш пайдаланатын сертификат.
 
       Жаңа SSL-сертификатын жүктеуге немесе бұрын жүктелгенін таңдауға болады.
 
-      {tabs}
-      {tab(Жаңа сертификатты жүктеу)}
+      <tabs>
+      <tablist>
+      <tab>Жаңа сертификатты жүктеу</tab>
+      <tab>Барлардан таңдау</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       1. Ашылмалы тізімнен **Жаңа сертификатты жүктеу** таңдаңыз.
       1. Өрістерді толтырыңыз:
@@ -78,13 +100,19 @@
          * **Жабық кілт**: жабық кілт файлын жүктеңіз.
          * **Құпиясөз**: егер жабық кілт шифрланған болса, оның құпиясөзі бар файлды жүктеңіз.
 
-      {/tab}
-      {tab(Барлардан таңдау)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Егер сертификат бұрын жүктелген болса, оны ашылмалы тізімнен таңдаңыз.
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
 1. **Келесі қадам** батырмасын басыңыз.
 1. Бэкендтердің қолжетімділігін тексеру параметрлерін (healthcheck) толтырыңыз:
@@ -102,11 +130,14 @@
 
 1. **Қосу** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:info}
+
+<info>
+
+
 
 Мұнда командалардың тек негізгі аргументтері келтірілген. Командалар мен олардың аргументтері туралы толығырақ OpenStack CLI анықтамасынан оқыңыз:
 
@@ -115,27 +146,28 @@ openstack loadbalancer --help
 openstack loadbalancer <КОМАНДА> --help
 ```
 
-{/note}
+</info>
 
-{ifdef(public)}
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге.
-   1. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана]} аласыз.
-{/ifdef}
+   1. OpenStack CLI `python-octaviaclient` [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге.
+   1. OpenStack CLI ішінде [авторизациялана](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) аласыз.
 
-{ifdef(private,private_pdf,private_pg,private_pg_pdf)}
-1. OpenStack CLI-ге қосылыңыз.
-{/ifdef}
 
 1. Теңгеру ережесін жасау үшін:
 
-   1. Ереже жасалатын теңгергіштің {linkto(../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb-list)[text=идентификаторын алыңыз]}.
+   1. Ереже жасалатын теңгергіштің [идентификаторын алыңыз](../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb-list).
 
    1. Трафик тұтынушылары орналастырылатын пулды жасаңыз:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool create \
@@ -145,8 +177,12 @@ openstack loadbalancer <КОМАНДА> --help
         --lb-algorithm <АЛГОРИТМ_БАЛАНСИРОВКИ>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool create `
@@ -156,19 +192,27 @@ openstack loadbalancer <КОМАНДА> --help
         --lb-algorithm <АЛГОРИТМ_БАЛАНСИРОВКИ>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Жасалған пулдың идентификаторын (`id`) жазып алыңыз.
 
-   1. Пулдың қатысушылары (members) болатын виртуалды машиналардың IP-мекенжайларын анықтаңыз. Сондай-ақ виртуалды машиналар орналасқан ішкі желінің {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=идентификаторын анықтаңыз]}.
+   1. Пулдың қатысушылары (members) болатын виртуалды машиналардың IP-мекенжайларын анықтаңыз. Сондай-ақ виртуалды машиналар орналасқан ішкі желінің [идентификаторын анықтаңыз](../../../../networks/vnet/instructions/net#vnet-net-view).
 
       Бұл виртуалды машиналар не теңгеру ережесі жасалатын теңгергіш орналасқан ішкі желіде орналасуы, не осы ішкі желіден қолжетімді болуы тиіс.
 
    1. Осындай әрбір виртуалды машина үшін жасалған пулдың қатысушысы болатын member-объектісін жасаңыз:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member create <ID_ПУЛА> \       
@@ -178,8 +222,12 @@ openstack loadbalancer <КОМАНДА> --help
         --protocol-port <НОМЕР_ПОРТА_НАЗНАЧЕНИЯ>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member create <ID_ПУЛА> `
@@ -189,17 +237,29 @@ openstack loadbalancer <КОМАНДА> --help
         --protocol-port <НОМЕР_ПОРТА_НАЗНАЧЕНИЯ>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
       Бір пул шегіндегі барлық member-объектілер бірдей портты пайдалануы керек.
-      {/note}
+      
+
+      </warn>
 
    1. Пул үшін healthmonitor-объектісін жасаңыз. Ол пул қатысушыларының (members) күйі мен қолжетімділігін тексереді.
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor create <ID_ПУЛА>  \      
@@ -211,8 +271,12 @@ openstack loadbalancer <КОМАНДА> --help
         --type <ТИП_ПРОВЕРКИ>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor create <ID_ПУЛА> `
@@ -224,14 +288,21 @@ openstack loadbalancer <КОМАНДА> --help
         --type <ТИП_ПРОВЕРКИ>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Кіріс қосылымдарды өңдейтін тыңдаушыны жасаңыз:
 
-      {tabs}
-
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
          ```console
          openstack loadbalancer listener create <ID_БАЛАНСИРОВЩИКА> \          
@@ -257,8 +328,12 @@ openstack loadbalancer <КОМАНДА> --help
          - `<ТАЙМ-АУТ_3>` — клиент әрекетсіздігінің тайм-ауты. Әдепкі мәні — `50000`.
          - `<ТАЙМ-АУТ_4>` — мазмұнды тексеру үшін қосымша TCP-пакеттерді күту. Әдепкі мәні — `0`.
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
          ```console
          openstack loadbalancer listener create <ID_БАЛАНСИРОВЩИКА> `
@@ -284,49 +359,55 @@ openstack loadbalancer <КОМАНДА> --help
          - `<ТАЙМ-АУТ_3>` — клиент әрекетсіздігінің тайм-ауты. Әдепкі мәні — `50000`.
          - `<ТАЙМ-АУТ_4>` — мазмұнды тексеру үшін қосымша TCP-пакеттерді күту. Әдепкі мәні — `0`.
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
 1. Ережеге кіретін объектілерге қажетті баптауларды қолдану (`set`) немесе баптауларды алып тастау (`unset`) үшін тиісті командаларды пайдаланыңыз (мысалы, `openstack loadbalancer pool set`).
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Ережені өңдеу)[id=balancing-manage-rules-edit]}
+## Ережені өңдеу {params[number=1.2;position=prefix;anchor=balancing-manage-rules-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 1. Теңгергіштің атауын басыңыз.
 1. **Теңгеру ережелері** секциясында теңгеру ережесі бар жолдағы қарындаш белгішесін басыңыз.
 1. Өзгерістер енгізіп, **Өңдеу** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:info}
+
+<info>
+
+
 Мұнда командалардың тек негізгі аргументтері келтірілген. Командалар мен олардың аргументтері туралы толығырақ OpenStack CLI анықтамасынан оқыңыз:
 
 ```console
 openstack loadbalancer --help
 openstack loadbalancer <КОМАНДА> --help
 ```
-{/note}
 
-{ifdef(public)}
+</info>
+
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге.
-   1. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана]} аласыз.
-{/ifdef}
-{ifdef(private,private_pdf,private_pg,private_pg_pdf)}
-1. OpenStack CLI-ге қосылыңыз.
-{/ifdef}
+   1. OpenStack CLI `python-octaviaclient` [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге.
+   1. OpenStack CLI ішінде [авторизациялана](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) аласыз.
 
 1. Жүктеме теңгергішінің идентификаторын анықтаңыз. Ол үшін теңгергіштер тізімін шығарыңыз:
 
@@ -341,9 +422,14 @@ openstack loadbalancer <КОМАНДА> --help
    Теңгергішпен байланысты пулдар мен тыңдағыштардың идентификаторларын жазып алыңыз.
 1. Кіріс қосылымдарын өңдейтін тыңдағыштың параметрлерін өзгертіңіз:
 
-      {tabs}
-
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer listener set \
@@ -355,8 +441,12 @@ openstack loadbalancer <КОМАНДА> --help
           <ИМЯ_ИЛИ_ID_ПРОСЛУШИВАТЕЛЯ>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer listener set `
@@ -368,8 +458,10 @@ openstack loadbalancer <КОМАНДА> --help
           <ИМЯ_ИЛИ_ID_ПРОСЛУШИВАТЕЛЯ>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Мұнда:
 
@@ -388,8 +480,14 @@ openstack loadbalancer <КОМАНДА> --help
    Пул қатысушыларының қолжетімділігін тексеретін объектінің идентификаторын (`healthmonitor_id`) жазып алыңыз.
 1. Трафик тұтынушылары орналастырылатын пулдың параметрлерін өзгертіңіз:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool set \
@@ -401,8 +499,12 @@ openstack loadbalancer <КОМАНДА> --help
 
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool set `
@@ -413,8 +515,10 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_ПУЛА>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 1. Пул қатысушыларының идентификаторларын алыңыз:
 
    ```console
@@ -423,8 +527,14 @@ openstack loadbalancer <КОМАНДА> --help
 
 1. Пул қатысушыларының параметрлерін өзгертіңіз:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member set \
@@ -436,8 +546,12 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_УЧАСТНИКА>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member set `
@@ -449,17 +563,29 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_УЧАСТНИКА>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
       Бір пул шеңберіндегі барлық қатысушылар бірдей портты пайдалануы тиіс.
-      {/note}
+      
+
+      </warn>
 
 1. Қолжетімділікті тексеру параметрлерін өзгертіңіз:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor set \
@@ -472,8 +598,12 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_HEALTHMONITOR-ОБЪЕКТА> 
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor set `
@@ -486,46 +616,52 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_HEALTHMONITOR-ОБЪЕКТА> 
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Ережені жою)[id=balancing-manage-rules-delete]}
+## Ережені жою {params[number=1.3;position=prefix;anchor=balancing-manage-rules-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 1. Теңгергіштің атауын басыңыз.
 1. **Теңгеру ережелері** секциясында теңгеру ережесі бар жолдағы себет белгішесін басып, жоюды растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:info}
+
+<info>
+
+
 Мұнда командалардың тек негізгі аргументтері келтірілген. Командалар мен олардың аргументтері туралы толығырақ OpenStack CLI анықтамасынан оқыңыз:
 
 ```console
 openstack loadbalancer --help
 openstack loadbalancer <КОМАНДА> --help
 ```
-{/note}
 
-{ifdef(public)}
+</info>
+
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге.
-   1. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана]} аласыз.
-{/ifdef}
-{ifdef(private,private_pdf,private_pg,private_pg_pdf)}
-1. OpenStack CLI-ге қосылыңыз.
-{/ifdef}
+   1. OpenStack CLI `python-octaviaclient` [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге.
+   1. OpenStack CLI ішінде [авторизациялана](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) аласыз.
 
 1. Жүктеме теңгергішінің идентификаторын анықтаңыз. Ол үшін теңгергіштер тізімін шығарыңыз:
 
@@ -559,5 +695,5 @@ openstack loadbalancer <КОМАНДА> --help
    openstack loadbalancer pool delete <ID_ПУЛА>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

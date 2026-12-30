@@ -1,18 +1,26 @@
-# {heading(Service account үшін kubeconfig файлын жасау)[id=k8s-sa-kubeconfig]}
+# Service account үшін kubeconfig файлын жасау {params[number=1;position=prefix;anchor=k8s-sa-kubeconfig]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubectl)[text=kubectl көмегімен қосылғанда]} кластер конфигурациясының файлы — [kubeconfig](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) пайдаланылады. Әдетте кластермен жұмыс істеу үшін бірыңғай кіру {linkto(../../concepts/access-management#k8s-access-management)[text=технологиясын]} пайдалануға бапталған VK Cloud жеке кабинетінен алынған kubeconfig қолданылады. Сондықтан `kubectl` құралымен жұмыс істегенде пайдаланушының паролін мезгіл-мезгіл енгізу керек болады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Managed Containers кластеріне [kubectl көмегімен қосылғанда](../../connect/kubectl#k8s-kubectl) кластер конфигурациясының файлы — [kubeconfig](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) пайдаланылады. Әдетте кластермен жұмыс істеу үшін бірыңғай кіру [технологиясын](../../concepts/access-management#k8s-access-management) пайдалануға бапталған VK Cloud жеке кабинетінен алынған kubeconfig қолданылады. Сондықтан `kubectl` құралымен жұмыс істегенде пайдаланушының паролін мезгіл-мезгіл енгізу керек болады.
 
 Мұндай аутентификация процесі кластерге қолжетімділік қажет автоматтандырылған құралдармен жұмыс істегенде ыңғайсыз. Олармен жұмыс істеу үшін service account арналған kubeconfig файлын пайдаланған ыңғайлырақ. Бұл kubeconfig пароль енгізбей-ақ, өмір сүру мерзімі шексіз токен арқылы аутентификациялануға мүмкіндік береді.
 
-## {heading(Дайындық қадамдары)[id=k8s-sa-kubeconfig-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-sa-kubeconfig-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
+
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
 
    Кластерді жасау кезінде **Сыртқы IP тағайындау** опциясын таңдаңыз. Кластердің қалған параметрлерін өз қалауыңызша таңдаңыз.
 
-1. `kubectl` көмегімен жасалған кластерге қосыла алатыныңызға {linkto(../../connect/kubectl#k8s-kubectl)[text=көз жеткізіңіз]}.
+1. `kubectl` көмегімен жасалған кластерге қосыла алатыныңызға [көз жеткізіңіз](../../connect/kubectl#k8s-kubectl).
 
    Бұл кезде VK Cloud жеке кабинетінен жүктелген kubeconfig пайдаланылады.
 
@@ -23,15 +31,24 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    Бұл `kubectl` құралымен әрі қарай жұмысты жеңілдетеді.
 
-   {note:info}
+   <info>
+
+   
 
    Kubeconfig файлдарыңызға жол төмендегі мысалдан өзгеше болуы мүмкін.
 
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export VKCLOUD_KUBECONFIG="/home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml"
@@ -39,9 +56,12 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    $VKCLOUD_KUBECONFIG="C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml"
@@ -49,9 +69,10 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Кластерге қосылғаннан кейін қажетті Kubernetes ресурстарын жасауға құқықтарыңыз бар екеніне көз жеткізіңіз:
 
@@ -64,17 +85,22 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    Әр команда үшін `yes` жауабы шығуы керек.
 
-   Егер осы ресурстардың кез келгенін жасауға құқық болмаса (`no` жауабы), кластерге қосылу орындалып жатқан VK Cloud пайдаланушысының {linkto(../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit)[text=рөлін түзетіңіз]}.
+   Егер осы ресурстардың кез келгенін жасауға құқық болмаса (`no` жауабы), кластерге қосылу орындалып жатқан VK Cloud пайдаланушысының [рөлін түзетіңіз](../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit).
 
-   Рөлдік модель және қолжетімді рөлдер туралы толығырақ {linkto(../../concepts/access-management#k8s-access-management)[text=Қолжетімділікті басқару]} бөлімінен оқыңыз.
+   Рөлдік модель және қолжетімді рөлдер туралы толығырақ [Қолжетімділікті басқару](../../concepts/access-management#k8s-access-management) бөлімінен оқыңыз.
 
-## {heading(1. Service account жасаңыз және оны рөлмен байланыстырыңыз)[id=k8s-sa-kubeconfig-create-sa]}
+## 1. Service account жасаңыз және оны рөлмен байланыстырыңыз {params[number=1.2;position=prefix;anchor=k8s-sa-kubeconfig-create-sa]}
 
 1. `kube-system` аттар кеңістігінде `example-sa` service account-ын жасаңыз:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -82,9 +108,12 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -92,9 +121,10 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Команда шығысының мысалы:
 
@@ -112,15 +142,20 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    Рөлді таңдағанда кластермен жұмыс істеу қауіпсіздігін арттыру үшін [ең аз артықшылықтар қағидатын](https://ru.wikipedia.org/wiki/Принцип_минимальных_привилегий) ұстаныңыз. Рөлдік модель туралы толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/reference/access-authn-authz/rbac/).
 
-   Төменде мысал ретінде `edit` рөлі тағайындалады. Ол жеке кабинеттегі `Оператор Kubernetes` рөліне {linkto(../../concepts/access-management#k8s-access-management-kubernetes-roles)[text=сәйкес келеді]}.
+   Төменде мысал ретінде `edit` рөлі тағайындалады. Ол жеке кабинеттегі `Оператор Kubernetes` рөліне [сәйкес келеді](../../concepts/access-management#k8s-access-management-kubernetes-roles).
 
 1. Жасалған service account-ты таңдалған кластерлік рөлмен байланыстырыңыз. Ол үшін `example-binding` атауымен `ClusterRoleBinding` ресурсын жасаңыз.
 
    Service account тиесілі аттар кеңістігімен бірге көрсетілуі керек.
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -129,9 +164,12 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
        --clusterrole=edit
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -141,9 +179,10 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Команда шығысының мысалы:
 
@@ -151,13 +190,15 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
    clusterrolebinding.rbac.authorization.k8s.io/example-binding created
    ```
 
-## {heading(2. Service account үшін токен алыңыз)[id=k8s-sa-kubeconfig-get-token]}
+## 2. Service account үшін токен алыңыз {params[number=1.3;position=prefix;anchor=k8s-sa-kubeconfig-get-token]}
 
 1. Service account үшін токені бар `example-token` құпиясын жасаңыз:
 
    1. Манифест файлын жасаңыз:
 
-      {cut(example-token.yaml)}
+      <details>
+      <summary>example-token.yaml</summary>
+
 
       <!-- prettier-ignore -->
       ```yaml
@@ -171,7 +212,8 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
           kubernetes.io/service-account.name: example-sa
       ```
 
-      {/cut}
+      
+      </details>
 
       Манифест өрістеріне түсіндірмелер:
 
@@ -193,9 +235,14 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
 1. Жасалған secret-тен service account-қа токен тағайындалғанына көз жеткізіңіз:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -203,9 +250,12 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -213,13 +263,16 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Шығыста `Tokens` өрісінде secret-ке сілтеме болуы керек.
 
-   {cut(Команда шығысының мысалы)}
+   <details>
+   <summary>Команда шығысының мысалы</summary>
+
 
    ```text
    Name:                example-sa
@@ -232,15 +285,21 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
    Events:              <none>
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Токен мәнін алыңыз.
 
    Secret токенді кодталған түрде сақтайды ([Base64](https://developer.mozilla.org/en-US/docs/Glossary/Base64) кодтау сызбасы). Оны kubeconfig ішінде пайдалану үшін токенді декодтау қажет:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -249,9 +308,12 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    [System.Text.Encoding]::UTF8.GetString( `
@@ -262,19 +324,24 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Токеннің мәні шығарылады. Оны сақтап қойыңыз.
 
-   {note:err}
+   <err>
 
-   Токеннің мәні — құпия ақпарат. Егер ол әшкереленсе, {linkto(#k8s-sa-kubeconfig-revoke-token)[text=токенді кері қайтарып алыңыз]}.
+   
 
-   {/note}
+   Токеннің мәні — құпия ақпарат. Егер ол әшкереленсе, [токенді кері қайтарып алыңыз](#k8s-sa-kubeconfig-revoke-token).
 
-## {heading(4. Service account үшін kubeconfig жасаңыз)[id=k8s-sa-kubeconfig-create]}
+   
+
+   </err>
+
+## 4. Service account үшін kubeconfig жасаңыз {params[number=1.4;position=prefix;anchor=k8s-sa-kubeconfig-create]}
 
 1. Бұл kubeconfig үшін негізді VK Cloud жеке кабинетінен жүктелген kubeconfig-ті көшіру арқылы жасаңыз.
 
@@ -290,7 +357,9 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    Kubeconfig мазмұны ықшамдалған түрде шығарылады: кейбір өрістердің мәндері түсіріліп қалады.
 
-   {cut(Қарапайым kubeconfig мысалы)}
+   <details>
+   <summary>Қарапайым kubeconfig мысалы</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -312,7 +381,8 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
          token: <аутентификация деректері>
    ```
 
-   {/cut}
+   
+   </details>
 
    Kubeconfig кластермен жұмыс істеуге қажетті барлық параметрлерді қамтиды:
 
@@ -338,9 +408,14 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
       1. Пайдаланушылар тізімін алыңыз:
 
-         {tabs}
-
-         {tab(Linux (bash)/macOS (zsh))}
+         <tabs>
+         <tablist>
+         <tab>Linux (bash)/macOS (zsh)</tab>
+         <tab>Windows (PowerShell)</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG \
@@ -348,9 +423,12 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
          ```
 
-         {/tab}
-
-         {tab(Windows (PowerShell))}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG `
@@ -358,15 +436,21 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
          ```
 
-         {/tab}
-
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
       1. Тізімнен қажетті атауды пайдаланып, пайдаланушыны жойыңыз:
 
-         {tabs}
-
-         {tab(Linux (bash)/macOS (zsh))}
+         <tabs>
+         <tablist>
+         <tab>Linux (bash)/macOS (zsh)</tab>
+         <tab>Windows (PowerShell)</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG \
@@ -374,9 +458,12 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
          ```
 
-         {/tab}
-
-         {tab(Windows (PowerShell))}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG `
@@ -384,9 +471,10 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
          ```
 
-         {/tab}
-
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
          Команда шығысының ішінара мысалы:
 
@@ -398,9 +486,14 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
       Бұл пайдаланушы бұрын жасалған service account-қа сәйкес келеді. Аутентификация үшін бұрын алынған токен пайдаланылады.
 
-      {tabs}
-
-      {tab(Linux (bash)/macOS (zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux (bash)/macOS (zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG \
@@ -408,9 +501,12 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
       ```
 
-      {/tab}
-
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG `
@@ -418,9 +514,10 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Команда шығысының мысалы:
 
@@ -430,9 +527,14 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    1. Ағымдағы контекстті қосылған пайдаланушыны пайдалану үшін баптаңыз:
 
-      {tabs}
-
-      {tab(Linux (bash)/macOS (zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux (bash)/macOS (zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG \
@@ -440,9 +542,12 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
       ```
 
-      {/tab}
-
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG `
@@ -450,9 +555,10 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Шығыс мысалы:
 
@@ -468,7 +574,9 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
 
    Бұл kubeconfig ішінде бұрын қосылған `example-sa` пайдаланушысынан басқа пайдаланушылар болмауы керек. Жалғыз контекст осы пайдаланушыны пайдалануы керек.
 
-   {cut(Команда шығысының мысалы)}
+   <details>
+   <summary>Команда шығысының мысалы</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -492,9 +600,10 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
        token: REDACTED
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(5. Жасалған kubeconfig жұмысын тексеріңіз)[id=k8s-sa-kubeconfig-check]}
+## 5. Жасалған kubeconfig жұмысын тексеріңіз {params[number=1.5;position=prefix;anchor=k8s-sa-kubeconfig-check]}
 
 Кластер және оның ресурстары туралы ақпарат алу үшін, мысалы, `kubectl` командаларын және бұрын жасалған service account үшін kubeconfig файлын пайдаланыңыз:
 
@@ -504,14 +613,17 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
    kubectl --kubeconfig $SA_KUBECONFIG cluster-info
    ```
 
-   {cut(Команда шығысының мысалы)}
+   <details>
+   <summary>Команда шығысының мысалы</summary>
+
 
    ```text
    Kubernetes control plane is running at https://203.0.113.123:6443
    CoreDNS is running at https://203.0.113.123:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
    ```
 
-   {/cut}
+   
+   </details>
 
 1. `default` аттар кеңістігіндегі негізгі ресурстар тізімін алыңыз:
 
@@ -519,26 +631,31 @@ Managed Containers кластеріне {linkto(../../connect/kubectl#k8s-kubect
    kubectl --kubeconfig $SA_KUBECONFIG get all -n default
    ```
 
-   {cut(Команда шығысының мысалы)}
+   <details>
+   <summary>Команда шығысының мысалы</summary>
+
 
    ```text
    NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
    service/kubernetes   ClusterIP   10.254.0.1   <none>        443/TCP   3d1h
    ```
 
-   {/cut}
+   
+   </details>
 
 Егер командаларды орындау кезінде пароль сұралмаса, онда алынған kubeconfig-ті Managed Containers кластеріне қол жеткізу үшін автоматтандырылған құралдармен бірге пайдалануға болады.
 
-{note:err}
+<err>
+
+
 
 Kubeconfig файлын қорғау үшін қажетті шараларды қамтамасыз етіңіз. Онда құпия ақпарат бар: токен мәні ашық түрде сақталады.
 
-Kubeconfig әшкереленген жағдайда {linkto(#k8s-sa-kubeconfig-revoke-token)[text=токенді кері қайтарып алыңыз]}.
+Kubeconfig әшкереленген жағдайда [токенді кері қайтарып алыңыз](#k8s-sa-kubeconfig-revoke-token).
 
-{/note}
+</err>
 
-## {heading(Әшкереленген токенді кері қайтарып алыңыз)[id=k8s-sa-kubeconfig-revoke-token]}
+## Әшкереленген токенді кері қайтарып алыңыз {params[number=1.6;position=prefix;anchor=k8s-sa-kubeconfig-revoke-token]}
 
 Егер бұрын жасалған токен немесе оны қамтитын kubeconfig әшкереленсе, кластерге рұқсатсыз қолжетімділікті болдырмау үшін токенді кері қайтарып алыңыз.
 
@@ -548,15 +665,20 @@ Kubeconfig әшкереленген жағдайда {linkto(#k8s-sa-kubeconfig-
 kubectl --kubeconfig $VKCLOUD_KUBECONFIG delete secret example-token -n kube-system
 ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=k8s-sa-kubeconfig-revoke-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.7;position=prefix;anchor=k8s-sa-kubeconfig-revoke-delete]}
 
 Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер kubeconfig жұмысын тексеру үшін жасалған Kubernetes ресурстары енді қажет болмаса, оларды жойыңыз:
 
 1. `example-binding` ресурсын, `example-token` secret-ін және `example-sa` service account-ын жойыңыз:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -568,9 +690,12 @@ kubectl --kubeconfig $VKCLOUD_KUBECONFIG delete secret example-token -n kube-sys
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -582,8 +707,11 @@ kubectl --kubeconfig $VKCLOUD_KUBECONFIG delete secret example-token -n kube-sys
 
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

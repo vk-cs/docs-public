@@ -1,6 +1,13 @@
-# {heading(VM backup does not work)[id=backup-vm-backup-unavailable]}
+# VM backup does not work {params[number=1;position=prefix;anchor=backup-vm-backup-unavailable]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 A VM backup cannot be created:
 
@@ -12,11 +19,16 @@ The issue may occur if:
 - The VM lacks the metadata required for backup. Example: the VM was created from an uploaded image or migrated using Hystax.
 - The disk subsystem is under high load at the moment the backup is taken.
 
-### {heading(Solution)[id=backup-vm-backup-unavailable-solution]}
+### Solution {params[anchor=backup-vm-backup-unavailable-solution]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>The VM is not under load and can be recreated</tab>
+<tab>The VM is under load and cannot be recreated</tab>
+</tablist>
+<tabpanel>
 
-{tab(The VM is not under load and can be recreated)}
+
 
 1. Add metadata to the VM image:
 
@@ -27,31 +39,41 @@ The issue may occur if:
 1. Recreate the VM from the image.
 1. Install the QEMU guest agent on the VM (the `qemu-guest-agent` package):
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu, Debian</tab>
+   <tab>CentOS</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Ubuntu, Debian)}
+   
          
    ```console
    apt-get install qemu-guest-agent
    ```
    
-   {/tab}
    
-   {tab(CentOS)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
       
    ```console
    yum install qemu-guest-agent
    ```
    
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Verify that VM backup works. If the issue persists, contact [technical support](/en/contacts).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(The VM is under load and cannot be recreated)}
+
 
 1. Add metadata to the VM disk:
 
@@ -76,26 +98,34 @@ The issue may occur if:
 
 1. Install the QEMU guest agent on the VM (the `qemu-guest-agent` package):
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu, Debian</tab>
+   <tab>CentOS</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Ubuntu, Debian)}
+   
          
    ```console
    apt-get install qemu-guest-agent
    ```
-   {/tab}
    
-   {tab(CentOS)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
       
    ```console
    yum install qemu-guest-agent
    ```
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Verify that VM backup works. If the issue persists, contact [technical support](/en/contacts).
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

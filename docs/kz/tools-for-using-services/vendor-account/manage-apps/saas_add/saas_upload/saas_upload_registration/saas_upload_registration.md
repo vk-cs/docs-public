@@ -1,6 +1,13 @@
-# {heading(Брокерді тіркеу)[id=saas_upload_registration]}
+# Брокерді тіркеу {params[number=1;position=prefix;anchor=saas_upload_registration]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Брокерді тіркеу үшін [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) мекенжайына хат жіберіңіз. Хатта көрсетіңіз:
 
@@ -11,56 +18,79 @@
    * Телефон.
 
 * Сервистің инстанстарын жасау кезінде қателік туралы хабарламалар келетін пайдаланушының Email мекенжайы.
-* {linkto(#tab_registration)[text=%number кестеде]} келтірілген брокер параметрлері.
+* [1 кестеде](#tab_registration) келтірілген брокер параметрлері.
 
-{caption(Кесте {counter(table)[id=numb_tab_registration]} — Дүкенде тіркеуге арналған брокер параметрлері)[align=right;position=above;id=tab_registration;number={const(numb_tab_registration)}]}
-[cols="2,5,2,2", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Форматы
-|Міндетті
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_registration" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Кесте 1 — Дүкенде тіркеуге арналған брокер параметрлері</div>
+<div class="pp-caption-block__content">
 
-|name
-|
-Брокердің атауы
-|string
-| ![](../../../../../../assets/check.svg "inline")
-
-|url
-|
-Дүкеннен сұраулар жіберілетін URL
-|string
-| ![](../../../../../../assets/check.svg "inline")
-
-|description
-|
-Брокердің сипаттамасы
-|string
-| ![](../../../../../../assets/no.svg "inline")
-
-|osb_version
-|
-VK OSB хаттамасының нұсқасы
-|string
-| ![](../../../../../../assets/check.svg "inline")
-
-|username
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Брокердің атауы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">url</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Дүкеннен сұраулар жіберілетін URL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">description</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Брокердің сипаттамасы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">osb_version</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+VK OSB хаттамасының нұсқасы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">username</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Брокермен сервисаралық өзара іс-қимыл үшін дүкеннің атауы.
 
-`.env` файлындағы орта айнымалысының мәніне сәйкес келуі тиіс
-|string
-| ![](../../../../../../assets/no.svg "inline")
-
-|password
-|
+`.env` файлындағы орта айнымалысының мәніне сәйкес келуі тиіс</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">password</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Брокермен сервисаралық өзара іс-қимыл үшін дүкеннің құпиясөзі.
 
-`.env` файлындағы орта айнымалысының мәніне сәйкес келуі тиіс
-|string
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+`.env` файлындағы орта айнымалысының мәніне сәйкес келуі тиіс</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-Брокер тіркелгеннен кейін SaaS-қосымша дүкеннің тесттік кеңістігінде қолжетімді болады. Дүкеннің ашық кеңістігінде сервис жарияланғаннан кейін ғана қолжетімді болады (көбірек ақпарат — {linkto(../saas_upload_publish#saas_upload_publish)[text=%text]} бөлімінде).
+</div>
+</div>
+
+Брокер тіркелгеннен кейін SaaS-қосымша дүкеннің тесттік кеңістігінде қолжетімді болады. Дүкеннің ашық кеңістігінде сервис жарияланғаннан кейін ғана қолжетімді болады (көбірек ақпарат — [Сервисті жариялау](../saas_upload_publish#saas_upload_publish) бөлімінде).

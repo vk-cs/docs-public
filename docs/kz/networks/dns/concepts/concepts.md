@@ -1,1 +1,1 @@
-# {heading(Тұжырымдамалар)[id=dns-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=dns-concepts]}

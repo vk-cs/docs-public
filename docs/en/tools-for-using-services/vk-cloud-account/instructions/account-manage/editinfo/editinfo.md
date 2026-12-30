@@ -7,11 +7,15 @@
     - **Company**: specify the name of the company where you work;
     - **Job title**: specify your position.
 
-    {note:info}
+    <info>
+
+    
 
     To change the phone number or email, contact [technical support](mailto:support@mcs.mail.ru).
 
-    {/note}
+    
+
+    </info>
 
 1. Click the **Save changes** button.
 

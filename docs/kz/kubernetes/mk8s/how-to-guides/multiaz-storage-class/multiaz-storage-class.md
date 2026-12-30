@@ -1,16 +1,23 @@
-# {heading(Көпаймақты сақтау кластарын пайдалану)[id=mk8s-multiaz-storage-class]}
+# Көпаймақты сақтау кластарын пайдалану {params[number=1;position=prefix;anchor=mk8s-multiaz-storage-class]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Kubernetes подты жоспарлау кезінде оған сол подтың өзімен бірдей қолжетімділік аймағында орналасқан {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)[text=тұрақты томды (PV)]} {linkto(../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs-prepare)[text=динамикалық түрде дайындауы]} үшін алдын ала бапталған көпаймақты {linkto(../../concepts/storage#mk8s-storage-storage-classes)[text=сақтау кластарын]} пайдаланыңыз. Kubernetes-та подты мұндай жоспарлау үшін [Topology Spread Constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/) механизмі жауап береді. Ол жұмыс жүктемесін ([workload](https://kubernetes.io/docs/concepts/workloads/)) әртүрлі {linkto(../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік аймақтары]} арасында бөлу есебінен кластердің істен шығуға төзімділігін арттыруға және жоғары қолжетімділігін (high availability) қамтамасыз етуге көмектеседі.
 
-## {heading(Дайындық қадамдары)[id=mk8s-multiaz-storage-class-prepare]}
+<info>
 
-1. Егер әлі жасалмаған болса, {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=актуалды нұсқадағы]} кластерді {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=жасаңыз]}.
-1. Егер әлі жасалмаған болса, `kubectl` құралын {linkto(../../connect/kubectl#mk8s-kubectl)[text=орнатып, баптаңыз]}.
-1. `kubectl` көмегімен кластерге {linkto(../../connect/kubectl#mk8s-kubectl-check-connection)[text=қосылыңыз]}.
 
-## {heading(1. PV үшін көпзоналық сақтау класын (StorageClass) қосыңыз)[id=maz-storageclass]}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Kubernetes подты жоспарлау кезінде оған сол подтың өзімен бірдей қолжетімділік аймағында орналасқан [тұрақты томды (PV)](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs) [динамикалық түрде дайындауы](../../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs-prepare) үшін алдын ала бапталған көпаймақты [сақтау кластарын](../../concepts/storage#mk8s-storage-storage-classes) пайдаланыңыз. Kubernetes-та подты мұндай жоспарлау үшін [Topology Spread Constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/) механизмі жауап береді. Ол жұмыс жүктемесін ([workload](https://kubernetes.io/docs/concepts/workloads/)) әртүрлі [қолжетімділік аймақтары](../../../../start/concepts/architecture#architecture-az) арасында бөлу есебінен кластердің істен шығуға төзімділігін арттыруға және жоғары қолжетімділігін (high availability) қамтамасыз етуге көмектеседі.
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-multiaz-storage-class-prepare]}
+
+1. Егер әлі жасалмаған болса, [актуалды нұсқадағы](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластерді [жасаңыз](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2).
+1. Егер әлі жасалмаған болса, `kubectl` құралын [орнатып, баптаңыз](../../connect/kubectl#mk8s-kubectl).
+1. `kubectl` көмегімен кластерге [қосылыңыз](../../connect/kubectl#mk8s-kubectl-check-connection).
+
+## 1. PV үшін көпзоналық сақтау класын (StorageClass) қосыңыз {params[number=1.2;position=prefix;anchor=maz-storageclass]}
 
 1. `StorageClass` үшін манифест файлын жасаңыз, мысалы `csi-ceph-ssd.yaml`, және оған мына мазмұнды қосыңыз:
 
@@ -27,7 +34,7 @@ Kubernetes подты жоспарлау кезінде оған сол подт
    allowVolumeExpansion: true
    ```
    Мұнда: 
-   - `type: ceph-ssd` PV үшін {linkto(../../concepts/storage#mk8s-storage-storage-classes)[text=диск түрін]} сипаттайды. 
+   - `type: ceph-ssd` PV үшін [диск түрін](../../concepts/storage#mk8s-storage-storage-classes) сипаттайды. 
    - `volumeBindingMode: WaitForFirstConsumer` PV жасау мен байланыстыруды сәйкес PVC пайдаланатын алғашқы под жасалған сәтке дейін кейінге қалдырады. Осылайша бұл под алдымен узелге жоспарланады, және тек сонан кейін ғана Kubernetes оған узелмен бірдей қолжетімділік зонасында PV жасайды. Бұл под пен PV әр түрлі қолжетімділік зоналарында қалған жағдайды болдырмауға мүмкіндік береді.
 
       Алғашқы іске қосудан кейін бұл подты басқа қолжетімділік зонасына көшіруге тырыссаңыз, ұқсас мәтіні бар қате аласыз:
@@ -44,11 +51,13 @@ Kubernetes подты жоспарлау кезінде оған сол подт
    kubectl apply -f csi-ceph-ssd.yaml
    ```
 
-## {heading(2. Қолданба жасаңыз)[id=mk8s-multiaz-storage-class-app]}
+## 2. Қолданба жасаңыз {params[number=1.3;position=prefix;anchor=mk8s-multiaz-storage-class-app]}
 
 1. `test-statefulset` аттар кеңістігі үшін `StatefulSet` түріндегі жұмыс жүктемесі контроллерінің манифест файлын жасаңыз:
 
-   {cut(test-statefulset.yaml)}
+   <details>
+   <summary>test-statefulset.yaml</summary>
+
    ```yaml
    apiVersion: v1
    kind: Namespace
@@ -97,7 +106,8 @@ Kubernetes подты жоспарлау кезінде оған сол подт
                storage: 1Gi
            storageClassName: csi-ceph-ssd
    ```
-   {/cut}
+   
+   </details>
 
    Мұнда:
 
@@ -149,26 +159,38 @@ Kubernetes подты жоспарлау кезінде оған сол подт
       pvc-f32f486e-75e9-4ba5-b553-ffbbad180b91   ...   Bound     csi-ceph-ssd   ...   test-multiaz-node-group-ud1-1
       ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=mk8s-multiaz-storage-class-delete-resources]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.4;position=prefix;anchor=mk8s-multiaz-storage-class-delete-resources]}
 
 Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер көпаймақты сақтау кластарының жұмысын тексеру үшін жасалған Kubernetes ресурстары енді қажет болмаса, оларды жойыңыз:
 
 1. Жасалған `test-statefulset` аттар кеңістігін және онымен байланысты ресурстарды жойыңыз:
 
-   {tabs}
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns test-statefulset
    ```
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns test-statefulset; `
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-1. Жасалған PV-лерді {linkto(../../concepts/storage#mk8s-storage-reclaim-policies)[text=жойыңыз]}.
+1. Жасалған PV-лерді [жойыңыз](../../concepts/storage#mk8s-storage-reclaim-policies).
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
+
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.

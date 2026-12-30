@@ -1,23 +1,41 @@
-# {heading(HAMi)[id=mk8s-install-advanced-hami]}
+# HAMi {params[number=1;position=prefix;anchor=mk8s-install-advanced-hami]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:warn}
-Аддонның жұмыс істеуі үшін Kubernetes {linkto(../../../../concepts/versions/version-support#mk8s-version-support)[text=1.33 нұсқасы]} немесе одан жоғары нұсқасы қажет.
-{/note}
 
-## {heading(Дайындық қадамдары)[id=mk8s-install-advanced-hami-prep]}
+<info>
 
-{include(/kz/_includes/_addon-prep.md)}
 
-## {heading(Аддонды орнату)[id=mk8s-install-advanced-hami-install]}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-hami)[text=HAMi]} аддоны {linkto(../../../../concepts/flavors#mk8s-flavors-gpu)[text=GPU бар worker-түйіндерде]} жұмыс істейді, сондықтан ол үшін тек {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=бөлінген түйіндерге орнату]} қолжетімді. Кластерге GPU бар worker-түйіндерді қосу үшін алдымен {linkto(../../../../../../computing/gpu/concepts/about#gpu-about)[text=Cloud GPU]} сервисін қосыңыз.
+</info>
+
+<warn>
+
+
+Аддонның жұмыс істеуі үшін Kubernetes [1.33 нұсқасы](../../../../concepts/versions/version-support#mk8s-version-support) немесе одан жоғары нұсқасы қажет.
+
+</warn>
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-hami-prep]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-hami-install]}
+
+[HAMi](../../../../concepts/addons-and-settings/addons#mk8s-addons-hami) аддоны [GPU бар worker-түйіндерде](../../../../concepts/flavors#mk8s-flavors-gpu) жұмыс істейді, сондықтан ол үшін тек [бөлінген түйіндерге орнату](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features) қолжетімді. Кластерге GPU бар worker-түйіндерді қосу үшін алдымен [Cloud GPU](../../../../../../computing/gpu/concepts/about#gpu-about) сервисін қосыңыз.
 
 1. Егер бұл әлі жасалмаса, аддонды орнату үшін бөлінген worker-түйіндер тобын дайындаңыз:
 
-   {tabs}
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -26,21 +44,28 @@
 
     1. Кластерде аддондар орналастырылатын GPU бар бөлінген worker-түйіндер тобы бар екеніне көз жеткізіңіз.
 
-       Егер мұндай топ жоқ болса — {linkto(../../../manage-node-group#mk8s-manage-node-group-add-group)[text=оны қосыңыз]}.
+       Егер мұндай топ жоқ болса — [оны қосыңыз](../../../manage-node-group#mk8s-manage-node-group-add-group).
 
-    1. (Опционалды түрде) Егер GPU бар түйіндерде тек GPU ресурстарын талап ететін процестер ғана орындалуы тиіс болса, осы түйіндер тобы үшін {linkto(../../../manage-node-group#mk8s-manage-node-group-labels-taints)[text=шектеуді (taint) орнатыңыз]}, мыналарды көрсетіп:
+    1. (Опционалды түрде) Егер GPU бар түйіндерде тек GPU ресурстарын талап ететін процестер ғана орындалуы тиіс болса, осы түйіндер тобы үшін [шектеуді (taint) орнатыңыз](../../../manage-node-group#mk8s-manage-node-group-labels-taints), мыналарды көрсетіп:
 
         - әсер `NoSchedule`;
         - кілт `nvidia.com/gpu`;
         - мән `gpu`.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -53,27 +78,36 @@
         - таңдалған нұсқаны;
         - қолданба атауын;
         - аддон орнатылатын атаулар кеңістігінің атауын;
-        - {linkto(#mk8s-install-advanced-hami-edit-code)[text=аддонды баптау коды]}.
+        - [аддонды баптау коды](#mk8s-install-advanced-hami-edit-code).
 
-          {note:warn}
+          <warn>
+
+          
           Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-          {/note}
+          
+
+          </warn>
 
     1. **Аддонды орнату** батырмасын басыңыз.
 
        Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Опционалды түрде) [HAMi бойынша ресми құжаттамамен танысыңыз](https://project-hami.io/docs/).
 
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=mk8s-install-advanced-hami-edit-code]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-hami-edit-code]}
 
 Өрістер сипаттамасымен бірге аддонды баптаудың толық коды [GitHub](https://github.com/Project-HAMi/HAMi/blob/master/charts/hami/values.yaml)-та қолжетімді.
 
-{note:err}
+<err>
+
+
 `"mcs.mail.ru/gpu-exists"` өрісін және оның `true` мәнін өшірмеңіз.
-{/note}
+
+</err>
 
 Кодты өңдегеннен кейін аддонды орнатуды жалғастырыңыз.

@@ -1,6 +1,13 @@
-# {heading(MLflow Deploy инстансын жасау)[id=terraform-deploymlflow]}
+# MLflow Deploy инстансын жасау {params[number=1;position=prefix;anchor=terraform-deploymlflow]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мақалада Terraform көмегімен MLflow инстансының deploy-нұсқасын жасау мысалдары келтірілген.
 
@@ -14,17 +21,17 @@
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Инстансты жасамас бұрын)[id=terraform-deploymlflow-prepare]}
+## Инстансты жасамас бұрын {params[number=1.1;position=prefix;anchor=terraform-deploymlflow-prepare]}
 
-1. {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=аймақта]} CDN-ресурсын жасауға жеткілікті ресурс бар-жоғын тексеріңіз. Әртүрлі аймақтар үшін әртүрлі квоталар орнатылуы мүмкін.
+1. [Квоталарды](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) тексеріңіз. Таңдалған [аймақта](../../../../account/concepts/regions#tools-account-concepts-regions) CDN-ресурсын жасауға жеткілікті ресурс бар-жоғын тексеріңіз. Әртүрлі аймақтар үшін әртүрлі квоталар орнатылуы мүмкін.
 
-   Қажет болса, квоталарды {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болса, квоталарды [арттырыңыз](../../../../account/instructions/project-settings/quotas#project-increase-quota).
 
-1. Әлі жасалмаса, {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және провайдерді конфигурациялаңыз]}.
+1. Әлі жасалмаса, [Terraform орнатыңыз және провайдерді конфигурациялаңыз](../../../quick-start#terraform-quick-start).
 
-1. `vkcs_provider.tf` файлында провайдердің нұсқасы 0.6.0 немесе одан жоғары көрсетілгенін тексеріңіз. Провайдердің нұсқасы төмен болса, оны {linkto(../../../quick-start#terraform-quick-start-update)[text=жаңартыңыз]}.
+1. `vkcs_provider.tf` файлында провайдердің нұсқасы 0.6.0 немесе одан жоғары көрсетілгенін тексеріңіз. Провайдердің нұсқасы төмен болса, оны [жаңартыңыз](../../../quick-start#terraform-quick-start-update).
 
-## {heading({counter(tf-deploymlflow)}. MLflow Deploy инстансының сипаттамасы бар файлды жасаңыз)[id=terraform-deploymlflow-instance-file]}
+## 1. MLflow Deploy инстансының сипаттамасы бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-deploymlflow-instance-file]}
 
 Төмендегі мысалда инстанс келесі конфигурацияда жасалады:
 
@@ -62,33 +69,42 @@ resource "vkcs_mlplatform_mlflow_deploy" "deploy" {
 
 - `flavor_id` — ВМ түрінің идентификаторы. Идентификаторды манифестке жазуға немесе деректер көзінен алуға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `flavor_id = data.vkcs_compute_flavor.basic.id`: идентификатор кейінірек құрылатын `vkcs_compute_flavor` деректер көзінен алынады.
-  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI]} арқылы алынған идентификатор көрсетіледі.
+  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: [OpenStack CLI](../../../../cli/openstack-cli#tools-cli-openstack) арқылы алынған идентификатор көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
 - `mlflow_instance_id` — бірлесіп жұмыс істеуге арналған MLflow инстансының идентификаторы. Жаңа инстанс жасауға немесе бар инстансты пайдалануға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `mlflow_instance_id = vkcs_mlplatform_mlflow.mlflow.id`: жаңа MLflow инстансы жасалады, инстанстың идентификаторы `vkcs_mlplatform_mlflow` ресурсы жасалғаннан кейін алынады. Ресурс кейінірек құрылады.
-  - `mlflow_instance_id = "a57e9e91-yyyy-yyyy-yyyy-fedc7ac78c33"`: бар инстанстың идентификаторы көрсетіледі. Идентификатор {var(cloud)} [жеке кабинетіндегі](https://kz.cloud.vk.kz/app) MLflow инстансының бетінде қолжетімді.
+  - `mlflow_instance_id = "a57e9e91-yyyy-yyyy-yyyy-fedc7ac78c33"`: бар инстанстың идентификаторы көрсетіледі. Идентификатор VK Cloud [жеке кабинетіндегі](https://kz.cloud.vk.kz/app) MLflow инстансының бетінде қолжетімді.
 
-  {/cut}
+  
+  </details>
 
 - `network_id` — инстанс орналастырылатын желінің идентификаторы. Инстанс бар желіде немесе жаңа желіде орналасуы мүмкін. Идентификаторды манифестте көрсетуге, деректер көзінен немесе ресурстан алуға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `network_id = vkcs_networking_network.default.id`: инстанс `vkcs_networking_network` ресурсымен жасалатын жаңа желіде орналасады. Ресурс кейінірек құрылады.
   - `network_id = data.vkcs_networking_network.default.id`: инстанс бар желіде орналасады, оның идентификаторы `vkcs_networking_network` деректер көзінен алынады. Деректер көзі кейінірек құрылады.
-  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс бар желіде орналасады. {var(cloud)} жеке кабинетіндегі {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=желілер тізімінен]} немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
+  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс бар желіде орналасады. VK Cloud жеке кабинетіндегі [желілер тізімінен](../../../../../networks/vnet/instructions/net#vnet-net-view) немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
-## {heading({counter(tf-deploymlflow)}. (Міндетті емес) ВМ түріне арналған деректер көзінің сипаттамасы бар файлды жасаңыз)[id=terraform-deploymlflow-vm-file]}
+## 2. (Міндетті емес) ВМ түріне арналған деректер көзінің сипаттамасы бар файлды жасаңыз {params[number=1.3;position=prefix;anchor=terraform-deploymlflow-vm-file]}
 
 Қажетті ВМ түрінің сипаттамасы бар Terraform конфигурация файлын `flavor.tf` жасаңыз:
 
@@ -100,17 +116,22 @@ data "vkcs_compute_flavor" "basic" {
 
 Файлда көрсетілген ВМ түрі Terraform жобасында MLflow Deploy инстансын жасау үшін пайдаланылады.
 
-## {heading({counter(tf-deploymlflow)}. (Міндетті емес) Байланысты MLflow инстансының сипаттамасы бар файлды жасаңыз)[id=terraform-deploymlflow-mlflow-file]}
+## 3. (Міндетті емес) Байланысты MLflow инстансының сипаттамасы бар файлды жасаңыз {params[number=1.4;position=prefix;anchor=terraform-deploymlflow-mlflow-file]}
 
-{linkto(../mlflow#terraform-mlflow)[text=MLflow инстансының сипаттамасы]} бар Terraform конфигурация файлын `mlflow_instance.tf` жасаңыз.
+[MLflow инстансының сипаттамасы](../mlflow#terraform-mlflow) бар Terraform конфигурация файлын `mlflow_instance.tf` жасаңыз.
 
-## {heading({counter(tf-deploymlflow)}. (Міндетті емес) Инстансқа арналған желілік инфрақұрылымның сипаттамасы бар файлды жасаңыз)[id=terraform-deploymlflow-net-file]}
+## 4. (Міндетті емес) Инстансқа арналған желілік инфрақұрылымның сипаттамасы бар файлды жасаңыз {params[number=1.5;position=prefix;anchor=terraform-deploymlflow-net-file]}
 
 Инстансқа арналған желілік инфрақұрылымның сипаттамасы бар Terraform конфигурация файлын `network.tf` жасаңыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Бар желінің сипаттамасы</tab>
+<tab>Жаңа желі жасау</tab>
+</tablist>
+<tabpanel>
 
-{tab(Бар желінің сипаттамасы)}
+
 
 Жобада бар желіге арналған деректер көзінің сипаттамасының мысалы:
 
@@ -120,9 +141,11 @@ data "vkcs_networking_network" "default" {
   sdn = "neutron"
 }
 ```
-{/tab}
 
-{tab(Жаңа желі жасау)}
+</tabpanel>
+<tabpanel>
+
+
 
 ```hcl
 
@@ -159,11 +182,10 @@ resource "vkcs_networking_router_interface" "app" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(tf-deploymlflow)}. Қажетті ресурстарды Terraform көмегімен жасаңыз)[id=terraform-deploymlflow-create]}
+## 5. Қажетті ресурстарды Terraform көмегімен жасаңыз {params[number=1.6;position=prefix;anchor=terraform-deploymlflow-create]}
 
 1. Terraform конфигурация файлдарын бір директорияға орналастырыңыз:
 
@@ -191,14 +213,14 @@ resource "vkcs_networking_router_interface" "app" {
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading({counter(tf-deploymlflow)}. Конфигурацияның қолданылуын тексеріңіз)[id=terraform-deploymlflow-check]}
+## 6. Конфигурацияның қолданылуын тексеріңіз {params[number=1.7;position=prefix;anchor=terraform-deploymlflow-check]}
 
 MLflow Deploy инстансы сәтті жасалғанын тексеріңіз:
 
-1. {var(cloud)} [жеке кабинетына өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud [жеке кабинетына өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз. MLflow Deploy инстансы жасалғанын және белсенді екенін тексеріңіз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=terraform-deploymlflow-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=terraform-deploymlflow-delete]}
 
 Terraform көмегімен жасалған ресурстар қажет болмаса, оларды жойыңыз:
 

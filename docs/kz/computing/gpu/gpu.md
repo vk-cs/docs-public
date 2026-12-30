@@ -1,5 +1,3 @@
-# {heading(Cloud GPU)[id=gpu]}
+# Cloud GPU {params[number=1;position=prefix;anchor=gpu]}
 
-{ifdef(public)}
 NVIDIA GPU негізіндегі бұлттық есептеулер петабайт деректерді өңдеуді он есеге дейін жеделдетуге мүмкіндік береді. Cloud GPU сервисі терең оқыту, графикалық визуализация және жоғары өнімді есептеулер міндеттеріне сай келеді.
-{/ifdef}

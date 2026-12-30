@@ -1,16 +1,28 @@
-# {heading(Managing bucket encryption)[id=s3-instructions-manage-encryption]}
+# Managing bucket encryption {params[number=1;position=prefix;anchor=s3-instructions-manage-encryption]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-You can enable default {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} encryption for a bucket. After it is enabled, the specified SSE-S3 encryption parameters are applied to every object uploaded or copied to the bucket. Encryption is not applied to objects previously added to this bucket.
 
-{tabs}
+<info>
 
-{tab(Personal account{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-1. [Go to](https://cloud.vk.com/app/en) the {var(cloud)} management console.
+This article was translated with the help of artificial intelligence.
 
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Select the project]} that contains the desired bucket.
+</info>
+
+You can enable default [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) encryption for a bucket. After it is enabled, the specified SSE-S3 encryption parameters are applied to every object uploaded or copied to the bucket. Encryption is not applied to objects previously added to this bucket.
+
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) the VK Cloud management console.
+
+1. [Select the project](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
 1. Go to the bucket settings in one of the following ways:
 
@@ -25,16 +37,23 @@ You can enable default {linkto(../../../concepts/encryption#s3-concepts-encrypti
 
 1. Click the **Save** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Install and configure the {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} if you have not done so yet.
+
+1. Install and configure the [AWS CLI](../../../connect/s3-cli#s3-connect-cli) if you have not done so yet.
 1. Open the console and perform the required action with the default bucket encryption:
 
-   {tabs}
-
-   {tab(Check the status)}
+   <tabs>
+   <tablist>
+   <tab>Check the status</tab>
+   <tab>Enable</tab>
+   <tab>Disable</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    aws s3api get-bucket-encryption \
@@ -45,12 +64,14 @@ You can enable default {linkto(../../../concepts/encryption#s3-concepts-encrypti
    Here:
 
    - `<ИМЯ_БАКЕТА>` — the name of the bucket whose encryption settings you want to view.
-   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of VK Object Storage. Must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
 
-   {cut(Example of the command for viewing encryption settings)}
+   <details>
+   <summary>Example of the command for viewing encryption settings</summary>
+
 
    Example command:
 
@@ -76,11 +97,15 @@ You can enable default {linkto(../../../concepts/encryption#s3-concepts-encrypti
    }
    ```
 
-   {/cut}
+   
+   </details>
 
-   {/tab}
-
-   {tab(Enable)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    When encryption is enabled, new objects will be uploaded with encryption, and previously unencrypted objects will remain unencrypted.
 
@@ -94,12 +119,14 @@ You can enable default {linkto(../../../concepts/encryption#s3-concepts-encrypti
    Here:
 
    - `<ИМЯ_БАКЕТА>` — the name of the bucket for which you want to enable encryption.
-   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of VK Object Storage. Must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
 
-   {cut(Example of the command for enabling encryption)}
+   <details>
+   <summary>Example of the command for enabling encryption</summary>
+
 
    ```console
    aws s3api put-bucket-encryption \
@@ -110,11 +137,15 @@ You can enable default {linkto(../../../concepts/encryption#s3-concepts-encrypti
 
    The command produces no output.
 
-   {/cut}
+   
+   </details>
 
-   {/tab}
-
-   {tab(Disable)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    When encryption is disabled, new objects will be uploaded without encryption, and previously encrypted objects will remain encrypted.
 
@@ -127,12 +158,14 @@ You can enable default {linkto(../../../concepts/encryption#s3-concepts-encrypti
    Here:
 
    - `<ИМЯ_БАКЕТА>` — the name of the bucket for which you want to disable encryption.
-   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of VK Object Storage. Must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
 
-   {cut(Example of the command for disabling encryption)}
+   <details>
+   <summary>Example of the command for disabling encryption</summary>
+
 
    ```console
    aws s3api delete-bucket-encryption \
@@ -142,12 +175,13 @@ You can enable default {linkto(../../../concepts/encryption#s3-concepts-encrypti
 
    The command produces no output.
 
-   {/cut}
+   
+   </details>
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,14 +1,8 @@
 {
-  "title": "Spark кластеріне қосылу",
-  "shortDescription": "Spark кластеріне қалай қосылуға болады",
-  "metaDescription": "Spark кластеріне қалай қосылуға болады",
-  "sectionTitle": "Spark кластеріне қосылу",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "7590d73f-d262-4cc2-8a02-a1ca6679dbba"
+    "title": "Spark кластеріне қосылу",
+    "shortDescription": "Spark кластеріне қалай қосылуға болады",
+    "metaDescription": "Spark кластеріне қалай қосылуға болады",
+    "sectionTitle": "Spark кластеріне қосылу",
+    "icon": "",
+    "weight": 3
 }

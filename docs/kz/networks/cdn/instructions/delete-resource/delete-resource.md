@@ -1,26 +1,37 @@
-# {heading(CDN-ресурсын жою)[id=cdn-delete-resource]}
+# CDN-ресурсын жою {params[number=1;position=prefix;anchor=cdn-delete-resource]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 CDN-ресурсын екі тәсілмен жоюға болады:
 
-- {linkto(#cdn-delete-resource-cdn-interface)[text=CDN сервисінің интерфейсі арқылы]}.
+- [CDN сервисінің интерфейсі арқылы](#cdn-delete-resource-cdn-interface).
 
-- [VK Object Storage](/kz/storage/s3) сервисіндегі {linkto(#cdn-delete-resource-bucket-interface)[text=бакет интерфейсі арқылы]}.
+- [VK Object Storage](/kz/storage/s3) сервисіндегі [бакет интерфейсі арқылы](#cdn-delete-resource-bucket-interface).
 
-  Бұл тәсіл, егер CDN-ресурсы {linkto(../../../../networks/cdn/instructions/create-resource#cdn-create-resource-bucket-ui)[text=бакет интерфейсі арқылы құрылған болса]}, қолданылады.
+  Бұл тәсіл, егер CDN-ресурсы [бакет интерфейсі арқылы құрылған болса](../../../../networks/cdn/instructions/create-resource#cdn-create-resource-bucket-ui), қолданылады.
 
-## {heading(CDN сервисінің интерфейсі арқылы жою)[id=cdn-delete-resource-cdn-interface]}
+## CDN сервисінің интерфейсі арқылы жою {params[number=1.1;position=prefix;anchor=cdn-delete-resource-cdn-interface]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 Бұл топтық операция: қажет болса, бірден бірнеше CDN-ресурсын жалаушалар арқылы таңдап жоюға болады.
 
 CDN-ресурсын жою үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті CDN-ресурсы орналасқан жобаны таңдаңыз.
 1. **CDN → CDN-ресурстары** бөліміне өтіңіз.
 1. Қажетті CDN-ресурсы үшін келесі әрекеттердің бірін орындаңыз:
@@ -30,17 +41,20 @@ CDN-ресурсын жою үшін:
 
 1. Жоюды растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Бакет интерфейсі арқылы жою {params[number=1.2;position=prefix;anchor=cdn-delete-resource-bucket-interface]}
 
-## {heading(Бакет интерфейсі арқылы жою)[id=cdn-delete-resource-bucket-interface]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Объектілік қойма → Бакеттер** бөліміне өтіңіз.
 1. Қажетті бакет атауын басыңыз.
@@ -50,6 +64,5 @@ CDN-ресурсын жою үшін:
 1. Пайда болған терезеде **Байланыстырылған CDN-ресурсын жою** опциясын таңдаңыз.
 1. **CDN-ді өшіру** батырмасын басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

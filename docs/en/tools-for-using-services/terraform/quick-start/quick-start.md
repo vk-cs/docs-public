@@ -1,4 +1,4 @@
-## {heading(Preparatory steps)[id=terraform-quick-start-prepare]}
+## Preparatory steps {params[anchor=terraform-quick-start-prepare]}
 
 1. Install Terraform from the official VK Cloud [mirror](https://hashicorp-releases.mcs.mail.ru/terraform).
 1. Open your VK CLoud [management console](https://msk.cloud.vk.com/app/en/).
@@ -13,9 +13,14 @@
 
 1. Perform the following actions with the files:
 
-    {tabs}
-
-    {tab(Windows)}
+    <tabs>
+    <tablist>
+    <tab>Windows</tab>
+    <tab>Other OS</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     1. Paste `%APPDATA%` into the address bar of Windows Explorer and copy the `terraform.rc` file to the directory that opens.
 
@@ -23,9 +28,12 @@
 
         Typically a separate working directory is created for each VK Cloud project.
 
-    {/tab}
-
-    {tab(Other OS)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     1. Rename the Terraform mirror configuration file from `terraform.rc` to `.terraformrc`.
     1. Copy the `.terraformrc` file to the user's home directory root.
@@ -33,17 +41,22 @@
 
         Typically a separate working directory is created for each VK Cloud project.
 
-    {/tab}
+    
+    
+    </tabpanel>
+    </tabs>
 
-    {/tabs}
+    <info>
 
-    {note:info}
+    
 
     You can create both configuration files yourself. You can also edit the downloaded files — for example, add other Terraform providers. The contents of the files are described in section [Configuration files](../reference/configuration).
 
-    {/note}
+    
 
-## {heading(Terraform initialization)[id=terraform-quick-start-init]}
+    </info>
+
+## Terraform initialization {params[anchor=terraform-quick-start-init]}
 
 In the directory from which you are going to work with the project, run the command:
 
@@ -53,7 +66,7 @@ terraform init
 
 This will create supplementary files needed for Terraform to work.
 
-## {heading(Creating resources via Terraform)[id=terraform-quick-start-create]}
+## Creating resources via Terraform {params[anchor=terraform-quick-start-create]}
 
 1. Create a configuration of resources in the working directory — for example, a configuration for [creating a virtual machine](../how-to-guides/iaas/create).
 
@@ -69,7 +82,7 @@ This will create supplementary files needed for Terraform to work.
 
 The created resources will be available in your management console.
 
-## {heading(Update Terraform)[id=terraform-quick-start-update]}
+## Update Terraform {params[anchor=terraform-quick-start-update]}
 
 If the provider version in the `vkcs_provider.tf` file is lower than the one needed to create the resource, an error will occur when checking the configuration. To avoid this, update your provider to the [latest version](https://github.com/vk-cs/terraform-provider-vkcs) or to the version specified in the resource description:
 

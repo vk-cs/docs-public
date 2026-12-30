@@ -1,12 +1,19 @@
-# {heading(Іске қосу, қосылу және деректерді жүктеу)[id=adb-launch-adb]}
+# Іске қосу, қосылу және деректерді жүктеу {params[number=1;position=prefix;anchor=adb-launch-adb]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Инстансқа қосылу)[id=adb-launch-adb-connect]}
 
-ADB инстансына қосылу үшін {linkto(../../../dbaas/connect#dbaas-connect)[text=дерекқор инстансына қосылу жөніндегі нұсқаулықты]} пайдаланыңыз.
+<info>
 
-## {heading(Деректерді жүктеу)[id=adb-launch-adb-data-download]}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Инстансқа қосылу {params[number=1.1;position=prefix;anchor=adb-launch-adb-connect]}
+
+ADB инстансына қосылу үшін [дерекқор инстансына қосылу жөніндегі нұсқаулықты](../../../dbaas/connect#dbaas-connect) пайдаланыңыз.
+
+## Деректерді жүктеу {params[number=1.2;position=prefix;anchor=adb-launch-adb-data-download]}
 
 Дерекқорға қосылу үшін коннектор таңдалып, байланыс орнатылғаннан кейін, деректерді жүктеуге кірісуге болады.
 

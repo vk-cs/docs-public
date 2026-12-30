@@ -1,31 +1,39 @@
-# {heading(Қызмет архитектурасы)[id=k8s-architecture]}
+# Қызмет архитектурасы {params[number=1;position=prefix;anchor=k8s-architecture]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Managed Containers сервисі {var(cloud)} платформасында Kubernetes кластерлерімен жұмыс істеу ортасын қамтамасыз етеді. [OpenStack](https://www.openstack.org/) негізіндегі сервис архитектурасы пайдаланушыларға жұмыс істеу үшін кең мүмкіндіктер береді, істен шығуға төзімділікті, масштабталуды және платформаның басқа сервистерімен интеграцияны қамтамасыз етеді.
 
-{cut(Managed Containers сервисінің {var(cloud)} басқа компоненттерімен өзара әрекеттесу сызбасы)}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Managed Containers сервисі VK Cloud платформасында Kubernetes кластерлерімен жұмыс істеу ортасын қамтамасыз етеді. [OpenStack](https://www.openstack.org/) негізіндегі сервис архитектурасы пайдаланушыларға жұмыс істеу үшін кең мүмкіндіктер береді, істен шығуға төзімділікті, масштабталуды және платформаның басқа сервистерімен интеграцияны қамтамасыз етеді.
+
+<details>
+<summary>Managed Containers сервисінің VK Cloud басқа компоненттерімен өзара әрекеттесу сызбасы</summary>
+
 
 Managed Containers кластерлердің дұрыс жұмысын бақылайды, ал:
 
-- {linkto(../../../../computing/iaas#iaas)[text=Cloud Servers]} кластер түйіндеріндегі ВМ-дерді басқарады.
-- {linkto(../../../../networks/vnet#vnet)[text=Cloud Networks]} кластер желілерін басқарады.
+- [Cloud Servers](../../../../computing/iaas#iaas) кластер түйіндеріндегі ВМ-дерді басқарады.
+- [Cloud Networks](../../../../networks/vnet#vnet) кластер желілерін басқарады.
 
-![Қызмет архитектурасы](../../assets/k8s_arch.png){params[noBorder=true; width=50%]}
+<img src="../../assets/k8s_arch.png" alt="Қызмет архитектурасы" class="pp-img--align-left pp-img-noBorder" width="50%" />
+</details>
 
-{/cut}
-
-## {heading(Кластер топологиялары)[id=k8s-architecture-topology]}
+## Кластер топологиялары {params[number=1.1;position=prefix;anchor=k8s-architecture-topology]}
 
 Managed Containers сервисіндегі Kubernetes кластеры екі түрлі түйіндерден (nodes) тұрады — master-түйіндер және worker-түйіндер:
 
-- _Master-түйіндер_ бүкіл кластердің күйі туралы ақпаратты сақтайды және жұмыс жүктемесін worker-түйіндер арасында бөлуді басқарады. Пайдаланушыларға master-түйіндерді басқару қолжетімді емес, ол {var(cloud)} платформасы жағында жүзеге асырылады.
+- _Master-түйіндер_ бүкіл кластердің күйі туралы ақпаратты сақтайды және жұмыс жүктемесін worker-түйіндер арасында бөлуді басқарады. Пайдаланушыларға master-түйіндерді басқару қолжетімді емес, ол VK Cloud платформасы жағында жүзеге асырылады.
 
-  Kubernetes кластерін {linkto(../../instructions/create-cluster/create-webui#k8s-create-webui)[text=құрған кезде]}, Managed Containers оның master-түйіндері үшін ең аз сәйкес келетін {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-concepts-vm-flavor)[text=конфигурация үлгісін]} таңдайды. Әдепкі бойынша бұл Intel Cascade Lake процессоры, 2 CPU және 6 ГБ жедел жады бар ВМ. Master-түйіндердің {linkto(../storage#k8s-storage-supported-storage-types)[text=диск түрі]} — 20 ГБ көлеміндегі High-IOPS SSD.
+  Kubernetes кластерін [құрған кезде](../../instructions/create-cluster/create-webui#k8s-create-webui), Managed Containers оның master-түйіндері үшін ең аз сәйкес келетін [конфигурация үлгісін](../../../../computing/iaas/concepts/vm/flavor#iaas-concepts-vm-flavor) таңдайды. Әдепкі бойынша бұл Intel Cascade Lake процессоры, 2 CPU және 6 ГБ жедел жады бар ВМ. Master-түйіндердің [диск түрі](../storage#k8s-storage-supported-storage-types) — 20 ГБ көлеміндегі High-IOPS SSD.
 
-  Master-түйіндерде {linkto(../scale#k8s-scale-types)[text=автоматты масштабтау]} әдепкі бойынша қосылған, сондықтан кластерге түсетін жүктеме өзгерген кезде оның есептеу ресурстарының саны автоматты түрде өзгертіледі.
+  Master-түйіндерде [автоматты масштабтау](../scale#k8s-scale-types) әдепкі бойынша қосылған, сондықтан кластерге түсетін жүктеме өзгерген кезде оның есептеу ресурстарының саны автоматты түрде өзгертіледі.
 
-- _Worker-түйіндер_ жұмыс жүктемесін ([workload](https://kubernetes.io/docs/concepts/workloads/)) орындайды. Олар worker-түйіндер топтарына ұйымдастырылуы мүмкін. Істен шығуға төзімділікті арттыру үшін топтарды әртүрлі {linkto(../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік аймақтарында]} орналастырыңыз. Worker-түйіндерді басқару да {var(cloud)} платформасы жағында жүзеге асырылады, бірақ олар пайдаланушылар жобаларымен желілік байланысқа ие.
+- _Worker-түйіндер_ жұмыс жүктемесін ([workload](https://kubernetes.io/docs/concepts/workloads/)) орындайды. Олар worker-түйіндер топтарына ұйымдастырылуы мүмкін. Істен шығуға төзімділікті арттыру үшін топтарды әртүрлі [қолжетімділік аймақтарында](../../../../start/concepts/architecture#architecture-az) орналастырыңыз. Worker-түйіндерді басқару да VK Cloud платформасы жағында жүзеге асырылады, бірақ олар пайдаланушылар жобаларымен желілік байланысқа ие.
 
 Кластердің істен шығуға төзімділігі master-түйіндердің санына және олардың қолжетімділік аймақтары бойынша бөлінуіне байланысты. Мүмкін конфигурациялар:
 
@@ -33,25 +41,34 @@ Managed Containers сервисіндегі Kubernetes кластеры екі �
 
   Мұндай кластер істен шығуға төзімді емес: worker-түйіндер бірнешеу болса және олар топтарға ұйымдастырылса да, жалғыз master-түйін жоғалған жағдайда кластер жұмысқа жарамсыз болады.
 
-  {cut(Бір master-түйіні бар кластер үшін түйіндердің өзара әрекеттесу сызбасы)}
-  ![Бір master-түйіні бар кластер](../../assets/cluster_types_1.png){params[noBorder=true; width=80%]}
-  {/cut}
+  <details>
+  <summary>Бір master-түйіні бар кластер үшін түйіндердің өзара әрекеттесу сызбасы</summary>
+
+  <img src="../../assets/cluster_types_1.png" alt="Бір master-түйіні бар кластер" class="pp-img--align-left pp-img-noBorder" width="80%" />
+  
+  </details>
 
 - 3 немесе 5 master-түйіннен тұратын стандартты Kubernetes кластеры.
 
   Мұндай кластер қолжетімділік аймағы деңгейінде істен шығуға төзімді: қолжетімділік аймағы тұрақты жұмыс істеген және бірнеше master-түйін жоғалған жағдайда, master-түйіндердің жартысынан көбі жұмыс істеп тұрғанша кластер жұмысын сақтайды. Бір master-түйін қалған кезде кластер жұмысын тоқтатады.
 
-  {cut(Стандартты кластер үшін түйіндердің өзара әрекеттесу сызбасы)}  
-  ![Стандартты кластер](../../assets/cluster_types_2.png){params[noBorder=true; width=80%]}
-  {/cut}
+  <details>
+  <summary>Стандартты кластер үшін түйіндердің өзара әрекеттесу сызбасы</summary>
+  
+  <img src="../../assets/cluster_types_2.png" alt="Стандартты кластер" class="pp-img--align-left pp-img-noBorder" width="80%" />
+  
+  </details>
 
 - 3 немесе 5 master-түйіннен тұратын істен шығуға төзімді Kubernetes кластеры.
 
   Істен шығуға төзімді кластерлердің master-түйіндері аймақтың барлық қолжетімділік аймақтары бойынша бөлінеді. Мұндай кластер барынша істен шығуға төзімді: бір қолжетімділік аймағы істен шыққан кезде жүктеме басқа қолжетімділік аймақтарында орналасқан master-түйіндер арасында бөлінеді. Алайда, стандартты кластерлердегідей, істен шығуға төзімді кластер master-түйіндердің жартысынан көбі жұмыс істеп тұрғанша жұмысқа қабілеттілігін сақтайды және бір master-түйін қалған кезде жұмысын тоқтатады.
 
-  {cut(Істен шығуға төзімді кластер үшін түйіндердің өзара әрекеттесу сызбасы)}
-  ![Істен шығуға төзімді кластер](../../assets/cluster_types_3.png){params[noBorder=true; width=80%]}
-  {/cut}
+  <details>
+  <summary>Істен шығуға төзімді кластер үшін түйіндердің өзара әрекеттесу сызбасы</summary>
+
+  <img src="../../assets/cluster_types_3.png" alt="Істен шығуға төзімді кластер" class="pp-img--align-left pp-img-noBorder" width="80%" />
+  
+  </details>
 
 Таңдалған кластер топологиясына қарамастан, master-түйіндер кластер күйі туралы ақпаратты сақтау үшін [etcd](https://etcd.io/) таратылған «кілт-мән» сақтау қоймасын пайдаланады:
 
@@ -61,49 +78,49 @@ Managed Containers сервисіндегі Kubernetes кластеры екі �
 
 Worker-түйіндер деңгейіндегі істен шығуға төзімділік үшін әртүрлі қолжетімділік аймақтарында бірнеше worker-түйіндер топтарын құру және қосымша репликаларын осы түйіндерде репликалар да әртүрлі қолжетімділік аймақтарында болатындай орналастыру ұсынылады.
 
-## {heading(Кластер ортасы)[id=k8s-architecture-cluster-environment]}
+## Кластер ортасы {params[number=1.2;position=prefix;anchor=k8s-architecture-cluster-environment]}
 
 Master- және worker-түйіндерде AlmaLinux операциялық жүйесі пайдаланылады (Kubernetes 1.31 нұсқасынан бастап).
 
 Кластер контейнерлерді Kubernetes [Container Runtime Interface](https://kubernetes.io/docs/concepts/architecture/cri/) (CRI) арқылы CRI-O көмегімен іске қосады.
 
-Толығырақ {linkto(../versions#k8s-versions)[text=Kubernetes қолжетімді нұсқалары және нұсқаларды қолдау саясаты]} бөлімінде.
+Толығырақ [Kubernetes қолжетімді нұсқалары және нұсқаларды қолдау саясаты](../versions#k8s-versions) бөлімінде.
 
-## {heading(Kubernetes API-мен интеграция)[id=k8s-architecture-kubernetes-api-integration]}
+## Kubernetes API-мен интеграция {params[number=1.3;position=prefix;anchor=k8s-architecture-kubernetes-api-integration]}
 
 Кластермен барлық өзара әрекеттесу [Kubernetes API](https://kubernetes.io/docs/concepts/overview/kubernetes-api/) арқылы жүзеге асырылады.
 
-Managed Containers кластерлерінің API-эндпоинті {linkto(../network#k8s-network)[text=жеке жүктеме теңгергішінің]} артында орналасқан, сондықтан кластер API-іне қолжетімділікті master-түйіндер санына қарамастан бір IP-мекенжай арқылы алуға болады.
+Managed Containers кластерлерінің API-эндпоинті [жеке жүктеме теңгергішінің](../network#k8s-network) артында орналасқан, сондықтан кластер API-іне қолжетімділікті master-түйіндер санына қарамастан бір IP-мекенжай арқылы алуға болады.
 
-## {heading({var(cloud)} платформасымен интеграция)[id=k8s-architecture-platform-integration]}
+## VK Cloud платформасымен интеграция {params[number=1.4;position=prefix;anchor=k8s-architecture-platform-integration]}
 
-{var(cloud)} платформасымен интеграция стандартты Kubernetes интерфейстері арқылы жүзеге асырылады:
+VK Cloud платформасымен интеграция стандартты Kubernetes интерфейстері арқылы жүзеге асырылады:
 
 - [Container Storage Interface](https://kubernetes-csi.github.io/docs/) (CSI) — деректерді сақтау сервистерімен интеграция.
 
-  Кластерлерде {var(cloud)} сақтау қоймасын тұрақты томдар ([persistent volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)) түрінде пайдалануға мүмкіндік береді.
+  Кластерлерде VK Cloud сақтау қоймасын тұрақты томдар ([persistent volumes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/)) түрінде пайдалануға мүмкіндік береді.
   Persistent Volume Claim (PVC) пайдалану қолжетімді.
 
-  Интеграция OpenStack Cinder API көмегімен жүзеге асырылады. Толығырақ {linkto(../storage#k8s-storage)[text=Кластердегі сақтау қоймасы]} бөлімінде.
+  Интеграция OpenStack Cinder API көмегімен жүзеге асырылады. Толығырақ [Кластердегі сақтау қоймасы](../storage#k8s-storage) бөлімінде.
 
 - [Container Network Interface](https://kubernetes.io/docs/concepts/extend-kubernetes/compute-storage-net/network-plugins/) (CNI) — желілік ішкі жүйелермен интеграция.
 
   Managed Containers сервисінде жасайтын Kubernetes кластерлерінде CNI қолдайтын [Calico](https://projectcalico.docs.tigera.io/about/about-calico) плагині іске асырылған. Ол мыналарды қамтамасыз етеді:
 
-  - контейнерлер, {linkto(../../reference/pods#k8s-pods)[text=подтар]} және кластер түйіндері арасындағы желілік байланысты;
+  - контейнерлер, [подтар](../../reference/pods#k8s-pods) және кластер түйіндері арасындағы желілік байланысты;
   - Kubernetes [желілік саясаттарын](https://kubernetes.io/docs/concepts/services-networking/network-policies/) (Network Policies) қолдану және сақтау.
 
-  Calico SDN Sprut көмегімен {var(cloud)} платформасымен интеграцияланады. Толығырақ {linkto(../network#k8s-network)[text=Кластердегі желі]} бөлімінде.
+  Calico SDN Sprut көмегімен VK Cloud платформасымен интеграцияланады. Толығырақ [Кластердегі желі](../network#k8s-network) бөлімінде.
 
-## {heading(Open Policy Agent кірістірілген қолдауы)[id=k8s-architecture-opa-gatekeeper]}
+## Open Policy Agent кірістірілген қолдауы {params[number=1.5;position=prefix;anchor=k8s-architecture-opa-gatekeeper]}
 
-Managed Containers кластерлеріне {linkto(../../reference/gatekeeper#k8s-gatekeeper)[text=Open Policy Agent Gatekeeper]} кірістірілген. Ол Kubernetes ресурстары үшін {linkto(../security-policies#k8s-security-policies)[text=қауіпсіздік саясаттарын]} қолдануға мүмкіндік береді. Сондай-ақ мұндай кластерлерде {linkto(../security-policies#k8s-security-policies-default)[text=әдепкі қауіпсіздік саясаттары]} қолданылады.
+Managed Containers кластерлеріне [Open Policy Agent Gatekeeper](../../reference/gatekeeper#k8s-gatekeeper) кірістірілген. Ол Kubernetes ресурстары үшін [қауіпсіздік саясаттарын](../security-policies#k8s-security-policies) қолдануға мүмкіндік береді. Сондай-ақ мұндай кластерлерде [әдепкі қауіпсіздік саясаттары](../security-policies#k8s-security-policies-default) қолданылады.
 
-## {heading(Кластерді масштабтау мүмкіндіктері)[id=k8s-architecture-scaling-features]}
+## Кластерді масштабтау мүмкіндіктері {params[number=1.6;position=prefix;anchor=k8s-architecture-scaling-features]}
 
-Managed Containers кластеры {linkto(../scale#k8s-scale)[text=master-түйіндер мен worker-түйіндерді масштабтаудың кірістірілген мүмкіндіктеріне]} ие.
+Managed Containers кластеры [master-түйіндер мен worker-түйіндерді масштабтаудың кірістірілген мүмкіндіктеріне](../scale#k8s-scale) ие.
 
 Соның ішінде, жұмыс жүктемесінің қажеттіліктеріне байланысты түйіндер саны автоматты түрде реттелетін кластер түйіндерін автоматты масштабтау қолдау табады:
 
 - Master-түйіндер үшін ол әдепкі бойынша қосылған және оны өшіру мүмкін емес.
-- Worker-түйіндер үшін ол {linkto(../cluster-autoscaler#k8s-cluster-autoscaler)[text=Cluster Autoscaler]} көмегімен жүзеге асырылады және {linkto(../../instructions/helpers/node-group-settings#k8s-node-group-settings)[text=әрбір түйін тобы үшін параметрлерді]} анықтау кезінде қолмен қосылады.
+- Worker-түйіндер үшін ол [Cluster Autoscaler](../cluster-autoscaler#k8s-cluster-autoscaler) көмегімен жүзеге асырылады және [әрбір түйін тобы үшін параметрлерді](../../instructions/helpers/node-group-settings#k8s-node-group-settings) анықтау кезінде қолмен қосылады.

@@ -1,4 +1,4 @@
-# {heading(Соглашение об уровне предоставления Услуги Техническая поддержка Платформы VK Cloud)[id=sla-support]}
+# Соглашение об уровне предоставления Услуги Техническая поддержка Платформы VK Cloud {params[number=1;position=prefix;anchor=sla-support]}
 
 Настоящий документ (далее – «Соглашение») определяет уровень предоставления Услуги «Техническая поддержка Платформы VK Cloud» (далее — «Сервис») и является неотъемлемой частью Договора, заключаемого между ООО «Цифровое Облако» (далее – «Компания») и Заказчиком.
 
@@ -18,30 +18,42 @@
 
 2.3. Параметры предоставления Сервиса приведены в таблице:
 
-[cols="1,3,2", options="header"]
-|===
-
-| №
-| Параметр Услуги
-| Целевое значение
-
-| 1
-| Режим предоставления Услуги
-| 24х7х365
-
-| 2
-| Время реакции на Обращение (не более)
-| 60 минут
-
-| 3
-| Общее количество Обращений, зарегистрированных от имени Заказчика в течение отчетного периода
-| Не ограничено
-
-| 4
-| Количество контактных лиц, уполномоченных регистрировать Обращения от имени Заказчика
-| Не ограничено
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 50%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> №</th>
+<th class="tableblock halign-left valign-top"> Параметр Услуги</th>
+<th class="tableblock halign-left valign-top"> Целевое значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Режим предоставления Услуги</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 24х7х365</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Время реакции на Обращение (не более)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 60 минут</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Общее количество Обращений, зарегистрированных от имени Заказчика в течение отчетного периода</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Не ограничено</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Количество контактных лиц, уполномоченных регистрировать Обращения от имени Заказчика</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Не ограничено</p></td>
+</tr>
+</tbody>
+</table>
 
 Параметр «Режим предоставления Услуги» определяется в астрономических часах.
 

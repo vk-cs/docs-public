@@ -1,14 +1,23 @@
-# {heading(Автоматты масштабтау кезінде жаңа тораптар қосылмайды)[id=k8s-cluster-does-not-scale-up]}
+# Автоматты масштабтау кезінде жаңа тораптар қосылмайды {params[number=1;position=prefix;anchor=k8s-cluster-does-not-scale-up]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../../concepts/cluster-autoscaler#k8s-cluster-autoscaler)[text=Автоматты масштабтау агенті (Cluster Autoscaler)]} жұмыс істеп тұрғанына қарамастан, жаңа тораптар қосылмайды, ал подтар `Pending` күйінде болады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Автоматты масштабтау агенті (Cluster Autoscaler)](../../concepts/cluster-autoscaler#k8s-cluster-autoscaler) жұмыс істеп тұрғанына қарамастан, жаңа тораптар қосылмайды, ал подтар `Pending` күйінде болады.
 
 Мұндай мінез-құлықтың бірнеше себебі болуы мүмкін. Мәселе шешілгенше бір шешімнен келесісіне өтіп, қадамдарды ретімен орындаңыз.
 
-{cut(Подтар үшін қажетті есептеу ресурстарына сұраулар берілмеген)}
+<details>
+<summary>Подтар үшін қажетті есептеу ресурстарына сұраулар берілмеген</summary>
 
-1. `kubectl` көмегімен {linkto(../../connect/kubectl#k8s-kubectl)[text=кластерге қосылыңыз]}.
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
 1. Мәселе байқалатын подтың манифестін келесі пәрменмен шығарыңыз:
 
    ```console
@@ -43,70 +52,104 @@
          cpu: "500m"
    ```
 
-Ресурстар туралы толығырақ {linkto(../../reference/resource-limiting#k8s-resource-limiting)[text=Ресурстарды пайдалануды шектеу]} бөлімінде және [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
+Ресурстар туралы толығырақ [Ресурстарды пайдалануды шектеу](../../reference/resource-limiting#k8s-resource-limiting) бөлімінде және [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
+</details>
 
-{/cut}
+<details>
+<summary>Тораптардың мақсатты тобы тораптардың ең көп санына жетіп қойған</summary>
 
-{cut(Тораптардың мақсатты тобы тораптардың ең көп санына жетіп қойған)}
 
 1. Тораптар тобындағы тораптар санын қараңыз.
 
-   {tabs}
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>kubectl</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
    1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
    1. Қажетті кластер мен ондағы тораптар тобын табыңыз.
    1. Қажетті тораптар тобы үшін ![](../../../../assets/more-icon.svg "inline") батырмасын басып, **Масштабтау баптаулары** тармағын таңдаңыз және **Автоматты масштабтауды қосу** опциясын қосыңыз.
    1. Пайда болған терезеде **Тораптардың ең көп саны** және **Тораптар саны** өрістерінің мәндерін салыстырыңыз. Егер олар бірдей болса, демек топта тораптардың ең көп санына жеткен.
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+   1. [автоматты масштабтау агентінің логтарында](../../how-to-guides/autoscaler-logs#k8s-autoscaler-logs) `max size reached` бар ескертулердің бар-жоғын тексеріңіз. Егер бар болса, топта тораптардың ең көп санына жеткен.
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {tab(kubectl)}
-   1. `kubectl` көмегімен {linkto(../../connect/kubectl#k8s-kubectl)[text=кластерге қосылыңыз]}.
-   1. {linkto(../../how-to-guides/autoscaler-logs#k8s-autoscaler-logs)[text=автоматты масштабтау агентінің логтарында]} `max size reached` бар ескертулердің бар-жоғын тексеріңіз. Егер бар болса, топта тораптардың ең көп санына жеткен.
-   {/tab}
-   {/tabs}
+1. [Тораптардың](../../instructions/scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes) ең көп санын қажетті мәнге дейін ұлғайтыңыз.
 
-1. {linkto(../../instructions/scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes)[text=Тораптардың]} ең көп санын қажетті мәнге дейін ұлғайтыңыз.
+Толығырақ [Worker-тораптар тобын басқару](../../instructions/manage-node-group#k8s-manage-node-group) бөлімінде.
+</details>
 
-Толығырақ {linkto(../../instructions/manage-node-group#k8s-manage-node-group)[text=Worker-тораптар тобын басқару]} бөлімінде.
+<details>
+<summary>VK Cloud жобасында vCPU, RAM немесе виртуалды машиналарға арналған квоталар таусылған</summary>
 
-{/cut}
-
-{cut(VK Cloud жобасында vCPU, RAM немесе виртуалды машиналарға арналған квоталар таусылған)}
 
 1. vCPU, RAM және виртуалды машиналарға арналған квоталарды қараңыз.
 
-   {tabs}
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>kubectl</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 
-   {include(/kz/_includes/_project_quotas.md)[tags=viewquotas]}
+   
+   
+   1. Жеке кабинет бетінің тақырыбындағы пайдаланушы атын басыңыз, ашылмалы тізімнен **Квоталарды басқару** тармағын таңдаңыз. Квоталар беті ашылады.
+   
+      Осы бетке **Жоба баптаулары** тармағын таңдап, **Квоталар** қойындысына өту арқылы да кіруге болады.
+   
+   1. Қажетті квотаның оң жағындағы ![Ақпарат](/kz/tools-for-using-services/account/instructions/project-settings/manage/assets/i-icon.svg "inline") белгішесін басыңыз. Квотаның қандай объектілермен және қандай сервистерде жұмсалып жатқаны туралы ақпарат көрсетіледі.
+   
+   
+   
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(kubectl)}
+   1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+   1. [автоматты масштабтау агентінің логтарында](../../how-to-guides/autoscaler-logs#k8s-autoscaler-logs) `quota exceeded` бар ескертулердің бар-жоғын тексеріңіз. Егер бар болса, жобада тиісті ресурстарға арналған квоталар таусылған.
 
-   1. `kubectl` көмегімен {linkto(../../connect/kubectl#k8s-kubectl)[text=кластерге қосылыңыз]}.
-   1. {linkto(../../how-to-guides/autoscaler-logs#k8s-autoscaler-logs)[text=автоматты масштабтау агентінің логтарында]} `quota exceeded` бар ескертулердің бар-жоғын тексеріңіз. Егер бар болса, жобада тиісті ресурстарға арналған квоталар таусылған.
-
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Егер квоталар таусылып, жобаға қосымша квоталар қажет болса, нұсқалардың бірін таңдаңыз:
 
    - Квоталарды босату үшін пайдаланылмайтын ресурстарды жойыңыз.
-   - {linkto(../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=Квоталарды ұлғайтыңыз]}.
+   - [Квоталарды ұлғайтыңыз](../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota).
 
-Квоталар туралы толығырақ {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталар мен лимиттер]} мақаласында.
+Квоталар туралы толығырақ [Квоталар мен лимиттер](../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) мақаласында.
+</details>
 
-{/cut}
+<details>
+<summary>Жоспарлағыш шектеулері: под үшін талаптар мен ережелер көрсетілген, оларға бірде-бір бар немесе ықтимал жаңа торап сәйкес келмейді</summary>
 
-{cut(Жоспарлағыш шектеулері: под үшін талаптар мен ережелер көрсетілген, оларға бірде-бір бар немесе ықтимал жаңа торап сәйкес келмейді)}
 
-1. `kubectl` көмегімен {linkto(../../connect/kubectl#k8s-kubectl)[text=кластерге қосылыңыз]}.
-1. {linkto(../../how-to-guides/autoscaler-logs#k8s-autoscaler-logs)[text=автоматты масштабтау агентінің логтарында]} `predicate failed` бар ескертулердің бар-жоғын тексеріңіз. Егер бар болса, мәселе жоспарлау ережелерінде.
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+1. [автоматты масштабтау агентінің логтарында](../../how-to-guides/autoscaler-logs#k8s-autoscaler-logs) `predicate failed` бар ескертулердің бар-жоғын тексеріңіз. Егер бар болса, мәселе жоспарлау ережелерінде.
 1. Мәселе байқалатын подтың манифестін келесі пәрменмен шығарыңыз:
 
    ```console
@@ -115,16 +158,17 @@
 
 1. Манифест шығаруында жоспарлау ережелерін қараңыз. Олар тораптар селекторы (`nodeSelector`), тораптарды орналастыру ережелері (`affinity`) немесе ерекшеліктер (`tolerations`) арқылы берілуі мүмкін. Егер бар немесе ықтимал жаңа тораптар қолданыстағы жоспарлау ережелерінің ешқайсысына сәйкес келмесе, нұсқалардың бірін таңдаңыз:
 
-   - {linkto(../../instructions/manage-node-group#k8s-manage-node-group-labels-taints)[text=Под ережелерін]} көрсетілген ережелермен және талаптармен сәйкестендіріңіз.
-   - {linkto(../../instructions/manage-node-group#k8s-manage-node-group)[text=Көрсетілген талаптарға]} сәйкес келетін жаңа тораптар тобын қосыңыз.
+   - [Под ережелерін](../../instructions/manage-node-group#k8s-manage-node-group-labels-taints) көрсетілген ережелермен және талаптармен сәйкестендіріңіз.
+   - [Көрсетілген талаптарға](../../instructions/manage-node-group#k8s-manage-node-group) сәйкес келетін жаңа тораптар тобын қосыңыз.
 
-Белгілер, шектеулер және ерекшеліктер туралы толығырақ {linkto(../../reference/labels-and-taints#k8s-labels-and-taints)[text=Белгілер мен шектеулер]} бөлімінде.
+Белгілер, шектеулер және ерекшеліктер туралы толығырақ [Белгілер мен шектеулер](../../reference/labels-and-taints#k8s-labels-and-taints) бөлімінде.
+</details>
 
-{/cut}
+<details>
+<summary>Под басқа қолжетімділік аймағындағы тұрақты томға байланған, бұл қайшылық тудырады</summary>
 
-{cut(Под басқа қолжетімділік аймағындағы тұрақты томға байланған, бұл қайшылық тудырады)}
 
-1. `kubectl` көмегімен {linkto(../../connect/kubectl#k8s-kubectl)[text=кластерге қосылыңыз]}.
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
 1. Қайшылық байқалатын подтың манифестін келесі пәрменмен шығарыңыз:
 
    ```console
@@ -141,25 +185,25 @@
       kubectl apply -f <ИМЯ_ФАЙЛА_МАНИФЕСТА_КЛАССА_ХРАНЕНИЯ>
       ```
 
-Томдар туралы толығырақ {linkto(../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs)[text=Тұрақты томдар және PVC]} бөлімінде.
+Томдар туралы толығырақ [Тұрақты томдар және PVC](../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs) бөлімінде.
+</details>
 
-{/cut}
+<details>
+<summary>Под қолжетімді тораптар топтарындағы кез келген виртуалды машина түрі ұсына алатыннан көбірек ресурстар сұрайды</summary>
 
-{cut(Под қолжетімді тораптар топтарындағы кез келген виртуалды машина түрі ұсына алатыннан көбірек ресурстар сұрайды)}
 
-1. `kubectl` көмегімен {linkto(../../connect/kubectl#k8s-kubectl)[text=кластерге қосылыңыз]}.
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
 1. Мәселе байқалатын подтың манифестін келесі пәрменмен шығарыңыз:
 
    ```console
    kubectl describe pod <ИМЯ_ПОДА>
    ```
 
-1. `resources.requests` блогында көрсетілген ресурстарды тиісті {linkto(../../instructions/helpers/node-group-settings#k8s-node-group-settings)[text=тораптар топтарындағы]} виртуалды машиналардың сипаттамаларымен салыстырыңыз.
+1. `resources.requests` блогында көрсетілген ресурстарды тиісті [тораптар топтарындағы](../../instructions/helpers/node-group-settings#k8s-node-group-settings) виртуалды машиналардың сипаттамаларымен салыстырыңыз.
 
-1. Егер ресурстар жеткіліксіз болса, ресурстар саны бойынша қолайлы {linkto(../../concepts/flavors#k8s-flavors-vm-flavor)[text=виртуалды машина үлгісі]} бар жаңа тораптар тобын {linkto(/kz/kubernetes/k8s/instructions/manage-node-group#k8s-manage-node-group-add-group)[text=жасаңыз]}.
+1. Егер ресурстар жеткіліксіз болса, ресурстар саны бойынша қолайлы [виртуалды машина үлгісі](../../concepts/flavors#k8s-flavors-vm-flavor) бар жаңа тораптар тобын [жасаңыз](/kz/kubernetes/k8s/instructions/manage-node-group#k8s-manage-node-group-add-group).
 
-Ресурстар туралы толығырақ {linkto(../../reference/resource-limiting#k8s-resource-limiting)[text=Ресурстарды пайдалануды шектеу]} бөлімінде және [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
-
-{/cut}
+Ресурстар туралы толығырақ [Ресурстарды пайдалануды шектеу](../../reference/resource-limiting#k8s-resource-limiting) бөлімінде және [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
+</details>
 
 Егер мәселе сақталса, [техникалық қолдау қызметіне](/kz/contacts) хабарласыңыз.

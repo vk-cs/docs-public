@@ -1,10 +1,17 @@
-# {heading(Deploying ML models with MLflow Client)[id=mlflowdeploy-htg-manage-ml]}
+# Deploying ML models with MLflow Client {params[number=1;position=prefix;anchor=mlflowdeploy-htg-manage-ml]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Manage MLflow Deploy instances using the MLflow Deployment Client — a Python library preinstalled in JupyterHub from {var(cloud)}.
 
-## {heading(Before you start)[id=mlflowdeploy-htg-manage-ml-before-work]}
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Manage MLflow Deploy instances using the MLflow Deployment Client — a Python library preinstalled in JupyterHub from VK Cloud.
+
+## Before you start {params[number=1.1;position=prefix;anchor=mlflowdeploy-htg-manage-ml-before-work]}
 
 1. [Create](../../../jupyterhub/instructions/create) a JupyterHub instance.
 2. [Create](../../../mlflow/instructions/create) an MLflow instance.
@@ -12,25 +19,27 @@ Manage MLflow Deploy instances using the MLflow Deployment Client — a Python l
    1. Go to the **Cloud Computing → Virtual Machines** section.
    1. In the **ML Platform Instances** subsection, click ![ ](/ru/assets/more-icon.svg "inline") for the desired JupyterHub instance and select **Reboot**.
 
-{note:info}
+<info>
+
+
 
 JupyterHub, MLflow, and MLflow Deploy instances must be created in the same network.
 
-{/note}
+</info>
 
-## {heading(Preparing an ML model)[id=mlflowdeploy-htg-manage-ml-prepare-mlmodel]}
+## Preparing an ML model {params[number=1.2;position=prefix;anchor=mlflowdeploy-htg-manage-ml-prepare-mlmodel]}
 
 1. [Connect](../../../jupyterhub/instructions/connect) to the JupyterHub instance.
 2. Go to the **tutorials** directory.
 
-   JupyterHub from {var(cloud)} includes training Jupyter notebooks: `mlflow_demo.ipynb` and `mlflow_deploy_demo.ipynb`.
+   JupyterHub from VK Cloud includes training Jupyter notebooks: `mlflow_demo.ipynb` and `mlflow_deploy_demo.ipynb`.
 
 3. Prepare a test ML model:
    1. Double-click on `mlflow_demo.ipynb`.
    2. In the window that opens, click on the cell with the example code and select **Run → Run Selected Cells** from the menu.
    3. Repeat the operation for all cells with code.
 
-## {heading(Managing an instance)[id=mlflowdeploy-htg-manage-ml-instance-manage]}
+## Managing an instance {params[number=1.3;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage]}
 
 To complete the entire scenario of the training Jupyter notebook:
 
@@ -40,7 +49,7 @@ To complete the entire scenario of the training Jupyter notebook:
 
 Let us take a closer look at the operations performed with the deployment of the server and the Docker container.
 
-### {heading(Creating MlflowClient)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-client]}
+### Creating MlflowClient {params[number=1.3.1;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-client]}
 
 Create an MlflowClient from the MLflow Tracking module to obtain the ML model URI. The URI will be needed later for deploying the ML model. The example shows accessing an ML model by URI.
 
@@ -64,9 +73,9 @@ from mlflow.deployments import get_deploy_client
 client = get_deploy_client('vk-cloud-mlplatform')
 ```
 
-### {heading(Creating an endpoint)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-endpoint]}
+### Creating an endpoint {params[number=1.3.2;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-endpoint]}
 
-`endpoint` in the terminology of {var(cloud)} MLflow Deploy is a VM configured as a deployment server.
+`endpoint` in the terminology of VK Cloud MLflow Deploy is a VM configured as a deployment server.
 
 ```python
 deploy_server_name = "deploy_server_one"
@@ -83,7 +92,7 @@ The `perfomance` parameter in the `create_enpoint` method is responsible for the
 - `mid — advanced 8-8` (8 cores, 8 GB of RAM);
 - `high — advanced 16-16` (16 cores, 16 GB of RAM).
 
-### {heading(Getting the list and status of servers)[id=mlflowdeploy-htg-manage-ml-instance-manage-get-server-info]}
+### Getting the list and status of servers {params[number=1.3.3;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-get-server-info]}
 
 The deployment server is ready for operation after its status changes from `CREATING` to `RUNNING`. Typically, preparing a deployment server takes about five to ten minutes.
 
@@ -97,9 +106,9 @@ Get information about the deployment server status by its name:
 client.get_endpoint(deploy_server_name)
 ```
 
-### {heading(Creating a deployment)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-deployment]}
+### Creating a deployment {params[number=1.3.4;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-deployment]}
 
-`deployment` in the terminology of {var(cloud)} MLflow Deploy is a running Docker container with an ML model on the deployment server.
+`deployment` in the terminology of VK Cloud MLflow Deploy is a running Docker container with an ML model on the deployment server.
 
 ```python
 deployment_name="test_deployment"
@@ -108,7 +117,7 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
 
 `port_out` can be omitted; the first free port in the range from `62000` to `65000` will be selected. Starting an ML model usually takes less than a minute.
 
-### {heading(Getting the list and status of deployments)[id=mlflowdeploy-htg-manage-ml-instance-manage-get-deployment-info]}
+### Getting the list and status of deployments {params[number=1.3.5;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-get-deployment-info]}
 
 1. List the running ML models on the deployment server:
 
@@ -129,15 +138,19 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
    client.predict(deploy_server_name, deployment_name, data)
    ```
 
-### {heading(Creating a deployment accessible via public DNS)[id=mlflowdeploy-htg-manage-ml-instance-manage-create-dnsdeployment]}
+### Creating a deployment accessible via public DNS {params[number=1.3.6;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-create-dnsdeployment]}
 
 1. Set the username and password.
 
-   {note:info}
+   <info>
 
-   It is recommended to use credentials different from the management console credentials of {var(cloud)} or the authorization parameters of the JupyterHub instance.
+   
 
-   {/note}
+   It is recommended to use credentials different from the management console credentials of VK Cloud or the authorization parameters of the JupyterHub instance.
+
+   
+
+   </info>
 
    ```console
    auth_value = "user:PasswordDA@dvv//!123$"
@@ -173,7 +186,7 @@ client.create_deployment(server_name=deploy_server_name, deployment_name=deploym
    client.predict(deploy_server_name, auth_deployment_name, data)
    ```
 
-### {heading(Deleting a deployment)[id=mlflowdeploy-htg-manage-ml-instance-manage-delete-deployment]}
+### Deleting a deployment {params[number=1.3.7;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-delete-deployment]}
 
 Delete the deployment from the deployment server by referencing the server name and the deployment:
 
@@ -181,13 +194,13 @@ Delete the deployment from the deployment server by referencing the server name 
 client.delete_deployment(deploy_server_name, deployment_name)
 ```
 
-### {heading(Deleting a deployment)[id=mlflowdeploy-htg-manage-ml-instance-manage-delete_deploy_server]}
+### Deleting a deployment {params[number=1.3.8;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-delete_deploy_server]}
 
 ```python
 client.delete_endpoint(deploy_server_name)
 ```
 
-### {heading(Brief list of methods)[id=mlflowdeploy-htg-manage-ml-instance-manage-methods]}
+### Brief list of methods {params[number=1.3.9;position=prefix;anchor=mlflowdeploy-htg-manage-ml-instance-manage-methods]}
 
 ```python
 from mlflow.deployments import get_deploy_client

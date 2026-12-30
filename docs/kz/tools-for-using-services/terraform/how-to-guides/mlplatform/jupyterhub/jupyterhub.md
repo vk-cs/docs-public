@@ -1,6 +1,13 @@
-# {heading(JupyterHub инстансін жасау)[id=terraform-jupyterhub]}
+# JupyterHub инстансін жасау {params[number=1;position=prefix;anchor=terraform-jupyterhub]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұл мақалада Terraform көмегімен JupyterHub инстансін жасау мысалдары келтірілген.
 
@@ -13,17 +20,17 @@
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Инстансті жасамас бұрын)[id=terraform-jupyterhub-prepare]}
+## Инстансті жасамас бұрын {params[number=1.1;position=prefix;anchor=terraform-jupyterhub-prepare]}
 
-1. {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірде]} CDN-ресурсты жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әртүрлі өңірлер үшін әртүрлі квоталар орнатылуы мүмкін.
+1. [Квоталарды](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) тексеріңіз. Таңдалған [өңірде](../../../../account/concepts/regions#tools-account-concepts-regions) CDN-ресурсты жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әртүрлі өңірлер үшін әртүрлі квоталар орнатылуы мүмкін.
 
-   Қажет болса, квоталарды {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болса, квоталарды [арттырыңыз](../../../../account/instructions/project-settings/quotas#project-increase-quota).
 
-1. Мұны бұрын жасамаған болсаңыз, {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңіз және провайдерді теңшеріңіз]}.
+1. Мұны бұрын жасамаған болсаңыз, [Terraform орнатыңіз және провайдерді теңшеріңіз](../../../quick-start#terraform-quick-start).
 
-1. `vkcs_provider.tf` файлында провайдердің 0.6.0 немесе одан жоғары нұсқасы көрсетілгеніне көз жеткізіңіз. Провайдердің нұсқасы төмен болса, оны {linkto(../../../quick-start#terraform-quick-start-update)[text=жаңартыңыз]}.
+1. `vkcs_provider.tf` файлында провайдердің 0.6.0 немесе одан жоғары нұсқасы көрсетілгеніне көз жеткізіңіз. Провайдердің нұсқасы төмен болса, оны [жаңартыңыз](../../../quick-start#terraform-quick-start-update).
 
-## {heading({counter(tf-jupyterhub)}. JupyterHub инстансінің сипаттамасы бар файлды жасаңыз)[id=terraform-jupyterhub-instance-file]}
+## 1. JupyterHub инстансінің сипаттамасы бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-jupyterhub-instance-file]}
 
 Төмендегі мысалда инстанс келесі конфигурацияда жасалады:
 
@@ -66,34 +73,43 @@ resource "vkcs_mlplatform_jupyterhub" "jupyterhub" {
 
 - `admin_password` — JupyterHub инстансінің әкімшісінің құпиясөзі.
 
-  {cut(Құпиясөзге қойылатын талаптар)}
+  <details>
+  <summary>Құпиясөзге қойылатын талаптар</summary>
+
 
   - Құпиясөздің ең аз ұзындығы — 8 таңба.
   - Латын алфавитінің бас және кіші әріптерін қамтуы керек.
   - Кемінде бір цифр және `?`, `!`, `~`, `@`, `#`, `$`, `%`, `^`, `&`, `_`, `-`, `+`, `*`, `=`, `;`, `:`, `,`, `.`, `<`, `>`, `|`, `[`, `]`, `{`, `}`, `(`, `)` арнайы таңбасы болуы керек.
 
-  {/cut}
+  
+  </details>
 
 - `flavor_id` — ВМ түрінің идентификаторы. Идентификаторды манифестке жазуға немесе деректер көзінен алуға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `flavor_id = data.vkcs_compute_flavor.basic.id`: идентификатор `vkcs_compute_flavor` деректер көзінен алынады, ол әрі қарай құрылады.
-  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI]} арқылы алынған идентификатор көрсетіледі.
+  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: [OpenStack CLI](../../../../cli/openstack-cli#tools-cli-openstack) арқылы алынған идентификатор көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
 - `network_id` — инстанс орналасатын желінің идентификаторы. Инстанс бар желіде немесе жаңа желіде орналасуы мүмкін. Идентификаторды манифестте көрсетуге, деректер көзінен немесе ресурстан алуға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `network_id = vkcs_networking_network.default.id`: инстанс `vkcs_networking_network` ресурсымен жасалатын жаңа желіде орналасады. Ресурс әрі қарай құрылады.
   - `network_id = data.vkcs_networking_network.default.id`: инстанс бар желіде орналасады, оның идентификаторы `vkcs_networking_network` деректер көзінен алынады. Деректер көзі әрі қарай құрылады.
-  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс бар желіде орналасады. {var(cloud)} жеке кабинетіндегі {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=желілер тізімінен]} немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
+  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс бар желіде орналасады. VK Cloud жеке кабинетіндегі [желілер тізімінен](../../../../../networks/vnet/instructions/net#vnet-net-view) немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
-## {heading({counter(tf-jupyterhub)}. (Міндетті емес) ВМ түрі үшін деректер көзінің сипаттамасы бар файлды жасаңыз)[id=terraform-jupyterhub-vm-file]}
+## 2. (Міндетті емес) ВМ түрі үшін деректер көзінің сипаттамасы бар файлды жасаңыз {params[number=1.3;position=prefix;anchor=terraform-jupyterhub-vm-file]}
 
 Қажетті ВМ түрінің сипаттамасы бар Terraform конфигурация файлын `flavor.tf` жасаңыз:
 
@@ -105,13 +121,18 @@ data "vkcs_compute_flavor" "basic" {
 
 Файлда көрсетілген ВМ түрі Terraform жобаңызда JupyterHub инстансін жасау үшін пайдаланылады.
 
-## {heading({counter(tf-jupyterhub)}. (Міндетті емес) Инстанс үшін желілік инфрақұрылымның сипаттамасы бар файлды жасаңыз)[id=terraform-jupyterhub-net-file]}
+## 3. (Міндетті емес) Инстанс үшін желілік инфрақұрылымның сипаттамасы бар файлды жасаңыз {params[number=1.4;position=prefix;anchor=terraform-jupyterhub-net-file]}
 
 Инстанс үшін желілік инфрақұрылымның сипаттамасы бар Terraform конфигурация файлын `network.tf` жасаңыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Бар желінің сипаттамасы</tab>
+<tab>Жаңа желі жасау</tab>
+</tablist>
+<tabpanel>
 
-{tab(Бар желінің сипаттамасы)}
+
 
 Жобада бар желі үшін деректер көзінің сипаттамасының мысалы:
 
@@ -121,9 +142,11 @@ data "vkcs_networking_network" "default" {
   sdn = "neutron"
 }
 ```
-{/tab}
 
-{tab(Жаңа желі жасау)}
+</tabpanel>
+<tabpanel>
+
+
 
 ```hcl
 
@@ -160,11 +183,10 @@ resource "vkcs_networking_router_interface" "app" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(tf-jupyterhub)}. Қажетті ресурстарды Terraform көмегімен жасаңыз)[id=terraform-jupyterhub-create]}
+## 4. Қажетті ресурстарды Terraform көмегімен жасаңыз {params[number=1.5;position=prefix;anchor=terraform-jupyterhub-create]}
 
 1. Terraform конфигурация файлдарын бір директорияға орналастырыңыз:
 
@@ -190,14 +212,14 @@ resource "vkcs_networking_router_interface" "app" {
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading({counter(tf-jupyterhub)}. Конфигурацияның қолданылуын тексеріңіз)[id=terraform-jupyterhub-check]}
+## 5. Конфигурацияның қолданылуын тексеріңіз {params[number=1.6;position=prefix;anchor=terraform-jupyterhub-check]}
 
 JupyterHub инстансі сәтті жасалғанына көз жеткізіңіз:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстанстар** бөліміне өтіңіз. JupyterHub инстансі жасалғанына және белсенді екеніне көз жеткізіңіз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=terraform-jupyterhub-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.7;position=prefix;anchor=terraform-jupyterhub-delete]}
 
 Terraform көмегімен жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 

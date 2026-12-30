@@ -1,14 +1,8 @@
 {
-  "title": "Развертывание Ingress-контроллера с HTTP-балансировщиком",
-  "shortDescription": "Как настроить Ingress-контроллер в связке с HTTP-балансировщиком",
-  "metaDescription": "Узнайте, как в кластере Kubernetes развернуть Ingress-контроллер в связке с HTTP-балансировщиком нагрузки платформы VK Cloud",
-  "sectionTitle": "Развертывание Ingress-контроллера с HTTP-балансировщиком",
-  "icon": "",
-  "weight": 2,
-  "uuid": "96456542-e9de-4cb4-850b-3845a15dd2f3",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Развертывание Ingress-контроллера с HTTP-балансировщиком",
+    "shortDescription": "Как настроить Ingress-контроллер в связке с HTTP-балансировщиком",
+    "metaDescription": "Узнайте, как в кластере Kubernetes развернуть Ingress-контроллер в связке с HTTP-балансировщиком нагрузки платформы VK Cloud",
+    "sectionTitle": "Развертывание Ingress-контроллера с HTTP-балансировщиком",
+    "icon": "",
+    "weight": 2
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Managed Containers сервисінде GPU ресурстарын басқару",
-  "shortDescription": "GPU бар Kubernetes кластерін қалай құруға және GPU-ды MPS және MIG технологиялары арқылы бірнеше подқа бөлуге болады",
-  "metaDescription": "GPU бар Kubernetes кластерін қалай құруға және GPU-ды MPS және MIG технологиялары арқылы бірнеше подқа бөлуге болады.",
-  "sectionTitle": "Managed Containers сервисінде GPU ресурстарын басқару",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "fab7f84d-7883-4734-8fd2-a3e6f1536d98"
+    "title": "Managed Containers сервисінде GPU ресурстарын басқару",
+    "shortDescription": "GPU бар Kubernetes кластерін қалай құруға және GPU-ды MPS және MIG технологиялары арқылы бірнеше подқа бөлуге болады",
+    "metaDescription": "GPU бар Kubernetes кластерін қалай құруға және GPU-ды MPS және MIG технологиялары арқылы бірнеше подқа бөлуге болады.",
+    "sectionTitle": "Managed Containers сервисінде GPU ресурстарын басқару",
+    "icon": "",
+    "weight": 1
 }

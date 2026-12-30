@@ -1,5 +1,3 @@
-# {heading(Практические руководства)[id=balancing-how-to-guides]}
+# Практические руководства {params[number=1;position=prefix;anchor=balancing-how-to-guides]}
 
-{ifdef(public)}
 Здесь приведены наиболее популярные сценарии использования балансировщиков нагрузки.
-{/ifdef}

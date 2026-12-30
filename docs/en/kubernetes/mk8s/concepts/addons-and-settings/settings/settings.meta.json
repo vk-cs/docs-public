@@ -1,14 +1,8 @@
 {
-  "title": "Cluster settings",
-  "shortDescription": "Pre-configured cluster settings",
-  "metaDescription": "Pre-configured cluster settings.",
-  "sectionTitle": "Cluster settings",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "6b13888c-9b8c-4cfc-9440-98bf4c88dd2a"
+    "title": "Cluster settings",
+    "shortDescription": "Pre-configured cluster settings",
+    "metaDescription": "Pre-configured cluster settings.",
+    "sectionTitle": "Cluster settings",
+    "icon": "",
+    "weight": 2
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Концепции",
-  "shortDescription": "Как устроен сервис CDN",
-  "metaDescription": "Концепции CDN VK Cloud: принципы работы и устройства сервиса",
-  "sectionTitle": "Концепции",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "e05c77ed-fa84-4408-adc8-7dc070f36997"
+    "title": "Концепции",
+    "shortDescription": "Как устроен сервис CDN",
+    "metaDescription": "Концепции CDN VK Cloud: принципы работы и устройства сервиса",
+    "sectionTitle": "Концепции",
+    "icon": "",
+    "weight": 1
 }

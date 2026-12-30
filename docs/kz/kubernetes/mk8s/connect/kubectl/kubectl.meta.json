@@ -1,14 +1,8 @@
 {
-  "title": "kubectl көмегімен кластерге қосылу",
-  "shortDescription": "",
-  "metaDescription": "kubectl утилитасы Kubernetes кластерін пәрмен жолынан басқару бойынша барлық операциялар спектрін орындауға мүмкіндік береді. Kubernetes кластеріне kubectl утилитасының көмегімен қалай қосылуға болады",
-  "sectionTitle": "kubectl көмегімен кластерге қосылу",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "b5b4e000-ebe7-49dd-82b6-385530e8bec6"
+    "title": "kubectl көмегімен кластерге қосылу",
+    "shortDescription": "",
+    "metaDescription": "kubectl утилитасы Kubernetes кластерін пәрмен жолынан басқару бойынша барлық операциялар спектрін орындауға мүмкіндік береді. Kubernetes кластеріне kubectl утилитасының көмегімен қалай қосылуға болады",
+    "sectionTitle": "kubectl көмегімен кластерге қосылу",
+    "icon": "",
+    "weight": 1
 }

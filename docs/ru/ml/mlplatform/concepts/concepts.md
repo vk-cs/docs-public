@@ -1,1 +1,1 @@
-# {heading(Концепции)[id=mlplatform-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=mlplatform-concepts]}

@@ -1,3 +1,10 @@
-# {heading(Тұжырымдамалар)[id=mlplatform-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=mlplatform-concepts]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>

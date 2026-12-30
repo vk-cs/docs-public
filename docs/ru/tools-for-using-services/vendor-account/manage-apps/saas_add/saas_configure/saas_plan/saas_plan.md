@@ -1,4 +1,4 @@
-## {heading(Структура)[id=saas_plan_structure]}
+## Структура {params[anchor=saas_plan_structure]}
 
 В секции `plans` опишите тарифные планы сервиса по следующей структуре:
 
@@ -19,69 +19,90 @@
 
 Здесь:
 
-* `<PLAN_PARAMETERS>` — параметры плана (подробнее — в разделе {linkto(#saas_plan_param)[text=%text]}).
-* Секция `display` — описывает мастер конфигурации конкретного тарифного плана (подробнее — в разделе {linkto(#saas_plan_display)[text=%text]}).
-* Секция `billing` — описывает стоимость плана и его опций (подробнее — в разделе {linkto(#saas_plan_billing)[text=%text]}).
-* Секция `schemas` — описывает тарифные опции плана (подробнее — в разделе {linkto(#saas_plan_schema)[text=%text]}).
+* `<PLAN_PARAMETERS>` — параметры плана (подробнее — в разделе [Параметры тарифного плана](#saas_plan_param)).
+* Секция `display` — описывает мастер конфигурации конкретного тарифного плана (подробнее — в разделе [Секция display](#saas_plan_display)).
+* Секция `billing` — описывает стоимость плана и его опций (подробнее — в разделе [Секция billing](#saas_plan_billing)).
+* Секция `schemas` — описывает тарифные опции плана (подробнее — в разделе [Секция schemas](#saas_plan_schema)).
 
-## {heading(Параметры тарифного плана)[id=saas_plan_param]}
+## Параметры тарифного плана {params[anchor=saas_plan_param]}
 
-Для тарифного плана укажите параметры, приведенные в {linkto(#tab_plan_params)[text=таблице %number]}.
+Для тарифного плана укажите параметры, приведенные в [таблице 2](#tab_plan_params).
 
-{caption(Таблица {counter(table)[id=numb_tab_plan_params]} — Параметры тарифного плана)[align=right;position=above;id=tab_plan_params;number={const(numb_tab_plan_params)}]}
-[cols="2,4,2,1,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-|Значение по умолчанию
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_plan_params" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 1 — Параметры тарифного плана</div>
+<div class="pp-caption-block__content">
 
-|id
-|
-Идентификатор тарифного плана UUID4 (ID), сформированный с помощью генератора UUID4
-|string (UUID4)
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 36.3636%;">
+<col style="width: 18.1818%;">
+<col style="width: 9.0909%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+<th class="tableblock halign-left valign-top">Значение по умолчанию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">id</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Идентификатор тарифного плана UUID4 (ID), сформированный с помощью генератора UUID4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string (UUID4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ревизия тарифного плана. Сочетание ревизии и ID тарифного плана определяет его уникальность в сервисе. Остальные параметры описывают характеристики конкретной ревизии тарифного плана</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Техническое имя тарифного плана, которое не отображается в интерфейсе магазина. Должно быть указано латинскими буквами с использованием знака нижнего подчеркивания вместо пробелов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">description</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Имя тарифного плана, которое отображается в интерфейсе магазина</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">free</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет, бесплатный тарифный план или нет</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">plan_updateable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет, может ли пользователь переходить с одного тарифного плана на другой без удаления сервиса.
 
-|revision
-|
-Ревизия тарифного плана. Сочетание ревизии и ID тарифного плана определяет его уникальность в сервисе. Остальные параметры описывают характеристики конкретной ревизии тарифного плана
-|string, до 255 символов
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|name
-|
-Техническое имя тарифного плана, которое не отображается в интерфейсе магазина. Должно быть указано латинскими буквами с использованием знака нижнего подчеркивания вместо пробелов
-|string, до 255 символов
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|description
-|
-Имя тарифного плана, которое отображается в интерфейсе магазина
-|string, до 255 символов
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|free
-|
-Определяет, бесплатный тарифный план или нет
-|boolean
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|plan_updateable
-|Определяет, может ли пользователь переходить с одного тарифного плана на другой без удаления сервиса.
-
-Переопределяет значение, заданное в одноименном параметре сервиса
-|boolean
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|metadata
-|Определяет тестовые и открытые пространства имен магазина, в которых тарифный план будет доступен.
+Переопределяет значение, заданное в одноименном параметре сервиса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">metadata</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяет тестовые и открытые пространства имен магазина, в которых тарифный план будет доступен.
 
 Тестовые пространства имен задаются в ключе `test_ns`.
 
@@ -89,22 +110,28 @@
 
 Чтобы получить имена пространств имен, отправьте письмо на [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com).
 
-Если пространства имен не заданы, то будут использованы значения, указанные в одноименном параметре сервиса (подробнее — в разделе {linkto(../saas_param#saas_param)[text=%text]})
-|map, ключи — string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+Если пространства имен не заданы, то будут использованы значения, указанные в одноименном параметре сервиса (подробнее — в разделе [Параметры сервиса](../saas_param#saas_param))</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">map, ключи — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-{note:err}
+</div>
+</div>
+
+<err>
+
+
 
 Сочетание ID и ревизии тарифного плана должно быть уникальным в рамках сервиса. Если план с такими же идентификатором и ревизией уже существует в этом сервисе, то тарифный план не будет обновлен.
 
-{/note}
+</err>
 
-## {heading(Секция display)[id=saas_plan_display]}
+## Секция display {params[anchor=saas_plan_display]}
 
-В секции `display` опишите мастер конфигурации тарифного плана (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard)[text=%text]}) по следующей структуре:
+В секции `display` опишите мастер конфигурации тарифного плана (подробнее — в разделе [Мастер конфигурации тарифного плана](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard)) по следующей структуре:
 
 ```json
 "display": {
@@ -137,52 +164,77 @@
 * `<GROUP_PARAMETERS>` — параметры группы тарифных опций.
 * Секция `parameters` — определяет тарифные опции в рамках одной группы.
 
-   {note:warn}
+   <warn>
+
+   
 
    Одна и та же тарифная опция может быть указана только в одной группе.
 
-   {/note}
+   
+
+   </warn>
 * `<OPTION_PARAMETERS>` — параметры тарифных опций.
 
 В секции `display` описываются все страницы мастера конфигурации тарифного плана, кроме первой и последней. Максимальное количество страниц — 5.
 
-Параметры страниц, групп и тарифных опций в группах одинаковые и приведены в {linkto(#tab_plan_params)[text=таблице %number]}.
+Параметры страниц, групп и тарифных опций в группах одинаковые и приведены в [таблице 2](#tab_plan_params).
 
-{caption(Таблица {counter(table)[id=numb_tab_plan_params]} — Параметры страниц, групп и тарифных опций для мастера конфигурации тарифного плана)[align=right;position=above;id=tab_plan_params;number={const(numb_tab_plan_params)}]}
-[cols="2,5,4,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_plan_params" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 2 — Параметры страниц, групп и тарифных опций для мастера конфигурации тарифного плана</div>
+<div class="pp-caption-block__content">
 
-|name
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 30.7692%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Имя страницы, группы или тарифной опции в JSON-файле.
 
-{note:warn}
+<warn>
+
+
 
 В интерфейсе магазина тарифные опции будут отображаться с именами, заданными в параметре `description` этих опций (секция `plans.schemas`).
 
-{/note}
-|
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 string.
 
 Имя страницы — до 32 символов.
 
-Имя группы — до 255 символов
-| ![](../../../../../../assets/check.svg "inline")
+Имя группы — до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">index</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Порядковый номер страницы, группы на странице или тарифной опции в группе</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|index
-|
-Порядковый номер страницы, группы на странице или тарифной опции в группе
-|
-integer
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
-Мастер конфигурации тарифного плана, приведенный на {linkto(#pic_wizard_saas)[text=рисунке %number]}, соответствует следующему содержимому секции `display`:
+Мастер конфигурации тарифного плана, приведенный на [рисунке 1](#pic_wizard_saas), соответствует следующему содержимому секции `display`:
 
 ```json
 "display": {
@@ -219,19 +271,30 @@ integer
 }
 ```
 
-{caption(Рисунок {counter(pic)[id=numb_pic_wizard_saas]} — Мастер конфигурации тарифного плана)[align=center;position=under;id=pic_wizard_saas;number={const(numb_pic_wizard_saas)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_wizard_saas" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/Wizard_SaaS.png)
-{/caption}
 
-По умолчанию в мастере конфигурации тарифного плана отображаются и настраиваются все группы тарифных опций `groups`. Чтобы группа отображалась только при определенных условиях, используйте конструкцию `when`. Описание конструкции приведено в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when)[text=%text]}.
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 1 — Мастер конфигурации тарифного плана</div>
+</div>
 
-{note:warn}
+По умолчанию в мастере конфигурации тарифного плана отображаются и настраиваются все группы тарифных опций `groups`. Чтобы группа отображалась только при определенных условиях, используйте конструкцию `when`. Описание конструкции приведено в разделе [Конструкция when](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when).
+
+<warn>
+
+
 
 Брокер должен поддерживать создание инстанса сервиса с учетом условий, заданных в конструкциях `when`.
 
-{/note}
+</warn>
 
-{caption(Структура `when` в формате JSON)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Структура `when` в формате JSON</div>
+<div class="pp-caption-block__content">
+
 ```json
 {
   "when": {
@@ -255,16 +318,21 @@ integer
   ]
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 Здесь:
 
 * `<OPTION>` — имя тарифной опции в JSON-файле.
 * `<VALUE>` — значение константы.
 
-Конструкция `when` в секции `pages` используется таким же образом, как в image-based приложениях (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when_in_pages)[text=%text]}).
+Конструкция `when` в секции `pages` используется таким же образом, как в image-based приложениях (подробнее — в разделе [В массиве pages](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when_in_pages)).
 
-{caption(Пример использования конструкции when в секции `pages`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример использования конструкции when в секции `pages`</div>
+<div class="pp-caption-block__content">
+
 ```json
 {
   "pages": [
@@ -296,7 +364,9 @@ integer
   ]
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 В примере выше настраивается частота создания бекапов для метода high-frequency: если значение тарифной опции `backup_method` равно `high-frequency`, в мастере конфигурации тарифного плана отображать группу `High-frequency бекап` с тарифной опцией `frequency_per_day`.
 
@@ -310,7 +380,7 @@ integer
 * В конструкции `when`, потому что поддерживается один уровень иерархии зависимостей.
 * В `parameters`, потому что одна тарифная опция может быть указана только в одной группе.
 
-## {heading(Секция billing)[id=saas_plan_billing]}
+## Секция billing {params[anchor=saas_plan_billing]}
 
 В секции `billing` указывается:
 
@@ -324,15 +394,17 @@ integer
   * Числовой (`integer`, `number`). Поддерживается предоплатная и постоплатная тарификация.
   * Логический (`boolean`). Поддерживается предоплатная тарификация.
 
-Подробнее типы тарификации описаны в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing)[text=%text]}.
+Подробнее типы тарификации описаны в разделе [Тарификация](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing).
 
-{note:warn}
+<warn>
+
+
 
 В рамках одного тарифного плана допускаются опции одного типа тарификации: тарифный план с предоплатными опциями или тарифный план с постоплатными опциями.
 
-{/note}
+</warn>
 
-Применяемый способ тарификации определяется местом описания тарифных опций в секции `plans.schemas` (подробнее — в разделе {linkto(#saas_plan_schema)[text=%text]}):
+Применяемый способ тарификации определяется местом описания тарифных опций в секции `plans.schemas` (подробнее — в разделе [Секция schemas](#saas_plan_schema)):
 
 * Если опции описаны в секциях `service_instance.create` и `service_instance.update`, применяется предоплатная тарификация.
 * Если опции описаны в секции `service_instance.resource_usages`, применяется постоплатная тарификация.
@@ -375,21 +447,26 @@ integer
 * (Опционально) Секция `options` — описывает стоимость платных тарифных опций.
 
   * `<OPTION>` — имя тарифной опции в JSON-файле.
-  * `<OPTION_BILLING>` — стоимость тарифной опции и параметры шага изменения для опции типа `integer`. Сама тарифная опция (тип, настройки значения) описывается в секции {linkto(#saas_plan_schema)[text=%text]}.
+  * `<OPTION_BILLING>` — стоимость тарифной опции и параметры шага изменения для опции типа `integer`. Сама тарифная опция (тип, настройки значения) описывается в секции [Секция schemas](#saas_plan_schema).
 
-{note:info}
+<info>
 
-Чтобы эффективно использовать бонусы, выдаваемые для тестирования и отладки сервиса в магазине (подробнее — в разделе {linkto(../../saas_upload/saas_upload_testmarketplace#saas_upload_testmarketplace)[text=%text]}), укажите тестовую стоимость тарифного плана и его опций.
 
-{/note}
 
-### {heading(Секция billing с бесплатной тарифной опцией типа integer с пользовательским шагом изменения)[id=option_int_step_free]}
+Чтобы эффективно использовать бонусы, выдаваемые для тестирования и отладки сервиса в магазине (подробнее — в разделе [Тестирование сервиса в магазине](../../saas_upload/saas_upload_testmarketplace#saas_upload_testmarketplace)), укажите тестовую стоимость тарифного плана и его опций.
 
-Шаг изменения тарифной опции типа `integer` в `<OPTION_BILLING>` описывается такими же параметрами, как и для image-based приложения (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]}).
+</info>
+
+### Секция billing с бесплатной тарифной опцией типа integer с пользовательским шагом изменения {params[anchor=option_int_step_free]}
+
+Шаг изменения тарифной опции типа `integer` в `<OPTION_BILLING>` описывается такими же параметрами, как и для image-based приложения (подробнее — в разделе [Секция billing](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)).
 
 Чтобы опция была бесплатной, укажите `0` в параметре `billing.options.<OPTION>.cost`.
 
-{caption(Пример описания секции `billing` для плана с бесплатной тарифной опцией типа `integer` с шагом изменения)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания секции `billing` для плана с бесплатной тарифной опцией типа `integer` с шагом изменения</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 2000,  // Стоимость тарифного плана
@@ -404,29 +481,52 @@ integer
   }
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 На рисунках 1, 2, 3 приведено, как будет отображаться в мастере конфигурации тарифного плана стоимость тарифного плана и опция, описанные выше.
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_prepayed]} — Тарифный план с бесплатной опцией типа integer с шагом изменения (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed;number={const(numb_pic_option_int_step_prepayed)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_free]} — Тарифный план с бесплатной опцией типа integer с шагом изменения, значение опции увеличено на 1 шаг (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_free;number={const(numb_pic_option_int_step_free)} ]}
-![pic1](../../../assets/Option_int_with_user_step_free_SaaS.png){params[width=90%]}
-{/caption}
+<img src="../../../assets/Option_int_with_user_step_prepayed4.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_free1]} — Тарифный план с бесплатной опцией типа integer с шагом изменения, значение опции увеличено на 2 шага (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_free1;number={const(numb_pic_option_int_step_free1)} ]}
-![pic1](../../../assets/Option_int_with_user_step_free_SaaS1.png){params[width=90%]}
-{/caption}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 2 — Тарифный план с бесплатной опцией типа integer с шагом изменения (base = 25, size = 100)</div>
+</div>
 
-### {heading(Секция billing с предоплатной тарифной опцией типа integer с шагом изменения)[id=option_int_step_prepaid]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_free" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-Стоимость и шаг изменения предоплатной тарифной опции типа `integer` в `<OPTION_BILLING>` описывается такими же параметрами, как и для image-based приложения (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]}).
+<img src="../../../assets/Option_int_with_user_step_free_SaaS.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 3 — Тарифный план с бесплатной опцией типа integer с шагом изменения, значение опции увеличено на 1 шаг (base = 25, size = 100)</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_free1" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_with_user_step_free_SaaS1.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 4 — Тарифный план с бесплатной опцией типа integer с шагом изменения, значение опции увеличено на 2 шага (base = 25, size = 100)</div>
+</div>
+
+### Секция billing с предоплатной тарифной опцией типа integer с шагом изменения {params[anchor=option_int_step_prepaid]}
+
+Стоимость и шаг изменения предоплатной тарифной опции типа `integer` в `<OPTION_BILLING>` описывается такими же параметрами, как и для image-based приложения (подробнее — в разделе [Секция billing](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)).
 
 Чтобы опция была предоплатной, укажите стоимость за 1 шаг изменения в параметре `billing.options.<OPTION>.cost`.
 
-{caption(Пример описания секции `billing` для плана с предоплатной тарифной опцией типа `integer` с шагом изменения)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания секции `billing` для плана с предоплатной тарифной опцией типа `integer` с шагом изменения</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 2000, // Стоимость тарифного плана
@@ -441,27 +541,50 @@ integer
   }
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 На рисунках 4, 5, 6 приведено, как будет отображаться в мастере конфигурации тарифного плана стоимость тарифного плана и опция, описанные выше.
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_prepayed4]} — Тарифный план с предоплатной опцией типа integer с шагом изменения (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed4;number={const(numb_pic_option_int_step_prepayed4)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed4" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_prepayed1]} — Тарифный план с предоплатной опцией типа integer с шагом изменения, значение опции увеличено на 1 шаг (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed1;number={const(numb_pic_option_int_step_prepayed1)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed1.png){params[width=90%]}
-{/caption}
+<img src="../../../assets/Option_int_with_user_step_prepayed4.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_prepayed2]} — Тарифный план с предоплатной опцией типа integer с шагом изменения, значение опции увеличено на 2 шага (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed2;number={const(numb_pic_option_int_step_prepayed2)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed2.png){params[width=90%]}
-{/caption}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 5 — Тарифный план с предоплатной опцией типа integer с шагом изменения (base = 25, size = 100)</div>
+</div>
 
-### {heading(Секция billing с предоплатной тарифной опцией-переключателем boolean)[id=option_boolean]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed1" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_with_user_step_prepayed1.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 6 — Тарифный план с предоплатной опцией типа integer с шагом изменения, значение опции увеличено на 1 шаг (base = 25, size = 100)</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed2" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_with_user_step_prepayed2.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 7 — Тарифный план с предоплатной опцией типа integer с шагом изменения, значение опции увеличено на 2 шага (base = 25, size = 100)</div>
+</div>
+
+### Секция billing с предоплатной тарифной опцией-переключателем boolean {params[anchor=option_boolean]}
 
 Чтобы опция-переключатель `boolean` была предоплатной, укажите стоимость в параметре `billing.options.<OPTION>.cost`.
 
-{caption(Пример описания секции `billing` для плана с предоплатной тарифной опцией-переключателем `boolean`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания секции `billing` для плана с предоплатной тарифной опцией-переключателем `boolean`</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 2000, // Стоимость тарифного плана
@@ -472,67 +595,104 @@ integer
   }
 }
 ```
-{/caption}
 
-На {linkto(#pic_option_bool)[text=рисунке %number]} приведено, как будет отображаться в мастере конфигурации тарифного плана стоимость тарифного плана и опция, описанные выше.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_bool]} — Тарифный план с предоплатной опцией-переключателем boolean)[align=center;position=under;id=pic_option_bool;number={const(numb_pic_option_bool)} ]}
-![pic1](../../../assets/option_bool_paid.png){params[width=90%]}
-{/caption}
+На [рисунке 8](#pic_option_bool) приведено, как будет отображаться в мастере конфигурации тарифного плана стоимость тарифного плана и опция, описанные выше.
 
-### {heading(Секция billing с постоплатной числовой тарифной опцией)[id=option_number]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-Стоимость постоплатной опции типа `integer` или `number` в `<OPTION_BILLING>` описывается параметрами, приведенными в {linkto(#tab_option_number)[text=таблице %number]}.
+<img src="../../../assets/option_bool_paid.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
-{caption(Таблица {counter(table)[id=numb_tab_option_number]} — Параметры числовой постоплатной тарифной опции)[align=right;position=above;id=tab_option_number;number={const(numb_tab_option_number)}]}
-[cols="2,5,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 8 — Тарифный план с предоплатной опцией-переключателем boolean</div>
+</div>
 
-|cost
-|
+### Секция billing с постоплатной числовой тарифной опцией {params[anchor=option_number]}
+
+Стоимость постоплатной опции типа `integer` или `number` в `<OPTION_BILLING>` описывается параметрами, приведенными в [таблице 3](#tab_option_number).
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_option_number" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 3 — Параметры числовой постоплатной тарифной опции</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cost</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Определяет стоимость единицы тарифной опции.
 
-{note:warn}
+<warn>
 
-Если сбор метрик происходит по pull-модели, стоимость должна соответствовать значению `price`, указанному в методе брокера для передачи отчета магазину (подробнее — в разделе {linkto(../../saas_broker#saas_broker)[text=%text]}).
 
-{/note}
-|float64, >= 0
-| ![](../../../../../../assets/check.svg "inline")
 
-|unit
-|
-Определяет единицы измерения опции
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
+Если сбор метрик происходит по pull-модели, стоимость должна соответствовать значению `price`, указанному в методе брокера для передачи отчета магазину (подробнее — в разделе [Брокер для SaaS-приложения](../../saas_broker#saas_broker)).
 
-4+|Параметры секции `unit`
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет единицы измерения опции</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">Параметры секции `unit`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit.size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Шаг тарификации опции. Значение должно быть `1`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit.measurement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет единицы измерения опции</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|unit.size
-|
-Шаг тарификации опции. Значение должно быть `1`
-|integer
-| ![](../../../../../../assets/check.svg "inline")
+</div>
+</div>
 
-|unit.measurement
-|
-Определяет единицы измерения опции
-|string, до 255 символов
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+<warn>
 
-{note:warn}
+
 
 Постоплатные тарифные опции могут быть только в бесплатном тарифном плане.
 
-{/note}
+</warn>
 
-{caption(Пример описания секции `billing` для плана с постоплатной тарифной опцией `storage`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания секции `billing` для плана с постоплатной тарифной опцией `storage`</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 0, // Стоимость тарифного плана
@@ -547,17 +707,25 @@ integer
   }
 }
 ```
-{/caption}
 
-В примере выше тарифный план бесплатный, единица тарифной опции `storage` стоит 7 денежных единиц ({linkto(#pic_option_postpaid)[text=рисунок %number]}).
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_postpaid]} — Тарифный план с постоплатной опцией (billing.cost = 7, billing.unit.size = 1))[align=center;position=under;id=pic_option_postpaid;number={const(numb_pic_option_postpaid)} ]}
-![pic1](../../../assets/Option_postpayed_billing.png){params[width=70%]}
-{/caption}
+В примере выше тарифный план бесплатный, единица тарифной опции `storage` стоит 7 денежных единиц ([рисунок 9](#pic_option_postpaid)).
 
-## {heading(Секция schemas)[id=saas_plan_schema]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_postpaid" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-В секции `schemas` опишите тарифные опции конкретного плана (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)[text=%text]}) по следующей структуре:
+<img src="../../../assets/Option_postpayed_billing.png" alt="pic1" class="pp-img--align-left" width="70%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 9 — Тарифный план с постоплатной опцией (billing.cost = 7, billing.unit.size = 1)</div>
+</div>
+
+## Секция schemas {params[anchor=saas_plan_schema]}
+
+В секции `schemas` опишите тарифные опции конкретного плана (подробнее — в разделе [Типы тарифных опций](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)) по следующей структуре:
 
 ```json
 "schemas": {
@@ -607,33 +775,42 @@ integer
    * Секция `service_instance.update` — описывает бесплатные и предоплатные тарифные опции, которые будут активными в мастере конфигурации тарифного плана при обновлении тарифного плана сервиса.
    * Секция `service_instance.resource_usages` — описывает постоплатные тарифные опции.
 
-   {note:warn}
+   <warn>
 
-   Все постоплатные тарифные опции должны быть описаны в брокере (подробнее — в разделе {linkto(../../saas_broker#saas_broker)[text=%text]}).
+   
 
-   {/note}
+   Все постоплатные тарифные опции должны быть описаны в брокере (подробнее — в разделе [Брокер для SaaS-приложения](../../saas_broker#saas_broker)).
+
+   
+
+   </warn>
 * Секция `service_binding` — описывает создание сервисных привязок.
 
-{note:warn}
+<warn>
+
+
 
 В рамках одного тарифного плана могут быть опции только с одним типом тарификации. Могут быть описаны:
 
 * Только секции `service_instance.create` и `service_instance.update` (обе или только одна).
 * Или только секция `service_instance.resource_usages`.
 
-{/note}
+</warn>
 
 Все секции внутри `schemas` являются обязательными для объявления в JSON-файле. Секции могут быть пустыми.
 
-Параметры тарифных опций описываются JSON-схемами. Стоимость платных опций, а также шаг изменения для опции типа `integer` описывается в секции `plans.billing.options` (подробнее — в разделе {linkto(#saas_plan_billing)[text=%text]}).
+Параметры тарифных опций описываются JSON-схемами. Стоимость платных опций, а также шаг изменения для опции типа `integer` описывается в секции `plans.billing.options` (подробнее — в разделе [Секция billing](#saas_plan_billing)).
 
-Для SaaS-приложения поддерживаются все типы тарифных опций, кроме `datasource` (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)[text=%text]}). Тарифные опции описываются такими же параметрами, как для image-based приложения (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)[text=%text]}). Стоимость опции описывается в секции {linkto(#saas_plan_billing)[text=%text]}.
+Для SaaS-приложения поддерживаются все типы тарифных опций, кроме `datasource` (подробнее — в разделе [Типы тарифных опций](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)). Тарифные опции описываются такими же параметрами, как для image-based приложения (подробнее — в разделе [Секция schema](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)). Стоимость опции описывается в секции [Секция billing](#saas_plan_billing).
 
-Заполнение секции `schema` с примерами отображения разных типов опций в интерфейсе магазина описано в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibopt_fill_in#IB_option_fill_in)[text=%text]}.
+Заполнение секции `schema` с примерами отображения разных типов опций в интерфейсе магазина описано в разделе [Заполнение YAML-файлов тарифных опций](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibopt_fill_in#IB_option_fill_in).
 
 Примеры описания разных типов опций в формате `JSON` приведены ниже.
 
-{caption(Пример описания секции `schemas` для бесплатных и предоплатных тарифных опций)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания секции `schemas` для бесплатных и предоплатных тарифных опций</div>
+<div class="pp-caption-block__content">
+
 ```json
 "schemas": {
             "service_instance": {
@@ -727,9 +904,14 @@ integer
             }
 }
 ```
-{/caption}
 
-{caption(Пример описания секции `schemas` для постоплатных тарифных опций)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания секции `schemas` для постоплатных тарифных опций</div>
+<div class="pp-caption-block__content">
+
 ```json
 "schemas": {
             "service_instance": {
@@ -773,12 +955,16 @@ integer
             }
           }
 ```
-{/caption}
 
-{note:warn}
+</div>
+</div>
 
-Если сбор метрик происходит по pull-модели, имя опции в JSON-файле должно соответствовать значению `kind`, указанному в методе брокера для передачи отчета магазину (подробнее — в разделе {linkto(../../saas_broker#saas_broker)[text=%text]}).
+<warn>
 
-Если сбор метрик осуществляется по push-модели, имя опции в JSON-файле должно соответствовать значению `param` в API-запросе на передачу метрик (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)[text=%text]}).
 
-{/note}
+
+Если сбор метрик происходит по pull-модели, имя опции в JSON-файле должно соответствовать значению `kind`, указанному в методе брокера для передачи отчета магазину (подробнее — в разделе [Брокер для SaaS-приложения](../../saas_broker#saas_broker)).
+
+Если сбор метрик осуществляется по push-модели, имя опции в JSON-файле должно соответствовать значению `param` в API-запросе на передачу метрик (подробнее — в разделе [Push-модель постоплатной тарификации](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)).
+
+</warn>

@@ -1,14 +1,8 @@
 {
-  "title": "Lens көмегімен кластерге қосылу",
-  "shortDescription": "",
-  "metaDescription": "Kubernetes кластеріне Lens көмегімен қалай қосылуға болады",
-  "sectionTitle": "Lens көмегімен кластерге қосылу",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2dcf63dd-b73e-477f-ab9b-d77efa1ac53b"
+    "title": "Lens көмегімен кластерге қосылу",
+    "shortDescription": "",
+    "metaDescription": "Kubernetes кластеріне Lens көмегімен қалай қосылуға болады",
+    "sectionTitle": "Lens көмегімен кластерге қосылу",
+    "icon": "",
+    "weight": 2
 }

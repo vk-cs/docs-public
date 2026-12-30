@@ -1,13 +1,7 @@
 {
-  "title": "IAM",
-  "shortDescription": "Identity and Access Management — сервис управления идентификацией и доступом к ресурсам VK Cloud",
-  "metaDescription": "Управление доступом и ролевой моделью: как настроить доступ для пользователей к ресурсам VK Cloud и выдать им нужные роли, права и разрешения",
-  "sectionTitle": "IAM",
-  "weight": 1,
-  "uuid": "e2fdb815-7d6c-45e7-8ea5-ac66163f0092",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "IAM",
+    "shortDescription": "Identity and Access Management — сервис управления идентификацией и доступом к ресурсам VK Cloud",
+    "metaDescription": "Управление доступом и ролевой моделью: как настроить доступ для пользователей к ресурсам VK Cloud и выдать им нужные роли, права и разрешения",
+    "sectionTitle": "IAM",
+    "weight": 1
 }

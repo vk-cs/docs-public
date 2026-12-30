@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document (hereinafter — the "Agreement") defines the Service Level of the Cloud GPU Service (Virtual servers) [1] (hereinafter — the "Service") and is an integral part of the Agreement and the General Service Level Agreement posted on the Internet at: [https://cloud.vk.ru/docs/ru/start/legal/offer/service-level-agreement/common-agreement](/ru/start/legal/offer/service-level-agreement/common-agreement).
 

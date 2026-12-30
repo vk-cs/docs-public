@@ -1,14 +1,8 @@
 {
-  "title": "Скачивание резервной копии диска ВМ",
-  "shortDescription": "Как скачать файлы резервной копии диска ВМ из Cloud Backup через личный кабинет, OpenStack CLI или API",
-  "metaDescription": "Инструкции по скачиванию резервной копии диска виртуальной машины из Cloud Backup: выбор способа через личный кабинет либо OpenStack CLI и API.",
-  "sectionTitle": "Скачивание резервной копии диска ВМ",
-  "icon": "",
-  "weight": 8,
-  "uuid": "733449ea-12cb-40b9-b92d-4f87aa4b44da",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Скачивание резервной копии диска ВМ",
+    "shortDescription": "Как скачать файлы резервной копии диска ВМ из Cloud Backup через личный кабинет, OpenStack CLI или API",
+    "metaDescription": "Инструкции по скачиванию резервной копии диска виртуальной машины из Cloud Backup: выбор способа через личный кабинет либо OpenStack CLI и API.",
+    "sectionTitle": "Скачивание резервной копии диска ВМ",
+    "icon": "",
+    "weight": 8
 }

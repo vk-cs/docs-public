@@ -1,14 +1,8 @@
 {
-  "title": "Installing Gatekeeper",
-  "shortDescription": "How to install a Gatekeeper controller",
-  "metaDescription": "",
-  "sectionTitle": "Installing Gatekeeper",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "37527f79-ead1-4239-969c-4b1ca2274eb3"
+    "title": "Installing Gatekeeper",
+    "shortDescription": "How to install a Gatekeeper controller",
+    "metaDescription": "",
+    "sectionTitle": "Installing Gatekeeper",
+    "icon": "",
+    "weight": 2
 }

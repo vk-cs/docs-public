@@ -1,5 +1,12 @@
-# {heading(Ақауларды жою)[id=cdn-troubleshooting]}
+# Ақауларды жою {params[number=1;position=prefix;anchor=cdn-troubleshooting]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Контент жеткізу желілеріне тән мәселелерді диагностикалау және шешу тәсілдері.

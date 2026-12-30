@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 `billing` секциясы [сервистің JSON конфигурация файлында](../../../instructions/manage-saas-apps/saas-add#service_config) келесі ақпаратты қамтиды:
 
@@ -15,11 +22,13 @@
 
 Тарифтеу типтері туралы толығырақ — [Тарифтеу](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing) бөлімінде.
 
-{note:warn}
+<warn>
+
+
 
 Тарифтік жоспарда алдын ала төлемді және кейін төлемді опцияларды бір уақытта пайдалануға болмайды. Кейін төлемді тарифтік опциялар тек тегін тарифтік жоспарда болуы мүмкін.
 
-{/note}
+</warn>
 
 Қолданылатын тарифтеу типі тарифтік опциялар [schemas секциясында](../schemas-section) қай жерде сипатталғанына байланысты:
 
@@ -68,95 +77,126 @@
 
 `<БИЛЛИНГ_ОПЦИЯЛАРЫ>` секциясының параметрлері опция типіне байланысты:
 
-[cols="2,5,2,2", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Форматы
-|Міндетті
-
-4+^|**Өзгерту қадамы бар `integer` типті алдын ала төлемді опция**
-
-|`base`
-|Тарифтік жоспардың құнына кіретін тарифтік опцияның стандартты мәнін анықтайды.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top" colspan="4"><p class="tableblock">**Өзгерту қадамы бар `integer` типті алдын ала төлемді опция**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`base`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тарифтік жоспардың құнына кіретін тарифтік опцияның стандартты мәнін анықтайды.
 
 Стандартты мән — бұл пайдаланушы орната алатын минималды мән.
 
-Егер параметр орнатылмаса, стандартты мән `0` тең
-|integer
-| ![](/kz/assets/no.svg "inline")
+Егер параметр орнатылмаса, стандартты мән `0` тең</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тарифтік опция мәнін өзгертуге болатын қадамның құнын анықтайды. Егер `0` көрсетілсе, опцияны өзгерту тегін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Опцияны өзгерту қадамының параметрлерін анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">`unit` секциясының параметрлері</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тарифтік опция мәнін өзгертуге болатын қадамның өлшемін анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer, > 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.measurement`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.size` параметрінде көрсетілген қадамның өлшем бірліктерін анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, 255 таңбаға дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top" colspan="4"><p class="tableblock">**`boolean` алдын ала төлемді ауыстырғыш-опция**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Опцияның құнын анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top" colspan="4"><p class="tableblock">**`integer` немесе `number` типті кейін төлемді опция**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тарифтік опция бірлігінің құнын анықтайды.
 
-|`cost`
-|Тарифтік опция мәнін өзгертуге болатын қадамның құнын анықтайды. Егер `0` көрсетілсе, опцияны өзгерту тегін
+<warn>
 
-|float64, >= 0
-| ![](/kz/assets/check.svg "inline")
 
-|`unit`
-|Опцияны өзгерту қадамының параметрлерін анықтайды
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/check.svg "inline")
-
-4+|`unit` секциясының параметрлері
-
-|`unit.size`
-|Тарифтік опция мәнін өзгертуге болатын қадамның өлшемін анықтайды
-|integer, > 0
-| ![](/kz/assets/check.svg "inline")
-
-|`unit.measurement`
-|`unit.size` параметрінде көрсетілген қадамның өлшем бірліктерін анықтайды
-|string, 255 таңбаға дейін
-| ![](/kz/assets/no.svg "inline")
-
-4+^|**`boolean` алдын ала төлемді ауыстырғыш-опция**
-
-|`cost`
-|
-Опцияның құнын анықтайды
-|float64, >= 0
-| ![](/kz/assets/check.svg "inline")
-
-4+^|**`integer` немесе `number` типті кейін төлемді опция**
-
-|`cost`
-|Тарифтік опция бірлігінің құнын анықтайды.
-
-{note:warn}
 
 Метрикаларды жинау [pull-модель](../../../manage-apps/concepts/about#billing_pull) бойынша жүргізілсе, құн Marketplace-ке есеп беру үшін [брокер әдісінде көрсетілген](../../../instructions/manage-saas-apps/saas-add) `price` мәніне сәйкес болуы тиіс.
 
-{/note}
-|float64, >= 0
-| ![](/kz/assets/check.svg "inline")
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Опцияны өзгерту қадамының параметрлерін анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">`unit` секциясының параметрлері</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Опцияны өзгерту қадамының өлшемін анықтайды. Мән `1` тең болуы тиіс</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.measurement`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Опцияның өлшем бірліктерін анықтайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, 255 таңбаға дейін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|`unit`
-|Опцияны өзгерту қадамының параметрлерін анықтайды
-| ![](/kz/assets/no.svg "inline")
-| ![](/kz/assets/check.svg "inline")
+<info>
 
-4+|`unit` секциясының параметрлері
 
-|`unit.size`
-|Опцияны өзгерту қадамының өлшемін анықтайды. Мән `1` тең болуы тиіс
-|integer
-| ![](/kz/assets/check.svg "inline")
-
-|`unit.measurement`
-|Опцияның өлшем бірліктерін анықтайды
-|string, 255 таңбаға дейін
-| ![](/kz/assets/no.svg "inline")
-|===
-
-{note:info}
 
 Marketplace-те сервисді тестілеу мен отладкалау үшін берілетін [бонустарды](../../../instructions/manage-saas-apps/saas-add#saas_test_marketplace) тиімді пайдалану үшін, сервис жарияланғанға дейін тарифтік жоспар мен оның опцияларының тесттік құнын көрсетіңіз.
 
-{/note}
+</info>
 
 ### billing секциясын сипаттау мысалдары
 
-{cut(Өзгерту қадамы бар integer типті тегін тарифтік опциясы бар billing секциясының мысалы)}
+<details>
+<summary>Өзгерту қадамы бар integer типті тегін тарифтік опциясы бар billing секциясының мысалы</summary>
+
 
 ```json
 "billing": {
@@ -177,17 +217,18 @@ Marketplace-те сервисді тестілеу мен отладкалау �
 
 * Тарифтік жоспар параметрлерінде опция үшін стандартты мән таңдалған:
 
-  ![](../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_prepayed4.png" alt="" class="pp-img--align-left" width="90%" />
 
 * Тарифтік жоспар параметрлерінде опция мәні стандартты мәнмен салыстырғанда 2 қадамға ұлғайтылған:
 
-  ![](../assets/Option_int_with_user_step_free_SaaS1.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_free_SaaS1.png" alt="" class="pp-img--align-left" width="90%" />
 
   Жоспардың құны өзгерген жоқ, себебі опция тегін.
+</details>
 
-{/cut}
+<details>
+<summary>Өзгерту қадамы бар integer типті алдын ала төлемді тарифтік опциясы бар billing секциясының мысалы</summary>
 
-{cut(Өзгерту қадамы бар integer типті алдын ала төлемді тарифтік опциясы бар billing секциясының мысалы)}
 
 ```json
 "billing": {
@@ -208,17 +249,18 @@ Marketplace-те сервисді тестілеу мен отладкалау �
 
 * Тарифтік жоспар параметрлерінде опция үшін стандартты мән таңдалған:
 
-  ![](../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_prepayed4.png" alt="" class="pp-img--align-left" width="90%" />
 
 * Тарифтік жоспар параметрлерінде алдын ала төлемді опцияның мәні стандартты мәнмен салыстырғанда 1 қадамға ұлғайтылған:
 
-  ![](../assets/Option_int_with_user_step_prepayed1.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_prepayed1.png" alt="" class="pp-img--align-left" width="90%" />
 
   Жоспардың құны алдын ала төлемді опция қадамының бағасына өсті.
+</details>
 
-{/cut}
+<details>
+<summary>Алдын ала төлемді boolean ауыстырғыш-тарифтік опциясы бар billing секциясының мысалы</summary>
 
-{cut(Алдын ала төлемді boolean ауыстырғыш-тарифтік опциясы бар billing секциясының мысалы)}
 
 ```json
 "billing": {
@@ -233,11 +275,12 @@ Marketplace-те сервисді тестілеу мен отладкалау �
 
 Төменде осы мысалдағы тарифтік жоспардың құны мен опцияның тарифтік жоспар конфигурациялау шеберінде қалай көрсетілетіні көрсетілген. Шеберде көрсетілетін опция атауы `schemas` секциясындағы `<ОПЦИЯ_АТЫ>.description` параметрімен анықталады. Бұл мысалда `notifications.description` мәні `Жаңа есептер туралы хабарламалар` болып табылады.
 
-![](../assets/option_bool_paid.png){params[width=90%]}
+<img src="../assets/option_bool_paid.png" alt="" class="pp-img--align-left" width="90%" />
+</details>
 
-{/cut}
+<details>
+<summary>Кейін төлемді сандық тарифтік опциясы бар billing секциясының мысалы</summary>
 
-{cut(Кейін төлемді сандық тарифтік опциясы бар billing секциясының мысалы)}
 
 ```json
 "billing": {
@@ -258,6 +301,5 @@ Marketplace-те сервисді тестілеу мен отладкалау �
 
 Тарифтік жоспар конфигурациялау шеберінің түрі суретте келтірілген. Шеберде көрсетілетін опция атауы `schemas` секциясындағы `<ОПЦИЯ_АТЫ>.description` параметрімен анықталады. Бұл мысалда `storage.description` мәні `Кибер Бэкап Облачный өнімдері үшін ДЦ Киберпротектте сақтау` болып табылады.
 
-![](../assets/Option_postpayed_billing.png){params[width=70%]}
-
-{/cut}
+<img src="../assets/Option_postpayed_billing.png" alt="" class="pp-img--align-left" width="70%" />
+</details>

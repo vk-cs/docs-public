@@ -1,11 +1,11 @@
-# {heading(ВМ не видит внешнюю сеть)[id=iaas-vm-client-network-connect]}
+# ВМ не видит внешнюю сеть {params[number=1;position=prefix;anchor=iaas-vm-client-network-connect]}
 
-Проблемы подключения виртуальной машины к внешней сети могут быть связаны с отсутствием сетевой связанности (VPN) между виртуальной сетью {var(cloud)} и внешней сетью.
+Проблемы подключения виртуальной машины к внешней сети могут быть связаны с отсутствием сетевой связанности (VPN) между виртуальной сетью VK Cloud и внешней сетью.
 
-### {heading(Решение)[id=iaas-vm-client-network-connect-decision]}
+### Решение {params[anchor=iaas-vm-client-network-connect-decision]}
 
-Создайте VPN-туннель между виртуальной сетью {var(cloud)} и внешней сетью. 
+Создайте VPN-туннель между виртуальной сетью VK Cloud и внешней сетью. 
 
-Для организации VPN-туннеля между облаком и небольшой удаленной сетью воспользуйтесь {linkto(../../../../networks/vnet/how-to-guides/onpremise-connect/vpn-tunnel#vnet-vpn-tunnel)[text=инструкцией]}. Либо посмотрите другие {linkto(../../../../networks/vnet/concepts/onpremise-connect#vnet-onpremise-connect)[text=варианты подключения]} к удаленной инфраструктуре. 
+Для организации VPN-туннеля между облаком и небольшой удаленной сетью воспользуйтесь [инструкцией](../../../../networks/vnet/how-to-guides/onpremise-connect/vpn-tunnel#vnet-vpn-tunnel). Либо посмотрите другие [варианты подключения](../../../../networks/vnet/concepts/onpremise-connect#vnet-onpremise-connect) к удаленной инфраструктуре. 
 
 Выбор варианта подключения зависит от SDN проекта, доступа к интернету из удаленной инфраструктуры и требований к отказоустойчивости соединения.

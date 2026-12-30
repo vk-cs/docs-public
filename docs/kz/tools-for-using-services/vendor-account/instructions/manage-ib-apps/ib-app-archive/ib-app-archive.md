@@ -1,6 +1,13 @@
-# {heading(Image-based қосымшаны архивке түсіру)[id=archive]}
+# Image-based қосымшаны архивке түсіру {params[number=1;position=prefix;anchor=archive]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Архивке тесттік кеңістік-атында (namespace) орналасқан image-based қосымшаның нақты бір ревизиясы түсіріледі.
 
@@ -10,11 +17,16 @@
 
 Сервис ревизиясын архивке түсіру үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеткізуші кабинеті</tab>
+<tab>Infra API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеткізуші кабинеті)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Қосымшалар дүкені** бөлімінде **Жеткізуші кабинетіне өту** түймесін басыңыз.
 1. **Сервистерді басқару** қойындысына өтіңіз.
 1. Тізімнен қажетті сервисті таңдаңыз.
@@ -23,55 +35,63 @@
 
 Таңдалған ревизия үшін тізімде `Архив` статусы көрсетіледі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Infra API)}
 
-{ifdef(public)}Келесі параметрлермен сұрау орындаңыз:{/ifdef}{ifndef(public)}{linkto(#tab_service_archiving)[text=%number кестеде]} келтірілген параметрлермен сұрау орындаңыз.{/ifndef}
+Келесі параметрлермен сұрау орындаңыз:
 
-{ifndef(public)}
-{caption({counter(table)[id=numb_tab_service_archiving]} кесте — Сервисті архивке түсіру сұрауының параметрлері)[align=right;position=above;id=tab_service_archiving;number={const(numb_tab_service_archiving)}]}
-{/ifndef}
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Мәні
-
-|
-Сұрау әдісі
-|
-`POST`
-
-|
-Сұрау жолы
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Сұрау әдісі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Сұрау жолы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/product/archive`
 
-Мұнда `<CLOUD_HOST>` — `https://cloud.vk.ru` бұлтты платформасының домендік атауы
-
-|
-`Content-Type`
-|
-`application/json`
-
-|
-Сұрау денесі (`--data`)
-|
+Мұнда `<CLOUD_HOST>` — `https://cloud.vk.ru` бұлтты платформасының домендік атауы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`Content-Type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`application/json`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Сұрау денесі (`--data`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Сұрау денесінде сервистер тізімі беріледі.
 
 Әрбір сервис үшін келесі параметрлерді көрсетіңіз:
 
 * `id` — UUID4 форматындағы сервис ID-сы.
-* `revision` — сервис ревизиясы
-
-|
-`x-service-token`
-|
-`<SERVICE_TOKEN>` — сервистік кілт
-|===
-{ifndef(public)}
-{/caption}
-{/ifndef}
+* `revision` — сервис ревизиясы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-service-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`<SERVICE_TOKEN>` — сервистік кілт</p></td>
+</tr>
+</tbody>
+</table>
 
 Сервисті архивке түсіру сұрауының мысалы:
 
@@ -89,32 +109,38 @@ $ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/pr
 }'
 ```
 
-Жауаптың HTTP-кодтары{ifdef(public)}:{/ifdef}{ifndef(public)} {linkto(#tab_http_response_codes1)[text=%number кестеде]} келтірілген.{/ifndef}
+Жауаптың HTTP-кодтары:
 
-{ifndef(public)}
-{caption({counter(table)[id=numb_tab_http_response_codes1]} кесте — Жауаптың HTTP-кодтары)[align=right;position=above;id=tab_http_response_codes1;number={const(numb_tab_http_response_codes1)}]}
-{/ifndef}
-[cols="2,5", options="header"]
-|===
-|Код
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">204</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис архивке түсірілді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрауды орындау қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Авторизация қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис табылмады</p></td>
+</tr>
+</tbody>
+</table>
 
-|204
-|Сервис архивке түсірілді
-
-|400, 500
-|Сұрауды орындау қатесі
-
-|401
-|Авторизация қатесі
-
-|404
-|Сервис табылмады
-|===
-{ifndef(public)}
-{/caption}
-{/ifndef}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

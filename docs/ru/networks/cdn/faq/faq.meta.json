@@ -1,14 +1,8 @@
 {
     "title": "Вопросы и ответы",
-      "shortDescription": "Ответы на часто задаваемые вопросы о сервисе CDN",
-      "metaDescription": "Ответы на часто задаваемые вопросы о сервисе CDN",
+    "shortDescription": "Ответы на часто задаваемые вопросы о сервисе CDN",
+    "metaDescription": "Ответы на часто задаваемые вопросы о сервисе CDN",
     "sectionTitle": "Вопросы и ответы",
     "icon": "",
-    "weight": 6,
-    "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "0a0efaf6-d17d-4344-b250-9c501d8cc963"
+    "weight": 6
 }

@@ -1,8 +1,12 @@
-## {heading(OpenSearch)[id=dbaas-create-cluster-opensearch]}
+## OpenSearch {params[anchor=dbaas-create-cluster-opensearch]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to create a cluster.
@@ -27,15 +31,23 @@
 
    1. Set up a backup. If necessary, the backup parameters can be [set](/en/storage/backups/instructions/create-backup-plan) or [changed](/en/storage/backups/instructions/manage-backup-plan) after the cluster is created.
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Disabled</tab>
+      <tab>Full</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Disabled)}
+      
             
       Select this option to not use backup for the cluster.
 
-      {/tab}
       
-      {tab(Full)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       Set the backup options:
 
@@ -43,9 +55,10 @@
       - If necessary, enable backup by [GFS strategy](/en/storage/backups/concepts/retention-policy/gfs-backup) and configure storage settings.
       - If GFS backup is not enabled, set the maximum number of full backups.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Next step** button.
 
@@ -72,19 +85,27 @@
 
         A node with the `Dashboards` role will be assigned a floating IP address.
 
-        {note:warn}
+        <warn>
+
+        
 
         The use of a floating IP address is [charged](/en/networks/vnet/tariffication).
 
-        {/note}
+        
+
+        </warn>
 
    1. In the **Master Node** block, select the option **Use dedicated master nodes** if you need to assign the `master` role to a dedicated cluster node.
 
-      {note:info}
+      <info>
+
+      
 
       If this option is not selected, the `master` role will be assigned to nodes with the `data` role. [Learn more about the cluster structure and roles](../../../concepts/architecture).
 
-      {/note}
+      
+
+      </info>
 
       Then set the parameters:
 
@@ -128,9 +149,14 @@
 
    1. Specify the database initialization parameters. The available parameters depend on the **Creation type** selected:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>New database</tab>
+      <tab>Restore from copy</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(New database)}
+      
             
       A new empty database will be created.
 
@@ -139,15 +165,20 @@
       - The name of the database.
       - A username and password.
 
-      {/tab}
       
-      {tab(Restore from copy)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       This option is inactive if there are no backups corresponding to the selected DBMS type and version.
 
       The databases will be restored from the backup.
 
-      {note:warn}
+      <warn>
+
+      
 
       Before restoring, make sure that:
 
@@ -155,35 +186,43 @@
       - The size of the disks in the new DB instance is not less than in the backup copy.
       - The names of the shards of the new DB instance are the same as in the backup.
 
-      {/note}
+      
+
+      </warn>
 
       From the drop-down list **Backup** select the backup from which you want to restore.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Create database** button.
 
       Wait for the operation to complete. Creating a cluster can take a long time.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## PostgreSQL {params[anchor=dbaas-create-cluster-postgresql]}
 
-## {heading(PostgreSQL)[id=dbaas-create-cluster-postgresql]}
+<warn>
 
-{note:warn}
+
 
 When creating a cluster of the listed DBMS types, a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for it.
 
 Using a load balancer [charged](/en/networks/vnet/tariffication).
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to create a cluster.
@@ -204,9 +243,14 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
    1. Set the general cluster parameters:
 
-      {tabs}
-
-      {tab(Cluster)}
+      <tabs>
+      <tablist>
+      <tab>Cluster</tab>
+      <tab>Multizone Cluster</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       - **Database cluster name**: it can contain only Latin letters, numbers, and characters `.`, `-`, `_`.
 
@@ -222,11 +266,15 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       - **Disk Type**: [disk type](/en/computing/iaas/concepts/about#disks) for the DB instance.
 
-        Low Latency NVMe disks are available only for {linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=VM flavors]} of the `High-performance CPUs` category.
+        Low Latency NVMe disks are available only for [VM flavors](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) of the `High-performance CPUs` category.
 
-        {note:warn}
+        <warn>
+
+        
         If you selected the Low Latency NVMe disk type, we recommend setting up regular backups. To reduce latency, such disks are located on the same hypervisor as the DB instance. If the hypervisor fails, data may be lost and can be restored only from a backup.
-        {/note}
+        
+
+        </warn>
 
       - **Disk size, GB:** disk size (in gigabytes).
 
@@ -234,11 +282,15 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
         The `WAL Disk` parameter is calculated automatically as `Main disk size` × `0.2`.
 
-        {note:warn}
+        <warn>
+
+        
 
         PostgreSQL instances running version 14 and later automatically switch to read-only mode when free space on the primary or WAL disk reaches 5% of the disk capacity or 4 GB, whichever is less.
 
-        {/note}
+        
+
+        </warn>
 
       - **Enable volume autoscaling**: select this option so that the disk size increases automatically when the disk is filled with data. When selecting this option, also specify **The maximum volume size, GB**.
 
@@ -248,18 +300,25 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       - **Assign an external IP:** select this option to assign a floating IP address to the cluster. Such a cluster will be accessible from the Internet.
 
-        {note:warn}
+        <warn>
+
+        
 
         The use of a floating IP address is [charged](/en/networks/vnet/tariffication).
 
-        {/note}
+        
+
+        </warn>
 
       - **Firewall settings**: a list of security groups for the cluster.
       - **Number of nodes:** the number of hosts in the cluster.
 
-      {/tab}
-
-      {tab(Multizone Cluster)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       - **Database cluster name**: it can contain only Latin letters, numbers, and characters `.`, `-`, `_`.
 
@@ -275,21 +334,29 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       - **Disk Type**: [disk type](/en/computing/iaas/concepts/about#disks) for the cluster.
 
-        Low Latency NVMe disks are available only for {linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=VM flavors]} of the `High-performance CPUs` category.
+        Low Latency NVMe disks are available only for [VM flavors](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) of the `High-performance CPUs` category.
 
-        {note:warn}
+        <warn>
+
+        
         If you selected the Low Latency NVMe disk type, we recommend setting up regular backups. To reduce latency, such disks are located on the same hypervisor as the DB instance. If the hypervisor fails, data may be lost and can be restored only from a backup.
-        {/note}
+        
+
+        </warn>
 
       - **Number of synchronous replicas** and **Number of asynchronous replicas**: Select the number of synchronous and asynchronous replicas that will be automatically deployed to other zones.
 
-          {note:warn}
+          <warn>
+
+          
 
           When creating a multizone cluster, the total number of nodes must be odd. The sum of all nodes is calculated as: `1 master node` + `the number of asynchronous replicas` + `the number of synchronous replicas`.
 
           This is necessary for the proper execution of the data consistency algorithm of a [multizone cluster](/en/dbs/dbaas/concepts/work-configs#dbaas-work-configs-multi-az).
 
-          {/note}
+          
+
+          </warn>
 
       - **Disk size, GB:** disk size (in gigabytes).
 
@@ -297,11 +364,15 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
         The `WAL Disk` parameter is calculated automatically as `Main disk size` × `0.2`.
 
-        {note:warn}
+        <warn>
+
+        
 
         PostgreSQL instances running version 14 and later automatically switch to read-only mode when free space on the primary or WAL disk reaches 5% of the disk capacity or 4 GB, whichever is less.
 
-        {/note}
+        
+
+        </warn>
 
       - **Enable volume autoscaling**: select this option so that the disk size increases automatically when the disk is filled with data. When selecting this option, also specify **The maximum volume size, GB**.
 
@@ -311,29 +382,43 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       - **Assign an external IP:** select this option to assign a floating IP address to the cluster. Such a cluster will be accessible from the Internet.
 
-        {note:warn}
+        <warn>
+
+        
 
         The use of a floating IP address is [charged](/en/networks/vnet/tariffication).
 
-        {/note}
+        
+
+        </warn>
 
       - **Firewall settings**: a list of security groups for the cluster.
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Set up a backup. If necessary, the backup parameters can be [set](/en/storage/backups/instructions/create-backup-plan) or [changed](/en/storage/backups/instructions/manage-backup-plan) after the cluster is created.
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Disabled</tab>
+      <tab>Point-in-time recovery</tab>
+      <tab>Full</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Disabled)}
+      
             
       Select this option to not use backup for the cluster.
 
-      {/tab}
-
-      {tab(Point-in-time recovery)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       This option allows you to perform Point-In-Time-Recovery (PITR) backups. This option is not available for MySQL.
 
@@ -345,9 +430,12 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       - **Backup interval**: the frequency of creating backups.
 
-      {/tab}
       
-      {tab(Full)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       Set the backup options:
 
@@ -355,9 +443,10 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
       - If necessary, enable backup by [GFS strategy](/en/storage/backups/concepts/retention-policy/gfs-backup) and configure storage settings.
       - If GFS backup is not enabled, set the maximum number of full backups.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Next step** button.
 
@@ -365,9 +454,14 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
    1. Specify the database initialization parameters. The available parameters depend on the **Creation type** selected:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>New database</tab>
+      <tab>Restore from copy</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(New database)}
+      
             
       A new empty database will be created.
 
@@ -376,9 +470,12 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
       - The name of the database.
       - A username and password.
 
-      {/tab}
       
-      {tab(Restore from copy)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       This option is inactive if there are no backups corresponding to the selected DBMS type and version.
 
@@ -395,23 +492,27 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       - **Full:** from the drop-down list **Backup** select the backup from which you want to restore.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Create database** button.
 
       Wait for the operation to complete. Creating a cluster can take a long time.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Tarantool {params[anchor=dbaas-create-cluster-tarantool]}
 
-## {heading(Tarantool)[id=dbaas-create-cluster-tarantool]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to create a cluster.
@@ -452,11 +553,15 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
         Such a cluster will be accessible from the Internet.
 
-        {note:warn}
+        <warn>
+
+        
 
         The use of a floating IP address is [charged](/en/networks/vnet/tariffication).
 
-        {/note}
+        
+
+        </warn>
 
       - **Firewall settings**: a list of security groups for the cluster.
       - Select the option **Enable monitoring** if you need to monitor the cluster using the VK Cloud tools.
@@ -469,39 +574,49 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       Only the **New database** type is available for Tarantool.
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>New database</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(New database)}
+      
             
       A new empty database will be created.
 
       Enter a username and password.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Create database** button.
 
       Wait for the operation to complete. Creating a cluster can take a long time.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## MySQL {params[anchor=dbaas-create-cluster-mysql]}
 
-## {heading(MySQL)[id=dbaas-create-cluster-mysql]}
+<warn>
 
-{note:warn}
+
 
 When creating a cluster of the listed DBMS types, a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for it.
 
 Using a load balancer [charged](/en/networks/vnet/tariffication).
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to create a cluster.
@@ -542,26 +657,38 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       - **Assign an external IP:** select this option to assign a floating IP address to the cluster. Such a cluster will be accessible from the Internet.
 
-        {note:warn}
+        <warn>
+
+        
 
         The use of a floating IP address is [charged](/en/networks/vnet/tariffication).
 
-        {/note}
+        
+
+        </warn>
 
       - **Firewall settings**: a list of security groups for the cluster.
       - **Number of nodes:** the number of hosts in the cluster.
 
    1. Set up a backup. If necessary, the backup parameters can be [set](/en/storage/backups/instructions/create-backup-plan) or [changed](/en/storage/backups/instructions/manage-backup-plan) after the cluster is created.
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Disabled</tab>
+      <tab>Full</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Disabled)}
+      
             
       Select this option to not use backup for the cluster.
 
-      {/tab}
       
-      {tab(Full)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       Set the backup options:
 
@@ -569,9 +696,10 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
       - If necessary, enable backup by [GFS strategy](/en/storage/backups/concepts/retention-policy/gfs-backup) and configure storage settings.
       - If GFS backup is not enabled, set the maximum number of full backups.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Next step** button.
 
@@ -579,9 +707,14 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
    1. Specify the database initialization parameters. The available parameters depend on the **Creation type** selected:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>New database</tab>
+      <tab>Restore from copy</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(New database)}
+      
             
       A new empty database will be created.
 
@@ -590,9 +723,12 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
       - The name of the database.
       - A username and password.
 
-      {/tab}
       
-      {tab(Restore from copy)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       This option is inactive if there are no backups corresponding to the selected DBMS type and version.
 
@@ -600,23 +736,27 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
       From the drop-down list **Backup** select the backup from which you want to restore.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Create database** button.
 
       Wait for the operation to complete. Creating a cluster can take a long time.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Other types of DBMS {params[anchor=dbaas-create-cluster-others]}
 
-## {heading(Other types of DBMS)[id=dbaas-create-cluster-others]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to create a cluster.
@@ -651,23 +791,35 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
         This option is not available for Redis.
 
-        {note:warn}
+        <warn>
+
+        
 
         The use of a floating IP address is [charged](/en/networks/vnet/tariffication).
 
-        {/note}
+        
+
+        </warn>
 
    1. Set up a backup. If necessary, the backup parameters can be [set](/en/storage/backups/instructions/create-backup-plan) or [changed](/en/storage/backups/instructions/manage-backup-plan) after the cluster is created.
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Disabled</tab>
+      <tab>Full</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Disabled)}
+      
             
       Select this option to not use backup for the cluster.
 
-      {/tab}
       
-      {tab(Full)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       Set the backup options:
 
@@ -675,9 +827,10 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
       - If necessary, enable backup by [GFS strategy](/en/storage/backups/concepts/retention-policy/gfs-backup) and configure storage settings.
       - If GFS backup is not enabled, set the maximum number of full backups.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Select the option **Enable monitoring** if you need to monitor the cluster using the VK Cloud tools.
 
@@ -718,9 +871,14 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
 
    1. Specify the database initialization parameters. The available parameters depend on the **Creation type** selected:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>New database</tab>
+      <tab>Restore from copy</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(New database)}
+      
             
       A new empty database will be created.
 
@@ -731,15 +889,20 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
       - The name of the database.
       - A username and password.
 
-      {/tab}
       
-      {tab(Restore from copy)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       This option is inactive if there are no backups corresponding to the selected DBMS type and version.
 
       The databases will be restored from the backup.
 
-      {note:warn}
+      <warn>
+
+      
 
       Before restoring, make sure that:
 
@@ -747,18 +910,20 @@ Using a load balancer [charged](/en/networks/vnet/tariffication).
       - The size of the disks in the new DB instance is not less than in the backup copy.
       - The names of the shards of the new DB instance are the same as in the backup.
 
-      {/note}
+      
+
+      </warn>
 
       From the drop-down list **Backup** select the backup from which you want to restore.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Create database** button.
 
       Wait for the operation to complete. Creating a cluster can take a long time.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,4 +1,4 @@
-# {heading(Организация виртуального IP-адреса)[id=vnet-vip-keepalived]}
+# Организация виртуального IP-адреса {params[number=1;position=prefix;anchor=vnet-vip-keepalived]}
 
 Если входящий трафик обрабатывается кластером из нескольких однотипных виртуальных машин, то для них можно создать виртуальный IP-адрес (Virtual IP, VIP). Такой адрес используется для организации отказоустойчивой обработки входящего трафика этими виртуальными машинами. Технология устроена так: VIP присваивается одной из виртуальных машин кластера, которая обрабатывает трафик с этого VIP. Клиенты, обращаясь по такому адресу, будут направлены на эту виртуальную машину. Если виртуальная машина выйдет из строя, то VIP перейдет другой виртуальной машине из кластера, и обработка трафика продолжится. Виртуальные машины отслеживают свое состояние и управляют назначением VIP с помощью протокола [VRRP](https://www.rfc-editor.org/rfc/rfc3768).
 
@@ -9,15 +9,15 @@
   - будет настроен VRRP в реализации [keepalived](https://keepalived.readthedocs.io/en/latest/introduction.html) для обслуживания этого IP-адреса.
 - будет создана третья виртуальная машина с Floating IP-адресом, с которой будут выполнены все необходимые настройки и проверка работоспособности.
 
-![Диаграмма для сценария](./assets/vip-keepalived.png){params[noBorder=true]}
+<img src="./assets/vip-keepalived.png" alt="Диаграмма для сценария" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(1. Подготовительные шаги)[id=vnet-vip-keepalived-prep]}
+## 1. Подготовительные шаги {params[number=1.1;position=prefix;anchor=vnet-vip-keepalived-prep]}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 
 1. Выберите подсеть, в которой будут размещены виртуальные машины и виртуальный IP-адрес. Они должны размещаться в одной подсети.
 
-   Если нужной подсети нет, {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-add)[text=создайте ее]}.
+   Если нужной подсети нет, [создайте ее](../../../../networks/vnet/instructions/net#vnet-net-subnet-add).
 
    Запишите следующую информацию:
 
@@ -48,9 +48,15 @@
    - VRRP-трафик между `kld-vm1` и `kld-vm-2`;
    - ICMP-трафик к выбранному виртуальному IP-адресу (для проверки работоспособности).
 
-   {tabs}
-
-   {tab(kld-vm-1)}
+   <tabs>
+   <tablist>
+   <tab>kld-vm-1</tab>
+   <tab>kld-vm-2</tab>
+   <tab>kld-jumphost-vm</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Задайте следующие параметры:
 
@@ -64,9 +70,12 @@
 
    Прочие параметры виртуальной машины выберите на свое усмотрение.
 
-   {/tab}
-
-   {tab(kld-vm-2)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Задайте следующие параметры:
 
@@ -80,9 +89,12 @@
 
    Прочие параметры виртуальной машины выберите на свое усмотрение.
 
-   {/tab}
-
-   {tab(kld-jumphost-vm)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Задайте следующие параметры:
 
@@ -92,19 +104,20 @@
    - **Сеть:** сеть и подсеть, выбранные ранее.
    - **DNS-имя:** `kld-jumphost-vm`.
    - **Настройки Firewall:** `default`, `ssh`.
-   - **Назначить внешний IP:** убедитесь, что опция выбрана. Внешний IP-адрес ({linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP]}) необходим для подключения к виртуальной машине по SSH из интернета.
+   - **Назначить внешний IP:** убедитесь, что опция выбрана. Внешний IP-адрес ([Floating IP](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)) необходим для подключения к виртуальной машине по SSH из интернета.
 
    Прочие параметры виртуальной машины выберите на свое усмотрение.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Определите порт OpenStack, через который виртуальные машины `kld-vm-1` и `kld-vm-2` будут работать с виртуальным IP-адресом:
 
    1. Для виртуальной машины `kld-vm-1`:
 
-      1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь]} к виртуальной машине `kld-jumphost-vm` по SSH.
+      1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к виртуальной машине `kld-jumphost-vm` по SSH.
       1. Подключитесь к виртуальной машине `kld-vm-1` по SSH.
       1. Выполните команду:
 
@@ -146,56 +159,78 @@
 Запишите все полученные данные. Результат для приведенного примера:
 
 <!-- prettier-ignore-start -->
-[cols="4,3", options="header"]
-|===
-|Объект 
-|Значение
-
-2+|**Для виртуальной машины kld-vm-1**
-
-|Имя сетевого интерфейса
-|`ens3`
-
-|IP-адрес сетевого интерфейса
-|`192.168.0.11`
-
-|Идентификатор порта OpenStack для сетевого интерфейса
-|`e1bd636a-aaaa-bbbb-cccc-a673e7cbef83`
-
-2+|**Для виртуальной машины kld-vm-2**
-
-|Имя сетевого интерфейса
-|`ens3`
-
-|IP-адрес сетевого интерфейса
-|`192.168.0.22`
-
-|Идентификатор порта OpenStack для сетевого интерфейса
-|`74268d00-xxxx-yyyy-zzzz-cf9f93536d5c`
-
-2+|**Прочее**
-
-|Подсеть для виртуальных машин и виртуального IP-адреса
-|`192.168.0.0/24`
-
-|Имя подсети
-|`mysubnet`
-
-|Имя сети, в которой находится подсеть
-|`mynetwork`
-
-|Виртуальный IP-адрес
-|`192.168.0.254/24`
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 57.1428%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Объект</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">**Для виртуальной машины kld-vm-1**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя сетевого интерфейса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ens3`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP-адрес сетевого интерфейса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.168.0.11`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор порта OpenStack для сетевого интерфейса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`e1bd636a-aaaa-bbbb-cccc-a673e7cbef83`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">**Для виртуальной машины kld-vm-2**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя сетевого интерфейса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ens3`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">IP-адрес сетевого интерфейса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.168.0.22`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор порта OpenStack для сетевого интерфейса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`74268d00-xxxx-yyyy-zzzz-cf9f93536d5c`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="2"><p class="tableblock">**Прочее**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Подсеть для виртуальных машин и виртуального IP-адреса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.168.0.0/24`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя подсети</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mysubnet`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя сети, в которой находится подсеть</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mynetwork`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Виртуальный IP-адрес</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`192.168.0.254/24`</p></td>
+</tr>
+</tbody>
+</table>
 <!-- prettier-ignore-end -->
 
-## {heading(2. Установите и настройте keepalived)[id=vnet-vip-keepalived-install-configure-keepalived]}
+## 2. Установите и настройте keepalived {params[number=1.2;position=prefix;anchor=vnet-vip-keepalived-install-configure-keepalived]}
 
 1. Установите `keepalived`:
 
    1. Для виртуальной машины `kld-vm-1`:
 
-      1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь]} к виртуальной машине `kld-jumphost-vm` по SSH.
+      1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к виртуальной машине `kld-jumphost-vm` по SSH.
       1. Подключитесь к виртуальной машине `kld-vm-1` по SSH.
       1. Выполните команды:
 
@@ -209,9 +244,14 @@
 
 1. Настройте `keepalived`:
 
-   {tabs}
-
-   {tab(kld-vm-1)}
+   <tabs>
+   <tablist>
+   <tab>kld-vm-1</tab>
+   <tab>kld-vm-2</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Подключитесь к виртуальной машине `kld-jumphost-vm` по SSH.
    1. Подключитесь к виртуальной машине `kld-vm-1` по SSH.
@@ -244,9 +284,12 @@
       }
       ```
 
-   {/tab}
-
-   {tab(kld-vm-2)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Подключитесь к виртуальной машине `kld-jumphost-vm` по SSH.
    1. Подключитесь к виртуальной машине `kld-vm-2` по SSH.
@@ -279,9 +322,10 @@
       }
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    В конфигурационном файле:
 
@@ -330,9 +374,9 @@
 
    1. Выполните аналогичные действия на виртуальной машине `kld-vm-2`.
 
-## {heading(3. Настройте IP Source Guard)[id=vnet-vip-keepalived-configure-ipsourceguard]}
+## 3. Настройте IP Source Guard {params[number=1.3;position=prefix;anchor=vnet-vip-keepalived-configure-ipsourceguard]}
 
-Установленный на виртуальных машинах `keepalived` должен иметь возможность отправлять трафик не только с IP-адресов `192.168.0.11` и `192.168.0.22`, но и с виртуального IP-адреса `192.168.0.254`. Поскольку на портах OpenStack в {var(cloud)} используется {linkto(../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard)[text=механизм IP Source Guard]}, разрешите трафик с виртуального IP-адреса для портов виртуальных машин:
+Установленный на виртуальных машинах `keepalived` должен иметь возможность отправлять трафик не только с IP-адресов `192.168.0.11` и `192.168.0.22`, но и с виртуального IP-адреса `192.168.0.254`. Поскольку на портах OpenStack в VK Cloud используется [механизм IP Source Guard](../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard), разрешите трафик с виртуального IP-адреса для портов виртуальных машин:
 
 1. Для `kld-vm-1`:
 
@@ -346,12 +390,12 @@
    openstack port set 74268d00-xxxx-yyyy-zzzz-cf9f93536d5c --allowed-address ip-address=192.168.0.254/24
    ```
 
-## {heading(4. Проверьте работоспособность виртуального IP-адреса)[id=vnet-vip-keepalived-check]}
+## 4. Проверьте работоспособность виртуального IP-адреса {params[number=1.4;position=prefix;anchor=vnet-vip-keepalived-check]}
 
 Откройте две сессии терминала:
 
 1. В первой сессии:
-   1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь]} к виртуальной машине `kld-jumphost-vm` по SSH.
+   1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к виртуальной машине `kld-jumphost-vm` по SSH.
    1. Запустите непрерывный пинг виртуального IP-адреса:
 
       ```console
@@ -399,11 +443,11 @@
              valid_lft forever preferred_lft forever
       ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=vnet-vip-keepalived-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=vnet-vip-keepalived-delete]}
 
 Если созданные ресурсы вам больше не нужны, удалите их:
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Удалите]} виртуальные машины.
-1. {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Удалите]} Floating IP-адрес, назначенный виртуальной машине `kld-jumphost-vm`.
-1. {linkto(../../../../networks/vnet/instructions/ports#vnet-ports-delete)[text=Удалите]} порт, которому назначен виртуальный IP-адрес.
-1. Удалите {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=подсеть]} и {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=сеть]}, в которых были размещены виртуальные машины.
+1. [Удалите](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) виртуальные машины.
+1. [Удалите](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete) Floating IP-адрес, назначенный виртуальной машине `kld-jumphost-vm`.
+1. [Удалите](../../../../networks/vnet/instructions/ports#vnet-ports-delete) порт, которому назначен виртуальный IP-адрес.
+1. Удалите [подсеть](../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) и [сеть](../../../../networks/vnet/instructions/net#vnet-net-delete), в которых были размещены виртуальные машины.

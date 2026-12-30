@@ -1,14 +1,8 @@
 {
-  "title": "Managing the organization and projects",
-  "shortDescription": "How to create an organization, edit its details, and create and disable a project",
-  "metaDescription": "Learn how to manage VK AI Space organizations and projects in VK Cloud: create and edit an organization, create, disable, and enable a project.",
-  "sectionTitle": "Managing the organization and projects",
-  "icon": "",
-  "weight": 2,
-  "uuid": "80625a2a-420f-4ff9-832e-81d887cfca7c",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Managing the organization and projects",
+    "shortDescription": "How to create an organization, edit its details, and create and disable a project",
+    "metaDescription": "Learn how to manage VK AI Space organizations and projects in VK Cloud: create and edit an organization, create, disable, and enable a project.",
+    "sectionTitle": "Managing the organization and projects",
+    "icon": "",
+    "weight": 2
 }

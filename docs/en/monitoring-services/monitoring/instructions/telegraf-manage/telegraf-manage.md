@@ -1,62 +1,84 @@
-# {heading(Managing telegraf and its plugins)[id=monitoring-telegraf-manage]}
+# Managing telegraf and its plugins {params[number=1;position=prefix;anchor=monitoring-telegraf-manage]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Viewing agent status)[id=monitoring-telegraf-status]}
 
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=Make sure]}, that the telegraf monitoring agent is installed.
-1. {ifdef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Connect]}{/ifdef}{ifndef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=Connect]}{/ifndef} to the virtual machine.
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Viewing agent status {params[number=1.1;position=prefix;anchor=monitoring-telegraf-status]}
+
+1. [Make sure](../mon-setup-current#monitoring-mon-setup-current), that the telegraf monitoring agent is installed.
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) to the virtual machine.
 1. Run the command:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    systemctl -l status telegraf
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Enabling or disabling the agent {params[number=1.2;position=prefix;anchor=monitoring-telegraf-on-off]}
 
-## {heading(Enabling or disabling the agent)[id=monitoring-telegraf-on-off]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=Make sure]}, that the telegraf monitoring agent is installed.
-1. {ifdef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Connect]}{/ifdef}{ifndef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=Connect]}{/ifndef} to the virtual machine.
+1. [Make sure](../mon-setup-current#monitoring-mon-setup-current), that the telegraf monitoring agent is installed.
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) to the virtual machine.
 
 - To enable the agent, run the command:
 
-  {tabs}
-
-  {tab(Linux)}
+  <tabs>
+  <tablist>
+  <tab>Linux</tab>
+  </tablist>
+  <tabpanel>
+  
+  
 
   ```console
   sudo systemctl start telegraf
   ```
 
-  {/tab}
-
-  {/tabs}
+  
+  
+  </tabpanel>
+  </tabs>
 
 - To disable the agent, run the command:
 
-  {tabs}
-
-  {tab(Linux)}
+  <tabs>
+  <tablist>
+  <tab>Linux</tab>
+  </tablist>
+  <tabpanel>
+  
+  
 
   ```console
   sudo systemctl stop telegraf
   ```
 
-  {/tab}
+  
+  
+  </tabpanel>
+  </tabs>
 
-  {/tabs}
+## Enabling or disabling metrics {params[number=1.3;position=prefix;anchor=monitoring-telegraf-metrics]}
 
-## {heading(Enabling or disabling metrics)[id=monitoring-telegraf-metrics]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=Make sure]}, that the telegraf monitoring agent is installed.
-1. {ifdef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Connect]}{/ifdef}{ifndef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=Connect]}{/ifndef} to the virtual machine.
+1. [Make sure](../mon-setup-current#monitoring-mon-setup-current), that the telegraf monitoring agent is installed.
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) to the virtual machine.
 1. Find and edit the file `/etc/telegraf/telegraf.conf`: add or remove the parameters for monitoring.
 
    Example for CPU monitoring in Linux:
@@ -72,22 +94,27 @@
 
 1. Apply the new configuration using the command:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo systemctl reload telegraf.service
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Enabling or disabling the plugin for configuring additional metrics {params[number=1.4;position=prefix;anchor=monitoring-telegraf-plugin]}
 
-## {heading(Enabling or disabling the plugin for configuring additional metrics)[id=monitoring-telegraf-plugin]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=Make sure]}, that the telegraf monitoring agent is installed.
-1. {ifdef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Connect]}{/ifdef}{ifndef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=Connect]}{/ifndef} to the virtual machine.
+1. [Make sure](../mon-setup-current#monitoring-mon-setup-current), that the telegraf monitoring agent is installed.
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) to the virtual machine.
 1. Find and edit the file `/etc/telegraf/telegraf.conf`: add or remove the [desired plugin](https://github.com/influxdata/telegraf/blob/master/docs/CONFIGURATION.md#input-plugins).
 
    Example of adding the `mysql` plugin in Linux:
@@ -100,74 +127,101 @@
 
 1. Apply the new configuration using the command:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo systemctl reload telegraf.service
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Viewing agent logs {params[number=1.5;position=prefix;anchor=monitoring-telegraf-logs]}
 
-## {heading(Viewing agent logs)[id=monitoring-telegraf-logs]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=Make sure]}, that the telegraf monitoring agent is installed.
-1. {ifdef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Connect]}{/ifdef}{ifndef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=Connect]}{/ifndef} to the virtual machine.
+1. [Make sure](../mon-setup-current#monitoring-mon-setup-current), that the telegraf monitoring agent is installed.
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) to the virtual machine.
 1. Run the command:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    journalctl -u telegraf
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Deleting the agent {params[number=1.6;position=prefix;anchor=monitoring-telegraf-delete]}
 
-## {heading(Deleting the agent)[id=monitoring-telegraf-delete]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=Make sure]}, that the telegraf monitoring agent is installed.
-1. {ifdef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Connect]}{/ifdef}{ifndef(public)}{linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=Connect]}{/ifndef} to the virtual machine.
+1. [Make sure](../mon-setup-current#monitoring-mon-setup-current), that the telegraf monitoring agent is installed.
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) to the virtual machine.
 1. Run the command:
 
-   {tabs}
-
-   {tab(CentOS 7.X)}
+   <tabs>
+   <tablist>
+   <tab>CentOS 7.X</tab>
+   <tab>CentOS 8.X, RedOS 7, AlmaLinux 9</tab>
+   <tab>Ubuntu 22.X, AltLinux Server</tab>
+   <tab>Astra Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo yum erase telegraf
    ```
 
-   {/tab}
-
-   {tab(CentOS 8.X, RedOS 7, AlmaLinux 9)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf remove telegraf
    ```
 
-   {/tab}
-
-   {tab(Ubuntu 22.X, AltLinux Server)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt-get remove telegraf
    ```
 
-   {/tab}
-
-   {tab(Astra Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt remove telegraf
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

@@ -1,41 +1,46 @@
-# {heading(Кіріспе)[id=s3-concepts-about]}
+# Кіріспе {params[number=1;position=prefix;anchor=s3-concepts-about]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} — бұл S3 протоколына негізделген {ifdef(public)}{linkto(../../../../computing/iaas/concepts/data-storage/storage-types#iaas-concepts-storage-types)[text=объектілік деректер қоймасы]}{/ifdef}{ifdef(s3,s3-pdf)}объектілік деректер қоймасы{/ifdef}. Ол сирек қолданылатын үлкен көлемдегі деректерді сақтауға жарамды. {var(s3)} қызметімен {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}{linkto(../../instructions/iamo/iamo-auth#s3-instructions-iamo-auth)[text=IAM Only]}{/ifdef} жеке кабинетінде, AWS CLI командалық жол интерфейсі арқылы және бірқатар {linkto(#s3-concepts-about-tools)[text=басқа құралдар]} көмегімен жұмыс істеуге болады.
 
-{var(s3)} мыналармен ерекшеленеді:
+<info>
 
-{ifdef(public)}
-- {var(cloud)} қызметіндегі басқа {linkto(../../../../computing/iaas/concepts/data-storage/storage-types#iaas-concepts-storage-types)[text=қойма түрлері]}мен салыстырғанда деректерді сақтаудың төмен құны;
-{/ifdef}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage — бұл S3 протоколына негізделген [объектілік деректер қоймасы](../../../../computing/iaas/concepts/data-storage/storage-types#iaas-concepts-storage-types). Ол сирек қолданылатын үлкен көлемдегі деректерді сақтауға жарамды. VK Object Storage қызметімен VK Cloud жеке кабинетінде, AWS CLI командалық жол интерфейсі арқылы және бірқатар [басқа құралдар](#s3-concepts-about-tools) көмегімен жұмыс істеуге болады.
+
+VK Object Storage мыналармен ерекшеленеді:
+
+- VK Cloud қызметіндегі басқа [қойма түрлері](../../../../computing/iaas/concepts/data-storage/storage-types#iaas-concepts-storage-types)мен салыстырғанда деректерді сақтаудың төмен құны;
 - жоғары масштабталушылық және қолжетімділік;
 - қосымшалармен оңай интеграциялау.
 
-{var(s3)} қызметінде деректер тәуелсіз {linkto(#s3-concepts-about-object)[text=объектілер]} және олардың {linkto(#s3-concepts-about-metadata)[text=метадеректері]} түрінде {linkto(#s3-concepts-about-bucket)[text=бакеттерде]} сақталады.
+VK Object Storage қызметінде деректер тәуелсіз [объектілер](#s3-concepts-about-object) және олардың [метадеректері](#s3-concepts-about-metadata) түрінде [бакеттерде](#s3-concepts-about-bucket) сақталады.
 
-## {heading(Бакет)[id=s3-concepts-about-bucket]}
+## Бакет {params[number=1.1;position=prefix;anchor=s3-concepts-about-bucket]}
 
-*Бакет* — бұл {linkto(#s3-concepts-about-object)[text=объектілерді]} сақтауға арналған контейнер. Бакетке кез келген сандағы объектілерді жүктеуге болады. Бакеттегі объектілердің жалпы көлемі де шектелмеген. Бакетті құрған пайдаланушы бакетке және ондағы объектілерге толық қолжетімділік алады және осы құқықтарды басқалармен бөлісе алады.
+*Бакет* — бұл [объектілерді](#s3-concepts-about-object) сақтауға арналған контейнер. Бакетке кез келген сандағы объектілерді жүктеуге болады. Бакеттегі объектілердің жалпы көлемі де шектелмеген. Бакетті құрған пайдаланушы бакетке және ондағы объектілерге толық қолжетімділік алады және осы құқықтарды басқалармен бөлісе алады.
 
-Әр бакеттің оның ішіндегі объектілерге қолжетімділік үшін қолданылатын аты бар. Атау белгілі бір {linkto(#s3-concepts-about-bucket-naming)[text=талаптарға]} сай болуы керек. Бакет құрылғаннан кейін оның атын өзгертуге болмайды.
+Әр бакеттің оның ішіндегі объектілерге қолжетімділік үшін қолданылатын аты бар. Атау белгілі бір [талаптарға](#s3-concepts-about-bucket-naming) сай болуы керек. Бакет құрылғаннан кейін оның атын өзгертуге болмайды.
 
-Жобада {ifdef(public)}{linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3)[text=бірнеше бакет құруға]}{/ifdef}{ifdef(s3,s3-pdf)}бірнеше бакет құруға{/ifdef} болады, бірақ бір бакетті екіншісіне енгізуге болмайды. Әр бакеттің ішінде каталогтар иерархиясын құруға болады. Ол үшін объектілердің атауларына {var(s3)} каталог атаулары ретінде түсіндіретін {linkto(#s3-concepts-about-object-key)[text=префикстер]} қосу қажет.
+Жобада [бірнеше бакет құруға](../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3) болады, бірақ бір бакетті екіншісіне енгізуге болмайды. Әр бакеттің ішінде каталогтар иерархиясын құруға болады. Ол үшін объектілердің атауларына VK Object Storage каталог атаулары ретінде түсіндіретін [префикстер](#s3-concepts-about-object-key) қосу қажет.
 
-Бакетті статикалық сайттарды хостингтеу үшін, оған өз доменін {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-domain)[text=байланыстырып]}{ifdef(public)}, сонымен қатар {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-cdn)[text=CDN қызметінде дереккөз ретінде]} қолдануға болады{/ifdef}.
+Бакетті статикалық сайттарды хостингтеу үшін, оған өз доменін [байланыстырып](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-domain), сонымен қатар [CDN қызметінде дереккөз ретінде](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-cdn) қолдануға болады.
 
-{var(s3)} қызметінде мыналар қолданылады:
+VK Object Storage қызметінде мыналар қолданылады:
 
-- бакеттегі объектілерді белгіленген ережелер бойынша {linkto(../../concepts/lifecycle#s3-concepts-lifecycle)[text=автоматты жою]};
-- бакеттегі оқиғалар туралы {linkto(../../concepts/features#s3-concepts-features-webhooks)[text=хабарландыруларды баптау]};
-- бакет мазмұны мен жергілікті каталогты {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-sync)[text=синхрондау]};
-- {linkto(../../instructions/access-management/cors#s3-instructions-cors)[text=CORS]} технологиясы бойынша бакеттегі ресурстарға кросс-домендік сұранымдар.
+- бакеттегі объектілерді белгіленген ережелер бойынша [автоматты жою](../../concepts/lifecycle#s3-concepts-lifecycle);
+- бакеттегі оқиғалар туралы [хабарландыруларды баптау](../../concepts/features#s3-concepts-features-webhooks);
+- бакет мазмұны мен жергілікті каталогты [синхрондау](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-sync);
+- [CORS](../../instructions/access-management/cors#s3-instructions-cors) технологиясы бойынша бакеттегі ресурстарға кросс-домендік сұранымдар.
 
-### {heading(Бакеттерді атау ережелері)[id=s3-concepts-about-bucket-naming]}
+### Бакеттерді атау ережелері {params[number=1.1.1;position=prefix;anchor=s3-concepts-about-bucket-naming]}
 
 Бакеттің атауы:
 
-- {var(s3)} қызметінің барлық ауқымында бірегей болуы керек.
+- VK Object Storage қызметінің барлық ауқымында бірегей болуы керек.
 - 3-тен 63 символға дейін болуы керек.
 - әріп немесе цифрмен басталып, аяқталуы керек.
 - тек кіші латын әріптерінен, цифрлардан және мына таңбалардан тұруы керек: `.`, `-`.
@@ -46,7 +51,7 @@
 
 Бакеттің атауы мыналарға болмауы керек:
 
-- {var(s3)} қызметінің басқа бакеттерінің атауларымен сәйкес келмеуі керек.
+- VK Object Storage қызметінің басқа бакеттерінің атауларымен сәйкес келмеуі керек.
 - `xn--` префиксінен басталмауы керек.
 - `-` және `.` таңбаларынан басталмай немесе аяқталмауы керек.
 - қатар тұрған екі нүкте `..`, дефис және нүкте `-.`, нүкте және дефис `.-` тіркестерін қамтымауы керек.
@@ -57,50 +62,52 @@
 
 Бакеттің атауы ондағы объектілердің URL-мекенжайларында көрсетіледі, сондықтан атауда құпия ақпаратты қолданбаңыз. Ол объектіге жалпыға қолжетімділік берсеңіз, объектіге сілтемеде көрсетіледі.
 
-{cut(Ұсынылатын ережелерге сай келетін бакет атауларының мысалдары)}
+<details>
+<summary>Ұсынылатын ережелерге сай келетін бакет атауларының мысалдары</summary>
+
 
 - `docexamplebucket1`
 - `log-delivery-march-2020`
 - `my-hosted-content`
+</details>
 
-{/cut}
+<details>
+<summary>Рұқсат етілмейтін бакет атауларының мысалдары</summary>
 
-{cut(Рұқсат етілмейтін бакет атауларының мысалдары)}
 
 - `doc_example_bucket` (астын сызу таңбаларын қамтиды)
 - `DocExampleBucket` (бас әріптерді қамтиды)
 - `doc-example-bucket-` (дефиспен аяқталады)
+</details>
 
-{/cut}
+## Объект {params[number=1.2;position=prefix;anchor=s3-concepts-about-object]}
 
-## {heading(Объект)[id=s3-concepts-about-object]}
+*Объект* — бұл қоймаға жүктелген файл және оның [метадеректері](#s3-concepts-about-metadata). Файл кез келген форматта болуы мүмкін, мысалы: медиафайл, резервтік көшірме, BigData деректер массиві.
 
-*Объект* — бұл қоймаға жүктелген файл және оның {linkto(#s3-concepts-about-metadata)[text=метадеректері]}. Файл кез келген форматта болуы мүмкін, мысалы: медиафайл, резервтік көшірме, BigData деректер массиві.
-
-{var(s3)} қызметіндегі объектілер {linkto(#s3-concepts-about-bucket)[text=бакеттерде]} сақталады. Файл өлшеміне байланысты объектіні бакетке {linkto(../../concepts/features#s3-concepts-features-object-uploading)[text=стандартты немесе құрама жүктеу]} қолданылады.
+VK Object Storage қызметіндегі объектілер [бакеттерде](#s3-concepts-about-bucket) сақталады. Файл өлшеміне байланысты объектіні бакетке [стандартты немесе құрама жүктеу](../../concepts/features#s3-concepts-features-object-uploading) қолданылады.
 
 Объект жүктелген кезде оған мыналар тағайындалады:
 
-- {linkto(#s3-concepts-about-object-key)[text=объект кілті]} — объектіге қолжетімділік жүзеге асырылатын арнайы идентификатор;
-- объект қасиеттерін сипаттайтын {linkto(#s3-concepts-about-metadata)[text=метадеректер]};
-- {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-access)[text=қолжетімділік деңгейі]};
-- {linkto(#s3-concepts-about-storage-class)[text=сақтау класы]}.
+- [объект кілті](#s3-concepts-about-object-key) — объектіге қолжетімділік жүзеге асырылатын арнайы идентификатор;
+- объект қасиеттерін сипаттайтын [метадеректер](#s3-concepts-about-metadata);
+- [қолжетімділік деңгейі](../../instructions/objects/manage-object#s3-instructions-manage-object-access);
+- [сақтау класы](#s3-concepts-about-storage-class).
 
-Объектілерді жүктеу, жүктеп алу, көшіру және жою операцияларымен қатар {var(s3)} қызметінде мыналар қолданылады:
+Объектілерді жүктеу, жүктеп алу, көшіру және жою операцияларымен қатар VK Object Storage қызметінде мыналар қолданылады:
 
-- объект үшін {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-access)[text=қолжетімділік деңгейін өзгерту]};
-- объектіге {linkto(../../instructions/access-management/signed-url#s3-instructions-signed-url)[text=қол қойылған сілтеме]} арқылы қолжетімділікті беру;
-- объектіні жоюдан немесе қайта жазудан уақытша және тұрақты {linkto(../../concepts/objects-lock#s3-concepts-object-lock)[text=блоктау]}.
+- объект үшін [қолжетімділік деңгейін өзгерту](../../instructions/objects/manage-object#s3-instructions-manage-object-access);
+- объектіге [қол қойылған сілтеме](../../instructions/access-management/signed-url#s3-instructions-signed-url) арқылы қолжетімділікті беру;
+- объектіні жоюдан немесе қайта жазудан уақытша және тұрақты [блоктау](../../concepts/objects-lock#s3-concepts-object-lock).
 
-## {heading(Объект кілті)[id=s3-concepts-about-object-key]}
+## Объект кілті {params[number=1.3;position=prefix;anchor=s3-concepts-about-object-key]}
 
 *Объект кілті* — бұл объект атауының және оның префикстерінің тіркесімі. Префикстер бір-бірінен және объект атауынан `/` бөлгішімен бөлінеді. Префикстер міндетті емес, бірақ объектілерді ыңғайлырақ идентификациялау үшін оларды сақтау құрылымын ұйымдастыруға мүмкіндік береді.
 
-{var(s3)} деректер моделі — жазық құрылым: сіз объектілер сақталатын бакет құрасыз. Құрама бакеттер иерархиясы жоқ. Дегенмен, егер объект кілтінде атауға арналған префикстер көрсетілсе, {var(s3)} оларды бакеттегі каталог атаулары ретінде қолданады. Мысалы, `photos/myphoto1.jpg` кілті бар объект үшін префикс `photos/` болады. Егер `photos/myphoto2.jpg` кілті бар жаңа объект жүктелсе, олар ортақ `photos/` префиксімен біріктіріледі. Пайдаланушыға ыңғайлы болу үшін {linkto(../../connect/s3-file-managers#s3-connect-file-managers)[text=файл менеджерлерінде]} және {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} жеке кабинетінде `photos/myphoto1.jpg` және `photos/myphoto2.jpg` объектілері `photos/` каталогіндегі `myphoto1.jpg` және `myphoto2.jpg` файлдары ретінде көрсетіледі.
+VK Object Storage деректер моделі — жазық құрылым: сіз объектілер сақталатын бакет құрасыз. Құрама бакеттер иерархиясы жоқ. Дегенмен, егер объект кілтінде атауға арналған префикстер көрсетілсе, VK Object Storage оларды бакеттегі каталог атаулары ретінде қолданады. Мысалы, `photos/myphoto1.jpg` кілті бар объект үшін префикс `photos/` болады. Егер `photos/myphoto2.jpg` кілті бар жаңа объект жүктелсе, олар ортақ `photos/` префиксімен біріктіріледі. Пайдаланушыға ыңғайлы болу үшін [файл менеджерлерінде](../../connect/s3-file-managers#s3-connect-file-managers) және VK Cloud жеке кабинетінде `photos/myphoto1.jpg` және `photos/myphoto2.jpg` объектілері `photos/` каталогіндегі `myphoto1.jpg` және `myphoto2.jpg` файлдары ретінде көрсетіледі.
 
 Объект атауын және префикстерін таңдағанда төмендегі ережелерді ұстану ұсынылады.
 
-### {heading(Объект кілтін құру бойынша ұсыныстар)[id=s3-concepts-about-object-key-rules]}
+### Объект кілтін құру бойынша ұсыныстар {params[number=1.3.1;position=prefix;anchor=s3-concepts-about-object-key-rules]}
 
 Объект кілті Юникод таңбаларынан тұрады. UTF-8 кодтауындағы кілт ұзындығы — 1024 байттан аспайды.
 
@@ -124,63 +131,132 @@
   - бос орын, өйткені кейбір жағдайларда маңызды бос орындар тізбектері, әсіресе бірнеше бос орын болғанда, жоғалуы мүмкін;
   - барлық көрінбейтін Юникод таңбалары.
 
-{cut(Ұсыныстарға сай келетін объект кілттерінің мысалдары)}
+<details>
+<summary>Ұсыныстарға сай келетін объект кілттерінің мысалдары</summary>
+
 
 - `Development/Projects.xls`
 - `Finance/statement1.pdf`
 - `Finance/taxdocument.pdf`
 - `s3-dg.pdf`
 
-`Development/` және `Finance/` префикстері негізінде {var(s3)} бакетте каталогтар құрады. `Development` каталогін ашсаңыз, онда `Projects.xlsx` объектісін көресіз, `Finance` каталогінен `statement1.pdf` және `taxdocument.pdf` объектілерін табасыз. `s3-dg.pdf` атауының префиксі жоқ, сондықтан бұл объект бакеттің түбір деңгейінде орналасады.
+`Development/` және `Finance/` префикстері негізінде VK Object Storage бакетте каталогтар құрады. `Development` каталогін ашсаңыз, онда `Projects.xlsx` объектісін көресіз, `Finance` каталогінен `statement1.pdf` және `taxdocument.pdf` объектілерін табасыз. `s3-dg.pdf` атауының префиксі жоқ, сондықтан бұл объект бакеттің түбір деңгейінде орналасады.
+</details>
 
-{/cut}
+## Объект метадеректері {params[number=1.4;position=prefix;anchor=s3-concepts-about-metadata]}
 
-## {heading(Объект метадеректері)[id=s3-concepts-about-metadata]}
+Әр VK Object Storage объектісінде *метадеректер* бар. Бұл объект қасиеттерін сипаттайтын кілт/мән жұптары. Қызмет тағайындайтын метадеректер (мысалы, сақтау класы немесе жасалған күні) және пайдаланушылық метадеректер болып бөлінеді. Кейбір қызмет метадеректері, атап айтқанда объектінің сақтау класы, пайдаланушыға басқару үшін қолжетімді.
 
-Әр {var(s3)} объектісінде *метадеректер* бар. Бұл объект қасиеттерін сипаттайтын кілт/мән жұптары. Қызмет тағайындайтын метадеректер (мысалы, сақтау класы немесе жасалған күні) және пайдаланушылық метадеректер болып бөлінеді. Кейбір қызмет метадеректері, атап айтқанда объектінің сақтау класы, пайдаланушыға басқару үшін қолжетімді.
-
-Объект метадеректерін оны жүктеген кезде орнатуға болады. Жүктегеннен кейін объектінің метадеректерін тікелей өзгертуге болмайды. Мұны жасаудың жалғыз жолы — объектіні {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-copy)[text=көшіру]}. Көшіру кезінде объект кілтін бір мезгілде дереккөз де, мақсат та ретінде көрсету және көшірмеге жаңа метадеректерді орнату қажет. Осылайша сіз мыналарды өзгерте аласыз:
+Объект метадеректерін оны жүктеген кезде орнатуға болады. Жүктегеннен кейін объектінің метадеректерін тікелей өзгертуге болмайды. Мұны жасаудың жалғыз жолы — объектіні [көшіру](../../instructions/objects/manage-object#s3-instructions-manage-object-copy). Көшіру кезінде объект кілтін бір мезгілде дереккөз де, мақсат та ретінде көрсету және көшірмеге жаңа метадеректерді орнату қажет. Осылайша сіз мыналарды өзгерте аласыз:
 
 - пайдаланушылық метадеректер,
 - пайдаланушы басқаратын жүйелік метадеректер, мысалы, сақтау класы.
 
 Осы кезде қызмет басқаратын метадеректер алынып тасталады. Мысалы, объектінің жасалған күні алынып тасталады.
 
-## {heading(Шектеулер)[id=s3-concepts-about-limits]}
+## Шектеулер {params[number=1.5;position=prefix;anchor=s3-concepts-about-limits]}
 
-{include(../../_includes/_s3_limits.md)}
 
-## {heading(Қоймамен жұмыс істеу құралдары)[id=s3-concepts-about-tools]}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 30%;">
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 10%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Лимит</th>
+<th class="tableblock halign-left valign-top">Түсіндірме</th>
+<th class="tableblock halign-left valign-top">Қатаң</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Аккаунттар саны</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 дана</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттер саны</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100 дана</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттегі объектілер саны</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">шектелмеген</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бір файлдың өлшемі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">қалыпты файл үшін 32 ГБ, құрамдас жүктеу үшін 320 ТБ</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бір бакеттің өлшемі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">шектелмеген</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Рейт-лимит: қалыпты сұраулар</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000 сұрау/с</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">шектелмеген, барлық жобалар арасындағы ең жоғары белгілі мән: 9000 сұрау/с</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Рейт-лимит: листинг сұраулары</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250 сұрау/с</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">шектелмеген, барлық жобалар арасындағы ең жоғары белгілі мән: 500 сұрау/с</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">lifecycle ережелерінің саны</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50 дана</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-{var(s3)} объектілік қоймасымен жұмыс істеу үшін мына құралдар қолжетімді:
 
-{ifdef(public)}
-- [Жеке кабинет](https://kz.cloud.vk.kz/app/) {var(cloud)}.
-{/ifdef}
-{ifdef(s3,s3-pdf)}
-- {linkto(../../instructions/iamo/iamo-auth#s3-instructions-iamo-auth)[text=IAM Only]} веб-интерфейсі.
-{/ifdef}
-- {linkto(../../connect/s3-cli#s3-connect-cli)[text=Командалық жол интерфейстері]}: AWS CLI, s3cmd CLI.
-- {linkto(../../connect/s3-file-managers#s3-connect-file-managers)[text=Файл менеджерлері]}: CyberDuck, WinSCP, Диск-О:, s3fs.
-- {linkto(../../connect/s3-sdk#s3-connect-sdk)[text=Әзірлеуші құралдар жиынтығы]}: Java, .NET, JavaScript, Ruby, Python (Boto), PHP, Go үшін SDK, PowerShell үшін AWS-құралдары, iOS және Android үшін Mobile SDK.
-- {linkto(../../api#s3-api)[text={var(s3)} API]}.
 
-## {heading(Сақтау класстары)[id=s3-concepts-about-storage-class]}
+<info>
 
-Сақтау класстары деректердің {ifdef(public)}және [сақтау құнының](https://cloud.vk.ru/pricelist) {/ifdef}арналуымен ерекшеленеді және бакеттер, объектілер және құрама жүктеулер үшін қолжетімді. {var(s3)} қызметінде бірнеше сақтау класы қолданылады:
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+
+## Қоймамен жұмыс істеу құралдары {params[number=1.6;position=prefix;anchor=s3-concepts-about-tools]}
+
+VK Object Storage объектілік қоймасымен жұмыс істеу үшін мына құралдар қолжетімді:
+
+- [Жеке кабинет](https://kz.cloud.vk.kz/app/) VK Cloud.
+- [Командалық жол интерфейстері](../../connect/s3-cli#s3-connect-cli): AWS CLI, s3cmd CLI.
+- [Файл менеджерлері](../../connect/s3-file-managers#s3-connect-file-managers): CyberDuck, WinSCP, Диск-О:, s3fs.
+- [Әзірлеуші құралдар жиынтығы](../../connect/s3-sdk#s3-connect-sdk): Java, .NET, JavaScript, Ruby, Python (Boto), PHP, Go үшін SDK, PowerShell үшін AWS-құралдары, iOS және Android үшін Mobile SDK.
+- [VK Object Storage API](../../api#s3-api).
+
+## Сақтау класстары {params[number=1.7;position=prefix;anchor=s3-concepts-about-storage-class]}
+
+Сақтау класстары деректердің және [сақтау құнының](https://cloud.vk.ru/pricelist) арналуымен ерекшеленеді және бакеттер, объектілер және құрама жүктеулер үшін қолжетімді. VK Object Storage қызметінде бірнеше сақтау класы қолданылады:
 
 - `Hotbox` — жоғары жүктемелі сайттар, қосымшалар, медиасервистер, онлайн-БАҚ, көп пайдаланушылық контенті бар сайттар және мобильді қосымшалар үшін көп санды файлдарды сақтау және жылдам тарату үшін. API-де `STANDARD` атауымен белгіленеді.
-- `Icebox` — сирек қолданылатын деректер үшін: {ifdef(public)}резервтік көшірмелер, {/ifdef}логтар, медиаконтент, ғылыми және статистикалық деректер, сонымен қатар жұмыс архивтері. API-де `STANDARD_IA` атауымен белгіленеді.
+- `Icebox` — сирек қолданылатын деректер үшін: резервтік көшірмелер, логтар, медиаконтент, ғылыми және статистикалық деректер, сонымен қатар жұмыс архивтері. API-де `STANDARD_IA` атауымен белгіленеді.
 
-{ifdef(public)}
-- `BackupBucket` (тек бакеттер үшін) — автоматты да, қолмен де жасалған {linkto(../../../../storage/backups#cloud-backup)[text=инстанстардың резервтік көшірмелері]} үшін. Осы класстағы бакеттерді өз бетінше құруға немесе жоюға болмайды. Резервтік көшірмелер жойылғаннан кейін BackupBucket бакеті бос қалуы мүмкін. Ол жобадағы резервтік көшірмелеу жоспарларымен әрі қарай жұмыс істеу үшін объектілік қоймаға қажет. API-де `BACKUP` атауымен белгіленеді.
-{/ifdef}
+- `BackupBucket` (тек бакеттер үшін) — автоматты да, қолмен де жасалған [инстанстардың резервтік көшірмелері](../../../../storage/backups#cloud-backup) үшін. Осы класстағы бакеттерді өз бетінше құруға немесе жоюға болмайды. Резервтік көшірмелер жойылғаннан кейін BackupBucket бакеті бос қалуы мүмкін. Ол жобадағы резервтік көшірмелеу жоспарларымен әрі қарай жұмыс істеу үшін объектілік қоймаға қажет. API-де `BACKUP` атауымен белгіленеді.
 
-{ifdef(public)}
 
-## {heading(Қоймаға қосылу шифрлауы)[id=s3-concepts-about-connect]}
+## Қоймаға қосылу шифрлауы {params[number=1.8;position=prefix;anchor=s3-concepts-about-connect]}
 
-{var(s3)} қызметіне шифрлаумен (TLS 1.2 және TLS 1.3 протоколдары) да, онсыз да қосылуға болады.
+VK Object Storage қызметіне шифрлаумен (TLS 1.2 және TLS 1.3 протоколдары) да, онсыз да қосылуға болады.
 
 TLS 1.3 шифрлары (`ssl_conf_command Ciphersuites`):
 
@@ -196,4 +272,3 @@ TLS 1.2 шифрлары (`ssl_ciphers`):
 - `TLS_AES_128_GCM_SHA256`,
 - `TLS_AES_256_GCM_SHA384`,
 - `TLS_CHACHA20_POLY1305_SHA256`.
-{/ifdef}

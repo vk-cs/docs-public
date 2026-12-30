@@ -1,3 +1,3 @@
-# {heading(Начните работу в сервисах {var(cloud)})[id=onboarding-quick-start]}
+# Начните работу в сервисах VK Cloud {params[number=1;position=prefix;anchor=onboarding-quick-start]}
 
-Пошаговые инструкции в этом разделе помогут познакомиться с возможностями {var(cloud)}.
+Пошаговые инструкции в этом разделе помогут познакомиться с возможностями VK Cloud.

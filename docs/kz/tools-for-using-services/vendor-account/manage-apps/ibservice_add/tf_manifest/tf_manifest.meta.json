@@ -1,13 +1,7 @@
 {
-  "title": "Image-based қосымшаның инфрақұрылым конфигурациясы",
-  "shortDescription": "",
-  "metaDescription": "Image-based қосымшаның инфрақұрылым конфигурациясы",
-  "sectionTitle": "Image-based қосымшаның инфрақұрылым конфигурациясы",
-  "weight": 5,
-  "uuid": "f8034592-6eb5-495b-bd9d-6a2fd03a1bf6",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Image-based қосымшаның инфрақұрылым конфигурациясы",
+    "shortDescription": "",
+    "metaDescription": "Image-based қосымшаның инфрақұрылым конфигурациясы",
+    "sectionTitle": "Image-based қосымшаның инфрақұрылым конфигурациясы",
+    "weight": 5
 }

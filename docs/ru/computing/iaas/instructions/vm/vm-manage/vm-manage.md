@@ -1,25 +1,80 @@
-# {heading(Управление ВМ)[id=iaas-vm-manage]}
+# Управление ВМ {params[number=1;position=prefix;anchor=iaas-vm-manage]}
 
-Изменить параметры и состояние виртуальной машины в {var(cloud)} можно в {ifdef(public)}[личном кабинете](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}личном кабинете{/ifdef} или с помощью интерфейса командной строки OpenStack CLI.
+Изменить параметры и состояние виртуальной машины в VK Cloud можно в [личном кабинете](https://msk.cloud.vk.ru/app/) или с помощью интерфейса командной строки OpenStack CLI.
 
-## {heading(Получение ID виртуальной машины)[id=iaas-vm-manage-id-get]}
+## Получение информации о ВМ {params[number=1.1;position=prefix;anchor=iaas-vm-manage-info-get]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
+1. В списке ВМ нажмите на имя нужной виртуальной машины.
+1. Выберите вкладку с нужной информацией:
+
+   - **Общая информация**: платформа, количество vCPU, объем оперативной памяти, общий объем дисков, цена, идентификатор ВМ (**ID виртуальной машины**), зона доступности, дата создания, теги и метки биллинга, IP-адреса и группы безопасности.
+   - **Диски**: диски, подключенные к ВМ, и их параметры — название и идентификатор, признак загрузочного диска, тип, размер, зона доступности, метки биллинга и правило размещения.
+   - **Сети**: сетевые подключения ВМ — имя подключения, имя сети и подсети, IP-адрес, доменное имя и настройки Firewall.
+   - **Консоль**: подключение к ВМ с помощью VNC-консоли. Подробнее — в инструкции [Диагностика ВМ](../vm-console#iaas-vm-console).
+   - **Логи**: журнал событий ВМ. Подробнее — в разделе [Просмотр журнала событий](#iaas-vm-manage-view-logs).
+   - **Метаданные**: метаданные ВМ. Подробнее — в разделе [ссылка](#iaas-vm-manage-metadata).
+   - **Резервное копирование**: резервные копии ВМ. Подробнее — в разделе [Просмотр списка резервных копий инстанса](../../../../../storage/backups/instructions/manage-backup-copy#backup-copy-view-list).
+
+</tabpanel>
+<tabpanel>
+
+
+
+1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack CLI и пройдите аутентификацию в проекте, если этого еще не сделано.
+1. Выполните одно из действий.
+
+   - Если известно имя или идентификатор ВМ, получите информацию о виртуальной машине:
+
+     ```console
+     openstack server show <ИМЯ_ИЛИ_ID_ВМ>
+     ```
+
+     В выводе указаны, в частности, идентификатор (`id`), статус, флейвор, зона доступности, IP-адреса (`addresses`) и подключенные диски (`volumes_attached`).
+
+   - Если точное имя ВМ неизвестно, выведите список виртуальных машин и найдите в нем нужную:
+
+     ```console
+     openstack server list
+     ```
+
+</tabpanel>
+</tabs>
+
+## Получение ID виртуальной машины {params[number=1.2;position=prefix;anchor=iaas-vm-manage-id-get]}
 
 Для управления ВМ с помощью OpenStack CLI нужен идентификатор виртуальной машины.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. В списке ВМ нажмите на имя виртуальной машины, идентификатор которой нужно узнать.
 1. На вкладке **Общая информация** найдите в таблице строку **ID виртуальной машины**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack CLI и пройдите аутентификацию в проекте, если этого еще не сделано.
+
+1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack CLI и пройдите аутентификацию в проекте, если этого еще не сделано.
 1. Выполните одно из действий.
 
    - Если известно имя ВМ, получите информацию о виртуальной машине и найдите строку с `id`:
@@ -34,17 +89,28 @@
      openstack server list
      ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Запуск, остановка, перезагрузка ВМ {params[number=1.3;position=prefix;anchor=iaas-vm-manage-start-stop-restart]}
 
-## {heading(Запуск, остановка, перезагрузка ВМ)[id=iaas-vm-manage-start-stop-restart]}
+<info>
 
-{tabs}
 
-{tab(Личный кабинет)}
+При остановке [прерываемой ВМ](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) она выгружается с хоста, поэтому повторный запуск не гарантирован: если свободных ресурсов нет, запуск завершится ошибкой. Если ВМ остановило облако, она отображается в статусе `Остановлена облаком`. Запустите такую ВМ вручную.
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+</info>
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Измените состояние ВМ одним из способов.
 
@@ -66,11 +132,12 @@
      1. Справа над таблицей с параметрами ВМ нажмите на значок нужного действия.
      1. Подтвердите действие.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
+
+1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
 1. Выполните нужную команду.
 
    - Запустить ВМ:
@@ -91,23 +158,30 @@
      openstack server reboot <ID_ВМ>
      ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Принудительный перезапуск ВМ)[id=iaas-vm-manage-restart]}
+## Принудительный перезапуск ВМ {params[number=1.4;position=prefix;anchor=iaas-vm-manage-restart]}
 
 Если виртуальная машина не отвечает, используйте принудительный перезапуск.
 
-{note:info}
+<info>
+
+
 Принудительный перезапуск ВМ соответствует выключению и включению питания (power cycling).<br/>Перезагрузка предполагает корректное завершение работы операционной системы ВМ (graceful shutdown).
-{/note}
 
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Вызовите принудительный перезапуск ВМ одним из способов.
 
@@ -123,11 +197,12 @@
      1. Над таблицей с параметрами ВМ нажмите кнопку **Еще**.
      1. Нажмите **Перезапустить принудительно** и подтвердите действие.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
+
+1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
 
 1. Вызовите принудительный перезапуск ВМ:
 
@@ -135,21 +210,24 @@
    openstack server reboot --hard <ID_ВМ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Блокировка и разблокировка ВМ)[id=iaas-vm-manage-block_unblock]}
+## Блокировка и разблокировка ВМ {params[number=1.5;position=prefix;anchor=iaas-vm-manage-block_unblock]}
 
 Заблокируйте виртуальную машину, если нужно запретить изменение ее состояния и параметров.
 
 Заблокированную виртуальную машину нельзя запустить или остановить, а также перезагрузить. Невозможно заменить диски и изменить настройки сетевых интерфейсов заблокированной ВМ.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Заблокируйте или разблокируйте ВМ одним из способов.
 
@@ -165,28 +243,32 @@
      1. Над таблицей с параметрами ВМ нажмите кнопку **Еще**.
      1. Выберите и подтвердите действие.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление ВМ {params[number=1.6;position=prefix;anchor=iaas-vm-manage-delete]}
 
-## {heading(Удаление ВМ)[id=iaas-vm-manage-delete]}
+В VK Cloud виртуальная машина по умолчанию удаляется вместе с root-диском. Удаление дополнительных дисков зависит от настроек соответствующей политики.
 
-В {var(cloud)} виртуальная машина по умолчанию удаляется вместе с root-диском. Удаление дополнительных дисков зависит от настроек соответствующей политики.
+<err>
 
-{note:err}
+
 Операция удаления необратима! Сохраните нужные данные перед удалением ВМ.
-{/note}
+
+</err>
 
 1. Подготовьте виртуальную машину к удалению.
 
-   - Если нужно сохранить root-диск, клонируйте его или {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=замените на ненужный]}.
-   - {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=Отключите от ВМ]} дополнительные диски, которые нужно сохранить.
+   - Если нужно сохранить root-диск, клонируйте его или [замените на ненужный](../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace).
+   - [Отключите от ВМ](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) дополнительные диски, которые нужно сохранить.
 
      Дополнительные диски, для которых в политике удаления установлено свойство `delete_on_termination`: `False`, можно не отключать от ВМ.
 
-     {cut(Проверить политику удаления дисков — OpenStack CLI)}
+     <details>
+     <summary>Проверить политику удаления дисков — OpenStack CLI</summary>
 
-     1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+     1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
      1. Выполните команду:
 
         ```console
@@ -195,15 +277,21 @@
 
         Найдите строку `volumes_attached`. В ней перечислены идентификаторы дисков и указана политика их удаления — свойство `delete_on_termination` (`True` или `False`).
 
-     {/cut}
+     
+     </details>
 
 1. После сохранения необходимых данных удалите виртуальную машину.
 
-   {tabs}
-
-   {tab(Личный кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   <tab>OpenStack CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
       
-   1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
    1. Удалите ВМ одним из способов.
 
@@ -225,34 +313,46 @@
         1. Справа над таблицей с параметрами ВМ нажмите на значок корзины.
         1. Подтвердите действие.
 
-   {/tab}
-
-   {tab(OpenStack CLI)}
    
-   1. {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
    1. Удалите ВМ:
 
       ```console
       openstack server delete <ID_ВМ>
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-## {heading(Переименование и изменение типа ВМ)[id=iaas-vm-manage-rename]}
+## Переименование и изменение типа ВМ {params[number=1.7;position=prefix;anchor=iaas-vm-manage-rename]}
 
-В {var(cloud)} можно переименовать виртуальную машину, а также изменить тип ВМ — количество процессоров (vCPU) и объем оперативной памяти (RAM).
+В VK Cloud можно переименовать виртуальную машину, а также изменить тип ВМ — количество процессоров (vCPU) и объем оперативной памяти (RAM).
 
-{note:info}
+<info>
+
+
 При изменении типа ВМ виртуальная машина будет перезагружена.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Измените название или тип ВМ одним из способов.
 
@@ -270,11 +370,12 @@
      1. Выберите действие.
      1. Заполните поле ввода и нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
+
+1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
 1. Выполните нужное действие.
 
    - Переименовать ВМ:
@@ -297,55 +398,72 @@
         openstack server resize --flavor <ID_ШАБЛОНА> <ID_ВМ>
         ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Установка меток для биллинга {params[number=1.8;position=prefix;anchor=iaas-vm-manage-labels]}
 
-{ifdef(public)}
-## {heading(Установка меток для биллинга)[id=iaas-vm-manage-labels]}
 
-{include(/ru/_includes/_billing-labels.md)[tags=description]}
+[Метки для биллинга](/ru/intro/billing/concepts/balance#billing-details-labels) — это пары ключ/значение, которые помогают анализировать расходы по ресурсам VK Cloud и разделять их на логические группы. Ключ отвечает за категорию, по которой вы группируете расходы (например, проект или среда), а значение — за показатель внутри этой категории. Метки отображаются в [гранулярном отчете](/ru/intro/billing/concepts/balance#billing-details) о потреблении ресурсов.
 
-{tabs}
-{tab(Личный кабинет)}
+Метки можно установить только для уже существующих ресурсов. У ресурса может быть более одной метки.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужной ВМ и выберите пункт **Добавить метки биллинга**.
 1. Назначьте ВМ метку для биллинга одним из способов:
 
-   {include(/ru/_includes/_billing-labels.md)[tags=steps]}
+   
+   
+   - Добавьте новую метку: укажите ключ и значение метки и нажмите на значок ![ ](/ru/assets/plus-icon.svg "inline").
+   - Используйте существующую метку: включите опцию **Показать созданные метки** и отметьте нужные метки.
+   
+   
 
 1. Включите опцию **Добавить метки на все связанные сервисы ресурса**, чтобы эта метка наследовалась на все связанные с этой ВМ ресурсы (сети, диски и другие компоненты инфраструктуры). Так эта метка будет отображаться в гранулярном отчете не только в строке с этой ВМ, но и в строках со всеми ресурсами, связанными с ней.
 1. Нажмите кнопку **Добавить**.
 
    Добавленная метка отобразится в столбце **Метки биллинга** в строке с ВМ.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-{/ifdef}
+## Присвоение тегов {params[number=1.9;position=prefix;anchor=iaas-vm-manage-tags]}
 
-## {heading(Присвоение тегов)[id=iaas-vm-manage-tags]}
+Теги позволяют отфильтровать список виртуальных машин и быстрее найти нужную ВМ. Используйте существующие теги или создайте новый. Имя и цвет тега должны соответствовать [требованиям](../../../../../computing/iaas/concepts/vm/tags#iaas-tags).
 
-Теги позволяют отфильтровать список виртуальных машин и быстрее найти нужную ВМ. Используйте существующие теги или создайте новый. Имя и цвет тега должны соответствовать {linkto(../../../../../computing/iaas/concepts/vm/tags#iaas-tags)[text=требованиям]}.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной ВМ и выберите пункт **Управлять тегами**.
 1. Отметьте флажками нужные теги.
 1. Для добавления нового тега нажмите **Создать тег**, введите его имя, выберите цвет и нажмите кнопку **Добавить тег**.
 1. Сохраните изменения.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
+
+1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
 1. Выполните нужную команду.
 
    - Вывести список тегов ВМ:
@@ -372,106 +490,65 @@
      openstack server unset --all-tags <ID_ВМ>
      ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{ifndef(public)}
-## {heading(Управление метаданными ВМ)[id=iaas-vm-manage-metadata]}
+## Установка и изменение пароля {params[number=1.10;position=prefix;anchor=iaas-vm-manage-password]}
 
-К ВМ можно добавлять метаданные в формате `ключ=значение`.
-
-{tabs}
-
-{tab(Личный кабинет)}
-
-1. Перейдите в личный кабинет {var(cloud)}.
-1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
-1. Нажмите на имя ВМ.
-1. Перейдите на вкладку **Метаданные**.
-1. Выполните нужное действие:
-
-   - Добавить метаданные ВМ:
-
-     1. Нажмите кнопку **Добавить**.
-
-        Если в {var(cloud)} нет созданных метаданных, название кнопки — **Добавить метаданные**.
-
-     1. Заполните название и значение метаданных.
-     1. Нажмите кнопку **Добавить метаданные**.
-
-   - Изменить значение метаданных:
-
-     1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужных метаданных.
-     1. Укажите новое значение и нажмите кнопку **Сохранить изменения**.
-
-   - Удалить метаданные:
-
-     1. Отметьте флажками нужные метаданные.
-     1. Нажмите кнопку **Удалить**.
-     1. Подтвердите действие.
-
-{/tab}
-
-{tab(OpenStack CLI)}
-
-1. {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
-1. Добавьте метаданные ВМ:
-
-   ```console
-   openstack server set --property <КЛЮЧ>=<ЗНАЧЕНИЕ> <ID_ВМ>
-   ```
-
-{/tab}
-
-{/tabs}
-{/ifndef}
-
-## {heading(Установка и изменение пароля)[id=iaas-vm-manage-password]}
-
-Пароль {linkto(../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=учетной записи по умолчанию]} нужно установить самостоятельно при первой авторизации в OC. Установленный пароль можно будет изменить.
+Пароль [учетной записи по умолчанию](../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account) нужно установить самостоятельно при первой авторизации в OC. Установленный пароль можно будет изменить.
 
 Условия для установки пароля:
 
 - виртуальная машина запущена и процесс загрузки ОС завершился;
 - установлен и запущен гостевой агент QEMU (состояние — `running`).
 
-{note:info}
-В виртуальных машинах, созданных из образа {var(cloud)}, гостевой агент QEMU есть по умолчанию.
-{/note}
+<info>
+
+
+В виртуальных машинах, созданных из образа VK Cloud, гостевой агент QEMU есть по умолчанию.
+
+</info>
 
 Команда для проверки состояния гостевого агента QEMU:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Windows</tab>
+<tab>Linux</tab>
+</tablist>
+<tabpanel>
 
-{tab(Windows)}
+
 
 ```console
 sc query qemu-ga
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Linux)}
-{/ifdef}
+
 
 ```console
 systemctl status qemu-guest-agent
 ```
-{ifdef(public)}
-{/tab}
 
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
 Чтобы установить пароль:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Воспользуйтесь одним из способов:
 
@@ -489,34 +566,32 @@ systemctl status qemu-guest-agent
      1. Над таблицей с параметрами ВМ или над окном с консолью нажмите кнопку **Установить пароль**.
      1. Введите новый пароль или нажмите кнопку **Сгенерировать**.
 
-        {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-        {note:err}
-        Сохраните пароль. В системе не предусмотрена возможность восстановить пароль.
-        {/note}
-        {/ifdef}
 
      1. Нажмите кнопку **Задать пароль**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
+
+1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
 1. Выполните команду:
 
    ```console
    openstack server set --root-password <ID_ВМ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Пароль должен быть длиной от 8 символов и содержать буквы латинского алфавита, цифры и спецсимволы `!`, `"`, `#`, `$`, `%`, `&`, `(`, `)`, `*`, `+`, `,`, `-`, `.`, `:`, `;`, `<`, `=`, `>`, `?`, `@`, `[`, `]`, `^`, `_`, `` ` ``, `{`, `}`, `~`.
-{/note}
 
-## {heading(Восстановление доступа к ВМ по ключу)[id=iaas-vm-manage-recovery-access-key]}
+</info>
+
+## Восстановление доступа к ВМ по ключу {params[number=1.11;position=prefix;anchor=iaas-vm-manage-recovery-access-key]}
 
 Для восстановления доступа к виртуальной машине Linux по SSH с использованием ключевой пары необходимо знать пароль пользователя ОС.
 
@@ -532,18 +607,17 @@ systemctl status qemu-guest-agent
      - `<ПРИВАТНЫЙ_КЛЮЧ>` — имя файла с приватным ключом.
      - `<ПУБЛИЧНЫЙ_КЛЮЧ>` — имя файла с публичным ключом.
 
-   - Если утрачен файл с приватным ключом, {ifdef(public)}{linkto(../../../../../tools-for-using-services/vk-cloud-account/instructions/account-manage/keypairs#vk-cloud-account-manage-keypairs-create)[text=создайте новую ключевую пару]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/account-manage-private/keypairs-private#vk-cloud-account-manage-keypairs-create)[text=создайте новую ключевую пару]}{/ifdef}.
+   - Если утрачен файл с приватным ключом, [создайте новую ключевую пару](../../../../../tools-for-using-services/vk-cloud-account/instructions/account-manage/keypairs#vk-cloud-account-manage-keypairs-create).
 
-   {ifdef(public)}
 1. Создайте ссылку на файл с публичным ключом.
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. Перейдите в раздел **Object Storage** → **Бакеты**.
-   1. Используйте существующий бакет или {linkto(../../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=создайте новый]}.
-   1. {linkto(../../../../../storage/s3/instructions/objects/upload-object#s3-instructions-upload-object)[text=Добавьте файл]} с публичным ключом в бакет.
-   1. {linkto(../../../../../storage/s3/instructions/access-management/signed-url#s3-instructions-signed-url)[text=Включите доступ]} по ссылке к этому файлу.
+   1. Используйте существующий бакет или [создайте новый](../../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket).
+   1. [Добавьте файл](../../../../../storage/s3/instructions/objects/upload-object#s3-instructions-upload-object) с публичным ключом в бакет.
+   1. [Включите доступ](../../../../../storage/s3/instructions/access-management/signed-url#s3-instructions-signed-url) по ссылке к этому файлу.
    1. Скопируйте ссылку на файл с публичным ключом.
-   {/ifdef}
+   
 
 1. Загрузите публичный ключ на виртуальную машину.
 
@@ -579,64 +653,119 @@ systemctl status qemu-guest-agent
       - `<ЛОГИН>` — логин.
       - `<IP-АДРЕС>` — внешний IP-адрес ВМ.
 
-## {heading(Подключение диска к ВМ)[id=iaas-vm-manage-mount-disk]}
+## Подключение диска к ВМ {params[number=1.12;position=prefix;anchor=iaas-vm-manage-mount-disk]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Нажмите на имя ВМ, которой нужно подключить диск.
 1. Перейдите на вкладку **Диски**.
 1. Подключите диск к ВМ:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Существующий диск</tab>
+   <tab>Новый диск</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Существующий диск)}
+   
       
    1. Нажмите кнопку **Подключить диск**.
    1. В открывшемся окне выберите из списка диск, который нужно подключить к ВМ, и нажмите кнопку **Подключить диск**.
 
-   {/tab}
    
-   {tab(Новый диск)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Нажмите кнопку **Создать диск**.
     
-   {include(../../../../../_includes/_disk_params.md)[tags=vm]}
+   
+   1. Укажите параметры диска:
+   
+      - **Название диска**: обязательное поле. При необходимости нажмите **Добавить описание** и в появившемся поле введите текст.
+      
+      - **Источник**: выберите подходящую опцию для параметра:
+   
+        - **Пустой диск**: заполните параметры **Тип диска** и **Зона доступности**.
+        - **Снимок диска**: в поле **Список снимков** выберите снимок, из которого нужно создать диск, заполните параметр **Зона доступности**.
+        - **Образ диска**: заполните параметры **Тип диска**, **Зона доступности** и **Образ диска**.
+        - **Диск**: в поле **Диск для клонирования** выберите нужный диск.
+      
+      - **Размер диска**: укажите размер диска в гигабайтах.
+        
+      
+        Максимальный размер диска [ограничен](/ru/tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-vm-no-quotas-limits). Для создания ВМ с диском большего объема используйте [OpenStack CLI](/ru/tools-for-using-services/cli/openstack-cli#tools-cli-openstack).
+        
+      
+        
+      - **Загрузочный диск**: включите опцию, если необходимо сделать диск загрузочным.
+   
+        <info>
+
+        
+        Загрузочный диск можно использовать в качестве root-диска ВМ или подключить к ВМ как дополнительный диск, с которого может быть загружена операционная система.
+        
+
+        </info>
+      
+   
+   
+        
+      - Включите опцию **Подключить диск к инстансу** и выберите нужную ВМ в поле **Выберите инстанс**.
+      
+   
 
    1. Нажмите кнопку **Создать диск**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. {linkto(../../../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create)[text=Создайте диск]}, если он еще не создан. Сохраните его ID.
-1. {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk)[text=Подключите диск]} к ВМ.
 
-{/tab}
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. [Создайте диск](../../../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create), если он еще не создан. Сохраните его ID.
+1. [Подключите диск](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk) к ВМ.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-{note:info}
-Создание диска без привязки ВМ описано в разделе {linkto(../../../../../computing/iaas/instructions/volumes#iaas-volumes)[text=Диски]}.
-{/note}
+<info>
 
-## {heading(Просмотр журнала событий)[id=iaas-vm-manage-view-logs]}
+
+Создание диска без привязки ВМ описано в разделе [Диски](../../../../../computing/iaas/instructions/volumes#iaas-volumes).
+
+</info>
+
+## Просмотр журнала событий {params[number=1.13;position=prefix;anchor=iaas-vm-manage-view-logs]}
 
 Журнал событий содержит информацию об изменении состояния ВМ и о действиях пользователя.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=Установите]} клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
+
+1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack и пройдите аутентификацию в проекте, если этого еще не сделано.
 1. Выполните нужную команду.
 
    - Просмотреть журнал событий (расширенный формат):
@@ -665,16 +794,15 @@ systemctl status qemu-guest-agent
 - `create` — создание ВМ;
 - `live-migration` — миграция ВМ.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Перенос ВМ в другой проект)[id=iaas-vm-manage-transfer]}
+## Перенос ВМ в другой проект {params[number=1.14;position=prefix;anchor=iaas-vm-manage-transfer]}
 
 Перенос виртуальной машины между проектами выполняется через создание копии ее диска и запуск новой ВМ из этой копии.
 
-1. {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create)[text=Создайте]} копию диска ВМ в виде образа.
-1. {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-export)[text=Экспортируйте]} созданный образ для дальнейшего использования.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в который нужно перенести ВМ.
-1. {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import)[text=Импортируйте]} образ в нужный проект.
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Разверните]} новую ВМ из образа.
+1. [Создайте](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create) копию диска ВМ в виде образа.
+1. [Экспортируйте](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-export) созданный образ для дальнейшего использования.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в который нужно перенести ВМ.
+1. [Импортируйте](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import) образ в нужный проект.
+1. [Разверните](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) новую ВМ из образа.

@@ -1,43 +1,68 @@
 Төменде Terraform манифестін орналастыру жүйесімен тестілеуге арналған API әдістері сипатталған.
 
-## {heading(Terraform манифестін орналастыру жүйесіне жүктеу)[id=upload_terraform_manifest]}
+## Terraform манифестін орналастыру жүйесіне жүктеу {params[anchor=upload_terraform_manifest]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сұрау Terraform манифестін орналастыру жүйесіне жүктейді.
 
 `plans/<ЖОСПАР_АТЫ>/deployment/deploy.tf` манифестін жүктеу сұрауының параметрлері:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Мәні
-
-|Сұрау әдісі
-|`POST`
-
-|Сұрау жолы
-|`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/config/<МАНИФЕСТ_АТЫ>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау әдісі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау жолы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/config/<МАНИФЕСТ_АТЫ>`
 
 Мұнда:
 
 * `<VK_CLOUD_ХОСТЫ>` — VK Cloud платформасының домендік атауы (`https://cloud.vk.ru`).
-* `<МАНИФЕСТ_АТЫ>` — орналастыру жүйесіндегі манифест атауы
+* `<МАНИФЕСТ_АТЫ>` — орналастыру жүйесіндегі манифест атауы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау денесі (`--data-binary`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`plans/<ЖОСПАР_АТЫ>/deployment/deploy.tf` манифестінің мазмұны.
 
-|Сұрау денесі (`--data-binary`)
-|`plans/<ЖОСПАР_АТЫ>/deployment/deploy.tf` манифестінің мазмұны.
-
-Егер тестілеу үшін провайдерлердің қосымша ресурстары қажет болса, оларды сұрау денесіне қосу керек
-
-|`x-auth-token`
-|`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау токені
-|===
+Егер тестілеу үшін провайдерлердің қосымша ресурстары қажет болса, оларды сұрау денесіне қосу керек</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау токені</p></td>
+</tr>
+</tbody>
+</table>
 
 Сұрау мысалы:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 \
@@ -45,9 +70,10 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 --data-binary "@deploy.tf"
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 ^
@@ -55,140 +81,199 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 --data-binary "@deploy.tf"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Жауаптың HTTP-кодтары:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Сипаттамасы
-
-|201
-|Манифест жүктелді немесе жаңартылды
-
-|400, 500
-|Сұрауды орындау қатесі
-
-|401
-|Авторизация қатесі
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Манифест жүктелді немесе жаңартылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрауды орындау қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Авторизация қатесі</p></td>
+</tr>
+</tbody>
+</table>
 
 Орналастыру жүйесінде бұрыннан бар манифест атауымен сұрау жіберілгенде, осы манифесттің конфигурациясы жаңартылады. Манифесттің бұрын жүктелген барлық конфигурациялары Terraform-ның дұрыс жұмыс істеуін қамтамасыз ету үшін орналастыру жүйесінде сақталады.
 
-## {heading(Terraform манифестінің ағымдағы конфигурациясын тексеру)[id=check_terraform_configuration]}
+## Terraform манифестінің ағымдағы конфигурациясын тексеру {params[anchor=check_terraform_configuration]}
 
 Сұрау сұрауда көрсетілген Terraform манифестінің ағымдағы конфигурациясын қайтарады.
 
 Сұрау параметрлері:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Мәні
-
-|Сұрау әдісі
-|`GET`
-
-|Сұрау жолы
-|`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/config/<МАНИФЕСТ_АТЫ>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау әдісі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GET`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау жолы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/config/<МАНИФЕСТ_АТЫ>`
 
 Мұнда:
 
 * `<VK_CLOUD_ХОСТЫ>` — VK Cloud платформасының домендік атауы (`https://cloud.vk.ru`).
-* `<МАНИФЕСТ_АТЫ>` — орналастыру жүйесіндегі манифест атауы
-
-|`x-auth-token`
-|`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті
-|===
+* `<МАНИФЕСТ_АТЫ>` — орналастыру жүйесіндегі манифест атауы</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті</p></td>
+</tr>
+</tbody>
+</table>
 
 Сұрау мысалы:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 \
 -H 'x-auth-token: <ҚАТЫНАУ_ТОКЕНІ>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 ^
 -H "x-auth-token: <ҚАТЫНАУ_ТОКЕНІ>"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Жауаптың HTTP-кодтары:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау орындалды.
 
-|200
-|Сұрау орындалды.
+Сұрауға жауап көрсетілген Terraform манифестінің ағымдағы конфигурациясын қамтиды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Авторизация қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Манифест табылмады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрауды орындау қатесі</p></td>
+</tr>
+</tbody>
+</table>
 
-Сұрауға жауап көрсетілген Terraform манифестінің ағымдағы конфигурациясын қамтиды
-
-|401
-|Авторизация қатесі
-
-|404
-|Манифест табылмады
-
-|500
-|Сұрауды орындау қатесі
-|===
-
-## {heading(Сервис инстансын жасау)[id=create_service_instance]}
+## Сервис инстансын жасау {params[anchor=create_service_instance]}
 
 Сұрау Terraform манифестінің ағымдағы конфигурациясына сәйкес ресурстарды жасайды.
 
 Сервис инстансын жасау сұрауының параметрлері:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Мәні
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау әдісі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау жолы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/object`
 
-|Сұрау әдісі
-|`POST`
-
-|Сұрау жолы
-|`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/object`
-
-Мұнда `<VK_CLOUD_ХОСТЫ>` — VK Cloud платформасының домендік атауы (`https://cloud.vk.ru`)
-
-|`Content-Type`
-|`application/json`
-
-|Сұрау денесі (`--data`)
-
-|Келесі параметрлер көрсетілуі тиіс:
+Мұнда `<VK_CLOUD_ХОСТЫ>` — VK Cloud платформасының домендік атауы (`https://cloud.vk.ru`)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Content-Type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`application/json`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау денесі (`--data`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Келесі параметрлер көрсетілуі тиіс:
 
 * `uuid` — UUID4 генераторы көмегімен жасалған сервис инстансының идентификаторы.
 * `config` — орналастыру жүйесіндегі манифест атауы.
-* `vars` — манифесттің сыртқы кіріс айнымалылары. Тарифтік жоспарды конфигурациялау шеберінде пайдаланушының әрекеттерін имитациялау үшін мұндай айнымалылардың мәндерін сұрау денесінде орнату
-
-|`x-auth-token`
-|`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті
-|===
+* `vars` — манифесттің сыртқы кіріс айнымалылары. Тарифтік жоспарды конфигурациялау шеберінде пайдаланушының әрекеттерін имитациялау үшін мұндай айнымалылардың мәндерін сұрау денесінде орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті</p></td>
+</tr>
+</tbody>
+</table>
 
 Сұрау мысалы:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object \
@@ -206,9 +291,10 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
   }'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object ^
@@ -217,9 +303,8 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 --data "{\"uuid\": \"675f6f08-XXXX-f02311f795d7\", \"config\": \"test_1.0\", \"vars\": {\"sub_network\": \"a793470c-XXXX-67af6c178c8e\", \"image_uuid\": \"163ff752-XXXX-b0001e3e65d3\", \"volume_type\": \"ceph-ssd\", \"flavor_uuid\": \"6e61564f-XXXX-08df5fd84514\"}}"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Мұнда:
 
@@ -230,165 +315,237 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 
 Жауаптың HTTP-кодтары:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис инстансы жасалды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрауды орындау қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Авторизация қатесі</p></td>
+</tr>
+</tbody>
+</table>
 
-|201
-|Сервис инстансы жасалды
-
-|400, 500
-|Сұрауды орындау қатесі
-
-|401
-|Авторизация қатесі
-|===
-
-## {heading(Сервис инстансын жою)[id=delete_service_instance]}
+## Сервис инстансын жою {params[anchor=delete_service_instance]}
 
 Сұрау Terraform манифестінің орындалуы нәтижесінде жасалған сервис инстансын жояды
 
 Сұрау параметрлері:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Мәні
-
-|Сұрау әдісі
-|`DELETE`
-
-|Сұрау жолы
-|`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/object/<ОБЪЕКТ_UUID_СЫ>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау әдісі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DELETE`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау жолы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/object/<ОБЪЕКТ_UUID_СЫ>`
 
 Мұнда:
 
 * `<VK_CLOUD_ХОСТЫ>` — VK Cloud платформасының домендік атауы (`https://cloud.vk.ru`).
-* `<ОБЪЕКТ_UUID_СЫ>` — сервис инстансын орналастыру идентификаторы. Мән [сервис инстансын жасау](#create_service_instance) сұрауындағы `uuid` параметріне сәйкес келеді
-
-|`x-auth-token`
-|`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті
-|===
+* `<ОБЪЕКТ_UUID_СЫ>` — сервис инстансын орналастыру идентификаторы. Мән [сервис инстансын жасау](#create_service_instance) сұрауындағы `uuid` параметріне сәйкес келеді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті</p></td>
+</tr>
+</tbody>
+</table>
 
 Сұрау мысалы:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl -v -X DELETE https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 \
 -H 'x-auth-token: <ҚАТЫНАУ_ТОКЕНІ>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl -v -X DELETE https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 ^
 -H "x-auth-token: <ҚАТЫНАУ_ТОКЕНІ>"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Жауаптың HTTP-кодтары:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис инстансы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрауды орындау қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Авторизация қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Манифест табылмады</p></td>
+</tr>
+</tbody>
+</table>
 
-|201
-|Сервис инстансы жойылды
-
-|400, 500
-|Сұрауды орындау қатесі
-
-|401
-|Авторизация қатесі
-
-|404
-|Манифест табылмады
-|===
-
-## {heading(Сервис инстансының күйін тексеру)[id=check_instance_status]}
+## Сервис инстансының күйін тексеру {params[anchor=check_instance_status]}
 
 Сұрау сервис инстансының статусын қайтарады.
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Мәні
-
-|Сұрау әдісі
-|`GET`
-
-|Сұрау жолы
-|`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/object/<ОБЪЕКТ_UUID_СЫ>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау әдісі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GET`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау жолы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/hoe/object/<ОБЪЕКТ_UUID_СЫ>`
 
 Мұнда:
 
 * `<VK_CLOUD_ХОСТЫ>` — VK Cloud платформасының домендік атауы (`https://cloud.vk.ru`).
-* `<ОБЪЕКТ_UUID_СЫ>` — сервис инстансын орналастыру идентификаторы. Мән [сервис инстансын жасау](#create_service_instance) сұрауындағы `uuid` параметріне сәйкес келеді
-
-|`x-auth-token`
-|`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті
-|===
+* `<ОБЪЕКТ_UUID_СЫ>` — сервис инстансын орналастыру идентификаторы. Мән [сервис инстансын жасау](#create_service_instance) сұрауындағы `uuid` параметріне сәйкес келеді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті</p></td>
+</tr>
+</tbody>
+</table>
 
 Сұрау мысалы:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 \
 -H 'x-auth-token: <ҚАТЫНАУ_ТОКЕНІ>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 ^
 -H "x-auth-token: <ҚАТЫНАУ_ТОКЕНІ>"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Жауаптың HTTP-кодтары:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Сипаттамасы
-
-|200
-|Сұрау орындалды.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау орындалды.
 
 Сұрауға жауап сервис инстансының статусын қамтиды (`status`). Мүмкін статустар:
 
 * `applying` — манифест орындалуда, ресурстар жасалу үстінде.
 * `running` — манифест орындалды, сервис инстансы жасалды.
 * `failed` — манифест қатемен аяқталды, сервис инстансы жасалмады.
-* `deleted` — сервис инстансы жойылды
-
-|401
-|Авторизация қатесі
-
-|404
-|Сервис инстансының идентификаторы табылмады
-
-|500
-|Сұрауды орындау қатесі
-|===
+* `deleted` — сервис инстансы жойылды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Авторизация қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис инстансының идентификаторы табылмады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрауды орындау қатесі</p></td>
+</tr>
+</tbody>
+</table>
 
 Сервис инстансын жойғаннан кейін орындалған сұрауға жауап мысалы:
 
@@ -426,77 +583,107 @@ curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f
 * `attempts` — сервис инстансын орналастыру кезінде орындалған қайталама әрекеттер саны.
 * `max_attempts` — қайталама әрекеттердің максималды саны.
 
-## {heading(Сервис инстансының логтерін көру)[id=deploysystemtest_log]}
+## Сервис инстансының логтерін көру {params[anchor=deploysystemtest_log]}
 
 Сұрау сервис инстансының логтерін қайтарады.
 
 Сұрау параметрлері:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Мәні
-
-|Сұрау әдісі
-|`GET`
-
-|Сұрау жолы
-|`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/logs/instance/<ОБЪЕКТ_UUID_СЫ>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Мәні</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау әдісі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GET`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау жолы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<VK_CLOUD_ХОСТЫ>/marketplace/api/infra-api/api/v1-public/logs/instance/<ОБЪЕКТ_UUID_СЫ>`
 
 Мұнда:
 
 * `<VK_CLOUD_ХОСТЫ>` — VK Cloud платформасының домендік атауы (`https://cloud.vk.ru`).
-* `<ОБЪЕКТ_UUID_СЫ>` — сервис инстансын орналастыру идентификаторы. Мән [сервис инстансын жасау](#create_service_instance) сұрауындағы `uuid` параметріне сәйкес келеді
-
-|`x-auth-token`
-|`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті
-|===
+* `<ОБЪЕКТ_UUID_СЫ>` — сервис инстансын орналастыру идентификаторы. Мән [сервис инстансын жасау](#create_service_instance) сұрауындағы `uuid` параметріне сәйкес келеді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ҚАТЫНАУ_ТОКЕНІ>` — API-ға қатынау кілті</p></td>
+</tr>
+</tbody>
+</table>
 
 Сұрау мысалы:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/logs/instance/675f6f08-XXXX-f02311f795d7 \
 -H 'x-auth-token: <ҚАТЫНАУ_ТОКЕНІ>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/logs/instance/675f6f08-XXXX-f02311f795d7 ^
 -H "x-auth-token: <ҚАТЫНАУ_ТОКЕНІ>"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Жауаптың HTTP-кодтары:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрау орындалды.
 
-|200
-|Сұрау орындалды.
-
-Сұрауға жауаптың `message` параметрінде сервис инстансының логтері көрсетіледі
-
-|401
-|Авторизация қатесі
-
-|404
-|Сервис инстансының идентификаторы табылмады
-
-|500
-|Сұрауды орындау қатесі
-|===
+Сұрауға жауаптың `message` параметрінде сервис инстансының логтері көрсетіледі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Авторизация қатесі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис инстансының идентификаторы табылмады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұрауды орындау қатесі</p></td>
+</tr>
+</tbody>
+</table>
 
 Жауап мысалы:
 

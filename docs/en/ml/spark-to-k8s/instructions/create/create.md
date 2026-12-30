@@ -1,6 +1,10 @@
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to create a cluster.
@@ -46,11 +50,15 @@
            - **Registry username**: it can contain only Latin letters, numbers, and special characters `.`, `-`, `_`.
            - **Registry password**: you can come up with a password or generate it.
 
-             {note:warn}
+             <warn>
+
+             
 
              Save the password. If it is lost, it cannot be restored.
 
-             {/note}
+             
+
+             </warn>
 
              Password requirements:
 
@@ -78,7 +86,9 @@
 
         By default, the option is disabled, and the cluster runs until it is deleted, even if there are no Spark jobs running in it. This option is useful to save computing resources during long breaks between running Spark jobs.
 
-      {cut(Examples of the impact of options on the cluster lifecycle)}
+      <details>
+      <summary>Examples of the impact of options on the cluster lifecycle</summary>
+
 
       - Let only the inactivity time before destruction (120 minutes, 2 hours) be configured.
 
@@ -96,7 +106,8 @@
 
         Then, if the cluster is inactive since 13:00, then at 14:00 it will be deleted.
 
-      {/cut}
+      
+      </details>
 
    1. Select the cluster operating mode using the **Private mode** option:
 
@@ -122,7 +133,9 @@
 
       Property descriptions should be correct from the point of view of [YAML syntax](https://yaml.org/spec/).
 
-      {cut(Examples of descriptions of properties and variables)}
+      <details>
+      <summary>Examples of descriptions of properties and variables</summary>
+
 
       - A list of several Spark properties:
 
@@ -141,12 +154,12 @@
         ENV_VAR_3: env_var_3_value
         ```
 
-      {/cut}
+      
+      </details>
 
    1. Click the **Create cluster** button.
 
       Wait for the operation to complete. Creating a cluster can take a long time.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

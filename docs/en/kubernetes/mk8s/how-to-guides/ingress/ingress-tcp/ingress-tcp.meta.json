@@ -1,14 +1,8 @@
 {
-  "title": "Deploying Ingress controller with TCP load balancer",
-  "shortDescription": "How to configure an Ingress controller in conjunction with TCP load balancer.",
-  "metaDescription": "",
-  "sectionTitle": "Deploying Ingress controller with TCP load balancer",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "5790ceac-5ce9-4272-b0c1-2ea9e728b126"
+    "title": "Deploying Ingress controller with TCP load balancer",
+    "shortDescription": "How to configure an Ingress controller in conjunction with TCP load balancer.",
+    "metaDescription": "",
+    "sectionTitle": "Deploying Ingress controller with TCP load balancer",
+    "icon": "",
+    "weight": 1
 }

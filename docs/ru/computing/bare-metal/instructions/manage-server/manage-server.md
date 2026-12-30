@@ -1,8 +1,8 @@
-# {heading(Управление сервером)[id=bare-metal-manage-server]}
+# Управление сервером {params[number=1;position=prefix;anchor=bare-metal-manage-server]}
 
-## {heading(Получение информации о сервере)[id=bare-metal-server-get-info]}
+## Получение информации о сервере {params[number=1.1;position=prefix;anchor=bare-metal-server-get-info]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **Серверы**.
 1. В списке серверов Bare Metal нажмите на имя нужного сервера.
 1. Выберите вкладку с нужной информацией:
@@ -10,12 +10,12 @@
    - **Общая информация**: название, характеристики, идентификатор, текущий статус, зона доступности, IP-адрес, ОС.
    - **Сеть**: к какой сети подключен сервер и параметры подключения.
    - **Подключение**: информация для удаленного подключения к серверу.
-   - **Мониторинг**: просмотр стандартного дашборда {linkto(../../monitoring#bare-metal-monitoring)[text=мониторинга]}.
-   - **Консоль**: управление сервером с помощью {linkto(../../connect/console#bare-metal-console)[text=VNC-консоли]}.
+   - **Мониторинг**: просмотр стандартного дашборда [мониторинга](../../monitoring#bare-metal-monitoring).
+   - **Консоль**: управление сервером с помощью [VNC-консоли](../../connect/console#bare-metal-console).
 
-## {heading(Создание тега для сервера)[id=bare-metal-server-tag-create]}
+## Создание тега для сервера {params[number=1.2;position=prefix;anchor=bare-metal-server-tag-create]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **Серверы**.
 1. Откройте меню сервера одним из способов:
 

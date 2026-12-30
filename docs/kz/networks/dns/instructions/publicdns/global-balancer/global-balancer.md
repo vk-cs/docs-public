@@ -1,22 +1,44 @@
-# {heading(DNS-аймақтар)[id=dns-global-balancer]}
+# DNS-аймақтар {params[number=1;position=prefix;anchor=dns-global-balancer]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:info}
-{linkto(../../../../../networks/dns/concepts/global-balancer#dns-global-balancer)[text=DNS-балансировкаға]} қол жеткізу үшін [техникалық қолдауға](/kz/contacts) хабарласыңыз.
-{/note}
 
-## {heading(Балансировка топтарының тізімін қарау)[id=dns-global-balancer-list]}
+<info>
 
-{include(../../../../../_includes/_global-balancer.md)}
 
-## {heading(Балансировка тобын құру)[id=dns-global-balancer-add]}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{include(../../../../../_includes/_global-balancer.md)}
+</info>
+
+<info>
+
+
+[DNS-балансировкаға](../../../../../networks/dns/concepts/global-balancer#dns-global-balancer) қол жеткізу үшін [техникалық қолдауға](/kz/contacts) хабарласыңыз.
+
+</info>
+
+## Балансировка топтарының тізімін қарау {params[number=1.1;position=prefix;anchor=dns-global-balancer-list]}
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. **DNS** → **DNS-зоналар** бөліміне өтіңіз.
+1. Қажетті DNS-зонаның атауын басыңыз.
+1. **Теңгерімдеу топтары** қойындысына өтіңіз.
+
+
+## Балансировка тобын құру {params[number=1.2;position=prefix;anchor=dns-global-balancer-add]}
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. **DNS** → **DNS-зоналар** бөліміне өтіңіз.
+1. Қажетті DNS-зонаның атауын басыңыз.
+1. **Теңгерімдеу топтары** қойындысына өтіңіз.
+
 
 1. **Топ қосу** батырмасын басыңыз.
 1. **Параметры группы** блогында **Настроить** батырмасын басыңыз.
-1. Топтың атауын көрсетіп, {linkto(../../../../../networks/dns/concepts/global-balancer#dns-global-balancer)[text=балансировка алгоритмін]} таңдаңыз.
+1. Топтың атауын көрсетіп, [балансировка алгоритмін](../../../../../networks/dns/concepts/global-balancer#dns-global-balancer) таңдаңыз.
 1. **Параметры группы** блогында **Настроить** батырмасын басыңыз.
 1. **A-жазбаларды қосу** батырмасын басыңыз.
 1. Ашылған терезеде қажетті жазбаларды белгілеп, **Готово** батырмасын басыңыз.
@@ -25,9 +47,15 @@
     - **Салмақ**: мән неғұрлым үлкен болса, серверге соғұрлым көп сұрау жіберіледі. Тек Weighted Round Robin және Failover group алгоритмдері үшін өзекті.
     - **Мониторинг түрі**: қолжетімділікті тексеру әдісін таңдаңыз.
 
-      {tabs}
-
-      {tab(HTTP/HTTPS)}
+      <tabs>
+      <tablist>
+      <tab>HTTP/HTTPS</tab>
+      <tab>ICMP</tab>
+      <tab>TCP</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       HTTP/HTTPS протоколдары арқылы қолжетімділікті тексеру:
 
@@ -36,21 +64,28 @@
       - **Порт**: пайдаланушылар сіздің қолданбаңызға қосылатын TCP-порт.
       - **Күтілетін жауап коды**: тексеру сәтті болған жағдайда сервер қайтаратын жауап коды.
 
-      {/tab}
-
-      {tab(ICMP)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ICMP протоколы арқылы қолжетімділікті тексеру.
 
-      {/tab}
-
-      {tab(TCP)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       TCP протоколы арқылы қолжетімділікті тексеру. Пайдаланушылар сіздің қолданбаңызға қосылатын **TCP портты** көрсетіңіз.
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
     - **Сұраулар арасындағы интервал**: келесі тексеру сұрауын жібергенге дейін өтуі тиіс уақыт, секундпен.
     - **Күту уақыты**: сервис серверден жауапты күтетін уақыт, секундпен.
@@ -58,19 +93,31 @@
 
 1. **Сохранить** батырмасын басыңыз.
 
-## {heading(Балансировка тобын өңдеу)[id=dns-global-balancer-edit]}
+## Балансировка тобын өңдеу {params[number=1.3;position=prefix;anchor=dns-global-balancer-edit]}
 
-{include(../../../../../_includes/_global-balancer.md)}
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. **DNS** → **DNS-зоналар** бөліміне өтіңіз.
+1. Қажетті DNS-зонаның атауын басыңыз.
+1. **Теңгерімдеу топтары** қойындысына өтіңіз.
+
 
 1. Балансировка тобы үшін ![ ](../../../../../assets/more-icon.svg "inline") батырмасын басып, **Редактировать** тармағын таңдаңыз.
-1. {linkto(#dns-global-balancer-add)[text=Топтың немесе жазбалардың параметрлерін]} өңдеңіз.
+1. [Топтың немесе жазбалардың параметрлерін](#dns-global-balancer-add) өңдеңіз.
 1. **Сохранить** батырмасын басыңыз.
 
-## {heading(Балансировка тобын жою)[id=dns-global-balancer-delete]}
+## Балансировка тобын жою {params[number=1.4;position=prefix;anchor=dns-global-balancer-delete]}
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірден бірнеше топты жоюға болады.
 
-{include(../../../../../_includes/_global-balancer.md)}
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. **DNS** → **DNS-зоналар** бөліміне өтіңіз.
+1. Қажетті DNS-зонаның атауын басыңыз.
+1. **Теңгерімдеу топтары** қойындысына өтіңіз.
+
 
 1. Балансировка тобын мына тәсілдердің бірімен жойыңыз: 
 

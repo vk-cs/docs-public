@@ -1,14 +1,8 @@
 {
-  "title": "Argo CD",
-  "shortDescription": "",
-  "metaDescription": "Managed Containers ішіне Argo CD аддонын орнату: VK Cloud, Terraform, бөлінген worker-түйіндер және жылдам орнату үшін қадамдық нұсқаулық",
-  "sectionTitle": "Argo CD",
-  "icon": "",
-  "weight": 10,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "179cf6cd-d720-4845-b5df-8dad8e4aaf1c"
+    "title": "Argo CD",
+    "shortDescription": "",
+    "metaDescription": "Managed Containers ішіне Argo CD аддонын орнату: VK Cloud, Terraform, бөлінген worker-түйіндер және жылдам орнату үшін қадамдық нұсқаулық",
+    "sectionTitle": "Argo CD",
+    "icon": "",
+    "weight": 10
 }

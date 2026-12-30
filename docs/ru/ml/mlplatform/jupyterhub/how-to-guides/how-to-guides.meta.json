@@ -1,14 +1,8 @@
 {
-  "title": "Практические руководства",
-  "shortDescription": "Примеры использования сервиса JupyterHub",
-  "metaDescription": "Примеры использования сервиса JupyterHub.",
-  "sectionTitle": "Практические руководства",
-  "icon": "",
-  "weight": 5,
-  "uuid": "b886aa8c-1932-4ef5-9657-b95be38a888c",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Практические руководства",
+    "shortDescription": "Примеры использования сервиса JupyterHub",
+    "metaDescription": "Примеры использования сервиса JupyterHub.",
+    "sectionTitle": "Практические руководства",
+    "icon": "",
+    "weight": 5
 }

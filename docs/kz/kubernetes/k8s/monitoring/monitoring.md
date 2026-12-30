@@ -1,6 +1,13 @@
-# {heading(Кластер мониторингі)[id=k8s-monitoring]}
+# Кластер мониторингі {params[number=1;position=prefix;anchor=k8s-monitoring]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes кластерінің күйін бақылау үшін келесі құралдар қолжетімді:
 
@@ -8,29 +15,29 @@ Kubernetes кластерінің күйін бақылау үшін келес�
 
   Олар Kubernetes ресурстары туралы ақпаратты көруге мүмкіндік беретін базалық мониторинг мүмкіндіктерін қамтамасыз етеді.
 
-- {linkto(../concepts/addons-and-settings/addons#k8s-addons-kube-prometheus-stack)[text=Мониторинг аддоны]}.
+- [Мониторинг аддоны](../concepts/addons-and-settings/addons#k8s-addons-kube-prometheus-stack).
 
   Аддон кластер мониторингінің мүмкіндіктерін кеңейтеді:
 
   - Kubernetes-тің көптеген ресурстары, жеке подтарға дейін, бойынша метрикаларды көруге мүмкіндік береді.
   - Метрикалар үшін берілген шектер асқан кезде хабарламалар жіберетін alert-терді қолдайды. Мысалы, кластер ресурстарының қолжетімсіздігін немесе worker-түйіндерде есептеу қуатының жетіспеуін бақылауға болады.
-  - Кластер ресурстарының тұтынылуын {linkto(#k8s-monitoring-forecast-consumption)[text=болжауға]}, болжау графиктерін қарауға және ресурстардың жақын арада таусылуы туралы хабарламаларды алдын ала алуға мүмкіндік береді. Болжау тек VK Tech тарапынан доработкалары бар {linkto(../concepts/versions/components#k8s-components-addons)[text=аддон нұсқаларында]} қолжетімді (нұсқа нөмірінде `vk` бар).
+  - Кластер ресурстарының тұтынылуын [болжауға](#k8s-monitoring-forecast-consumption), болжау графиктерін қарауға және ресурстардың жақын арада таусылуы туралы хабарламаларды алдын ала алуға мүмкіндік береді. Болжау тек VK Tech тарапынан доработкалары бар [аддон нұсқаларында](../concepts/versions/components#k8s-components-addons) қолжетімді (нұсқа нөмірінде `vk` бар).
 
-  Мониторинг аддоны кластерде орнатылған-орнатылмағанын білу үшін, {linkto(../instructions/addons/manage-addons#k8s-manage-addons-view)[text=орнатылған аддондар тізімін қараңыз]}.
+  Мониторинг аддоны кластерде орнатылған-орнатылмағанын білу үшін, [орнатылған аддондар тізімін қараңыз](../instructions/addons/manage-addons#k8s-manage-addons-view).
 
-## {heading(Kubernetes Dashboard пайдалану)[id=k8s-monitoring-kubernetes-dashboard]}
+## Kubernetes Dashboard пайдалану {params[number=1.1;position=prefix;anchor=k8s-monitoring-kubernetes-dashboard]}
 
-1. {linkto(../connect/k8s-dashboard#k8s-k8s-dashboard)[text=Kubernetes Dashboard көмегімен кластерге қосылыңыз]}.
+1. [Kubernetes Dashboard көмегімен кластерге қосылыңыз](../connect/k8s-dashboard#k8s-k8s-dashboard).
 1. Кластер ресурстары туралы деректерді алыңыз:
 
    1. Kubernetes Dashboard интерфейсінің жоғарғы жағындағы ашылмалы тізімнен қажетті namespace-ті таңдаңыз. Әдепкі бойынша `default` namespace-і таңдалған.
    1. Бүйірлік мәзірден қажетті Kubernetes ресурсын таңдаңыз.
 
-## {heading(Кластер метрикаларын көру үшін Grafana-ға қосылу)[id=k8s-monitoring-connect-grafana]}
+## Кластер метрикаларын көру үшін Grafana-ға қосылу {params[number=1.2;position=prefix;anchor=k8s-monitoring-connect-grafana]}
 
-1. Кластерде мониторинг аддоны (`kube-prometheus-stack`) {linkto(../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring)[text=орнатылғанына]} {linkto(../instructions/addons/manage-addons#k8s-manage-addons-view)[text=көз жеткізіңіз]}.
+1. Кластерде мониторинг аддоны (`kube-prometheus-stack`) [орнатылғанына](../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring) [көз жеткізіңіз](../instructions/addons/manage-addons#k8s-manage-addons-view).
 
-1. {linkto(../connect/kubectl#k8s-kubectl-check-connection)[text=Көз жеткізіңіз]}, кластерге `kubectl` көмегімен қосыла алатыныңызға.
+1. [Көз жеткізіңіз](../connect/kubectl#k8s-kubectl-check-connection), кластерге `kubectl` көмегімен қосыла алатыныңызға.
 
 1. Grafana веб-интерфейсіне қол жеткізіңіз:
 
@@ -40,11 +47,15 @@ Kubernetes кластерінің күйін бақылау үшін келес�
       kubectl -n prometheus-monitoring port-forward service/kube-prometheus-stack-grafana 8001:80
       ```
 
-      {note:warn}
+      <warn>
+
+      
 
       Бұл сессияны жаппаңыз, әйтпесе Grafana веб-интерфейсіне қолжеткізу жоғалады.
 
-      {/note}
+      
+
+      </warn>
 
    1. Команда шығысы бойынша Grafana-ға қол жеткізу үшін `kubectl` ашқан портты анықтаңыз.
 
@@ -63,7 +74,7 @@ Kubernetes кластерінің күйін бақылау үшін келес�
 
       Grafana кіру беті ашылады.
 
-1. Grafana-ға кіріңіз. Аддон қандай параметрлермен {linkto(../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring)[text=орнатылғанына]} байланысты мыналардың бірін пайдаланыңыз:
+1. Grafana-ға кіріңіз. Аддон қандай параметрлермен [орнатылғанына](../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring) байланысты мыналардың бірін пайдаланыңыз:
 
    - `admin` логині мен уақытша құпиясөз. Құпиясөзді алғашқы кіруден кейін ауыстыру қажет болады.
    - `admin` логині мен Kubernetes құпиясынан алынған тұрақты құпиясөз.
@@ -72,32 +83,39 @@ Kubernetes кластерінің күйін бақылау үшін келес�
 
 Grafana-мен жұмыс туралы толығырақ [ресми құжаттамадан](https://grafana.com/docs/grafana/latest/) қараңыз.
 
-## {heading(Кластер ресурстарының тұтынылуын болжау)[id=k8s-monitoring-forecast-consumption]}
+## Кластер ресурстарының тұтынылуын болжау {params[number=1.3;position=prefix;anchor=k8s-monitoring-forecast-consumption]}
 
 VK Tech доработкалары бар `kube-prometheus-stack` мониторинг аддонына кластердің белгілі бір ресурстары берілген уақыттан кейін таусылады деп болжанған жағдайда хабарламалар жіберуге арналған alert-тер ендірілген. Сондай-ақ бұл аддон Grafana-да ресурстар тұтынылуының ағымдағы болжамдары көрсетілетін дашбордтарды ұсынады.
 
 Аддон болжамдарды [сызықтық регрессия әдісімен](https://prometheus.io/docs/prometheus/latest/querying/functions/#predict_linear) жасайды: берілген кезең шегінде белгілі бір аралықпен жиналған метрика мәндері бойынша сызықтық функция құрылады; болжам осы функцияның болашақтағы берілген уақыттан кейінгі мәні ретінде есептеледі. Алынған мән Kubernetes объектісіндегі ресурс сыйымдылығының ең жоғарғы мәнінен пайызбен өрнектеледі.
 
-{note:warn}
-master-түйіндері объектілері үшін болжау орындалмайды.
-{/note}
+<warn>
 
-1. Кластерде VK Tech доработкалары бар (нұсқа нөмірінде `vk` жұрнағы бар) `kube-prometheus-stack` мониторинг аддонының нұсқасы {linkto(../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring)[text=орнатылғанына]} {linkto(../instructions/addons/manage-addons#k8s-manage-addons-view)[text=көз жеткізіңіз]}.
-1. `kube-prometheus-stack` аддоны кодының өңдеу бетіне {linkto(../instructions/addons/manage-addons#k8s-manage-addons-edit-code)[text=өтіңіз]} және кодтағы `grafana.alerts.enabled` параметрі `true` мәніне тең екеніне көз жеткізіңіз. Бұл мән параметрге аддонды орнату кезінде беріледі.
+
+master-түйіндері объектілері үшін болжау орындалмайды.
+
+</warn>
+
+1. Кластерде VK Tech доработкалары бар (нұсқа нөмірінде `vk` жұрнағы бар) `kube-prometheus-stack` мониторинг аддонының нұсқасы [орнатылғанына](../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring) [көз жеткізіңіз](../instructions/addons/manage-addons#k8s-manage-addons-view).
+1. `kube-prometheus-stack` аддоны кодының өңдеу бетіне [өтіңіз](../instructions/addons/manage-addons#k8s-manage-addons-edit-code) және кодтағы `grafana.alerts.enabled` параметрі `true` мәніне тең екеніне көз жеткізіңіз. Бұл мән параметрге аддонды орнату кезінде беріледі.
 1. Егер бұл параметр `false` болып өзгертілсе, оны `true` етіп түзетіп, жаңартылған баптауларды сақтаңыз.
 
-   {note:warn}
-   `grafana.alerts.enabled` параметрі өшірілген болса немесе әдепкі баптаулармен үйлеспейтін басқа өзгерістер енгізілсе, ресурстардың таусылуы туралы хабарламалар жіберілуіне кепілдік берілмейді.
-   {/note}
+   <warn>
 
-1. {linkto(#k8s-monitoring-connect-grafana)[text=Grafana-ға кіріңіз]}.
+   
+   `grafana.alerts.enabled` параметрі өшірілген болса немесе әдепкі баптаулармен үйлеспейтін басқа өзгерістер енгізілсе, ресурстардың таусылуы туралы хабарламалар жіберілуіне кепілдік берілмейді.
+   
+
+   </warn>
+
+1. [Grafana-ға кіріңіз](#k8s-monitoring-connect-grafana).
 1. Бүйірлік мәзірден **Dashboards** бөліміне өтіңіз.
 1. **VK Cloud** бөліміндегі дашбордтар тізімінен **K8s Resources Prediction** дашбордын ашыңыз.
 1. Ресурстар тұтынылуының қолжетімді болжамдарын қараңыз:
 
    - **CPU Leaders**: worker-түйіндерінің CPU тұтыну болжамы.
    - **Memory Leaders**: worker-түйіндерінің RAM тұтыну болжамы.
-   - **Persistent Volume Leaders**: тұрақты томдағы ({linkto(../reference/pvs-and-pvcs#k8s-pvs-and-pvcs)[text=PV]}) орын тұтыну болжамы.
+   - **Persistent Volume Leaders**: тұрақты томдағы ([PV](../reference/pvs-and-pvcs#k8s-pvs-and-pvcs)) орын тұтыну болжамы.
    - **Inode Leaders**: тұрақты томдағы индекс дескрипторларының (inode) тұтынылу болжамы.
 
 1. (Опционалды) Grafana басқару элементтері арқылы болжамдардың өзіңізге ыңғайлы көрсетілуін баптаңыз.

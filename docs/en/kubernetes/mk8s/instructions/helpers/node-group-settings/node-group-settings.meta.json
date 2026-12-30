@@ -1,14 +1,8 @@
 {
-  "title": "Worker node group settings",
-  "shortDescription": "List of all worker node group settings",
-  "metaDescription": "",
-  "sectionTitle": "Worker node group settings",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "cb8d47c8-a799-4444-a0cf-de647df16a50"
+    "title": "Worker node group settings",
+    "shortDescription": "List of all worker node group settings",
+    "metaDescription": "",
+    "sectionTitle": "Worker node group settings",
+    "icon": "",
+    "weight": 2
 }

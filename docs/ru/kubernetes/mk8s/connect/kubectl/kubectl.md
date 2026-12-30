@@ -1,4 +1,4 @@
-# {heading(Подключение к кластеру с помощью kubectl)[id=mk8s-kubectl]}
+# Подключение к кластеру с помощью kubectl {params[number=1;position=prefix;anchor=mk8s-kubectl]}
 
 Утилита `kubectl` позволяет выполнять весь спектр операций по управлению кластером Kubernetes из командной строки. Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/reference/kubectl/).
 
@@ -6,22 +6,35 @@
 Способ подключения к кластеру зависит от его IP-адреса:
 
 * Если кластеру назначен внешний IP-адрес, можно подключиться к нему с любого хоста, имеющего доступ в интернет.
-* Если кластеру назначен только внутренний IP-адрес, то можно подключиться к нему только с хоста в {var(cloud)} — виртуальной машины, которая находится в той же подсети, что и кластер.
+* Если кластеру назначен только внутренний IP-адрес, то можно подключиться к нему только с хоста в VK Cloud — виртуальной машины, которая находится в той же подсети, что и кластер.
 
-## {heading(Подготовительные шаги)[id=mk8s-kubectl-before-work]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-kubectl-before-work]}
 
 1. На хосте, с которого планируется подключаться к кластеру, установите `kubectl`, если утилита еще не установлена.
 
-   {note:warn}
+   <warn>
+
+   
    Убедитесь, что минорная версия `kubectl` отличается не более чем на единицу от минорной версии кластера, к которому вы подключаетесь. Например, `kubectl` версии 1.32 корректно работает с кластерами версий 1.**31**, 1.**32** и 1.**33**.
 
    Подробнее в [официальной документации Kubernetes](https://kubernetes.io/releases/version-skew-policy/#kubectl).
-   {/note}
+   
+
+   </warn>
 
 
-   {tabs}
-
-   {tab(Linux (curl))}
+   <tabs>
+   <tablist>
+   <tab>Linux (curl)</tab>
+   <tab>Linux (apt)</tab>
+   <tab>Linux (yum)</tab>
+   <tab>macOS (curl)</tab>
+   <tab>macOS (Homebrew)</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. Загрузите нужную версию `kubectl`.
 
@@ -49,9 +62,12 @@
        kubectl version
        ```
 
-   {/tab}
-
-   {tab(Linux (apt))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Подключите репозиторий Kubernetes:
 
@@ -83,9 +99,13 @@
        sudo apt-get install -y kubectl
        ```
 
-       {note:info}
+       <info>
+
+       
        Получить список всех доступных для установки версий можно с помощью команды `sudo apt-cache policy kubectl`.
-       {/note}
+       
+
+       </info>
 
     1. Проверьте версию `kubectl`, выполнив команду:
 
@@ -93,9 +113,12 @@
        kubectl version
        ```
 
-   {/tab}
-
-   {tab(Linux (yum))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Подключите репозиторий Kubernetes. Пример команд для кластеров версии 1.33.0:
 
@@ -116,9 +139,13 @@
        sudo yum install -y kubectl
        ```
 
-       {note:info}
+       <info>
+
+       
        Получить список всех доступных для установки версий можно с помощью команды `yum --showduplicates list kubectl`.
-       {/note}
+       
+
+       </info>
 
     1. Проверьте версию `kubectl`, выполнив команду:
 
@@ -126,9 +153,12 @@
        kubectl version
        ```
 
-   {/tab}
-
-   {tab(macOS (curl))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Загрузите нужную версию `kubectl`.
 
@@ -164,9 +194,12 @@
        kubectl version
        ```
 
-   {/tab}
-
-   {tab(macOS (Homebrew))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Выполните одну из команд установки:
 
@@ -185,9 +218,12 @@
        ```console
        kubectl version
        ```
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Загрузите нужную версию `kubectl`.
 
@@ -202,12 +238,16 @@
        1. Перейдите в раздел меню **Пуск -> Этот компьютер -> Свойства -> Дополнительные параметры системы -> Переменные среды -> Системные переменные**.
        1. Измените значение переменной `PATH`, добавив путь к директории с файлом `kubectl.exe`.
 
-       {note:info}
+       <info>
+
+       
        Docker Desktop for Windows добавляет собственную версию `kubectl` в переменную окружения `PATH`. Если установлен Docker Desktop:
 
        * либо укажите путь к загруженному файлу перед записью, добавленной установщиком Docker Desktop;
        * либо удалите `kubectl`, поставляемый вместе с Docker Desktop.
-       {/note}
+       
+
+       </info>
 
     1. Проверьте версию `kubectl`, выполнив команду:
 
@@ -215,31 +255,200 @@
        kubectl version
        ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-
-1. Подготовьте все необходимое для подключения с использованием {linkto(../../concepts/access-management#mk8s-access-management)[text=Single Sign-On (SSO)]}.
+1. Подготовьте все необходимое для подключения с использованием [Single Sign-On (SSO)](../../concepts/access-management#mk8s-access-management).
 
     1. На хосте, с которого планируется подключаться к кластеру, установите `client-keystone-auth`, если плагин еще не установлен:
 
-       {include(/ru/_includes/_client-keystone-auth.md)}
+       
+       <tabs>
+       <tablist>
+       <tab>Linux (bash)</tab>
+       <tab>macOS (zsh)</tab>
+       <tab>Windows (PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
+       
+       1. Установите пакеты `zip` и `unzip`, если они не установлены:
+       
+          ```console
+          sudo apt install zip unzip
+          ```
+       
+       1. В терминале выполните команду:
+       
+          ```console
+          curl -sSL \
+            https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+          | bash
+          ```
+       
+          Начнется установка утилиты `keystone-auth`.
+       
+       1. Если вы используете командную оболочку, отличную от `bash`, добавьте путь до утилиты в переменную окружения `PATH`.
+       
+       1. Перезапустите командную оболочку или выполните команду `source`.
+       
+          Подсказка с нужными командами будет выведена после окончания установки.
+       
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
+       
+       1. В терминале выполните команду:
+       
+          ```console
+          curl -sSL \
+            https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+          | bash
+          ```
+       
+          Начнется установка утилиты `keystone-auth`.
+       
+       1. Если вы используете командную оболочку, отличную от `zsh`, добавьте путь до утилиты в переменную окружения `PATH`.
+       
+       1. Перезапустите командную оболочку или выполните команду `source`.
+       
+          Подсказка с нужными командами будет выведена после окончания установки.
+       
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
+       
+       1. В PowerShell выполните команду:
+       
+          ```console
+          iex (New-Object System.Net.WebClient).DownloadString( `
+          'https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/windows/client-install.ps1' `
+          )
+       
+          ```
+       
+          Начнется установка утилиты `keystone-auth`.
+       
+       1. Подтвердите добавление директории с утилитой в переменную окружения `PATH`, введя `Y` в ответ на запрос:
+       
+          ```text
+          Add client-keystone-auth installation dir to your PATH? [Y/n]
+          ```
+       
+       
+       
+       </tabpanel>
+       </tabs>
 
-    1. Проверьте, что у вас есть {linkto(../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=необходимая роль]} для работы с кластерами Kubernetes. Если такой роли нет, попросите владельца или суперадминистратора проекта добавить ее вам.
-    1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=Активируйте]} доступ по API.
+    1. Проверьте, что у вас есть [необходимая роль](../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) для работы с кластерами Kubernetes. Если такой роли нет, попросите владельца или суперадминистратора проекта добавить ее вам.
+    1. [Активируйте](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate) доступ по API.
 
 
-## {heading(Подключение к кластеру)[id=mk8s-kubectl-connect]}
-
-{include(/ru/_includes/_kubeconfig.md)[tags=novariables,variables]}
+## Подключение к кластеру {params[number=1.2;position=prefix;anchor=mk8s-kubectl-connect]}
 
 
-## {heading(Проверка подключения к кластеру)[id=mk8s-kubectl-check-connection]}
+Выполните действия на хосте, с которого планируется подключаться к кластеру:
 
-{tabs}
+1. Загрузите файл конфигурации кластера:
 
-{tab(Версия Kubernetes 1.23 и выше)}
+    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud под аккаунтом пользователя, который будет подключаться к кластеру.
+    1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
+    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
+    1. Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Получить Kubeconfig для доступа к кластеру**.
+
+   Файл конфигурации автоматически создается для каждого нового кластера и имеет имя в формате `<ИМЯ_КЛАСТЕРА>_kubeconfig.yaml`.
+
+   Далее предполагается, что загруженный файл имеет имя `kubernetes-cluster-1234_kubeconfig.yaml` и находится в директории `C:\Users\user\.kube` (для Windows) или `/home/user/.kube` (для Linux и macOS). Скорректируйте приведенные ниже команды при необходимости.
+
+1. Файл конфигурации содержит чувствительную информацию, которая не должна быть доступна другим пользователям. Ограничьте права доступа к этому файлу:
+
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   sudo chmod 0600 /home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   icacls.exe 'C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml' `
+     /c /t `
+     /Inheritance:d `
+     /Remove:g BUILTIN\Administrators Everyone Users `
+     /Grant:r ${env:UserName}:RW
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>
+
+1. Укажите путь к файлу конфигурации в переменной среды окружения `$KUBECONFIG`:
+
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   export KUBECONFIG=/home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   $env:KUBECONFIG = 'C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml'
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>
+      
+
+
+
+## Проверка подключения к кластеру {params[number=1.3;position=prefix;anchor=mk8s-kubectl-check-connection]}
+
+<tabs>
+<tablist>
+<tab>Версия Kubernetes 1.23 и выше</tab>
+<tab>Версия Kubernetes 1.22 и ниже</tab>
+</tablist>
+<tabpanel>
+
+
 
 На хосте:
 
@@ -249,13 +458,14 @@
    kubectl cluster-info
    ```
 
-1. Введите пароль пользователя от личного кабинета {var(cloud)}.
+1. Введите пароль пользователя от личного кабинета VK Cloud.
 
-   Это необходимо для {linkto(../../concepts/access-management#mk8s-access-management)[text=аутентификации]} при подключении к кластеру.
+   Это необходимо для [аутентификации](../../concepts/access-management#mk8s-access-management) при подключении к кластеру.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Версия Kubernetes 1.22 и ниже)}
+
 
 Выполните команду на хосте:
 
@@ -263,9 +473,8 @@
 kubectl cluster-info
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Если кластер работает нормально и `kubectl` настроен на работу с ним, будет выведена похожая информация:
 

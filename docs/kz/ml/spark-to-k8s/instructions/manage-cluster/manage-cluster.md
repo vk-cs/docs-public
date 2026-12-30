@@ -1,14 +1,25 @@
-# {heading(Spark кластерін басқару)[id=mlspark-instructions-manage-cluster]}
+# Spark кластерін басқару {params[number=1;position=prefix;anchor=mlspark-instructions-manage-cluster]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Кластерді іске қосу)[id=mlspark-instructions-manage-cluster-launch]}
 
-{tabs}
+<info>
 
-{tab(Личный кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Кластерді іске қосу {params[number=1.1;position=prefix;anchor=mlspark-instructions-manage-cluster-launch]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **ML Platform** → **Spark в k8s** бөліміне өтіңіз.
 1. Әрекеттердің бірін орындаңыз:
@@ -16,17 +27,20 @@
    - Қажетті кластер үшін ![ ](/kz/assets/more-icon.svg "inline") белгішесін басып, **Запустить** тармағын таңдаңыз.
 1. Операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Кластерді тоқтату {params[number=1.2;position=prefix;anchor=mlspark-instructions-manage-cluster-stop]}
 
-## {heading(Кластерді тоқтату)[id=mlspark-instructions-manage-cluster-stop]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **ML Platform** → **Spark в k8s** бөліміне өтіңіз.
 1. Әрекеттердің бірін орындаңыз:
@@ -34,44 +48,58 @@
    - Қажетті кластер үшін ![ ](/kz/assets/more-icon.svg "inline") белгішесін басып, **Остановить** тармағын таңдаңыз.
 1. Операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Кластер туралы ақпаратты алу {params[number=1.3;position=prefix;anchor=mlspark-instructions-manage-cluster-get-info]}
 
-## {heading(Кластер туралы ақпаратты алу)[id=mlspark-instructions-manage-cluster-get-info]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **ML Platform** → **Spark в k8s** бөліміне өтіңіз.
 1. Қажетті кластердің атауын басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## master-түйіндер үшін виртуалды машина түрін өзгерту {params[number=1.4;position=prefix;anchor=mlspark-instructions-manage-cluster-change-vmtype]}
 
-## {heading(master-түйіндер үшін виртуалды машина түрін өзгерту)[id=mlspark-instructions-manage-cluster-change-vmtype]}
+<warn>
 
-{note:warn}Виртуалды машина түрін тек кластер іске қосылған кезде ғана өзгертуге болады.{/note}
+Виртуалды машина түрін тек кластер іске қосылған кезде ғана өзгертуге болады.
+
+</warn>
 
 Өзгерту процесі [Кластер түйіндерін масштабтау](/kz/kubernetes/mk8s/concepts/scale) бөлімінде толық сипатталған.
 
-## {heading(Кластерге қосылу)[id=mlspark-instructions-manage-cluster-connect]}
+## Кластерге қосылу {params[number=1.5;position=prefix;anchor=mlspark-instructions-manage-cluster-connect]}
 
-{note:warn}Кластерге қосылу үшін kubectl конфигурация файлын және кілттік жұпты пайдаланбаңыз.{/note}
+<warn>
 
-Кластерге қосылу үшін {var(cloud)} жеке кабинетінде немесе Cloud ML Platform кітапханасында қолжетімділік токендерін пайдаланыңыз. Токендерді жасау процесі [Аутентификация и авторизация](/kz/ml/spark-to-k8s/ml-platform-library/authz) бөлімінде толық сипатталған.
+Кластерге қосылу үшін kubectl конфигурация файлын және кілттік жұпты пайдаланбаңыз.
 
-## {heading(Кластерді жою)[id=mlspark-instructions-manage-cluster-delete]}
+</warn>
 
-{tabs}
+Кластерге қосылу үшін VK Cloud жеке кабинетінде немесе Cloud ML Platform кітапханасында қолжетімділік токендерін пайдаланыңыз. Токендерді жасау процесі [Аутентификация и авторизация](/kz/ml/spark-to-k8s/ml-platform-library/authz) бөлімінде толық сипатталған.
 
-{tab(Личный кабинет)}
+## Кластерді жою {params[number=1.6;position=prefix;anchor=mlspark-instructions-manage-cluster-delete]}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **ML Platform** → **Spark в k8s** бөліміне өтіңіз.
 1. Әрекеттердің бірін орындаңыз:
@@ -79,6 +107,5 @@
    - Қажетті кластер үшін ![ ](/kz/assets/more-icon.svg "inline") белгішесін басып, **Удалить** тармағын таңдаңыз.
 1. Операцияның орындалуын растаңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

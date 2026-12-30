@@ -1,16 +1,19 @@
-## {heading(Viewing information about a service instance)[id=marketplace-pr-instance-manage-view]}
+## Viewing information about a service instance {params[anchor=marketplace-pr-instance-manage-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Marketplace** → **My services**.
 1. Open the service instance page by clicking on its name in the list.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Possible service instance statuses:
 
@@ -25,16 +28,20 @@ Possible service instance statuses:
 - **Inactive** — the service instance has been deactivated. The deactivated instance of the service is unavailable for use.
 - **Resuming** — service instance in the process of [activation](#marketplace-pr-instance-manage-active).
 
-## {heading(Activating a service instance)[id=marketplace-pr-instance-manage-active]}
+## Activating a service instance {params[anchor=marketplace-pr-instance-manage-active]}
 
 Activation will be required:
 
 - when [tariffication](../../tariffication) is prepaid;
 - after replenishment of the project account, if the service instance was deactivated due to lack of funds.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Marketplace** → **My services**.
@@ -42,15 +49,18 @@ Activation will be required:
 1. Go to **Service properties** tab.
 1. Click the **Activate** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing the tariff plan {params[anchor=marketplace-pr-instance-manage-edit]}
 
-## {heading(Editing the tariff plan)[id=marketplace-pr-instance-manage-edit]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Marketplace** → **My services**.
@@ -59,15 +69,18 @@ Activation will be required:
 1. Click the **Set up a tariff** button.
 1. Specify the new values of the tariff options and click **Connect the tariff** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Changing the tariff plan {params[anchor=marketplace-pr-instance-manage-change]}
 
-## {heading(Changing the tariff plan)[id=marketplace-pr-instance-manage-change]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Marketplace** → **My services**.
@@ -76,17 +89,20 @@ Activation will be required:
 1. Click the **Choose a tariff** button.
 1. Specify the new tariff plan and click **Connect the tariff** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 The update of the service instance will begin, the process may take a long time. If the update has completed with the status **Update error**, [updating access](#marketplace-pr-instance-manage-active) to a service instance.
 
-## {heading(Updating access to a service instance)[id=marketplace-pr-instance-manage-update-access]}
+## Updating access to a service instance {params[anchor=marketplace-pr-instance-manage-update-access]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Marketplace** → **My services**.
@@ -97,17 +113,20 @@ The update of the service instance will begin, the process may take a long time.
 
    An email to update access to the service instance will be sent to the user's email.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Recreating or re-updating a service instance)[id=marketplace-pr-instance-manage-update-service]}
+## Recreating or re-updating a service instance {params[anchor=marketplace-pr-instance-manage-update-service]}
 
 The operation is available if the service instance is in the status **Creation error** or **Update error**.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Marketplace** → **My services**.
@@ -115,15 +134,18 @@ The operation is available if the service instance is in the status **Creation e
 1. Go to the **Service properties** tab.
 1. Click the **Retry** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a service instance {params[anchor=marketplace-pr-instance-manage-delete]}
 
-## {heading(Deleting a service instance)[id=marketplace-pr-instance-manage-delete]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Marketplace** → **My services**.
@@ -134,6 +156,5 @@ The operation is available if the service instance is in the status **Creation e
 
    The service instance will be deleted, but will remain in the general list.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

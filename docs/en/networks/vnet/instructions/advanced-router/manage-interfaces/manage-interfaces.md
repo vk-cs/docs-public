@@ -2,17 +2,27 @@ To connect the router to subnets, you need to add interfaces. To connect the rou
 
 ## Adding interfaces of advanced router
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{note:info}
+
+<info>
+
+
 
 You can also [connect a subnet to the router](../../net) in the **Cloud networks** → **Networks** section of your management console.
 
-{/note}
+</info>
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Interfaces** tab.
 1. Click the **Add interface** button.
@@ -32,19 +42,26 @@ As a result:
 - The added interface will appear in the list of interfaces.
 - The selected subnet will be connected to the router.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Removing interfaces of advanced router
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: you can remove several interfaces at once by selecting them using the checkboxes.
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Interfaces** tab.
 1. Remove the interface in one of the following ways:
@@ -58,6 +75,5 @@ As a result:
 - The interface will be removed.
 - The interface subnet will be disconnected form the router.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

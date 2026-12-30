@@ -1,6 +1,6 @@
-# {heading(Ролевая модель управления доступом)[id=iam-concepts-rolesandpermissions]}
+# Ролевая модель управления доступом {params[number=1;position=prefix;anchor=iam-concepts-rolesandpermissions]}
 
-Сразу после создания {linkto(../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=проекта]} в нем присутствует только один пользователь — его владелец. Этот пользователь может {linkto(../../../../tools-for-using-services/account/instructions/project-settings/invite#tools-account-project-invite)[text=приглашать]} в проект других участников, назначив им роли и разрешения. Роли и разрешения определяют доступные пользователю права при работе с функциональностью личного кабинета и с облачными сервисами.
+Сразу после создания [проекта](../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) в нем присутствует только один пользователь — его владелец. Этот пользователь может [приглашать](../../../../tools-for-using-services/account/instructions/project-settings/invite#tools-account-project-invite) в проект других участников, назначив им роли и разрешения. Роли и разрешения определяют доступные пользователю права при работе с функциональностью личного кабинета и с облачными сервисами.
 
 *Роль* — это определенный набор разрешений на выполнение операций с ресурсами VK Cloud.
 
@@ -8,39 +8,52 @@
 
 С полным списком ролей и разрешений вы можете ознакомиться в справочниках:
 
-- {linkto(../roles-reference#iam-roles-reference)[text=Справочник ролей]}.
-- {linkto(../permissions-reference#iam-permissions-reference)[text=Справочник разрешений]}.
+- [Справочник ролей](../roles-reference#iam-roles-reference).
+- [Справочник разрешений](../permissions-reference#iam-permissions-reference).
 
 У каждой роли и каждого разрешения есть:
 
 - название в личном кабинете, которое используется для назначения или удаления роли через графический интерфейс;
-- техническое название, которое используется для управления проектом и сервисами через {linkto(../../../../tools-for-using-services/api#tools-api)[text=API]} и {linkto(../../../../tools-for-using-services/terraform#tools-terraform)[text=Terraform]}.
+- техническое название, которое используется для управления проектом и сервисами через [API](../../../../tools-for-using-services/api#tools-api) и [Terraform](../../../../tools-for-using-services/terraform#tools-terraform).
 
-{cut(Примеры)}
+<details>
+<summary>Примеры</summary>
 
-[cols="1,1", options="header"]
-|===
-| Название в личном кабинете
-| Техническое название
 
-| Владелец проекта
-| `mcs_owner`
-
-| Администратор биллинга
-| `mcs_admin_billing`
-
-| Управление группами домена
-| `domain_groups_modify`
-
-| Просмотр свойства инстанса Kafka
-| `dp_kafka_instances_view`
-
-|===
-
-{/cut}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Название в личном кабинете</th>
+<th class="tableblock halign-left valign-top"> Техническое название</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Владелец проекта</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `mcs_owner`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Администратор биллинга</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `mcs_admin_billing`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Управление группами домена</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `domain_groups_modify`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Просмотр свойства инстанса Kafka</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> `dp_kafka_instances_view`</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
 Один и тот же пользователь может быть участником нескольких проектов и иметь в них разные роли и разрешения. Одному участнику может быть назначено несколько ролей и разрешений в одном проекте, в этом случае права суммируются.
 
-Кроме пользователей, в проект также могут быть добавлены {linkto(../service-accounts#iam-concepts-service-accounts)[text=сервисные учетные записи]} (СУЗ), предназначенные для взаимодействия между программами и сервисами. Для СУЗ назначаются любые роли и разрешения, за исключением роли `Владелец проекта`.
+Кроме пользователей, в проект также могут быть добавлены [сервисные учетные записи](../service-accounts#iam-concepts-service-accounts) (СУЗ), предназначенные для взаимодействия между программами и сервисами. Для СУЗ назначаются любые роли и разрешения, за исключением роли `Владелец проекта`.
 
-Список участников проекта и назначенных им ролей и разрешений можно {linkto(../../instructions/access-manage#iam-access-manage)[text=посмотреть]} на странице **Управление доступами** личного кабинета.
+Список участников проекта и назначенных им ролей и разрешений можно [посмотреть](../../instructions/access-manage#iam-access-manage) на странице **Управление доступами** личного кабинета.

@@ -1,14 +1,8 @@
 {
-  "title": "Working with the event log",
-  "shortDescription": "Viewing records and uploading data from the event log",
-  "metaDescription": "Basic operations with the log of user actions: viewing records, selecting a range, unloading records from the log.",
-  "sectionTitle": "Working with the action log",
-  "icon": "",
-  "weight": 6,
-  "uuid": "1983f0c6-f588-4088-bbbe-2213de48628c",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Working with the event log",
+    "shortDescription": "Viewing records and uploading data from the event log",
+    "metaDescription": "Basic operations with the log of user actions: viewing records, selecting a range, unloading records from the log.",
+    "sectionTitle": "Working with the action log",
+    "icon": "",
+    "weight": 6
 }

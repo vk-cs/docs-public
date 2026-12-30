@@ -8,7 +8,7 @@ This instruction will help:
 
 Prometheus server, DBMS and Grafana will be deployed on separate VMs.
 
-## {heading(Preparatory steps)[id=dbaas-case-node-exporter-prepare]}
+## Preparatory steps {params[anchor=dbaas-case-node-exporter-prepare]}
 
 1. [Create](/en/networks/vnet/instructions/net#vnet-net-add) a virtual network, for example, `monitoring-net`.
 1. [Create](/en/computing/iaas/instructions/vm/vm-create) VM for Prometheus server:
@@ -32,7 +32,7 @@ Prometheus server, DBMS and Grafana will be deployed on separate VMs.
 
 1. [Deploy](/en/applications-and-services/marketplace/initial-configuration/grafana-start) Grafana 10 is on the `monitoring-net` network.
 
-## {heading(2. Install and configure Prometheus)[id=dbaas-case-node-exporter-install-prometheus]}
+## 2. Install and configure Prometheus {params[anchor=dbaas-case-node-exporter-install-prometheus]}
 
 1. [Install](/en/dbs/dbaas/instructions/managing-extensions#installing_the_extension) the **Node exporter** extension for the `Redis-5` DB instance. When installing, specify the parameter `listen_port` = `9100`.
 1. [Connect](/en/computing/iaas/instructions/vm/vm-connect/vm-connect-nix) to the `Centos_8_5_Prometheus` VM.
@@ -117,7 +117,9 @@ Prometheus server, DBMS and Grafana will be deployed on separate VMs.
 
    The output of the command must contain the `active` status.
 
-   {cut(An example of the expected output)}
+   <details>
+   <summary>An example of the expected output</summary>
+
 
     ```console
     prometheus.service - Prometheus
@@ -141,7 +143,8 @@ Prometheus server, DBMS and Grafana will be deployed on separate VMs.
     Nov 20 16:11:25 centos-8-5-prometheus.novalocal prometheus[1065]: ts=2023-11-20T16:11:25.327Z caller=manager.go:995 level=info component="rule manager" msg="Starting rule manager..."
     ```
 
-   {/cut}
+   
+   </details>
 
 1. Wait a few minutes for the data to accumulate.
 1. Go to the address `http://87.239.239.239:9090`.
@@ -155,7 +158,7 @@ Prometheus server, DBMS and Grafana will be deployed on separate VMs.
 
 1. (Optional) [Unbind](/en/networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate) floating address from VM `Centos_8_5_Prometheus`.
 
-## {heading(3. Set up data visualization in Grafana)[id=dbaas-case-node-exporter-grafana]}
+## 3. Set up data visualization in Grafana {params[anchor=dbaas-case-node-exporter-grafana]}
 
 1. Go to the Grafana web interface.
 1. [Add](https://grafana.com/docs/grafana/v10.0/administration/data-source-management/) new data source: to **Prometheus server URL** specify `http://10.0.3.7:9090`.
@@ -165,7 +168,9 @@ Prometheus server, DBMS and Grafana will be deployed on separate VMs.
 
 1. Create a test load on the `Redis-5` VM in a way that is convenient for you.
 
-   {cut(Example with the sysbench utility)}
+   <details>
+   <summary>Example with the sysbench utility</summary>
+
 
    ```console
    sysbench cpu  --cpu-max-prime=2000000 --time=60 run
@@ -175,17 +180,22 @@ Prometheus server, DBMS and Grafana will be deployed on separate VMs.
    sysbench mutex --time=60 run
    ```
 
-   {/cut}
+   
+   </details>
 
-   {note:warn}
+   <warn>
+
+   
 
    Installation of additional software on virtual machines of the Cloud Databases service is possible only through a request to [technical support](mailto:support@mcs.mail.ru).
 
-   {/note}
+   
+
+   </warn>
 
 1. Make sure to change the indicators of the Grafana charts.
 
-## {heading(Delete unused resources)[id=dbaas-case-node-exporter-delete-resources]}
+## Delete unused resources {params[anchor=dbaas-case-node-exporter-delete-resources]}
 
 The created resources are charged and quotas are spent. If you don't need them anymore:
 

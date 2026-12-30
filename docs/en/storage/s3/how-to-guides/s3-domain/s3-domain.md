@@ -1,10 +1,12 @@
 The VK Object Storage service allows you to use resources for hosting static sites based on HTML, CSS and JavaScript technologies. The store can also be used to forward requests.
 
-{note:warn}
+<warn>
+
+
 
 The bucket used for hosting cannot be used to host scripts that require running on the web server side.
 
-{/note}
+</warn>
 
 ## Domain binding
 
@@ -22,11 +24,13 @@ After binding, the bucket will be available via a link of the form:
  http: // <backet_name>. <website_address>. <domain_zone>
 ```
 
-{note:info}
+<info>
+
+
 
 When you create a bucket with a period (.) Character in the name, it will only be available when using the HTTP protocol. If you need to use the HTTPS protocol, you must install an SSL certificate.
 
-{/note}
+</info>
 
 ## Installing an SSL Certificate
 

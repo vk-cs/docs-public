@@ -1,5 +1,3 @@
-# {heading(Пошаговые инструкции)[id=dbaas-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=dbaas-instructions]}
 
-{ifdef(public)}
-Стандартные операции для управления инстансами СУБД {var(cloud)} и их ресурсами.
-{/ifdef}
+Стандартные операции для управления инстансами СУБД VK Cloud и их ресурсами.

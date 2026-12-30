@@ -1,14 +1,8 @@
 {
-  "title": "Kubernetes reference",
-  "shortDescription": "Basic Kubernetes concepts and objects, and examples of how to interact with them.",
-  "metaDescription": "",
-  "sectionTitle": "Kubernetes reference",
-  "icon": "",
-  "weight": 8,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "ed6fa7c6-680f-435a-a8d2-5c4cf32fd9f9"
+    "title": "Kubernetes reference",
+    "shortDescription": "Basic Kubernetes concepts and objects, and examples of how to interact with them.",
+    "metaDescription": "",
+    "sectionTitle": "Kubernetes reference",
+    "icon": "",
+    "weight": 8
 }

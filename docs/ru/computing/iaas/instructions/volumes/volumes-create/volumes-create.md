@@ -1,34 +1,72 @@
-# {heading(Создание диска)[id=iaas-volumes-create]}
+# Создание диска {params[number=1;position=prefix;anchor=iaas-volumes-create]}
 
-{ifdef(public)}
-Чтобы создать диск типа Low Latency NVMe, обратитесь в [техническую поддержку](/ru/contacts) и запросите доступ к {linkto(../../../../../computing/iaas/concepts/vm/cpu-generation#iaas-cpu-generation)[text=высокопроизводительным конфигурациям]} и дискам. Создание остальных {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=типов диска]} доступно по умолчанию во всех конфигурациях.
-{/ifdef}
-{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-Тип диска LLD (`ef-nvme`) по умолчанию недоступен в проекте. Чтобы получить к нему доступ, обратитесь к администратору {var(cloud)}. Создание остальных {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=типов диска]} доступно по умолчанию во всех конфигурациях.
-{/ifdef}
+Чтобы создать диск типа Low Latency NVMe, обратитесь в [техническую поддержку](/ru/contacts) и запросите доступ к [высокопроизводительным конфигурациям](../../../../../computing/iaas/concepts/vm/cpu-generation#iaas-cpu-generation) и дискам. Создание остальных [типов диска](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) доступно по умолчанию во всех конфигурациях.
 
-{note:info}
-Создание диска для конкретной ВМ описано в разделе {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-mount-disk)[text=Управление ВМ]}.
-{/note}
+<info>
 
-{tabs}
 
-{tab(Личный кабинет)}
+Создание диска для конкретной ВМ описано в разделе [Управление ВМ](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-mount-disk).
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+</info>
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Диски**.
 1. Над списком дисков нажмите кнопку **Создать диск**.
 
-{include(../../../../../_includes/_disk_params.md)[tags=disk]}
+
+1. Укажите параметры диска:
+
+   - **Название диска**: обязательное поле. При необходимости нажмите **Добавить описание** и в появившемся поле введите текст.
+   
+   - **Источник**: выберите подходящую опцию для параметра:
+
+     - **Пустой диск**: заполните параметры **Тип диска** и **Зона доступности**.
+     - **Снимок диска**: в поле **Список снимков** выберите снимок, из которого нужно создать диск, заполните параметр **Зона доступности**.
+     - **Образ диска**: заполните параметры **Тип диска**, **Зона доступности** и **Образ диска**.
+     - **Диск**: в поле **Диск для клонирования** выберите нужный диск.
+   
+   - **Размер диска**: укажите размер диска в гигабайтах.
+     
+   
+     Максимальный размер диска [ограничен](/ru/tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-vm-no-quotas-limits). Для создания ВМ с диском большего объема используйте [OpenStack CLI](/ru/tools-for-using-services/cli/openstack-cli#tools-cli-openstack).
+     
+   
+     
+   - **Загрузочный диск**: включите опцию, если необходимо сделать диск загрузочным.
+
+     <info>
+
+     
+     Загрузочный диск можно использовать в качестве root-диска ВМ или подключить к ВМ как дополнительный диск, с которого может быть загружена операционная система.
+     
+
+     </info>
+   
+
+
+   - **Подключить диск к инстансу**: если сразу после создания необходимо подключить диск к виртуальной машине, включите эту опцию и выберите нужную ВМ в поле **Выберите инстанс**.
+   
+     
+
 
 1. Нажмите кнопку **Создать диск**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
-1. {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=Выберите]} тип диска, определите его название в API и зону доступности, подходящую для размещения.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. [Выберите](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) тип диска, определите его название в API и зону доступности, подходящую для размещения.
 1. Просмотрите доступные типы дисков и скопируйте идентификатор типа, соответствующий названию в API.
 
    ```console
@@ -47,9 +85,8 @@
    openstack volume create --type <ID_ТИПА_ДИСКА> --size <РАЗМЕР> --availability-zone <ЗОНА_ДОСТУПНОСТИ> <НАЗВАНИЕ>
    ```
 
-   {ifdef(public)}
-   Максимальный размер ограничен. Подробнее — в разделе {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-images-volumes-size)[text=Квоты и лимиты]}.
-   {/ifdef}
+   Максимальный размер ограничен. Подробнее — в разделе [Квоты и лимиты](../../../../../tools-for-using-services/account/concepts/quotasandlimits#include-quotasandlimits-images-volumes-size).
+   
 
    Дополнительные параметры команды:
 
@@ -59,6 +96,5 @@
    - `--property <КЛЮЧ>=<ЗНАЧЕНИЕ>` — пользовательские свойства диска;
    - `--bootable` — создать загрузочный диск.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

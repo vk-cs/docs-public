@@ -1,4 +1,4 @@
-## {heading(1. Check the possibility of migration)[id=migration-migrate-vmware-check]}
+## 1. Check the possibility of migration {params[anchor=migration-migrate-vmware-check]}
 
 The VMware virtual machine must meet the following requirements:
 
@@ -7,11 +7,16 @@ The VMware virtual machine must meet the following requirements:
 - The current user has administrator rights.
 - At least one disk is connected to the VM.
 
-## {heading(2. Prepare the VM for migration)[id=migration-migrate-vmware-vm-prepare]}
+## 2. Prepare the VM for migration {params[anchor=migration-migrate-vmware-vm-prepare]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux)}
+
 
 1. [Check](../check-virtio) availability of VirtIO drivers in the system.
 2. Check availability QEMU Guest Agent:
@@ -42,9 +47,10 @@ The VMware virtual machine must meet the following requirements:
 
 5. [Uninstall](https://docs.vmware.com/en/VMware-Tools/12.0.0/com.vmware.vsphere.vmwaretools.doc/GUID-6F7BE33A-3B8A-4C57-9C35-656CE05BE22D.html) VMware Tools if this software is installed.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 1. Check that the operating system updates are installed and restart the VM.
 2. [Install](https://github.com/virtio-win/virtio-win-pkg-scripts/blob/master/README.md) VirtIO drivers.
@@ -56,25 +62,28 @@ The VMware virtual machine must meet the following requirements:
 
 5. [Uninstall](https://docs.vmware.com/en/VMware-Tools/12.0.0/com.vmware.vsphere.vmwaretools.doc/GUID-6F7BE33A-3B8A-4C57-9C35-656CE05BE22D.html) VMware Tools if this software is installed.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(3. Export the virtual machine)[id=migration-migrate-vmware-export]}
+## 3. Export the virtual machine {params[anchor=migration-migrate-vmware-export]}
 
 1. Stop the VM.
 
-   {note:info}
+   <info>
+
+   
 
    If, after removing VMware Tools, the connection to the VM via SSH or RDP does not work, use the VMware console.
 
-   {/note}
+   
+
+   </info>
 
 2. Select the required VM and export to the format `.ovf`.
 
 Several `.ovf` and `.vmdk` files will be created — a second file will be needed for further work.
 
-## {heading(4. Import the VM image to VK Cloud)[id=migration-migrate-vmware-image-import]}
+## 4. Import the VM image to VK Cloud {params[anchor=migration-migrate-vmware-image-import]}
 
 To load a VM image, use the OpenStack CLI to avoid possible errors when processing large files by the web interface.
 
@@ -87,17 +96,25 @@ To load a VM image, use the OpenStack CLI to avoid possible errors when processi
 
 3. Upload the resulting export file `.raw` to an existing VK Cloud project.
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack image create --private --container-format bare --disk-format raw --property store=s3 --file <file_path.raw> <image name>
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    When importing a Windows image, specify the disk bus type — IDE (`hw_disk_bus` parameter):
 
@@ -105,9 +122,10 @@ To load a VM image, use the OpenStack CLI to avoid possible errors when processi
    openstack image create --progress --private --container-format bare --disk-format raw <file_path.raw> --property store=s3 --property os_type=windows --property hw_disk_bus=ide --min-disk 40 <image name>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    If the VM needs to support backup, add parameters to the command:
 
@@ -123,20 +141,26 @@ To load a VM image, use the OpenStack CLI to avoid possible errors when processi
 
    The image should appear in the list and have the status `ACTIVE`.
 
-## {heading(5. Create a virtual machine)[id=migration-migrate-vmware-create-vm]}
+## 5. Create a virtual machine {params[anchor=migration-migrate-vmware-create-vm]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux)}
+
 
 Use the imported image to [create a Linux VM](/en/computing/iaas/instructions/vm/vm-create):
 
 - when creating a VM in your management console, select an image from the list;
 - when creating via the OpenStack CLI, specify the image ID in the appropriate command.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 1. Use the imported image to [create an intermediate Windows VM](/en/computing/iaas/instructions/vm/vm-create).
 2. Add the VirtIO HBA driver to the Windows boot.
@@ -156,6 +180,5 @@ Use the imported image to [create a Linux VM](/en/computing/iaas/instructions/vm
 5. [Create a target Windows VM](/en/computing/iaas/instructions/vm/vm-create) from a new image.
 6. Delete the intermediate VM created in step 1, as well as the imported image.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

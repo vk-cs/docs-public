@@ -1,5 +1,12 @@
-# {heading(Ақауларды жою)[id=vnet-troubleshooting]}
+# Ақауларды жою {params[number=1;position=prefix;anchor=vnet-troubleshooting]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Виртуалды желілерге қатысты типтік мәселелерді диагностикалау және шешу тәсілдері.

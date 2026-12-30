@@ -1,5 +1,12 @@
-# {heading(Тұжырымдамалар)[id=cdn-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=cdn-concepts]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-CDN {var(cloud)} сервисінің жұмыс істеу қағидаттары мен құрылғысының толық сипаттамасы.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+CDN VK Cloud сервисінің жұмыс істеу қағидаттары мен құрылғысының толық сипаттамасы.

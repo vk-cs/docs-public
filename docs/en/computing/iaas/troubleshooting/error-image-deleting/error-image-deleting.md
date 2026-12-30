@@ -1,6 +1,13 @@
-# {heading(403 error when deleting a VM image)[id=iaas-error-image-deleting]}
+# 403 error when deleting a VM image {params[number=1;position=prefix;anchor=iaas-error-image-deleting]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 A `403 Forbidden` error occurs when trying to delete an image.
 
@@ -9,7 +16,7 @@ Possible causes:
 - The image is in use: disks or virtual machines created from this image depend on it.
 - The image is shared (`shared`) and belongs to another project. Only the owning project can delete it.
 
-### {heading(Solution)[id=iaas-error-image-deleting-solution]}
+### Solution {params[anchor=iaas-error-image-deleting-solution]}
 
 1. Make sure that you are deleting the image in the project where it was created.
 

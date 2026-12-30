@@ -15,11 +15,68 @@ The example use:
   - [vkcs_cdn_shielding_pops](https://docs.comcloud.xyz/providers/vk-cs/vkcs/latest/docs/data-sources/cdn_shielding_pops)
   - [vkcs_cdn_ssl_certificate](https://docs.comcloud.xyz/providers/vk-cs/vkcs/latest/docs/data-sources/cdn_ssl_certificate)
 
-{cut(The full Terraform manifest used in creating the example resources)}
+<details>
+<summary>The full Terraform manifest used in creating the example resources</summary>
 
-{include(../../../../_includes/_cdn_tf.md)}
 
-{/cut}
+
+```hcl
+# Create an origin group
+resource "vkcs_cdn_origin_group" "origin_group" {
+  name = "tfexample-origin-group"
+  origins = [
+    {
+      source = "origin1.vk.com"
+    },
+    {
+      source = "origin2.vk.com",
+      backup = true
+    },
+    {
+      source = "origin3.vk.com",
+      enabled = false
+    }
+  ]
+  use_next = true
+}
+
+# Add shielding
+data "vkcs_cdn_shielding_pop" "pop" {
+  city = "Moscow-Megafon"
+}
+
+# Add your own SSL-certificate
+resource "vkcs_cdn_ssl_certificate" "certificate" {
+  name        = "tfexample-ssl-certificate"
+  certificate = file("${path.module}/certificate.pem")
+  private_key = file("${path.module}/private-key.key")
+}
+
+# Create a CDN resource
+resource "vkcs_cdn_resource" "resource" {
+  cname        = cdn.example.com
+  origin_group = vkcs_cdn_origin_group.origin_group.id
+  active       = true
+  options = {
+    edge_cache_settings = {
+      value = "10m"
+    }
+    forward_host_header = true
+  }
+  origin_protocol = "http, https"
+
+  shielding = {
+    enabled = true
+    pop_id  = data.vkcs_cdn_shielding_pop.pop.id
+  }
+
+  ssl_certificate = {
+    type = "own"
+    id   = vkcs_cdn_ssl_certificate.certificate.id
+  }
+}
+```
+</details>
 
 ## Before you start
 
@@ -36,7 +93,30 @@ Origin groups manage the backend servers responsible for hosting and delivering 
 
 Create a Terraform configuration file `cdn.tf` and add the following content to it:
 
-{include(../../../../_includes/_cdn_tf.md)[tags=origin]}
+
+```hcl
+# Create an origin group
+resource "vkcs_cdn_origin_group" "origin_group" {
+  name = "tfexample-origin-group"
+  origins = [
+    {
+      source = "origin1.vk.com"
+    },
+    {
+      source = "origin2.vk.com",
+      backup = true
+    },
+    {
+      source = "origin3.vk.com",
+      enabled = false
+    }
+  ]
+  use_next = true
+}
+
+
+
+```
 
 Here:
 
@@ -108,9 +188,19 @@ To add shielding to the CDN resource configuration, get a list of available prec
 
 1. Select precache server point of presence and add its data to CDN resource configuration file. To do this, open `cdn.tf` file and add the following content to it:
 
-    {include(../../../../_includes/_cdn_tf.md)[tags=shielding]}
+    
+    ```hcl
+    
+    # Add shielding
+    data "vkcs_cdn_shielding_pop" "pop" {
+      city = "Moscow-Megafon"
+    }
+    
+    
+    
+    ```
 
-## {heading(3. (Optional) Add SSL certificate to your project)[id=ssl]}
+## 3. (Optional) Add SSL certificate to your project {params[anchor=ssl]}
 
 SSL certificates are used when delivering content via HTTPS. You can add your own SSL certificate, use a free [Let's Encrypt](https://letsencrypt.org/ru/) certificate, or not use an SSL certificate at all, in which case the content will be delivered via HTTP.
 
@@ -120,7 +210,19 @@ If you plan to use a Let's Encrypt certificate or not use an SSL certificate at 
 1. Check that the files contain all the certificate lines.
 1. Open the `cdn.tf` file and add the following content to it:
 
-    {include(../../../../_includes/_cdn_tf.md)[tags=ssl]}
+    
+    ```hcl
+    
+    
+    # Add your own SSL-certificate
+    resource "vkcs_cdn_ssl_certificate" "certificate" {
+      name        = "tfexample-ssl-certificate"
+      certificate = file("${path.module}/certificate.pem")
+      private_key = file("${path.module}/private-key.key")
+    }
+    
+    
+    ```
 
     Here:
 
@@ -130,11 +232,39 @@ If you plan to use a Let's Encrypt certificate or not use an SSL certificate at 
 
     All three parameters are required.
 
-## {heading(4. Add description of CDN resource)[id=cdn]}
+## 4. Add description of CDN resource {params[anchor=cdn]}
 
 Open the `cdn.tf` file and add the following content:
 
-{include(../../../../_includes/_cdn_tf.md)[tags=cdn]}
+
+```hcl
+
+
+
+# Create a CDN resource
+resource "vkcs_cdn_resource" "resource" {
+  cname        = cdn.example.com
+  origin_group = vkcs_cdn_origin_group.origin_group.id
+  active       = true
+  options = {
+    edge_cache_settings = {
+      value = "10m"
+    }
+    forward_host_header = true
+  }
+  origin_protocol = "http, https"
+
+  shielding = {
+    enabled = true
+    pop_id  = data.vkcs_cdn_shielding_pop.pop.id
+  }
+
+  ssl_certificate = {
+    type = "own"
+    id   = vkcs_cdn_ssl_certificate.certificate.id
+  }
+}
+```
 
 Here:
 
@@ -143,13 +273,16 @@ Here:
     Do not add the root domain name to the FQDN: an entry like `cdn.example.com` is allowed, but not `cdn.example.com.`. To add additional domains for the CDN, specify them in the `secondary_hostnames` parameter.
 - `origin_group` — identifier of the origin group for the CDN resource. The identifier can be specified in the configuration file, or got from the data source or resource. Required.
 
-    {cut(Examples)}
+    <details>
+    <summary>Examples</summary>
+
 
      - `origin_group = vkcs_cdn_origin_group.origin_group.id`: the origin group identifier will be obtained after creating the `vkcs_cdn_origin_group` resource.
      - `origin_group = data.vkcs_cdn_origin_group.origin_group.id`: the group identifier will be obtained from the `vkcs_cdn_origin_group` data source.
      - `origin_group = "266524"`: the identifier obtained from the [list of origin groups](/en/networks/cdn/instructions/manage-origin-groups#origin_group_list) in the VK Cloud management console is specified.
 
-    {/cut}
+    
+    </details>
 
 - `active` — resource availability:
   - `active = true` or parameter not specified — CDN resource goes into the `Active` state, content is delivered to consumers.

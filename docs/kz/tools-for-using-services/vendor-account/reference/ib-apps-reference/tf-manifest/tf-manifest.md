@@ -7,48 +7,70 @@ Terraform манифесті Marketplace-те image-based қосымшаның �
 * `data-sources` — [Terraform провайдерінен](#tf_providers) белгілі бір ақпарат алуға мүмкіндік беретін деректер көздері, мысалы, қолжетімді ВМ түрлерін алу немесе скрипттердің орындалу нәтижелерін алу.
 * `outputs` — шығыс параметрлер, манифесттің орындалу нәтижелері.
 
-## {heading(Terraform ресурс және деректер көздері провайдерлері)[id=tf_providers]}
+## Terraform ресурс және деректер көздері провайдерлері {params[anchor=tf_providers]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-[cols="2,5,2", options="header"]
-|===
-|Аты
-|Сипаттамасы
-|Манифесттегі белгісі
 
-|VK CS
-|Сервистің инфрақұрылымын сипаттауға арналған ресурстар мен деректер көздерін қамтиды.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 55.5555%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аты</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Манифесттегі белгісі</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервистің инфрақұрылымын сипаттауға арналған ресурстар мен деректер көздерін қамтиды.
 
 Ресурстар мен деректер көздерінің толық тізімі [провайдердің ресми құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs) келтірілген.
 
-Ресурстарды жасауды сипаттайтын манифесттердің мысалдары Terraform-ді пайдалану бойынша [практикалық нұсқауларда](/kz/tools-for-using-services/terraform/how-to-guides) келтірілген
-|`vkcs`
+Ресурстарды жасауды сипаттайтын манифесттердің мысалдары Terraform-ді пайдалану бойынша [практикалық нұсқауларда](/kz/tools-for-using-services/terraform/how-to-guides) келтірілген</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`vkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS Infra (iVK CS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервистің инстансының күйін бақылауға, скрипттерді іске қосуға және олардың нәтижелерін орналастыру процесінде пайдалануға мүмкіндік беретін сияқты VK CS провайдерінің мүмкіндіктерін кеңейтетін ресурстар мен деректер көздерін қамтиды. Скрипттер үшін Bash және Python тілдері қолданылады.
 
-|VK CS Infra (iVK CS)
-|Сервистің инстансының күйін бақылауға, скрипттерді іске қосуға және олардың нәтижелерін орналастыру процесінде пайдалануға мүмкіндік беретін сияқты VK CS провайдерінің мүмкіндіктерін кеңейтетін ресурстар мен деректер көздерін қамтиды. Скрипттер үшін Bash және Python тілдері қолданылады.
+Ресурстар мен деректер көздері [VK CS Infra (iVK CS) провайдері бойынша анықтамалықта](../../../manage-apps/ivkcs) сипатталған</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ivkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Null</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Провайдер ресурстары инфрақұрылым ресурстарымен тікелей байланыспайтын сыртқы процестерді немесе әрекеттерді іске қосу үшін қолданылады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`null`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Random</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Провайдер ресурстары сервистің инстансына кіру құпиясөздерін генерациялау үшін қолданылады. Толығырақ — [провайдердің ресми құжаттамасында](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`random`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Провайдер ресурстары басқа ресурстар арасындағы уақыт бойынша өзара әрекеттесуді реттеу үшін қолданылады, мысалы, кідіріс немесе уақыт белгісін жасау үшін</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`time`</p></td>
+</tr>
+</tbody>
+</table>
 
-Ресурстар мен деректер көздері [VK CS Infra (iVK CS) провайдері бойынша анықтамалықта](../../../manage-apps/ivkcs) сипатталған
-|`ivkcs`
-
-|Null
-|Провайдер ресурстары инфрақұрылым ресурстарымен тікелей байланыспайтын сыртқы процестерді немесе әрекеттерді іске қосу үшін қолданылады
-|`null`
-
-|Random
-|Провайдер ресурстары сервистің инстансына кіру құпиясөздерін генерациялау үшін қолданылады. Толығырақ — [провайдердің ресми құжаттамасында](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)
-|`random`
-
-|Time
-|Провайдер ресурстары басқа ресурстар арасындағы уақыт бойынша өзара әрекеттесуді реттеу үшін қолданылады, мысалы, кідіріс немесе уақыт белгісін жасау үшін
-|`time`
-|===
-
-## {heading(Terraform манифестінің компоненттері)[id=tf_manifest_parts]}
+## Terraform манифестінің компоненттері {params[anchor=tf_manifest_parts]}
 
 VK Cloud-та ВМ-де сервисті орналастыру қадамдарын сипаттайтын Terraform манифестінің схемасы:
 
-![pic1](../assets/steps_tf.png){params[noBorder=true]}
+<img src="../assets/steps_tf.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
 
 Сервисті орналастырудың нақты қадамдары сіздің сервисіңізге қажет инфрақұрылымға және оның баптауларына байланысты.
 
@@ -69,16 +91,20 @@ Terraform манифестінің негізгі компоненттері:
 * Сервисті орналастыру немесе қайта орнату процесінде [мониторингті пайдалану](../tfmanifest_monitoring).
 * [VK Cloud платформасының DNS-ін](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_dns) пайдалану.
 
-   {note:warn}
+   <warn>
+
+   
 
    VK Cloud жеке кабинеті арқылы манифест орындалған кезде жасалған ресурстық DNS-жазбаларды басқару мүмкін болмайды, мысалы, оларды жою мүмкін болмайды.
 
-   {/note}
+   
+
+   </warn>
 
 * [VK Object Storage бакеттерін жасау](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_s3). Жасалған бакеттер VK Cloud жеке кабинетінде көрсетіледі.
 * Сервисті орналастыру процесінде [ВМ-ді қайта жүктеу](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_compute_instance_reboot).
 
-## {heading(Terraform манифестінің мысалы)[id=tf_manifest_example]}
+## Terraform манифестінің мысалы {params[anchor=tf_manifest_example]}
 
 Төменде келесілерді пайдалана отырып, бір ВМ-де Grafana сервисін орналастыруға арналған манифест келтірілген:
 

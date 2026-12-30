@@ -1,9 +1,0 @@
-{
-  "external": {
-    "sourceLink": "https://docs.tech.vk.ru/nav/ru.nav.json"
-  },
-  "default": {
-    "group": "cloud-platform",
-    "item": "vk-cloud"
-  }
-}

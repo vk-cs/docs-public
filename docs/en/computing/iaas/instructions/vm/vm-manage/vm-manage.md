@@ -1,16 +1,28 @@
-# {heading(Managing VMs)[id=iaas-vm-manage]}
+# Managing VMs {params[number=1;position=prefix;anchor=iaas-vm-manage]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 You can change the parameters and status of a virtual machine on the VK Cloud platform in [management console](https://msk.cloud.vk.com/app/en) or using the OpenStack command line interface.
 
-## {heading(Getting a virtual machine ID)[id=iaas-vm-manage-id-get]}
+## Getting a virtual machine ID {params[number=1.1;position=prefix;anchor=iaas-vm-manage-id-get]}
 
 To manage a VM using the OpenStack CLI, you need a vm ID.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -18,9 +30,10 @@ To manage a VM using the OpenStack CLI, you need a vm ID.
 4. On the VM page, go to the **General information** tab.
 5. Find the row **ID of the virtual machine** in the table.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -38,15 +51,26 @@ To manage a VM using the OpenStack CLI, you need a vm ID.
       openstack server list
       ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Starting, stopping, reboot the VM {params[number=1.2;position=prefix;anchor=iaas-vm-manage-start-stop-restart]}
 
-## {heading(Starting, stopping, reboot the VM)[id=iaas-vm-manage-start-stop-restart]}
+<info>
 
-{tabs}
 
-{tab(Management console)}
+When a [preemptible VM](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) is stopped, it is unloaded from the host, so a repeated start is not guaranteed: if there are no free resources, the start will fail. If the VM was stopped by the cloud, it is displayed with the `Stopped by cloud` status. Start such a VM manually.
+
+</info>
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -70,9 +94,10 @@ To manage a VM using the OpenStack CLI, you need a vm ID.
         3. To the right above the table with VM parameters, click on the icon of the required action.
         4. Confirm the action.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -96,23 +121,29 @@ To manage a VM using the OpenStack CLI, you need a vm ID.
       openstack server reboot <virtual machine ID>
       ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Forced VM reboot)[id=iaas-vm-manage-restart]}
+## Forced VM reboot {params[number=1.3;position=prefix;anchor=iaas-vm-manage-restart]}
 
 If the VM is not responding, use a forced reboot.
 
-{note:info}
+<info>
+
+
 
 The forced restart of the VM corresponds to the power off and on (power cycling).<br/>The reboot assumes the correct shutdown of the VM operating system (graceful shutdown).
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -130,9 +161,10 @@ The forced restart of the VM corresponds to the power off and on (power cycling)
         3. Above the table with VM parameters, click **More**.
         4. Click **Force reboot** and confirm the action.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -142,19 +174,22 @@ The forced restart of the VM corresponds to the power off and on (power cycling)
    openstack server reboot --hard <virtual machine ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(VM block and unblock)[id=iaas-vm-manage-block_unblock]}
+## VM block and unblock {params[number=1.4;position=prefix;anchor=iaas-vm-manage-block_unblock]}
 
 Block the VM if you need to prohibit changing its state and parameters.
 
 A blocked virtual machine cannot be started or stopped, nor can it be restarted. It is not possible to replace disks and change the network interface settings of a blocked VM.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -172,19 +207,20 @@ A blocked virtual machine cannot be started or stopped, nor can it be restarted.
         3. Above the table with VM parameters, click **More**.
         4. Select and confirm the action.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Deleting a VM)[id=iaas-vm-manage-delete]}
+## Deleting a VM {params[number=1.5;position=prefix;anchor=iaas-vm-manage-delete]}
 
 On the VK Cloud platform, the virtual machine is deleted by default along with the main disk (root disk). Deleting additional disks depends on the settings of the corresponding policy.
 
-{note:err}
+<err>
+
+
 
 The deletion operation is irreversible! Save the necessary data before deleting the VM.
 
-{/note}
+</err>
 
 1. Prepare the VM for deletion.
 
@@ -194,7 +230,9 @@ The deletion operation is irreversible! Save the necessary data before deleting 
 
       Additional disks for which the `delete_on_termination`: `False` property is set in the deletion policy can not be disconnected from the VM.
 
-      {cut(Check the disk deletion policy — OpenStack CLI)}
+      <details>
+      <summary>Check the disk deletion policy — OpenStack CLI</summary>
+
 
       1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -206,13 +244,19 @@ The deletion operation is irreversible! Save the necessary data before deleting 
 
          Find the string `volumes_attached`. It lists the disk IDs and specifies their deletion policy — property `delete_on_termination` (`True` or `False`).
 
-      {/cut}
+      
+      </details>
 
 2. After saving the necessary data, delete the VM.
 
-   {tabs}
-
-   {tab(Management console)}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>OpenStack CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    2. Go to **Cloud Servers → Virtual machines**.
@@ -236,9 +280,12 @@ The deletion operation is irreversible! Save the necessary data before deleting 
          3. To the right above the table with VM parameters, click on the trash icon.
          4. Confirm the action.
 
-   {/tab}
-
-   {tab(OpenStack CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
    2. Delete the VM:
@@ -247,23 +294,31 @@ The deletion operation is irreversible! Save the necessary data before deleting 
       openstack server delete <virtual machine ID>
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-## {heading(Renaming and changing the VM type)[id=iaas-vm-manage-rename]}
+## Renaming and changing the VM type {params[number=1.6;position=prefix;anchor=iaas-vm-manage-rename]}
 
 On the VK Cloud platform, you can rename a virtual machine, as well as change the type of VM — the number of processors (vCPU) and the amount of RAM.
 
-{note:info}
+<info>
+
+
 
 If the VM type changes, the VM will be rebooted.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -283,9 +338,10 @@ If the VM type changes, the VM will be rebooted.
       4. Select an action.
       5. Fill in the input field and click **Save**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -311,42 +367,58 @@ If the VM type changes, the VM will be rebooted.
          openstack server resize --flavor <flavor ID> <virtual machine ID>
          ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Setting billing labels {params[number=1.7;position=prefix;anchor=iaas-vm-manage-labels]}
 
-{ifdef(public)}
-## {heading(Setting billing labels)[id=iaas-vm-manage-labels]}
 
-{include(/en/_includes/_billing-labels.md)[tags=description]}
+[Billing labels](/en/intro/billing/concepts/balance#billing-details-labels) are key/value pairs that help you analyze expenses by VK Cloud resources and split them into logical groups. The key provides the category by which you group expenses (for example, a project or environment), and the value provides for the indicator within this category. Labels are displayed in the [granular report](/en/intro/billing/concepts/balance#consumption-report) on resource consumption.
 
-{tabs}
-{tab(Management console)}
+You can only set labels for existing resources. A resource can have more than one label.
 
-1. [Go to](https://msk.cloud.vk.com/app/) your {var(cloud)} management console.
+
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
 1. Go to **Cloud Computing → Virtual machines**.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required VM and select **Add billing labels**.
 1. Assign a billing label to the VM in one of the following ways:
 
-   {include(/en/_includes/_billing-labels.md)[tags=steps]}
+   
+   
+   - Add a new label: specify the label key and value and click the ![ ](/en/assets/plus-icon.svg "inline") icon.
+   - Use an existing label: enable the **Show created labels** option and select the labels you need.
+   
+   
 
 1. Enable the **Add labels to all related services of the resource** option so that this label is inherited by all resources related to this VM (networks, disks, and other infrastructure components). This way, the label will be displayed in the granular report not only in the row with this VM, but also in the rows with all resources related to it.
 1. Click the **Add** button.
 
    The added label will be displayed in the **Billing labels** column in the VM row.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-{/ifdef}
-
-## {heading(Assigning tags)[id=iaas-vm-manage-tags]}
+## Assigning tags {params[number=1.8;position=prefix;anchor=iaas-vm-manage-tags]}
 
 Tags allow you to filter the list of virtual machines and find the right VM faster. Use existing tags or create a new one. The tag name and color must match the [requirements](../../../concepts/vm/tags).
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -355,9 +427,10 @@ Tags allow you to filter the list of virtual machines and find the right VM fast
 5. To add a new tag, enter its name, select a color, and click **Add tag**.
 6. Save the changes.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -387,17 +460,21 @@ Tags allow you to filter the list of virtual machines and find the right VM fast
       openstack server unset --all-tags <virtual machine ID>
       ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Managing VM metadata)[id=iaas-vm-manage-metadata]}
+## Managing VM metadata {params[number=1.9;position=prefix;anchor=iaas-vm-manage-metadata]}
 
 You can add metadata in the `key=value` format to a VM.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -425,9 +502,10 @@ You can add metadata in the `key=value` format to a VM.
      2. Click the **Delete** button.
      3. Confirm the action.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. [Install](/en/tools-for-using-services/cli/openstack-cli) the OpenStack client and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project if you haven't done so already.
 2. Add the VM metadata:
@@ -436,11 +514,10 @@ You can add metadata in the `key=value` format to a VM.
    openstack server set --property <KEY>=<VALUE> <VM_ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Setting and changing a password)[id=iaas-vm-manage-password]}
+## Setting and changing a password {params[number=1.10;position=prefix;anchor=iaas-vm-manage-password]}
 
 You need to set the [default account](../../../concepts/about#default_account) password by yourself during your first authorization in the OS. The set password can be changed.
 
@@ -449,39 +526,51 @@ Conditions for setting a password:
 - the virtual machine is running and the OS boot process has finished;
 - the QEMU guest agent is installed and running (state — `running`).
 
-{note:info}
+<info>
+
+
 
 In virtual machines created from the VK Cloud image, the QEMU guest agent is available by default.
 
-{/note}
+</info>
 
 Command to check the status of the QEMU guest agent:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Windows</tab>
+<tab>Linux</tab>
+</tablist>
+<tabpanel>
 
-{tab(Windows)}
+
 
 ```console
 sc query qemu-ga
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Linux)}
+
 
 ```console
 systemctl status qemu-guest-agent
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 To set the password:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 2. Go to **Cloud Servers → Virtual machines**.
@@ -502,9 +591,10 @@ To set the password:
         4. Enter a new password or click **Generate**.
         5. Click **Set password**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -514,17 +604,18 @@ To set the password:
    openstack server set --root-password <virtual machine ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 The password must be at least 8 characters long and contain letters of the Latin alphabet, numbers, and characters `!`, `"`, `#`, `$`, `%`, `&`, `(`, `)`, `*`, `+`, `,`, `-`, `.`, `:`, `;`, `<`, `=`, `>`, `?`, `@`, `[`, `]`, `^`, `_`, `` ` ``, `{`, `}`, `~`.
 
-{/note}
+</info>
 
-## {heading(Restoring VM access by key)[id=iaas-vm-manage-recovery-access-key]}
+## Restoring VM access by key {params[number=1.11;position=prefix;anchor=iaas-vm-manage-recovery-access-key]}
 
 To restore access to a Linux virtual machine via SSH using a key pair, you need to know the password of the OS user.
 
@@ -574,13 +665,17 @@ To restore access to a Linux virtual machine via SSH using a key pair, you need 
       ssh -i <the path to the file with the private key> <login>@<external IP address of the VM>
       ```
 
-## {heading(Viewing the event log)[id=iaas-vm-manage-view-logs]}
+## Viewing the event log {params[number=1.12;position=prefix;anchor=iaas-vm-manage-view-logs]}
 
 The event log contains information about changes in the VM state and user actions.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that OpenStack client [is installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -612,15 +707,19 @@ Examples of events:
 - `create` — creating a VM;
 - `live-migration` — VM migration.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Connecting disk to VM {params[number=1.13;position=prefix;anchor=iaas-vm-manage-mount-disk]}
 
-## {heading(Connecting disk to VM)[id=iaas-vm-manage-mount-disk]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to the **Cloud Servers → Virtual machines** section.
@@ -628,30 +727,74 @@ Examples of events:
 1. Go to the **Disks** tab.
 1. Connect the disk to the VM:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Existing disk</tab>
+    <tab>New disk</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Existing disk)}
+    
         
     1. Click the **Connect disk** button.
     1. In the window that opens, select the disk you want to connect to the VM and click the **Connect disk** button.
 
-    {/tab}
     
-    {tab(New disk)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     1. Click the **Create disk** button.
 
-    {include(/en/_includes/_disk_params.md)[tags=vm]}
+    
+    1. Specify the disk parameters:
+    
+       - **Disk name**: required field. If necessary, click **Add description** and enter text in the field that appears.
+       
+       - **Source**: select the appropriate option for the parameter:
+    
+         - **Empty disk**: fill in the **Disk type** and **Availability zone** parameters.
+         - **Disk snapshot**: in the **Snapshot list** field, select the snapshot from which you want to create the disk, fill in the **Availability zone** parameter.
+         - **Disk image**: fill in the **Disk type**, **Availability zone**, and **Disk image** parameters.
+         - **Disk**: in the **Disk to clone** field, select the required disk.
+       
+       - **Disk size**: specify the disk size in gigabytes.
+         
+       
+    
+         The maximum disk size is [limited](/ru/tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-vm-no-quotas-limits). To create a ВМ with a larger disk, use [OpenStack CLI](/ru/tools-for-using-services/cli/openstack-cli).
+    
+       
+         
+       - **Bootable disk**: enable the option if you need to make the disk bootable.
+    
+         <info>
+
+         
+         A bootable disk can be used as the root disk of a ВМ or attached to a ВМ as an additional disk from which the operating system can be booted.
+         
+
+         </info>
+       
+    
+    
+         
+       - Enable the **Attach disk to instance** option and select the required ВМ in the **Select instance** field.
+       
 
     1. Click the **Create disk** button.
 
-    {/tab}
+    
+    
+    </tabpanel>
+    </tabs>
 
-    {/tabs}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(OpenStack CLI)}
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 
@@ -659,17 +802,18 @@ Examples of events:
 
 1. [Connect the disk](/en/computing/iaas/instructions/volumes#mount_disk) to the VM.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 Creating a disk without connecting a VM is described in the [Disks](/en/computing/iaas/instructions/volumes) section.
 
-{/note}
+</info>
 
-## {heading(Transferring a VM to another project)[id=iaas-vm-manage-transfer]}
+## Transferring a VM to another project {params[number=1.14;position=prefix;anchor=iaas-vm-manage-transfer]}
 
 Transferring a virtual machine between projects is performed by creating a copy of its disk and launching a new VM from this copy.
 

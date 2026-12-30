@@ -1,14 +1,21 @@
-# {heading(Сыни маңызды деректерді қорғау)[id=s3-critical-backups-protect]}
+# Сыни маңызды деректерді қорғау {params[number=1;position=prefix;anchor=s3-critical-backups-protect]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} нысандарды {linkto(../../concepts/objects-lock#s3-concepts-object-lock)[text=жоюды немесе қайта жазуды блоктау арқылы]} (Object Lock) қорғауға мүмкіндік береді. Нысандарды блоктауды сыни маңызды деректер үшін, мысалы, резервтік көшірмелер немесе аудитті қамтамасыз ету және заңды маңыздылық үшін белгіленген мерзім ішінде өзгермейтін түрде сақтау қажет деректер үшін пайдаланыңыз.
 
-## {heading(Дайындық қадамдар)[id=s3-critical-backups-protect-prepare]}
+<info>
 
-AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылған және бапталғанына]} көз жеткізіңіз.
 
-## {heading(1. Бакетті дайындаңыз)[id=s3-critical-backups-protect-create]}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage нысандарды [жоюды немесе қайта жазуды блоктау арқылы](../../concepts/objects-lock#s3-concepts-object-lock) (Object Lock) қорғауға мүмкіндік береді. Нысандарды блоктауды сыни маңызды деректер үшін, мысалы, резервтік көшірмелер немесе аудитті қамтамасыз ету және заңды маңыздылық үшін белгіленген мерзім ішінде өзгермейтін түрде сақтау қажет деректер үшін пайдаланыңыз.
+
+## Дайындық қадамдар {params[number=1.1;position=prefix;anchor=s3-critical-backups-protect-prepare]}
+
+AWS CLI [орнатылған және бапталғанына](../../connect/s3-cli#s3-connect-cli) көз жеткізіңіз.
+
+## 1. Бакетті дайындаңыз {params[number=1.2;position=prefix;anchor=s3-critical-backups-protect-create]}
 
 1. Жаңа бакет жасаңыз:
 
@@ -20,16 +27,16 @@ AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылған �
 
    Мұнда:
 
-   - `<БАКЕТ_АТЫ>` — {linkto(../../concepts/about#s3-concepts-about-bucket-naming)[text=ұсынылған ережелерге]} сәйкес бакет атауы.
+   - `<БАКЕТ_АТЫ>` — [ұсынылған ережелерге](../../concepts/about#s3-concepts-about-bucket-naming) сәйкес бакет атауы.
 
      Бакет жасалғаннан кейін оның атауын өзгерту мүмкін болмайды.
 
-   - `<ENDPOINT_URL>` — VK Object Storage сервисінің домені, аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage сервисінің домені, аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
 
-1. {linkto(../../concepts/versioning#s3-concepts-versioning)[text=Версиялауды]} қосыңыз:
+1. [Версиялауды](../../concepts/versioning#s3-concepts-versioning) қосыңыз:
 
    ```console
    aws s3api put-bucket-versioning \
@@ -41,12 +48,12 @@ AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылған �
    Мұнда:
 
    - `<БАКЕТ_АТЫ>` — бакет атауы.
-   - `<ENDPOINT_URL>` — VK Object Storage сервисінің домені, аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage сервисінің домені, аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірінің домені;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірінің домені.
 
-1. {linkto(../../concepts/objects-lock#s3-concepts-object-lock)[text=Нысандарды блоктауды]} қосыңыз:
+1. [Нысандарды блоктауды](../../concepts/objects-lock#s3-concepts-object-lock) қосыңыз:
 
    ```console
    aws s3api put-object-lock-configuration \
@@ -60,12 +67,12 @@ AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылған �
    Мұнда:
 
    - `<БАКЕТ_АТЫ>` — бакет атауы.
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
 
-## {heading(2. Нысанды жүктеңіз және оған блоктау орнатыңыз)[id=s3-critical-backups-protect-download]}
+## 2. Нысанды жүктеңіз және оған блоктау орнатыңыз {params[number=1.3;position=prefix;anchor=s3-critical-backups-protect-download]}
 
 1. Нысан жасаңыз:
 
@@ -74,7 +81,7 @@ AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылған �
    gzip <НЫСАН_АТЫ>
    ```
 
-1. Нысанды {linkto(../../concepts/objects-lock#s3-concepts-object-lock-compliance)[text=қатаң режимде]} (`COMPLIANCE`) уақытша блоктау орнатумен жүктеңіз:
+1. Нысанды [қатаң режимде](../../concepts/objects-lock#s3-concepts-object-lock-compliance) (`COMPLIANCE`) уақытша блоктау орнатумен жүктеңіз:
 
    ```console
    aws s3api put-object \
@@ -92,12 +99,12 @@ AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылған �
    - `<БАКЕТ_АТЫ>` — бакет атауы.
    - `<НЫСАН_КІЛТІ>` — нысанның толық атауы, оған дейінгі жолды қоса.
    - `<БЛОКТАУ_МЕРЗІМІ>` — блоктау аяқталу күні мен уақыты [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) форматында. Мысал: `2030-01-01T00:00:00.000Z`.
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
 
-## {heading(3. Блоктау қолданылғанына көз жеткізіңіз)[id=s3-critical-backups-protect-block-on]}
+## 3. Блоктау қолданылғанына көз жеткізіңіз {params[number=1.4;position=prefix;anchor=s3-critical-backups-protect-block-on]}
 
 Нысанның уақытша блоктау күйін білу үшін команданы орындаңыз:
 
@@ -112,14 +119,14 @@ aws s3api get-object-retention \
 
 - `<БАКЕТ_АТЫ>` — қажетті нысан орналасқан бакеттің атауы.
 - `<НЫСАН_КІЛТІ>` — нысанның атауы және оған дейінгі жол, бар болса директорияларды қоса.
-- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+- `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
   - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
   - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
 
 Жауапта блоктау режимі мен аяқталу күнін растайтын JSON-құрылым болуы тиіс.
 
-## {heading(4. Нысанды жою мүмкін еместігіне көз жеткізіңіз)[id=s3-critical-backups-protect-not-delete]}
+## 4. Нысанды жою мүмкін еместігіне көз жеткізіңіз {params[number=1.5;position=prefix;anchor=s3-critical-backups-protect-not-delete]}
 
 Нысанды жоюға тырысыңыз:
 
@@ -135,15 +142,15 @@ aws s3api delete-object \
 
 - `<БАКЕТ_АТЫ>` — нысан орналасқан бакеттің атауы.
 - `<НЫСАН_КІЛТІ>` — нысанның толық атауы, оған дейінгі жолды қоса.
-- `<ВЕРСИЯ_ID>` — {linkto(../../concepts/versioning#s3-concepts-versioning)[text=версиялауы бар]} бакеттегі нысанның {linkto(../../concepts/versioning#s3-concepts-versioning-version-id)[text=версия идентификаторы]}.
-- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+- `<ВЕРСИЯ_ID>` — [версиялауы бар](../../concepts/versioning#s3-concepts-versioning) бакеттегі нысанның [версия идентификаторы](../../concepts/versioning#s3-concepts-versioning-version-id).
+- `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
    - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
    - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
 
 Жауап ретінде `Access Denied` қатесі келуі тиіс. Бұл белсенді WORM-қорғанысты растайды.
 
-## {heading(5. Нысанға қолжетімділікті тексеріңіз)[id=s3-critical-backups-protect-access]}
+## 5. Нысанға қолжетімділікті тексеріңіз {params[number=1.6;position=prefix;anchor=s3-critical-backups-protect-access]}
 
 Нысанды жүктеп алыңыз:
 
@@ -160,9 +167,9 @@ aws s3api get-object \
 
 - `<БАКЕТ_АТЫ>` — қажетті нысан орналасқан бакеттің атауы.
 - `<НЫСАН_КІЛТІ>` — нысанның атауы және оған дейінгі жол, бар болса директорияларды қоса.
-- `<ВЕРСИЯ_ID>` — версиялауы бар бакеттегі нысанның {linkto(../../concepts/versioning#s3-concepts-versioning-version-id)[text=версия идентификаторы]}. Егер `--version-id` параметрі көрсетілмесе, ағымдағы версия қолданылады.
+- `<ВЕРСИЯ_ID>` — версиялауы бар бакеттегі нысанның [версия идентификаторы](../../concepts/versioning#s3-concepts-versioning-version-id). Егер `--version-id` параметрі көрсетілмесе, ағымдағы версия қолданылады.
 - `<ФАЙЛ_АТЫ>` — жүктеп алынған файлға берілетін атау.
-- `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+- `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
   - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
   - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.

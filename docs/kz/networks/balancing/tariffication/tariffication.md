@@ -1,11 +1,27 @@
-# {heading(Тарификация)[id=balancing-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=balancing-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{include(/kz/_includes/_tariffication.md)[tags=pay]}
 
-{include(/kz/_includes/_tariffication.md)[tags=prices]}
+<info>
 
-{include(/kz/_includes/_tariffication.md)[tags=calculator]}
 
-Пайдалану құны {linkto(../concepts/about#balancing-load-balancer-types)[text=стандартты және сервислік балансировщиктер]}. үшін өзгеруі мүмкін. Сервислік балансировщиктерді пайдалану құны туралы нақты ақпарат алу үшін тиісті сервистің **Тарификация** бөлімімен танысыңыз.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+
+Тарифтеу «pay as you go» қағидаты бойынша жүзеге асырылады: төлем тек тұтынылған ресурстар үшін минутына дейінгі дәлдікпен алынады.
+
+
+
+
+
+Бағалар [жобаның баптауларында](https://kz.cloud.vk.kz/app/project/prices) [бағалар тізіміне](https://cloud.vk.ru/pricelist) немесе шарттың өзекті шарттарына сәйкес ұсынылған. VK Cloud сервистерін төлеумен байланысты құралдардың қалай жұмыс істейтіні туралы [Биллинг](/kz/intro/billing#billing) бөлімінен оқыңыз.
+
+
+
+
+
+Таңдалған сервистер конфигурациясының құнын есептеу үшін [калькуляторды](https://cloud.vk.ru/pricing/) пайдаланыңыз.
+
+Пайдалану құны [стандартты және сервислік балансировщиктер](../concepts/about#balancing-load-balancer-types). үшін өзгеруі мүмкін. Сервислік балансировщиктерді пайдалану құны туралы нақты ақпарат алу үшін тиісті сервистің **Тарификация** бөлімімен танысыңыз.

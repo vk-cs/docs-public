@@ -1,147 +1,197 @@
-# {heading(Сервисный файл service.yaml)[id=ibservice_param]}
+# Сервисный файл service.yaml {params[number=1;position=prefix;anchor=ibservice_param]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-В файле `service.yaml` укажите параметры и разделы, показанные в {linkto(#tab_ibservice_param)[text=таблице %number]}.
 
-{caption(Таблица {counter(table)[id=numb_tab_ibservice_param]} — Параметры и разделы в файле service.yaml)[align=right;position=above;id=tab_ibservice_param;number={const(numb_tab_ibservice_param)}]}
-[cols="2,4,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательно
+<info>
 
-|id
-|
-UUID4 идентификатор сервиса (ID), сгенерированный с помощью генератора UUID4
-|string (UUID4)
-| ![](../../../../../../assets/check.svg "inline")
 
-|revision
-|
-Ревизия сервиса. Сочетание ревизии и ID сервиса определяет его уникальность в магазине. Остальные параметры описывают характеристики конкретной ревизии сервиса
-|string, до 255 символов
-| ![](../../../../../../assets/check.svg "inline")
+This article was translated with the help of artificial intelligence.
 
-|name
-|
-Имя сервиса
-|string, до 255 символов
-| ![](../../../../../../assets/check.svg "inline")
+</info>
 
-|short_description
-|
+В файле `service.yaml` укажите параметры и разделы, показанные в [таблице 1](#tab_ibservice_param).
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_ibservice_param" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 1 — Параметры и разделы в файле service.yaml</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательно</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">id</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+UUID4 идентификатор сервиса (ID), сгенерированный с помощью генератора UUID4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string (UUID4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ревизия сервиса. Сочетание ревизии и ID сервиса определяет его уникальность в магазине. Остальные параметры описывают характеристики конкретной ревизии сервиса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Имя сервиса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 255 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">short_description</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Краткое описание сервиса, которое будет отображаться на его карточке в магазине.
 
-Полное описание сервиса предоставляется в файле `full_description.md`
-|string, до 120 символов
-| ![](../../../../../../assets/check.svg "inline")
-
-|singleton
-|
-Определяет, есть ли ограничение в один экземпляр сервиса на один проект облачной платформы
-|boolean
-| ![](../../../../../../assets/no.svg "inline")
-
-|auto_bind
-|
-Определяет, нужно ли автоматически создавать сервисный биндинг после развертывания сервиса
-|boolean
-| ![](../../../../../../assets/no.svg "inline")
-
-|icon
-|
-Определяет файл с изображением для иконки сервиса. Укажите имя файла, находящегося в директории `images`
-|string, до 512 символов
-| ![](../../../../../../assets/check.svg "inline")
-
-|help
-|
-URL документации сервиса
-|string, до 512 символов
-| ![](../../../../../../assets/check.svg "inline")
-
-|bindable
-|
-Определяет, можно ли создавать сервисные биндинги для этого сервиса. Значение должно быть `true`
-|boolean
-| ![](../../../../../../assets/check.svg "inline")
-
-|plan_updateable
-|
+Полное описание сервиса предоставляется в файле `full_description.md`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 120 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">singleton</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет, есть ли ограничение в один экземпляр сервиса на один проект облачной платформы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">auto_bind</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет, нужно ли автоматически создавать сервисный биндинг после развертывания сервиса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">icon</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет файл с изображением для иконки сервиса. Укажите имя файла, находящегося в директории `images`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 512 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">help</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+URL документации сервиса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, до 512 символов</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bindable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет, можно ли создавать сервисные биндинги для этого сервиса. Значение должно быть `true`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">plan_updateable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Определяет, может ли пользователь переключаться с одного тарифного плана на другой без удаления сервиса.
 
 Значение параметра применяется ко всем планам сервиса.
 
-Для image-based приложений значение должно быть `false`
-|boolean
-| ![](../../../../../../assets/check.svg "inline")
+Для image-based приложений значение должно быть `false`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">deactivatable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет, можно ли временно приостановить использование сервиса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">bindings_retrievable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет, следует ли повторять попытку создания сервисного биндинга в течение определенного времени, если предыдущая попытка не удалась</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">instances_retrievable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет, следует ли повторять попытку создания экземпляра сервиса в течение определенного времени, если предыдущая попытка не удалась</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">plans</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет тарифные планы сервиса (подробнее — в разделе [Тарифные планы сервиса](#service_plans))</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Массив</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">preview</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Определяет тарифные опции для матрицы тарифных планов (подробнее — в разделе [Тарифные опции для матрицы тарифных планов](#ibservice_param-service_options_for_matrix))</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Массив</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|deactivatable
-|
-Определяет, можно ли временно приостановить использование сервиса
-|boolean
-| ![](../../../../../../assets/check.svg "inline")
+</div>
+</div>
 
-|bindings_retrievable
-|
-Определяет, следует ли повторять попытку создания сервисного биндинга в течение определенного времени, если предыдущая попытка не удалась
-|boolean
-| ![](../../../../../../assets/check.svg "inline")
+<err>
 
-|instances_retrievable
-|
-Определяет, следует ли повторять попытку создания экземпляра сервиса в течение определенного времени, если предыдущая попытка не удалась
-|boolean
-| ![](../../../../../../assets/check.svg "inline")
 
-|plans
-|
-Определяет тарифные планы сервиса (подробнее — в разделе {linkto(#service_plans)[text=%text]})
-|Массив
-| ![](../../../../../../assets/check.svg "inline")
-
-|preview
-|
-Определяет тарифные опции для матрицы тарифных планов (подробнее — в разделе {linkto(#ibservice_param-service_options_for_matrix)[text=%text]})
-|Массив
-| ![](../../../../../../assets/check.svg "inline")
-|===
-{/caption}
-
-{note:err}
 
 Сочетание ID и ревизии сервиса должно быть уникальным в рамках магазина. Если сервис с таким же идентификатором и ревизией уже существует в магазине, пакет сервиса не будет обновлен.
 
-{/note}
+</err>
 
-На основе тарифных планов и опций, указанных в разделах `plans` и `preview`, формируется матрица тарифных планов (подробнее — в разделе {linkto(/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_tariff_matrix)[text=%text]}).
+На основе тарифных планов и опций, указанных в разделах `plans` и `preview`, формируется матрица тарифных планов (подробнее — в разделе [Tariff plan matrix](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_tariff_matrix)).
 
-Пример файла `service.yaml` приведен в {linkto(#ibexample_service)[text=%text]}.
+Пример файла `service.yaml` приведен в [Пример файла service.yaml](#ibexample_service).
 
-## {heading(Тарифные планы сервиса)[id=service_plans]}
+## Тарифные планы сервиса {params[number=1.1;position=prefix;anchor=service_plans]}
 
 Чтобы указать все тарифные планы сервиса:
 
 1. Укажите массив `plans`.
 1. Внутри массива перечислите имена тарифных планов `<PLAN_NAME>` в ключах `name`. Имена тарифных планов должны соответствовать именам директорий этих планов.
 
-   {note:warn}
+   <warn>
+
+   
 
    Пользователю будут доступны только тарифные планы, перечисленные в массиве `plans`.
 
-   {/note}
+   
 
-{caption(Перечисление тарифных планов сервиса)[align=left;position=above]}
+   </warn>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Перечисление тарифных планов сервиса</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 plans:
     - name: <PLAN_NAME1>
     - name: <PLAN_NAME2>
 ```
-{/caption}
 
-## {heading(Тарифные опции для матрицы тарифных планов)[id=ibservice_param-service_options_for_matrix]}
+</div>
+</div>
+
+## Тарифные опции для матрицы тарифных планов {params[number=1.2;position=prefix;anchor=ibservice_param-service_options_for_matrix]}
 
 Чтобы указать тарифные опции для матрицы тарифных планов (из всех возможных, описанных в директории `parameters`):
 
@@ -152,16 +202,21 @@ plans:
 
    В матрице тарифных планов опции будут отображаться с именами, заданными в YAML-файлах.
 
-{caption(Перечисление тарифных опций сервиса)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Перечисление тарифных опций сервиса</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 preview:
     parameters:
     - name: <OPTION_NAME1>
     - name: <OPTION_NAME2>
 ```
-{/caption}
 
-## {heading(Пример файла service.yaml)[id=ibexample_service]}
+</div>
+</div>
+
+## Пример файла service.yaml {params[number=1.3;position=prefix;anchor=ibexample_service]}
 
 ```yaml
 id: 72b70199-1823-40c8-aa7e-f43a23ddf380

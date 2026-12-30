@@ -1,14 +1,8 @@
 {
-  "title": "Установка Gatekeeper",
-  "shortDescription": "Как установить контроллер Gatekeeper",
-  "metaDescription": "Узнайте, как установить, проверить работоспособность, удалить контроллер Gatekeeper. Примеры использования Gatekeeper в кластере Kubernetes",
-  "sectionTitle": "Установка Gatekeeper",
-  "icon": "",
-  "weight": 2,
-  "uuid": "592dc8c3-d5f5-4e0c-b3ae-5025b4352a81",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Установка Gatekeeper",
+    "shortDescription": "Как установить контроллер Gatekeeper",
+    "metaDescription": "Узнайте, как установить, проверить работоспособность, удалить контроллер Gatekeeper. Примеры использования Gatekeeper в кластере Kubernetes",
+    "sectionTitle": "Установка Gatekeeper",
+    "icon": "",
+    "weight": 2
 }

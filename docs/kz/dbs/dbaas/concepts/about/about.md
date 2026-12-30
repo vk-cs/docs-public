@@ -1,8 +1,15 @@
-# {heading(Қызмет туралы)[id=dbaas-about]}
+# Қызмет туралы {params[number=1;position=prefix;anchor=dbaas-about]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Cloud Databases қызметі бұлтта сізге қажет {linkto(../types#dbaas-types)[text=түрлердегі]} ДҚБЖ-ны әртүрлі {linkto(../work-configs#dbaas-work-configs)[text=конфигурацияларда]} жылдам өрістетуге мүмкіндік береді.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Cloud Databases қызметі бұлтта сізге қажет [түрлердегі](../types#dbaas-types) ДҚБЖ-ны әртүрлі [конфигурацияларда](../work-configs#dbaas-work-configs) жылдам өрістетуге мүмкіндік береді.
 
 Бұлттағы ДҚБЖ-ларды басқару әкімшілендіру бойынша терең білімді талап етпейді. ДҚ инстансы жеке кабинетте бірнеше шерту арқылы жасалады. VK Cloud инстансты өрістету және оны техникалық сүйемелдеу бойынша барлық жұмысты өз мойнына алады, соның ішінде конфигурация мен таңдалған опцияларға байланысты келесілер бапталады:
 
@@ -12,10 +19,10 @@ Cloud Databases қызметі бұлтта сізге қажет {linkto(../typ
 - резервтік көшіру;
 - деректер көлемі ұлғайған сайын дисктерді масштабтау.
 
-{linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=Москва аймағында]} 16 және 18-нұсқадағы {linkto(../types/postgresql#dbaas-concepts-postgresql)[text=PostgreSQL]} үшін әртүрлі [қолжетімділік аймақтарында](../../../../start/concepts/architecture#architecture-az) хосттары бар географиялық үлестірілген конфигурацияларды жасап, істен шығуға төзімділікті қосымша арттыра аласыз.
+[Москва аймағында](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) 16 және 18-нұсқадағы [PostgreSQL](../types/postgresql#dbaas-concepts-postgresql) үшін әртүрлі [қолжетімділік аймақтарында](../../../../start/concepts/architecture#architecture-az) хосттары бар географиялық үлестірілген конфигурацияларды жасап, істен шығуға төзімділікті қосымша арттыра аласыз.
 
 ДҚ инстансын өрістеткеннен кейін онда қажетті дерекқорларды жасау, оларды мазмұнмен толтыру, оларға өз қолданбаларыңызды қосу және қолжетімділіктерді баптау ғана қалады.
 
-PostgreSQL үшін VK Cloud-тың кірістірілген {linkto(../../monitoring/postgresql#dbaas-monitoring-postgresql)[text=мониторингі]} автоматты түрде қосылады.
+PostgreSQL үшін VK Cloud-тың кірістірілген [мониторингі](../../monitoring/postgresql#dbaas-monitoring-postgresql) автоматты түрде қосылады.
 
-Кейбір ДҚБЖ түрлері үшін {linkto(../extensions#dbaas-concepts-extensions)[text=кеңейтімдер]} қолжетімді, оларды жеке кабинет арқылы орнатуға болады.
+Кейбір ДҚБЖ түрлері үшін [кеңейтімдер](../extensions#dbaas-concepts-extensions) қолжетімді, оларды жеке кабинет арқылы орнатуға болады.

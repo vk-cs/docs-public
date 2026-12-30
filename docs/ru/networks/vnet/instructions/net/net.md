@@ -1,21 +1,27 @@
-# {heading(Сети и подсети)[id=vnet-net]}
+# Сети и подсети {params[number=1;position=prefix;anchor=vnet-net]}
 
 Помимо облачной сети вы можете создавать подсети. По умолчанию в проекте уже создана одна сеть с несколькими подсетями. После создания сети и подсети становятся доступны сразу для всех виртуальных машин проекта.
 
-{ifdef(public)}
-{note:warn}
-{linkto(../../../../networks/vnet/concepts/net-types#vnet-net-types)[text=Общими сетями]} можно управлять только из проекта-владельца.
-{/note}
-{/ifdef}
+<warn>
 
-## {heading(Просмотр списка сетей и подсетей, а также информации о них)[id=vnet-net-view]}
 
-{tabs}
+[Общими сетями](../../../../networks/vnet/concepts/net-types#vnet-net-types) можно управлять только из проекта-владельца.
 
-{tab(Личный кабинет)}
+</warn>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+## Просмотр списка сетей и подсетей, а также информации о них {params[number=1.1;position=prefix;anchor=vnet-net-view]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 
    Будет отображен список сетей.
@@ -28,14 +34,15 @@
 
    Откроется страница с подробной информацией о ней.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Чтобы посмотреть список сетей и их идентификаторы, выполните команду:
 
@@ -67,85 +74,64 @@
    openstack subnet show <ID_ПОДСЕТИ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Создание сети {params[number=1.2;position=prefix;anchor=vnet-net-add]}
 
-## {heading(Создание сети)[id=vnet-net-add]}
 
-{ifndef(public)}
-{note:warn}
-По умолчанию в личном кабинете создаются сети с типом `vxlan`. Для создания сетей других типов используйте OpenStack CLI.
-{/note}
-{/ifndef}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите кнопку **Создать**.
 1. Задайте имя сети.
-{ifdef(public)}
 1. Выберите SDN: `Sprut` (по умолчанию) или `Neutron`. Выбор доступен для проектов, в которых подключены оба [типа SDN](/ru/networks/vnet/concepts/sdn).
 
-   {note:info}
-   SDN Neutron в {var(cloud)} выводится из эксплуатации и не подключается для новых проектов. Также SDN Neutron не используется в [зоне доступности](/ru/start/concepts/architecture#architecture-az) `PA2`.
-   {/note}
-{/ifdef}
+   <info>
+
+   
+   SDN Neutron в VK Cloud выводится из эксплуатации и не подключается для новых проектов. Также SDN Neutron не используется в [зоне доступности](/ru/start/concepts/architecture#architecture-az) `PA2`.
+   
+
+   </info>
 
 1. (Опционально) Включите опцию **Доступ в интернет**, чтобы к ВМ в сети был доступ из интернета. Доступ в интернет является обязательным для VPN, SNAT.
-{ifdef(public)}
-1. (Опционально) Включите опцию **Доступ к сервисам {var(cloud)}**, чтобы подключить {linkto(../../concepts/ips-and-inet#vnet-ips-and-inet-shadow-port)[text=Shadow port]} к сети. Опция позволяет размещать кластеры Kubernetes в приватных сетях без доступа в интернет. Опция доступна, если Shadow port добавлен в проект и для сети отключен доступ в интернет.
+1. (Опционально) Включите опцию **Доступ к сервисам VK Cloud**, чтобы подключить [Shadow port](../../concepts/ips-and-inet#vnet-ips-and-inet-shadow-port) к сети. Опция позволяет размещать кластеры Kubernetes в приватных сетях без доступа в интернет. Опция доступна, если Shadow port добавлен в проект и для сети отключен доступ в интернет.
 
-   {note:info}
+   <info>
+
+   
    Чтобы подключить Shadow port в ваш проект, обратитесь в [техническую поддержку](/ru/contacts).
-   {/note}
-{/ifdef}
+   
 
-1. Выберите {linkto(../../concepts/router#vnet-router)[text=маршрутизатор]} из списка. Если включена опция **Доступ в интернет**, то в списке будут только маршрутизаторы, подключенные к {linkto(../../concepts/net-types#vnet-net-types-external-net)[text=внешней сети]}.
-1. Укажите {ifdef(public)}{linkto(../../../dns/instructions/private-dns#dns-private-dns)[text=зону]}{/ifdef}{ifndef(public)}{linkto(../../instructions/private-dns#vnet-private-dns)[text=зону]}{/ifndef} для приватного DNS.
+   </info>
+
+1. Выберите [маршрутизатор](../../concepts/router#vnet-router) из списка. Если включена опция **Доступ в интернет**, то в списке будут только маршрутизаторы, подключенные к [внешней сети](../../concepts/net-types#vnet-net-types-external-net).
+1. Укажите [зону](../../../dns/instructions/private-dns#dns-private-dns) для приватного DNS.
 1. По умолчанию подсеть уже создана, но вы можете добавить еще. Если нужно добавить подсети позже, пропустите этот шаг.
 1. Нажмите **Добавить сеть**.
 
-{ifdef(private-cert)}
-Для корректного создания сети рекомендуется не выходить из личного кабинета.
-{/ifdef}
 
 После создания сети она появится в общем списке сетей.
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
+</tabpanel>
+<tabpanel>
 
-Сеть будет создана в течение 5 минут.
 
-{ifndef(private-cert)}
-При создании сети в правом нижнем углу страницы отобразится значок прогресса создания. Нажмите на значок и на название процесса, чтобы посмотреть процент и стадию выполнения (подготовка, создание, настройка).
-
-После завершения процесса значок будет отображаться в одном из статусов:
-
-- `Все процессы завершены` (зеленый значок) — сеть создана и готова к работе.
-- `Все процессы завершены` (желтый значок) — сеть создана, но на одной из стадий возникла ошибка. Приведено описание ошибки и код, с которым можно обратиться к администратору {var(cloud)} для выяснения причины ее появления.
-- `Возникла ошибка` (красный значок) — сеть не создана, возникла ошибка. Приведено описание ошибки и код, с которым можно обратиться к администратору {var(cloud)} для выяснения причины ее появления.
-
-Процесс создания сети не блокирует параллельные действия на {var(cloud)}.
-{/ifndef}
-
-{note:warn}
-Использование DHCP-сервера и приватного DNS-сервера всегда включено для виртуальных сетей, но может быть отключено для их отдельных подсетей.
-{/note}
-
-{/ifdef}
-
-{/tab}
-
-{tab(OpenStack CLI)}
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Выполните команду:
 
@@ -153,34 +139,39 @@
    openstack network create <ИМЯ_СЕТИ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование сети {params[number=1.3;position=prefix;anchor=vnet-net-edit]}
 
-## {heading(Редактирование сети)[id=vnet-net-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя облачной сети.
 1. Перейдите в раздел **Настройка сети**.
 1. Внесите нужные изменения.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#vnet-net-view)[text=Получите идентификатор]} сети, которую нужно отредактировать.
+1. [Получите идентификатор](#vnet-net-view) сети, которую нужно отредактировать.
 1. Познакомьтесь со справкой команды.
 
    ```console
@@ -189,9 +180,14 @@
 
    Далее приведены только основные аргументы команды.
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack network set <ID_СЕТИ> \
@@ -199,9 +195,12 @@
      --dns-domain <НОВЫЙ_DNS-ДОМЕН>
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack network set <ID_СЕТИ> `
@@ -209,54 +208,76 @@
      --dns-domain <НОВЫЙ_DNS-ДОМЕН>
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Удаление сети {params[number=1.4;position=prefix;anchor=vnet-net-delete]}
 
-{/tabs}
+<warn>
 
-## {heading(Удаление сети)[id=vnet-net-delete]}
 
-{note:warn}
 Вместе с сетью будут удалены все подсети и порты.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{include(../../../../_includes/_delete_net.md)}
 
-{/tab}
 
-{tab(OpenStack CLI)}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. Перейдите в раздел **Виртуальные сети → Сети**.
+1. Удалите сеть одним из способов:
+
+   - Нажмите ![more-icon](../../../../assets/more-icon.svg "inline") для сети и выберите пункт ![trash-icon](../../../../assets/trash-icon.svg "inline") **Удалить**.
+   - Выберите нужную сеть с помощью флажка, затем нажмите кнопку ![trash-icon](../../../../assets/trash-icon.svg "inline") **Удалить** над таблицей.
+
+1. Подтвердите удаление.
+
+</tabpanel>
+<tabpanel>
+
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#vnet-net-view)[text=Получите идентификатор]} сети, которую нужно удалить.
+1. [Получите идентификатор](#vnet-net-view) сети, которую нужно удалить.
 1. Выполните команду:
 
    ```console
    openstack network delete <ID_СЕТИ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Создание подсети {params[number=1.5;position=prefix;anchor=vnet-net-subnet-add]}
 
-## {heading(Создание подсети)[id=vnet-net-subnet-add]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя облачной сети.
 1. Нажмите кнопку **Добавить подсеть**.
@@ -266,25 +287,30 @@
 1. Укажите пул DHCP IP-адресов.
 1. (Опционально) Отключите опцию **Приватный DNS**, если необходимо. В случае отключения укажите DNS-серверы.
 
-   {note:info}
-   После создания подсети изменить адреса {ifdef(public)}{linkto(../../../dns/concepts/about#dns-about-private)[text=приватных DNS-серверов]}{/ifdef}{ifndef(public)}{linkto(../../concepts/dns#vnet-dns)[text=приватных DNS-серверов]}{/ifndef} можно, создав новую подсеть.
+   <info>
 
-   {linkto(#vnet-net-subnet-edit)[text=Отредактировать]} адреса указанных вручную DNS-серверов можно с помощью OpenStack CLI.
-   {/note}
+   
+   После создания подсети изменить адреса [приватных DNS-серверов](../../../dns/concepts/about#dns-about-private) можно, создав новую подсеть.
+
+   [Отредактировать](#vnet-net-subnet-edit) адреса указанных вручную DNS-серверов можно с помощью OpenStack CLI.
+   
+
+   </info>
 
 1. (Опционально) Включите опцию **Показать поле статических маршрутов**, чтобы указать статические маршруты.
-1. Нажмите кнопку {ifdef(public)}**Создать подсеть**{/ifdef}{ifndef(public)}**Создать**{/ifndef}.
+1. Нажмите кнопку **Создать подсеть**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#vnet-net-view)[text=Получите идентификатор]} сети, в которой нужно создать подсеть.
+1. [Получите идентификатор](#vnet-net-view) сети, в которой нужно создать подсеть.
 1. Познакомьтесь со справкой команды.
 
    ```console
@@ -295,9 +321,14 @@
 
 1. Выполните команду:
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack subnet create <ИМЯ_ПОДСЕТИ> \
@@ -307,9 +338,12 @@
      --gateway <АДРЕС_ШЛЮЗА>
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack subnet create <ИМЯ_ПОДСЕТИ> `
@@ -319,38 +353,44 @@
      --gateway <АДРЕС_ШЛЮЗА>
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Редактирование подсети {params[number=1.6;position=prefix;anchor=vnet-net-subnet-edit]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Редактирование подсети)[id=vnet-net-subnet-edit]}
 
-{tabs}
 
-{tab(Личный кабинет)}
-
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя облачной сети, в которой находится подсеть.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для подсети, которую требуется изменить, и выберите пункт **Редактировать подсеть**.
 1. Внесите нужные изменения.
 1. Нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#vnet-net-view)[text=Получите идентификатор]} подсети, которую нужно отредактировать.
+1. [Получите идентификатор](#vnet-net-view) подсети, которую нужно отредактировать.
 1. Чтобы применить нужные настройки к подсети или отменить их:
 
    1. Познакомьтесь со справкой команд.
@@ -365,15 +405,24 @@
 
       Далее приведен пример редактирования подсети с изменением пула адресов для DHCP, адреса DNS-сервера и статического маршрута.
 
-      {note:warn}
+      <warn>
+
+      
       Изменение настроек DNS может привести к сбоям в работе PaaS-сервисов.
-      {/note}
+      
+
+      </warn>
 
    1. Выполните команду:
 
-      {tabs}
-
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack subnet <ДЕЙСТВИЕ> <ID_ПОДСЕТИ> \
@@ -381,9 +430,12 @@
         --dns-nameserver <АДРЕС_DNS> \
         --host-route destination=<АДРЕС_СЕТИ_НАЗНАЧЕНИЯ>,gateway=<АДРЕС_ШЛЮЗА>
       ```
-      {/tab}
-
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack subnet <ДЕЙСТВИЕ> <ID_ПОДСЕТИ> `
@@ -392,9 +444,10 @@
         --host-route destination=<АДРЕС_СЕТИ_НАЗНАЧЕНИЯ>,gateway=<АДРЕС_ШЛЮЗА>
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Здесь:
 
@@ -406,56 +459,51 @@
       - `<АДРЕС_СЕТИ_НАЗНАЧЕНИЯ>` — адрес сети назначения статического маршрута.
       - `<АДРЕС_ШЛЮЗА>` — адрес шлюза статического маршрута.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление подсети {params[number=1.7;position=prefix;anchor=vnet-net-subnet-delete]}
 
-## {heading(Удаление подсети)[id=vnet-net-subnet-delete]}
+<warn>
 
-{ifdef(public)}
-{note:warn}
+
 В облачной сети должна быть хотя бы одна подсеть.
 После удаления подсеть невозможно восстановить.
-{/note}
-{/ifdef}
-{ifndef(public)}
-Удаление подсети не поддерживается в случаях:
 
-- Если порты подсети используются в активных инстансах.
-- Если это единственная подсеть: у каждой сети должна быть хотя бы одна подсеть.
+</warn>
 
-{note:warn}
-После удаления подсеть невозможно восстановить.
-{/note}
-{/ifndef}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя облачной сети, в которой находится подсеть.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для подсети, которую требуется удалить, и выберите пункт **Удалить подсеть**.
 1. В открывшемся окне нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#vnet-net-view)[text=Получите идентификатор]} подсети, которую нужно удалить.
+1. [Получите идентификатор](#vnet-net-view) подсети, которую нужно удалить.
 1. Выполните команду:
 
    ```console
    openstack subnet delete <ID_ПОДСЕТИ>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

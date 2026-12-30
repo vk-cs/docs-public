@@ -1,14 +1,8 @@
 {
-  "title": "Installing additional tools",
-  "shortDescription": "How to install additional tools in the Kubernetes cluster",
-  "metaDescription": "",
-  "sectionTitle": "Installing additional tools",
-  "icon": "",
-  "weight": 7,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "083acad5-0529-4fe4-97ea-9672ae3d1197"
+    "title": "Installing additional tools",
+    "shortDescription": "How to install additional tools in the Kubernetes cluster",
+    "metaDescription": "",
+    "sectionTitle": "Installing additional tools",
+    "icon": "",
+    "weight": 7
 }

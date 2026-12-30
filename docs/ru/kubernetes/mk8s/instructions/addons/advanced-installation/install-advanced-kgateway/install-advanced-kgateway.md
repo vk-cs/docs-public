@@ -1,25 +1,38 @@
-# {heading(Kgateway)[id=mk8s-install-advanced-kgateway]}
+# Kgateway {params[number=1;position=prefix;anchor=mk8s-install-advanced-kgateway]}
 
-## {heading(Подготовительные шаги)[id=mk8s-install-advanced-kgateway-prep]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-kgateway-prep]}
 
-{include(/ru/_includes/_addon-prep.md)}
 
-## {heading(Установка аддона)[id=mk8s-install-advanced-kgateway-install]}
+1. Ознакомьтесь с [системными требованиями](../../../../concepts/addons-and-settings/addons#k8s-addons-available) аддона, чтобы убедиться, что у вас достаточно ресурсов для его установки.
 
-Для аддона {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-kgateway)[text=Kgateway]} доступно {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=несколько вариантов установки]}.
+1. (Опционально) [Выполните ручное масштабирование](../../../scale#k8s-instructions-scale-vertical-worker-nodes) групп worker-узлов или [настройте автоматическое масштабирование](../../../scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes).
 
-{tabs}
+## Установка аддона {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-kgateway-install]}
 
-{tab(Стандартная установка)}
+Для аддона [Kgateway](../../../../concepts/addons-and-settings/addons#mk8s-addons-kgateway) доступно [несколько вариантов установки](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features).
+
+<tabs>
+<tablist>
+<tab>Стандартная установка</tab>
+<tab>Установка на выделенные worker-узлы</tab>
+<tab>Быстрая установка</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Личный кабинет)}
-
-    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-    1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+    1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
     1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
     1. Нажмите на имя нужного кластера.
     1. Перейдите на вкладку **Аддоны**.
@@ -29,59 +42,74 @@
         - выбранную версию;
         - название приложения;
         - название пространства имен, куда будет установлен аддон;
-        - {linkto(#mk8s-install-advanced-kgateway-edit-code)[text=код настройки аддона]}.
+        - [код настройки аддона](#mk8s-install-advanced-kgateway-edit-code).
 
-          {note:warn}
+          <warn>
+
+          
           Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-          {/note}
+          
+
+          </warn>
 
     1. Нажмите кнопку **Установить аддон**.
 
        Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Опционально) [Познакомьтесь с официальной документацией Kgateway](https://kgateway.dev/docs/).
-1. (Опционально) {linkto(../../../../how-to-guides/kgateway#mk8s-kgateway)[text=Познакомьтесь с практическим руководством по работе с Kgateway]}.
+1. (Опционально) [Познакомьтесь с практическим руководством по работе с Kgateway](../../../../how-to-guides/kgateway#mk8s-kgateway).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Установка на выделенные worker-узлы)}
+
 
 1. Подготовьте выделенную группу worker-узлов для установки аддона, если это еще не сделано:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Личный кабинет)}
-
-    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-    1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+    1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
     1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
     1. Найдите в списке нужный кластер.
 
     1. Убедитесь, что в кластере есть выделенная группа worker-узлов, на которых будут размещаться аддоны.
 
-       Если такой группы нет — {linkto(../../../manage-node-group#mk8s-manage-node-group-add-group)[text=добавьте ее]}.
+       Если такой группы нет — [добавьте ее](../../../manage-node-group#mk8s-manage-node-group-add-group).
 
-    1. {linkto(../../../manage-node-group#mk8s-manage-node-group-labels-taints)[text=Задайте]} для этой группы узлов, если это еще не сделано:
+    1. [Задайте](../../../manage-node-group#mk8s-manage-node-group-labels-taints) для этой группы узлов, если это еще не сделано:
 
         - Метку (label): ключ `addonNodes`, значение `dedicated`.
         - Ограничение (taint): эффект `NoSchedule`, ключ `addonNodes`, значение `dedicated`.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Личный кабинет)}
-
-    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-    1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+    1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
     1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
     1. Нажмите на имя нужного кластера.
     1. Перейдите на вкладку **Аддоны**.
@@ -91,13 +119,18 @@
         - выбранную версию;
         - название приложения;
         - название пространства имен, куда будет установлен аддон;
-        - {linkto(#mk8s-install-advanced-kgateway-edit-code)[text=код настройки аддона]}.
+        - [код настройки аддона](#mk8s-install-advanced-kgateway-edit-code).
 
     1. Задайте нужные исключения (tolerations) и селекторы узлов (nodeSelector) в коде настройки аддона:
 
-       {tabs}
-
-       {tab(Исключения)}
+       <tabs>
+       <tablist>
+       <tab>Исключения</tab>
+       <tab>Селекторы узлов</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```yaml
        tolerations:
@@ -109,9 +142,12 @@
 
        Задайте это исключение для поля `tolerations`.
 
-       {/tab}
-
-       {tab(Селекторы узлов)}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```yaml
        nodeSelector:
@@ -120,43 +156,57 @@
 
        Задайте этот селектор для поля `nodeSelector`.
 
-       {/tab}
+       
+       
+       </tabpanel>
+       </tabs>
 
-       {/tabs}
+       <warn>
 
-       {note:warn}
+       
        Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-       {/note}
+       
+
+       </warn>
 
     1. Нажмите кнопку **Установить аддон**.
 
        Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Опционально) [Познакомьтесь с официальной документацией Kgateway](https://kgateway.dev/docs/).
-1. (Опционально) {linkto(../../../../how-to-guides/kgateway#mk8s-kgateway)[text=Познакомьтесь с практическим руководством по работе с Kgateway]}.
+1. (Опционально) [Познакомьтесь с практическим руководством по работе с Kgateway](../../../../how-to-guides/kgateway#mk8s-kgateway).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Быстрая установка)}
 
-{note:info}
+
+<info>
+
+
 При быстрой установке код настройки аддона не редактируется.
 
 Если это вам не подходит, выполните **стандартную установку** или **установку на выделенные worker-узлы**.
-{/note}
+
+</info>
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Личный кабинет)}
-
-    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-    1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+    1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
     1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
     1. Нажмите на имя нужного кластера.
     1. Перейдите на вкладку **Аддоны**.
@@ -171,18 +221,18 @@
 
        Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Опционально) [Познакомьтесь с официальной документацией Kgateway](https://kgateway.dev/docs/).
-1. (Опционально) {linkto(../../../../how-to-guides/kgateway#mk8s-kgateway)[text=Познакомьтесь с практическим руководством по работе с Kgateway]}.
+1. (Опционально) [Познакомьтесь с практическим руководством по работе с Kgateway](../../../../how-to-guides/kgateway#mk8s-kgateway).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Редактирование кода настройки аддона при установке)[id=mk8s-install-advanced-kgateway-edit-code]}
+## Редактирование кода настройки аддона при установке {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-kgateway-edit-code]}
 
 Редактирование кода аддона применимо для стандартной установки и установки на выделенные worker-узлы.
 

@@ -1,18 +1,29 @@
-# {heading(Жетілдірілген маршрутизаторларды басқару)[id=vnet-manage-advanced-routers]}
+# Жетілдірілген маршрутизаторларды басқару {params[number=1;position=prefix;anchor=vnet-manage-advanced-routers]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Сіз {linkto(../../../../../networks/vnet/concepts/router#vnet-router-advanced)[text=жетілдірілген маршрутизаторларды]} қарай, өңдей және жоя отырып басқара аласыз.
 
-Жетілдірілген маршрутизаторлар тек {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=SDN Sprut]} қосылған жобаларда ғана қолжетімді. Жобаңызда қай SDN қолданылатынын білу немесе басқасын қосу үшін [техникалық қолдау қызметіне](/kz/contacts) хабарласыңыз.
+<info>
 
-## {heading(Жетілдірілген маршрутизаторлар тізімін қарау)[id=vnet-manage-advanced-routers-list]}
 
-{tabs}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tab(Жеке кабинет)}
+</info>
 
-1. [Жеке кабинетке](https://kz.cloud.vk.kz/app/) {var(cloud)} өтіңіз.
+Сіз [жетілдірілген маршрутизаторларды](../../../../../networks/vnet/concepts/router#vnet-router-advanced) қарай, өңдей және жоя отырып басқара аласыз.
+
+Жетілдірілген маршрутизаторлар тек [SDN Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn) қосылған жобаларда ғана қолжетімді. Жобаңызда қай SDN қолданылатынын білу немесе басқасын қосу үшін [техникалық қолдау қызметіне](/kz/contacts) хабарласыңыз.
+
+## Жетілдірілген маршрутизаторлар тізімін қарау {params[number=1.1;position=prefix;anchor=vnet-manage-advanced-routers-list]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Жеке кабинетке](https://kz.cloud.vk.kz/app/) VK Cloud өтіңіз.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 
@@ -20,19 +31,22 @@
 
 1. Қажетті маршрутизатордың атауын басыңыз.
 
-   Ол туралы толық ақпараты бар бет ашылады. Осы бетте маршрутизатор параметрлерін {linkto(#vnet-manage-advanced-routers-edit)[text=өңдеуге]} де болады.
+   Ол туралы толық ақпараты бар бет ашылады. Осы бетте маршрутизатор параметрлерін [өңдеуге](#vnet-manage-advanced-routers-edit) де болады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Жетілдірілген маршрутизаторды қосу {params[number=1.2;position=prefix;anchor=vnet-manage-advanced-routers-add]}
 
-## {heading(Жетілдірілген маршрутизаторды қосу)[id=vnet-manage-advanced-routers-add]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Жеке кабинетке](https://kz.cloud.vk.kz/app/) {var(cloud)} өтіңіз.
+1. [Жеке кабинетке](https://kz.cloud.vk.kz/app/) VK Cloud өтіңіз.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. **Маршрутизатор қосу** батырмасын басыңыз.
@@ -40,27 +54,34 @@
 1. Маршрутизатор параметрлерін орнатыңыз:
 
    - **Атауы**. Тек цифрлар, латын әріптері, бос орындар және арнайы таңбалар рұқсат етіледі: `?`, `!`, `~`, `@`, `#`, `$`, `%`, `^`, `"`, `&`, `_`, `-`, `+`, `*`, `=`, `;`, `:`, `,`, `.`, `/`, `\`, `|`, `` ` ``, `[`, `]`, `{`, `}`, `(`, `)`, `<`, `>`.
-   - **Қолжетімділік аймағы**: тізімнен қажетті {linkto(../../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік аймағын]} таңдаңыз.
+   - **Қолжетімділік аймағы**: тізімнен қажетті [қолжетімділік аймағын](../../../../../start/concepts/architecture#architecture-az) таңдаңыз.
    - **Сипаттамасы**: міндетті емес өріс.
-   - **SNAT**: жоба желісінен интернетке шығу үшін жеке IP мекенжайларын жария мекенжайларға түрлендіру мақсатында осы опцияны қосыңыз. {linkto(../manage-interfaces#vnet-manage-interfaces-add)[text=маршрутизаторға сыртқы желіге бағытталған интерфейсті қосқанда]}, SNAT автоматты түрде қосылады.
+   - **SNAT**: жоба желісінен интернетке шығу үшін жеке IP мекенжайларын жария мекенжайларға түрлендіру мақсатында осы опцияны қосыңыз. [маршрутизаторға сыртқы желіге бағытталған интерфейсті қосқанда](../manage-interfaces#vnet-manage-interfaces-add), SNAT автоматты түрде қосылады.
 
-      {note:warn}
+      <warn>
+
+      
       SNAT маршрутизатор сыртқы желіге қосылған жағдайда ғана жұмыс істейді.
-      {/note}
+      
+
+      </warn>
 
 1. **Қосу** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Жетілдірілген маршрутизаторды өңдеу {params[number=1.3;position=prefix;anchor=vnet-manage-advanced-routers-edit]}
 
-## {heading(Жетілдірілген маршрутизаторды өңдеу)[id=vnet-manage-advanced-routers-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. [Жеке кабинетке](https://kz.cloud.vk.kz/app/) {var(cloud)} өтіңіз.
+1. [Жеке кабинетке](https://kz.cloud.vk.kz/app/) VK Cloud өтіңіз.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Маршрутизаторлар** бөліміне өтіңіз.
 1. Маршрутизаторды өңдеу терезесін келесі тәсілдердің бірімен ашыңыз:
@@ -72,25 +93,36 @@
 
    - Маршрутизатор атауын өзгертіңіз.
    - Маршрутизатор сипаттамасын өзгертіңіз.
-   - **SNAT** қосыңыз немесе өшіріңіз. Бұл опцияны қосу жоба желісінен интернетке шығу үшін жеке IP мекенжайларын жария мекенжайларға түрлендіруге мүмкіндік береді. {linkto(../manage-interfaces#vnet-manage-interfaces-add)[text=маршрутизаторға сыртқы желіге бағытталған интерфейсті қосқанда]}, SNAT автоматты түрде қосылады.
+   - **SNAT** қосыңыз немесе өшіріңіз. Бұл опцияны қосу жоба желісінен интернетке шығу үшін жеке IP мекенжайларын жария мекенжайларға түрлендіруге мүмкіндік береді. [маршрутизаторға сыртқы желіге бағытталған интерфейсті қосқанда](../manage-interfaces#vnet-manage-interfaces-add), SNAT автоматты түрде қосылады.
 
-      {note:warn}
+      <warn>
+
+      
       SNAT маршрутизатор сыртқы желіге қосылған жағдайда ғана жұмыс істейді.
-      {/note}
+      
+
+      </warn>
 
 1. Маршрутизаторды өңдегеннен кейін **Сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Жетілдірілген маршрутизатор статистикасын қарау {params[number=1.4;position=prefix;anchor=vnet-manage-advanced-routers-statistic]}
 
-## {heading(Жетілдірілген маршрутизатор статистикасын қарау)[id=vnet-manage-advanced-routers-statistic]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-{include(../../../../../_includes/_open_advanced_router.md)}
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) в VK Cloud жеке кабинетіне және жобаны таңдаңыз.
+1. **Виртуальные сети** → **Маршрутизаторы** бөліміне өтіңіз.
+1. Қажетті маршрутизатордың атауын басыңыз.
+
 
 1. **Статистика** қойындысына өтіңіз.
 
@@ -104,30 +136,36 @@
 - BGP-сессиялар бойынша ақпарат: сессия күйі, көрші атауы, кіріс және шығыс BGP-анонстар, BGP-сессияның соңғы өзгертілген күні мен уақыты.
 - Статикалық маршруттар бойынша ақпарат: тағайындалу желісі, аралық түйін және күйі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(VPN қарау)[id=vnet-manage-advanced-routers-vpn-info]}
+## VPN қарау {params[number=1.5;position=prefix;anchor=vnet-manage-advanced-routers-vpn-info]}
 
 Осы жетілдірілген маршрутизатор қолданылатын VPN-туннельдер туралы ақпаратты қарай аласыз.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-{include(../../../../../_includes/_open_advanced_router.md)}
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) в VK Cloud жеке кабинетіне және жобаны таңдаңыз.
+1. **Виртуальные сети** → **Маршрутизаторы** бөліміне өтіңіз.
+1. Қажетті маршрутизатордың атауын басыңыз.
+
 
 1. **VPN** қойындысына өтіңіз.
 
 Қойындыда маршрутизаторға қосылған VPN туралы ақпарат көрсетіледі.
 
-VPN-туннель туралы толығырақ ақпаратты көру үшін оның атауын басыңыз. {linkto(../../vpn#vnet-vpn)[text=VPN параметрлерін қарау беті]} ашылады.
+VPN-туннель туралы толығырақ ақпаратты көру үшін оның атауын басыңыз. [VPN параметрлерін қарау беті](../../vpn#vnet-vpn) ашылады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Жетілдірілген маршрутизаторды жою {params[number=1.6;position=prefix;anchor=vnet-manage-advanced-routers-delete]}
 
-## {heading(Жетілдірілген маршрутизаторды жою)[id=vnet-manage-advanced-routers-delete]}
-
-Процедура {linkto(../../router#vnet-router-delete)[text=стандартты маршрутизаторды жоюға]} ұқсас.
+Процедура [стандартты маршрутизаторды жоюға](../../router#vnet-router-delete) ұқсас.

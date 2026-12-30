@@ -1,1 +1,1 @@
-# {heading(Концепции)[id=captcha-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=captcha-concepts]}

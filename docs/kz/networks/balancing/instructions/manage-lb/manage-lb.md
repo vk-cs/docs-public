@@ -1,16 +1,28 @@
-# {heading(Жүктеме теңгергіштерін басқару)[id=balancing-manage-lb]}
+# Жүктеме теңгергіштерін басқару {params[number=1;position=prefix;anchor=balancing-manage-lb]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Таңдалған жүктеме теңгергіштерін басқара аласыз: оларды қарап шығу, өңдеу және жою, жария IP-мекенжайлармен әрекет жасау.
 
-## {heading(Жүктеме теңгергіштерінің тізімін және олар туралы ақпаратты қарау)[id=balancing-manage-lb-list]}
+## Жүктеме теңгергіштерінің тізімін және олар туралы ақпаратты қарау {params[number=1.1;position=prefix;anchor=balancing-manage-lb-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 
@@ -18,21 +30,17 @@
 
 1. Қажетті теңгергіштің атауын басыңыз.
 
-   Ол туралы толық ақпараты бар бет ашылады. Бұл бетте теңгергіш параметрлерін де {linkto(#balancing-manage-lb-edit)[text=өңдеуге]} болады.
+   Ол туралы толық ақпараты бар бет ашылады. Бұл бетте теңгергіш параметрлерін де [өңдеуге](#balancing-manage-lb-edit) болады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{ifdef(public)}
+
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге.
-   1. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана]} аласыз.
-{/ifdef}
-{ifdef(private,private_pdf,private_pg,private_pg_pdf)}
-1. OpenStack CLI-ге қосылыңыз.
-{/ifdef}
+   1. OpenStack CLI `python-octaviaclient` [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге.
+   1. OpenStack CLI ішінде [авторизациялана](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) аласыз.
 
 1. Жүктеме теңгергіштерінің тізімін және олардың идентификаторларын көру үшін команданы орындаңыз:
 
@@ -74,28 +82,34 @@
 
    Қатысушы үшін, соның ішінде трафиктің тағайындалу порты туралы ақпарат көрсетіледі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Жүктеме теңгергіштерінің күйлерін қарау {params[number=1.2;position=prefix;anchor=balancing-manage-lb-statuses]}
 
-## {heading(Жүктеме теңгергіштерінің күйлерін қарау)[id=balancing-manage-lb-statuses]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 
-   {linkto(../../concepts/lb-statuses#balancing-lb-statuses-provisioning)[text=Орналастыру күйлері]} және {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating-common)[text=негізгі жұмыс күйі статустары]} бар теңгергіштер тізімі көрсетіледі.
+   [Орналастыру күйлері](../../concepts/lb-statuses#balancing-lb-statuses-provisioning) және [негізгі жұмыс күйі статустары](../../concepts/lb-statuses#balancing-lb-statuses-operating-common) бар теңгергіштер тізімі көрсетіледі.
 
-{/tab}
-{tab(OpenStack CLI)}
+</tabpanel>
+<tabpanel>
+
+
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} және {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетпен]} `python-octaviaclient` бірге.
-   2. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) және [қосымша пакетпен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient` бірге.
+   2. OpenStack CLI ішінде [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Теңгерімдеу пулдарының тізімін олардың идентификаторларымен бірге алыңыз:
 
    ```console
@@ -108,24 +122,24 @@
    ```console
    openstack loadbalancer member list <ID_ПУЛА>
    ```
-   {linkto(../../concepts/lb-statuses#balancing-lb-statuses-provisioning)[text=Орналастыру күйі]} `provisioning_status` бағанында, ал {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=жұмыс күйі статусы]} — `operating_status` бағанында орналасқан.
+   [Орналастыру күйі](../../concepts/lb-statuses#balancing-lb-statuses-provisioning) `provisioning_status` бағанында, ал [жұмыс күйі статусы](../../concepts/lb-statuses#balancing-lb-statuses-operating) — `operating_status` бағанында орналасқан.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Жүктеме теңгергішін қосу)[id=balancing-manage-lb-add]}
+## Жүктеме теңгергішін қосу {params[number=1.3;position=prefix;anchor=balancing-manage-lb-add]}
 
-{ifndef(public)}
-{note:info}
-Жасалғаннан кейін жүктеме теңгергішінің ВМ-іне `soft-anti-affinity` саясаты қолданылады: ВМ мүмкіндігінше әртүрлі есептеу тораптарына орналастырылады.
-{/note}
-{/ifndef}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 1. **Теңгергішті қосу** немесе **Қосу** батырмасын басыңыз.
@@ -136,13 +150,17 @@
 
      Теңгергіш осы ішкі желіде орналасқан таңдалған сервистерге кіріс трафикті бөледі.
 
-     {note:warn}
-     Бұл параметрді кейін өзгерту мүмкін емес.
-     {/note}
+     <warn>
 
-   - **Қолжетімділік аймағы**: тізімнен {linkto(../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік аймағын]} таңдаңыз. ВМ-ді теңгергішке қосу жұмысын оңтайландыру және жеделдету үшін оларды бір аймақта орналастырыңыз.
+     
+     Бұл параметрді кейін өзгерту мүмкін емес.
+     
+
+     </warn>
+
+   - **Қолжетімділік аймағы**: тізімнен [қолжетімділік аймағын](../../../../start/concepts/architecture#architecture-az) таңдаңыз. ВМ-ді теңгергішке қосу жұмысын оңтайландыру және жеделдету үшін оларды бір аймақта орналастырыңыз.
    - **DNS-атау**: (қосымша) теңгергіш үшін DNS-атау.
-   - **Сыртқы IP тағайындау**: егер бұл опция таңдалса, теңгергішке интернеттен қолжетімді болатын жария IP-мекенжай тағайындалады. Әйтпесе, теңгергіш ішкі жүктеме теңгергіші ретінде жұмыс істейді. Мұндай IP-мекенжайды {linkto(#balancing-manage-lb-assign-ip)[text=кейін тағайындауға]} болады.
+   - **Сыртқы IP тағайындау**: егер бұл опция таңдалса, теңгергішке интернеттен қолжетімді болатын жария IP-мекенжай тағайындалады. Әйтпесе, теңгергіш ішкі жүктеме теңгергіші ретінде жұмыс істейді. Мұндай IP-мекенжайды [кейін тағайындауға](#balancing-manage-lb-assign-ip) болады.
 
      Бұл опцияны теңгергіштің артына интернеттен қолжетімді болуы тиіс сервистерді орналастыру жоспарланса таңдаңыз.
      Опцияны тек бұрын таңдалған желі интернетке қолжетімді маршрутизатордың артында орналасқан жағдайда ғана таңдауға болады.
@@ -150,24 +168,20 @@
 1. Теңгеру ережелерін орнатыңыз.
 1. **Теңгергішті қосу** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{ifdef(public)}
+
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге.
-   1. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана]} аласыз.
-{/ifdef}
+   1. OpenStack CLI `python-octaviaclient` [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге.
+   1. OpenStack CLI ішінде [авторизациялана](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) аласыз.
 
-{ifdef(private,private_pdf,private_pg,private_pg_pdf)}
-1. OpenStack CLI-ге қосылыңыз.
-{/ifdef}
 
-1. Теңгергіш орналастырылатын желі мен ішкі желіні таңдаңыз. Ішкі желінің {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=идентификаторын алыңыз]}.
+1. Теңгергіш орналастырылатын желі мен ішкі желіні таңдаңыз. Ішкі желінің [идентификаторын алыңыз](../../../../networks/vnet/instructions/net#vnet-net-view).
 
-1. Теңгергіш орналастырылатын {linkto(../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік аймағын]} таңдаңыз. Қолжетімділік аймақтарының тізімін алу үшін команданы пайдаланыңыз:
+1. Теңгергіш орналастырылатын [қолжетімділік аймағын](../../../../start/concepts/architecture#architecture-az) таңдаңыз. Қолжетімділік аймақтарының тізімін алу үшін команданы пайдаланыңыз:
 
    ```console
    openstack availability zone list
@@ -181,21 +195,25 @@
    openstack loadbalancer create --name <ИМЯ_БАЛАНСИРОВЩИКА> --vip-subnet-id <ID_ПОДСЕТИ> --availability-zone <ЗОНА_ДОСТУПНОСТИ>
    ```
 
-1. (Қосымша) {linkto(#balancing-manage-lb-assign-ip)[text=Теңгергішке сыртқы IP-мекенжайын тағайындаңыз]}. Осы мекенжай арқылы ол интернеттен қолжетімді болады. Әйтпесе, теңгергіш ішкі жүктеме теңгергіші ретінде жұмыс істейді.
+1. (Қосымша) [Теңгергішке сыртқы IP-мекенжайын тағайындаңыз](#balancing-manage-lb-assign-ip). Осы мекенжай арқылы ол интернеттен қолжетімді болады. Әйтпесе, теңгергіш ішкі жүктеме теңгергіші ретінде жұмыс істейді.
 
    Егер теңгергіштің артына интернеттен қолжетімді болуы тиіс сервистерді орналастыру жоспарланса, мекенжайды тағайындау қажет. Мекенжайды тек бұрын таңдалған ішкі желіге арналған желі интернетке қолжетімді маршрутизатордың артында орналасқан жағдайда ғана тағайындауға болады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Жүктеме теңгергішінің атауын өңдеу {params[number=1.4;position=prefix;anchor=balancing-manage-lb-edit]}
 
-## {heading(Жүктеме теңгергішінің атауын өңдеу)[id=balancing-manage-lb-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 1. Өңдеу қажет теңгергіш үшін әрекеттердің бірін орындаңыз:
@@ -211,60 +229,69 @@
    1. Жаңа атауды орнатыңыз.
    1. **Қайта атау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{ifdef(public)}
+
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге.
-   1. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана]} аласыз.
-{/ifdef}
-{ifdef(private,private_pdf,private_pg,private_pg_pdf)}
-1. OpenStack CLI-ге қосылыңыз.
-{/ifdef}
+   1. OpenStack CLI `python-octaviaclient` [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге.
+   1. OpenStack CLI ішінде [авторизациялана](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) аласыз.
 
-1. Қажетті жүктеме теңгергішінің {linkto(#balancing-manage-lb-list)[text=идентификаторын алыңыз]}.
+1. Қажетті жүктеме теңгергішінің [идентификаторын алыңыз](#balancing-manage-lb-list).
 
 1. Теңгергіш атауын өзгертіңіз:
 
-   {tabs}
-
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer <ID_БАЛАНСИРОВЩИКА>      --name <НОВОЕ_ИМЯ>
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer <ID_БАЛАНСИРОВЩИКА> `
      --name <НОВОЕ_ИМЯ>
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Жария IP-мекенжайларын басқару {params[number=1.5;position=prefix;anchor=balancing-manage-lb-ip]}
 
-{/tabs}
-
-## {heading(Жария IP-мекенжайларын басқару)[id=balancing-manage-lb-ip]}
-
-### {heading(Жария IP-мекенжайын тағайындау)[id=balancing-manage-lb-assign-ip]}
+### Жария IP-мекенжайын тағайындау {params[number=1.5.1;position=prefix;anchor=balancing-manage-lb-assign-ip]}
 
 Егер теңгергіш желісі интернетке қолжетімді маршрутизаторға қосылған болса, теңгергішке жария (сыртқы) IP-мекенжайын тағайындауға болады.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 1. Келесі әрекеттердің бірін орындаңыз:
@@ -278,36 +305,36 @@
 1. Тізімнен қажетті жария IP-мекенжайын таңдаңыз немесе жаңасын жасаңыз.
 1. **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{ifdef(public)}
+
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге.
-   1. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана]} аласыз.
-{/ifdef}
-{ifdef(private,private_pdf,private_pg,private_pg_pdf)}
-1. OpenStack CLI-ге қосылыңыз.
-{/ifdef}
+   1. OpenStack CLI `python-octaviaclient` [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге.
+   1. OpenStack CLI ішінде [авторизациялана](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) аласыз.
 
-1. Қажетті жүктеме теңгергіші үшін Virtual IP бар порттың {linkto(../../../../networks/vnet/instructions/ports#vnet-net-view)[text=идентификаторын алыңыз]}.
-1. Осы идентификаторы бар порттан {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate)[text=Floating IP-мекенжайын ажыратыңыз]}.
+1. Қажетті жүктеме теңгергіші үшін Virtual IP бар порттың [идентификаторын алыңыз](../../../../networks/vnet/instructions/ports#vnet-net-view).
+1. Осы идентификаторы бар порттан [Floating IP-мекенжайын ажыратыңыз](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Жария IP-мекенжайын ажырату)[id=balancing-manage-lb-unlink-ip]}
+### Жария IP-мекенжайын ажырату {params[number=1.5.2;position=prefix;anchor=balancing-manage-lb-unlink-ip]}
 
 Егер теңгергіш желісі интернетке қолжетімді маршрутизаторға қосылған болса және теңгергішке жария (сыртқы) IP-мекенжайы тағайындалған болса, бұл мекенжайды ажыратуға болады.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 1. Келесі әрекеттердің бірін орындаңыз:
@@ -320,37 +347,37 @@
 
 1. **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{ifdef(public)}
+
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге.
-   1. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана]} аласыз.
-{/ifdef}
-{ifdef(private,private_pdf,private_pg,private_pg_pdf)}
-1. OpenStack CLI-ге қосылыңыз.
-{/ifdef}
-1. Қажетті жүктеме теңгергіші үшін Virtual IP бар порттың {linkto(../../../../networks/vnet/instructions/ports#vnet-net-view)[text=идентификаторын алыңыз]}.
-1. Осы идентификаторы бар порттан {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate)[text=Floating IP-мекенжайын ажыратыңыз]}.
+   1. OpenStack CLI `python-octaviaclient` [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге.
+   1. OpenStack CLI ішінде [авторизациялана](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) аласыз.
+1. Қажетті жүктеме теңгергіші үшін Virtual IP бар порттың [идентификаторын алыңыз](../../../../networks/vnet/instructions/ports#vnet-net-view).
+1. Осы идентификаторы бар порттан [Floating IP-мекенжайын ажыратыңыз](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Жүктеме теңгергішін жою {params[number=1.6;position=prefix;anchor=balancing-manage-lb-delete]}
 
-## {heading(Жүктеме теңгергішін жою)[id=balancing-manage-lb-delete]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірден бірнеше жүктеме теңгергішін жоюға болады.
 
 Теңгергішті жою үшін:
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті теңгергіш орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер** → **Жүктеме теңгергіштері** бөліміне өтіңіз.
 1. Қажетті теңгергіш үшін келесі әрекеттердің бірін орындаңыз:
@@ -360,21 +387,17 @@
 
 1. Теңгергішті жоюды растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{ifdef(public)}
+
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]} {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге.
-   1. OpenStack CLI ішінде {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациялана]} аласыз.
-{/ifdef}
-{ifdef(private,private_pdf,private_pg,private_pg_pdf)}
-1. OpenStack CLI-ге қосылыңыз.
-{/ifdef}
+   1. OpenStack CLI `python-octaviaclient` [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге.
+   1. OpenStack CLI ішінде [авторизациялана](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) аласыз.
 
-1. Жүктеме теңгергішінің {linkto(#balancing-manage-lb-list)[text=идентификаторын алыңыз]}.
+1. Жүктеме теңгергішінің [идентификаторын алыңыз](#balancing-manage-lb-list).
 
 1. Теңгергішті жойыңыз:
 
@@ -382,6 +405,5 @@
    openstack loadbalancer delete <ID_БАЛАНСИРОВЩИКА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,14 +1,8 @@
 {
-  "title": "JupyterHub инстансын жасау",
-  "shortDescription": "Жаңа JupyterHub инстансын қалай жасауға болады",
-  "metaDescription": "Жаңа JupyterHub инстансын қалай жасауға болады",
-  "sectionTitle": "JupyterHub инстансын жасау",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "dffcc348-3e6b-4d61-8d07-a6bbbfe7868b"
+    "title": "JupyterHub инстансын жасау",
+    "shortDescription": "Жаңа JupyterHub инстансын қалай жасауға болады",
+    "metaDescription": "Жаңа JupyterHub инстансын қалай жасауға болады",
+    "sectionTitle": "JupyterHub инстансын жасау",
+    "icon": "",
+    "weight": 1
 }

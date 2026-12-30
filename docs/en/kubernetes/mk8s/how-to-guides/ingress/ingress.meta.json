@@ -1,14 +1,8 @@
 {
-  "title": "Using Ingress",
-  "shortDescription": "How to provide access to services deployed in a cluster via Ingress",
-  "metaDescription": "",
-  "sectionTitle": "Using Ingress",
-  "icon": "",
-  "weight": 13,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "1f60fbb9-2a70-4c86-973d-dca3b2235f76"
+    "title": "Using Ingress",
+    "shortDescription": "How to provide access to services deployed in a cluster via Ingress",
+    "metaDescription": "",
+    "sectionTitle": "Using Ingress",
+    "icon": "",
+    "weight": 13
 }

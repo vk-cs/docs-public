@@ -1,3 +1,3 @@
-# {heading(Концепции)[id=alerting-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=alerting-concepts]}
 
-Описание принципов функционирования и устройства сервиса Cloud Alerting в {var(cloud)}.
+Описание принципов функционирования и устройства сервиса Cloud Alerting в VK Cloud.

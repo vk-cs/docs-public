@@ -1,18 +1,8 @@
 {
-  "title": "Cloud Audit",
-  "shortDescription": "Пайдаланушының SIEM жүйесімен интеграцияланған қауіпсіздік оқиғаларын жинау",
-  "metaDescription": "Cloud Audit — SIEM жүйеңізді VK Cloud платформасымен интеграциялауға арналған сервис. Интеграцияның мақсаты — VK Cloud-тағы қауіпсіздік оқиғалары туралы хабарламаларды SIEM жүйесіне орталықтандырылған түрде жинау, сақтау және жіберу",
-  "sectionTitle": "Cloud Audit",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  },
-  "uuid": "18b08ec2-168e-45be-ad43-0f9531d599a7"
+    "title": "Cloud Audit",
+    "shortDescription": "Пайдаланушының SIEM жүйесімен интеграцияланған қауіпсіздік оқиғаларын жинау",
+    "metaDescription": "Cloud Audit — SIEM жүйеңізді VK Cloud платформасымен интеграциялауға арналған сервис. Интеграцияның мақсаты — VK Cloud-тағы қауіпсіздік оқиғалары туралы хабарламаларды SIEM жүйесіне орталықтандырылған түрде жинау, сақтау және жіберу",
+    "sectionTitle": "Cloud Audit",
+    "icon": "",
+    "weight": 4
 }

@@ -1,6 +1,13 @@
-# {heading(Tarantool)[id=dbaas-concepts-tarantool]}
+# Tarantool {params[number=1;position=prefix;anchor=dbaas-concepts-tarantool]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 [Tarantool](https://www.tarantool.io/ru/) is an in-memory computing platform that includes a NoSQL-type DBMS and a built-in Lua application server.
 
@@ -27,7 +34,7 @@ For the Single and Cluster configurations, the open-source edition of Tarantool 
 
 For the Enterprise configuration, [Tarantool Enterprise Edition](https://www.tarantool.io/ru/enterprise_doc/) is used, and for the Data Grid configuration — the [Tarantool Data Grid](https://www.tarantool.io/ru/datagrid/) data integration system.
 
-## {heading(What's next)[id=dbaas-concepts-tarantool-whats-next]}
+## What's next {params[number=1.1;position=prefix;anchor=dbaas-concepts-tarantool-whats-next]}
 
-- {linkto(../../../instructions/create#dbaas-create)[text=Create]} a DBMS instance.
-- {linkto(../../../connect#dbaas-connect)[text=Connect]} to the DBMS.
+- [Create](../../../instructions/create#dbaas-create) a DBMS instance.
+- [Connect](../../../connect#dbaas-connect) to the DBMS.

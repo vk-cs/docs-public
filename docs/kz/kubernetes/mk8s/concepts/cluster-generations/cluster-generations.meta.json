@@ -1,14 +1,8 @@
 {
-  "title": "Кластерлер буындары",
-  "shortDescription": "Managed Containers сервисіндегі Kubernetes бірінші және екінші буын кластерлерінің айырмашылығы неде",
-  "metaDescription": "VK Cloud платформасындағы Managed Containers сервисіндегі бірінші және екінші буын кластерлерінің айырмашылықтары туралы біліңіз: Managed Kubernetes артықшылықтары, автоматтандыру, сервистік жобалар арқылы басқару",
-  "sectionTitle": "Кластерлер буындары",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "de48106d-b0da-44e2-8b12-bbc2e171c8c9"
+    "title": "Кластерлер буындары",
+    "shortDescription": "Managed Containers сервисіндегі Kubernetes бірінші және екінші буын кластерлерінің айырмашылығы неде",
+    "metaDescription": "VK Cloud платформасындағы Managed Containers сервисіндегі бірінші және екінші буын кластерлерінің айырмашылықтары туралы біліңіз: Managed Kubernetes артықшылықтары, автоматтандыру, сервистік жобалар арқылы басқару",
+    "sectionTitle": "Кластерлер буындары",
+    "icon": "",
+    "weight": 3
 }

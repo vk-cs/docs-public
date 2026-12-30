@@ -1,11 +1,18 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-In the vendor account, you can get reports on the usage of services hosted on the {var(cloud)} platform.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+In the vendor account, you can get reports on the usage of services hosted on the VK Cloud platform.
 
 ## Viewing reports
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. In the **Application Store** section, click the **Go to vendor account** button.
 1. Go to the **Reports** tab.
 
@@ -15,7 +22,7 @@ The list will display all reports generated monthly for the entire period of usi
 
 This is a group operation: if necessary, you can download several reports at once by selecting them using checkboxes.
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. In the **Application Store** section, click the **Go to vendor account** button.
 1. Go to the **Reports** tab.
 1. Download the desired report in one of the following ways:

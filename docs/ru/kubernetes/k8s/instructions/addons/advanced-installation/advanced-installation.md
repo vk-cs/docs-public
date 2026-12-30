@@ -1,5 +1,3 @@
-# {heading(Установка и настройка аддонов)[id=k8s-advanced-installation]}
+# Установка и настройка аддонов {params[number=1;position=prefix;anchor=k8s-advanced-installation]}
 
-{ifdef(public)}
 Здесь описывается установка и настройка аддонов, включающая редактирование кода аддонов.
-{/ifdef}

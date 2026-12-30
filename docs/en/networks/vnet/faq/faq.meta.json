@@ -1,14 +1,8 @@
 {
-  "title": "Questions and answers",
-  "shortDescription": "Answers to frequently asked questions about the Cloud Networks service",
-  "metaDescription": "Answers to frequently asked questions about the Cloud Networks service",
-  "sectionTitle": "Questions and answers",
-  "icon": "",
-  "weight": 7,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "9640eaf4-6997-4e28-97f3-be0c67170034"
+    "title": "Questions and answers",
+    "shortDescription": "Answers to frequently asked questions about the Cloud Networks service",
+    "metaDescription": "Answers to frequently asked questions about the Cloud Networks service",
+    "sectionTitle": "Questions and answers",
+    "icon": "",
+    "weight": 7
 }

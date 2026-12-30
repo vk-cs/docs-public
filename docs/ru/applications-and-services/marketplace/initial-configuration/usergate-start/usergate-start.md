@@ -1,4 +1,4 @@
-# {heading(Развертывание UserGate NGFW)[id=marketplace-usergate-start]}
+# Развертывание UserGate NGFW {params[number=1;position=prefix;anchor=marketplace-usergate-start]}
 
 Вы можете настроить файервол нового поколения для защиты инфраструктуры от сетевых атак с помощью сервиса UserGate NGFW. Возможности сервиса:
 
@@ -7,28 +7,32 @@
 - аутентификация пользователей;
 - блокировка вредоносного содержимого при просмотре внешних ресурсов интернета.
 
-{cut(Рекомендуемые технические характеристики сервера для сервиса)}
+<details>
+<summary>Рекомендуемые технические характеристики сервера для сервиса</summary>
 
-![Рекомендуемые технические характеристики для сервиса](./assets/usergate_vm_recommendation_table.png){params[noBorder=true]}
+
+<img src="./assets/usergate_vm_recommendation_table.png" alt="Рекомендуемые технические характеристики для сервиса" class="pp-img--align-left pp-img-noBorder" />
 
 Чтобы создать ВМ, у которой более 24 CPU, обратитесь в [техническую поддержку](/ru/contacts).
+</details>
 
-{/cut}
-
-Данная инструкция поможет развернуть сервис UserGate NGFW на ВМ в {var(cloud)}, подключиться к консоли UserGate NGFW и добавить новую сеть через консоль сервиса.
+Данная инструкция поможет развернуть сервис UserGate NGFW на ВМ в VK Cloud, подключиться к консоли UserGate NGFW и добавить новую сеть через консоль сервиса.
 
 Используя сервис UserGate NGFW, вы соглашаетесь с лицензионными соглашениями сервисов [Marketplace](../../../../start/legal/offer/private-special-conditions/policy-marketplace) и [UserGate](https://www.usergate.com/ru/usergate-eula).
 
-{note:warn}
+<warn>
+
+
 UserGate NGFW предоставляется по модели BYOL (Bring Your Own Licence): самостоятельно приобретите [лицензию](https://www.usergate.com/ru/purchase) на использование сервиса.
-{/note}
 
-## {heading(Подготовительные шаги)[id=marketplace-usergate-start-prepare-step]}
+</warn>
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Зарегистрируйтесь]} в {var(cloud)}.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Создайте]} сеть с доступом в интернет, если она не была создана ранее.
-1. В {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=настройках подсети]}, где будет размещена ВМ с развернутым сервисом, отключите опцию **Приватный DNS**.
-1. {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-add#marketplace-pr-instance-add)[text=Разверните]} сервис UserGate NGFW:
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=marketplace-usergate-start-prepare-step]}
+
+1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) в VK Cloud.
+1. [Создайте](../../../../networks/vnet/instructions/net#vnet-net-add) сеть с доступом в интернет, если она не была создана ранее.
+1. В [настройках подсети](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit), где будет размещена ВМ с развернутым сервисом, отключите опцию **Приватный DNS**.
+1. [Разверните](../../../../applications-and-services/marketplace/instructions/pr-instance-add#marketplace-pr-instance-add) сервис UserGate NGFW:
 
    - Выберите ранее созданные сеть с доступом в интернет и подсеть.
    - Остальные параметры выберите на свое усмотрение.
@@ -37,11 +41,14 @@ UserGate NGFW предоставляется по модели BYOL (Bring Your 
 
 1. (Опционально) Настройте промежуточный сервер (jump host) для ВМ сервиса, чтобы повысить безопасность работы.
 
-## {heading(1. Добавьте сеть в сервис)[id=marketplace-usergate-start-add-check]}
+## 1. Добавьте сеть в сервис {params[number=1.2;position=prefix;anchor=marketplace-usergate-start-add-check]}
 
-{note:info}
+<info>
+
+
 По умолчанию UserGate NGFW создается с единственной сетью для подключения к MGMT-порту.
-{/note}
+
+</info>
 
 1. Перейдите в консоль UserGate напрямую по IP виртуальной машины или через промежуточный сервер.
 1. На шаге выбора языка укажите **Русский**.
@@ -53,14 +60,14 @@ UserGate NGFW предоставляется по модели BYOL (Bring Your 
    Откроется дашборд консоли UserGate.
 
 1. Перейдите в раздел **Настройки** → **Сеть** → **Интерфейсы**. Убедитесь, что в группе **Текущий узел** один сетевой адаптер (сеть, выбранная на этапе развертывания сервиса).
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Откройте страницу ВМ сервиса (обычно `<ID>usergate`), нажав на ее имя в списке.
 1. Перейдите на вкладку **Сети**.
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect)[text=Подключите]} нужную сеть к ВМ.
-1. Перезагрузите ВМ {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=средствами {var(cloud)}]} или через [консоль UserGate](https://docs.usergate.com/upravlenie-ustrojstvom_84.html#Операции_с_сервером).
+1. [Подключите](../../../../computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect) нужную сеть к ВМ.
+1. Перезагрузите ВМ [средствами VK Cloud](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) или через [консоль UserGate](https://docs.usergate.com/upravlenie-ustrojstvom_84.html#Операции_с_сервером).
 
-## {heading(2. Проверьте наличие добавленной сети)[id=marketplace-usergate-start-check-net]}
+## 2. Проверьте наличие добавленной сети {params[number=1.3;position=prefix;anchor=marketplace-usergate-start-check-net]}
 
 1. Перейдите в консоль UserGate напрямую по IP виртуальной машины или через промежуточный сервер.
 1. Перейдите в раздел **Настройки** → **Сеть** → **Интерфейсы**.
@@ -68,17 +75,20 @@ UserGate NGFW предоставляется по модели BYOL (Bring Your 
 
 Для расширенной конфигурации сервиса используйте официальную инструкцию [UserGate NGFW](https://docs.usergate.com/usergate-7x-11).
 
-{note:info}
+<info>
+
+
 Рекомендации по работе с сервисом:
 
 - При настройке сетевого интерфейса используйте статическую адресацию: IP-адрес должен совпадать с адресом, назначенным для порта ВМ. Посмотреть адрес можно на странице ВМ на вкладке **Сети**.
-- Если вы подключаетесь к {linkto(../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net)[text=внешней сети]}, настройте вручную IP-адреса в консоли UserGate. Воспользуйтесь реквизитами сети из раздела **Виртуальные сети** → **Сети**.
-{/note}
+- Если вы подключаетесь к [внешней сети](../../../../networks/vnet/concepts/net-types#vnet-net-types-external-net), настройте вручную IP-адреса в консоли UserGate. Воспользуйтесь реквизитами сети из раздела **Виртуальные сети** → **Сети**.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=marketplace-usergate-start-delete]}
+</info>
+
+## Удалите неиспользуемые ресурсы {params[number=1.4;position=prefix;anchor=marketplace-usergate-start-delete]}
 
 Работающая инфраструктура сервиса потребляет вычислительные ресурсы. Если она вам больше не нужна:
 
-- {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete)[text=Удалите]} инстанс сервиса UserGate NGFW.
-- {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=Удалите]} сеть, используемую для сервиса.
-- {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Удалите]} Floating IP-адрес, созданный во время развертывания сервиса.
+- [Удалите](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete) инстанс сервиса UserGate NGFW.
+- [Удалите](../../../../networks/vnet/instructions/net#vnet-net-delete) сеть, используемую для сервиса.
+- [Удалите](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete) Floating IP-адрес, созданный во время развертывания сервиса.

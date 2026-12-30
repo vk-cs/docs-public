@@ -1,47 +1,50 @@
-# {heading(Управление квотами проекта)[id=tools-account-project-quotas]}
+# Управление квотами проекта {params[number=1;position=prefix;anchor=tools-account-project-quotas]}
 
-## {heading(Просмотр квот проекта)[id=project-view-quotas]}
+## Просмотр квот проекта {params[number=1.1;position=prefix;anchor=project-view-quotas]}
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-Квоты на наиболее часто используемые {linkto(../../../concepts/resources#tools-account-concepts-resources)[text=ресурсы]} отображаются на главной странице {ifdef(public)}[личного кабинета](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=личного кабинета]}{/ifndef}.
 
-{ifndef(public)}
-{note:info}
-Для LLD-дисков (тип диска `ef-nvme`) действуют отдельные квоты — на количество таких дисков и их суммарный объем. Создание и увеличение размера LLD-дисков проверяется по этим квотам и одновременно по общим квотам дисков (количество всех дисков проекта и их суммарный объем).
-{/note}
-{/ifndef}
+Квоты на наиболее часто используемые [ресурсы](../../../concepts/resources#tools-account-concepts-resources) отображаются на главной странице [личного кабинета](https://msk.cloud.vk.ru/app/).
+
 
 Чтобы увидеть более полный список квот и узнать подробную информацию о каждой квоте из списка:
 
-{ifdef(public)}
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-{/ifdef}
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 
-{include(../../../../../_includes/_project_quotas.md)[tags=manage]}
 
-{ifdef(public)}
-Расширенный список квот для проекта можно получить через OpenStack CLI. Информация обо всех квотах и возможностях их увеличения в разделе {linkto(../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоты и лимиты]}.
+1. Нажмите на имя пользователя в шапке страницы личного кабинета, из выпадающего списка выберите пункт **Управление квотами**. Откроется страница квот.
 
-{/tab}
+   Эта же страница доступна, если выбрать пункт **Настройки проекта** и перейти на вкладку **Квоты**.
 
-{tab(OpenStack CLI)}
+1. Нажмите на значок ![Информация](../../../../../assets/info-icon.svg "inline") справа от нужной квоты. Отобразится информация о том, какими объектами и в каких сервисах расходуется квота.
+
+Расширенный список квот для проекта можно получить через OpenStack CLI. Информация обо всех квотах и возможностях их увеличения в разделе [Квоты и лимиты](../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits).
+
+</tabpanel>
+<tabpanel>
+
+
 
 Чтобы получить расширенный список квот для проекта:
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../cli/openstack-cli#openstack-install)[text=установлен]} и что {linkto(../../../../cli/openstack-cli#openstack-install-package)[text=установлены нужные пакеты]} для работы с ним.
-1. {linkto(../../../../cli/openstack-cli#openstack-authorize)[text=Пройдите аутентификацию]} в проекте.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../cli/openstack-cli#openstack-install) и что [установлены нужные пакеты](../../../../cli/openstack-cli#openstack-install-package) для работы с ним.
+1. [Пройдите аутентификацию](../../../../cli/openstack-cli#openstack-authorize) в проекте.
 1. Введите в консоли команду:
 
    ```console
    openstack quota show
    ```
 
-   {cut(Пример вывода команды для региона Москва)}
+   <details>
+   <summary>Пример вывода команды для региона Москва</summary>
+
 
    ```console
    +----------------------------+--------------------------------------------------+
@@ -146,9 +149,10 @@
    | volumes_ssd                | -1                                               |
    +----------------------------+--------------------------------------------------+
    ```
-   {/cut}
+   
+   </details>
 
-   Значение `-1` для квоты означает «не ограничено». О том, каким ресурсам соответствуют квоты из списка, читайте в разделе {linkto(../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоты и лимиты]}.
+   Значение `-1` для квоты означает «не ограничено». О том, каким ресурсам соответствуют квоты из списка, читайте в разделе [Квоты и лимиты](../../../concepts/quotasandlimits#tools-account-concepts-quotasandlimits).
 
 1. Просмотрите квоты по нужным компонентам OpenStack, установленным ранее. Например, чтобы вывести квоты отдельно для компонентов `nova` и `cinder`, выполните команды:
 
@@ -160,31 +164,27 @@
    cinder quota-show <ID_ПРОЕКТА>
    ```
 
-   Здесь `<ID_ПРОЕКТА>` — {linkto(../manage#project-pid-view)[text=идентификатор проекта]}.
+   Здесь `<ID_ПРОЕКТА>` — [идентификатор проекта](../manage#project-pid-view).
 
    Квоты других компонентов OpenStack (`manila`, `octavia`, `trove` и других) можно посмотреть командами соответствующих пакетов. Синтаксис этих команд зависит от компонента и версии клиента. Если в пакете есть команда `quota-show`, ее синтаксис можно узнать с помощью команды `<КОМПОНЕНТ> help quota-show`, например `manila help quota-show`. Подробнее в [официальной документации OpenStack](https://docs.openstack.org/python-openstackclient/latest/).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-{note:info}
-Чтобы изменить квоты, обратитесь к администратору {var(cloud)}.
-{/note}
-{/ifdef}
+## Увеличение квот проекта {params[number=1.2;position=prefix;anchor=project-increase-quota]}
 
-{ifdef(public)}
-## {heading(Увеличение квот проекта)[id=project-increase-quota]}
+Увеличение квот выполняется через специальную форму от имени пользователя с [ролью](../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) владельца проекта:
 
-Увеличение квот выполняется через специальную форму от имени пользователя с {linkto(../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=ролью]} владельца проекта:
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. В шапке личного кабинета нажмите на имя проекта и выберите пункт **Управление квотами**.
 1. Нажмите кнопку **Добавить квоты**. Откроется форма для увеличения квот.
 1. Если для проекта разрешено быстрое или автоматическое увеличение квот, будет доступен выбор типа запроса. Выберите один из них:
@@ -213,11 +213,12 @@
    - Нажмите кнопку **Отправить**. Сформируется запрос менеджеру.
    - Нажмите кнопку **Увеличить**. Квоты будут увеличены автоматически. Доступно только для проектов с разрешенным быстрым или автоматическим увеличением квот.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Участники программы GeekBrains могут запросить увеличение квот через своего куратора.
-{/note}
-{/ifdef}
+
+</info>

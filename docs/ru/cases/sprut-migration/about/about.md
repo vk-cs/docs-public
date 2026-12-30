@@ -14,9 +14,12 @@ SDN Sprut полностью совместима с Openstack Neutron API и и
 
 Сейчас Sprut — основная SDN для всех новых проектов, но старые проекты используют SDN Neutron. Вы можете самостоятельно перенести свои проекты в SDN Sprut. В личном кабинете можно [узнать, к какой SDN подключен ваш проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#project-sdn-view).
 
-{note:warn}
+<warn>
+
+
 Поддержка SDN Neutron прекратится в конце 2025 года. После этого пользователи SDN Neutron могут столкнуться с проблемами безопасности и отсутствием обновлений.
-{/note}
+
+</warn>
 
 Вы можете самостоятельно перенести свои проекты в SDN Sprut.
 
@@ -38,11 +41,11 @@ SDN Sprut полностью совместима с Openstack Neutron API и и
 - Улучшение отказоустойчивости за счет реакции системы на события в режиме реального времени.
 - Возможность автоматической конфигурации и мониторинга сетевой инфраструктуры.
 
-## {heading(Последовательность миграции)[id=migration_sequence]}
+## Последовательность миграции {params[anchor=migration_sequence]}
 
 На схеме представлена последовательность действий при миграции в SDN Sprut:
 
-![Последовательность миграции в SDN Sprut](../../sprut-migration/assets/migration_algorithm.png){params[noBorder=true]}
+<img src="../../sprut-migration/assets/migration_algorithm.png" alt="Последовательность миграции в SDN Sprut" class="pp-img--align-left pp-img-noBorder" />
 
 Все действия разбиты на четыре этапа:
 
@@ -51,48 +54,68 @@ SDN Sprut полностью совместима с Openstack Neutron API и и
 3. [Миграция платформенных сервисов](../paas) (PaaS).
 4. Постмиграционное тестирование и оптимизация.
 
-## {heading(Какие сервисы можно мигрировать)[id=services_to_migrate]}
+## Какие сервисы можно мигрировать {params[anchor=services_to_migrate]}
 
-[cols="1,2,1", options="header"]
-|===
-|Сервис
-|Возможность миграции
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 50%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Сервис</th>
+<th class="tableblock halign-left valign-top">Возможность миграции</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сеть</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top" rowspan="6"><p class="tableblock">[Миграция сетевой инфраструктуры](../iaas)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Маршрутизатор</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Floating IP-адрес</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Floating IP-адрес нельзя перенести, нужно создать новый в SDN Sprut и привязать его к ВМ</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Виртуальная машина</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Группа безопасности</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VPN (IPsec)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Балансировщик нагрузки</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/ru/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock">Миграция платформенных сервисов</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файловое хранилище (NFS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">В разработке</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">База данных</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">В разработке</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">В разработке</p></td>
+</tr>
+</tbody>
+</table>
 
-|Сеть
-| ![](/ru/assets/check.svg "inline")
-.6+|[Миграция сетевой инфраструктуры](../iaas)
-
-|Маршрутизатор
-| ![](/ru/assets/check.svg "inline")
-
-|Floating IP-адрес
-|Floating IP-адрес нельзя перенести, нужно создать новый в SDN Sprut и привязать его к ВМ
-
-|Виртуальная машина
-| ![](/ru/assets/check.svg "inline")
-
-|Группа безопасности
-| ![](/ru/assets/check.svg "inline")
-
-|VPN (IPsec)
-| ![](/ru/assets/check.svg "inline")
-
-|Балансировщик нагрузки
-| ![](/ru/assets/check.svg "inline")
-.4+|Миграция платформенных сервисов
-
-|Файловое хранилище (NFS)
-|В разработке
-
-|База данных
-|В разработке
-
-|Kubernetes
-|В разработке
-|===
-
-## {heading(Инструменты миграции)[id=migration_instruments]}
+## Инструменты миграции {params[anchor=migration_instruments]}
 
 Вы можете самостоятельно перенести ваш проект в SDN Sprut при помощи следующих инструментов:
 
@@ -101,32 +124,49 @@ SDN Sprut полностью совместима с Openstack Neutron API и и
 
 При миграции проектов используются следующие скрипты:
 
-[cols="1,3", options="header"]
-|===
-|Скрипт
-|Описание
-
-|[copy-router-and-networks.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-router-and-networks.sh)
-|Скрипт копирует конфигурации маршрутизаторов и подключенных к ним сетей и подсетей в SDN Neutron и создает аналогичные в SDN Sprut
-
-|[copy-ipsec.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-ipsec.sh)
-|Скрипт копирует конфигурации IPsec-туннелей в SDN Neutron и создает аналогичные в SDN Sprut
-
-|[copy-loadbalancer.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-loadbalancer.sh)
-|Скрипт копирует конфигурации балансировщиков в SDN Neutron и создает аналогичные в SDN Sprut
-
-|[copy-security-group.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-security-group.sh)
-|Скрипт копирует группы безопасности в SDN Neutron и создает аналогичные в SDN Sprut, добавляя в их название `-sprut`
-
-|[check-if-all-sprut-sg-present.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/check-if-all-sprut-sg-present.sh)
-|Скрипт проверяет, какие группы безопасности назначены каждой копируемой ВМ в SDN Neutron, после чего проверяет наличие групп с таким же названием и постфиксом `-sprut`. Группы `default`, `all`, `ssh+www` игнорируются, так как являются базовыми для обеих SDN
-
-|[migrator.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/migrator.sh)
-|Скрипт переключает сетевой интерфейс ВМ из SDN Neutron в SDN Sprut. Возможно переключение с сохранением  MAC или IP-адреса порта и без сохранения. ВМ должна быть активна до запуска скрипта
-
-|[migrator-multiple.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/migrator-multiple.sh)
-|Скрипт переключает сетевые интерфейсы нескольких ВМ  из SDN Neutron в SDN Sprut. ВМ должны быть активны и иметь только по одному сетевому интерфейсу
-
-|[modify-terraform-state.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/modify-terraform-state.sh)
-|Скрипт изменяет состояния каждой ВМ в файле `terraform.tfstate` при миграции через Terraform
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Скрипт</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[copy-router-and-networks.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-router-and-networks.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт копирует конфигурации маршрутизаторов и подключенных к ним сетей и подсетей в SDN Neutron и создает аналогичные в SDN Sprut</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[copy-ipsec.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-ipsec.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт копирует конфигурации IPsec-туннелей в SDN Neutron и создает аналогичные в SDN Sprut</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[copy-loadbalancer.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-loadbalancer.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт копирует конфигурации балансировщиков в SDN Neutron и создает аналогичные в SDN Sprut</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[copy-security-group.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-security-group.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт копирует группы безопасности в SDN Neutron и создает аналогичные в SDN Sprut, добавляя в их название `-sprut`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[check-if-all-sprut-sg-present.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/check-if-all-sprut-sg-present.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт проверяет, какие группы безопасности назначены каждой копируемой ВМ в SDN Neutron, после чего проверяет наличие групп с таким же названием и постфиксом `-sprut`. Группы `default`, `all`, `ssh+www` игнорируются, так как являются базовыми для обеих SDN</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[migrator.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/migrator.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт переключает сетевой интерфейс ВМ из SDN Neutron в SDN Sprut. Возможно переключение с сохранением  MAC или IP-адреса порта и без сохранения. ВМ должна быть активна до запуска скрипта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[migrator-multiple.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/migrator-multiple.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт переключает сетевые интерфейсы нескольких ВМ  из SDN Neutron в SDN Sprut. ВМ должны быть активны и иметь только по одному сетевому интерфейсу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[modify-terraform-state.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/modify-terraform-state.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт изменяет состояния каждой ВМ в файле `terraform.tfstate` при миграции через Terraform</p></td>
+</tr>
+</tbody>
+</table>

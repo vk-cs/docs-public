@@ -2,13 +2,15 @@ All deductions and additions for projects are recorded in the VK Cloud managemen
 
 Expenses details are available to users with the [roles](/en/access/iam/concepts/rolesandpermissions) of Owner, Superadministrator, Project administrator and Billing administrator.
 
-{note:warn}
+<warn>
+
+
 
 Deductions and additions for projects in the Moscow [region](/en/tools-for-using-services/account/concepts/regions) are tied to the Moscow Time Zone (GMT+3), in the Kazakhstan region —  to the Astana Time Zone (GMT+6).
 
 The same principle applies to [the formation of accounting documents](../../concepts/report).
 
-{/note}
+</warn>
 
 ## Viewing deductions and additions
 
@@ -20,11 +22,15 @@ The same principle applies to [the formation of accounting documents](../../conc
 
 1. Go to **Detail** tab.
 
-   {note:warn}
+   <warn>
+
+   
 
    Amounts less than a kopeck are rounded up to one kopeck, including when calculating the total cost.
 
-   {/note}
+   
+
+   </warn>
 
 1. If necessary, set filters on the displayed records:
 
@@ -49,7 +55,7 @@ The same principle applies to [the formation of accounting documents](../../conc
 
      The list shows projects in which your role is owner or superadministrator. By default, the data is filtered by the current project.
 
-## {heading(Downloading the report)[id=download-report]}
+## Downloading the report {params[anchor=download-report]}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Open the balance page using one of these options:
@@ -62,9 +68,14 @@ The same principle applies to [the formation of accounting documents](../../conc
 1. Click ![Download](assets/download_icon.svg "inline").
 1. In the window that opens, select the [report](/en/intro/billing/concepts/balance#consumption-report) to download:
 
-   {tabs}
-
-   {tab(Consumption report)}
+   <tabs>
+   <tablist>
+   <tab>Consumption report</tab>
+   <tab>Granular report</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    A report that shows the total amount of expenses for the specified period.
 
@@ -77,9 +88,12 @@ The same principle applies to [the formation of accounting documents](../../conc
 
    The list shows the projects in which your role is owner or superadministrator. By default, the data is filtered by the current project.
 
-   {/tab}
-
-   {tab(Granular report)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    A detailed report with the amount of expenses for each service parameter of VK Cloud grouped by day.
 
@@ -91,8 +105,9 @@ The same principle applies to [the formation of accounting documents](../../conc
 
    The list shows the projects in which your role is owner or superadministrator. By default, the data is filtered by the current project.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Click the **Download report** button.

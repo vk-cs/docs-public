@@ -1,24 +1,35 @@
-# {heading(Preparing a GPU environment for Machine Learning (ML) and Data Science (DS))[id=gpu-how-to-guides-ml-ds-env]}
+# Preparing a GPU environment for Machine Learning (ML) and Data Science (DS) {params[number=1;position=prefix;anchor=gpu-how-to-guides-ml-ds-env]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-After reading this guide, you will learn how to {linkto(#gpu-how-to-guides-ml-ds-env-configure)[text=prepare]} an environment for performing tasks related to Machine Learning (ML) and Data Science (DS), as well as {linkto(#gpu-how-to-guides-ml-ds-env-fine-tuning)[text=run]} the Llama-2-7B Fine-tuning with LoRA LLM configuration in a [conda](https://docs.conda.io/projects/conda/en/latest/index.html) environment.
 
-## {heading(Preparation steps)[id=gpu-how-to-guides-ml-ds-env-preparation]}
+<info>
 
-1. Prepare a new {linkto(../../../../computing/gpu/concepts/about#gpu-about-flavors-model)[text=GPU virtual machine]}, if this has not been done earlier.
 
-   1. {linkto(../../../../computing/gpu/connect#gpu-connect)[text=Connect]} the Cloud GPU service, if this has not been done earlier.
-   1. Request quotas for the VM configuration template based on GPU from {linkto(../../../../intro/onboarding/contact_support#onboarding-contact-support)[text=technical support]}.
-   1. {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Create]} a virtual machine with the following parameters:
+This article was translated with the help of artificial intelligence.
 
-      - A {linkto(../../../../computing/gpu/concepts/about#gpu-about-flavors-model)[text=configuration template]} with GPU.
+</info>
 
-         {note:warn}
+After reading this guide, you will learn how to [prepare](#gpu-how-to-guides-ml-ds-env-configure) an environment for performing tasks related to Machine Learning (ML) and Data Science (DS), as well as [run](#gpu-how-to-guides-ml-ds-env-fine-tuning) the Llama-2-7B Fine-tuning with LoRA LLM configuration in a [conda](https://docs.conda.io/projects/conda/en/latest/index.html) environment.
+
+## Preparation steps {params[number=1.1;position=prefix;anchor=gpu-how-to-guides-ml-ds-env-preparation]}
+
+1. Prepare a new [GPU virtual machine](../../../../computing/gpu/concepts/about#gpu-about-flavors-model), if this has not been done earlier.
+
+   1. [Connect](../../../../computing/gpu/connect#gpu-connect) the Cloud GPU service, if this has not been done earlier.
+   1. Request quotas for the VM configuration template based on GPU from [technical support](../../../../intro/onboarding/contact_support#onboarding-contact-support).
+   1. [Create](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) a virtual machine with the following parameters:
+
+      - A [configuration template](../../../../computing/gpu/concepts/about#gpu-about-flavors-model) with GPU.
+
+         <warn>
+
+         
 
          For configuration templates with vGPU, support for the solutions described in this guide is not guaranteed.
 
-         {/note}
+         
+
+         </warn>
 
       - An OS with support for the required driver version. Find the available versions for your preferred distribution in the [NVIDIA CUDA repository](https://developer.download.nvidia.com/compute/cuda/repos/).
 
@@ -32,50 +43,68 @@ After reading this guide, you will learn how to {linkto(#gpu-how-to-guides-ml-ds
 
       Set the remaining parameters at your discretion.
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Connect]} to the VM.
-1. {linkto(../../instructions/driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux)[text=Install]} or {linkto(../../instructions/driver-update-linux#gpu-instructions-driver-update-linux)[text=update]} the NVIDIA driver.
+1. [Connect](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) to the VM.
+1. [Install](../../instructions/driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux) or [update](../../instructions/driver-update-linux#gpu-instructions-driver-update-linux) the NVIDIA driver.
 
-   {note:info}
+   <info>
+
+   
 
    If specific NVIDIA component versions are used for your work task, select the driver version needed for installation or update using the [compatibility matrix](https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html).
 
-   {/note}
+   
 
-## {heading({counter(toc-counter)}. Prepare the ML environment)[id=gpu-how-to-guides-ml-ds-env-configure]}
+   </info>
+
+## 1. Prepare the ML environment {params[number=1.2;position=prefix;anchor=gpu-how-to-guides-ml-ds-env-configure]}
 
 You can prepare the ML environment in one of the following ways:
 
 - by installing CUDA components in the OS;
 - by running a Docker container from a [ready-made image](https://hub.docker.com/r/nvidia/cuda/tags) using NVIDIA Container Toolkit.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>System installation of CUDA components</tab>
+<tab>NVIDIA Container Toolkit + Docker</tab>
+</tablist>
+<tabpanel>
 
-{tab(System installation of CUDA components)}
+
 
 The environment is prepared directly in the OS of your virtual machine. Use this method if you need access to system components and want to install and configure the required CUDA component versions yourself.
 
-1. {linkto(../../instructions/cuda/install#gpu-instructions-cuda-install)[text=Install]} the CUDA components.
+1. [Install](../../instructions/cuda/install#gpu-instructions-cuda-install) the CUDA components.
 1. Install Python, if this has not been done earlier:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt install -y python3 python3-venv python3-pip
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf install -y python3 python3-pip
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Install Miniconda:
 
@@ -146,13 +175,14 @@ The environment is prepared directly in the OS of your virtual machine. Use this
       pip install -r requirements.txt
       ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(NVIDIA Container Toolkit + Docker)}
+
 
 A Docker container provides an isolated environment, and NVIDIA Container Toolkit allows using GPU capabilities inside that container
 
-1. {linkto(../../instructions/container-toolkit#gpu-instructions-container-toolkit)[text=Install]} NVIDIA Container Toolkit and Docker.
+1. [Install](../../instructions/container-toolkit#gpu-instructions-container-toolkit) NVIDIA Container Toolkit and Docker.
 1. Prepare the Dockerfile:
 
    ```ini
@@ -179,7 +209,9 @@ A Docker container provides an isolated environment, and NVIDIA Container Toolki
    - `<DOCKER_IMAGE>` — the exact name of the required [image from Docker Hub](https://hub.docker.com/r/nvidia/cuda/tags) in the `nvidia/cuda/<IMAGE_NAME>` format. For example, `nvidia/cuda/12.4.0-devel-ubuntu22.04`.
    - `<CUDA_PATH>` — the CUDA version in the `cu<MAJOR_VERSION><MINOR_VERSION>` format, corresponding to the version in the `<DOCKER_IMAGE>` value. For example, `cu124`.
 
-   {cut(Dockerfile example)}
+   <details>
+   <summary>Dockerfile example</summary>
+
 
    ```ini
    FROM nvidia/cuda:12.4.0-devel-ubuntu22.04
@@ -200,7 +232,8 @@ A Docker container provides an isolated environment, and NVIDIA Container Toolki
    CMD ["bash"]
    ```
 
-   {/cut} 
+   
+   </details> 
 
 1. Run the Docker container with GPU:
 
@@ -211,11 +244,10 @@ A Docker container provides an isolated environment, and NVIDIA Container Toolki
    my-ml-image
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(toc-counter)}. Run the Llama-2-7B Fine-tuning with LoRA LLM configuration)[id=gpu-how-to-guides-ml-ds-env-fine-tuning]}
+## 2. Run the Llama-2-7B Fine-tuning with LoRA LLM configuration {params[number=1.3;position=prefix;anchor=gpu-how-to-guides-ml-ds-env-fine-tuning]}
 
 1. Create the `llama.py` Python script that will prepare the LoRA model for training:
 
@@ -268,9 +300,14 @@ A Docker container provides an isolated environment, and NVIDIA Container Toolki
 
 1. Run the script:
 
-   {tabs}
-
-   {tab(System installation of CUDA components)}
+   <tabs>
+   <tablist>
+   <tab>System installation of CUDA components</tab>
+   <tab>NVIDIA Container Toolkit + Docker</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export HF_TOKEN="<HF_TOKEN>"
@@ -279,9 +316,12 @@ A Docker container provides an isolated environment, and NVIDIA Container Toolki
 
    Here `<HF_TOKEN>` — a [Hugging Face token](https://huggingface.co/docs/hub/security-tokens). The account using this token must have access to the [meta-llama/Llama-2-7b-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf) repository.
 
-   {/tab}
-
-   {tab(NVIDIA Container Toolkit + Docker)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    docker run --rm --gpus all \
@@ -298,9 +338,10 @@ A Docker container provides an isolated environment, and NVIDIA Container Toolki
    - `<HF_TOKEN>` — a [Hugging Face token](https://huggingface.co/docs/hub/security-tokens). The account using this token must have access to the [meta-llama/Llama-2-7b-hf](https://huggingface.co/meta-llama/Llama-2-7b-hf) repository.
    - `<DOCKER_IMAGE>` — the name of the image used in the Dockerfile.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    If executed successfully, the command output will contain the message:
 

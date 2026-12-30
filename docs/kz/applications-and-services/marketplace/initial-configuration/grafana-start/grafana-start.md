@@ -1,6 +1,13 @@
-# {heading(Grafana өрістету)[id=marketplace-grafana-start]}
+# Grafana өрістету {params[number=1;position=prefix;anchor=marketplace-grafana-start]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сіз ресурстар мониторингі деректерін [Grafana](https://kz.cloud.vk.kz/app/services/marketplace/v2/apps/service/e9ec618a-ca38-483b-916c-0c1fce9620be/latest/info) сервисінің көмегімен визуализациялай аласыз.
 
@@ -29,8 +36,10 @@ Grafana сервисін пайдалану арқылы сіз [Marketplace](/k
 1. Жаңа құпиясөзді көрсетіңіз.
 1. (Қосымша) [ресми құжаттамадағы](https://grafana.com/docs/grafana/v10.0/getting-started/build-first-dashboard) нұсқаулыққа сәйкес дашборд жасаңыз.
 
-{note:info}
+<info>
+
+
 
 Сервистің кеңейтілген конфигурациясы үшін [Grafana](https://grafana.com/docs/grafana/v10.0) ресми нұсқаулығын пайдаланыңыз.
 
-{/note}
+</info>

@@ -4,11 +4,24 @@ This option allows you to protect content from unauthorized access from certain 
 
 To configure the country-based security policy:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **Security** tab
 1. Enable the **Set up access policy by country** option.
@@ -20,11 +33,15 @@ To configure the country-based security policy:
 1. Select the countries to which you want to deny or allow access to content. Countries are listed in the format [ISO 3166-1 alpha-2](https://www.iso.org/en/iso-3166-country-codes.html). Multiple selections are available.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `country_acl` parameter in the `options` block of a request body.
 
@@ -52,9 +69,8 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Configuring domain access policy
 
@@ -62,11 +78,24 @@ The option allows you to protect content from being published on other sites.
 
 To configure the domain access policy:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **Security** tab
 1. Enable the **Configure domain access policy** option.
@@ -79,11 +108,15 @@ To configure the domain access policy:
 1. (Optional) Enable the **Contact via direct link** option to allow or deny the specified sites from accessing the CDN resource via a direct link.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `referrer_acl` parameter in the `options` block of a request body.
 
@@ -110,9 +143,8 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Configuring IP address access policy
 
@@ -120,11 +152,24 @@ The option allows you to deny access to content for specific IP addresses.
 
 To configure IP address-based security policy:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **Security** tab
 1. Enable the **Configure access policy by IP addresses** option.
@@ -136,11 +181,15 @@ To configure IP address-based security policy:
 1. Enter the IP addresses with the subnet mask. For example, `192.168.3.2/32` or `2a03:d000:2980:7::8/128`. The access policy works on network addresses calculated based on the specified IP addresses. If two or more IP addresses belong to the same network, it is sufficient to specify only one of those IP addresses.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `ip_address_acl` parameter in the `options` block of a request body.
 
@@ -171,11 +220,10 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Selecting TLS protocol versions)[id=tls-versions]}
+## Selecting TLS protocol versions {params[anchor=tls-versions]}
 
 The option allows you to select specific TLS protocol versions that will be used for encrypting HTTPS traffic received by the end user via the CDN. If the option is disabled, all the available versions are used:
 
@@ -187,17 +235,28 @@ The option allows you to select specific TLS protocol versions that will be used
 
 To configure TLS protocol versions:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **Security** tab.
 1. Enable the **Configure allowed TLS versions** option.
 1. Select the required versions from the list or remove unnecessary ones. At least one TLS protocol version must be selected.
 1. Click the **Save Changes** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

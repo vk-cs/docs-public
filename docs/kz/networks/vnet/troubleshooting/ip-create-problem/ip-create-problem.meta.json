@@ -1,14 +1,8 @@
 {
-  "title": "Нақты ішкі желіде Floating IP мекенжайларын беру шектелген",
-  "shortDescription": "Нақты ішкі желіден Floating IP мекенжайы қосылмаса, не істеу керек",
-  "metaDescription": "Нақты ішкі желіден Floating IP мекенжайы қосылмаса, не істеу керек",
-  "sectionTitle": "Нақты ішкі желіде Floating IP мекенжайларын беру шектелген",
-  "icon": "",
-  "weight": 9,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "9c9fc018-63e4-4999-86a8-944e299ed3ee"
+    "title": "Нақты ішкі желіде Floating IP мекенжайларын беру шектелген",
+    "shortDescription": "Нақты ішкі желіден Floating IP мекенжайы қосылмаса, не істеу керек",
+    "metaDescription": "Нақты ішкі желіден Floating IP мекенжайы қосылмаса, не істеу керек",
+    "sectionTitle": "Нақты ішкі желіде Floating IP мекенжайларын беру шектелген",
+    "icon": "",
+    "weight": 9
 }

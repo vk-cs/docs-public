@@ -1,10 +1,10 @@
 Versioning (version control) is a mechanism that lets a bucket store the history of an object's changes as a set of its versions. Versioning is enabled at the bucket level and applies to all objects inside it.
 
-In buckets with versioning enabled, the {var(s3)} service works as follows:
+In buckets with versioning enabled, the VK Object Storage service works as follows:
 
 - If you try to overwrite an object, a new version of the object appears in the bucket, but the previous version is not deleted.
-- If {var(s3)} receives several requests to write the same object at the same time, it stores all the received versions of the object in the bucket.
-- If you try to delete an object from the bucket, {var(s3)} adds a [delete marker](#delete-marker) to the bucket and makes it the current version of the object. Previous versions remain in the bucket but are unavailable via a `GET` request to the object.
+- If VK Object Storage receives several requests to write the same object at the same time, it stores all the received versions of the object in the bucket.
+- If you try to delete an object from the bucket, VK Object Storage adds a [delete marker](#delete-marker) to the bucket and makes it the current version of the object. Previous versions remain in the bucket but are unavailable via a `GET` request to the object.
 
 As a result, no changes to objects in the bucket are lost. This simplifies recovering data that was deleted or damaged due to unintended user actions or application errors.
 
@@ -12,7 +12,7 @@ As a result, no changes to objects in the bucket are lost. This simplifies recov
 
 - Unversioned.
 
-  New buckets created without enabling versioning, as well as buckets created before versioning was implemented in {var(s3)}, have no versioning status. For all objects in these buckets, the [version ID](#version-id) is `null`.
+  New buckets created without enabling versioning, as well as buckets created before versioning was implemented in VK Object Storage, have no versioning status. For all objects in these buckets, the [version ID](#version-id) is `null`.
 
 - Versioning-enabled.
 
@@ -28,19 +28,19 @@ As a result, no changes to objects in the bucket are lost. This simplifies recov
   - New objects or new versions of existing objects uploaded to the bucket get the `null` version ID.
   - If the bucket already has an object version with the `null` ID and you upload an object with the same key, it overwrites the existing `null` version.
 
-## {heading(Version ID)[id=version-id]}
+## Version ID {params[anchor=version-id]}
 
-A version ID is a string of characters that {var(s3)} automatically generates when an object is uploaded to a bucket.
+A version ID is a string of characters that VK Object Storage automatically generates when an object is uploaded to a bucket.
 
 If versioning is enabled for a bucket, objects get a unique version ID on upload. If versioning is not enabled or is suspended, uploaded objects get the `null` version ID.
 
 You can use a version ID in a URL, since it contains only [unreserved characters](https://www.ietf.org/rfc/rfc3986.txt): Latin letters, digits, and the `-`, `.`, `_`, `~` characters.
 
-## {heading(Delete marker)[id=delete-marker]}
+## Delete marker {params[anchor=delete-marker]}
 
-A delete marker is a special version of an object that {var(s3)} adds to a versioning-enabled bucket when you delete an object from it. Like any other object, a delete marker has a [key](/ru/storage/s3/concepts/about#s3-concepts-about-object-key "change-lang") and a version ID, but no content. The key of the object you delete becomes the key of the delete marker, and the delete marker itself becomes the current version of the object. The other versions of the object are not changed.
+A delete marker is a special version of an object that VK Object Storage adds to a versioning-enabled bucket when you delete an object from it. Like any other object, a delete marker has a [key](/ru/storage/s3/concepts/about#s3-concepts-about-object-key "change-lang") and a version ID, but no content. The key of the object you delete becomes the key of the delete marker, and the delete marker itself becomes the current version of the object. The other versions of the object are not changed.
 
-Although the object technically remains in the bucket, {var(s3)} treats it as deleted. For example, a `GET` request to the object returns a `404 (Not Found)` error.
+Although the object technically remains in the bucket, VK Object Storage treats it as deleted. For example, a `GET` request to the object returns a `404 (Not Found)` error.
 
 A delete marker does not disappear from a versioning-enabled bucket even if the deleted object is later overwritten, so an object can have several delete markers in its version history.
 

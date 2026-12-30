@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Осы құжат (әрі қарай – «Келісім») Файлдық сақтау орны Сервисінің (әрі қарай — «Сервис») Қызмет көрсету деңгейін анықтайды және Шарттың мен Ғаламтор желісінде орналастырылған Қызметтерді көрсету деңгейі туралы Жалпы келісімнің ажырамас бөлігі болып табылады, оның мекенжайы: [https://cloud.vk.ru/docs/ru/start/legal/offer/service-level-agreement/common-agreement](/kz/start/legal/offer/service-level-agreement/common-agreement).
 

@@ -1,31 +1,44 @@
-# {heading(Fluent Bit для Cloud Logging (logaas-integration))[id=k8s-install-advanced-logaas-integration]}
+# Fluent Bit для Cloud Logging (logaas-integration) {params[number=1;position=prefix;anchor=k8s-install-advanced-logaas-integration]}
 
-## {heading(Подготовительные шаги)[id=k8s-install-advanced-logaas-integration-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=k8s-install-advanced-logaas-integration-prepare]}
 
-{include(/ru/_includes/_addon-prep.md)}
-1. Подключите в проект сервис {linkto(../../../../../../monitoring-services/logging#logging)[text=Cloud Logging]}, если это еще не сделано. Для этого [обратитесь в техническую поддержку](/ru/contacts).
 
-## {heading(Установка аддона)[id=k8s-install-advanced-logaas-integration-install]}
+1. Ознакомьтесь с [системными требованиями](../../../../concepts/addons-and-settings/addons#k8s-addons-available) аддона, чтобы убедиться, что у вас достаточно ресурсов для его установки.
 
-Для аддона доступно {linkto(../../../../concepts/addons-and-settings/addons#k8s-addons-install-features)[text=несколько вариантов установки]}:
+1. (Опционально) [Выполните ручное масштабирование](../../../scale#k8s-instructions-scale-vertical-worker-nodes) групп worker-узлов или [настройте автоматическое масштабирование](../../../scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+1. Подключите в проект сервис [Cloud Logging](../../../../../../monitoring-services/logging#logging), если это еще не сделано. Для этого [обратитесь в техническую поддержку](/ru/contacts).
+
+## Установка аддона {params[number=1.2;position=prefix;anchor=k8s-install-advanced-logaas-integration-install]}
+
+Для аддона доступно [несколько вариантов установки](../../../../concepts/addons-and-settings/addons#k8s-addons-install-features):
 
 - стандартная установка;
 - быстрая установка.
 
 Вне зависимости от выбранного варианта установки аддон будет установлен в виде [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) на все узлы кластера, включая master-узлы.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Стандартная установка</tab>
+<tab>Быстрая установка</tab>
+</tablist>
+<tabpanel>
 
-{tab(Стандартная установка)}
+
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
@@ -35,21 +48,28 @@
       - выбранную версию;
       - название приложения;
       - название пространства имен, куда будет установлен аддон;
-      - {linkto(#k8s-install-advanced-logaas-integration-edit-code)[text=код настройки аддона]}.
+      - [код настройки аддона](#k8s-install-advanced-logaas-integration-edit-code).
 
-        {note:warn}
+        <warn>
+
+        
         Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-        {/note}
+        
+
+        </warn>
 
    1. Нажмите кнопку **Установить аддон**.
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
    
-   {tab(Terraform)}
    
-   1. {linkto(../../../../../../tools-for-using-services/terraform/quick-start#terraform-quick-start)[text=Установите Terraform и настройте окружение]}, если это еще не сделано.
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. [Установите Terraform и настройте окружение](../../../../../../tools-for-using-services/terraform/quick-start#terraform-quick-start), если это еще не сделано.
    1. Добавьте в ваши конфигурационные файлы Terraform, которые описывают кластер:
 
       - ресурс [vkcs_kubernetes_addon](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_addon.md);
@@ -58,9 +78,13 @@
 
       При необходимости адаптируйте приведенные по ссылкам примеры использования ресурсов и источников под свою задачу и конфигурацию Terraform. Например, вы можете отредактировать код настройки аддона, изменив ресурс `vkcs_kubernetes_addon`.
 
-      {note:warn}
+      <warn>
+
+      
       Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-      {/note}
+      
+
+      </warn>
 
    1. Убедитесь, что конфигурационные файлы корректны и содержат нужные изменения:
 
@@ -74,30 +98,40 @@
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-1. (Опционально) {linkto(../../../../../../monitoring-services/logging/instructions/view-logs#logging-view-logs)[text=Просмотрите логи]} в сервисе Cloud Logging, чтобы убедиться в работоспособности аддона.
+1. (Опционально) [Просмотрите логи](../../../../../../monitoring-services/logging/instructions/view-logs#logging-view-logs) в сервисе Cloud Logging, чтобы убедиться в работоспособности аддона.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Быстрая установка)}
 
-{note:info}
+
+<info>
+
+
 При быстрой установке код настройки аддона не редактируется.
 
 Если это вам не подходит, выполните **стандартную установку**.
-{/note}
+
+</info>
 
 1. Установите аддон:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Личный кабинет)}
+   
       
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
    1. Нажмите на имя нужного кластера.
    1. Перейдите на вкладку **Аддоны**.
@@ -112,11 +146,14 @@
 
       Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
    
-   {tab(Terraform)}
    
-   1. {linkto(../../../../../../tools-for-using-services/terraform/quick-start#terraform-quick-start)[text=Установите Terraform и настройте окружение]}, если это еще не сделано.
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. [Установите Terraform и настройте окружение](../../../../../../tools-for-using-services/terraform/quick-start#terraform-quick-start), если это еще не сделано.
    1. Добавьте в ваши конфигурационные файлы Terraform, которые описывают кластер:
 
       - ресурс [vkcs_kubernetes_addon](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_addon.md);
@@ -137,17 +174,17 @@
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-1. (Опционально) {linkto(../../../../../../monitoring-services/logging/instructions/view-logs#logging-view-logs)[text=Просмотрите логи]} в сервисе Cloud Logging, чтобы убедиться в работоспособности аддона.
+1. (Опционально) [Просмотрите логи](../../../../../../monitoring-services/logging/instructions/view-logs#logging-view-logs) в сервисе Cloud Logging, чтобы убедиться в работоспособности аддона.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Редактирование кода настройки аддона при установке)[id=k8s-install-advanced-logaas-integration-edit-code]}
+## Редактирование кода настройки аддона при установке {params[number=1.3;position=prefix;anchor=k8s-install-advanced-logaas-integration-edit-code]}
 
 Редактирование кода аддона применимо для стандартной установки.
 
@@ -158,21 +195,26 @@
 
 Также на [GitHub](https://github.com/fluent/helm-charts/blob/main/charts/fluent-bit/values.yaml) доступен код настройки Fluent Bit, который служит основой для этого аддона.
 
-{note:warn}
+<warn>
+
+
 Не удаляйте поля, которые требуются для корректной установки и работы аддона, или заданные в этих полях значения.
 
 В коде настройки аддона есть комментарии, позволяющие найти такие поля.
-{/note}
+
+</warn>
 
 Подробнее о [пайплайне](https://docs.fluentbit.io/manual/pipeline) (pipeline) и [настройках конфигурационного файла](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode/configuration-file) читайте в официальной документации Fluent Bit.
 
-### {heading(Тонкая настройка поведения аддона при работе с разными уровнями критичности)[id=k8s-install-advanced-logaas-integration-settings]}
+### Тонкая настройка поведения аддона при работе с разными уровнями критичности {params[number=1.3.1;position=prefix;anchor=k8s-install-advanced-logaas-integration-settings]}
 
 Перед отправкой логов в сервис Cloud Logging аддон выполняет следующие действия:
 
 1. Определяет уровень критичности (severity level) отдельных записей в логах. Это делается с помощью парсеров Fluent Bit ([parsers](https://docs.fluentbit.io/manual/pipeline/filters/parser)).
 
-   {cut(Таблица поддерживаемых уровней)}
+   <details>
+   <summary>Таблица поддерживаемых уровней</summary>
+
 
    Уровни отсортированы в порядке возрастания критичности.
 
@@ -185,11 +227,14 @@
    | `ERROR` | 1                   | Сообщения об ошибках            |
    | `FATAL` | 0                   | Сообщения о критических ошибках |
 
-   {/cut}
+   
+   </details>
 
 1. Добавляет в логи дополнительные метаданные, что облегчает работу с логами кластеров Kubernetes сервиса Managed Containers (например, поиск нужных логов в Cloud Logging). Для этого применяются специальные фильтры Fluent Bit (filters), [написанные на языке Lua](https://docs.fluentbit.io/manual/pipeline/filters/lua). Эти метаданные содержат, в том числе, уровень критичности логируемых событий.
 
-   {cut(Подробнее про метаданные для определения источника логов)}
+   <details>
+   <summary>Подробнее про метаданные для определения источника логов</summary>
+
 
    Для каждой записи в логах задаются идентификаторы, позволяющие определить источник логов при использовании Cloud Logging:
 
@@ -204,7 +249,7 @@
        my-cluster-node-0.kubelet.service
        ```
 
-     - Для {linkto(../../../../reference/pods#k8s-pods)[text=пода]} (pod): `<имя пространства имен (namespace)>.<имя>`.
+     - Для [пода](../../../../reference/pods#k8s-pods) (pod): `<имя пространства имен (namespace)>.<имя>`.
 
        Сначала имя ищется в следующих метках (labels):
 
@@ -228,9 +273,12 @@
        kube-system.kube-controller-manager
        ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(Подробнее про другие метаданные с дополнительной информацией о логах)}
+   <details>
+   <summary>Подробнее про другие метаданные с дополнительной информацией о логах</summary>
+
 
    Для записей в логах добавляются поля метаданных с дополнительной информацией о логируемом событии, что позволяет выполнять поиск в Cloud Logging в том числе по метаданным логов:
 
@@ -239,13 +287,19 @@
    - `severity_num`: уровень критичности логируемого события (severity level) в числовом виде.
    - Все поля JSON-сообщения: если логи пишутся в формате JSON, то все поля JSON-сообщения, кроме `msg`, добавляются в виде метаданных.
 
-   {/cut}
+   
+   </details>
 
 Вы можете выполнить тонкую настройку поведения аддона при работе с уровнями критичности, используя:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Пользовательские фильтры</tab>
+<tab>Пользовательские шаблоны</tab>
+</tablist>
+<tabpanel>
 
-{tab(Пользовательские фильтры)}
+
 
 Задайте в коде аддона одно или несколько правил для пользовательских фильтров `customFilter`, чтобы в Cloud Logging попадали только логи с заданным минимальным уровнем критичности. Эти правила можно настроить на уровне определенного пространства имен и на уровне определенных подов в пространстве имен:
 
@@ -272,7 +326,9 @@ customFilter:
 
 Для подов настраивается именно префикс, чтобы можно было получать логи из нескольких подов-реплик, которые относятся к одной рабочей нагрузке ([workload](https://kubernetes.io/docs/concepts/workloads/controllers/)).
 
-{cut(Примеры)}
+<details>
+<summary>Примеры</summary>
+
 
 - Единственное правило действует на уровне пространства имен `kube-system`.
 
@@ -305,12 +361,12 @@ customFilter:
       - podprefix: example-pod
         min_level: WARN
 ```
+</details>
 
-{/cut}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Пользовательские шаблоны)}
 
 Задайте в коде аддона одно или несколько правил для пользовательских шаблонов `customRegexp`, чтобы выставлять желаемый уровень критичности для логов в обход стандартных механизмов аддона. Если часть записи в логе совпадает с заданным шаблоном Lua ([pattern](https://www.lua.org/manual/5.4/manual.html#6.4.1)), то этой записи присваивается заданный в правиле уровень критичности. Если совпадений нет, то записи присваивается уровень критичности, определенный с помощью парсеров Fluent Bit. Это может быть полезно, если механизм автоматического определения уровня, который применяется в аддоне, некорректно определяет уровень логов конкретного приложения.
 
@@ -355,7 +411,9 @@ customRegexp:
 
 Для подов настраивается именно префикс, чтобы можно было получать логи из нескольких подов-реплик, которые относятся к одной рабочей нагрузке ([workload](https://kubernetes.io/docs/concepts/workloads/controllers/)).
 
-{cut(Примеры)}
+<details>
+<summary>Примеры</summary>
+
 
 - Единственное правило действует на уровне пространства имен `kube-system`.
 
@@ -398,9 +456,7 @@ customRegexp:
       - level: DEBUG
         reg_exp: "Debug trace"
 ```
+</details>
 
-{/cut}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

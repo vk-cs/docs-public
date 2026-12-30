@@ -1,14 +1,8 @@
 {
-  "title": "Разрыв соединения в балансировщике нагрузки",
-  "shortDescription": "Что делать, если в сервисе Kubernetes типа LoadBalancer происходит разрыв соединения",
-  "metaDescription": "Что делать, если в сервисе Kubernetes типа LoadBalancer происходит разрыв соединения",
-  "sectionTitle": "Разрыв соединения в балансировщике нагрузки",
-  "icon": "",
-  "weight": 5,
-  "uuid": "0584bf4a-baa9-4e38-b810-9d49e2d7c3c0",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Разрыв соединения в балансировщике нагрузки",
+    "shortDescription": "Что делать, если в сервисе Kubernetes типа LoadBalancer происходит разрыв соединения",
+    "metaDescription": "Что делать, если в сервисе Kubernetes типа LoadBalancer происходит разрыв соединения",
+    "sectionTitle": "Разрыв соединения в балансировщике нагрузки",
+    "icon": "",
+    "weight": 5
 }

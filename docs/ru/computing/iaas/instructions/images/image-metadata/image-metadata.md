@@ -1,68 +1,89 @@
-# {heading(Метатеги образов)[id=iaas-image-metadata]}
+# Метатеги образов {params[number=1;position=prefix;anchor=iaas-image-metadata]}
 
 Образ может иметь метатеги, влияющие на конфигурацию виртуальной машины и гостевой операционной системы. Метатеги задаются при создании или редактировании образа.
 
-## {heading(Поддерживаемые метатеги образов)[id=iaas-image-metadata-supported]}
+## Поддерживаемые метатеги образов {params[number=1.1;position=prefix;anchor=iaas-image-metadata-supported]}
 
 Виды метатегов образов ВМ:
 
 - `os_*`: настройки гостевой операционной системы (ОС);
 - `hw_*`: настройки виртуальной машины;
-- `mcs_*`: свойства ВМ, используемые для сортировки в личном кабинете {var(cloud)};
+- `mcs_*`: свойства ВМ, используемые для сортировки в личном кабинете VK Cloud;
 - остальные метатеги, влияющие на работу с образом.
 
-[cols="1,3,1", options="header"]
-|===
-|Имя
-|Описание
-|Значение по умолчанию
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 60%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Значение по умолчанию</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`os_type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Тип создаваемой из образа гостевой ОС внутри виртуальной машины. Влияет на конфигурацию ВМ. Например, для Windows будут включены специальные возможности гипервизора для улучшения стабильности и производительности гостевой ОС</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Зависит от ОС</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs_os_type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тип гостевой ОС внутри ВМ. Используется для сортировки в личном кабинете</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`os_distro`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Дистрибутив создаваемой из образа гостевой ОС внутри виртуальной машины. Влияет на конфигурацию ВМ, например, на типы виртуальных сетевых устройств</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs_os_distro`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Дистрибутив гостевой ОС внутри ВМ. Используется для сортировки в личном кабинете</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`os_version`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Версия гостевой ОС внутри виртуальной машины</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs_os_version`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Версия гостевой ОС внутри ВМ. Используется для сортировки в личном кабинете</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`os_admin_user`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Пользователь внутри гостевой ОС с правами администратора; пароль может быть установлен через [личный кабинет](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"></p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`os_require_quiesce`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Признак, отвечающий за заморозку файловой системы перед снятием снимков подключенных дисков. Если `yes`, то при неудачной заморозке файловой системы операция создания снимков будет отменена</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`no`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`hw_qemu_guest_agent`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Признак наличия QEMU-агента внутри гостевой ОС. Если `True`, делает доступными возможности смены пароля пользователя и заморозки файловой системы для резервного копирования</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`False`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`hw_video_model`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Модель видеоадаптера, эмулируемого для гостевой ОС. Для образов Windows на ВМ с vGPU требуется значение `none`, так как эмулируемый видеоадаптер конфликтует с vGPU</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Зависит от гипервизора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs_name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя образа, которое отображается пользователю личного кабинета</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"></p></td>
+</tr>
+</tbody>
+</table>
 
-|`os_type`
-| Тип создаваемой из образа гостевой ОС внутри виртуальной машины. Влияет на конфигурацию ВМ. Например, для Windows будут включены специальные возможности гипервизора для улучшения стабильности и производительности гостевой ОС
-|Зависит от ОС
-
-|`mcs_os_type`
-|Тип гостевой ОС внутри ВМ. Используется для сортировки в личном кабинете
-|
-
-|`os_distro`
-|Дистрибутив создаваемой из образа гостевой ОС внутри виртуальной машины. Влияет на конфигурацию ВМ, например, на типы виртуальных сетевых устройств
-|
-
-|`mcs_os_distro`
-|Дистрибутив гостевой ОС внутри ВМ. Используется для сортировки в личном кабинете
-|
-
-|`os_version`
-|Версия гостевой ОС внутри виртуальной машины
-|
-
-|`mcs_os_version`
-|Версия гостевой ОС внутри ВМ. Используется для сортировки в личном кабинете
-|
-
-|`os_admin_user`
-|Пользователь внутри гостевой ОС с правами администратора; пароль может быть установлен через {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password)[text=личный кабинет]}
-|
-
-|`os_require_quiesce`
-|Признак, отвечающий за заморозку файловой системы перед снятием снимков подключенных дисков. Если `yes`, то при неудачной заморозке файловой системы операция создания снимков будет отменена
-|`no`
-
-|`hw_qemu_guest_agent`
-|Признак наличия QEMU-агента внутри гостевой ОС. Если `True`, делает доступными возможности смены пароля пользователя и заморозки файловой системы для резервного копирования
-|`False`
-
-|`hw_video_model`
-|Модель видеоадаптера, эмулируемого для гостевой ОС. Для образов Windows на ВМ с vGPU требуется значение `none`, так как эмулируемый видеоадаптер конфликтует с vGPU
-|Зависит от гипервизора
-
-|`mcs_name`
-|Имя образа, которое отображается пользователю личного кабинета
-|
-|===
-
-### {heading(Заполнение os_distro и os_version)[id=iaas-image-metadata-find-param]}
+### Заполнение os_distro и os_version {params[number=1.1.1;position=prefix;anchor=iaas-image-metadata-find-param]}
 
 Чтобы найти значения метатегов `os_distro` и `os_version`, воспользуйтесь, например, свободным ПО [libosinfo](https://libosinfo.org):
 
@@ -88,15 +109,22 @@
 
    1. Используйте значение `Short ID` для определения метатега `os_distro` и `Version` для метатега `os_version`.
 
-{note:info}
+<info>
+
+
 Если в локальной копии базы данных libosinfo не нашлось сведений о нужной версии ОС, возможно, копия устарела. Попробуйте обновить пакет для работы с libosinfo.
-{/note}
 
-## {heading(Установка метатега)[id=iaas-image-metadata-install]}
+</info>
 
-{tabs}
+## Установка метатега {params[number=1.2;position=prefix;anchor=iaas-image-metadata-install]}
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Получите `ID` образа из списка:
 
@@ -118,11 +146,12 @@
    openstack image set --property <ИМЯ_МЕТАТЕГА>=<ЗНАЧЕНИЕ> <ID_ОБРАЗА>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<details>
+<summary>Пример установки метатегов для образа ВМ Windows с драйверами `virtio`</summary>
 
-{cut(Пример установки метатегов для образа ВМ Windows с драйверами `virtio`)}
 
 1. Определите версию ОС Windows:
   
@@ -131,7 +160,7 @@
    ```
   
 1. Выберите нужное значение `Short ID` для метатега `os_distro` из таблицы выше.
-1. {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage)[text=Создайте]} образ.
+1. [Создайте](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage) образ.
 1. Установите метатеги:
   
    ```shell
@@ -155,14 +184,17 @@
    ```shell
    | properties | hw_vif_model=virtio, os_distro=win2k16, os_require_quiesce=yes, os_type=windows |
    ```
+</details>
 
-{/cut}
+## Удаление метатега {params[number=1.3;position=prefix;anchor=iaas-image-metadata-delete]}
 
-## {heading(Удаление метатега)[id=iaas-image-metadata-delete]}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(OpenStack CLI)}
 
 1. Получите `ID` образа из списка:
 
@@ -184,6 +216,5 @@
    openstack image unset --property <ИМЯ_МЕТАТЕГА> <ID_ОБРАЗА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

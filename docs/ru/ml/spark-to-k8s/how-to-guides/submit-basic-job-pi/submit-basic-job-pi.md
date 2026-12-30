@@ -1,29 +1,33 @@
-# {heading(Базовая работа с заданиями Spark)[id=mlspark-htg-basic]}
+# Базовая работа с заданиями Spark {params[number=1;position=prefix;anchor=mlspark-htg-basic]}
 
 Задания Spark можно отправлять на кластер разными способами:
 
 - Для приложений Spark, у которых нет зависимостей, достаточно передать код приложения в манифесте задания. Этот подход будет показан далее.
-- Для приложений Spark, которые требуют дополнительные артефакты для своей работы, необходимо вручную добавить нужные артефакты в бакет [VK Object Storage](/ru/storage/s3) и отредактировать манифест задания. Этот подход показан {linkto(../submit-advanced-job-clickhouse#mlspark-htg-advanced)[text=на примере работы с ClickHouse]}.
+- Для приложений Spark, которые требуют дополнительные артефакты для своей работы, необходимо вручную добавить нужные артефакты в бакет [VK Object Storage](/ru/storage/s3) и отредактировать манифест задания. Этот подход показан [на примере работы с ClickHouse](../submit-advanced-job-clickhouse#mlspark-htg-advanced).
 
 Для примера будет использоваться приложение, которое вычисляет приближенное значение числа π.
 
-## {heading(Подготовительные шаги)[id=mlspark-htg-basic-prerequirements]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mlspark-htg-basic-prerequirements]}
 
-1. {linkto(../../ml-platform-library/install#mlspark-library-install)[text=Установите]} библиотеку Cloud ML Platform.
+1. [Установите](../../ml-platform-library/install#mlspark-library-install) библиотеку Cloud ML Platform.
 
-1. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Создайте токен доступа]}. Этот токен нужен для работы с библиотекой.
+1. [Создайте токен доступа](../../ml-platform-library/authz#mlspark-library-authz). Этот токен нужен для работы с библиотекой.
 
    Подойдет токен как с ролью `Администратор`, так и с ролью `Пользователь`.
 
-   {note:err}
+   <err>
+
+   
 
    Для простоты значение токена указано в примерах скриптов Python.
 
    При работе в production-среде не размещайте токен в скриптах в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными.
 
-   {/note}
+   
 
-1. {linkto(../../instructions/create#mlspark-instructions-create)[text=Создайте]} кластер Spark.
+   </err>
+
+1. [Создайте](../../instructions/create#mlspark-instructions-create) кластер Spark.
 
    Параметры кластера выберите на свое усмотрение.
 
@@ -42,11 +46,13 @@
 
 1. Найдите и запишите идентификатор созданного кластера (содержится в поле `id`).
 
-## {heading(1. Создайте файл с кодом приложения Spark)[id=mlspark-htg-basic-create-spark-file]}
+## 1. Создайте файл с кодом приложения Spark {params[number=1.2;position=prefix;anchor=mlspark-htg-basic-create-spark-file]}
 
 Это приложение вычисляет приближенное значение числа π методом Монте-Карло, распределяя вычисления по узлам кластера Spark.
 
-{cut(calculate-pi.py)}
+<details>
+<summary>calculate-pi.py</summary>
+
 
 ```python
 import sys
@@ -72,10 +78,9 @@ print("Pi is roughly %f" % (4.0 * count / n))
 
 spark.stop()
 ```
+</details>
 
-{/cut}
-
-## {heading(2. Отправьте задание Spark на кластер)[id=mlspark-htg-basic-send-to-cluster]}
+## 2. Отправьте задание Spark на кластер {params[number=1.3;position=prefix;anchor=mlspark-htg-basic-send-to-cluster]}
 
 Отправьте задание на кластер, выполнив скрипт:
 
@@ -106,7 +111,7 @@ Job: pi-spark-job, status: SUBMITTED, created_at: ...
 
 Для работы приложения, которое вычисляет число π, требуется [только один исполняемый файл](#mlspark-htg-basic-create-spark-file), никаких дополнительных артефактов не используется.
 
-В таком простом случае не нужно размещать исполняемый файл приложения Spark в бакете {var(s3)}, а затем править манифест по умолчанию, чтобы добавить в манифест необходимые сведения.
+В таком простом случае не нужно размещать исполняемый файл приложения Spark в бакете VK Object Storage, а затем править манифест по умолчанию, чтобы добавить в манифест необходимые сведения.
 
 Достаточно передать имя исполняемого файла при отправке задания на кластер:
 
@@ -116,7 +121,7 @@ spark_job_info = mlp.spark_submit_job(CLUSTER_ID, spark_job_manifest, PY_FILE)
 
 Библиотека Cloud ML Platform сама скорректирует манифест так, чтобы можно было выполнить код из указанного файла.
 
-## {heading(3. Отслеживайте состояние задания Spark)[id=mlspark-htg-basic-check-jobs]}
+## 3. Отслеживайте состояние задания Spark {params[number=1.4;position=prefix;anchor=mlspark-htg-basic-check-jobs]}
 
 1. Убедитесь, что в логах задания появился результат вычисления числа π. Если результат не появился, запустите скрипт для получения логов еще раз: могут быть выведены промежуточные логи работы на момент, когда задание еще не завершилось.
 
@@ -133,13 +138,16 @@ spark_job_info = mlp.spark_submit_job(CLUSTER_ID, spark_job_manifest, PY_FILE)
    print(logs)
    ```
 
-   {cut(Пример части вывода при успешном выполнении задания)}
+   <details>
+   <summary>Пример части вывода при успешном выполнении задания</summary>
+
 
    ```text
    Pi is roughly 3.146360
    ```
 
-   {/cut}
+   
+   </details>
 
 1. (Опционально) Получите информацию о событиях в кластере. Она позволяет узнать текущее состояние кластера и заданий, например при поиске проблем.
 
@@ -155,7 +163,7 @@ spark_job_info = mlp.spark_submit_job(CLUSTER_ID, spark_job_manifest, PY_FILE)
    print(events)
    ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mlspark-htg-basic-delete-unused-resources]}
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=mlspark-htg-basic-delete-unused-resources]}
 
 Если созданные ресурсы вам больше не нужны, удалите их:
 

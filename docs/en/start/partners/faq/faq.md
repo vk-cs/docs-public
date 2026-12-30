@@ -1,106 +1,129 @@
-# {heading(Cooperation models)[id=partners-faq]}
+# Cooperation models {params[number=1;position=prefix;anchor=partners-faq]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{cut(Who can become a partner program participant?)}
 
-Legal entities and individual entrepreneurs who have executed and signed a reseller agreement with VK Tech can become partners of {var(cloud)}.
+<info>
 
-{/cut}
 
-{cut(How to become a partner?)}
+This article was translated with the help of artificial intelligence.
 
-To become a partner of {var(cloud)}, fill out an application using the {linkto(../become-partner#start-become-partner)[text=instructions]}. A {var(cloud)} manager will contact you as soon as possible.
+</info>
+
+<details>
+<summary>Who can become a partner program participant?</summary>
+
+
+Legal entities and individual entrepreneurs who have executed and signed a reseller agreement with VK Tech can become partners of VK Cloud.
+</details>
+
+<details>
+<summary>How to become a partner?</summary>
+
+
+To become a partner of VK Cloud, fill out an application using the [instructions](../become-partner#start-become-partner). A VK Cloud manager will contact you as soon as possible.
 
 If your application has not received a response for a long time, send a request to [partner@mcs.mail.ru](mailto:partner@mcs.mail.ru).
+</details>
 
-{/cut}
+<details>
+<summary>Where can I learn more about the White Label cooperation model from VK Cloud?</summary>
 
-{cut(Where can I learn more about the White Label cooperation model from {var(cloud)}?)}
 
-General information about the model is provided in the {linkto(../cooperation-models#partners-cooperation-models-partner-how)[text=documentation]}, and specific details of cooperation can be clarified with the partner relations manager in the following ways:
+General information about the model is provided in the [documentation](../cooperation-models#partners-cooperation-models-partner-how), and specific details of cooperation can be clarified with the partner relations manager in the following ways:
 
 - by submitting a partnership application or using the **Get a consultation** button on the [website](https://cloud.vk.ru/partner);
 - by writing to [partner@mcs.mail.ru](mailto:partner@mcs.mail.ru).
+</details>
 
-{/cut}
+<details>
+<summary>How will payments between me and VK Cloud be made?</summary>
 
-{cut(How will payments between me and {var(cloud)} be made?)}
 
-Every month you will receive reporting documents with a detailed breakdown of your customers' consumption. The invoice will come from the {var(cloud)} accounting department.
+Every month you will receive reporting documents with a detailed breakdown of your customers' consumption. The invoice will come from the VK Cloud accounting department.
+</details>
 
-{/cut}
+<details>
+<summary>At what price can I sell VK Cloud resources?</summary>
 
-{cut(At what price can I sell {var(cloud)} resources?)}
 
-It depends on the selected {linkto(../cooperation-models#partners-cooperation-models)[text=cooperation model]}.
+It depends on the selected [cooperation model](../cooperation-models#partners-cooperation-models).
 
-A {linkto(../cooperation-models#partners-cooperation-models-partner)[text=Partner]} of {var(cloud)} can set any price for services for their customers. If necessary, {var(cloud)} can disable the display of their prices in your customer's {linkto(../../../tools-for-using-services/partner-platform/concepts/client-account#partner-platform-client-account)[text=management console]}. To do this, write to [partner@mcs.mail.ru](mailto:partner@mcs.mail.ru).
+A [Partner](../cooperation-models#partners-cooperation-models-partner) of VK Cloud can set any price for services for their customers. If necessary, VK Cloud can disable the display of their prices in your customer's [management console](../../../tools-for-using-services/partner-platform/concepts/client-account#partner-platform-client-account). To do this, write to [partner@mcs.mail.ru](mailto:partner@mcs.mail.ru).
 
-Customers who purchased {var(cloud)} services on the recommendation of an {linkto(../cooperation-models#partners-cooperation-models-agent)[text=agent]} purchase them at the prices listed in the {var(cloud)} [price list](https://cloud.vk.ru/pricelist).
+Customers who purchased VK Cloud services on the recommendation of an [agent](../cooperation-models#partners-cooperation-models-agent) purchase them at the prices listed in the VK Cloud [price list](https://cloud.vk.ru/pricelist).
+</details>
 
-{/cut}
+<details>
+<summary>How to get a VK Cloud partner certificate?</summary>
 
-{cut(How to get a {var(cloud)} partner certificate?)}
 
-To obtain a certificate, you need to complete competency-based {linkto(../about-partners/#start-about-partners-study)[text=training]}.
+To obtain a certificate, you need to complete competency-based [training](../about-partners/#start-about-partners-study).
+</details>
 
-{/cut}
+<details>
+<summary>What competencies can be confirmed with a partner certificate?</summary>
 
-{cut(What competencies can be confirmed with a partner certificate?)}
 
-{var(cloud)} partners have access to {linkto(../about-partners/#start-about-partners-study)[text=training]} in two areas:
+VK Cloud partners have access to [training](../about-partners/#start-about-partners-study) in two areas:
 
 - Sale;
 - Pre-sale.
+</details>
 
-{/cut}
+<details>
+<summary>How to sign up for training?</summary>
 
-{cut(How to sign up for training?)}
 
-To sign up for {linkto(../about-partners/#start-about-partners-study)[text=training]}, contact your partner relations manager.
+To sign up for [training](../about-partners/#start-about-partners-study), contact your partner relations manager.
+</details>
 
-{/cut}
+<details>
+<summary>Where can I find sales and marketing materials for partners?</summary>
 
-{cut(Where can I find sales and marketing materials for partners?)}
 
 Materials are available only to active partners after signing the partnership agreement.
+</details>
 
-{/cut}
+<details>
+<summary>How to get infrastructure for piloting projects?</summary>
 
-{cut(How to get infrastructure for piloting projects?)}
 
-Infrastructure can be obtained after signing the agreement. If you are already a partner of {var(cloud)}, report your infrastructure needs via the [support portal](https://support.mcs.mail.ru), by email [partner@mcs.mail.ru](mailto:partner@mcs.mail.ru), or through your partner relations manager.
+Infrastructure can be obtained after signing the agreement. If you are already a partner of VK Cloud, report your infrastructure needs via the [support portal](https://support.mcs.mail.ru), by email [partner@mcs.mail.ru](mailto:partner@mcs.mail.ru), or through your partner relations manager.
+</details>
 
-{/cut}
+<details>
+<summary>What tools for managing customer projects does a VK Cloud partner get?</summary>
 
-{cut(What tools for managing customer projects does a {var(cloud)} partner get?)}
 
-Partners get access to the {var(cloud)} {linkto(../../../tools-for-using-services/partner-platform#partner-platform)[text=partner platform]}, which allows them to invite customers, register deals, and manage customer projects.
+Partners get access to the VK Cloud [partner platform](../../../tools-for-using-services/partner-platform#partner-platform), which allows them to invite customers, register deals, and manage customer projects.
+</details>
 
-{/cut}
+<details>
+<summary>Does VK Cloud provide support to partners' customers?</summary>
 
-{cut(Does {var(cloud)} provide support to partners' customers?)}
 
-Yes, {var(cloud)} specialists provide a partner's customers with the same full 24/7 support as direct customers.
+Yes, VK Cloud specialists provide a partner's customers with the same full 24/7 support as direct customers.
+</details>
 
-{/cut}
+<details>
+<summary>The balance of my customer's project account shows a debt, although the customer paid me for the services. Why?</summary>
 
-{cut(The balance of my customer's project account shows a debt, although the customer paid me for the services. Why?)}
 
-The {var(cloud)} platform does not track your customers' payments, so these funds are not automatically credited to the customer account. If you want to credit funds to the customer's project balance, contact [technical support](/en/contacts).
+The VK Cloud platform does not track your customers' payments, so these funds are not automatically credited to the customer account. If you want to credit funds to the customer's project balance, contact [technical support](/en/contacts).
 
-In your email, specify the top-up amount and the project {linkto(../../../tools-for-using-services/partner-platform/instructions/client-management/client-information#pp-client-information-view-projects)[text=PID]}, after which the funds will be credited. You can top up the account either on a regular basis or with a one-time payment of any amount you specify.
+In your email, specify the top-up amount and the project [PID](../../../tools-for-using-services/partner-platform/instructions/client-management/client-information#pp-client-information-view-projects), after which the funds will be credited. You can top up the account either on a regular basis or with a one-time payment of any amount you specify.
+</details>
 
-{/cut}
+<details>
+<summary>What causes changes in customer charges?</summary>
 
-{cut(What causes changes in customer charges?)}
 
 Questions about calculations within the partner program require an individual analysis of account data. Contact your personal manager or [technical support](/en/contacts).
-{/cut}
+</details>
 
-{cut(Did not find the answer to your question?)}
+<details>
+<summary>Did not find the answer to your question?</summary>
+
 
 Write to [partner@mcs.mail.ru](mailto:partner@mcs.mail.ru)
-
-{/cut}
+</details>

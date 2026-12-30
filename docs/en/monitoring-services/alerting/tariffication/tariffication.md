@@ -1,5 +1,12 @@
-# {heading(Tariffication)[id=alerting-tariffication]}
+# Tariffication {params[number=1;position=prefix;anchor=alerting-tariffication]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Use of the Cloud Alerting service is not charged.

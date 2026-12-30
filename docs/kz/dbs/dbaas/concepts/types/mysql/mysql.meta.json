@@ -1,19 +1,8 @@
 {
-  "title": "MySQL",
-  "shortDescription": "",
-  "metaDescription": "MySQL — бұл нақты уақыт режимінде құрылымдалған деректерге аналитикалық сұрауларды орындауға мүмкіндік беретін ашық кодты бағандық аналитикалық ДҚБЖ",
-  "sectionTitle": "MySQL",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "1756d027-c701-4781-b9c2-e3ad1ae2da93"
+    "title": "MySQL",
+    "shortDescription": "",
+    "metaDescription": "MySQL — бұл нақты уақыт режимінде құрылымдалған деректерге аналитикалық сұрауларды орындауға мүмкіндік беретін ашық кодты бағандық аналитикалық ДҚБЖ",
+    "sectionTitle": "MySQL",
+    "icon": "",
+    "weight": 3
 }

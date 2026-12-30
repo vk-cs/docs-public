@@ -1,74 +1,110 @@
-# {heading(Working with secrets)[id=mlspark-library-reference-secrets]}
+# Working with secrets {params[number=1;position=prefix;anchor=mlspark-library-reference-secrets]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 These methods allow you to work with Kubernetes cluster secrets in the Managed Containers service, which hosts the Managed Spark cluster. [Kubernetes secrets](https://kubernetes.io/docs/concepts/configuration/secret/) enable secure storage and use of sensitive data that may be needed during Spark job execution.
 
-## {heading(create_secret_from_yaml)[id=mlspark-library-reference-secrets-create_secret_from_yaml]}
+## create_secret_from_yaml {params[number=1.1;position=prefix;anchor=mlspark-library-reference-secrets-create_secret_from_yaml]}
 
 Create a secret in the specified namespace based on the provided manifest. The manifest must be in YAML format.
 
-Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
+Required token role: `Administrator`. [Learn more about token roles](../../authz#mlspark-library-authz).
 
-### {heading(Method arguments)[id=mlspark-library-reference-secrets-create_secret_from_yaml-arguments]}
+### Method arguments {params[number=1.1.1;position=prefix;anchor=mlspark-library-reference-secrets-create_secret_from_yaml-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Argument
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Argument</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ID of the Managed Spark cluster in which to create the secret. The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`secret_yaml_path`
 
-(required)
-|`str`
-|ID of the Managed Spark cluster in which to create the secret. The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Path to the YAML file with the manifest</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-|`secret_yaml_path`
+(optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the namespace in which to create the secret. This namespace must exist, otherwise the secret will not be created.
 
-(required)
-|`str`
-|Path to the YAML file with the manifest
+If this argument is omitted when calling the method, the default value is used: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`namespace`
-
-(optional)
-|`str`
-|Name of the namespace in which to create the secret. This namespace must exist, otherwise the secret will not be created.
-
-If this argument is omitted when calling the method, the default value is used: `default`
-|===
-
-### {heading(Return value)[id=mlspark-library-reference-secrets-create_secret_from_yaml-result]}
+### Return value {params[number=1.1.2;position=prefix;anchor=mlspark-library-reference-secrets-create_secret_from_yaml-result]}
 
 An object of the `K8sSecret` class with information about the created secret.
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Field
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the secret</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Type of the secret</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the namespace in which the secret is located</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`dict[str,str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Secret data as `key: value` pairs. For security reasons, the data is not displayed in plain text</p></td>
+</tr>
+</tbody>
+</table>
 
-|`name`
-|`str`
-|Name of the secret
+### Method signature and usage example {params[number=1.1.3;position=prefix;anchor=mlspark-library-reference-secrets-create_secret_from_yaml-signature]}
 
-|`type`
-|`str`
-|Type of the secret
+<details>
+<summary>Method signature</summary>
 
-|`namespace`
-|`str`
-|Name of the namespace in which the secret is located
-
-|`data`
-|`dict[str,str]`
-|Secret data as `key: value` pairs. For security reasons, the data is not displayed in plain text
-|===
-
-### {heading(Method signature and usage example)[id=mlspark-library-reference-secrets-create_secret_from_yaml-signature]}
-
-{cut(Method signature)}
 
 ```python
 create_secret_from_yaml(cluster_id: str,
@@ -77,20 +113,24 @@ create_secret_from_yaml(cluster_id: str,
                         **kwargs
                        ) -> mlplatform_client.serializers.spark_proxy.K8sSecret
 ```
-{/cut}
+</details>
 
-{cut(Usage example)}
+<details>
+<summary>Usage example</summary>
 
-{note:err}
+
+<err>
+
+
 
 For simplicity, the access token value is specified directly in the Python script example.
 
-When working in a production environment, do not handle tokens in plain text. Use environment variables, secret stores, or other tools for handling sensitive data. {linkto(../../authz#mlspark-library-authz)[text=Learn more about tokens]}.
+When working in a production environment, do not handle tokens in plain text. Use environment variables, secret stores, or other tools for handling sensitive data. [Learn more about tokens](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Install the library]}, if not already done.
-1. {linkto(../../authz#mlspark-library-authz)[text=Create an access token]} with the `Administrator` role, if not already done.
+1. [Install the library](../../install#mlspark-library-install), if not already done.
+1. [Create an access token](../../authz#mlspark-library-authz) with the `Administrator` role, if not already done.
 1. Run the Python script:
 
    ```python
@@ -106,49 +146,62 @@ When working in a production environment, do not handle tokens in plain text. Us
    
    print(secret)
    ```
+</details>
 
-{/cut}
-
-## {heading(list_secrets)[id=mlspark-library-reference-secrets-list_secrets]}
+## list_secrets {params[number=1.2;position=prefix;anchor=mlspark-library-reference-secrets-list_secrets]}
 
 Get the list of secret names in the specified namespace.
 
 To get detailed information about an individual secret from the list, use the [get_secret_detail](#mlspark-library-reference-secrets-get_secret_detail) method.
 
-Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
+Required token role: `Administrator` or `User`. [Learn more about token roles](../../authz#mlspark-library-authz).
 
-### {heading(Method arguments)[id=mlspark-library-reference-secrets-list_secrets-arguments]}
+### Method arguments {params[number=1.2.1;position=prefix;anchor=mlspark-library-reference-secrets-list_secrets-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Argument
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Argument</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ID of the Managed Spark cluster for which to get the list of secrets.
 
-(optional)
-|`str`
-|ID of the Managed Spark cluster for which to get the list of secrets.
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+(optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the namespace from which to get the list of secrets.
 
-|`namespace`
+If this argument is omitted when calling the method, the default value is used: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-(optional)
-|`str`
-|Name of the namespace from which to get the list of secrets.
-
-If this argument is omitted when calling the method, the default value is used: `default`
-|===
-
-### {heading(Return value)[id=mlspark-library-reference-secrets-list_secrets-result]}
+### Return value {params[number=1.2.2;position=prefix;anchor=mlspark-library-reference-secrets-list_secrets-result]}
 
 An object of the `K8sObjectNamesList` class that contains the list of secret names.
 
-### {heading(Method signature and usage example)[id=mlspark-library-reference-secrets-list_secrets-signature]}
+### Method signature and usage example {params[number=1.2.3;position=prefix;anchor=mlspark-library-reference-secrets-list_secrets-signature]}
 
-{cut(Method signature)}
+<details>
+<summary>Method signature</summary>
+
 
 ```python
 list_secrets(cluster_id: str,
@@ -156,21 +209,24 @@ list_secrets(cluster_id: str,
              **kwargs
             ) -> mlplatform_client.serializers.spark_proxy.K8sObjectNamesList[str]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Usage example</summary>
 
-{cut(Usage example)}
 
-{note:err}
+<err>
+
+
 
 For simplicity, the access token value is specified directly in the Python script example.
 
-When working in a production environment, do not handle tokens in plain text. Use environment variables, secret stores, or other tools for handling sensitive data. {linkto(../../authz#mlspark-library-authz)[text=Learn more about tokens]}.
+When working in a production environment, do not handle tokens in plain text. Use environment variables, secret stores, or other tools for handling sensitive data. [Learn more about tokens](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Install the library]}, if not already done.
-1. {linkto(../../authz#mlspark-library-authz)[text=Create an access token]} with the `Administrator` or `User` role, if not already done.
+1. [Install the library](../../install#mlspark-library-install), if not already done.
+1. [Create an access token](../../authz#mlspark-library-authz) with the `Administrator` or `User` role, if not already done.
 1. Run the Python script:
 
    ```python
@@ -187,80 +243,108 @@ When working in a production environment, do not handle tokens in plain text. Us
    ```
 
    If successful, the list of secrets in the `default` namespace will be displayed.
+</details>
 
-{/cut}
-
-## {heading(get_secret_detail)[id=mlspark-library-reference-secrets-get_secret_detail]}
+## get_secret_detail {params[number=1.3;position=prefix;anchor=mlspark-library-reference-secrets-get_secret_detail]}
 
 Get detailed information about a [Kubernetes secret](https://kubernetes.io/docs/concepts/configuration/secret/) by its name.
 
-Required token role: `Administrator` or `User`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
+Required token role: `Administrator` or `User`. [Learn more about token roles](../../authz#mlspark-library-authz).
 
-### {heading(Method arguments)[id=mlspark-library-reference-secrets-get_secret_detail-arguments]}
+### Method arguments {params[number=1.3.1;position=prefix;anchor=mlspark-library-reference-secrets-get_secret_detail-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Argument
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Argument</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ID of the Managed Spark cluster for which to get information about the secret.
 
-(required)
-|`str`
-|ID of the Managed Spark cluster for which to get information about the secret.
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`secret_name`
 
-The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the secret to get information about.
 
-|`secret_name`
+The list of secret names can be obtained using the [list_secrets](#mlspark-library-reference-secrets-list_secrets) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-(required)
-|`str`
-|Name of the secret to get information about.
+(optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the namespace in which the secret is located.
 
-The list of secret names can be obtained using the [list_secrets](#mlspark-library-reference-secrets-list_secrets) method
+If this argument is omitted when calling the method, the default value is used: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`namespace`
-
-(optional)
-|`str`
-|Name of the namespace in which the secret is located.
-
-If this argument is omitted when calling the method, the default value is used: `default`
-|===
-
-### {heading(Return value)[id=mlspark-library-reference-secrets-get_secret_detail-result]}
+### Return value {params[number=1.3.2;position=prefix;anchor=mlspark-library-reference-secrets-get_secret_detail-result]}
 
 An object of the `K8sSecret` class with information about the secret.
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Field
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Field</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the secret</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Type of the secret</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the namespace in which the secret is located</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`dict[str,str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Secret data as `key: value` pairs.
 
-|`name`
-|`str`
-|Name of the secret
+For security reasons, the data is not displayed in plain text</p></td>
+</tr>
+</tbody>
+</table>
 
-|`type`
-|`str`
-|Type of the secret
+### Method signature and usage example {params[number=1.3.3;position=prefix;anchor=mlspark-library-reference-secrets-get_secret_detail-signature]}
 
-|`namespace`
-|`str`
-|Name of the namespace in which the secret is located
+<details>
+<summary>Method signature</summary>
 
-|`data`
-|`dict[str,str]`
-|Secret data as `key: value` pairs.
-
-For security reasons, the data is not displayed in plain text
-|===
-
-### {heading(Method signature and usage example)[id=mlspark-library-reference-secrets-get_secret_detail-signature]}
-
-{cut(Method signature)}
 
 ```python
 get_secret_detail(cluster_id: str,
@@ -269,21 +353,24 @@ get_secret_detail(cluster_id: str,
                   **kwargs
                  ) -> mlplatform_client.serializers.spark_proxy.K8sSecret
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Usage example</summary>
 
-{cut(Usage example)}
 
-{note:err}
+<err>
+
+
 
 For simplicity, the access token value is specified directly in the Python script example.
 
-When working in a production environment, do not handle tokens in plain text. Use environment variables, secret stores, or other tools for handling sensitive data. {linkto(../../authz#mlspark-library-authz)[text=Learn more about tokens]}.
+When working in a production environment, do not handle tokens in plain text. Use environment variables, secret stores, or other tools for handling sensitive data. [Learn more about tokens](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Install the library]}, if not already done.
-1. {linkto(../../authz#mlspark-library-authz)[text=Create an access token]} with the `Administrator` or `User` role, if not already done.
+1. [Install the library](../../install#mlspark-library-install), if not already done.
+1. [Create an access token](../../authz#mlspark-library-authz) with the `Administrator` or `User` role, if not already done.
 1. Run the Python script:
 
    ```python
@@ -301,55 +388,69 @@ When working in a production environment, do not handle tokens in plain text. Us
    ```
 
    If successful, information about the `sample-secret` secret will be displayed.
+</details>
 
-{/cut}
-
-## {heading(delete_secret)[id=mlspark-library-reference-secrets-delete_secret]}
+## delete_secret {params[number=1.4;position=prefix;anchor=mlspark-library-reference-secrets-delete_secret]}
 
 Delete a secret by its name.
 
-Required token role: `Administrator`. {linkto(../../authz#mlspark-library-authz)[text=Learn more about token roles]}.
+Required token role: `Administrator`. [Learn more about token roles](../../authz#mlspark-library-authz).
 
-### {heading(Method arguments)[id=mlspark-library-reference-secrets-delete_secret-arguments]}
+### Method arguments {params[number=1.4.1;position=prefix;anchor=mlspark-library-reference-secrets-delete_secret-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Argument
-|Type
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Argument</th>
+<th class="tableblock halign-left valign-top">Type</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ID of the Managed Spark cluster for which to get information about the secret.
 
-(required)
-|`str`
-|ID of the Managed Spark cluster for which to get information about the secret.
+The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`secret_name`
 
-The list of Managed Spark clusters and their IDs can be obtained using the [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) method
+(required)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the secret to delete.
 
-|`secret_name`
+The list of secret names can be obtained using the [list_secrets](#mlspark-library-reference-secrets-list_secrets) method</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-(required)
-|`str`
-|Name of the secret to delete.
+(optional)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Name of the namespace in which the secret is located.
 
-The list of secret names can be obtained using the [list_secrets](#mlspark-library-reference-secrets-list_secrets) method
+If this argument is omitted when calling the method, the default value is used: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`namespace`
-
-(optional)
-|`str`
-|Name of the namespace in which the secret is located.
-
-If this argument is omitted when calling the method, the default value is used: `default`
-|===
-
-### {heading(Return value)[id=mlspark-library-reference-secrets-delete_secret-result]}
+### Return value {params[number=1.4.2;position=prefix;anchor=mlspark-library-reference-secrets-delete_secret-result]}
 
 No return value.
 
-### {heading(Method signature and usage example)[id=mlspark-library-reference-secrets-delete_secret-signature]}
+### Method signature and usage example {params[number=1.4.3;position=prefix;anchor=mlspark-library-reference-secrets-delete_secret-signature]}
 
-{cut(Method signature)}
+<details>
+<summary>Method signature</summary>
+
 
 ```python
 delete_secret(cluster_id: str,
@@ -357,21 +458,24 @@ delete_secret(cluster_id: str,
               namespace: str = 'default',
               **kwargs)
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Usage example</summary>
 
-{cut(Usage example)}
 
-{note:err}
+<err>
+
+
 
 For simplicity, the access token value is specified directly in the Python script example.
 
-When working in a production environment, do not handle tokens in plain text. Use environment variables, secret stores, or other tools for handling sensitive data. {linkto(../../authz#mlspark-library-authz)[text=Learn more about tokens]}.
+When working in a production environment, do not handle tokens in plain text. Use environment variables, secret stores, or other tools for handling sensitive data. [Learn more about tokens](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Install the library]}, if not already done.
-1. {linkto(../../authz#mlspark-library-authz)[text=Create an access token]} with the `Administrator` role, if not already done.
+1. [Install the library](../../install#mlspark-library-install), if not already done.
+1. [Create an access token](../../authz#mlspark-library-authz) with the `Administrator` role, if not already done.
 1. Run the Python script:
 
    ```python
@@ -387,5 +491,4 @@ When working in a production environment, do not handle tokens in plain text. Us
    ```
 
    The secret will be deleted from the Managed Spark cluster. This can be verified using the [list_secrets](#mlspark-library-reference-secrets-list_secrets) method.
-
-{/cut}
+</details>

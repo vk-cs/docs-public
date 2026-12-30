@@ -1,5 +1,12 @@
-# {heading(Жобаларды басқару)[id=vk-cloud-account-project-settings]}
+# Жобаларды басқару {params[number=1;position=prefix;anchor=vk-cloud-account-project-settings]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} жобаларын басқару операциялары.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud жобаларын басқару операциялары.

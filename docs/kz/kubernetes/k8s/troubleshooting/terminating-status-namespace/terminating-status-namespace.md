@@ -1,14 +1,21 @@
-# {heading(Атау кеңістігін жою мүмкін болмай тұр)[id=k8s-terminating-status-namespace]}
+# Атау кеңістігін жою мүмкін болмай тұр {params[number=1;position=prefix;anchor=k8s-terminating-status-namespace]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Атау кеңістігі жойылмайды және `terminating` күйінде қалады.
 
 Бұл жою процесі тұрып қалғанына немесе ресурстарды тазалау кезінде мәселелер туындағанына байланысты болуы мүмкін.
 
-### {heading(Шешім)[id=k8s-terminating-status-namespace-solution]}
+### Шешім {params[anchor=k8s-terminating-status-namespace-solution]}
 
-1. {linkto(../../connect/kubectl#k8s-kubectl)[text=Кластерге қосылыңыз]} `kubectl` көмегімен.
+1. [Кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl) `kubectl` көмегімен.
 
 1. Атау кеңістігінің сипаттамасы бар JSON-файлды алыңыз.
 
@@ -37,17 +44,29 @@
 
    `test.json` файлы арқылы жою мысалдары:
 
-   {tabs}
-   {tab(API-сұрау)}
+   <tabs>
+   <tablist>
+   <tab>API-сұрау</tab>
+   <tab>Команда kubectl replace</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```console
    curl -k -H "Content-Type: application/json" -X PUT --data-binary @test.json 127.0.0.1:8001/api/v1/namespaces/<НАЗВАНИЕ_ПРОСТРАНСТВА_ИМЕН>/finalize
    ```
-   {/tab}
-   {tab(Команда kubectl replace)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    Бұл тәсіл жалпыға қолжетімді Kubernetes API пайдаланған жағдайда қолайлы.
 
    ```console
    kubectl replace --raw "/api/v1/namespaces//finalize" -f test.json
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

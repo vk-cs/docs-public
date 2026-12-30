@@ -1,3 +1,3 @@
-# {heading(Step-by-step instructions)[id=partner-platform-instructions]}
+# Step-by-step instructions {params[number=1;position=prefix;anchor=partner-platform-instructions]}
 
-Managing customers and their projects using the {var(cloud)} partner platform.
+Managing customers and their projects using the VK Cloud partner platform.

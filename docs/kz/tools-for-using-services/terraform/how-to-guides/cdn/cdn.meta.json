@@ -1,14 +1,8 @@
 {
-  "title": "CDN",
-  "shortDescription": "CDN қызметінің объектілерін басқару үшін Terraform-ды қалай пайдалану",
-  "metaDescription": "CDN қызметінің объектілерін басқару үшін Terraform-ды қалай пайдалану",
-  "sectionTitle": "CDN",
-  "icon": "",
-  "weight": 40,
-  "uuid": "c9ef334a-2a4b-4da7-b31e-863ae9047f1b",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "CDN",
+    "shortDescription": "CDN қызметінің объектілерін басқару үшін Terraform-ды қалай пайдалану",
+    "metaDescription": "CDN қызметінің объектілерін басқару үшін Terraform-ды қалай пайдалану",
+    "sectionTitle": "CDN",
+    "icon": "",
+    "weight": 40
 }

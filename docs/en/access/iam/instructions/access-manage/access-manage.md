@@ -1,10 +1,14 @@
 Access control operations are available only to the following [roles](/en/access/iam/concepts/rolesandpermissions) of management console: owner, superadministrator and user Administrator (IAM). Viewing of project members is also available to the project administrator and viewer.
 
-## {heading(Viewing project members)[id=iam-access-manage-view-user]}
+## Viewing project members {params[anchor=iam-access-manage-view-user]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Click on the user's name in the header of the page.
@@ -12,15 +16,18 @@ Access control operations are available only to the following [roles](/en/access
 
 Login, assigned roles and status are displayed for each member (**Yes** — the user has joined the project, **No** — the user did not accept the invitation sent to him).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Viewing the roles involved in the project {params[anchor=iam-access-manage-view-role]}
 
-## {heading(Viewing the roles involved in the project)[id=iam-access-manage-view-role]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Click on the user's name in the header of the page, from the drop-down list, select **Manage access**.
@@ -32,11 +39,10 @@ Login, assigned roles and status are displayed for each member (**Yes** — the 
 
     The list shows all the members invited to the role, including those who did not accept the invitation.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Inclusion of mandatory 2FA in the project)[id=iam-access-manage-2fa]}
+## Inclusion of mandatory 2FA in the project {params[anchor=iam-access-manage-2fa]}
 
 For security reasons, you can make two-factor authentication (2FA) mandatory for project members:
 
@@ -47,15 +53,19 @@ For security reasons, you can make two-factor authentication (2FA) mandatory for
 
 The option can be turned on and off at any stage of the project's life.
 
-## {heading(Inviting a new member to the project)[id=iam-access-manage-invite-user]}
+## Inviting a new member to the project {params[anchor=iam-access-manage-invite-user]}
 
 You can invite both a user who already has an account in VK Cloud, and an unregistered user.
 
 If the user enters the project by invitation, he does not need to confirm the phone number and link the card.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Click on the user's name in the header of the page, from the drop-down list, select **Manage access**.
@@ -68,21 +78,22 @@ If the user enters the project by invitation, he does not need to confirm the ph
 
 1. Click the **Add user** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 An invitation will be sent to the specified email address, it is valid for 24 hours.
 
 After [logging in to the project](/en/tools-for-using-services/account/instructions/project-invitation) the new member's status in the column **Activated** will change to **Yes**.
 
-{note:info}
+<info>
+
+
 
 The member's email is not editable, and the invitation cannot be resent to it. If you have entered an incorrect email address or the invitation has expired, [delete](#iam-access-manage-delete-user) the member and invite him again.
 
-{/note}
+</info>
 
-## {heading(Changing member role)[id=iam-access-manage-user-role-edit]}
+## Changing member role {params[anchor=iam-access-manage-user-role-edit]}
 
 A project member cannot change the role for:
 
@@ -92,9 +103,13 @@ A project member cannot change the role for:
 
 Only the project owner can assign another role to the superadministrator.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Click on the user's name in the header of the page, from the drop-down list, select **Manage access**.
@@ -105,11 +120,10 @@ Only the project owner can assign another role to the superadministrator.
 
 1. Click the **Save changes** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Deleting member)[id=iam-access-manage-delete-user]}
+## Deleting member {params[anchor=iam-access-manage-delete-user]}
 
 The member cannot delete:
 
@@ -119,17 +133,23 @@ The member cannot delete:
 
 Only the project owner can delete the superadministrator.
 
-{note:warn}
+<warn>
+
+
 
 Do not delete service users whose names begin with `mpl_user_`. They are required for VK Data Platform services and are used to create and renew certificates.
 
 Deleting these users will make the service inoperable.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: if necessary, you can delete several members at once by selecting them using the checkboxes.
 
@@ -138,6 +158,5 @@ This is a group operation: if necessary, you can delete several members at once 
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required project member and select **Delete**.
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

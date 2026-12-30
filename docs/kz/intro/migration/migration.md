@@ -1,7 +1,12 @@
-# {heading({var(cloud)} ішіне көшіру)[id=migration]}
+# VK Cloud ішіне көшіру {params[number=1;position=prefix;anchor=migration]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
-{var(cloud)} жеке ВМ-дерді көшіруді де, тұтас инфрақұрылымды көшіруді де қолдайды. ВМ-дерді көшіру үшін сыртқы құралдарды (VMware, Hyper-V), ал инфрақұрылымды көшіру үшін {var(cloud)} базасында жұмыс істейтін [Хайстекс бағдарламалық жасақтамасын](/kz/applications-and-services/marketplace/initial-configuration/migrate-hstx) пайдалану ұсынылады.
-{/ifdef}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud жеке ВМ-дерді көшіруді де, тұтас инфрақұрылымды көшіруді де қолдайды. ВМ-дерді көшіру үшін сыртқы құралдарды (VMware, Hyper-V), ал инфрақұрылымды көшіру үшін VK Cloud базасында жұмыс істейтін [Хайстекс бағдарламалық жасақтамасын](/kz/applications-and-services/marketplace/initial-configuration/migrate-hstx) пайдалану ұсынылады.

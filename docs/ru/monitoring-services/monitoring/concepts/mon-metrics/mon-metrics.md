@@ -1,4 +1,4 @@
-# {heading(Стандартные метрики)[id=monitoring-mon-metrics]}
+# Стандартные метрики {params[number=1;position=prefix;anchor=monitoring-mon-metrics]}
 
 На виртуальных машинах с Linux стандартный агент мониторинга собирает следующую информацию из операционной системы:
 

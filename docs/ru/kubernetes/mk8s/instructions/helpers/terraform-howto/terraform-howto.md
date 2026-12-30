@@ -1,16 +1,16 @@
-# {heading(Использование Terraform)[id=mk8s-terraform-howto]}
+# Использование Terraform {params[number=1;position=prefix;anchor=mk8s-terraform-howto]}
 
-## {heading(Как начать пользоваться Terraform)[id=mk8s-terraform-howto-begin]}
+## Как начать пользоваться Terraform {params[number=1.1;position=prefix;anchor=mk8s-terraform-howto-begin]}
 
-1. {linkto(../../../../../tools-for-using-services/terraform/quick-start#terraform-quick-start)[text=Установите Terraform и настройте окружение]}, если это еще не сделано.
-1. {linkto(../../create-cluster/create-terraform#mk8s-create-terraform)[text=Создайте]} новый кластер с одной или несколькими группами worker-узлов.
+1. [Установите Terraform и настройте окружение](../../../../../tools-for-using-services/terraform/quick-start#terraform-quick-start), если это еще не сделано.
+1. [Создайте](../../create-cluster/create-terraform#mk8s-create-terraform) новый кластер с одной или несколькими группами worker-узлов.
 1. Управляйте созданными ресурсами с помощью Terraform.
 
 Подробная информация о работе с сервисом Managed Containers приведена в [документации Terraform-провайдера](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Особенности использования Terraform для управления сервисом Managed Containers)[id=mk8s-terraform-howto-features]}
+## Особенности использования Terraform для управления сервисом Managed Containers {params[number=1.2;position=prefix;anchor=mk8s-terraform-howto-features]}
 
-- Некоторые операции с кластером выполняются только в {linkto(../../../../../tools-for-using-services/account#tools-account)[text=личном кабинете]}. Для каждой операции в {linkto(../../../instructions#mk8s-instructions)[text=пошаговых инструкциях]} указано, можно ли ее выполнить также с помощью Terraform.
+- Некоторые операции с кластером выполняются только в [личном кабинете](../../../../../tools-for-using-services/account#tools-account). Для каждой операции в [пошаговых инструкциях](../../../instructions#mk8s-instructions) указано, можно ли ее выполнить также с помощью Terraform.
 
 - Изменение некоторых параметров уже существующего кластера приведет к созданию **нового кластера**. В документации сервиса Managed Containers приводятся только те операции, которые можно выполнить над существующим кластером, не создавая при этом новый.
 

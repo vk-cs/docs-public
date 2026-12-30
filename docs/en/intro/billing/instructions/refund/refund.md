@@ -1,4 +1,4 @@
-## {heading(Terms of return)[id=billing-refund-return-terms]}
+## Terms of return {params[anchor=billing-refund-return-terms]}
 
 - The request for a refund must be issued by the project owner.
 - The money can only be refunded from the [payment account balance](../../concepts/balance) of the project. The refund amount cannot exceed the amount of unspent funds on the payment account balance.
@@ -9,13 +9,15 @@
 
 - The refund is possible only in the project currency.
 
-{note:info}
+<info>
+
+
 
 The refund is available regardless of how long ago the payment account balance of the project was replenished.
 
-{/note}
+</info>
 
-## {heading(Making a refund for individuals)[id=billing-refund-individuals]}
+## Making a refund for individuals {params[anchor=billing-refund-individuals]}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console as the project owner.
 1. (Optional) [Preserve](/en/tools-for-using-services/account/instructions/project-settings/manage#project-freeze) the project if you want to suspend the services. This will stop debiting funds.
@@ -39,11 +41,15 @@ The refund is available regardless of how long ago the payment account balance o
 
    - If the refund was transferred from a card, enter the first 6 digits and the last 4 digits of this card.
 
-      {note:info}
+      <info>
+
+      
 
       The refund can be made to the card account even if the card is inactive.
 
-      {/note}
+      
+
+      </info>
 
    - If the payment account balance was replenished using other payment methods (for example, YooMoney), specify the details of the wallet or means of payment in the request text.
 
@@ -59,7 +65,7 @@ The response to the request will be sent to the email linked to your account.
 
 The refund request is processed within 48 hours. The time of receipt of funds depends on the payment method. When credited to the card, it can take up to 30 days, depending on the bank.
 
-## {heading(Making a refund for legal entities and sole proprietors)[id=billing-refund-legal-entities]}
+## Making a refund for legal entities and sole proprietors {params[anchor=billing-refund-legal-entities]}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console as the project owner.
 1. (Optional) [Preserve](/en/tools-for-using-services/account/instructions/project-settings/manage#project-freeze) the project if you want to suspend the services. This will stop debiting funds.

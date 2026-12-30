@@ -1,14 +1,8 @@
 {
-  "title": "Вспомогательная информация",
-  "shortDescription": "Дополнительные сведения о Terraform и настройках групп worker-узлов",
-  "metaDescription": "Узнайте, как использовать Terraform для управления сервисом Managed Containers. Полный список настроек групп worker-узлов кластера Kubernetes",
-  "sectionTitle": "Вспомогательная информация",
-  "icon": "",
-  "weight": 50,
-  "uuid": "9e1afdcb-5ab0-4a1b-bff3-8c76c8c086e3",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Вспомогательная информация",
+    "shortDescription": "Дополнительные сведения о Terraform и настройках групп worker-узлов",
+    "metaDescription": "Узнайте, как использовать Terraform для управления сервисом Managed Containers. Полный список настроек групп worker-узлов кластера Kubernetes",
+    "sectionTitle": "Вспомогательная информация",
+    "icon": "",
+    "weight": 50
 }

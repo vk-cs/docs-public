@@ -1,14 +1,8 @@
 {
-  "title": "Cloud Monitoring",
-  "shortDescription": "Efficient resource monitoring with a wide range of metrics",
-  "metaDescription": "Cloud Monitoring — a unified monitoring service with which you monitor the status of your cloud applications, performance and more.",
-  "sectionTitle": "Cloud Monitoring",
-  "icon": "",
-  "weight": 3,
-  "uuid": "254f7825-61b5-4f40-9ab7-810a2bb7afd9",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cloud Monitoring",
+    "shortDescription": "Efficient resource monitoring with a wide range of metrics",
+    "metaDescription": "Cloud Monitoring — a unified monitoring service with which you monitor the status of your cloud applications, performance and more.",
+    "sectionTitle": "Cloud Monitoring",
+    "icon": "",
+    "weight": 3
 }

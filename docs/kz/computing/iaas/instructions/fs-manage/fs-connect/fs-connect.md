@@ -1,27 +1,44 @@
-# {heading(Файлдық қойманы қосу және ажырату)[id=iaas-fs-connect]}
+# Файлдық қойманы қосу және ажырату {params[number=1;position=prefix;anchor=iaas-fs-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Файлдық қоймаларды қосу және ажырату, деректерді жазу және оқу тек {var(cloud)} виртуалды машиналарында қолжетімді.
 
-## {heading(Файлдық қойманы қосу)[id=iaas-fs-connect-mount]}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Файлдық қоймаларды қосу және ажырату, деректерді жазу және оқу тек VK Cloud виртуалды машиналарында қолжетімді.
+
+## Файлдық қойманы қосу {params[number=1.1;position=prefix;anchor=iaas-fs-connect-mount]}
 
 Файлдық қойманы қосу тәсілі виртуалды машинаның операциялық жүйесіне, [Windows](#iaas-fs-connect-mount-windows) немесе [Linux](#iaas-fs-connect-mount-linux), сондай-ақ қойманы жасау кезінде таңдалған протоколға байланысты.
 
-### {heading(Windows)[id=iaas-fs-connect-mount-windows]}
+### Windows {params[number=1.1.1;position=prefix;anchor=iaas-fs-connect-mount-windows]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>NFS протоколы</tab>
+<tab>CIFS протоколы</tab>
+</tablist>
+<tabpanel>
 
-{tab(NFS протоколы)}
+
 
 Windows жүйесінде файлдық қойманы NFS протоколы арқылы Windows Server компоненті — NFS үшін клиент көмегімен қосуға болады.
 
-1. {var(cloud)} виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-win).
+1. VK Cloud виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-win).
 1. NFS үшін клиентті Сервер диспетчері интерфейсінен немесе PowerShell көмегімен орнатыңыз:
 
-   {tabs}
-
-   {tab(Сервер диспетчері)}
+   <tabs>
+   <tablist>
+   <tab>Сервер диспетчері</tab>
+   <tab>PowerShell</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Сервер диспетчерін ашып, **Басқару** мәзірінен **Рөлдер мен компоненттерді қосу** тармағын таңдаңыз.
    1. **Орнату түрі** бөліміне өтіп, **Рөлдер мен компоненттерді орнату** опциясын таңдап, **Келесі** батырмасын басыңыз.
@@ -30,9 +47,12 @@ Windows жүйесінде файлдық қойманы NFS протоколы 
    1. Барлық қажетті компоненттердің таңдалғанын тексеріп, **Орнату** батырмасын басыңыз.
    1. Орнатудың аяқталуын күтіп, серверді қайта жүктеңіз.
 
-   {/tab}
-
-   {tab(PowerShell)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. NFS үшін клиентті және NFS басқару құралдарына арналған қызметтерді орнатыңыз:
 
@@ -42,9 +62,10 @@ Windows жүйесінде файлдық қойманы NFS протоколы 
 
    1. Орнатудың аяқталуын күтіп, серверді қайта жүктеңіз.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Клиент баптауларын Сервер диспетчері арқылы өзгертіңіз:
 
@@ -63,11 +84,12 @@ Windows жүйесінде файлдық қойманы NFS протоколы 
    - `<ТОЧКА_ПОДКЛЮЧЕНИЯ>` — файлдық қойманың мекенжайы. Оны білу үшін файлдық қойма туралы ақпаратты [қараңыз](../fs-operations#iaas-fs-operations-info-view).
    - `<БУКВА_ДИСКА>` — басқа дискілер қолданбайтын бас латын әрпі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(CIFS протоколы)}
 
-1. {var(cloud)} виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-win).
+
+1. VK Cloud виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-win).
 1. Файлдық қойманы қосыңыз:
 
    ```console
@@ -79,33 +101,49 @@ Windows жүйесінде файлдық қойманы NFS протоколы 
    - `<ТОЧКА_ПОДКЛЮЧЕНИЯ>` — файлдық қойманың мекенжайы. Оны білу үшін файлдық қойма туралы ақпаратты [қараңыз](../fs-operations#iaas-fs-operations-info-view).
    - `<БУКВА_ДИСКА>` — басқа дискілер қолданбайтын бас латын әрпі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Linux {params[number=1.1.2;position=prefix;anchor=iaas-fs-connect-mount-linux]}
 
-### {heading(Linux)[id=iaas-fs-connect-mount-linux]}
+<tabs>
+<tablist>
+<tab>NFS протоколы</tab>
+<tab>CIFS протоколы</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(NFS протоколы)}
 
-1. {var(cloud)} виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-nix).
+1. VK Cloud виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-nix).
 1. NFS протоколымен жұмыс істеуге арналған пакетті орнатыңыз:
 
-   {tabs}
-   {tab(apt)}
+   <tabs>
+   <tablist>
+   <tab>apt</tab>
+   <tab>dnf</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt-get install nfs-common
    ```
-   {/tab}
-   {tab(dnf)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf install nfs-utils
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Қойманы монтаждауға арналған директорияны жасаңыз:
 
@@ -124,27 +162,40 @@ Windows жүйесінде файлдық қойманы NFS протоколы 
    - `<ТОЧКА_ПОДКЛЮЧЕНИЯ>` — файлдық қойманың мекенжайы. Оны білу үшін файлдық қойма туралы ақпаратты [қараңыз](../fs-operations#iaas-fs-operations-info-view).
    - `<ИМЯ_ДИРЕКТОРИИ>` — бұрын жасалған директорияның атауы.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(CIFS протоколы)}
 
-1. {var(cloud)} виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-nix).
+
+1. VK Cloud виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-nix).
 1. CIFS протоколымен жұмыс істеуге арналған пакетті орнатыңыз:
 
-   {tabs}
-   {tab(apt)}
+   <tabs>
+   <tablist>
+   <tab>apt</tab>
+   <tab>dnf</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt install -y cifs-utils
    ```
-   {/tab}
-   {tab(dnf)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf install cifs-utils
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Қойманы монтаждауға арналған директорияны жасаңыз:
 
@@ -163,63 +214,85 @@ Windows жүйесінде файлдық қойманы NFS протоколы 
    - `<ТОЧКА_ПОДКЛЮЧЕНИЯ>` — файлдық қойманың мекенжайы. Оны білу үшін файлдық қойма туралы ақпаратты [қараңыз](../fs-operations#iaas-fs-operations-info-view).
    - `<ИМЯ_ДИРЕКТОРИИ>` — бұрын жасалған директорияның атауы.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Файлдық қойманы ажырату)[id=iaas-fs-connect-unmount]}
+## Файлдық қойманы ажырату {params[number=1.2;position=prefix;anchor=iaas-fs-connect-unmount]}
 
 Файлдық қойманы ажырату тәсілі виртуалды машинаның операциялық жүйесіне және қойманы жасау кезінде таңдалған протоколға байланысты.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Windows</tab>
+<tab>Linux</tab>
+</tablist>
+<tabpanel>
 
-{tab(Windows)}
 
-1. {var(cloud)} виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-win).
+
+1. VK Cloud виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-win).
 1. Файлдық қойманы мына команданы орындап ажыратыңыз:
 
-   {tabs}
-
-   {tab(NFS протоколы)}
+   <tabs>
+   <tablist>
+   <tab>NFS протоколы</tab>
+   <tab>CIFS протоколы</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    umount <БУКВА_ДИСКА>:
    ```
 
-   {/tab}
-   {tab(CIFS протоколы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    net use <БУКВА_ДИСКА>: /delete
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Linux)}
 
-1. {var(cloud)} виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-nix).
+1. VK Cloud виртуалды машинасына [қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect/vm-connect-nix).
 1. Файлдық қойманы мына команданы орындап ажыратыңыз:
 
-   {tabs}
-
-   {tab(NFS/CIFS протоколдары)}
+   <tabs>
+   <tablist>
+   <tab>NFS/CIFS протоколдары</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo umount <ТОЧКА_МОНТИРОВАНИЯ>
    ```
    Мұнда `<ТОЧКА_МОНТИРОВАНИЯ>` — файлдық қойма монтаждалған директория.
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+<info>
 
-{note:info}
+
 ВМ қайта жүктелгеннен кейін жүйе `/etc/fstab` конфигурациялық файлында көрсетілген файлдық қоймаларды автоматты түрде монтаждайды. Бұған жол бермеу үшін `/etc/fstab` файлынан осы файлдық қойма туралы жазбаны өшіріңіз.
-{/note}
 
-{/tab}
+</info>
 
-{/tabs}
+</tabpanel>
+</tabs>

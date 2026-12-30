@@ -1,10 +1,41 @@
-# {heading(Изменение роли пользователя в организации)[id=ai-space-instructions-access-org-role]}
+# Изменение роли пользователя в организации {params[number=1;position=prefix;anchor=ai-space-instructions-access-org-role]}
 
-В VK AI Space вы можете изменить {linkto(../../../concepts/roles#ai-space-concepts-roles-org)[text=роль пользователя]} в организации. Роль владельца организации и собственную роль изменить нельзя.
+В VK AI Space вы можете изменить [роль пользователя](../../../concepts/roles#ai-space-concepts-roles-org) в организации. Роль владельца организации и собственную роль изменить нельзя.
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на название проекта в шапке страницы и выберите пункт **Настройки организации**.
 1. Перейдите в раздел **Пользователи**.

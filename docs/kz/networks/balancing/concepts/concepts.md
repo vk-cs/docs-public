@@ -1,7 +1,12 @@
-# {heading(Тұжырымдамалар)[id=balancing-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=balancing-concepts]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Load Balancing сервисінің жұмыс істеу қағидаттарының толық сипаттамасы.
-{/ifdef}

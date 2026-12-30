@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=backup-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=backup-concepts]}
 
-{ifdef(public)}
 Описание принципов работы сервиса Cloud Backup.
-{/ifdef}

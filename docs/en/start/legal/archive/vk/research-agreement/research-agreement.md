@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This Research (Testing) Participation Agreement (hereinafter referred to as the Agreement) is posted on the Internet at: [https://cloud.vk.ru/docs/ru/start/legal/archive/vk/research-agreement](/ru/start/legal/archive/vk/research-agreement) (hereinafter referred to as the link) and is available on the form page at [https://cloud.vk.ru/uxlab/research_form/](https://cloud.vk.ru/uxlab/research_form/) and is concluded only with those persons who have been previously provided with the said link on behalf of LLC "VK".
 

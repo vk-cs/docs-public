@@ -1,5 +1,12 @@
-# {heading(Кластерге арналған DNS баптаулары)[id=k8s-dns]}
+# Кластерге арналған DNS баптаулары {params[number=1;position=prefix;anchor=k8s-dns]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes-кластеріңіздегі DNS-ті баптау және басқару.

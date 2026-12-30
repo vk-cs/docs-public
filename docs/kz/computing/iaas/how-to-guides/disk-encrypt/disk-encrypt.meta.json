@@ -1,14 +1,8 @@
 {
-  "title": "Сryptsetup көмегімен дискіні шифрлау",
-  "sectionTitle": "Сryptsetup көмегімен дискіні шифрлау",
-  "shortDescription": "Linux үшін cryptsetup көмегімен виртуалды машина дискінің шифрлануын қалай баптауға болады",
-  "metaDescription": "Сryptsetup көмегімен дискіні шифрлау",
-  "icon": "",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "3b38abed-c2a4-4ed2-a4b2-26ab08b18246"
+    "title": "Сryptsetup көмегімен дискіні шифрлау",
+    "sectionTitle": "Сryptsetup көмегімен дискіні шифрлау",
+    "shortDescription": "Linux үшін cryptsetup көмегімен виртуалды машина дискінің шифрлануын қалай баптауға болады",
+    "metaDescription": "Сryptsetup көмегімен дискіні шифрлау",
+    "icon": "",
+    "weight": 0
 }

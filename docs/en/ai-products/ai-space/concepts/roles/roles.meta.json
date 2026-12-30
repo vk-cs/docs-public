@@ -1,14 +1,8 @@
 {
-  "title": "Access management",
-  "shortDescription": "VK AI Space role reference: what organization and project roles allow and prohibit",
-  "metaDescription": "Learn about VK AI Space roles in VK Cloud: Owner, Administrator, and Member in the organization and project, virtual user permissions, and balance.",
-  "sectionTitle": "Access management",
-  "icon": "",
-  "weight": 3,
-  "uuid": "02b88e54-455c-4bc7-87be-680c6972f4e1",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Access management",
+    "shortDescription": "VK AI Space role reference: what organization and project roles allow and prohibit",
+    "metaDescription": "Learn about VK AI Space roles in VK Cloud: Owner, Administrator, and Member in the organization and project, virtual user permissions, and balance.",
+    "sectionTitle": "Access management",
+    "icon": "",
+    "weight": 3
 }

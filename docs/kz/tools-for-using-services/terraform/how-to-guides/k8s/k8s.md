@@ -1,5 +1,12 @@
-# {heading(Managed Containers)[id=terraform-k8s]}
+# Managed Containers {params[number=1;position=prefix;anchor=terraform-k8s]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Terraform қолдана отырып {linkto(../../../../kubernetes#kubernetes)[text=Managed Containers сервисімен]} жұмыс істеу.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Terraform қолдана отырып [Managed Containers сервисімен](../../../../kubernetes#kubernetes) жұмыс істеу.

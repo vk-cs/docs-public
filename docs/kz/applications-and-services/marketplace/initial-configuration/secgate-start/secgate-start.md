@@ -1,6 +1,13 @@
-# {heading(VK Security Gate орнату)[id=secgate-start]}
+# VK Security Gate орнату {params[number=1;position=prefix;anchor=secgate-start]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Security Gate — бұл VK Cloud жобасындағы бөлек виртуалды машинаға орнатылатын қауіпсіздікті талдау платформасы, ол код сапасын автоматтандырылған бақылау мүмкіндіктерін ұсынады:
 
@@ -11,39 +18,51 @@ VK Security Gate — бұл VK Cloud жобасындағы бөлек вирт�
 
 Сервис мүмкіндіктерін LLM-моделдерімен немесе CodeQL, Jira сияқты сіздің ішкі құралдарыңызбен интеграция арқылы кеңейтуге болады. Сервис туралы толығырақ [VK Security Gate ресми құжаттамасында](https://cloud.vk.com/docs/on-premises/security-gate).
 
-{cut(Сервиске арналған ВМ-нің минималды техникалық сипаттамалары)}
+<details>
+<summary>Сервиске арналған ВМ-нің минималды техникалық сипаттамалары</summary>
 
-   [cols="1,1", options="header"]
-   |=== 
 
-   |Параметр
-   |Минимальды мән
-
-   |vCPU
-   |8 ядро
-
-   |Оперативті жад (RAM)
-   |32 ГБ
-
-   |Жүйелік диск
-   |Кемінде 65 ГБ
-
-   |Деректері бар диск
-   |Кемінде 100 ГБ
-
-   |===
-
-{/cut}
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 50%;">
+   <col style="width: 50%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top"></th>
+   <th class="tableblock halign-left valign-top">Параметр</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Минимальды мән</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">vCPU</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">8 ядро</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Оперативті жад (RAM)</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">32 ГБ</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Жүйелік диск</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Кемінде 65 ГБ</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Деректері бар диск</p></td>
+   </tr>
+   </tbody>
+   </table>
+</details>
 
 Сервисті пайдалана отырып, сіз [Marketplace](../../../../start/legal/offer/private-special-conditions/policy-marketplace) сервисінің лицензиялық келісімі мен [VK Security Gate](https://vkcloud-cms-prod.s3.prodcloud.vk.team/EULA_Security_Gate_fin_1_2bec12401b.pdf) сервисінің лицензиялық келісімін қабылдайсыз.
 
 VK Security Gate сервистін VK Cloud жобасында орнату үшін:
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Тіркеліңіз]} және {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. [Тіркеліңіз](../../../../intro/onboarding/account/create-account#onboarding-create-account) және VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. Интернеттен сервиске қолжетімділік болу үшін желіні баптаңыз:
 
-   1. Бұрыннан жасалмаған болса, интернетке қолжетімділігі бар {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=желі жасаңыз]}.
-   1. Сервис орнатылатын ВМ орналасатын {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=ішкі желі баптауларында]} **Приватный DNS** опциясын өшіріңіз.
+   1. Бұрыннан жасалмаған болса, интернетке қолжетімділігі бар [желі жасаңыз](../../../../networks/vnet/instructions/net#vnet-net-add).
+   1. Сервис орнатылатын ВМ орналасатын [ішкі желі баптауларында](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit) **Приватный DNS** опциясын өшіріңіз.
 
 1. **Қосымшалар дүкені** бөліміне өтіп, бөлім бетінде **Барлық шешімдер** түймесін басыңыз.
 1. **VK Security Gate** сервис карточкасында **Толығырақ** түймесін басыңыз.
@@ -60,25 +79,25 @@ VK Security Gate сервистін VK Cloud жобасында орнату ү�
 
    1. Сервис орнатылатын виртуалды машинаның параметрлерін көрсетіңіз:
 
-      - **Зона доступности**: ВМ іске қосылатын {linkto(../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік аймағын]} таңдаңыз.
-      - **Тип виртуальной машины**: {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=алдын ала орнатылған ВМ конфигурациясын]} таңдаңыз. **VK Security Gate 200** және **VK Security Gate 500** жоспарлары үшін `STD3-16-64` қалдырыңыз: бұл жоспарларға кемінде 16 ядро және 64 ГБ жад қажет.
+      - **Зона доступности**: ВМ іске қосылатын [қолжетімділік аймағын](../../../../start/concepts/architecture#architecture-az) таңдаңыз.
+      - **Тип виртуальной машины**: [алдын ала орнатылған ВМ конфигурациясын](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) таңдаңыз. **VK Security Gate 200** және **VK Security Gate 500** жоспарлары үшін `STD3-16-64` қалдырыңыз: бұл жоспарларға кемінде 16 ядро және 64 ГБ жад қажет.
       - **Сеть**: бұрыннан жасалған интернетке қолжетімділігі бар желіні және **Приватный DNS** опциясы өшірілген ішкі желіні таңдаңыз.
 
    1. Жүйелік диск пен деректері бар дисктің параметрлерін көрсетіңіз.
 
       - **Размер диска**: ВМ дискісінің қажетті өлшемін гигабайтпен көрсетіңіз. Дискіде осалдықтар базасы, Kafka, MinIO және сканерлеудің жұмыс каталогтары сақталады, сондықтан өлшемі 100 ГБ-дан кем болмауы керек.
-      - **Тип диска**: {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=диск түрлерінің бірін]} таңдаңыз — `HDD`, `SSD` немесе `High-IOPS SSD`. Қарқынды жүктеме үшін `High-IOPS SSD` таңдаңыз.
+      - **Тип диска**: [диск түрлерінің бірін](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) таңдаңыз — `HDD`, `SSD` немесе `High-IOPS SSD`. Қарқынды жүктеме үшін `High-IOPS SSD` таңдаңыз.
 
 1. **Следующий шаг** түймесін басыңыз.
 1. **Параметры продукта** қадамында параметрлерді көрсетіңіз:
 
    - **E-mail администратора**: жұмыс адресін көрсетіңіз. Ол администратордың логині болады.
    - **Домен, сертификат и публичный адрес**: өнімге интернеттен қол жеткізілсе, опцияны қосулы қалдырыңыз. Опцияны өшірген жағдайда сервис ішкі желідегі өзі қол қойған сертификаты бар ВМ-нің IP-адресі арқылы ғана қолжетімді болады.
-   - **Сеть мониторинга**: сервиске тек таңдалған ішкі желіден қолжетімділік ашу үшін `subnet` мәнін көрсетіңіз немесе қосымшалар жұмыс істейтін `10.20.0.0/16` түріндегі желі ауқымын қойыңыз. {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=Ішкі желі адресін]} жеке кабинеттен көруге болады. Метрикалар құпиясөзсіз беріледі, сондықтан ауқымды тарылту жақсы.
+   - **Сеть мониторинга**: сервиске тек таңдалған ішкі желіден қолжетімділік ашу үшін `subnet` мәнін көрсетіңіз немесе қосымшалар жұмыс істейтін `10.20.0.0/16` түріндегі желі ауқымын қойыңыз. [Ішкі желі адресін](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) жеке кабинеттен көруге болады. Метрикалар құпиясөзсіз беріледі, сондықтан ауқымды тарылту жақсы.
 
    - **Ежедневное сканирование новых репозиториев**: қосылған GitLab-да пайда болатын барлық жаңа репозиторийлердің қауіпсіздігін қадағалау үшін бұл опцияны қосыңыз. Опция бұрыннан бар репозиторийлерге әсер етпейді. Жаңа репозиторийлер тариф лимитінде ескеріледі.
       
-      Опцияны қосу сервис орнатылған ВМ-нің есептеу ресурстарына жүктемені жаңа репозиторийлердің санына пропорционалды түрде арттырады. Қажет болған жағдайда ВМ өнімділігін арттыру үшін ВМ конфигурациясының үлгісін {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit)[text=өзгертуге]} болады.
+      Опцияны қосу сервис орнатылған ВМ-нің есептеу ресурстарына жүктемені жаңа репозиторийлердің санына пропорционалды түрде арттырады. Қажет болған жағдайда ВМ өнімділігін арттыру үшін ВМ конфигурациясының үлгісін [өзгертуге](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit) болады.
 
 1. (Қалауыңыз бойынша) **Интеграции** қадамында қажетті интеграцияларды қосыңыз:
 
@@ -98,7 +117,7 @@ VK Security Gate сервистін VK Cloud жобасында орнату ү�
 
       - **Адрес модели**: модельдің толық адресін көрсетіңіз, мысалы `https://llm.example.com/chat/completions`.
       - **Имя модели**: атауын API қабылдайтын түрде көрсетіңіз, мысалы `gpt-4o-mini`.
-      - **ID проекта LLM**: {linkto(../../../../ai-products/ai-space#ai-space)[text=VK AI Space]} сервисінің модельдері үшін тіл моделіне қолжетімділік кілттері жасалған жобаның идентификаторын көрсетіңіз. Қалған модельдер үшін (мысалы, DeepSeek) `none` мәнін қалдырыңыз.
+      - **ID проекта LLM**: [VK AI Space](../../../../ai-products/ai-space#ai-space) сервисінің модельдері үшін тіл моделіне қолжетімділік кілттері жасалған жобаның идентификаторын көрсетіңіз. Қалған модельдер үшін (мысалы, DeepSeek) `none` мәнін қалдырыңыз.
       - **Ключ API модели**: модельге кіру кілтін көрсетіңіз. Егер модельге кілт қажет болмаса, әдепкі мәнді қалдырыңыз.
       - **Разбирать все SAST-находки автоматически**: опцияны өшірулі қалдырыңыз. Модельдің әрбір жаңа SAST табылдығын талдауы үшін оны қосыңыз: модельге жасалатын сұраныстар шығыны табылдықтар санына байланысты өседе.
 
@@ -112,9 +131,9 @@ VK Security Gate сервистін VK Cloud жобасында орнату ү�
 
    Бұлттық инфрақұрылымды орнату басталады және сервис қасиеттерінің беті ашылады. Процесс статусы **Қосымшалар дүкені** → **Мои сервисы** бөлімінде де көрсетіледі.
 
-   Сәтті орнатудан кейін {var(cloud)} байланыстырылған поштаңызға хабарламалар келеді:
+   Сәтті орнатудан кейін VK Cloud байланыстырылған поштаңызға хабарламалар келеді:
 
-   - {var(cloud)} жеке кабинетіндегі сервис инстансына сілтемесі бар хабарлама;
+   - VK Cloud жеке кабинетіндегі сервис инстансына сілтемесі бар хабарлама;
    - сервиске кіру деректеріне бір реттік сілтемесі бар хат.
 
 1. Хаттағы бір реттік сілтеме арқылы өтіп, сервиске кіру деректерін сақтаңыз:
@@ -123,9 +142,13 @@ VK Security Gate сервистін VK Cloud жобасында орнату ү�
    - `adminEmail` және `adminPassword` — администратордың логині мен құпиясөзі;
    - `statusURL` — интеграциялар күйі бетінің адресі.
 
-   {note:info}
-   Кіру деректері жоғалған жағдайда жаңаларын {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=жасаңыз]}.
-   {/note}
+   <info>
+
+   
+   Кіру деректері жоғалған жағдайда жаңаларын [жасаңыз](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access).
+   
+
+   </info>
 
 1. Хаттағы `adminEmail` логині және `adminPassword` құпиясөзі арқылы `productURL` адресі бойынша VK Security Gate сервисінің веб-интерфейсіне өтіңіз.
 1. (Қалауыңыз бойынша) қосылған интеграциялардың күйін тексеріңіз:
@@ -136,7 +159,7 @@ VK Security Gate сервистін VK Cloud жобасында орнату ү�
       - `ok` — интеграция қосылған,
       - `disabled` — интеграция өшірілген,
       - `downloading` — сервер CodeQL архивін жүктеп алады,
-      - `error` — қосу немесе қойылған параметрлерде қате. Сервис баптауларындағы қосу параметрлерінің мәндерін {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit)[text=түзетіңіз]}.
+      - `error` — қосу немесе қойылған параметрлерде қате. Сервис баптауларындағы қосу параметрлерінің мәндерін [түзетіңіз](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit).
 
     Қосылған интеграциялар өнімде көрінеді:
 

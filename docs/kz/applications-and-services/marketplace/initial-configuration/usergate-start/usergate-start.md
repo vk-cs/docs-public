@@ -1,6 +1,13 @@
-# {heading(UserGate NGFW орнату)[id=marketplace-usergate-start]}
+# UserGate NGFW орнату {params[number=1;position=prefix;anchor=marketplace-usergate-start]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 UserGate NGFW сервисінің көмегімен инфрақұрылымды желілік шабуылдардан қорғау үшін жаңа буын файерволын теңшеуге болады. Сервис мүмкіндіктері:
 
@@ -9,21 +16,25 @@ UserGate NGFW сервисінің көмегімен инфрақұрылымд
 - пайдаланушыларды аутентификациялау;
 - интернеттің сыртқы ресурстарын қараған кезде зиянды мазмұнды блоктау.
 
-{cut(Сервиске арналған ұсынылатын сервердің техникалық сипаттамалары)}
+<details>
+<summary>Сервиске арналған ұсынылатын сервердің техникалық сипаттамалары</summary>
 
-![Сервиске арналған ұсынылатын техникалық сипаттамалар](./assets/usergate_vm_recommendation_table.png){params[noBorder=true]}
+
+<img src="./assets/usergate_vm_recommendation_table.png" alt="Сервиске арналған ұсынылатын техникалық сипаттамалар" class="pp-img--align-left pp-img-noBorder" />
 
 24 CPU-дан көп процессоры бар ВМ жасау үшін [техникалық қолдау көрсету қызметіне](/kz/contacts) жүгініңіз.
+</details>
 
-{/cut}
-
-Бұл нұсқаулық {var(cloud)} өнімінде ВМ-де UserGate NGFW сервисін орнатуға, UserGate NGFW консоліне қосылуға және сервис консолі арқылы жаңа желі қосуға көмектеседі.
+Бұл нұсқаулық VK Cloud өнімінде ВМ-де UserGate NGFW сервисін орнатуға, UserGate NGFW консоліне қосылуға және сервис консолі арқылы жаңа желі қосуға көмектеседі.
 
 UserGate NGFW сервисін пайдалана отырып, сіз [Marketplace](../../../../start/legal/offer/private-special-conditions/policy-marketplace) және [UserGate](https://www.usergate.com/ru/usergate-eula) сервистерінің лицензиялық келісімдерімен келісесіз.
 
-{note:warn}
+<warn>
+
+
 UserGate NGFW BYOL (Bring Your Own Licence) моделі бойынша ұсынылады: сервисті пайдалануға [лицензияны](https://www.usergate.com/ru/purchase) өз бетінше сатып алыңыз.
-{/note}
+
+</warn>
 
 ## Дайындық қадамдары
 
@@ -41,11 +52,13 @@ UserGate NGFW BYOL (Bring Your Own Licence) моделі бойынша ұсын
 
 ## 1. Сервиске желі қосыңыз
 
-{note:info}
+<info>
+
+
 
 Әдепкі бойынша UserGate NGFW MGMT портына қосылуға арналған жалғыз желімен жасалады.
 
-{/note}
+</info>
 
 1. UserGate консоліне виртуалды машинаның IP-мекенжайы арқылы тікелей немесе аралық сервер арқылы өтіңіз.
 1. Тілді таңдау қадамында **Русский** мәнін көрсетіңіз.
@@ -72,14 +85,16 @@ UserGate NGFW BYOL (Bring Your Own Licence) моделі бойынша ұсын
 
 Сервистің кеңейтілген конфигурациясы үшін [UserGate NGFW](https://docs.usergate.com/usergate-7x-11) ресми нұсқаулығын пайдаланыңыз.
 
-{note:info}
+<info>
+
+
 
 Сервисті пайдалану бойынша ұсынымдар:
 
 - Желілік интерфейсті баптағанда статикалық адрестеуді пайдаланыңыз: IP-мекенжай ВМ портына тағайындалған мекенжаймен сәйкес келуі керек. Мекенжайды ВМ бетінің **Сети** қойындысынан көруге болады.
 - Егер сіз [сыртқы желіге](/kz/networks/vnet/concepts/net-types#vnet-net-types-external-net) қосылсаңыз, UserGate консолінде IP-мекенжайларды қолмен баптаңыз. **Виртуальные сети** → **Сети** бөліміндегі желі деректемелерін пайдаланыңыз.
 
-{/note}
+</info>
 
 ## Пайдаланылмайтын ресурстарды жойыңыз
 

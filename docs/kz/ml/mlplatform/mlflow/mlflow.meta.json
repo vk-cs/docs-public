@@ -1,24 +1,18 @@
 {
-  "title": "MLflow",
-  "shortDescription": "MLflow — MLOps міндеттерін шешуге арналған негізгі open source құралдардың бірі",
-  "metaDescription": "MLflow — MLflow инстанстарын жасау және олармен жұмыс істеу сервисі",
-  "sectionTitle": "MLflow",
-  "icon": "",
-  "weight": 4,
-  "relativeSections": [
-    {
-      "partialPath": "/kz/tools-for-using-services/terraform/how-to-guides/mlplatform/mlflow",
-      "title": "Terraform көмегімен MLflow инстансын жасау"
-    },
-    {
-      "partialPath": "/kz/ml/mlplatform/mlplatform-lib",
-      "title": "Cloud ML Platform кітапханасымен жұмыс істеу"
-    }
-  ],
-  "build": {
-    "for": [
-      "public"
+    "title": "MLflow",
+    "shortDescription": "MLflow — MLOps міндеттерін шешуге арналған негізгі open source құралдардың бірі",
+    "metaDescription": "MLflow — MLflow инстанстарын жасау және олармен жұмыс істеу сервисі",
+    "sectionTitle": "MLflow",
+    "icon": "",
+    "weight": 4,
+    "relativeSections": [
+        {
+            "partialPath": "/kz/tools-for-using-services/terraform/how-to-guides/mlplatform/mlflow",
+            "title": "Terraform көмегімен MLflow инстансын жасау"
+        },
+        {
+            "partialPath": "/kz/ml/mlplatform/mlplatform-lib",
+            "title": "Cloud ML Platform кітапханасымен жұмыс істеу"
+        }
     ]
-  },
-  "uuid": "8bf707e1-a27c-4a88-8b78-6211529364e9"
 }

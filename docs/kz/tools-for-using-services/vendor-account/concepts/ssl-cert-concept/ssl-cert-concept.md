@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Marketplace image-based қосымшаларының инстанстары үшін SSL-сертификаттарын автоматты басқару жүйесін ұсынады. Жүйе [ivkcs_cert](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_cert) Terraform-ресурсіне негізделген.
 
@@ -14,36 +21,52 @@ Marketplace image-based қосымшаларының инстанстары үш
 
 Жүйе SSL-сертификаттарының өмірлік циклінің барлық кезеңдерін қамтамасыз етеді:
 
-[cols="1,2,1", options="header"]
-|===
-|Өмірлік цикл кезеңі
-|Сипаттамасы
-|Сертификат статусы
-
-|Жасау
-|Жүйе сертификаттау орталығынан SSL-сертификат сұрайды
-|`INITIAL`
-
-|Валидация сұрауы
-|Жүйе жеткізушіден доменге иелікті растауды сұрайды
-|`REQUEST_VALIDATION`
-
-|Валидацияны күту
-|Жүйе жеткізушіден растауды күтеді
-|`WAIT_VALIDATION`
-
-|Орналастыру және пайдалану
-|image-based қосымшаның инстансын орналастырғанда жүйе SSL-сертификаты мен оның кілтін жеткізуші көрсеткен директориядағы инстанс ВМ-іне сақтайды. Сертификат пайдалануға дайын
-|`READY`
-
-|Мониторинг
-|Жүйе SSL-сертификатының қолданылу мерзімін бақылайды
-|`READY` немесе `EXPIRE_SOON`
-
-|Жаңарту
-|Жүйе SSL-сертификатының қолданылу мерзімі бітпей тұрғанда, 30 күн бұрын оны жаңартуды орындайды. Жаңартудан кейін жеткізуші көрсеткен болса, жүйе пайдаланушы скриптін іске қосады
-|`RENEW`
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 50%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Өмірлік цикл кезеңі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Сертификат статусы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жасау</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүйе сертификаттау орталығынан SSL-сертификат сұрайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`INITIAL`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Валидация сұрауы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүйе жеткізушіден доменге иелікті растауды сұрайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`REQUEST_VALIDATION`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Валидацияны күту</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүйе жеткізушіден растауды күтеді</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`WAIT_VALIDATION`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Орналастыру және пайдалану</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">image-based қосымшаның инстансын орналастырғанда жүйе SSL-сертификаты мен оның кілтін жеткізуші көрсеткен директориядағы инстанс ВМ-іне сақтайды. Сертификат пайдалануға дайын</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`READY`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Мониторинг</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүйе SSL-сертификатының қолданылу мерзімін бақылайды</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`READY` немесе `EXPIRE_SOON`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жаңарту</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүйе SSL-сертификатының қолданылу мерзімі бітпей тұрғанда, 30 күн бұрын оны жаңартуды орындайды. Жаңартудан кейін жеткізуші көрсеткен болса, жүйе пайдаланушы скриптін іске қосады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`RENEW`</p></td>
+</tr>
+</tbody>
+</table>
 
 SSL-сертификатын жасау немесе жаңарту кезінде қате орын алса, SSL-сертификаты `FAILED` статусына өтеді.
 

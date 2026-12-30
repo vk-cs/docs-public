@@ -1,4 +1,4 @@
-# {heading(Структура JSON-файла)[id=saas_json]}
+# Структура JSON-файла {params[number=1;position=prefix;anchor=saas_json]}
 
 Опишите конфигурацию SaaS-приложения для брокера. Если SaaS-брокер создан по шаблону, то выполните действия:
 
@@ -23,11 +23,11 @@
 
 Здесь:
 
-* `<SERVICE_PARAMETERS>` — параметры сервиса (подробнее — в разделе {linkto(../saas_param#saas_param)[text=%text]}).
-* Секция `preview` — описывает тарифные опции для матрицы тарифных планов (подробнее — в разделе {linkto(../saas_preview#saas_preview)[text=%text]}).
+* `<SERVICE_PARAMETERS>` — параметры сервиса (подробнее — в разделе [Параметры сервиса](../saas_param#saas_param)).
+* Секция `preview` — описывает тарифные опции для матрицы тарифных планов (подробнее — в разделе [Секция preview](../saas_preview#saas_preview)).
 * Секция `plans` — описывает тарифные планы и их опции (подробнее — в разделе [Секция plans](../saas_plan)).
 
-## {heading(Пример JSON-файла для SaaS-приложения)[id=saas_example]}
+## Пример JSON-файла для SaaS-приложения {params[number=1.1;position=prefix;anchor=saas_example]}
 
 ```json
 {

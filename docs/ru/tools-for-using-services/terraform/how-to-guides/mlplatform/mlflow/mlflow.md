@@ -1,4 +1,4 @@
-# {heading(Создание инстанса MLflow)[id=terraform-mlflow]}
+# Создание инстанса MLflow {params[number=1;position=prefix;anchor=terraform-mlflow]}
 
 В статье приведены примеры создания инстанса MLflow при помощи Terraform.
 
@@ -12,17 +12,17 @@
 
 Полное описание параметров — в [документации провайдера Terraform](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Перед созданием инстанса)[id=terraform-mlflow-prepare]}
+## Перед созданием инстанса {params[number=1.1;position=prefix;anchor=terraform-mlflow-prepare]}
 
-1. Проверьте {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоты]}. Убедитесь, что в выбранном {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=регионе]} достаточно ресурсов для создания CDN-ресурса. Для разных регионов могут быть настроены разные квоты.
+1. Проверьте [квоты](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits). Убедитесь, что в выбранном [регионе](../../../../account/concepts/regions#tools-account-concepts-regions) достаточно ресурсов для создания CDN-ресурса. Для разных регионов могут быть настроены разные квоты.
 
-   При необходимости {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
+   При необходимости [увеличьте](../../../../account/instructions/project-settings/quotas#project-increase-quota) квоты.
 
-1. {linkto(../../../quick-start#terraform-quick-start)[text=Установите Terraform и настройте провайдер]}, если этого еще не сделано.
+1. [Установите Terraform и настройте провайдер](../../../quick-start#terraform-quick-start), если этого еще не сделано.
 
-1. Убедитесь, что в файле `vkcs_provider.tf` указана версия провайдера 0.6.0 или выше. Если версия провайдера ниже, {linkto(../../../quick-start#terraform-quick-start-update)[text=обновите провайдер]}.
+1. Убедитесь, что в файле `vkcs_provider.tf` указана версия провайдера 0.6.0 или выше. Если версия провайдера ниже, [обновите провайдер](../../../quick-start#terraform-quick-start-update).
 
-## {heading({counter(tf-mlflow)}. Создайте файл с описанием инстанса MLflow)[id=terraform-mlflow-instance-file]}
+## 1. Создайте файл с описанием инстанса MLflow {params[number=1.2;position=prefix;anchor=terraform-mlflow-instance-file]}
 
 В примере ниже инстанс создается в следующей конфигурации:
 
@@ -60,35 +60,44 @@ resource "vkcs_mlplatform_mlflow" "mlflow" {
 
 - `flavor_id` — идентификатор типа ВМ. Идентификатор можно прописать в манифесте или получить из источника данных.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `flavor_id = data.vkcs_compute_flavor.basic.id`: идентификатор берется из источника данных `vkcs_compute_flavor`, который будет сформирован далее.
-  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: указывается идентификатор, полученный через {linkto(../../../../cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI]}.
+  - `flavor_id = "aee06bce-xxxx-xxxx-xxxx-ec4210cc6bac"`: указывается идентификатор, полученный через [OpenStack CLI](../../../../cli/openstack-cli#tools-cli-openstack).
 
-  {/cut}
+  
+  </details>
 
 - `jh_instance_id` — идентификатор инстанса JupyterHub для совместной работы. Можно создать новый инстанс или использовать существующий.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `jh_instance_id = vkcs_mlplatform_jupyterhub.jupyterhub.id`: будет создан новый инстанс JupyterHub, идентификатор инстанса будет получен после создания ресурса `vkcs_mlplatform_jupyterhub`. Ресурс будет сформирован далее.
-  - `jh_instance_id = "a57e9e91-yyyy-yyyy-yyyy-fedc7ac78c33"`: указывается идентификатор существующего инстанса. Идентификатор доступен на странице инстанса JupyterHub в [личном кабинете {var(cloud)}](https://cloud.vk.ru/app).
+  - `jh_instance_id = "a57e9e91-yyyy-yyyy-yyyy-fedc7ac78c33"`: указывается идентификатор существующего инстанса. Идентификатор доступен на странице инстанса JupyterHub в [личном кабинете VK Cloud](https://cloud.vk.ru/app).
 
-  {/cut}
+  
+  </details>
 
-- `demo_mode` — демо-режим. Если `true`, все данные будут храниться на ВМ инстанса. Если `false`, для хранения данных будет подключен бакет {var(s3)} с базой данных DBaaS Postgres.
+- `demo_mode` — демо-режим. Если `true`, все данные будут храниться на ВМ инстанса. Если `false`, для хранения данных будет подключен бакет VK Object Storage с базой данных DBaaS Postgres.
 
 - `network_id` — идентификатор сети, в которой будет размещен инстанс. Инстанс может быть размещен в существующей сети или в новой. Идентификатор можно указать в манифесте, получить из источника данных или ресурса.
 
-  {cut(Примеры)}
+  <details>
+  <summary>Примеры</summary>
+
 
   - `network_id = vkcs_networking_network.default.id`: инстанс будет размещен в новой сети, которая будет создана ресурсом `vkcs_networking_network`. Ресурс будет сформирован далее.
   - `network_id = data.vkcs_networking_network.default.id`: инстанс будет размещен в существующей сети, ее идентификатор берется из источника данных `vkcs_networking_network`. Источник будет сформирован далее.
-  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс будет размещен в существующей сети. Указывается ее идентификатор, полученный из {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=списка сетей]} в личном кабинете {var(cloud)} или через Openstack CLI.
+  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: инстанс будет размещен в существующей сети. Указывается ее идентификатор, полученный из [списка сетей](../../../../../networks/vnet/instructions/net#vnet-net-view) в личном кабинете VK Cloud или через Openstack CLI.
 
-  {/cut}
+  
+  </details>
 
-## {heading({counter(tf-mlflow)}. (Опционально) Создайте файл с описанием источника данных для типа ВМ)[id=terraform-mlflow-vm-file]}
+## 2. (Опционально) Создайте файл с описанием источника данных для типа ВМ {params[number=1.3;position=prefix;anchor=terraform-mlflow-vm-file]}
 
 Создайте файл конфигурации Terraform `flavor.tf` c описанием нужного типа ВМ:
 
@@ -100,17 +109,22 @@ data "vkcs_compute_flavor" "basic" {
 
 Указанный в файле тип ВМ будет использоваться для создания инстанса MLflow в вашем проекте Terraform.
 
-## {heading({counter(tf-mlflow)}. (Опционально) Создайте файл с описанием связанного инстанса JupyterHub)[id=terraform-mlflow-jupyterhub-file]}
+## 3. (Опционально) Создайте файл с описанием связанного инстанса JupyterHub {params[number=1.4;position=prefix;anchor=terraform-mlflow-jupyterhub-file]}
 
-Создайте файл конфигурации Terraform `jh_instance.tf` c {linkto(../jupyterhub#terraform-jupyterhub)[text=описанием инстанса JupyterHub]}.
+Создайте файл конфигурации Terraform `jh_instance.tf` c [описанием инстанса JupyterHub](../jupyterhub#terraform-jupyterhub).
 
-## {heading({counter(tf-mlflow)}. (Опционально) Создайте файл с описанием сетевой инфраструктуры для инстанса)[id=terraform-mlflow-net-file]}
+## 4. (Опционально) Создайте файл с описанием сетевой инфраструктуры для инстанса {params[number=1.5;position=prefix;anchor=terraform-mlflow-net-file]}
 
 Создайте файл конфигурации Terraform `network.tf` с описанием сетевой инфраструктуры для инстанса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Описание существующей сети</tab>
+<tab>Создание новой сети</tab>
+</tablist>
+<tabpanel>
 
-{tab(Описание существующей сети)}
+
 
 Пример описания источника данных для существующей в проекте сети:
 
@@ -120,9 +134,11 @@ data "vkcs_networking_network" "default" {
   sdn = "neutron"
 }
 ```
-{/tab}
 
-{tab(Создание новой сети)}
+</tabpanel>
+<tabpanel>
+
+
 
 ```hcl
 # Create networks
@@ -157,11 +173,10 @@ resource "vkcs_networking_router_interface" "app" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading({counter(tf-mlflow)}. Создайте необходимые ресурсы с помощью Terraform)[id=terraform-mlflow-create]}
+## 5. Создайте необходимые ресурсы с помощью Terraform {params[number=1.6;position=prefix;anchor=terraform-mlflow-create]}
 
 1. Поместите файлы конфигурации Terraform в одну директорию:
   
@@ -188,14 +203,14 @@ resource "vkcs_networking_router_interface" "app" {
 
 1. Дождитесь завершения операции.
 
-## {heading({counter(tf-mlflow)}. Проверьте применение конфигурации)[id=terraform-mlflow-check]}
+## 6. Проверьте применение конфигурации {params[number=1.7;position=prefix;anchor=terraform-mlflow-check]}
 
 Убедитесь, что инстанс MLflow был успешно создан:
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **ML Platform** → **Инстансы**. Убедитесь, что инстанс MLflow создан и активен.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=terraform-mlflow-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=terraform-mlflow-delete]}
 
 Если созданные с помощью Terraform ресурсы больше не нужны, удалите их:
 

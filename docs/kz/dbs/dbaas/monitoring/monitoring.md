@@ -1,5 +1,12 @@
-# {heading(БД инстанстарының мониторингі)[id=dbaas-monitoring]}
+# БД инстанстарының мониторингі {params[number=1;position=prefix;anchor=dbaas-monitoring]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Дерекқор инстанстарының күйін мониторингтеу, жеке хосттардың метрикалары туралы толық ақпарат беру арқылы.

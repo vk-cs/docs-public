@@ -1,33 +1,40 @@
-# {heading(MLflow инстансын басқару)[id=mlplatform-jupyterhub-instructions-manage]}
+# MLflow инстансын басқару {params[number=1;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-MLflow инстансын басқару {var(cloud)} жеке кабинеті арқылы қолжетімді. Инстансты [Cloud ML Platform кітапханасының](../../../mlplatform-lib/lib-reference) көмегімен де жоюға болады.
 
-## {heading(Виртуалды машина түрін өзгерту)[id=mlplatform-jupyterhub-instructions-manage-change-vm-type]}
+<info>
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+MLflow инстансын басқару VK Cloud жеке кабинеті арқылы қолжетімді. Инстансты [Cloud ML Platform кітапханасының](../../../mlplatform-lib/lib-reference) көмегімен де жоюға болады.
+
+## Виртуалды машина түрін өзгерту {params[number=1.1;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-change-vm-type]}
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстансы** бөліміне өтіңіз.
 1. Қажетті инстанс үшін ![ ](/kz/assets/more-icon.svg "inline") белгішесін басып, **Изменить тип виртуальной машины** тармағын таңдаңыз.
 1. Ашылған терезеде ВМ конфигурацияларының тізімін сүзу үшін виртуалды машиналардың [санатын](/kz/computing/iaas/concepts/vm/flavor) таңдаңыз.
 1. **Тип виртуальной машины** өрісінде ВМ-нің алдын ала орнатылған конфигурациясын (CPU және RAM) таңдаңыз.
 1. **Сохранить** батырмасын басыңыз.
 
-## {heading(Диск өлшемін өзгерту)[id=mlplatform-jupyterhub-instructions-manage-change-disk-size]}
+## Диск өлшемін өзгерту {params[number=1.2;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-change-disk-size]}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстансы** бөліміне өтіңіз.
 1. Қажетті инстанс үшін ![ ](/kz/assets/more-icon.svg "inline") белгішесін басып, **Изменить размер диска** тармағын таңдаңыз.
 1. Ашылған терезеде диск өлшемін өзгертіңіз. Ең аз мәні — 30 ГБ.
 1. **Сохранить** батырмасын басыңыз.
 
-## {heading(Инстансты тоқтату және іске қосу)[id=mlplatform-jupyterhub-instructions-manage-pause]}
+## Инстансты тоқтату және іске қосу {params[number=1.3;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-pause]}
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірден бірнеше инстансты тоқтатуға немесе іске қосуға болады.
 
 Инстансты тоқтату үшін:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстансы** бөліміне өтіңіз.
 1. Инстансты келесі тәсілдердің бірімен тоқтатыңыз:
 
@@ -37,7 +44,7 @@ MLflow инстансын басқару {var(cloud)} жеке кабинеті 
 
 Инстансты іске қосу үшін:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстансы** бөліміне өтіңіз.
 1. Инстансты келесі тәсілдердің бірімен іске қосыңыз:
 
@@ -45,17 +52,20 @@ MLflow инстансын басқару {var(cloud)} жеке кабинеті 
     - Жалауша арқылы инстансты таңдап, содан кейін **Запустить** батырмасын басыңыз.
 1. Әрекетті растаңыз.
 
-## {heading(Инстансты қайта жүктеу)[id=mlplatform-jupyterhub-instructions-manage-reload]}
+## Инстансты қайта жүктеу {params[number=1.4;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-reload]}
 
-{note:info}
+<info>
+
+
 Қайта жүктеу инстанс ВМ-інің операциялық жүйесінің жұмысын дұрыс аяқтауды (graceful shutdown) білдіреді.
-{/note}
+
+</info>
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірден бірнеше инстансты қайта жүктеуге болады.
 
 Инстансты қайта жүктеу үшін:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстансы** бөліміне өтіңіз.
 1. Инстансты келесі тәсілдердің бірімен қайта жүктеңіз:
 
@@ -63,50 +73,59 @@ MLflow инстансын басқару {var(cloud)} жеке кабинеті 
     - Жалауша арқылы инстансты таңдап, содан кейін **Перезагрузить** батырмасын басыңыз.
 1. Әрекетті растаңыз.
 
-## {heading(Инстансты мәжбүрлеп қайта іске қосу)[id=mlplatform-jupyterhub-instructions-manage-force-reload]}
+## Инстансты мәжбүрлеп қайта іске қосу {params[number=1.5;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-force-reload]}
 
 Егер инстанс жауап бермесе, мәжбүрлеп қайта іске қосуды пайдаланыңыз.
 
-{note:warn}
+<warn>
+
+
 
 Инстансты мәжбүрлеп қайта іске қосу қуатты өшіру мен қосудың (power cycling) баламасы болып табылады. Сақталмаған деректер жоғалуы мүмкін.
 
-{/note}
+</warn>
 
 Инстансты мәжбүрлеп қайта іске қосу үшін:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстансы** бөліміне өтіңіз.
 1. Қажетті инстанс үшін ![ ](/kz/assets/more-icon.svg "inline") белгішесін басып, **Перезапустить принудительно** тармағын таңдаңыз.
 1. Әрекетті растаңыз.
 
-## {heading(Инстансқа сілтемені көшіру)[id=mlplatform-jupyterhub-instructions-manage-copy-link]}
+## Инстансқа сілтемені көшіру {params[number=1.6;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-copy-link]}
 
 Сіз инстансқа сілтемені басқа пайдаланушылармен бөлісе аласыз. Осы сілтеме арқылы пайдаланушылар инстанс консолін ашып, онымен жұмыс істей алады.
 
 Инстансқа сілтемемен бөлісу үшін:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстансы** бөліміне өтіңіз.
 1. Қажетті инстанс үшін ![ ](/kz/assets/more-icon.svg "inline") белгішесін басып, **Копировать ссылку на MLflow** тармағын таңдаңыз.
 
 Сілтеме алмасу буферіне көшіріледі, ол инстанстың DNS атауына сәйкес келеді.
 
-## {heading(Инстансты жою)[id=mlplatform-jupyterhub-instructions-manage-delete]}
+## Инстансты жою {params[number=1.7;position=prefix;anchor=mlplatform-jupyterhub-instructions-manage-delete]}
 
-{note:info}
+<info>
+
+
 
 Егер MLflow инстансы MLflow Deploy-пен байланыстырылған болса, алдымен [MLflow Deploy инстансын жойыңыз](../../../deploymlflow/instructions/manage#mlflowdeploy-instructions-manage-delete).
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>Cloud ML Platform кітапханасы</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірден бірнеше инстансты жоюға болады.
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **ML Platform** → **Инстансы** бөліміне өтіңіз.
 1. Инстансты келесі тәсілдердің бірімен жойыңыз:
 
@@ -114,12 +133,12 @@ MLflow инстансын басқару {var(cloud)} жеке кабинеті 
     - Жалауша арқылы инстансты таңдап, содан кейін **Удалить** батырмасын басыңыз.
 1. Әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Cloud ML Platform кітапханасы)}
+
 
 [delete_instance](../../../mlplatform-lib/lib-reference#mllib-lib-reference-delete_instance) әдісін пайдаланыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,8 +1,10 @@
-{note:warn}
+<warn>
+
+
 
 Make sure you [installed and configured Terraform](../../../quick-start).
 
-{/note}
+</warn>
 
 ## Create a disk volume
 

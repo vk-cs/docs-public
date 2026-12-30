@@ -2,12 +2,13 @@ Learn how the [Jaeger](https://www.jaegertracing.io/) add-on works in Kubernetes
 
 ## Before you begin
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 1. [Install and configure](/en/kubernetes/k8s/connect/kubectl) `kubectl`, if not done so already.
 1. [Connect](/en/kubernetes/k8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. [Install the Jaeger add-on](/en/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-jaeger), if not done so already.
 
-## {counter(jaeger)}. Create an application for HotROD
+## 1. Create an application for HotROD
 
 1. Create the `example-hotrod` namespace that will contain all resources of the `example-hotrod` test application:
 
@@ -76,7 +77,7 @@ Learn how the [Jaeger](https://www.jaegertracing.io/) add-on works in Kubernetes
 
 As a result of this manifest, a pod with the `example-hotrod` application will be launched, which will simulate HTTP requests between services, automatically generate traces, and send them to Jaeger via OTLP.
 
-## {counter(jaeger)}. Generate the load and get the query traces
+## 2. Generate the load and get the query traces
 
 1. Launch the web UI of the HotROD application via `port-forward`:
 
@@ -115,7 +116,8 @@ As a result of this manifest, a pod with the `example-hotrod` application will b
 
 ## Delete unused resources
 
-{include(/en/_includes/_remove-k8s-resources.md)} the Jaeger add-on, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test the Jaeger add-on, delete them:
 
 1. Delete the `example-hotrod` namespace and the resources associated with it:
 
@@ -123,4 +125,5 @@ As a result of this manifest, a pod with the `example-hotrod` application will b
    kubectl delete ns example-hotrod
    ```
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

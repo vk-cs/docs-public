@@ -31,9 +31,16 @@ After completing all the quick start steps, you will:
 
 Create a VM with internet access and 3 VMs without internet access.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>test-vm1</tab>
+<tab>test-vm2</tab>
+<tab>test-vm3</tab>
+<tab>test-vm4</tab>
+</tablist>
+<tabpanel>
 
-{tab(test-vm1)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
 1. Go to **Cloud Servers** → **Virtual Machines**.
@@ -54,9 +61,10 @@ Create a VM with internet access and 3 VMs without internet access.
 1. In the **Backup** box, disable backup.
 1. Click **Create**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(test-vm2)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
 1. Go to **Cloud Servers** → **Virtual Machines**.
@@ -78,9 +86,10 @@ Create a VM with internet access and 3 VMs without internet access.
 1. In the **Backup** box, disable backup.
 1. Click **Create**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(test-vm3)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
 1. Go to **Cloud Servers** → **Virtual Machines**.
@@ -102,9 +111,10 @@ Create a VM with internet access and 3 VMs without internet access.
 1. In the **Backup** box, disable backup.
 1. Click **Create**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(test-vm4)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
 1. Go to **Cloud Servers** → **Virtual Machines**.
@@ -126,9 +136,8 @@ Create a VM with internet access and 3 VMs without internet access.
 1. In the **Backup** box, disable backup.
 1. Click **Create**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Wait for the creation of the virtual machines to complete. Files with virtual machine keys will be downloaded to your computer.
 
@@ -166,11 +175,13 @@ To send and receive traffic, assign a security group to the VM. For previously c
 1. Click **Apply** in the line with the rule group.
 1. Press **Confirm**.
 
-{note:info}
+<info>
+
+
 
 Successful completion of this step ensures that ICMP connectivity exists between the created VMs. Network connectivity will work even if one VM in the assigned rule group does not have a floating IP address.
 
-{/note}
+</info>
 
 ## Step 5: Check network connectivity between VMs
 
@@ -178,36 +189,49 @@ Successful completion of this step ensures that ICMP connectivity exists between
 1. Go to **Cloud Servers** → **Virtual Machines**.
 1. For each of the VMs in the `internet` and `test-network` networks, perform the following steps:
 
-   {tabs}
-
-   {tab(test-vm1)}
+   <tabs>
+   <tablist>
+   <tab>test-vm1</tab>
+   <tab>test-vm2</tab>
+   <tab>test-vm3</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Open the `test-vm1` VM page by clicking its name in the list.
    1. Go to the **Console** tab.
    1. Log in to the VM.
    1. Run the `ping <TEST_VM2_IP_ADDRESS>` command. Verify that packets are being sent successfully.
 
-   {/tab}
-
-   {tab(test-vm2)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Open the `test-vm2` VM page by clicking its name in the list.
    1. Go to the **Console** tab.
    1. Log in to the VM.
    1. Run the `ping <TEST_VM3_IP_ADDRESS>` command. Verify that packets are being sent successfully.
 
-   {/tab}
-
-   {tab(test-vm3)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Open the `test-vm3` VM page by clicking its name in the list.
    1. Go to the **Console** tab.
    1. Log in to the VM.
    1. Run the `ping <TEST_VM2_IP_ADDRESS>` command. Verify that packets are being sent successfully.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 ## Step 6: Check internet access
 

@@ -1,14 +1,8 @@
 {
-  "title": "PostgreSQL",
-  "shortDescription": "",
-  "metaDescription": "Cloud Databases VK Cloud: видеоинструкция по развертыванию инстанса PostgreSQL для работы с реляционными базами данных в облаке",
-  "sectionTitle": "PostgreSQL",
-  "icon": "",
-  "weight": 1,
-  "uuid": "722d28fc-0c89-4f82-93c3-6be2500b3e9e",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "PostgreSQL",
+    "shortDescription": "",
+    "metaDescription": "Cloud Databases VK Cloud: видеоинструкция по развертыванию инстанса PostgreSQL для работы с реляционными базами данных в облаке",
+    "sectionTitle": "PostgreSQL",
+    "icon": "",
+    "weight": 1
 }

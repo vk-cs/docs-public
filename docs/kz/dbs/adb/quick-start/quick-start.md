@@ -1,5 +1,12 @@
-# {heading(Жылдам бастау)[id=adb-quick-start]}
+# Жылдам бастау {params[number=1;position=prefix;anchor=adb-quick-start]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Талдамалық дерекқорлармен жұмыс істеу кезіндегі негізгі операциялар.

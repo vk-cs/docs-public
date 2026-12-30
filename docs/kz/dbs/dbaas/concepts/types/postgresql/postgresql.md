@@ -1,6 +1,13 @@
-# {heading(PostgreSQL)[id=dbaas-concepts-postgresql]}
+# PostgreSQL {params[number=1;position=prefix;anchor=dbaas-concepts-postgresql]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 PostgreSQL — бұл бастапқы коды ашық объектілік-реляциялық СУБД. Ол үлкен көлемдегі деректерді сақтай алады, көптеген деректер типтерін қолдайды және өз типтеріңізді жасау мүмкіндігін береді.
 
@@ -12,12 +19,12 @@ PostgreSQL-дің негізгі артықшылықтары:
 
 Толығырақ [PostgreSQL ресми құжаттамасында](https://www.postgresql.org/docs/).
 
-VK Cloud-та қолдау көрсетілетін PostgreSQL нұсқаларының тізімі осы деректер қоры инстансын {linkto(../../../instructions/create#dbaas-create)[text=құру]} кезінде қолжетімді.
+VK Cloud-та қолдау көрсетілетін PostgreSQL нұсқаларының тізімі осы деректер қоры инстансын [құру](../../../instructions/create#dbaas-create) кезінде қолжетімді.
 
-{linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=Москва өңірінде]} PostgreSQL 16 және 18 нұсқалары үшін істен шығуға төзімділікті қосымша арттыру мақсатында әртүрлі [қолжетімділік аймақтарындағы](../../../../../start/concepts/architecture#architecture-az) хосттармен географиялық үлестірілген конфигурацияларды жасай аласыз.
+[Москва өңірінде](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) PostgreSQL 16 және 18 нұсқалары үшін істен шығуға төзімділікті қосымша арттыру мақсатында әртүрлі [қолжетімділік аймақтарындағы](../../../../../start/concepts/architecture#architecture-az) хосттармен географиялық үлестірілген конфигурацияларды жасай аласыз.
 
-## {heading(Әрі қарай не істеу керек?)[id=dbaas-concepts-postgresql-whats-next]}
+## Әрі қарай не істеу керек? {params[number=1.1;position=prefix;anchor=dbaas-concepts-postgresql-whats-next]}
 
-- Деректер қоры инстансын {linkto(../../../instructions/create#dbaas-create)[text=құрыңыз]}.
-- Деректер қорына {linkto(../../../connect#dbaas-connect)[text=қосылыңыз]}.
-- Қолжетімді деректер қоры кеңейтімдерімен {linkto(../../extensions#dbaas-concepts-extensions)[text=танысыңыз]}.
+- Деректер қоры инстансын [құрыңыз](../../../instructions/create#dbaas-create).
+- Деректер қорына [қосылыңыз](../../../connect#dbaas-connect).
+- Қолжетімді деректер қоры кеңейтімдерімен [танысыңыз](../../extensions#dbaas-concepts-extensions).

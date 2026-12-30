@@ -1,30 +1,44 @@
-# {heading(Симметриялық кілтті басқару)[id=km-manage-symmetric-key]}
+# Симметриялық кілтті басқару {params[number=1;position=prefix;anchor=km-manage-symmetric-key]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Симметриялық кілттер тізімін көру)[id=km-manage-symmetric-key-list]}
 
-{tabs}
+<info>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Симметриялық кілттер тізімін көру {params[number=1.1;position=prefix;anchor=km-manage-symmetric-key-list]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік қызметтері** → **Кілттер менеджері** бөліміне өтіңіз. Жобада жасалған кілттер тізімі бар бет ашылады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Симметриялық кілт жасау {params[number=1.2;position=prefix;anchor=km-manage-symmetric-key-create]}
 
-## {heading(Симметриялық кілт жасау)[id=km-manage-symmetric-key-create]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік қызметтері** → **Кілттер менеджері** бөліміне өтіңіз.
 1. **Жасау** түймесін басыңыз.
-1. Кілт идентификаторын орнатыңыз. Ол тек сандардан, латын әріптерінен және `-`, `_` және `.` таңбаларынан тұруы және {var(cloud)} жобасындағы барлық кілттер арасында бірегей болуы тиіс.
+1. Кілт идентификаторын орнатыңыз. Ол тек сандардан, латын әріптерінен және `-`, `_` және `.` таңбаларынан тұруы және VK Cloud жобасындағы барлық кілттер арасында бірегей болуы тиіс.
 1. **Шифрлау алгоритмін** таңдаңыз:
 
     - `AES-128`,
@@ -36,26 +50,29 @@
 1. Ротация түрін таңдаңыз:
 
     - `Автоматты` — автоматты ротация кезеңін күн, сағат, минут және секундпен көрсетіңіз. Ротация асинхронды орындалады, сондықтан оның нақты орындалу уақыты берілгеннен сәл өзгеше болуы мүмкін.
-    - `Қолмен` — автоматты ротация орындалмайды, бірақ кілт жасалғаннан кейін оны {linkto(#km-manage-symmetric-key-rotate)[text=қолмен орындауға]} болады.
+    - `Қолмен` — автоматты ротация орындалмайды, бірақ кілт жасалғаннан кейін оны [қолмен орындауға](#km-manage-symmetric-key-rotate) болады.
 
-1. **Жоюдан қорғау** опциясы әдепкі бойынша қосылған. Кілт жасау кезеңінде оны өшіру мүмкін емес, оны кілт жасалғаннан кейінгі параметрлерді {linkto(#km-manage-symmetric-key-edit)[text=өңдеу арқылы]} ғана өшіруге болады.
+1. **Жоюдан қорғау** опциясы әдепкі бойынша қосылған. Кілт жасау кезеңінде оны өшіру мүмкін емес, оны кілт жасалғаннан кейінгі параметрлерді [өңдеу арқылы](#km-manage-symmetric-key-edit) ғана өшіруге болады.
 1. **Жасау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Симметриялық кілт туралы ақпаратты көру {params[number=1.3;position=prefix;anchor=km-manage-symmetric-key-view]}
 
-## {heading(Симметриялық кілт туралы ақпаратты көру)[id=km-manage-symmetric-key-view]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік қызметтері** → **Кілттер менеджері** бөліміне өтіңіз.
 1. Кілттер тізімінде қажетті кілттің идентификаторын басыңыз. **Жалпы ақпарат** қойындысында келесі параметрлері бар кілт карточкасы ашылады:
 
-    - **Идентификатор**: {var(cloud)} жобасы аясындағы кілттің бірегей атауы.
+    - **Идентификатор**: VK Cloud жобасы аясындағы кілттің бірегей атауы.
     - **Сипаттама**: еркін формадағы кілттің мәтіндік сипаттамасы.
     - **Күй**: кілттің ағымдағы жағдайы.
 
@@ -66,7 +83,7 @@
     - **Ротация**: кілт ротациясының түрі.
 
         - `Автоматты` — ротация берілген уақыт аралығы сайын автоматты түрде орындалады. Күн, сағат, минут және секунд саны көрсетіледі.
-        - `Қолмен` — автоматты ротация орындалмайды, бірақ оны {linkto(#km-manage-symmetric-key-rotate)[text=қолмен орындауға]} болады.
+        - `Қолмен` — автоматты ротация орындалмайды, бірақ оны [қолмен орындауға](#km-manage-symmetric-key-rotate) болады.
 
     - **Соңғы ротация**: соңғы ротацияның күні мен уақыты.
     - **Ағымдағы нұсқа**: ағымдағы нұсқаның нөмірі.
@@ -74,19 +91,22 @@
     - **Жоюдан қорғау**: кілтті жоюға тыйым салатын опцияның күйі.
     - **Жасалды**: кілт жасалған күні мен уақыты.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Симметриялық кілт параметрлерін өңдеу {params[number=1.4;position=prefix;anchor=km-manage-symmetric-key-edit]}
 
-## {heading(Симметриялық кілт параметрлерін өңдеу)[id=km-manage-symmetric-key-edit]}
+Тек кілттің параметрлерін ғана өңдеуге болады. Жаңа нұсқа жасау үшін [ротация жасаңыз](#km-manage-symmetric-key-rotate).
 
-Тек кілттің параметрлерін ғана өңдеуге болады. Жаңа нұсқа жасау үшін {linkto(#km-manage-symmetric-key-rotate)[text=ротация жасаңыз]}.
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік қызметтері** → **Кілттер менеджері** бөліміне өтіңіз.
 1. Өңдеу терезесін келесі тәсілдердің бірімен ашыңыз.
 
@@ -106,27 +126,33 @@
     - **Ротация**: кілт ротациясының түрін таңдаңыз.
 
         - `Автоматты` — ротация берілген уақыт аралығы сайын автоматты түрде орындалады. Күн, сағат, минут және секунд саны көрсетіледі.
-        - `Қолмен` — автоматты ротация орындалмайды, бірақ оны {linkto(#km-manage-symmetric-key-rotate)[text=қолмен орындауға]} болады.
+        - `Қолмен` — автоматты ротация орындалмайды, бірақ оны [қолмен орындауға](#km-manage-symmetric-key-rotate) болады.
 
     - **Жоюдан қорғау**: кілтті кездейсоқ жоюдан қорғау опциясын қосыңыз немесе өшіріңіз.
 
 1. **Сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Симметриялық кілтті жою {params[number=1.5;position=prefix;anchor=km-manage-symmetric-key-delete]}
 
-## {heading(Симметриялық кілтті жою)[id=km-manage-symmetric-key-delete]}
+<warn>
 
-{note:warn}
-Кілтті жоймас бұрын {linkto(#km-manage-symmetric-key-edit)[text=өшіріңіз]} жоюдан қорғауды.
-{/note}
 
-{tabs}
+Кілтті жоймас бұрын [өшіріңіз](#km-manage-symmetric-key-edit) жоюдан қорғауды.
 
-{tab(Жеке кабинет)}
+</warn>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік қызметтері** → **Кілттер менеджері** бөліміне өтіңіз.
 1. Кілтті келесі тәсілдердің бірімен жойыңыз.
 
@@ -143,21 +169,27 @@
 
             Кілт қайтарымсыз жойылады, осы кілтпен шифрланған барлық деректер жоғалады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Симметриялық кілтті қолмен ротациялау {params[number=1.6;position=prefix;anchor=km-manage-symmetric-key-rotate]}
 
-## {heading(Симметриялық кілтті қолмен ротациялау)[id=km-manage-symmetric-key-rotate]}
+<info>
 
-{note:info}
+
 Ротация асинхронды орындалады, кілт материалы бірден жаңармайды.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік қызметтері** → **Кілттер менеджері** бөліміне өтіңіз.
 1. Кілтті келесі тәсілдердің бірімен ротациялаңыз.
 
@@ -171,17 +203,20 @@
         1. Кілттер тізімінде қажетті кілттің идентификаторын басыңыз.
         1. Кілт бетінде **Ротациялау** түймесін басып, әрекетті растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Симметриялық кілт нұсқаларының тарихын көру {params[number=1.7;position=prefix;anchor=km-manage-symmetric-key-versions]}
 
-## {heading(Симметриялық кілт нұсқаларының тарихын көру)[id=km-manage-symmetric-key-versions]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Қауіпсіздік қызметтері** → **Кілттер менеджері** бөліміне өтіңіз.
 1. Кілттер тізімінде қажетті кілттің идентификаторын басыңыз.
 1. **Нұсқалар тарихы** қойындысына өтіңіз. Кілт нұсқаларының параметрлерімен тізімі көрсетіледі.
@@ -191,6 +226,5 @@
     - **Жасалды**: нұсқа жасалған күні мен уақыты.
     - **Жойылды**: нұсқа жойылған күні мен уақыты.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -9,36 +9,48 @@ You can apply to technical support through the following available communication
 | Mail    | support@mcs.mail.ru         | around the clock |
 | Phone   | +7 (499) 350-97-03          | around the clock |
 
-{note:info}
+<info>
+
+
 
 To speed up the processing of the request, inform the technical support of the account details: login, project name and describe the issue in as much detail as possible.
 
 If possible, attach any available diagnostic information: screenshots, logs and other materials.
 
-{/note}
+</info>
 
 You can also ask questions about working with the VK Cloud platform to the [AI ​​consultant](../chatbots/ai-bot). It is [available in Telegram](https://t.me/vk_cloud_support_bot) 24/7.
 
 ## Stages of service readiness
 
-[cols="1,3", options="header"]
-|===
-| Stage
-| Description
-
-| Beta
-| Preliminary service versions at the testing stage. They are suitable for developers who are ready to use the services, the stability of which is not guaranteed: failures or incorrect operation of some functions are possible.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Stage</th>
+<th class="tableblock halign-left valign-top"> Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Beta</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Preliminary service versions at the testing stage. They are suitable for developers who are ready to use the services, the stability of which is not guaranteed: failures or incorrect operation of some functions are possible.
 
 The use of service beta versions is not charged. If the beta version of the service during the operation uses any charged VK Cloud service, it is paid according to the [price list](https://cloud.vk.com/pricelist).
 
-Technical support for beta versions is limited: providing responses and correcting even critical errors are not guaranteed. Also, the [Service Level Agreement (SLA)](../sla) is not applied, and the response time is unlimited.<br>Documentation for beta versions may be incomplete or absent
+Technical support for beta versions is limited: providing responses and correcting even critical errors are not guaranteed. Also, the [Service Level Agreement (SLA)](../sla) is not applied, and the response time is unlimited.<br>Documentation for beta versions may be incomplete or absent</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> General Availability</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Stable versions of services that are available to all users for purchase. They can be fully used to solve problems.
 
-| General Availability
-| Stable versions of services that are available to all users for purchase. They can be fully used to solve problems.
-
-These services are subject to billing and the technical support is fully provided according to the [Service Level Agreement (SLA)](../sla)
-
-|===
+These services are subject to billing and the technical support is fully provided according to the [Service Level Agreement (SLA)](../sla)</p></td>
+</tr>
+</tbody>
+</table>
 
 ## Support competencies
 
@@ -51,11 +63,13 @@ Technical support:
 - Advises on troubleshooting issues in the platform.
 - Helps in setting up VK Cloud services.
 
-{note:warn}
+<warn>
+
+
 
 The VK Cloud Technical Support team does not administer and support operating systems and other services created using the Platform, unless this is agreed in a separate agreement.
 
-{/note}
+</warn>
 
 ## Notifications from technical support
 

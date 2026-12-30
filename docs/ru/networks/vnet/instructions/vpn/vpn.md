@@ -1,20 +1,25 @@
-# {heading(VPN)[id=vnet-vpn]}
+# VPN {params[number=1;position=prefix;anchor=vnet-vpn]}
 
 Вы можете управлять VPN-туннелями: просматривать, добавлять в проект и удалять их из проекта, а также редактировать и перезапускать туннели.
 
-Сервис VPN доступен в Neutron и Sprut {linkto(../../concepts/sdn#vnet-sdn)[text=SDN]}. Доступные инструменты управления зависят от используемой SDN:
+Сервис VPN доступен в Neutron и Sprut [SDN](../../concepts/sdn#vnet-sdn). Доступные инструменты управления зависят от используемой SDN:
 
 - Sprut SDN: интерфейс личного кабинета, API и Terraform.
-- Neutron SDN: интерфейс личного кабинета, API, {linkto(../../../../tools-for-using-services/terraform/how-to-guides/vnet/vpn#terraform-vpn)[text=Terraform]} и {linkto(../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI]}.
+- Neutron SDN: интерфейс личного кабинета, API, [Terraform](../../../../tools-for-using-services/terraform/how-to-guides/vnet/vpn#terraform-vpn) и [OpenStack CLI](../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack).
 
-## {heading(Просмотр списка VPN-туннелей и информации о них)[id=vnet-vpn-view]}
+## Просмотр списка VPN-туннелей и информации о них {params[number=1.1;position=prefix;anchor=vnet-vpn-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 
    Будет отображен список VPN-туннелей.
@@ -23,14 +28,15 @@
 
    Откроется страница с подробной информацией о нем. Переходите между вкладками страницы для просмотра информации о параметрах IKE и IPsec, endpoint-групп и туннеля. На этой странице можно также редактировать параметры VPN-туннеля.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-neutronclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-neutronclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Чтобы посмотреть список VPN-туннелей, выполните команду:
 
@@ -76,24 +82,28 @@
      openstack vpn service show <идентификатор VPN-сервиса>
      ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Добавление VPN-туннеля {params[number=1.2;position=prefix;anchor=vnet-vpn-add]}
 
-## {heading(Добавление VPN-туннеля)[id=vnet-vpn-add]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 1. Нажмите кнопку **Добавить VPN** или **Добавить**. Откроется мастер создания нового VPN-туннеля.
 1. Выберите SDN, в которой будет создан VPN:
 
-   - **SDN Neutron**: VPN можно подключить только к {linkto(../../concepts/router#vnet-router-standard)[text=стандартному маршрутизатору]} Sprut или Neutron.
-   - **SDN Sprut**: VPN можно подключить только к {linkto(../../concepts/router#vnet-router-advanced)[text=продвинутому маршрутизатору]}.
+   - **SDN Neutron**: VPN можно подключить только к [стандартному маршрутизатору](../../concepts/router#vnet-router-standard) Sprut или Neutron.
+   - **SDN Sprut**: VPN можно подключить только к [продвинутому маршрутизатору](../../concepts/router#vnet-router-advanced).
 
 1. Настройте IKE:
 
@@ -130,33 +140,46 @@
 
    1. **Маршрутизатор** — выберите маршрутизатор, подсети которого должны быть доступны через VPN-туннель. Доступные опции зависят от выбранной SDN, и среди них только те маршрутизаторы, которые подключены к внешней сети и имеют назначенный внешний IP-адрес.
 
-   {note:warn}
+   <warn>
+
+   
    Для одного маршрутизатора рекомендуется создавать не более 500 соединений. При большем количестве соединений могут возникать ошибки.
-   {/note}
+   
+
+   </warn>
 
    1. **Local Endpoint** — выберите локальную endpoint-группу из выпадающего списка. Если нужной группы нет, создайте новую:
 
       1. Выберите из выпадающего списка пункт `Новая endpoint-группа`.
       1. Задайте настройки группы:
 
-         {tabs}
+         <tabs>
+         <tablist>
+         <tab>Neutron</tab>
+         <tab>Sprut</tab>
+         </tablist>
+         <tabpanel>
          
-         {tab(Neutron)}
+         
                   
          - **Имя** — имя локальной endpoint-группы.
          - **Подсети** — выберите одну или несколько подсетей, подключенных к выбранному ранее маршрутизатору. Эти подсети будут доступны через VPN-туннель.
 
-         {/tab}
          
-         {tab(Sprut)}
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
          
          - **Имя** — имя локальной endpoint-группы.
          - **Адрес подсети** — укажите IP-адрес (CIDR) подсети, подключенной в выбранному ранее маршрутизатору. Эта подсеть будет доступна через VPN-туннель.
          - (Опционально) Для подключения дополнительной подсети нажмите **Добавить еще один CIDR** и укажите IP-адрес подсети, которая должна быть доступна через VPN-туннель.
 
-         {/tab}
          
-         {/tabs}
+         
+         </tabpanel>
+         </tabs>
 
    1. **Remote Endpoint** — выберите удаленную (remote) endpoint-группу из выпадающего списка. Если нужной группы нет, создайте новую:
 
@@ -180,7 +203,9 @@
 
         При необходимости сгенерируйте ключ, нажав соответствующую кнопку.
 
-        {note:info}
+        <info>
+
+        
         Допустимые символы:
 
         - заглавные и строчные буквы латинского алфавита;
@@ -188,7 +213,9 @@
         - спецсимволы `-`, `+`, `&`, `!`, `@`, `#`, `$`, `%`, `^`, `*`, `(`, `)`, `,`, `.`, `:`, `;`, `_`, `=`, `<`, `>`, `{`, `}`, `/`.
 
         Ключ должен содержать хотя бы одну букву или цифру.
-        {/note}
+        
+
+        </info>
 
    1. (Опционально) укажите расширенные настройки:
 
@@ -200,16 +227,16 @@
 
       - **Состояние инициатора** — поведение при установке IPsec-соединения:
 
-        - `bi-directional` (по умолчанию) — со стороны платформы {var(cloud)} будут производиться попытки установления соединения с удаленным пиром (remote peer).
+        - `bi-directional` (по умолчанию) — со стороны платформы VK Cloud будут производиться попытки установления соединения с удаленным пиром (remote peer).
         - `response-only` — платформа ожидает, что VPN-соединение будет инициировано удаленным пиром, и не пытается установить его самостоятельно.
 
       - Настройки обнаружения недоступности удаленного пира (Dead Peer Detection, DPD):
 
-        - **При обнаружении недоступности пира** — определяет поведение платформы {var(cloud)}, если удаленный пир недоступен:
+        - **При обнаружении недоступности пира** — определяет поведение платформы VK Cloud, если удаленный пир недоступен:
 
           - `hold` (по умолчанию) — при обнаружении недоступности IPsec-соединение разрывается. Соединение может быть переустановлено только удаленным пиром.
           - `clear` — при обнаружении недоступности IPsec-соединение разрывается. Соединение не будет переустановлено, даже если удаленный пир будет пытаться это сделать.
-          - `restart` — при обнаружении недоступности IPsec-соединение разрывается. Платформа {var(cloud)} будет пытаться переустановить соединение с удаленным пиром.
+          - `restart` — при обнаружении недоступности IPsec-соединение разрывается. Платформа VK Cloud будет пытаться переустановить соединение с удаленным пиром.
 
         - **Интервал обнаружения недоступности пира** — с каким интервалом (в секундах) отправлять проверочные DPD-сообщения.
         - **Время для обнаружения недоступности пира** — если по истечении этого тайм-аута (в секундах) не было получено ни одного проверочного DPD-сообщения от удаленного пира, то он признается недоступным (dead).
@@ -218,14 +245,15 @@
 
 1. Нажмите кнопку **Создать VPN-туннель**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-neutronclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-neutronclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Настройте IKE:
 
@@ -243,9 +271,14 @@
 
    1. Если подходящей IKE-политики на предыдущем шаге не нашлось, создайте ее:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux/macOS (bash, zsh))}
+      
             
       ```console
       openstack vpn ike policy create <имя политики> \
@@ -256,9 +289,12 @@
         --pfs <Группа Диффи-Хеллмана: group5, group2, group14>
       ```
 
-      {/tab}
       
-      {tab(Windows (PowerShell))}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```console
       openstack vpn ike policy create <имя политики> `
@@ -269,9 +305,10 @@
         --pfs <Группа Диффи-Хеллмана: group5, group2, group14>
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       После создания будет выведена информация о созданном объекте, включающая его идентификатор. Запишите идентификатор политики (`id`), которая будет использоваться VPN-туннелем.
 
@@ -291,9 +328,14 @@
 
    1. Если подходящей IPsec-политики на предыдущем шаге не нашлось, создайте ее:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux/macOS (bash, zsh))}
+      
             
       ```console
       openstack vpn ipsec policy create <имя политики> \
@@ -303,9 +345,12 @@
         --pfs <Группа Диффи-Хеллмана: group5, group2, group14>
       ```
 
-      {/tab}
       
-      {tab(Windows (PowerShell))}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```console
       openstack vpn ipsec policy create <имя политики> `
@@ -315,9 +360,10 @@
         --pfs <Группа Диффи-Хеллмана: group5, group2, group14>
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       После создания будет выведена информация о созданном объекте, включающая его идентификатор. Запишите идентификатор политики, которая будет использоваться VPN-туннелем.
 
@@ -339,9 +385,14 @@
 
    1. Создайте VPN-сервис, использующий этот маршрутизатор:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux/macOS (bash, zsh))}
+      
             
       ```console
       openstack vpn service create <ИМЯ_VPN-СЕРВИСА> \
@@ -349,9 +400,12 @@
         --enable
       ```
 
-      {/tab}
       
-      {tab(Windows (PowerShell))}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```console
       openstack vpn service create <ИМЯ_VPN-СЕРВИСА> `
@@ -359,9 +413,10 @@
         --enable
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       После создания будет выведена информация о созданном объекте, включающая его идентификатор. Запишите идентификатор VPN-сервиса, который будет использоваться VPN-туннелем.
 
@@ -387,9 +442,14 @@
 
    1. Если подходящей локальной endpoint-группы не нашлось, создайте ее:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux/macOS (bash, zsh))}
+      
             
       ```console
       openstack vpn endpoint group create <ИМЯ_ЛОКАЛЬНОЙ_ENDPOINT-ГРУППЫ> \
@@ -399,9 +459,12 @@
         --value <ID_ДОПОЛНИТЕЛЬНОЙ_ПОДСЕТИ>
       ```
 
-      {/tab}
       
-      {tab(Windows (PowerShell))}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```console
       openstack vpn endpoint group create <ИМЯ_ЛОКАЛЬНОЙ_ENDPOINT-ГРУППЫ> `
@@ -411,17 +474,23 @@
         --value <ID_ДОПОЛНИТЕЛЬНОЙ_ПОДСЕТИ>
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       После создания будет выведена информация о созданном объекте, включающая его идентификатор. Запишите идентификатор локальной endpoint-группы, которая будет использоваться VPN-туннелем.
 
    1. Если подходящей удаленной endpoint-группы не нашлось, создайте ее:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux/macOS (bash, zsh))}
+      
             
       ```console
       openstack vpn endpoint group create <ИМЯ_УДАЛЕННОЙ_ENDPOINT-ГРУППЫ> \
@@ -431,9 +500,12 @@
         --value "<ДОПОЛНИТЕЛЬНАЯ_УДАЛЕННАЯ_ПОДСЕТЬ>"
       ```
 
-      {/tab}
       
-      {tab(Windows (PowerShell))}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```console
       openstack vpn endpoint group create <ИМЯ_УДАЛЕННОЙ_ENDPOINT-ГРУППЫ> `
@@ -443,17 +515,23 @@
         --value "<ДОПОЛНИТЕЛЬНАЯ_УДАЛЕННАЯ_ПОДСЕТЬ>"
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       После создания будет выведена информация о созданном объекте, включающая его идентификатор. Запишите идентификатор удаленной endpoint-группы, которая будет использоваться VPN-туннелем.
 
 1. Создайте VPN-туннель:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux/macOS (bash, zsh))}
+   
       
    ```console
    openstack vpn ipsec site connection create <ИМЯ_VPN-ТУННЕЛЯ> \
@@ -470,9 +548,12 @@
      --enable
    ```
   
-   {/tab}
    
-   {tab(Windows (PowerShell))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    openstack vpn ipsec site connection create <ИМЯ_VPN_ТУННЕЛЯ_> `
@@ -489,9 +570,10 @@
      --enable
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
     Допустимые в ключе совместного использования символы:
 
@@ -501,7 +583,9 @@
 
     Ключ должен содержать хотя бы одну букву или цифру.
 
-    {note:warn}
+    <warn>
+
+    
     Некоторые спецсимволы, например `#`, `&` или `{`, могут интерпретироваться операционной системой. В этом случае ключ совместного использования будет некорректным и VPN-туннель не заработает, поэтому обязательно экранируйте ключ с помощью символов `""`.
     Пример:
 
@@ -509,20 +593,26 @@
     --psk "k7@Jm4Px&9Lq#Wn2!v5*Cz8$Ys3%Ft6^Rg1=Hd0+Bl9}Qw7{Ko5&Np3@Xr1*Mj4"
     ```
 
-   {/note}
+   
 
-{/tab}
+    </warn>
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Редактирование VPN-туннеля)[id=vnet-vpn-edit]}
+## Редактирование VPN-туннеля {params[number=1.3;position=prefix;anchor=vnet-vpn-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного VPN-туннеля и выберите пункт **Редактировать VPN**.
 1. При необходимости отредактируйте локальную или удаленную endpoint-группу:
@@ -532,24 +622,33 @@
       1. Выберите из выпадающего списка пункт `Новая endpoint-группа`.
       1. Задайте настройки группы:
 
-         {tabs}
+         <tabs>
+         <tablist>
+         <tab>Neutron</tab>
+         <tab>Sprut</tab>
+         </tablist>
+         <tabpanel>
          
-         {tab(Neutron)}
+         
                   
          - **Имя** — имя локальной endpoint-группы.
          - **Подсети** — выберите одну или несколько подсетей, подключенных к выбранному ранее маршрутизатору. Эти подсети будут доступны через VPN-туннель.
 
-         {/tab}
          
-         {tab(Sprut)}
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
          
          - **Имя** — имя локальной endpoint-группы.
          - **Адрес подсети** — укажите IP-адрес (CIDR) подсети, подключенной в выбранному ранее маршрутизатору. Эта подсеть будет доступна через VPN-туннель.
          - (Опционально) Для подключения дополнительной подсети нажмите **Добавить еще один CIDR** и укажите IP-адрес подсети, которая должна быть доступна через VPN-туннель.
 
-         {/tab}
          
-         {/tabs}
+         
+         </tabpanel>
+         </tabs>
 
    1. **Remote Endpoint** — выберите удаленную (remote) endpoint-группу из выпадающего списка. Если нужной группы нет, создайте новую:
 
@@ -572,7 +671,9 @@
 
         При необходимости сгенерируйте ключ, нажав соответствующую кнопку.
 
-        {note:info}
+        <info>
+
+        
         Допустимые символы:
 
         - заглавные и строчные буквы латинского алфавита;
@@ -580,7 +681,9 @@
         - спецсимволы `-`, `+`, `&`, `!`, `@`, `#`, `$`, `%`, `^`, `*`, `(`, `)`, `,`, `.`, `:`, `;`, `_`, `=`, `<`, `>`, `{`, `}`, `/`.
 
         Ключ должен содержать хотя бы одну букву или цифру.
-        {/note}
+        
+
+        </info>
 
    1. (Опционально) расширенные настройки:
 
@@ -592,16 +695,16 @@
 
       - **Состояние инициатора** — поведение при установке IPsec-соединения:
 
-        - `bi-directional` (по умолчанию) — со стороны платформы {var(cloud)} будут производиться попытки установления соединения с удаленным пиром (remote peer).
+        - `bi-directional` (по умолчанию) — со стороны платформы VK Cloud будут производиться попытки установления соединения с удаленным пиром (remote peer).
         - `response-only` — платформа ожидает, что VPN-соединение будет инициировано удаленным пиром, и не пытается установить его самостоятельно.
 
       - Настройки обнаружения недоступности удаленного пира (Dead Peer Detection, DPD):
 
-        - **При обнаружении недоступности пира** — определяет поведение платформы {var(cloud)}, если удаленный пир недоступен:
+        - **При обнаружении недоступности пира** — определяет поведение платформы VK Cloud, если удаленный пир недоступен:
 
           - `hold` (по умолчанию) — при обнаружении недоступности IPsec-соединение разрывается. Соединение может быть переустановлено только удаленным пиром.
           - `clear` — при обнаружении недоступности IPsec-соединение разрывается. Соединение не будет переустановлено, даже если удаленный пир будет пытаться это сделать.
-          - `restart` — при обнаружении недоступности IPsec-соединение разрывается. Платформа {var(cloud)} будет пытаться переустановить соединение с удаленным пиром.
+          - `restart` — при обнаружении недоступности IPsec-соединение разрывается. Платформа VK Cloud будет пытаться переустановить соединение с удаленным пиром.
 
         - **Интервал обнаружения недоступности пира** — с каким интервалом (в секундах) отправлять проверочные DPD-сообщения.
 
@@ -611,14 +714,15 @@
 
 1. Нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-neutronclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-neutronclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Посмотрите детальную информацию о VPN-туннеле, который нужно отредактировать.
 1. (При необходимости) выберите другие endpoint-группы или создайте новые:
@@ -643,9 +747,14 @@
 
    1. Если подходящей локальной endpoint-группы не нашлось, создайте ее:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux/macOS (bash, zsh))}
+      
             
       ```console
       openstack vpn endpoint group create <ИМЯ_ЛОКАЛЬНОЙ_ENDPOINT-ГРУППЫ> \
@@ -655,9 +764,12 @@
         --value <ID_ДОПОЛНИТЕЛЬНОЙ_ПОДСЕТИ>
       ```
 
-      {/tab}
       
-      {tab(Windows (PowerShell))}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```console
       openstack vpn endpoint group create <ИМЯ_ЛОКАЛЬНОЙ_ENDPOINT-ГРУППЫ> `
@@ -667,17 +779,23 @@
         --value <ID_ДОПОЛНИТЕЛЬНОЙ_ПОДСЕТИ>
       ```
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
       После создания будет выведена информация о созданном объекте, включающая его идентификатор. Запишите идентификатор локальной endpoint-группы, которая будет использоваться VPN-туннелем.
 
    1. Если подходящей удаленной endpoint-группы не нашлось, создайте ее:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux/macOS (bash, zsh))}
+      
             
       ```console
       openstack vpn endpoint group create <ИМЯ_УДАЛЕННОЙ_ENDPOINT-ГРУППЫ> \
@@ -687,9 +805,12 @@
         --value "<ДОПОЛНИТЕЛЬНАЯ_УДАЛЕННАЯ_ПОДСЕТЬ>"
       ```
 
-      {/tab}
       
-      {tab(Windows (PowerShell))}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```console
       openstack vpn endpoint group create <ИМЯ_УДАЛЕННОЙ_ENDPOINT-ГРУППЫ> `
@@ -699,17 +820,23 @@
         --value "<ДОПОЛНИТЕЛЬНАЯ_УДАЛЕННАЯ_ПОДСЕТЬ>"
       ```
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
       После создания будет выведена информация о созданном объекте, включающая его идентификатор. Запишите идентификатор удаленной endpoint-группы, которая будет использоваться VPN-туннелем.
 
 1. Отредактируйте настройки VPN-туннеля:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux/macOS (bash, zsh))}
+   
       
    ```console
    openstack vpn ipsec site connection set <ID_VPN-ТУННЕЛЯ> \
@@ -724,9 +851,12 @@
      --enable
    ```
   
-   {/tab}
    
-   {tab(Windows (PowerShell))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    openstack vpn ipsec site connection set <ID_VPN-ТУННЕЛЯ> `
@@ -741,9 +871,10 @@
      --enable
    ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
     Допустимые в ключе совместного использования символы:
 
@@ -753,80 +884,105 @@
 
     Ключ должен содержать хотя бы одну букву или цифру.
 
-    {note:warn}
+    <warn>
+
+    
     Некоторые спецсимволы, например `#`, `&` или `{`, могут интерпретироваться операционной системой. В этом случае ключ совместного использования будет некорректным и VPN-туннель не заработает, поэтому обязательно экранируйте ключ с помощью символов `""`.
     Пример:
 
     ```console
     --psk "k7@Jm4Px&9Lq#Wn2!v5*Cz8$Ys3%Ft6^Rg1=Hd0+Bl9}Qw7{Ko5&Np3@Xr1*Mj4"
     ```
-    {/note}
+    
 
-{/tab}
+    </warn>
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Перезапуск VPN-туннеля)[id=vnet-vpn-restart]}
+## Перезапуск VPN-туннеля {params[number=1.4;position=prefix;anchor=vnet-vpn-restart]}
 
-{note:info}
+<info>
+
+
 Перезапуск VPN-туннеля доступен только для VPN в SDN Neutron. В SDN Sprut все изменения туннеля применяются автоматически, перезапуск не требуется.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного VPN-туннеля и выберите пункт **Перезапустить VPN**.
 1. Прочитайте предупреждение.
 1. Нажмите кнопку **Перезагрузить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-neutronclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-neutronclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Посмотрите детальную информацию о VPN-туннеле, который нужно перезапустить.
 1. Выполните команду:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux/macOS (bash, zsh))}
+   
       
    ```console
    openstack vpn service set <ID_VPN-СЕРВИСА> --disable && openstack vpn service set <ID_VPN-СЕРВИСА> --enable
    ```
   
-   {/tab}
    
-   {tab(Windows (PowerShell))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    openstack vpn service set <ID_VPN-СЕРВИСА> --disable; openstack vpn service set <ID_VPN-СЕРВИСА> --enable
    ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление VPN-туннеля {params[number=1.5;position=prefix;anchor=vnet-vpn-delete]}
 
-## {heading(Удаление VPN-туннеля)[id=vnet-vpn-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **VPN**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного VPN-туннеля и выберите пункт **Удалить VPN**.
 1. Ознакомьтесь со списком удаляемых объектов.
@@ -839,14 +995,15 @@
 
 1. Нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-neutronclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-neutronclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Посмотрите список VPN-туннелей и найдите идентификатор туннеля, который нужно удалить.
 1. Посмотрите подробную информацию о туннеле, который нужно удалить.
@@ -867,9 +1024,14 @@
 
 1. Чтобы удалить VPN-туннель и все связанные с ним объекты, выполните команду:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux/macOS (bash, zsh))}
+   
       
    ```console
    openstack vpn ipsec site connection delete <ID_VPN-ТУННЕЛЯ>
@@ -881,9 +1043,12 @@
    
    ```
 
-   {/tab}
    
-   {tab(Windows (PowerShell))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    ```console
    openstack vpn ipsec site connection delete <ID_VPN-ТУННЕЛЯ>; `
@@ -894,10 +1059,10 @@
    openstack vpn service delete <ID_VPN-СЕРВИСА,_КОТОРЫЙ_ОБСЛУЖИВАЕТ_ЭТОТ_VPN-ТУННЕЛЬ>
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

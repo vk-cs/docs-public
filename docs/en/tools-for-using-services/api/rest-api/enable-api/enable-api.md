@@ -1,6 +1,6 @@
 Activation of API access is necessary to work with VK Cloud using the public API and additional tools such as OpenStack CLI, Terraform, kubectl and others.
 
-## {heading(Activate API access)[id=rest-api-enable-activate]}
+## Activate API access {params[anchor=rest-api-enable-activate]}
 
 1. [Create](/en/access/iam/instructions/service-account-manage#create) a service account if you have not done so already.
 1. Get access to the API if you have not done so already:
@@ -10,24 +10,33 @@ Activation of API access is necessary to work with VK Cloud using the public API
 
 1. Click the username in the header of the page and enable API access in one of the ways:
 
-      {tabs}
-
-      {tab(Project settings)}
+      <tabs>
+      <tablist>
+      <tab>Project settings</tab>
+      <tab>Account settings</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       1. In the drop-down menu, select the **Project settings** option.
       1. On the **API access** tab, click **Activate API access**.
 
-      {/tab}
-
-      {tab(Account settings)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       1. In the drop-down menu, select the **Account settings** option.
       1. Go to the **Security** tab.
       1. In the **Additional accesses** section, enable the **API access** option.
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
 ## Deactivate API access
 

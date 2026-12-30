@@ -1,8 +1,15 @@
-# {heading(Spark кластерін жасау)[id=terraform-spark]}
+# Spark кластерін жасау {params[number=1;position=prefix;anchor=terraform-spark]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Мақалада {var(data-p)} платформасында Terraform көмегімен Spark кластерін жасау мысалы келтірілген.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Мақалада VK Data Platform платформасында Terraform көмегімен Spark кластерін жасау мысалы келтірілген.
 
 Кластерді жасау кезінде пайдаланылады:
 
@@ -17,16 +24,16 @@
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Дайындық қадамдары)[id=terraform-spark-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=terraform-spark-prepare]}
 
-1. {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірде]} CDN-ресурсын жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі өңірлер үшін әр түрлі квоталар орнатылуы мүмкін.
+1. [Квоталарды](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) тексеріңіз. Таңдалған [өңірде](../../../../account/concepts/regions#tools-account-concepts-regions) CDN-ресурсын жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі өңірлер үшін әр түрлі квоталар орнатылуы мүмкін.
 
-   Қажет болған жағдайда квоталарды {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болған жағдайда квоталарды [арттырыңыз](../../../../account/instructions/project-settings/quotas#project-increase-quota).
 
-1. {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және ортаны баптаңыз]}, егер бұл әлі жасалмаған болса.
-1. `vkcs_provider.tf` файлында провайдердің 0.7.0 немесе одан жоғары нұсқасы көрсетілгеніне көз жеткізіңіз. Егер провайдердің нұсқасы төмен болса, оны {linkto(../../../quick-start#terraform-quick-start-update)[text=жаңартыңыз]}.
+1. [Terraform орнатыңыз және ортаны баптаңыз](../../../quick-start#terraform-quick-start), егер бұл әлі жасалмаған болса.
+1. `vkcs_provider.tf` файлында провайдердің 0.7.0 немесе одан жоғары нұсқасы көрсетілгеніне көз жеткізіңіз. Егер провайдердің нұсқасы төмен болса, оны [жаңартыңыз](../../../quick-start#terraform-quick-start-update).
 
-## {heading(1. Кластер сипаттамасы бар файлды жасаңыз)[id=terraform-spark-cluster-file]}
+## 1. Кластер сипаттамасы бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=terraform-spark-cluster-file]}
 
 Terraform конфигурация файлын `main.tf` келесі мазмұнмен жасаңыз:
 
@@ -130,47 +137,56 @@ resource "vkcs_dataplatform_cluster" "basic_spark" {
 
 - `network_id` — кластер орналасатын желінің идентификаторы. Кластер бар желіде немесе жаңа желіде орналасуы мүмкін. Идентификаторды манифестте көрсетуге, деректер көзінен немесе ресурсдан алуға болады.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `network_id = vkcs_networking_network.default.id`: кластер `vkcs_networking_network` ресурсымен жасалатын жаңа желіде орналасады. Ресурс кейінірек құрылады.
   - `network_id = data.vkcs_networking_network.default.id`: кластер бар желіде орналасады, оның идентификаторы `vkcs_networking_network` деректер көзінен алынады. Деректер көзі кейінірек құрылады.
-  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: кластер бар желіде орналасады. {var(cloud)} жеке кабинетіндегі {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=желілер тізімінен]} немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
+  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: кластер бар желіде орналасады. VK Cloud жеке кабинетіндегі [желілер тізімінен](../../../../../networks/vnet/instructions/net#vnet-net-view) немесе Openstack CLI арқылы алынған оның идентификаторы көрсетіледі.
 
-  {/cut}
+  
+  </details>
 
-- `product_name` — {var(data-p)} платформасындағы Spark сервисінің атауы.
+- `product_name` — VK Data Platform платформасындағы Spark сервисінің атауы.
 
-  {cut(Мысалдар)}
+  <details>
+  <summary>Мысалдар</summary>
+
 
   - `product_name = "spark"`: сервис атауы тікелей кластер конфигурациясында көрсетіледі.
-  - `product_name = data.vkcs_dataplatform_product.spark.product_name`: сервис атауы басқа конфигурациялық файлда көрсетіледі, ол `vkcs_dataplatform_product` деректер көзінен алынады. Деректер көзі кейінірек {linkto(#terraform-spark-product)[text=құрылады]}.
+  - `product_name = data.vkcs_dataplatform_product.spark.product_name`: сервис атауы басқа конфигурациялық файлда көрсетіледі, ол `vkcs_dataplatform_product` деректер көзінен алынады. Деректер көзі кейінірек [құрылады](#terraform-spark-product).
 
-  {/cut}
+  
+  </details>
 
-- `product_version` — {var(data-p)} платформасындағы Spark сервисінің нұсқасы.
+- `product_version` — VK Data Platform платформасындағы Spark сервисінің нұсқасы.
 
-   {cut(Мысалдар)}
+   <details>
+   <summary>Мысалдар</summary>
+
 
    - `product_version = "3.5.1"`: сервис нұсқасы тікелей кластер конфигурациясында көрсетіледі.
-   - `product_version = data.vkcs_dataplatform_product.spark.product_version`: сервис нұсқасы басқа конфигурациялық файлда көрсетіледі, ол `vkcs_dataplatform_product` деректер көзінен алынады. Деректер көзі кейінірек {linkto(#terraform-spark-product)[text=құрылады]}.
+   - `product_version = data.vkcs_dataplatform_product.spark.product_version`: сервис нұсқасы басқа конфигурациялық файлда көрсетіледі, ол `vkcs_dataplatform_product` деректер көзінен алынады. Деректер көзі кейінірек [құрылады](#terraform-spark-product).
 
-   {/cut}
+   
+   </details>
 
 - `availability_zone` — кластер жасалатын [қолжетімділік аймағы](../../../../../start/concepts/architecture#architecture-az).
 - `configs` — кластер конфигурациясының параметрлері:
 
   - `settings` — жалпы параметрлер. `sparkproxy.spark_version` параметрі тапсырмаларды орындауға арналған Spark нұсқасын анықтайды.
   - `maintenance` — Cron форматындағы техникалық қызмет көрсетудің басталу уақыты.
-  - `warehouses` — {linkto(../../../../../data-platform/spark/concepts/parameters#parameters_data_sources)[text=деректер көздеріне]} қосылымдар.
+  - `warehouses` — [деректер көздеріне](../../../../../data-platform/spark/concepts/parameters#parameters_data_sources) қосылымдар.
 
 - `pod_groups` — кластердің есептеу ресурстарының топтары:
 
   - `sparkconnect` — деректерді интерактивті өңдеуге арналған ресурстар.
   - `sparkhistory` — Spark тапсырмаларының тарихын сақтауға арналған ресурстар.
 
-## {heading(2. (Қалауыңыз бойынша) {var(data-p)} платформасындағы Spark сервисін деректер көзі арқылы анықтаңыз)[id=terraform-spark-product]}
+## 2. (Қалауыңыз бойынша) VK Data Platform платформасындағы Spark сервисін деректер көзі арқылы анықтаңыз {params[number=1.3;position=prefix;anchor=terraform-spark-product]}
 
-{var(data-p)} платформасындағы Spark сервисінің сипаттамасы бар `product.tf` Terraform конфигурация файлын жасаңыз:
+VK Data Platform платформасындағы Spark сервисінің сипаттамасы бар `product.tf` Terraform конфигурация файлын жасаңыз:
 
 ```hcl
 data "vkcs_dataplatform_product" "spark" {
@@ -184,13 +200,18 @@ data "vkcs_dataplatform_product" "spark" {
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/dataplatform_product.md).
 
-## {heading(3. (Қалауыңыз бойынша) Кластерге арналған желілік инфрақұрылым сипаттамасы бар файлды жасаңыз)[id=terraform-spark-net-file]}
+## 3. (Қалауыңыз бойынша) Кластерге арналған желілік инфрақұрылым сипаттамасы бар файлды жасаңыз {params[number=1.4;position=prefix;anchor=terraform-spark-net-file]}
 
 Кластерге арналған желілік инфрақұрылымның сипаттамасы бар `network.tf` Terraform конфигурация файлын жасаңыз:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Бар желінің сипаттамасы</tab>
+<tab>Жаңа желі жасау</tab>
+</tablist>
+<tabpanel>
 
-{tab(Бар желінің сипаттамасы)}
+
 
 Жобада бар желі үшін деректер көзінің сипаттамасы мысалы:
 
@@ -200,9 +221,11 @@ data "vkcs_networking_network" "default" {
   sdn = "neutron"
 }
 ```
-{/tab}
 
-{tab(Жаңа желі жасау)}
+</tabpanel>
+<tabpanel>
+
+
 
 ```hcl
 resource "vkcs_networking_network" "db" {
@@ -217,11 +240,10 @@ resource "vkcs_networking_subnet" "db" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(4. (Қалауыңыз бойынша) Spark қосылатын деректер қорының сипаттамасы бар файлды жасаңыз)[id=terraform-spark-db-file]}
+## 4. (Қалауыңыз бойынша) Spark қосылатын деректер қорының сипаттамасы бар файлды жасаңыз {params[number=1.5;position=prefix;anchor=terraform-spark-db-file]}
 
 Spark қосылатын деректер қорының сипаттамасына арналған `db.tf` Terraform конфигурация файлын жасаңыз:
 
@@ -254,7 +276,7 @@ resource "vkcs_db_user" "postgres_user" {
 }
 ```
 
-## {heading(5. Қажетті ресурстарды Terraform көмегімен жасаңыз)[id=terraform-spark-resource]}
+## 5. Қажетті ресурстарды Terraform көмегімен жасаңыз {params[number=1.6;position=prefix;anchor=terraform-spark-resource]}
 
 1. Terraform конфигурация файлдарын бір директорияға орналастырыңыз:
 
@@ -281,14 +303,14 @@ resource "vkcs_db_user" "postgres_user" {
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading(Конфигурацияның қолданылуын тексеріңіз)[id=terraform-spark-check]}
+## Конфигурацияның қолданылуын тексеріңіз {params[number=1.7;position=prefix;anchor=terraform-spark-check]}
 
 Spark кластері сәтті жасалғанына көз жеткізіңіз:
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Data Platform** → **Сервис инстанстары** бөліміне өтіңіз. Spark кластері жасалғанына және белсенді екеніне көз жеткізіңіз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=terraform-spark-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=terraform-spark-delete]}
 
 Егер Terraform көмегімен жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 

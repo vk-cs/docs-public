@@ -1,13 +1,20 @@
-# {heading(Working with feedback)[id=pp-feedback]}
+# Working with feedback {params[number=1;position=prefix;anchor=pp-feedback]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Under the terms of the partner program, the partner sends feedback to {var(cloud)} on registered deals at least once a month.
 
-## {heading(Sending feedback)[id=pp-feedback-send]}
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Under the terms of the partner program, the partner sends feedback to VK Cloud on registered deals at least once a month.
+
+## Sending feedback {params[number=1.1;position=prefix;anchor=pp-feedback-send]}
 
 1. [Go to](https://partners.tech.vk.ru) the VK Tech partner management console.
-1. On the main page, click the **Partner Account** button in the {var(cloud)} card.
+1. On the main page, click the **Partner Account** button in the VK Cloud card.
 1. Go to the **Deal Registration** section, to the **Confirmed Registrations** tab.
 1. Open the feedback form in one of the following ways:
 
@@ -39,11 +46,11 @@ Under the terms of the partner program, the partner sends feedback to {var(cloud
 
 1. Click the **Submit** button.
 
-## {heading(Viewing feedback)[id=pp-feedback-view]}
+## Viewing feedback {params[number=1.2;position=prefix;anchor=pp-feedback-view]}
 
 1. [Go to](https://partners.tech.vk.ru) the VK Tech partner management console.
-1. On the main page, click the **Partner Account** button in the {var(cloud)} card.
+1. On the main page, click the **Partner Account** button in the VK Cloud card.
 1. Go to the **Deal Registration** section, to the **Confirmed Registrations** tab.
 1. Click on the desired deal.
 
-   The data from the last feedback about the deal sent to {var(cloud)} will be displayed in the **Latest Information** block.
+   The data from the last feedback about the deal sent to VK Cloud will be displayed in the **Latest Information** block.

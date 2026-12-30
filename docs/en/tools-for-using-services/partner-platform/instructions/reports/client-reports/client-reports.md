@@ -1,6 +1,13 @@
-# {heading(Getting a client report)[id=partner-platform-client-reports]}
+# Getting a client report {params[number=1;position=prefix;anchor=partner-platform-client-reports]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 You can generate and export reports on resource consumption across all client projects.
 The resource consumption report contains the total expenses for the specified period without day-by-day details.
@@ -8,7 +15,7 @@ The resource consumption report contains the total expenses for the specified pe
 To get a report:
 
 1. [Go to](https://partners.tech.vk.ru) the VK Tech partner management console.
-1. On the main page, click the **Partner Account** button in the {var(cloud)} card.
+1. On the main page, click the **Partner Account** button in the VK Cloud card.
 1. Go to the **Clients** section.
 1. Click the **Consumption Report** button.
 1. In the window that opens:

@@ -16,11 +16,13 @@ The following templates becomes available upon request to [technical support](ma
 
 - Customized configurations templates for special needs.
 
-{note:info}
+<info>
+
+
 
 Cost high-performance and customized of configurations is calculated individually.
 
-{/note}
+</info>
 
 ## Calculating the right cluster configuration
 
@@ -71,11 +73,13 @@ The number of pods launched on a node affects the performance of the cluster. Yo
 
 When choosing the size of nodes and their number in a cluster, choose a distribution that maximizes resource utilization and maintains the required level of fault tolerance and scalability.
 
-{note:info}
+<info>
+
+
 
 If you change the VM type for a group of nodes, the reserved resources are not changed, as they are set when the node is created.
 
-{/note}
+</info>
 
 ## Available computing resources on the node
 
@@ -108,13 +112,13 @@ Available RAM resources on the node:
 | 48 | 49 321 092 | 44 479 128 | 43 437 |
 | 64 | 65 836 152 |	59 987 556 | 58 582 |
 
-## {heading(GPU flavors)[id=gpu]}
+## GPU flavors {params[anchor=gpu]}
 
 [GPU-accelerated servers](/en/computing/gpu/concepts/about) allow you to perform complex and resource-intensive calculations in the field of machine learning and big data processing.
 
 To use GPU flavors on cluster nodes, [leave a request](https://cloud.vk.com/cloud-gpu/) to enable the Cloud GPU service.
 
-### {heading(Features of creating a cluster with GPU)[id=gpu-features]}
+### Features of creating a cluster with GPU {params[anchor=gpu-features]}
 
 You can use a flavor with GPU for worker nodes only. The flavor with GPU must be in the same [availability zone](/en/intro/start/concepts/architecture#architecture-az) as the node that uses it.
 
@@ -122,13 +126,15 @@ If you create or edit a cluster via Terraform or CLI, specify the availability z
 
 When you work via the VK Cloud management console, only templates with GPUs that are in the same availability zone as this node will be available in the **Node type** box.
 
-{note:warn}
+<warn>
+
+
 
 GPU flavors cannot be used for cluster master nodes.
 
-{/note}
+</warn>
 
-### {heading(GPU sharing technologies)[id=gpu-sharing]}
+### GPU sharing technologies {params[anchor=gpu-sharing]}
 
 In practice, machine learning and big data processes do not use the entire GPU resource. Therefore, GPU processors either work only partially, or perform regular tasks in addition to complex ones. This makes using GPUs expensive.
 

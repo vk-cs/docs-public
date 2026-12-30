@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document (hereinafter referred to as the "Conditions") sets forth the terms of use of the "Bare Metal" / "Dedicated Servers Service" (hereinafter referred to as the "Service") within the "VK Cloud" Platform.
 

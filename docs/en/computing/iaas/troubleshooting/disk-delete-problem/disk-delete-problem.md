@@ -1,13 +1,20 @@
-# {heading(Unable to delete a disk)[id=iaas-disk-delete-problem]}
+# Unable to delete a disk {params[number=1;position=prefix;anchor=iaas-disk-delete-problem]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The disk cannot be deleted via the management console or using OpenStack CLI.
 
 This may be caused by the disk not being detached from a virtual machine or by existing disk snapshots.
 
-### {heading(Solution)[id=iaas-disk-delete-problem-decision]}
+### Solution {params[anchor=iaas-disk-delete-problem-decision]}
 
-1. Make sure the disk is {linkto(../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=detached]} from the VM and its snapshots are {linkto(../../../../computing/iaas/instructions/volumes/volumes-snapshots#iaas-volumes-snapshots)[text=deleted]}.
-1. Try to {linkto(../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage)[text=delete]} the disk.
-1. If the issue persists, contact {ifdef(public)}[technical support](/en/contacts){/ifdef}{ifdef(private,private-pg)}the administrator of {var(cloud)}{/ifdef}.
+1. Make sure the disk is [detached](../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) from the VM and its snapshots are [deleted](../../../../computing/iaas/instructions/volumes/volumes-snapshots#iaas-volumes-snapshots).
+1. Try to [delete](../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage) the disk.
+1. If the issue persists, contact [technical support](/en/contacts).

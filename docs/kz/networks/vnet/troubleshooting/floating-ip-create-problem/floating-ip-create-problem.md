@@ -1,15 +1,22 @@
-# {heading(Floating IP-мекенжайын жобаға қосу мүмкін емес)[id=vnet-floating-ip-create-problem]}
+# Floating IP-мекенжайын жобаға қосу мүмкін емес {params[number=1;position=prefix;anchor=vnet-floating-ip-create-problem]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Floating IP-мекенжайын қосу кезінде қате пайда болады.
 
 Мүмкін себептер:
 
-- жобаның сыртқы IP-мекенжайлар санына арналған {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-nets-subnets-ips)[text=квота]} таусылып қалған;
-- {linkto(../../concepts/net-types#vnet-net-types-external-net)[text=сыртқы желіде]}, мекенжайлар бөлінетін желіде, бос мекенжайлар жоқ.
+- жобаның сыртқы IP-мекенжайлар санына арналған [квота](../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-nets-subnets-ips) таусылып қалған;
+- [сыртқы желіде](../../concepts/net-types#vnet-net-types-external-net), мекенжайлар бөлінетін желіде, бос мекенжайлар жоқ.
 
-## {heading(Шешім)[id=vnet-floating-ip-create-problem-resolve]}
+## Шешім {params[number=1.1;position=prefix;anchor=vnet-floating-ip-create-problem-resolve]}
 
 1. Жобаның мекенжайлар санына арналған квоталарын тексеріңіз.
 

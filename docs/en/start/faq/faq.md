@@ -1,164 +1,200 @@
-# {heading(Frequently asked questions)[id=start-faq]}
+# Frequently asked questions {params[number=1;position=prefix;anchor=start-faq]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{cut(How to contact support?)}
 
-Use one of the communication channels listed in the {linkto(../support/support-info#support-info)[text=Support Terms]}.
+<info>
 
-{note:info}
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<details>
+<summary>How to contact support?</summary>
+
+
+Use one of the communication channels listed in the [Support Terms](../support/support-info#support-info).
+
+<info>
+
+
 
 To speed up request processing, provide technical support with your login, project name, and describe your issue in detail.
 
-{/note}
+</info>
 If possible, attach any available diagnostic information: screenshots, logs, and other materials.
-{/cut}
+</details>
 
-{cut(How fast does support respond?)}
+<details>
+<summary>How fast does support respond?</summary>
 
-Information about response and resolution times can be found in the {linkto(../support/sla#support-sla)[text=%text]} section.
 
-{/cut}
+Information about response and resolution times can be found in the [Technical Support SLA](../support/sla#support-sla) section.
+</details>
 
-{cut(What rights are needed to contact technical support?)}
+<details>
+<summary>What rights are needed to contact technical support?</summary>
 
-To create a technical support ticket, a user only needs to have any {linkto(../../access/iam/concepts/roles-reference#iam-roles-reference)[text=role]} in the project.
 
-{/cut}
+To create a technical support ticket, a user only needs to have any [role](../../access/iam/concepts/roles-reference#iam-roles-reference) in the project.
+</details>
 
-{cut(How do I find out my manager's contacts?)}
+<details>
+<summary>How do I find out my manager's contacts?</summary>
+
 
 To connect new projects and negotiate cooperation terms, contact the [sales department](https://cloud.vk.ru/contacts/).
+</details>
 
-{/cut}
+<details>
+<summary>What are your working hours?</summary>
 
-{cut(What are your working hours?)}
 
 You can contact technical support at any time — 24/7.
+</details>
 
-{/cut}
+<details>
+<summary>Where are VK Cloud data centers located?</summary>
 
-{cut(Where are {var(cloud)} data centers located?)}
 
-The {linkto(../concepts/architecture#architecture-az)[text=list]} of data centers and availability zones.
+The [list](../concepts/architecture#architecture-az) of data centers and availability zones.
+</details>
 
-{/cut}
+<details>
+<summary>Where can I view the current SLA metrics of VK Cloud?</summary>
 
-{cut(Where can I view the current SLA metrics of {var(cloud)}?)}
 
-The {linkto(../legal/offer/service-level-agreement#start-legal-service-level-agreement)[text=%text]}. Actual availability metrics and incident reports are published on the platform status page.
+The [ссылка](../legal/offer/service-level-agreement#start-legal-service-level-agreement). Actual availability metrics and incident reports are published on the platform status page.
+</details>
 
-{/cut}
+<details>
+<summary>How do I change my phone number?</summary>
 
-{cut(How do I change my phone number?)}
 
 To change the phone number linked to your account, contact [technical support](/en/contacts). The support team will contact the owner of the number to confirm the change.
+</details>
 
-{/cut}
+<details>
+<summary>I cannot register with my phone number</summary>
 
-{cut(I cannot register with my phone number)}
 
-Registration via the {var(cloud)} management console is only possible for Russian numbers starting with +7.
+Registration via the VK Cloud management console is only possible for Russian numbers starting with +7.
+</details>
 
-{/cut}
+<details>
+<summary>How do I unlink my phone number from another account?</summary>
 
-{cut(How do I unlink my phone number from another account?)}
 
 It is not possible to unlink a phone number from an account you have lost access to on your own. Contact [technical support](/en/contacts).
+</details>
 
-{/cut}
+<details>
+<summary>How do I change the email linked to my account?</summary>
 
-{cut(How do I change the email linked to my account?)}
 
 To change the email linked to your account, contact [technical support](/en/contacts).
+</details>
 
-{/cut}
+<details>
+<summary>I forgot my account password</summary>
 
-{cut(I forgot my account password)}
 
 Recover your account password. To do this, click the **Recover password** button on the login screen.
+</details>
 
-{/cut}
+<details>
+<summary>I have registered, but the services in my management console are still unavailable</summary>
 
-{cut(I have registered, but the services in my management console are still unavailable)}
 
-Services become available after all stages of {linkto(../../intro/onboarding/account/create-account#onboarding-create-account)[text=registration]} are completed. Check that your {linkto(../../intro/onboarding/account/create-account#onboarding-create-account-confirm-email)[text=email]} and {linkto(../../intro/onboarding/account/create-account#onboarding-create-account-confirm-phone)[text=phone]} have been verified.
+Services become available after all stages of [registration](../../intro/onboarding/account/create-account#onboarding-create-account) are completed. Check that your [email](../../intro/onboarding/account/create-account#onboarding-create-account-confirm-email) and [phone](../../intro/onboarding/account/create-account#onboarding-create-account-confirm-phone) have been verified.
+</details>
 
-{/cut}
+<details>
+<summary>What payment methods are available and how do I enable them?</summary>
 
-{cut(What payment methods are available and how do I enable them?)}
 
-The available {linkto(../../intro/billing/concepts/payment-methods#billing-payment-methods)[text=payment methods]} depend on the region and are selected when {linkto(../../intro/billing/instructions/payment#billing-payment-balance-charge)[text=adding funds]} to the project's balance.
+The available [payment methods](../../intro/billing/concepts/payment-methods#billing-payment-methods) depend on the region and are selected when [adding funds](../../intro/billing/instructions/payment#billing-payment-balance-charge) to the project's balance.
 
-You can set up {linkto(../../intro/billing/instructions/add-card#billing-add-card-refill)[text=automatic top-up]} of the project's balance using a linked bank card.
+You can set up [automatic top-up](../../intro/billing/instructions/add-card#billing-add-card-refill) of the project's balance using a linked bank card.
 
-To make payments as a legal entity or individual entrepreneur, {linkto(../../intro/billing/instructions/corporate#billing-corporate)[text=reconfigure your project]}.
+To make payments as a legal entity or individual entrepreneur, [reconfigure your project](../../intro/billing/instructions/corporate#billing-corporate).
+</details>
 
-{/cut}
+<details>
+<summary>What is the minimum amount needed to activate an account?</summary>
 
-{cut(What is the minimum amount needed to activate an account?)}
 
-To gain access to {var(cloud)} services, top up your project balance with any amount. It is recommended to deposit an amount equal to the daily consumption. To calculate the cost of the configuration you need, use the [calculator](https://cloud.vk.ru/pricing) or review the [price list](https://cloud.vk.ru/pricelist/).
+To gain access to VK Cloud services, top up your project balance with any amount. It is recommended to deposit an amount equal to the daily consumption. To calculate the cost of the configuration you need, use the [calculator](https://cloud.vk.ru/pricing) or review the [price list](https://cloud.vk.ru/pricelist/).
+</details>
 
-{/cut}
+<details>
+<summary>How do I view my payment history?</summary>
 
-{cut(How do I view my payment history?)}
 
-To view all charges and payments across projects, go to the [balance page](https://msk.cloud.vk.ru/app/services/billing) in your management console. For more details, see the {linkto(../../intro/billing/instructions/detail#billing-detail)[text=Expense Details]} article.
+To view all charges and payments across projects, go to the [balance page](https://msk.cloud.vk.ru/app/services/billing) in your management console. For more details, see the [Expense Details](../../intro/billing/instructions/detail#billing-detail) article.
+</details>
 
-{/cut}
+<details>
+<summary>How do I change my pricing plan?</summary>
 
-{cut(How do I change my pricing plan?)}
 
 For individuals, it is not possible to change the pricing plan.
 
-Legal entities and individual entrepreneurs can {linkto(../../intro/billing/instructions/corporate#billing-corporate-individual_contract)[text=conclude an individual contract]} with {var(cloud)}, which may include an individual pricing plan.
+Legal entities and individual entrepreneurs can [conclude an individual contract](../../intro/billing/instructions/corporate#billing-corporate-individual_contract) with VK Cloud, which may include an individual pricing plan.
+</details>
 
-{/cut}
+<details>
+<summary>How do I enable two-factor authentication?</summary>
 
-{cut(How do I enable two-factor authentication?)}
 
-Follow the {linkto(../../access/iam/instructions/manage-2fa#iam-manage-2fa)[text=Enabling 2FA]} instructions.
+Follow the [Enabling 2FA](../../access/iam/instructions/manage-2fa#iam-manage-2fa) instructions.
+</details>
 
-{/cut}
+<details>
+<summary>I have lost my two-factor authentication app</summary>
 
-{cut(I have lost my two-factor authentication app)}
 
 Contact [technical support](/en/contacts). Specialists will verify that you are the account owner and then deactivate this option for your account. After that, enable two-factor authentication again in your [management console](https://msk.cloud.vk.ru/app/account/profile).
+</details>
 
-{/cut}
+<details>
+<summary>What should I do if my account has been compromised?</summary>
 
-{cut(What should I do if my account has been compromised?)}
 
-Immediately try to {linkto(../../tools-for-using-services/vk-cloud-account/instructions/account-manage/editinfo#account-manage-editinfo-password)[text=change your password]}. If that fails, contact [technical support](/en/contacts) and in your ticket select the service type **VK Cloud** → **Report a problem** → **Personal account and user account** → **Account has been hacked**.
+Immediately try to [change your password](../../tools-for-using-services/vk-cloud-account/instructions/account-manage/editinfo#account-manage-editinfo-password). If that fails, contact [technical support](/en/contacts) and in your ticket select the service type **VK Cloud** → **Report a problem** → **Personal account and user account** → **Account has been hacked**.
+</details>
 
-{/cut}
+<details>
+<summary>How do I manage roles and access permissions in a project?</summary>
 
-{cut(How do I manage roles and access permissions in a project?)}
 
-Manage access permissions via the management console. Management is available only to the owner, superadministrator, and user administrator (IAM) {linkto(../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=roles]}. For more details, see the {linkto(../../access/iam/instructions/access-manage#iam-access-manage)[text=Access Management]} article.
+Manage access permissions via the management console. Management is available only to the owner, superadministrator, and user administrator (IAM) [roles](../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions). For more details, see the [Access Management](../../access/iam/instructions/access-manage#iam-access-manage) article.
+</details>
 
-{/cut}
+<details>
+<summary>I did not receive bonus points upon registration</summary>
 
-{cut(I did not receive bonus points upon registration)}
 
-Bonus points are granted when creating the first project in {var(cloud)}; subsequent projects are not eligible for this opportunity.
+Bonus points are granted when creating the first project in VK Cloud; subsequent projects are not eligible for this opportunity.
+</details>
 
-{/cut}
+<details>
+<summary>I do not have enough quotas</summary>
 
-{cut(I do not have enough quotas)}
 
-{linkto(../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=Request]} a quota increase in your management console.
+[Request](../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) a quota increase in your management console.
+</details>
 
-{/cut}
+<details>
+<summary>How do I delete my account?</summary>
 
-{cut(How do I delete my account?)}
 
 Account deletion is performed upon a request to technical support made on behalf of the project owner's account. Before deleting your account, delete all existing resources and also unlink your bank card (if any).
+</details>
 
-{/cut}
+<details>
+<summary>I am not receiving emails from technical support</summary>
 
-{cut(I am not receiving emails from technical support)}
 
 If you have not received a reply by email:
 
@@ -166,93 +202,107 @@ If you have not received a reply by email:
 - If you have your own mail domain, check whether the MX record is configured correctly on it.
 - Make sure that other emails reach the selected email address. To do this, send a test email to it from any other mailbox.
 - Contact support through another communication channel.
+</details>
 
-{/cut}
+<details>
+<summary>Can I register in VK Cloud without the status of an individual entrepreneur or legal entity?</summary>
 
-{cut(Can I register in {var(cloud)} without the status of an individual entrepreneur or legal entity?)}
 
-Yes, {linkto(../../intro/onboarding/account/create-account#onboarding-create-account)[text=registration]} in {var(cloud)} is possible for individuals.
+Yes, [registration](../../intro/onboarding/account/create-account#onboarding-create-account) in VK Cloud is possible for individuals.
+</details>
 
-{/cut}
+<details>
+<summary>Where can I view service performance and outage data?</summary>
 
-{cut(Where can I view service performance and outage data?)}
 
 This data is published on the [system status page](https://status.msk.cloud.vk.ru).
+</details>
 
-{/cut}
+<details>
+<summary>Where do I change the legal entity details?</summary>
 
-{cut(Where do I change the legal entity details?)}
 
 To fill in the legal entity details, go to the [management console](https://msk.cloud.vk.ru/app/), click on your account name, and select **Project settings** from the drop-down menu. On the opened page, on the **General information** tab, you can change the legal entity details.
+</details>
 
-{/cut}
+<details>
+<summary>Is individual service support available in VK Cloud?</summary>
 
-{cut(Is individual service support available in {var(cloud)}?)}
 
-In {var(cloud)}, you can enable the priority support service (Professional Services) from {var(cloud)} experts. To use this service, submit a request [on the website](https://cloud.vk.ru/professional-services/).
+In VK Cloud, you can enable the priority support service (Professional Services) from VK Cloud experts. To use this service, submit a request [on the website](https://cloud.vk.ru/professional-services/).
 
-Also, review the {linkto(../support/support-info#support-info-individual)[text=full list of Professional Services]}.
+Also, review the [full list of Professional Services](../support/support-info#support-info-individual).
+</details>
 
-{/cut}
+<details>
+<summary>Do you have a partner program?</summary>
 
-{cut(Do you have a partner program?)}
 
-Yes. For more information about the partner program, see the {linkto(../partners#start-partners)[text=documentation]}.
+Yes. For more information about the partner program, see the [documentation](../partners#start-partners).
+</details>
 
-{/cut}
+<details>
+<summary>How do I get access to the API and use it?</summary>
 
-{cut(How do I get access to the API and use it?)}
 
-1. {linkto(../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=Activate API access]}.
-1. {linkto(../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token-gen)[text=Obtain an access token]}.
-1. {linkto(../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints)[text=Find the API endpoint]} of the desired service.
-1. Make a request. Available API methods, request and response structures are described in the {linkto(../../tools-for-using-services/api/api-spec#tools-api-spec)[text=API Specification]} section.
+1. [Activate API access](../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate).
+1. [Obtain an access token](../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token-gen).
+1. [Find the API endpoint](../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints) of the desired service.
+1. Make a request. Available API methods, request and response structures are described in the [API Specification](../../tools-for-using-services/api/api-spec#tools-api-spec) section.
+</details>
 
-{/cut}
+<details>
+<summary>Can I host and use VPN servers?</summary>
 
-{cut(Can I host and use VPN servers?)}
 
 Hosting VPN servers for personal or corporate use is allowed. The user must comply with the requirements of the legislation of the Russian Federation, including the provisions of the Federal Law "On Communications" and other applicable regulations. Using VPN servers to provide access to information resources whose access is restricted within the Russian Federation is not permitted.
+</details>
 
-{/cut}
+<details>
+<summary>Where can I find the current public offer and a standard corporate contract template?</summary>
 
-{cut(Where can I find the current public offer and a standard corporate contract template?)}
 
-The current offer and other legal documents are available on the [official {var(cloud)} website](../legal/archive/digital-cloud). If you need to conclude a bilateral contract, contact the [sales department](https://cloud.vk.ru/contacts/).
+The current offer and other legal documents are available on the [official VK Cloud website](../legal/archive/digital-cloud). If you need to conclude a bilateral contract, contact the [sales department](https://cloud.vk.ru/contacts/).
+</details>
 
-{/cut}
+<details>
+<summary>How do I get a copy of the contract?</summary>
 
-{cut(How do I get a copy of the contract?)}
 
 To obtain a copy of the contract or other legal documents related to your project, [contact technical support](/en/contacts).
-{/cut}
+</details>
 
-{cut(Are there certified and protected solutions (Federal Law-152)?)}
+<details>
+<summary>Are there certified and protected solutions (Federal Law-152)?</summary>
+
 
 For hosting systems that require protection under Federal Law-152, we offer an accredited segment of the platform. For a consultation on these solutions, [contact the sales department](https://cloud.vk.ru/contacts/).
+</details>
 
-{/cut}
+<details>
+<summary>Can I set up backup of on-premises servers to the cloud?</summary>
 
-{cut(Can I set up backup of on-premises servers to the cloud?)}
 
-To back up data from your on-premises server to the cloud, install a utility on it (for example, Veeam Agent) and configure scheduled delivery of backups to the {linkto(../../storage/s3#s3-main)[text=object storage]}.
+To back up data from your on-premises server to the cloud, install a utility on it (for example, Veeam Agent) and configure scheduled delivery of backups to the [object storage](../../storage/s3#s3-main).
+</details>
 
-{/cut}
+<details>
+<summary>Is there a dedicated server hosting service?</summary>
 
-{cut(Is there a dedicated server hosting service?)}
 
-Yes, {var(cloud)} offers dedicated server (Bare Metal) rental services. For a consultation on these solutions, [contact the sales department](https://cloud.vk.ru/contacts/).
+Yes, VK Cloud offers dedicated server (Bare Metal) rental services. For a consultation on these solutions, [contact the sales department](https://cloud.vk.ru/contacts/).
+</details>
 
-{/cut}
+<details>
+<summary>I have noticed suspicious activity related to my resources. What should I do?</summary>
 
-{cut(I have noticed suspicious activity related to my resources. What should I do?)}
 
 To file a complaint about unauthorized use of resources, including network scanning, attacks, or illegal proxying, write to [abuse@cloud.vk.com](mailto:abuse@cloud.vk.com) or [contact technical support](/en/contacts), selecting the ticket subject "Complaint/Abuse".
+</details>
 
-{/cut}
+<details>
+<summary>What should I do if I have not found an answer to my question?</summary>
 
-{cut(What should I do if I have not found an answer to my question?)}
 
 If you have not found an answer to your question on the portal, [contact technical support](/en/contacts).
-
-{/cut}
+</details>

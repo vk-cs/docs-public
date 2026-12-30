@@ -1,23 +1,8 @@
 {
-  "title": "Visual Studio Code көмегімен JupyterHub-қа қосылу",
-  "shortDescription": "Жергілікті VS Code пайдаланып, бұлттағы JupyterHub серверіне қосылу",
-  "metaDescription": "JupyterHub мен Visual Studio Code.",
-  "sectionTitle": "JupyterHub мен Visual Studio Code",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "2894f488-91f5-4d2b-89e7-ff473dcc7909"
+    "title": "Visual Studio Code көмегімен JupyterHub-қа қосылу",
+    "shortDescription": "Жергілікті VS Code пайдаланып, бұлттағы JupyterHub серверіне қосылу",
+    "metaDescription": "JupyterHub мен Visual Studio Code.",
+    "sectionTitle": "JupyterHub мен Visual Studio Code",
+    "icon": "",
+    "weight": 1
 }

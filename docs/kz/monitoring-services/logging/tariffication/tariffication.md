@@ -1,5 +1,12 @@
-# {heading(Тарификация)[id=logging-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=logging-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Cloud Logging қызметін пайдалану тарификаланбайды.

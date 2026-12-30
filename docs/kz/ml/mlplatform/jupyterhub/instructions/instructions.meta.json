@@ -1,14 +1,8 @@
 {
-  "title": "Қадамдық нұсқаулықтар",
-  "shortDescription": "JupyterHub инстансын жасау және оны басқару",
-  "metaDescription": "JupyterHub инстансын жасау және оны басқару",
-  "sectionTitle": "Қадамдық нұсқаулықтар",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "e2dea517-164b-427f-b1c1-b332b940e128"
+    "title": "Қадамдық нұсқаулықтар",
+    "shortDescription": "JupyterHub инстансын жасау және оны басқару",
+    "metaDescription": "JupyterHub инстансын жасау және оны басқару",
+    "sectionTitle": "Қадамдық нұсқаулықтар",
+    "icon": "",
+    "weight": 4
 }

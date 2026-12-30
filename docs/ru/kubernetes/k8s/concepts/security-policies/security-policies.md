@@ -1,38 +1,47 @@
-# {heading(Политики безопасности)[id=k8s-security-policies]}
+# Политики безопасности {params[number=1;position=prefix;anchor=k8s-security-policies]}
 
 Кластер Kubernetes — сложная система, в которой можно развернуть множество ресурсов. Типичные риски, которые возникают при работе с такой системой:
 
 - выдача слишком широких прав доступа;
 - развертывание ресурсов, которые либо уязвимы к атакам, либо потребляют слишком большие мощности, либо не соответствуют корпоративным политикам.
 
-Чтобы снизить эти риски, в сервисе Managed Containers кроме поддержки {linkto(../access-management#k8s-access-management)[text=разграничения прав доступа]} к кластеру реализованы политики безопасности.
+Чтобы снизить эти риски, в сервисе Managed Containers кроме поддержки [разграничения прав доступа](../access-management#k8s-access-management) к кластеру реализованы политики безопасности.
 
 Возможности кластеров Kubernetes по работе с политиками безопасности:
 
-- В кластеры встроен {linkto(../../reference/gatekeeper#k8s-gatekeeper)[text=Gatekeeper]}, который позволяет реализовывать политики безопасности в кластере с помощью шаблонов ограничений (constraint template) и ограничений (constraint). Также поддержаны {linkto(#k8s-security-policies-default)[text=преднастроенные политики безопасности по умолчанию]}.
-- Предусмотрена возможность {linkto(#k8s-security-policies-management-console)[text=работы с политиками безопасности из личного кабинета {var(cloud)}]}.
+- В кластеры встроен [Gatekeeper](../../reference/gatekeeper#k8s-gatekeeper), который позволяет реализовывать политики безопасности в кластере с помощью шаблонов ограничений (constraint template) и ограничений (constraint). Также поддержаны [преднастроенные политики безопасности по умолчанию](#k8s-security-policies-default).
+- Предусмотрена возможность [работы с политиками безопасности из личного кабинета VK Cloud](#k8s-security-policies-management-console).
 
-## {heading(Политики безопасности по умолчанию)[id=k8s-security-policies-default]}
+## Политики безопасности по умолчанию {params[number=1.1;position=prefix;anchor=k8s-security-policies-default]}
 
 В кластерах Kubernetes в сервисе Managed Containers действуют политики безопасности по умолчанию, которые обеспечивают базовую защиту кластера от нескольких распространенных уязвимостей:
 
-[cols="1,1", options="header"]
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Политика безопасности по умолчанию</th>
+<th class="tableblock halign-left valign-top">Соответствующие ресурсы Gatekeeper</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Ограничение host-filesystem](#k8s-security-policies-host-filesystem)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение и шаблон ограничения: `k8spsphostfilesystem`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Ограничение host-namespaces](#k8s-security-policies-host-namespaces)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение и шаблон ограничения: `k8spsphostnamespace`</p></td>
+</tr>
+</tbody>
+</table>
 
-|Политика безопасности по умолчанию
-|Соответствующие ресурсы Gatekeeper
+Эти политики реализуются с помощью [преднастроенных шаблонов и ограничений Gatekeeper](../../concepts/addons-and-settings/settings#k8s-settings-templates-and-limitations). Политики безопасности по умолчанию включены во всех кластерах, но вы можете [изменить или выключить их через личный кабинет](#k8s-security-policies-management-console).
 
-|{linkto(#k8s-security-policies-host-filesystem)[text=Ограничение host-filesystem]}
-|Ограничение и шаблон ограничения: `k8spsphostfilesystem`
-
-|{linkto(#k8s-security-policies-host-namespaces)[text=Ограничение host-namespaces]}
-|Ограничение и шаблон ограничения: `k8spsphostnamespace`
-
-|===
-
-Эти политики реализуются с помощью {linkto(../../concepts/addons-and-settings/settings#k8s-settings-templates-and-limitations)[text=преднастроенных шаблонов и ограничений Gatekeeper]}. Политики безопасности по умолчанию включены во всех кластерах, но вы можете {linkto(#k8s-security-policies-management-console)[text=изменить или выключить их через личный кабинет]}.
-
-## {heading(Работа с политиками безопасности через личный кабинет)[id=k8s-security-policies-management-console]}
+## Работа с политиками безопасности через личный кабинет {params[number=1.2;position=prefix;anchor=k8s-security-policies-management-console]}
 
 Вы можете настроить распространенные политики безопасности через личный кабинет. В кластере будет автоматически создан необходимый набор ограничений и шаблонов ограничений Gatekeeper.
 
@@ -41,37 +50,47 @@
 - Если из кластера удалены ограничение или шаблон, соответствующие включенной в личном кабинете политике, то они будут восстановлены.
 - Если в кластере есть созданные вручную ограничения, которые не соответствуют какой-либо включенной в личном кабинете политике, то они будут удалены.
 
-Примеры работы со сторонними политиками безопасности смотрите в разделе {linkto(../../how-to-guides/gatekeeper#k8s-gatekeeper)[text=Использование Gatekeeper]}.
+Примеры работы со сторонними политиками безопасности смотрите в разделе [Использование Gatekeeper](../../how-to-guides/gatekeeper#k8s-gatekeeper).
 
-При {linkto(../../instructions/manage-security#k8s-manage-security)[text=работе с политиками]} через личный кабинет не рекомендуется изменять отдельные ограничения или шаблоны, соответствующие любым политикам, которые настроены в личном кабинете: некорректная работа или отсутствие политик может снизить безопасность кластера.
+При [работе с политиками](../../instructions/manage-security#k8s-manage-security) через личный кабинет не рекомендуется изменять отдельные ограничения или шаблоны, соответствующие любым политикам, которые настроены в личном кабинете: некорректная работа или отсутствие политик может снизить безопасность кластера.
 
-{note:warn}
-{var(cloud)} не несет ответственность за проблемы с кластером, напрямую или косвенно возникшие из-за указанных действий.
-{/note}
+<warn>
 
-## {heading(Доступные политики безопасности и их настройки)[id=k8s-security-policies-available-policies]}
+
+VK Cloud не несет ответственность за проблемы с кластером, напрямую или косвенно возникшие из-за указанных действий.
+
+</warn>
+
+## Доступные политики безопасности и их настройки {params[number=1.3;position=prefix;anchor=k8s-security-policies-available-policies]}
 
 Часть политик не имеет настроек, для них можно только выбрать пространство имен.
 
-### {heading(Блокировать NodePort)[id=k8s-security-policies-block-nodeport]}
+### Блокировать NodePort {params[number=1.3.1;position=prefix;anchor=k8s-security-policies-block-nodeport]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+</tablist>
+<tabpanel>
 
-{tab(Описание)}
+
 
 Запрещает использовать сервисы (services) типа `NodePort`.
 
 Использование сервисов типа `NodePort` дает возможность перехватывать трафик других подов или узлов в обход инструментов обеспечения сетевой безопасности.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Блокировать Wildcard Ingress {params[number=1.3.2;position=prefix;anchor=k8s-security-policies-block-wildcard-ingress]}
 
-### {heading(Блокировать Wildcard Ingress)[id=k8s-security-policies-block-wildcard-ingress]}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание)}
 
 Проверяет для ресурса Ingress наличие параметра `spec.rules.host` в правиле маршрутизации Ingress. Запрещает в качестве значения для параметра:
 
@@ -80,23 +99,28 @@
 
 Использование ресурсов Ingress c указанными значениями `spec.rules.host` дает возможность перехватывать трафик других сервисов, даже если к самим сервисам нет доступа.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Блокировать обновление Service Account {params[number=1.3.3;position=prefix;anchor=k8s-security-policies-block-service-account-upd]}
 
-### {heading(Блокировать обновление Service Account)[id=k8s-security-policies-block-service-account-upd]}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+<tab>Настройки</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание)}
 
 Запрещает обновление сервисного аккаунта для рабочей нагрузки ([workload](https://kubernetes.io/docs/concepts/workloads/)). Запрет не действует на группы и пользователей, для которых настроены исключения.
 
 Ничем не ограниченная возможность смены сервисного аккаунта для рабочей нагрузки может привести к превышению полномочий в кластере.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Настройки)}
+
 
 - **allowedGroups**: имя группы, членам которой разрешено обновлять сервисные аккаунты.
 
@@ -106,101 +130,124 @@
 
   В поле нужно указать одно имя пользователя. Чтобы указать несколько пользователей, нажмите на ссылку ![Плюс](./assets/plus-icon.svg "inline") **Добавить**. Ненужное поле можно удалить, нажав на значок ![Удалить](./assets/trash-icon.svg "inline") рядом с ним.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Запросы ресурсов контейнеров {params[number=1.3.4;position=prefix;anchor=k8s-security-policies-resources-request]}
 
-### {heading(Запросы ресурсов контейнеров)[id=k8s-security-policies-resources-request]}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+<tab>Настройки</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание)}
 
 Делает обязательным [запрос вычислительных ресурсов](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits) для контейнеров: CPU в параметре `requests.cpu` и памяти в параметре `requests.memory`. Проверяет, чтобы значения этих параметров не превышали настроенных порогов.
 
 Возможность создать контейнер со слишком высокими запросами может привести к исчерпанию ресурсов, если не установлены лимиты.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Настройки)}
+
 
 - **cpu**: максимальный объем CPU, который можно запросить с помощью `requests.cpu`. Значение может включать в себя цифры и (опционально) символ `m`.
 - **memory**: максимальный объем памяти, который можно запросить с помощью `requests.memory`. Значение может включать в себя цифры и один из суффиксов: `E`, `P`, `T`, `G`, `M`, `k`, `Ei`, `Pi`,`Ti`, `Gi`, `Mi`, `Ki`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Лимиты ресурсов контейнеров {params[number=1.3.5;position=prefix;anchor=k8s-security-policies-resources-limits]}
 
-### {heading(Лимиты ресурсов контейнеров)[id=k8s-security-policies-resources-limits]}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+<tab>Настройки</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание)}
 
 Делает обязательным указание [лимитов вычислительных ресурсов](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/#requests-and-limits) для контейнеров: CPU в параметре `limits.cpu` и памяти в параметре `limits.memory`. Проверяет, чтобы значения этих параметров не превышали настроенных порогов.
 
 Создание контейнера с завышенными лимитами может исчерпать вычислительные ресурсы.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Настройки)}
+
 
 - **cpu**: максимальный объем CPU, который можно ограничить с помощью `limits.cpu`. Значение может включать в себя цифры и (опционально) символ `m`.
 - **memory**: максимальный объем памяти, который можно ограничить с помощью `limits.memory`. Значение может включать в себя цифры и один из суффиксов: `E`, `P`, `T`, `G`, `M`, `k`, `Ei`, `Pi`,`Ti`, `Gi`, `Mi`, `Ki`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Запуск образов с SHA-хешем {params[number=1.3.6;position=prefix;anchor=k8s-security-policies-sha-hash-images]}
 
-### {heading(Запуск образов с SHA-хешем)[id=k8s-security-policies-sha-hash-images]}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание)}
 
 Запрещает использовать образы контейнеров без указания SHA-хеша (digest).
 
 Если в значении параметра `image` не указан SHA-хеш, то не гарантируется, что будет использоваться одна и та же версия образа. При использовании тегов вместо хешей возможна ситуация, когда одна часть подов использует старый образ, а другая — новый образ, хотя теги образов будут совпадать.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Разрешенные репозитории {params[number=1.3.7;position=prefix;anchor=k8s-security-policies-allowed-repos]}
 
-### {heading(Разрешенные репозитории)[id=k8s-security-policies-allowed-repos]}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+<tab>Настройки</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание)}
 
 Запрещает использовать образы контейнеров с префиксами репозиториев, которые не указаны в настройках как доверенные.
 
 Использование образов из недоверенных репозиториев может снизить безопасность кластера. Например, в такие образы может быть встроен вредоносный код.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Настройки)}
+
 
 **repos**: имя доверенного репозитория.
 
 В поле нужно указать одно имя репозитория. Чтобы указать несколько репозиториев, нажмите на ссылку ![Плюс](./assets/plus-icon.svg "inline") **Добавить**. Ненужное поле можно удалить, нажав на значок ![Удалить](./assets/trash-icon.svg "inline") рядом с ним.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Ограничение host-filesystem {params[number=1.3.8;position=prefix;anchor=k8s-security-policies-host-filesystem]}
 
-### {heading(Ограничение host-filesystem)[id=k8s-security-policies-host-filesystem]}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+<tab>Настройки</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание)}
 
 Запрещает использовать в контейнерах тома (volumes) типа [hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath). Монтирование таких томов эквивалентно монтированию директории узла кластера Kubernetes. Запрет не действует на директории, для которых настроены исключения.
 
 Использование `hostPath` без ограничений дает контейнеру полный доступ к файловой системе узла кластера, на котором выполняется под. Это может привести к раскрытию чувствительной информации о кластере, эскалации привилегий и другим проблемам.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Настройки)}
+
 
 **pathPrefix**: префикс пути, для которого разрешено выполнять монтирование.
 
@@ -213,15 +260,18 @@
 
 Чтобы указать несколько префиксов, нажмите на ссылку ![Плюс](./assets/plus-icon.svg "inline") **Добавить**. Ненужное поле можно удалить, нажав на значок ![Удалить](./assets/trash-icon.svg "inline") рядом с ним.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Ограничение host-namespaces {params[number=1.3.9;position=prefix;anchor=k8s-security-policies-host-namespaces]}
 
-### {heading(Ограничение host-namespaces)[id=k8s-security-policies-host-namespaces]}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание)}
 
 Запрещает получать доступ к инструментам межпроцессной коммуникации (IPC) и процессам узла кластера Kubernetes c помощью параметров `hostIPC: true` и `hostPID: true`.
 
@@ -234,27 +284,31 @@
 
 Это очень широкие возможности, которые приравниваются к уязвимостям. Они позволяют манипулировать процессами, раскрывать чувствительные переменные окружения и эксплуатировать другие уязвимости.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Ограничение количества реплик {params[number=1.3.10;position=prefix;anchor=k8s-security-policies-min-max-replicas]}
 
-### {heading(Ограничение количества реплик)[id=k8s-security-policies-min-max-replicas]}
+<tabs>
+<tablist>
+<tab>Описание</tab>
+<tab>Настройки</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Описание)}
 
 Запрещает задавать количество реплик для развертываний (deployments) Kubernetes, которое не укладывается в настроенный диапазон.
 
 Если нет нижнего ограничения на количество реплик, можно развернуть приложения без настроенной репликации, что снижает отказоустойчивость. Если нет верхнего ограничения на количество реплик, можно избыточно масштабировать кластер или вовсе исчерпать его ресурсы. Например, возможна ситуация, когда кластер выполнит автоматическое масштабирование до заданного предела, чтобы разместить избыточные реплики, но при этом не останется доступных узлов для размещения новой рабочей нагрузки.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Настройки)}
+
 
 - **min_replicas**: минимальное число реплик;
 - **max_replicas**: максимальное число реплик.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

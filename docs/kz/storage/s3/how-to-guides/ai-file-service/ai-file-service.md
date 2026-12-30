@@ -1,8 +1,15 @@
-# {heading(Файлдік қызметті Foundation Models және MCP көмегімен жасау)[id=ai-file-service-mcp]}
+# Файлдік қызметті Foundation Models және MCP көмегімен жасау {params[number=1;position=prefix;anchor=ai-file-service-mcp]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} көмегімен файлдық қызметті жасауға болады, мұнда объектілік сақтау құрылғысы деректерді сақтаудың негізгі жүйесі болып табылады, ал Foundation Models және MCP (Model Context Protocol) қолданбаны әзірлеу мен деплойдауды жеделдетеді. {var(s3)} S3-үйлесімді API қамтамасыз етеді, бұл файлдарды жүктеп салу, жүктеу және басқару үшін стандартты SDK (мысалы, Python үшін Boto3) пайдалануға мүмкіндік береді.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage көмегімен файлдық қызметті жасауға болады, мұнда объектілік сақтау құрылғысы деректерді сақтаудың негізгі жүйесі болып табылады, ал Foundation Models және MCP (Model Context Protocol) қолданбаны әзірлеу мен деплойдауды жеделдетеді. VK Object Storage S3-үйлесімді API қамтамасыз етеді, бұл файлдарды жүктеп салу, жүктеу және басқару үшін стандартты SDK (мысалы, Python үшін Boto3) пайдалануға мүмкіндік береді.
 
 Мысал ретінде кейіннен мына деректер қолданылады:
 
@@ -11,14 +18,17 @@
 - Endpoint URL: `https://hb.ru-msk.vkcloud-storage.ru`
 - S3-кілттер: `<ACCESS_KEY>` және `<SECRET_KEY>`
 
-{note:warn}
-`<ACCESS_KEY>` және `<SECRET_KEY>` мәндері — сынақтық плейсхолдерлер. {var(cloud)} жобасында жасалған кілттердің нақты мәндерін пайдаланыңыз.
-{/note}
+<warn>
 
-## {heading(Дайындық қадамдары)[id=ai-file-service-mcp-prepare]}
 
-1. {var(s3)} қызметіне аккаунт жасаңыз, егер ол әлі жасалмаса:
-   1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+`<ACCESS_KEY>` және `<SECRET_KEY>` мәндері — сынақтық плейсхолдерлер. VK Cloud жобасында жасалған кілттердің нақты мәндерін пайдаланыңыз.
+
+</warn>
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=ai-file-service-mcp-prepare]}
+
+1. VK Object Storage қызметіне аккаунт жасаңыз, егер ол әлі жасалмаса:
+   1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
    1. Жобаны таңдаңыз.
    1. **Object Storage** → **Аккаунтар** бөліміне өтіңіз.
    1. **Добавить аккаунт** немесе **Добавить** түймесін басыңыз.
@@ -26,12 +36,16 @@
    1. **Создать** түймесін басыңыз.
    1. Ашылған терезеде қолжетімділік кілтінің идентификаторын (**Access Key ID**) және құпия кілтті (**Secret Key**) көшіріп сақтаңыз.
 
-      {note:warn}
-      Терезе жабылғаннан кейін құпия кілтті қалпына келтіру мүмкін емес. Кілт жоғалған жағдайда жаңасын жасаңыз.
-      {/note}
+      <warn>
 
-1. Мәскеу аймағында {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=бакет жасаңыз]} `ai-file-service-bucket`.
-1. [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) орнатылғанын және жасалған {var(s3)} аккаунтымен жұмыс істеуге бапталғанын тексеріңіз.
+      
+      Терезе жабылғаннан кейін құпия кілтті қалпына келтіру мүмкін емес. Кілт жоғалған жағдайда жаңасын жасаңыз.
+      
+
+      </warn>
+
+1. Мәскеу аймағында [бакет жасаңыз](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) `ai-file-service-bucket`.
+1. [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) орнатылғанын және жасалған VK Object Storage аккаунтымен жұмыс істеуге бапталғанын тексеріңіз.
 1. Бакетке қосылу деректерін конфигурацияға көрсетіңіз:
 
    ```txt
@@ -49,9 +63,9 @@
    pip install boto3
    ```
 
-1. {var(cloud)} Foundation Models және MCP-серверіне қолжетімділігіңіз бар екенін тексеріңіз.
+1. VK Cloud Foundation Models және MCP-серверіне қолжетімділігіңіз бар екенін тексеріңіз.
 
-## {heading(1. Foundation Models көмегімен қолданба жасаңыз)[id=ai-file-service-mcp-step1]}
+## 1. Foundation Models көмегімен қолданба жасаңыз {params[number=1.2;position=prefix;anchor=ai-file-service-mcp-step1]}
 
 Файлдық қызметтің қаңқасын жасау үшін Foundation Models пайдаланыңыз. Модель үшін тапсырманы сипаттайтын промпт құрастырыңыз: S3-үйлесімді сақтау құрылғысында сақталатын файлдарды жүктеп салу, жүктеу және оларға сілтемелер алу функциялары бар Python (Flask/FastAPI) веб-қолданбасы.
 
@@ -68,9 +82,9 @@ Python (FastAPI) негізінде файлдық қызмет үшін веб-
 
 Жасалған кодты жобаның директориясына сақтаңыз, мысалы `ai-file-service/`.
 
-## {heading(2. VK Object Storage сақтау құрылғысына файлдарды жүктеп салуды баптаңыз)[id=ai-file-service-mcp-step2]}
+## 2. VK Object Storage сақтау құрылғысына файлдарды жүктеп салуды баптаңыз {params[number=1.3;position=prefix;anchor=ai-file-service-mcp-step2]}
 
-{var(s3)} қызметімен Boto3 арқылы жұмыс істеуге қолданбаны баптаңыз. SDK-ның стандартты AWS эндпоинттеріне қосылу әрекеттерін болдырмау үшін S3-клиентті `endpoint_url` және `region_name` көрсете отырып инициализациялаңыз.
+VK Object Storage қызметімен Boto3 арқылы жұмыс істеуге қолданбаны баптаңыз. SDK-ның стандартты AWS эндпоинттеріне қосылу әрекеттерін болдырмау үшін S3-клиентті `endpoint_url` және `region_name` көрсете отырып инициализациялаңыз.
 
 Boto3 клиентін инициализациялау мысалы:
 
@@ -144,9 +158,9 @@ export S3_REGION=ru-msk
 export S3_BUCKET_NAME=ai-file-service-bucket
 ```
 
-## {heading(3. Файлдарды сақтау мен сілтемелерді алуды тексеріңіз)[id=ai-file-service-mcp-step3]}
+## 3. Файлдарды сақтау мен сілтемелерді алуды тексеріңіз {params[number=1.4;position=prefix;anchor=ai-file-service-mcp-step3]}
 
-Қолданбаны локально іске қосыңыз және {var(s3)} қызметімен жұмысты тексеріңіз.
+Қолданбаны локально іске қосыңыз және VK Object Storage қызметімен жұмысты тексеріңіз.
 
 1. Қолданбаны іске қосыңыз:
 
@@ -162,7 +176,9 @@ export S3_BUCKET_NAME=ai-file-service-bucket
      -F "file=@test-document.txt"
    ```
 
-   {cut(Жауап мысалы)}
+   <details>
+   <summary>Жауап мысалы</summary>
+
 
    ```json
    {
@@ -171,7 +187,8 @@ export S3_BUCKET_NAME=ai-file-service-bucket
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. AWS CLI көмегімен файл бакетте пайда болғанын тексеріңіз:
 
@@ -179,13 +196,16 @@ export S3_BUCKET_NAME=ai-file-service-bucket
    aws s3 ls s3://ai-file-service-bucket --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-   {cut(Команда шығысының мысалы)}
+   <details>
+   <summary>Команда шығысының мысалы</summary>
+
 
    ```console
    2025-01-15 12:00:00         42 test-document.txt
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Файлды жүктеп алу үшін presigned URL сұраңыз:
 
@@ -193,7 +213,9 @@ export S3_BUCKET_NAME=ai-file-service-bucket
    curl http://localhost:8000/download-url/test-document.txt
    ```
 
-   {cut(Жауап мысалы)}
+   <details>
+   <summary>Жауап мысалы</summary>
+
 
    ```json
    {
@@ -201,19 +223,20 @@ export S3_BUCKET_NAME=ai-file-service-bucket
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Файлды алынған сілтеме бойынша жүктеп алыңыз және мазмұны түпнұсқамен сәйкес келетінін тексеріңіз.
 
-## {heading(4. MCP-серверін қосыңыз)[id=ai-file-service-mcp-step4]}
+## 4. MCP-серверін қосыңыз {params[number=1.5;position=prefix;anchor=ai-file-service-mcp-step4]}
 
-MCP (Model Context Protocol) қолданбаны жинау мен деплойдауды автоматтандыруға мүмкіндік береді. {var(cloud)} инфрақұрылымын біртұтас интерфейс арқылы басқару үшін MCP-серверін жобаңызға қосыңыз.
+MCP (Model Context Protocol) қолданбаны жинау мен деплойдауды автоматтандыруға мүмкіндік береді. VK Cloud инфрақұрылымын біртұтас интерфейс арқылы басқару үшін MCP-серверін жобаңызға қосыңыз.
 
-1. MCP-клиентті орнатыңыз және {var(cloud)} MCP-серверіне қосылуды баптаңыз.
-1. {var(s3)} қызметімен жұмыс істеу үшін MCP-серверін баптаңыз: MCP конфигурациясында endpoint URL, қолжетімділік кілттері және `ai-file-service-bucket` бакетінің атауын көрсетіңіз.
-1. MCP-серверінің {var(cloud)} ресурстарына қолжетімділігі бар екенін тексеріңіз: контейнерлік қолданбаларды жасай алуы және басқара алуы, бакеттердің конфигурациясын оқи алуы тиіс.
+1. MCP-клиентті орнатыңыз және VK Cloud MCP-серверіне қосылуды баптаңыз.
+1. VK Object Storage қызметімен жұмыс істеу үшін MCP-серверін баптаңыз: MCP конфигурациясында endpoint URL, қолжетімділік кілттері және `ai-file-service-bucket` бакетінің атауын көрсетіңіз.
+1. MCP-серверінің VK Cloud ресурстарына қолжетімділігі бар екенін тексеріңіз: контейнерлік қолданбаларды жасай алуы және басқара алуы, бакеттердің конфигурациясын оқи алуы тиіс.
 
-## {heading(5. MCP арқылы қолданбаны Container Apps ішінде жинаңыз және деплойлаңыз)[id=ai-file-service-mcp-step5]}
+## 5. MCP арқылы қолданбаны Container Apps ішінде жинаңыз және деплойлаңыз {params[number=1.6;position=prefix;anchor=ai-file-service-mcp-step5]}
 
 Docker-бейнесін жинауды және қолданбаны Container Apps ішіне деплойдауды автоматтандыру үшін MCP пайдаланыңыз.
 
@@ -250,11 +273,15 @@ Docker-бейнесін жинауды және қолданбаны Container A
    - `S3_REGION` — `ru-msk`
    - `S3_BUCKET_NAME` — `ai-file-service-bucket`
 
-   {note:warn}
-   Қолжетімділік кілттерін қолданба кодында немесе ашық репозиторийлерде сақтамаңыз. Орта айнымалыларын немесе Container Apps құпияларын (секреттерін) пайдаланыңыз.
-   {/note}
+   <warn>
 
-## {heading(6. Қолданбаның жұмысын және VK Object Storage ішіндегі деректерді сақтауды тексеріңіз)[id=ai-file-service-mcp-check]}
+   
+   Қолжетімділік кілттерін қолданба кодында немесе ашық репозиторийлерде сақтамаңыз. Орта айнымалыларын немесе Container Apps құпияларын (секреттерін) пайдаланыңыз.
+   
+
+   </warn>
+
+## 6. Қолданбаның жұмысын және VK Object Storage ішіндегі деректерді сақтауды тексеріңіз {params[number=1.7;position=prefix;anchor=ai-file-service-mcp-check]}
 
 1. Container Apps ішінде орналастырылған қолданбаның URL мекенжайын алыңыз.
 1. Орналастырылған қолданба арқылы сынақ файлын жүктеп салыңыз:
@@ -276,7 +303,9 @@ Docker-бейнесін жинауды және қолданбаны Container A
    curl https://<URL_ПРИЛОЖЕНИЯ>/files
    ```
 
-   {cut(Жауап мысалы)}
+   <details>
+   <summary>Жауап мысалы</summary>
+
 
    ```json
    {
@@ -284,7 +313,8 @@ Docker-бейнесін жинауды және қолданбаны Container A
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Presigned URL алыңыз және сақтау құрылғысының дұрыс жұмыс істеуіне көз жеткізу үшін файлды жүктеп алыңыз:
 
@@ -294,9 +324,9 @@ Docker-бейнесін жинауды және қолданбаны Container A
 
 1. Файлды алынған сілтеме бойынша жүктеп алыңыз және мазмұнын тексеріңіз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=ai-file-service-mcp-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.8;position=prefix;anchor=ai-file-service-mcp-delete]}
 
-Жасалған ресурстар {linkto(../../tariffication#s3-tariffication)[text=тарифтеленеді]}. Егер олар сізге қажет болмаса:
+Жасалған ресурстар [тарифтеленеді](../../tariffication#s3-tariffication). Егер олар сізге қажет болмаса:
 
 - Container Apps ішіндегі контейнерлік қолданбаны жойыңыз.
-- {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Бакетті жойыңыз]} `ai-file-service-bucket`.
+- [Бакетті жойыңыз](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete) `ai-file-service-bucket`.

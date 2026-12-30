@@ -1,4 +1,4 @@
-# {heading(Развертывание VK Security Gate)[id=secgate-start]}
+# Развертывание VK Security Gate {params[number=1;position=prefix;anchor=secgate-start]}
 
 VK Security Gate — это платформа анализа безопасности, которая развертывается на выделенной виртуальной машине в вашем проекте VK Cloud и предоставляет возможности для автоматизированного контроля качества кода:
 
@@ -9,39 +9,51 @@ VK Security Gate — это платформа анализа безопасно
 
 Возможности сервиса можно расширить через интеграцию с LLM-моделями или вашими внутренними инструментами, такими как CodeQL или Jira. Подробнее о сервисе в [официальной документации VK Security Gate](https://cloud.vk.com/docs/on-premises/security-gate).
 
-{cut(Минимальные технические характеристики ВМ для сервиса)}
+<details>
+<summary>Минимальные технические характеристики ВМ для сервиса</summary>
 
-   [cols="1,1", options="header"]
-   |=== 
-   
-   |Параметр
-   |Минимальное значение
 
-   |vCPU
-   |8 ядер
-
-   |Оперативная память (RAM)
-   |32 ГБ
-
-   |Системный диск
-   |Не менее 65 ГБ
-
-   |Диск с данными
-   |Не менее 100 ГБ
-
-   |===
-
-{/cut}
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 50%;">
+   <col style="width: 50%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Параметр</th>
+   <th class="tableblock halign-left valign-top">Минимальное значение</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">vCPU</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">8 ядер</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Оперативная память (RAM)</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">32 ГБ</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Системный диск</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Не менее 65 ГБ</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Диск с данными</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Не менее 100 ГБ</p></td>
+   </tr>
+   </tbody>
+   </table>
+</details>
 
 Используя сервис, вы принимаете лицензионное соглашение сервиса [Marketplace](../../../../start/legal/offer/private-special-conditions/policy-marketplace) и лицензионное соглашение сервиса [VK Security Gate](https://vkcloud-cms-prod.s3.prodcloud.vk.team/EULA_Security_Gate_fin_1_2bec12401b.pdf).
 
 Чтобы развернуть сервис VK Security Gate в проекте VK Cloud:
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Зарегистрируйтесь]} и [перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Зарегистрируйтесь](../../../../intro/onboarding/account/create-account#onboarding-create-account) и [перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Настройте сеть, чтобы иметь доступ к сервису из интернета:
 
-   1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Создайте]} сеть с доступом в интернет, если она не была создана ранее.
-   1. В {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=настройках подсети]}, где будет размещена ВМ с развернутым сервисом, отключите опцию **Приватный DNS**.
+   1. [Создайте](../../../../networks/vnet/instructions/net#vnet-net-add) сеть с доступом в интернет, если она не была создана ранее.
+   1. В [настройках подсети](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit), где будет размещена ВМ с развернутым сервисом, отключите опцию **Приватный DNS**.
 
 1. Перейдите в раздел **Магазин приложений**, на странице раздела нажмите кнопку **Все решения**.
 1. На карточке сервиса **VK Security Gate** нажмите кнопку **Подробнее**.
@@ -58,24 +70,24 @@ VK Security Gate — это платформа анализа безопасно
 
    1. Укажите параметры виртуальной машины, на которой будет развернут сервис:
 
-      - **Зона доступности**: выберите {linkto(../../../../start/concepts/architecture#architecture-az)[text=зону доступности]}, где будет запущена ВМ.
-      - **Тип виртуальной машины**: выберите {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=предустановленную конфигурацию ВМ]}. Для планов **VK Security Gate 200** и **VK Security Gate 500** оставьте `STD3-16-64`: этим планам нужно не меньше 16 ядер и 64 ГБ памяти.
+      - **Зона доступности**: выберите [зону доступности](../../../../start/concepts/architecture#architecture-az), где будет запущена ВМ.
+      - **Тип виртуальной машины**: выберите [предустановленную конфигурацию ВМ](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor). Для планов **VK Security Gate 200** и **VK Security Gate 500** оставьте `STD3-16-64`: этим планам нужно не меньше 16 ядер и 64 ГБ памяти.
       - **Сеть**: выберите ранее созданную сеть с доступом в интернет и подсеть с отключенной опцией **Приватный DNS**.
 
    1. Укажите параметры системного диска и диска с данными.
 
       - **Размер диска**: укажите нужный размер диска ВМ в гигабайтах. На диске хранятся база уязвимостей, Kafka, MinIO и рабочие каталоги сканов, поэтому размер не должен быть меньше 100 ГБ.
-      - **Тип диска**: выберите {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=один из типов диска]} — `HDD`, `SSD` или `High-IOPS SSD`. Для интенсивной нагрузки выберите `High-IOPS SSD`.
+      - **Тип диска**: выберите [один из типов диска](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) — `HDD`, `SSD` или `High-IOPS SSD`. Для интенсивной нагрузки выберите `High-IOPS SSD`.
 
 1. Нажмите кнопку **Следующий шаг**.
 1. На шаге **Параметры продукта** укажите параметры:
 
    - **E-mail администратора**: укажите рабочий адрес. Он станет логином администратора.
    - **Домен, сертификат и публичный адрес**: оставьте опцию включенной, если к продукту будут обращаться из интернета. Если отключить опцию, сервис будет доступен только во внутренней сети по IP-адресу ВМ с самоподписанным сертификатом.
-   - **Сеть мониторинга**: укажите значение `subnet`, чтобы открыть сервис только из выбранной подсети, либо задайте диапазон сети вида `10.20.0.0/16`, в которой работают приложения. {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=Посмотреть]} адрес подсети можно в личном кабинете. Метрики отдаются без пароля, поэтому диапазон лучше сузить.
+   - **Сеть мониторинга**: укажите значение `subnet`, чтобы открыть сервис только из выбранной подсети, либо задайте диапазон сети вида `10.20.0.0/16`, в которой работают приложения. [Посмотреть](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) адрес подсети можно в личном кабинете. Метрики отдаются без пароля, поэтому диапазон лучше сузить.
    - **Ежедневное сканирование новых репозиториев**: включите эту опцию, чтобы отслеживать безопасность всех новых репозиториев, которые появляются в подключенном GitLab. Опция не затрагивает уже существующие репозитории. Новые репозитории будут учитываться в лимите тарифа.
       
-      Активация опции повышает нагрузку на вычислительные ресурсы ВМ с развернутым сервисом, пропорционально количеству новых репозиториев. При необходимости шаблон конфигурации ВМ можно будет {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit)[text=изменить]}, чтобы увеличить производительность ВМ.
+      Активация опции повышает нагрузку на вычислительные ресурсы ВМ с развернутым сервисом, пропорционально количеству новых репозиториев. При необходимости шаблон конфигурации ВМ можно будет [изменить](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit), чтобы увеличить производительность ВМ.
 
 1. (Опционально) На шаге **Интеграции** включите нужные вам интеграции:
 
@@ -95,7 +107,7 @@ VK Security Gate — это платформа анализа безопасно
 
       - **Адрес модели**: укажите полный адрес до модели, например `https://llm.example.com/chat/completions`.
       - **Имя модели**: укажите имя так, как его принимает API, например `gpt-4o-mini`.
-      - **ID проекта LLM**: для моделей из сервиса {linkto(../../../../ai-products/ai-space#ai-space)[text=VK AI Space]} укажите идентификатор проекта, в котором созданы ключи доступа к языковой модели. Для остальных моделей (например, DeepSeek), оставьте значение `none`.
+      - **ID проекта LLM**: для моделей из сервиса [VK AI Space](../../../../ai-products/ai-space#ai-space) укажите идентификатор проекта, в котором созданы ключи доступа к языковой модели. Для остальных моделей (например, DeepSeek), оставьте значение `none`.
       - **Ключ API модели**: укажите ключ доступа к модели. Если модели ключ не нужен, оставьте значение по умолчанию.
       - **Разбирать все SAST-находки автоматически**: оставьте опцию отключенной. Включите ее, чтобы модель разбирала каждую новую находку SAST: расход запросов к модели растет с числом находок.
 
@@ -109,9 +121,9 @@ VK Security Gate — это платформа анализа безопасно
 
    Начнется развертывание облачной инфраструктуры, и откроется страница свойств сервиса. Статус процесса будет отображаться также в разделе **Магазин приложений** → **Мои сервисы**.
 
-   После успешного развертывания на вашу почту, привязанную к {var(cloud)}, придут сообщения:
+   После успешного развертывания на вашу почту, привязанную к VK Cloud, придут сообщения:
 
-   - уведомление со ссылкой на инстанс сервиса в личном кабинете {var(cloud)};
+   - уведомление со ссылкой на инстанс сервиса в личном кабинете VK Cloud;
    - письмо с одноразовой ссылкой на данные для доступа к сервису.
 
 1. Перейдите по одноразовой ссылке из письма и сохраните данные для доступа к сервису:
@@ -120,9 +132,13 @@ VK Security Gate — это платформа анализа безопасно
    - `adminEmail` и `adminPassword` — логин и пароль администратора;
    - `statusURL` — адрес страницы состояния интеграций.
 
-   {note:info}
-   Если данные для доступа утрачены, {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=сгенерируйте]} новые.
-   {/note}
+   <info>
+
+   
+   Если данные для доступа утрачены, [сгенерируйте](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) новые.
+   
+
+   </info>
 
 1. Перейдите в веб-интерфейс сервиса VK Security Gate по адресу `productURL` с логином `adminEmail` и паролем `adminPassword` из письма.
 1. (Опционально) Проверьте состояние подключенных интеграций:
@@ -133,7 +149,7 @@ VK Security Gate — это платформа анализа безопасно
       - `ok` — интеграция подключена,
       - `disabled` — интеграция отключена,
       - `downloading` — сервер скачивает архив CodeQL,
-      - `error` — ошибка в подключении или заданных параметрах. {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit)[text=Исправьте]} значения параметров подключения в настройках сервиса.
+      - `error` — ошибка в подключении или заданных параметрах. [Исправьте](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit) значения параметров подключения в настройках сервиса.
 
     Подключенные интеграции видны в продукте:
 

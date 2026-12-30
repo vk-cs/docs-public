@@ -1,7 +1,12 @@
-# {heading(Бакеттерге және объектілерге қолжетімділік)[id=s3-instructions-access-management]}
+# Бакеттерге және объектілерге қолжетімділік {params[number=1;position=prefix;anchor=s3-instructions-access-management]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
-{var(s3)} объектілік қоймасындағы қолжетімділікті басқару.
-{/ifdef}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage объектілік қоймасындағы қолжетімділікті басқару.

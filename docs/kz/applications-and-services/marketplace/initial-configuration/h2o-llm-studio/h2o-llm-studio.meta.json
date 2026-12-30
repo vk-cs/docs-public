@@ -1,14 +1,8 @@
 {
-  "title": "H2O LLM Studio орнату",
-  "shortDescription": "Үлкен тілдік модельдерді оқыту және баптау үшін H2O LLM Studio орнату",
-  "metaDescription": "Үлкен тілдік модельдерді оқыту және баптау үшін H2O LLM Studio орнату",
-  "sectionTitle": "H2O LLM Studio орнату",
-  "icon": "",
-  "weight": 7,
-  "uuid": "f5431ebe-e70d-4349-83cf-ba1bda4077d8",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "H2O LLM Studio орнату",
+    "shortDescription": "Үлкен тілдік модельдерді оқыту және баптау үшін H2O LLM Studio орнату",
+    "metaDescription": "Үлкен тілдік модельдерді оқыту және баптау үшін H2O LLM Studio орнату",
+    "sectionTitle": "H2O LLM Studio орнату",
+    "icon": "",
+    "weight": 7
 }

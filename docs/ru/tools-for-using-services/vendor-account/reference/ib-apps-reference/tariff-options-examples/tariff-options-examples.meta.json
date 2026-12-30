@@ -1,13 +1,7 @@
 {
-  "title": "Примеры тарифных опций",
-  "shortDescription": "Примеры тарифных опций",
-  "metaDescription": "Примеры тарифных опций",
-  "sectionTitle": "Примеры тарифных опций",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "633c8ba9-c82a-4934-9c05-af708649f196"
+    "title": "Примеры тарифных опций",
+    "shortDescription": "Примеры тарифных опций",
+    "metaDescription": "Примеры тарифных опций",
+    "sectionTitle": "Примеры тарифных опций",
+    "weight": 2
 }

@@ -1,25 +1,34 @@
-# {heading(Показ капчи по запросу фронтенда)[id=captcha-connect-web-frontend-first]}
+# Показ капчи по запросу фронтенда {params[number=1;position=prefix;anchor=captcha-connect-web-frontend-first]}
 
-1. {linkto(../connect-web-install#captcha-connect-web-install)[text=Установите]} VK Капча SDK.
+1. [Установите](../connect-web-install#captcha-connect-web-install) VK Капча SDK.
 
 1. Добавьте во фронтенд импорт класса `CaptchaWidget` и объекта `CaptchaPublicEvents`:
 
-   {tabs}
-
-   {tab(npm, yarn, pnpm)}
+   <tabs>
+   <tablist>
+   <tab>npm, yarn, pnpm</tab>
+   <tab>JS-скрипт</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```typescript
    import { CaptchaPublicEvents, CaptchaWidget } from "@vkid/captcha"; 
    ```
-   {/tab}
-
-   {tab(JS-скрипт)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    ```javascript
    await window.vkidCaptcha;
    const { CaptchaPublicEvents, CaptchaWidget } = window.CaptchaSDK;
    ```
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Создайте экземпляр виджета капчи:
 
@@ -27,11 +36,17 @@
    const captchaWidget = new CaptchaWidget();
    ```
 
-1. Подпишитесь на события с помощью метода SDK {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-events-on)[text=captchaWidget.on()]}.
+1. Подпишитесь на события с помощью метода SDK [captchaWidget.on()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-events-on).
 
-   {tabs}
-
-   {tab(Невидимая капча)}
+   <tabs>
+   <tablist>
+   <tab>Невидимая капча</tab>
+   <tab>Встроенная капча</tab>
+   <tab>Всплывающее окно</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Если сервис оценит пользователя как подозрительного, невидимая капча будет автоматически заменена на видимую. При этом VK Капча SDK отправит событие `captcha: challenge visible`, а после прохождения капчи — `captcha: challenge hidden`.
 
@@ -44,9 +59,12 @@
    captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
    ```
 
-   {/tab}
-
-   {tab(Встроенная капча)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Если капча встроена на страницу, пользователю нужно пройти ее до целевого действия, поэтому кнопка целевого действия должна быть заблокирована до получения события `captcha: success`.
 
@@ -57,9 +75,12 @@
    captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
    ```
 
-   {/tab}
-
-   {tab(Всплывающее окно)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Пример:
 
@@ -68,17 +89,24 @@
    captchaWidget.on(CaptchaPublicEvents.TOKEN_EXPIRED, onTokenExpired);
    ```
 
-   {/tab}
-
-   {/tabs}
-
-1. Получите от {linkto(../../connect-backend#captcha-connect-backend)[text=бэкенда]} ссылку для запуска виджета капчи.
-
-1. Монтируйте капчу на страницу. Воспользуйтесь методом SDK {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render)[text=captchaWidget.render()]}.
-
-   {tabs}
    
-   {tab(Невидимая капча)}
+   
+   </tabpanel>
+   </tabs>
+
+1. Получите от [бэкенда](../../connect-backend#captcha-connect-backend) ссылку для запуска виджета капчи.
+
+1. Монтируйте капчу на страницу. Воспользуйтесь методом SDK [captchaWidget.render()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render).
+
+   <tabs>
+   <tablist>
+   <tab>Невидимая капча</tab>
+   <tab>Встроенная капча</tab>
+   <tab>Всплывающее окно</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. В параметре `invisible` укажите значение `true`.
 
@@ -95,15 +123,22 @@
 
       Для невидимой капчи VK Капча SDK отобразит пользователю автоматическое уведомление об обработке данных.
 
-      {note:warn}
+      <warn>
+
+      
       Если вы скрыли уведомление от VK Капча SDK, добавьте для пользователя собственное уведомление.
-      {/note}
+      
 
-   1. (Опционально) Чтобы при неуспешной фоновой проверке показать пользователю собственное сообщение вместо стандартного всплывающего окна, добавьте в вызов {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render)[text=captchaWidget.render()]} параметр `hideFailureScreens` со значением `true`. Тогда при неуспешной проверке promise-объект метода {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute)[text=captchaWidget.execute()]} отклонится с кодом причины, а VK Капча SDK отправит тот же код в событии `captcha: check failed`. Если сервис запросит видимое задание, оно откроется как обычно.
+      </warn>
 
-   {/tab}
+   1. (Опционально) Чтобы при неуспешной фоновой проверке показать пользователю собственное сообщение вместо стандартного всплывающего окна, добавьте в вызов [captchaWidget.render()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-render) параметр `hideFailureScreens` со значением `true`. Тогда при неуспешной проверке promise-объект метода [captchaWidget.execute()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute) отклонится с кодом причины, а VK Капча SDK отправит тот же код в событии `captcha: check failed`. Если сервис запросит видимое задание, оно откроется как обычно.
 
-   {tab(Встроенная капча)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    В параметре `container` укажите HTML-элемент или CSS-селектор, в который нужно встроить виджет капчи.
 
@@ -119,9 +154,12 @@
 
    Если CSS-селектор не найдет элементов, вместо встроенной капчи отобразится всплывающее окно. Это не считается ошибкой.
 
-   {/tab}
-
-   {tab(Всплывающее окно)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Параметры `container` и `invisible` не указывайте.
 
@@ -136,27 +174,34 @@
 
    Капча будет смонтирована на страницу, но не видна пользователю до вызова целевого действия.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-1. На целевом действии вызовите метод SDK {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute)[text=captchaWidget.execute()]}.
+1. На целевом действии вызовите метод SDK [captchaWidget.execute()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-execute).
 
    Метод вернет promise-объект с результатом прохождения капчи: токен успешного прохождения капчи или ошибку. Дождитесь результата с помощью `await` в блоке `try`.
 
 1. Обработайте результат прохождения капчи:
 
    - Если promise-объект содержит токен успешного прохождения капчи, отправьте его бэкенду для валидации.
-   - Если promise-объект отклонен, `await` отдаст ошибку. Обработайте ее. Коды ошибок описаны в статье {linkto(../../../concepts/reference-sdk/reference-sdk-web#captcha-concepts-reference-sdk-web)[text=%text]}.
-   - (Опционально) {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-hide-failure-screens)[text=Обработайте неуспешную проверку невидимой капчи]}, если в методе `captchaWidget.render()` указали параметр `hideFailureScreens` со значением `true`.
+   - Если promise-объект отклонен, `await` отдаст ошибку. Обработайте ее. Коды ошибок описаны в статье [Справочник SDK для веб-приложений](../../../concepts/reference-sdk/reference-sdk-web#captcha-concepts-reference-sdk-web).
+   - (Опционально) [Обработайте неуспешную проверку невидимой капчи](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-hide-failure-screens), если в методе `captchaWidget.render()` указали параметр `hideFailureScreens` со значением `true`.
 
-1. (Опционально) Для одностраничного приложения (SPA, Single Page Application), где экраны сменяются без перезагрузки страницы, используйте метод SDK {linkto(../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-destroy)[text=captchaWidget.destroy()]}, чтобы убрать предыдущую капчу со страницы.
+1. (Опционально) Для одностраничного приложения (SPA, Single Page Application), где экраны сменяются без перезагрузки страницы, используйте метод SDK [captchaWidget.destroy()](../../../concepts/reference-sdk/reference-sdk-web#reference-sdk-web-destroy), чтобы убрать предыдущую капчу со страницы.
 
 Примеры кода на TypeScript:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Невидимая капча</tab>
+<tab>Встроенная капча</tab>
+<tab>Всплывающее окно</tab>
+</tablist>
+<tabpanel>
 
-{tab(Невидимая капча)}
+
 
 ```typescript
 import { CaptchaPublicEvents, CaptchaWidget } from '@vkid/captcha';
@@ -201,9 +246,10 @@ async function onSubmit({ login, password }: Credentials) {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Встроенная капча)}
+
 
 ```typescript
 import { CaptchaPublicEvents, CaptchaWidget } from '@vkid/captcha';
@@ -245,9 +291,10 @@ async function onSubmit({ login, password }: Credentials) {
 }
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Всплывающее окно)}
+
 
 ```typescript
 import { CaptchaPublicEvents, CaptchaWidget } from '@vkid/captcha';
@@ -288,8 +335,7 @@ async function onSubmit({ login, password }: Credentials) {
 }
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Здесь `showCaptchaError(reason)` — функция вашего приложения, которая показывает пользователю сообщение об ошибке проверки. Пока идет проверка капчи или отправка данных на бэкенд, `onSubmit` пропускает повторные вызовы.

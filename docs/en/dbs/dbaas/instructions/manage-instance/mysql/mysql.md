@@ -1,25 +1,45 @@
-# {heading(MySQL)[id=dbaas-mysql]}
+# MySQL {params[number=1;position=prefix;anchor=dbaas-mysql]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Starting, restarting, and stopping a DB instance or its hosts)[id=dbaas-mysql-start-restart]}
 
-{note:info}
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Starting, restarting, and stopping a DB instance or its hosts {params[number=1.1;position=prefix;anchor=dbaas-mysql-start-restart]}
+
+<info>
+
+
 A DB instance in the **Cluster** configuration cannot be started, restarted, or stopped.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Start an instance</tab>
+   <tab>Restart an instance</tab>
+   <tab>Stop an instance</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Start an instance)}
+   
       
    - To start a DB instance entirely, with all of its hosts, perform one of the following actions:
 
@@ -28,9 +48,12 @@ A DB instance in the **Cluster** configuration cannot be started, restarted, or 
 
    - To start a separate replica of a DB instance, click ![](../../../../../assets/more-icon.svg "inline") for the desired host with the `Replica` role and select **Start**.
 
-   {/tab}
    
-   {tab(Restart an instance)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    - To restart a DB instance entirely, with all of its hosts, perform one of the following actions:
 
@@ -39,9 +62,12 @@ A DB instance in the **Cluster** configuration cannot be started, restarted, or 
 
    - To restart a separate replica of a DB instance, click ![](../../../../../assets/more-icon.svg "inline") for the desired host with the `Replica` role and select **Restart**.
 
-   {/tab}
    
-   {tab(Stop an instance)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    - To stop a DB instance entirely, with all of its hosts, perform one of the following actions:
 
@@ -50,23 +76,27 @@ A DB instance in the **Cluster** configuration cannot be started, restarted, or 
 
    - To stop a separate replica of a DB instance, click ![](../../../../../assets/more-icon.svg "inline") for the desired host with the `Replica` role and select **Stop**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Getting information about a DB instance and its hosts)[id=dbaas-mysql-get-info]}
+## Getting information about a DB instance and its hosts {params[number=1.2;position=prefix;anchor=dbaas-mysql-get-info]}
 
 Different information is available for active and stopped DB instances.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
@@ -77,69 +107,88 @@ Different information is available for active and stopped DB instances.
 
    A page with the information will open.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Managing an external IP address)[id=dbaas-mysql-ip-management]}
+## Managing an external IP address {params[number=1.3;position=prefix;anchor=dbaas-mysql-ip-management]}
 
 You can assign an external IP address or unbind it at the level of an individual host that is part of a DB instance:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Assign an external IP address to a host</tab>
+   <tab>Unbind an external IP address from a host</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Assign an external IP address to a host)}
+   
       
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired host and select **Assign external IP**.
    1. Select an existing IP address or the **Add new IP** option from the drop-down list.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Unbind an external IP address from a host)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired host and select **Unbind external IP**.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating a backup {params[number=1.4;position=prefix;anchor=dbaas-mysql-create-backup]}
 
-## {heading(Creating a backup)[id=dbaas-mysql-create-backup]}
+The operation is described in detail in the section [Manually creating a backup](../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create).
 
-The operation is described in detail in the section {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Manually creating a backup]}.
+## Expanding a DB instance {params[number=1.5;position=prefix;anchor=dbaas-mysql-scaling]}
 
-## {heading(Expanding a DB instance)[id=dbaas-mysql-scaling]}
+<tabs>
+<tablist>
+<tab>Single configuration</tab>
+<tab>Master-Replica configuration</tab>
+<tab>Cluster configuration</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Single configuration)}
 
-To expand an instance, add a replica to it. The operation is described in detail in the section {linkto(../../../instructions/replication#dbaas-replication)[text=Replication]}.
+To expand an instance, add a replica to it. The operation is described in detail in the section [Replication](../../../instructions/replication#dbaas-replication).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Master-Replica configuration)}
 
-To expand an instance, add a replica to it. The operation is described in detail in the section {linkto(../../../instructions/replication#dbaas-replication)[text=Replication]}.
 
-{/tab}
+To expand an instance, add a replica to it. The operation is described in detail in the section [Replication](../../../instructions/replication#dbaas-replication).
 
-{tab(Cluster configuration)}
+</tabpanel>
+<tabpanel>
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Expand cluster**.
@@ -151,114 +200,153 @@ To expand an instance, add a replica to it. The operation is described in detail
 1. If necessary, enable the **Monitoring** option.
 1. Click **Add**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Vertical scaling)[id=dbaas-mysql-vertical-scaling]}
+## Vertical scaling {params[number=1.6;position=prefix;anchor=dbaas-mysql-vertical-scaling]}
 
 You can change the virtual machine type used by the hosts of a DB instance:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. To perform vertical scaling:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Master-Replica configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host with the `Master` role and select **Vertical scaling**.
    1. Select the desired virtual machine category and type.
    1. Click **Save size**.
 
-   {/tab}
    
-   {tab(Master-Replica configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, hosts are scaled independently of each other.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance host with the `Master` or `Replica` role that 
       needs to be scaled, and select **Vertical scaling**.
    1. Select the desired virtual machine category and type.
    1. Click **Save size**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, scaling is performed for all hosts in the cluster.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Vertical scaling**.
    1. Select the desired virtual machine category and type.
    1. Click **Save size**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Promoting a replica to master)[id=dbaas-mysql-replica-to-master]}
+## Promoting a replica to master {params[number=1.7;position=prefix;anchor=dbaas-mysql-replica-to-master]}
 
 For DB instances in the **Master-Replica** configuration, a replica can be separated into a standalone DB instance.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance host with the `Replica` role and select **Promote to master**.
 1. Read the warning and click **Confirm**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Switching the master)[id=dbaas-mysql-switch-master]}
+## Switching the master {params[number=1.8;position=prefix;anchor=dbaas-mysql-switch-master]}
 
 For DB instances in the **Cluster** configuration, you can switch the `Master` role from the current host to a host with the `Sync replica` role:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host with the `Sync replica` role and select **Assign as master**.
 1. Read the warning and click **Assign**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Configuring disk size autoscaling {params[number=1.9;position=prefix;anchor=dbaas-mysql-disk-autoscaling]}
 
-## {heading(Configuring disk size autoscaling)[id=dbaas-mysql-disk-autoscaling]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Configure autoscaling for the disk where data is stored:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Master-Replica configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Perform one of the following actions:
 
@@ -269,15 +357,22 @@ For DB instances in the **Cluster** configuration, you can switch the `Master` r
    1. If the autoscaling option is enabled, set the maximum disk size.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Master-Replica configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, disk autoscaling settings are changed for each host individually. You can change the settings for a host with the `Master` or `Replica` role.
 
    Autoscaling will be performed sequentially on each host.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host with the `Master` or `Replica` role for which you need to change the disk autoscaling settings, and select **Change disk autoscaling**.
 
@@ -287,54 +382,78 @@ For DB instances in the **Cluster** configuration, you can switch the `Master` r
    1. If the autoscaling option is enabled, set the maximum disk size.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, autoscaling settings are changed at once for all hosts in the cluster.
 
    Autoscaling will be performed synchronously on all hosts.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Change disk autoscaling**.
    1. Enable or disable the disk autoscaling option.
    1. If the autoscaling option is enabled, set the maximum disk size.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a DB instance or its hosts {params[number=1.10;position=prefix;anchor=dbaas-mysql-delete-instance]}
 
-## {heading(Deleting a DB instance or its hosts)[id=dbaas-mysql-delete-instance]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Depending on the configuration, you can delete either the entire instance or its individual replicas:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Master-Replica configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete**.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Master-Replica configuration)}
    
-   {note:warn}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <warn>
+
+   
    In this configuration, you can delete either an individual host with the `Replica` role or the entire DB instance.
-   {/note}
+   
+
+   </warn>
 
    - To delete an individual replica:
 
@@ -346,21 +465,28 @@ For DB instances in the **Cluster** configuration, you can switch the `Master` r
      1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete**.
      1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
    
-   {note:warn}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <warn>
+
+   
    In this configuration, only the entire DB instance, with all of its hosts, can be deleted.
-   {/note}
+   
+
+   </warn>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete cluster**.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

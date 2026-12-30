@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Docker CE](https://docs.docker.com/get-started/overview/) (Community Edition) — контейнерленген қолданбалармен жұмыс істеуге арналған платформа. Мұндай қолданбалар қолданбаның жұмыс істеуі үшін қажеттіның бәрін қамтитын контейнерлер түрінде жеткізіледі. Бұл қолданбаларды жылдам құрастыруға, өрістетуге және жөндеуге мүмкіндік береді.
 
@@ -42,7 +49,9 @@
 
    Команда нәтижесінде Docker репозиторийінің GPG кілті туралы ақпарат көрсетілуі тиіс.
 
-   {cut(Шығыс мысалы)}
+   <details>
+   <summary>Шығыс мысалы</summary>
+
 
    ```text
    /etc/apt/trusted.gpg
@@ -55,7 +64,8 @@
    ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Docker репозиторийін қосыңыз:
 
@@ -76,7 +86,9 @@
 
    Команда нәтижесінде орнатуға қолжетімді `docker-ce` пакетінің нұсқалары туралы ақпарат көрсетілуі тиіс.
 
-   {cut(Шығыс мысалы)}
+   <details>
+   <summary>Шығыс мысалы</summary>
+
 
    ```text
    docker-ce:
@@ -98,7 +110,8 @@
        ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Docker CE орнатыңыз:
 
@@ -120,7 +133,9 @@
 
    Команда нәтижесінде сервистің `active (running)` күйінде екені туралы ақпарат көрсетілуі тиіс.
 
-   {cut(Шығыс мысалы)}
+   <details>
+   <summary>Шығыс мысалы</summary>
+
 
    ```text
    ● docker.service - Docker Application Container Engine
@@ -144,7 +159,8 @@
    Mar 23 10:32:23 ubuntu18 dockerd[8981]: time="2023-03-23T10:32:23.360190638Z" level=info msg="API listen on /run/docker.sock"
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Орнатылған Docker CE туралы жалпы ақпаратты қараңыз:
 
@@ -152,7 +168,9 @@
    sudo docker info
    ```
 
-   {cut(Шығыс мысалы)}
+   <details>
+   <summary>Шығыс мысалы</summary>
+
 
    ```text
    Client:
@@ -209,7 +227,8 @@
    WARNING: No swap limit support
    ```
 
-   {/cut}
+   
+   </details>
 
 1. `hello-world` тестілік контейнерін іске қосыңыз:
 
@@ -219,7 +238,9 @@
 
    Контейнер сәлемдесу хабарламасын шығарып, жұмысын аяқтайды.
 
-   {cut(Шығыс мысалы)}
+   <details>
+   <summary>Шығыс мысалы</summary>
+
 
    ```text
    Hello from Docker!
@@ -244,4 +265,5 @@
     https://docs.docker.com/get-started/
    ```
 
-   {/cut}
+   
+   </details>

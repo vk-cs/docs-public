@@ -1,20 +1,32 @@
-## {heading(Before you begin)[id=prep]}
+## Before you begin {params[anchor=prep]}
 
-{include(/en/_includes/_addon-prep.md)}
 
-## {heading(Installing add-on)[id=installing_addon]}
+1. Review the [system requirements](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) of the add-on to make sure you have enough resources to install it.
+1. (Optional) Perform [manual scaling](/en/kubernetes/mk8s/instructions/scale#scale_worker_nodes) of worker node groups or set up [automatic scaling](/en/kubernetes/mk8s/instructions/scale#autoscale_worker_nodes).
+
+## Installing add-on {params[anchor=installing_addon]}
 
 [Several installation options](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-install-features) are available for the add-on.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Standard installation</tab>
+<tab>Installation on dedicated worker nodes</tab>
+<tab>Quick installation</tab>
+</tablist>
+<tabpanel>
 
-{tab(Standard installation)}
+
 
 1. Install the add-on:
 
-   {tabs}
-
-   {tab(Management console)}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
     1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -29,29 +41,45 @@
         - the namespace where to install the add-on
         - the [add-on settings code](#editing_addon_settings_code_during_installation)
 
-          {note:warn}
+          <warn>
+
+          
           Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
-          {/note}
+          
+
+          </warn>
 
     1. Click the **Install addon** button.
 
        The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/en/_includes/_argo-cd-install.md)}
+1. Study the [official Argo CD documentation](https://argo-cd.readthedocs.io/en/stable/) to avoid mistakes when configuring and working with the add-on. Particularly, when using the add-on, you will need to be able to:
 
-{/tab}
+    - access the Argo CD web interface 
+    - connect the Git repository that contains the configuration of the cluster
+    - start manual or automatic synchronization of the cluster state with its Git repository
+1. (Optional) Read the [practical guide to using Argo CD](/en/kubernetes/mk8s/how-to-guides/argo-cd).
 
-{tab(Installation on dedicated worker nodes)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Prepare a dedicated group of worker nodes to install the add-on, if it has not already been done:
 
-   {tabs}
-
-   {tab(Management console)}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
     1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -67,15 +95,20 @@
         - Kubernetes labels: key `addonNodes`, value `dedicated`.
         - Node taints: effect `NoSchedule`, key `addonNodes`, value `dedicated`.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the add-on:
 
-   {tabs}
-
-   {tab(Management console)}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
     1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -92,9 +125,14 @@
 
     1. Set the necessary tolerations and nodeSelector in the add-on settings code:
 
-       {tabs}
-
-       {tab(Tolerations)}
+       <tabs>
+       <tablist>
+       <tab>Tolerations</tab>
+       <tab>nodeSelector</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```yaml
        tolerations:
@@ -106,9 +144,12 @@
 
        Set this exception for the `tolerations` field.
 
-       {/tab}
-
-       {tab(nodeSelector)}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```yaml
        nodeSelector:
@@ -117,39 +158,59 @@
 
        Set this selector for the `nodeSelector` field.
 
-       {/tab}
+       
+       
+       </tabpanel>
+       </tabs>
 
-       {/tabs}
+       <warn>
 
-       {note:warn}
+       
        Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
-       {/note}
+       
+
+       </warn>
 
     1. Click the **Install addon** button.
 
        The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/en/_includes/_argo-cd-install.md)}
+1. Study the [official Argo CD documentation](https://argo-cd.readthedocs.io/en/stable/) to avoid mistakes when configuring and working with the add-on. Particularly, when using the add-on, you will need to be able to:
 
-{/tab}
+    - access the Argo CD web interface 
+    - connect the Git repository that contains the configuration of the cluster
+    - start manual or automatic synchronization of the cluster state with its Git repository
+1. (Optional) Read the [practical guide to using Argo CD](/en/kubernetes/mk8s/how-to-guides/argo-cd).
 
-{tab(Quick installation)}
+</tabpanel>
+<tabpanel>
 
-{note:info}
+
+
+<info>
+
+
 When installing the add-on this way, its code cannot be edited.
 
 If this does not suit you, perform a **standard installation** or **installation on dedicated worker nodes**.
-{/note}
+
+</info>
 
 1. Install the add-on:
 
-   {tabs}
-
-   {tab(Management console)}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
     1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -167,17 +228,23 @@ If this does not suit you, perform a **standard installation** or **installation
 
        The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/en/_includes/_argo-cd-install.md)}
+1. Study the [official Argo CD documentation](https://argo-cd.readthedocs.io/en/stable/) to avoid mistakes when configuring and working with the add-on. Particularly, when using the add-on, you will need to be able to:
 
-{/tab}
+    - access the Argo CD web interface 
+    - connect the Git repository that contains the configuration of the cluster
+    - start manual or automatic synchronization of the cluster state with its Git repository
+1. (Optional) Read the [practical guide to using Argo CD](/en/kubernetes/mk8s/how-to-guides/argo-cd).
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Editing add-on settings code during installation)[id=editing_addon_settings_code_during_installation]}
+## Editing add-on settings code during installation {params[anchor=editing_addon_settings_code_during_installation]}
 
 Editing the add-on code is applicable for standard installation and installation on dedicated worker nodes.
 

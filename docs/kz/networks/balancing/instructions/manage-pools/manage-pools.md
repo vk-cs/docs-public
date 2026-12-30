@@ -1,21 +1,32 @@
-# {heading(Балансировка пулдары мен бэкендтерді басқару)[id=balancing-manage-pools]}
+# Балансировка пулдары мен бэкендтерді басқару {params[number=1;position=prefix;anchor=balancing-manage-pools]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../../concepts/about#balancing-load-balancer-objects)[text=Балансировка пулдарын, бэкендтерді және олардың қолжетімділігін тексеруді]} басқаруға болады: қарау, қосу, өңдеу, өшіру және жою.
 
-## {heading(Пулдарды басқару)[id=balancing-manage-balancer-pools]}
+<info>
 
-### {heading(Пул туралы ақпаратты қарау)[id=balancing-manage-pools-list]}
 
-{tabs}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tab(OpenStack CLI)}
+</info>
+
+[Балансировка пулдарын, бэкендтерді және олардың қолжетімділігін тексеруді](../../concepts/about#balancing-load-balancer-objects) басқаруға болады: қарау, қосу, өңдеу, өшіру және жою.
+
+## Пулдарды басқару {params[number=1.1;position=prefix;anchor=balancing-manage-balancer-pools]}
+
+### Пул туралы ақпаратты қарау {params[number=1.1.1;position=prefix;anchor=balancing-manage-pools-list]}
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдар тізімін шығарыңыз:
 
@@ -31,23 +42,27 @@
 
    Команда шығарылымында:
 
-   - `operating_status` — пулдың {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=жұмыс күйінің статусы]}.
+   - `operating_status` — пулдың [жұмыс күйінің статусы](../../concepts/lb-statuses#balancing-lb-statuses-operating).
    - `healthmonitor_id` — бэкендтердің қолжетімділігін тексеретін объектінің идентификаторы.
    - `members` — пул бэкендтерінің идентификаторлары.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Пул жасау)[id=balancing-manage-pools-add]}
+### Пул жасау {params[number=1.1.2;position=prefix;anchor=balancing-manage-pools-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пул жасалатын балансировщиктің идентификаторын анықтаңыз:
 
@@ -63,8 +78,14 @@
 
 1. Пул жасаңыз:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer pool create \
@@ -76,8 +97,12 @@
        --lb-algorithm <БАЛАНСИРОВКА_АЛГОРИТМІ>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer pool create `
@@ -89,8 +114,10 @@
        --lb-algorithm <БАЛАНСИРОВКА_АЛГОРИТМІ>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Мұндағы:
 
@@ -99,21 +126,25 @@
    - `<БАЛАНСИРОВЩИК_ID>` — пул жасалатын балансировщиктің идентификаторы.
    - `<МАҚСАТТЫ_ПРОТОКОЛ>` — балансировщик бэкендтерге жүгінетін протокол. Мүмкін мәндер: `HTTP`, `HTTPS`, `TCP`, `PROXY`, `UDP`. Мақсатты протокол тыңдаушы үшін берілген балансировка протоколымен үйлесімді болуы керек.
    - `<СЕССИЯНЫ_САҚТАУ>` — сессияны сақтауды (sticky sessions) қосады. `кілт=мән` форматында беріледі, мысалы: `type=APP_COOKIE,cookie_name=PHPSESSIONID`.
-   - `<БАЛАНСИРОВКА_АЛГОРИТМІ>` — {linkto(../../concepts/about#balancing-load-balancer-methods)[text=балансировка әдісі]}. Мүмкін мәндер: `ROUND_ROBIN`, `LEAST_CONNECTIONS`, `SOURCE_IP`.
+   - `<БАЛАНСИРОВКА_АЛГОРИТМІ>` — [балансировка әдісі](../../concepts/about#balancing-load-balancer-methods). Мүмкін мәндер: `ROUND_ROBIN`, `LEAST_CONNECTIONS`, `SOURCE_IP`.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Пулды өңдеу)[id=balancing-manage-pools-edit]}
+### Пулды өңдеу {params[number=1.1.3;position=prefix;anchor=balancing-manage-pools-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -123,8 +154,14 @@
 
 1. Пул параметрлерін өзгертіңіз. Тек өзгерту қажет аргументтерді көрсетіңіз:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer pool set \
@@ -133,8 +170,12 @@
        --lb-algorithm <БАЛАНСИРОВКА_АЛГОРИТМІ> \
        <ПУЛ_ID>
    ```
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer pool set `
@@ -143,14 +184,16 @@
        --lb-algorithm <БАЛАНСИРОВКА_АЛГОРИТМІ> `
        <ПУЛ_ID>
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Мұндағы:
 
    - `<ПУЛ_АТАУЫ>` — пулдың жаңа атауы.
    - `<СЕССИЯНЫ_САҚТАУ>` — `кілт=мән` форматындағы сессияны сақтау (sticky sessions) баптаулары, мысалы: `type=APP_COOKIE,cookie_name=PHPSESSIONID`.
-   - `<БАЛАНСИРОВКА_АЛГОРИТМІ>` — {linkto(../../concepts/about#balancing-load-balancer-methods)[text=балансировка әдісі]}. Мүмкін мәндер: `ROUND_ROBIN`, `LEAST_CONNECTIONS`, `SOURCE_IP`.
+   - `<БАЛАНСИРОВКА_АЛГОРИТМІ>` — [балансировка әдісі](../../concepts/about#balancing-load-balancer-methods). Мүмкін мәндер: `ROUND_ROBIN`, `LEAST_CONNECTIONS`, `SOURCE_IP`.
    - `<ПУЛ_ID>` — пулдың идентификаторы.
 
 1. (Міндетті емес) Сессияларды бекітуді өшіру үшін мына команданы орындаңыз:
@@ -159,23 +202,30 @@
    openstack loadbalancer pool unset --session-persistence <ПУЛ_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Пулды өшіру және қосу)[id=balancing-manage-pools-state]}
+### Пулды өшіру және қосу {params[number=1.1.4;position=prefix;anchor=balancing-manage-pools-state]}
 
-{note:warn}
+<warn>
+
+
 Пул өшірілгеннен кейін оның бэкендтеріне трафик берілмейді. Бұл сіздің сервисіңіздің қолжетімсіз болуына әкелмейтініне көз жеткізіңіз.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -189,7 +239,7 @@
    openstack loadbalancer pool set --disable <ПУЛ_ID>
    ```
 
-   Пул `OFFLINE` күйіне ауысады. Балансировщиктің {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=жұмыс күйінің статусы]} бұл ретте `ERROR` күйіне өзгермейді.
+   Пул `OFFLINE` күйіне ауысады. Балансировщиктің [жұмыс күйінің статусы](../../concepts/lb-statuses#balancing-lb-statuses-operating) бұл ретте `ERROR` күйіне өзгермейді.
 
 1. Пулды қосу үшін мына команданы орындаңыз:
 
@@ -197,23 +247,30 @@
    openstack loadbalancer pool set --enable <ПУЛ_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Пулды жою)[id=balancing-manage-pools-delete]}
+### Пулды жою {params[number=1.1.5;position=prefix;anchor=balancing-manage-pools-delete]}
 
-{note:warn}
+<warn>
+
+
 Пулды тыңдаушы әдепкі пул ретінде пайдаланып тұрғанда жою мүмкін емес. Пулмен бірге оның бэкендтері мен healthmonitor-объектісі жойылады.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -221,7 +278,7 @@
    openstack loadbalancer pool list
    ```
 
-1. Пулды пайдаланатын {linkto(../manage-listeners#balancing-manage-listeners)[text=тыңдаушыны]} анықтаңыз. Ол үшін тыңдаушылар тізімін шығарып, `default_pool_id` өрісінде пулдың идентификаторы көрсетілгенін табыңыз:
+1. Пулды пайдаланатын [тыңдаушыны](../manage-listeners#balancing-manage-listeners) анықтаңыз. Ол үшін тыңдаушылар тізімін шығарып, `default_pool_id` өрісінде пулдың идентификаторы көрсетілгенін табыңыз:
 
    ```console
    openstack loadbalancer listener list
@@ -240,21 +297,25 @@
    openstack loadbalancer pool delete <ПУЛ_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Бэкендтерді басқару)[id=balancing-manage-members]}
+## Бэкендтерді басқару {params[number=1.2;position=prefix;anchor=balancing-manage-members]}
 
-### {heading(Бэкендтерді қарау)[id=balancing-manage-pools-members-list]}
+### Бэкендтерді қарау {params[number=1.2.1;position=prefix;anchor=balancing-manage-pools-members-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -272,7 +333,7 @@
 
    - `id` — бэкендтің идентификаторы.
    - `address` және `protocol_port` — бэкендтің IP-мекенжайы мен порты.
-   - `operating_status` — бэкендтің {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=жұмыс күйінің статусы]}.
+   - `operating_status` — бэкендтің [жұмыс күйінің статусы](../../concepts/lb-statuses#balancing-lb-statuses-operating).
    - `weight` — бэкендтің салмақ коэффициенті.
 
 1. Бэкенд туралы толық ақпарат алу үшін мына команданы орындаңыз:
@@ -281,25 +342,32 @@
    openstack loadbalancer member show <ПУЛ_ID> <БЭКЕНД_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Бэкенд қосу)[id=balancing-manage-pools-members-add]}
+### Бэкенд қосу {params[number=1.2.2;position=prefix;anchor=balancing-manage-pools-members-add]}
 
-{note:warn}
+<warn>
+
+
 Бір пулдағы барлық бэкендтер бірдей портты пайдалануы керек.
 
 Виртуалды машинаның қауіпсіздік топтары мақсатты порт пен протоколға, сондай-ақ қолжетімділікті тексеру трафигіне рұқсат етуі керек.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -307,11 +375,17 @@
    openstack loadbalancer pool list
    ```
 
-1. Пул қатысушысы болатын виртуалды машинаның IP-мекенжайын және ол орналасқан ішкі желінің {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=идентификаторын]} анықтаңыз. Виртуалды машина балансировщиктің ішкі желісінде орналасуы немесе одан қолжетімді болуы керек.
+1. Пул қатысушысы болатын виртуалды машинаның IP-мекенжайын және ол орналасқан ішкі желінің [идентификаторын](../../../../networks/vnet/instructions/net#vnet-net-view) анықтаңыз. Виртуалды машина балансировщиктің ішкі желісінде орналасуы немесе одан қолжетімді болуы керек.
 1. Бэкендті пулға қосыңыз:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer member create \
@@ -323,8 +397,12 @@
        <ПУЛ_ID>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer member create `
@@ -336,24 +414,30 @@
        <ПУЛ_ID>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Міндетті емес) Келесі бэкендті қосыңыз.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Бэкендті өңдеу)[id=balancing-manage-pools-members-edit]}
+### Бэкендті өңдеу {params[number=1.2.3;position=prefix;anchor=balancing-manage-pools-members-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -369,8 +453,14 @@
 
 1. Бэкенд параметрлерін өзгертіңіз. Тек өзгерту қажет аргументтерді көрсетіңіз:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer member set \
@@ -380,8 +470,12 @@
        --enable-backup \
        <ПУЛ_ID> <БЭКЕНД_ID>
    ```
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer member set `
@@ -391,8 +485,10 @@
        --enable-backup `
        <ПУЛ_ID> <БЭКЕНД_ID>
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Мұндағы:
 
@@ -405,25 +501,32 @@
 
    Бэкендтің IP-мекенжайы мен портын өзгертуге болмайды. Оларды өзгерту үшін бэкендті жойып, қайта қосыңыз.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Бэкендті қызметтен шығару (DRAINING))[id=balancing-manage-pools-members-drain]}
+### Бэкендті қызметтен шығару (DRAINING) {params[number=1.2.4;position=prefix;anchor=balancing-manage-pools-members-drain]}
 
 `DRAINING` күйіндегі бэкенд жаңа қосылымдарды қабылдамайды, бірақ орнатылып қойған қосылымдарды аяқтайды.
 
-{note:warn}
-Егер пулдың барлық бэкендтерін `DRAINING` күйіне ауыстырсаңыз, балансировщиктің {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=жұмыс күйінің статусы]} `ERROR` күйіне өзгереді.
-{/note}
+<warn>
 
-{tabs}
 
-{tab(OpenStack CLI)}
+Егер пулдың барлық бэкендтерін `DRAINING` күйіне ауыстырсаңыз, балансировщиктің [жұмыс күйінің статусы](../../concepts/lb-statuses#balancing-lb-statuses-operating) `ERROR` күйіне өзгереді.
+
+</warn>
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -453,23 +556,30 @@
 
    Бэкендтің жұмыс күйінің статусы `ONLINE` күйіне өзгереді.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Бэкендті өшіру және қосу)[id=balancing-manage-pools-members-state]}
+### Бэкендті өшіру және қосу {params[number=1.2.5;position=prefix;anchor=balancing-manage-pools-members-state]}
 
-{note:warn}
-Егер пулдың барлық бэкендтерін өшірсеңіз, балансировщиктің {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=жұмыс күйінің статусы]} `ERROR` күйіне өзгереді.
-{/note}
+<warn>
 
-{tabs}
 
-{tab(OpenStack CLI)}
+Егер пулдың барлық бэкендтерін өшірсеңіз, балансировщиктің [жұмыс күйінің статусы](../../concepts/lb-statuses#balancing-lb-statuses-operating) `ERROR` күйіне өзгереді.
+
+</warn>
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -497,19 +607,23 @@
    openstack loadbalancer member set --enable <ПУЛ_ID> <БЭКЕНД_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Бэкендті жою)[id=balancing-manage-pools-members-delete]}
+### Бэкендті жою {params[number=1.2.6;position=prefix;anchor=balancing-manage-pools-members-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -523,28 +637,32 @@
    openstack loadbalancer member list <ПУЛ_ID>
    ```
 
-1. (Міндетті емес) Белсенді қосылымдарды үзбеу үшін {linkto(#balancing-manage-pools-members-drain)[text=бэкендті DRAINING күйіне ауыстырыңыз]} және олардың аяқталуын күтіңіз.
+1. (Міндетті емес) Белсенді қосылымдарды үзбеу үшін [бэкендті DRAINING күйіне ауыстырыңыз](#balancing-manage-pools-members-drain) және олардың аяқталуын күтіңіз.
 1. Бэкендті жойыңыз:
 
    ```console
    openstack loadbalancer member delete --wait <ПУЛ_ID> <БЭКЕНД_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Қолжетімділікті тексеруді басқару)[id=balancing-manage-healthmonitor]}
+## Қолжетімділікті тексеруді басқару {params[number=1.3;position=prefix;anchor=balancing-manage-healthmonitor]}
 
-### {heading(Қолжетімділікті тексеру қосу)[id=balancing-manage-pools-healthmonitor-add]}
+### Қолжетімділікті тексеру қосу {params[number=1.3.1;position=prefix;anchor=balancing-manage-pools-healthmonitor-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -554,8 +672,14 @@
 
 1. Healthmonitor-объектісін жасаңыз:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer healthmonitor create \
@@ -568,8 +692,12 @@
        <ПУЛ_ID>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer healthmonitor create `
@@ -582,8 +710,10 @@
        <ПУЛ_ID>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Мұндағы:
 
@@ -595,19 +725,23 @@
    - `<СӘТСІЗ_ТЕКСЕРУЛЕР_САНЫ>` — бэкенд `ERROR` статусын алғанға дейін қатарынан неше тексеру сәтсіз аяқталуы мүмкін.
    - `<ПУЛ_ID>` — балансировка пулының идентификаторы.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Қолжетімділікті тексеру конфигурациясын қарау)[id=balancing-manage-pools-healthmonitor-info]}
+### Қолжетімділікті тексеру конфигурациясын қарау {params[number=1.3.2;position=prefix;anchor=balancing-manage-pools-healthmonitor-info]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -627,19 +761,23 @@
    openstack loadbalancer healthmonitor show <HEALTHMONITOR-ОБЪЕКТІСІНІҢ_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Қолжетімділікті тексеруді өңдеу)[id=balancing-manage-pools-healthmonitor-edit]}
+### Қолжетімділікті тексеруді өңдеу {params[number=1.3.3;position=prefix;anchor=balancing-manage-pools-healthmonitor-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -655,8 +793,14 @@
 
 1. Тексеру параметрлерін өзгертіңіз. Тек өзгерту қажет аргументтерді көрсетіңіз:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer healthmonitor set \
@@ -667,8 +811,12 @@
        --max-retries-down <СӘТСІЗ_ТЕКСЕРУЛЕР_САНЫ> \
        <HEALTHMONITOR-ОБЪЕКТІСІНІҢ_ID>
    ```
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer healthmonitor set `
@@ -679,8 +827,10 @@
        --max-retries-down <СӘТСІЗ_ТЕКСЕРУЛЕР_САНЫ> `
        <HEALTHMONITOR-ОБЪЕКТІСІНІҢ_ID>
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Мұндағы:
 
@@ -691,23 +841,30 @@
    - `<СӘТСІЗ_ТЕКСЕРУЛЕР_САНЫ>` — бэкенд `ERROR` статусын алғанға дейін қатарынан неше тексеру сәтсіз аяқталуы мүмкін.
    - `<HEALTHMONITOR-ОБЪЕКТІСІНІҢ_ID>` — қолжетімділікті тексерудің идентификаторы.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Қолжетімділікті тексеруді өшіру және қосу)[id=balancing-manage-pools-healthmonitor-state]}
+### Қолжетімділікті тексеруді өшіру және қосу {params[number=1.3.4;position=prefix;anchor=balancing-manage-pools-healthmonitor-state]}
 
-{note:warn}
+<warn>
+
+
 Қолжетімділікті тексеру өшірулі тұрғанда бэкендтердің күйі бақыланбайды. Трафик қолжетімсіз бэкендтерге берілуі мүмкін.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -733,19 +890,23 @@
    openstack loadbalancer healthmonitor set --enable <HEALTHMONITOR-ОБЪЕКТІСІНІҢ_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Қолжетімділікті тексеруді жою)[id=balancing-manage-pools-healthmonitor-delete]}
+### Қолжетімділікті тексеруді жою {params[number=1.3.5;position=prefix;anchor=balancing-manage-pools-healthmonitor-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Мыналарға көз жеткізіңіз:
 
-   1. OpenStack CLI `python-octaviaclient` {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=қосымша пакетімен]} бірге {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылған]}.
-   1. Сіз OpenStack CLI-де {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизациядан өте аласыз]}.
+   1. OpenStack CLI `python-octaviaclient` [қосымша пакетімен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) бірге [орнатылған](../../../../tools-for-using-services/cli/openstack-cli#openstack-install).
+   1. Сіз OpenStack CLI-де [авторизациядан өте аласыз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пулдың идентификаторын анықтаңыз:
 
@@ -767,5 +928,5 @@
 
    Жойылғаннан кейін пул бэкендтері `NO_MONITOR` статусын алады.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,11 +1,18 @@
-# {heading(RWX режимі жұмыс істемейді)[id=mk8s-pv-rwx]}
+# RWX режимі жұмыс істемейді {params[number=1;position=prefix;anchor=mk8s-pv-rwx]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ReadWriteMany (RWX) томына қол жеткізу режимі жұмыс істемейді: кластер тораптарының дискіге қолжетімділігі жоқ.
 
 Бұл Managed Containers ішінде RWX режиміндегі PVC-ге қолжетімділік іске асырылмағанына байланысты болуы мүмкін.
 
-### {heading(Шешім)[id=mk8s-pv-rwx-solution]}
+### Шешім {params[anchor=mk8s-pv-rwx-solution]}
 
-Әртүрлі тораптардағы бірнеше подтан деректерге ортақ қолжетімділікті ұйымдастыру үшін жеке виртуалды машинада {linkto(../../../../computing/iaas/instructions/fs-manage#iaas-fs-manage)[text=NFS-серверді]} орналастырыңыз.
+Әртүрлі тораптардағы бірнеше подтан деректерге ортақ қолжетімділікті ұйымдастыру үшін жеке виртуалды машинада [NFS-серверді](../../../../computing/iaas/instructions/fs-manage#iaas-fs-manage) орналастырыңыз.

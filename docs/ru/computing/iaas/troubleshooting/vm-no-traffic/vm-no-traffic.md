@@ -1,10 +1,10 @@
-# {heading(ВМ не перенаправляет трафик)[id=iaas-vm-no-traffic]}
+# ВМ не перенаправляет трафик {params[number=1;position=prefix;anchor=iaas-vm-no-traffic]}
 
 Виртуальная машина является промежуточным узлом сети (маршрутизатором или VPN-шлюзом), но не перенаправляет трафик.
 
-Проблема может возникать, если не настроены IP-адреса, для которых разрешен пропуск трафика ({linkto(../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard)[text=IP Source Guard]}).
+Проблема может возникать, если не настроены IP-адреса, для которых разрешен пропуск трафика ([IP Source Guard](../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-source-guard)).
 
-### {heading(Решение)[id=iaas-vm-no-traffic-decision]}
+### Решение {params[anchor=iaas-vm-no-traffic-decision]}
 
 1. Получите список портов ВМ и IP-адресов, разрешенных для этих портов:
 
@@ -12,7 +12,7 @@
    openstack port list --server <ID_ВМ>
    ```
 
-1. {linkto(../../../../networks/vnet/instructions/ports#vnet-ports-ip-source-guard-manage)[text=Настройте IP Source Guard]} для портов, которые должны пропускать трафик из своих сетей.
+1. [Настройте IP Source Guard](../../../../networks/vnet/instructions/ports#vnet-ports-ip-source-guard-manage) для портов, которые должны пропускать трафик из своих сетей.
       
    Если нужно разрешить весь трафик, проходящий через порт, укажите в команде IP-адрес подсети порта в формате CIDR. 
 

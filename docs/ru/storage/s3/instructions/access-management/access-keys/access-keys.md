@@ -1,24 +1,19 @@
-# {heading(Аккаунт {var(s3)} и его ключи доступа)[id=s3-instructions-access-keys]}
+# Аккаунт VK Object Storage и его ключи доступа {params[number=1;position=prefix;anchor=s3-instructions-access-keys]}
 
-Для работы с {var(s3)} через AWS CLI, API и файловые менеджеры нужен ключ доступа. Чтобы получить ключ, создайте {linkto(#s3-instructions-access-keys-new-account-access-key)[text=аккаунт {var(s3)}]}, к которому он будет привязаны.
+Для работы с VK Object Storage через AWS CLI, API и файловые менеджеры нужен ключ доступа. Чтобы получить ключ, создайте [аккаунт VK Object Storage](#s3-instructions-access-keys-new-account-access-key), к которому он будет привязаны.
 
-{note:warn}
-Ключи, привязанные к аккаунту, дают доступ ко всем бакетам аккаунта. Если нужно предоставить доступ только к одному бакету или части объектов в нем, {linkto(../bucket-keys#s3-instructions-bucket-keys-add)[text=добавьте]} в этот бакет отдельные ключи доступа.
-{/note}
+<warn>
 
-## {heading(Создание аккаунта и ключа доступа)[id=s3-instructions-access-keys-new-account-access-key]}
 
-{ifdef(public)}
+Ключи, привязанные к аккаунту, дают доступ ко всем бакетам аккаунта. Если нужно предоставить доступ только к одному бакету или части объектов в нем, [добавьте](../bucket-keys#s3-instructions-bucket-keys-add) в этот бакет отдельные ключи доступа.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+</warn>
 
-{/ifdef}
+## Создание аккаунта и ключа доступа {params[number=1.1;position=prefix;anchor=s3-instructions-access-keys-new-account-access-key]}
 
-{ifdef(s3,s3-pdf)}
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{/ifdef}
 
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Нажмите кнопку **Добавить**.
@@ -30,25 +25,20 @@
 
 1. Откроется окно, которое содержит идентификатор ключа (**Access Key ID**) и секретный ключ (**Secret Key**). Скопируйте значение поля **Secret Key** и сохраните его на своем устройстве.
 
-{note:warn}
+<warn>
+
+
 После закрытия окна восстановить секретный ключ будет невозможно. Если ключ утерян, создайте новый.
-{/note}
 
-## {heading(Добавление ключа доступа в существующий аккаунт)[id=s3-instructions-access-keys-existing-account-access-key]}
+</warn>
 
-Если для аккаунта создано два ключа, добавление новых недоступно. {linkto(#s3-instructions-access-keys-delete-access-key)[text=Удалите]} один из ключей, чтобы добавить новый.
+## Добавление ключа доступа в существующий аккаунт {params[number=1.2;position=prefix;anchor=s3-instructions-access-keys-existing-account-access-key]}
 
-{ifdef(public)}
+Если для аккаунта создано два ключа, добавление новых недоступно. [Удалите](#s3-instructions-access-keys-delete-access-key) один из ключей, чтобы добавить новый.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
 
-{/ifdef}
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
 
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Добавьте ключ одним из способов:
@@ -60,19 +50,11 @@
 
 1. Скопируйте значение поля **Secret Key** и сохраните его на своем устройстве. После закрытия окна восстановить секретный ключ будет невозможно.
 
-## {heading(Деактивация ключа доступа)[id=s3-instructions-access-keys-deactivate-access-key]}
+## Деактивация ключа доступа {params[number=1.3;position=prefix;anchor=s3-instructions-access-keys-deactivate-access-key]}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
 
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Нажмите на имя аккаунта, к которому привязан ключ.
@@ -80,19 +62,11 @@
 
 Если ключ деактивирован, получить с его помощью доступ к сервису будет нельзя. Деактивированные ключи не имеют срока годности, их можно в любой момент активировать.
 
-## {heading(Удаление ключа доступа)[id=s3-instructions-access-keys-delete-access-key]}
+## Удаление ключа доступа {params[number=1.4;position=prefix;anchor=s3-instructions-access-keys-delete-access-key]}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
 
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Нажмите на имя аккаунта, для которого нужно удалить ключ доступа.
@@ -101,23 +75,15 @@
 
 Если ключ удален, получить с его помощью доступ к сервису будет нельзя. Восстановить удаленные ключи доступа невозможно.
 
-## {heading(Удаление аккаунта)[id=s3-instructions-access-keys-delete-account]}
+## Удаление аккаунта {params[number=1.5;position=prefix;anchor=s3-instructions-access-keys-delete-account]}
 
 Это групповая операция: при необходимости можно удалить сразу несколько аккаунтов, выбрав их с помощью флажков и нажав кнопку **Удалить** над списком аккаунтов.
 
 Чтобы удалить аккаунт и его ключи:
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
 
 1. Перейдите в раздел **Object Storage** → **Аккаунты**.
 1. Выберите аккаунт, который нужно удалить, и нажмите на значок ![Удалить](../../../assets/delete-icon.svg "inline") справа.

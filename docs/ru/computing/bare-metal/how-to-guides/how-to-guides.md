@@ -1,1 +1,1 @@
-# {heading(Практические руководства)[id=bare-metal-how-to-guides]}
+# Практические руководства {params[number=1;position=prefix;anchor=bare-metal-how-to-guides]}

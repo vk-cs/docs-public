@@ -1,9 +1,16 @@
-# {heading(Deal registration)[id=pp-deal-registration]}
+# Deal registration {params[number=1;position=prefix;anchor=pp-deal-registration]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 1. [Go to](https://partners.tech.vk.ru) the VK Tech partner management console.
-1. On the main page, click the **Partner account** button in the {var(cloud)} card.
+1. On the main page, click the **Partner account** button in the VK Cloud card.
 1. Open the application creation form in one of the following ways:
 
    - On the main page, click the **New application** button.
@@ -31,14 +38,14 @@
 
 1. Expand the **Deal information** block and provide the parameters of the deal you want to register:
 
-   1. In the **MCS ID** field, enter the {linkto(../../../../vk-cloud-account/instructions/project-settings/manage#vk-cloud-account-project-pid)[text=PID]} of the customer's project, which can be {linkto(../../client-management/client-information#pp-client-information-view-projects)[text=viewed]} in the client information.
+   1. In the **MCS ID** field, enter the [PID](../../../../vk-cloud-account/instructions/project-settings/manage#vk-cloud-account-project-pid) of the customer's project, which can be [viewed](../../client-management/client-information#pp-client-information-view-projects) in the client information.
    1. (Optional) To add the PID of multiple projects, click **One more project**.
    1. Specify the deal amount with the customer excluding VAT.
    1. Select the expected year and quarter of the deal from the list.
    1. In the **Deal volume** field, specify the customer's expected expenses on resource consumption per year.
-   1. In the **Deal description** field, describe in free form what the customer company does, which {var(cloud)} services it plans to use, and what it will host in the cloud.
+   1. In the **Deal description** field, describe in free form what the customer company does, which VK Cloud services it plans to use, and what it will host in the cloud.
 
 1. Click the **Create** button.
-1. In the window that appears, click **All applications** to go to the {linkto(../applications#pp-applications)[text=section]} **Applications** and make sure that your application has been successfully created.
+1. In the window that appears, click **All applications** to go to the [section](../applications#pp-applications) **Applications** and make sure that your application has been successfully created.
 
-Later, you can {linkto(../applications#pp-applications)[text=track]} the status of your application in the list of applications.
+Later, you can [track](../applications#pp-applications) the status of your application in the list of applications.

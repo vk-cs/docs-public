@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is an offer by Digital Cloud LLC (hereinafter referred to as the "Company") to conclude an agreement (hereinafter referred to as the "Agreement") with you (hereinafter referred to as the "Customer") for the provision of a comprehensive mini-app hosting service within the "VK Cloud" Platform (hereinafter referred to as the "Platform"), on the terms set forth in this Agreement. The Agreement is available on the Internet at: [https://cloud.vk.ru/docs/start/legal/offer/private-special-conditions/max-miniapps-agreement](https://cloud.vk.ru/docs/start/legal/offer/private-special-conditions/max-miniapps-agreement).
 

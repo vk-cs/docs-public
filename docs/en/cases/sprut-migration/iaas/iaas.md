@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 ## Prerequisites
 
@@ -163,9 +170,13 @@ Review the copied entities and make sure that all routers, networks, and subnets
     echo ""
     ```
 
-    {note:info}
+    <info>
+
+    
     OpenStack CLI does not show advanced routers in the list.
-    {/note}
+    
+
+    </info>
 
 ## 4. (Optional) Configure the advanced router
 
@@ -231,9 +242,12 @@ Floating IP addresses cannot be migrated to another SDN. If your project infrast
 
 ## 9. Switch VM network interfaces to SDN Sprut
 
-{note:warn}
+<warn>
+
+
 This operation causes a network connectivity interruption. If you are migrating a production network infrastructure, notify service users about the maintenance and perform this operation during off-peak hours.
-{/note}
+
+</warn>
 
 To move a VM to SDN Sprut, you need to connect its ports to new subnets. This is done in different ways depending on the number of VM ports and the type of connections:
 
@@ -244,9 +258,14 @@ To move a VM to SDN Sprut, you need to connect its ports to new subnets. This is
   - [Add](/en/networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add) a Floating IP address in SDN Sprut and connect the VM to it.
   - [Recreate](/en/computing/iaas/instructions/vm/vm-create) the VM in SDN Sprut and connect it to the `internet` external network.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Migrating multiple VMs</tab>
+<tab>Migrating a single VM</tab>
+</tablist>
+<tabpanel>
 
-{tab(Migrating multiple VMs)}
+
 
 1. Connect to the administrator VM via SSH and navigate to the `neutron-2-sprut` directory.
 1. Create a CSV file with a list of VMs to be migrated.
@@ -306,28 +325,38 @@ To move a VM to SDN Sprut, you need to connect its ports to new subnets. This is
 
 1. For each VM, open the console or connect via SSH and perform a DHCP server request to obtain an IP address for the added network interface:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Linux</tab>
+    <tab>Windows</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Linux)}
+    
         
     ```console
     dhclient
     ```
-    {/tab}
     
-    {tab(Windows)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```console
     ipconfig /release
     ipconfig /renew
     ```
-    {/tab}
+    
+    
+    </tabpanel>
+    </tabs>
 
-    {/tabs}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Migrating a single VM)}
 
 1. Collect the required information:
 
@@ -361,28 +390,36 @@ To move a VM to SDN Sprut, you need to connect its ports to new subnets. This is
 1. Enter the name of the subnet in SDN Sprut to connect the VM to.
 1. After the script completes, open the console of the migrated VM or connect via SSH and perform a DHCP server request to obtain IP addresses for the added network interfaces:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Linux</tab>
+    <tab>Windows</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Linux)}
+    
         
     ```console
     dhclient
     ```
-    {/tab}
     
-    {tab(Windows)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```console
     ipconfig /release
     ipconfig /renew
     ```
-    {/tab}
     
-    {/tabs}
+    
+    </tabpanel>
+    </tabs>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## 10. Verify the created configuration
 

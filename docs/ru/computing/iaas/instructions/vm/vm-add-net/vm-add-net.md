@@ -1,4 +1,4 @@
-# {heading(Подключение сети к ВМ)[id=iaas-vm-add-net]}
+# Подключение сети к ВМ {params[number=1;position=prefix;anchor=iaas-vm-add-net]}
 
 Виртуальную машину можно подключить к сети с помощью порта. Порт — виртуальная сетевая карта ВМ, для которой настраиваются сущности:
 
@@ -6,15 +6,20 @@
 - подключенная сеть;
 - DNS-имя.
 
-Подробнее про сети и порты в разделах {linkto(../../../../../networks/vnet/instructions/net#vnet-net)[text=Управление сетями и подсетями]} и {linkto(../../../../../networks/vnet/instructions/ports#vnet-ports)[text=Управление портами]}.
+Подробнее про сети и порты в разделах [Управление сетями и подсетями](../../../../../networks/vnet/instructions/net#vnet-net) и [Управление портами](../../../../../networks/vnet/instructions/ports#vnet-ports).
 
-## {heading(Подключение сети к ВМ)[id=iaas-vm-add-net-connect]}
+## Подключение сети к ВМ {params[number=1.1;position=prefix;anchor=iaas-vm-add-net-connect]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Выберите нужную ВМ и перейдите на вкладку **Сети**.
 1. Нажмите кнопку **Добавить подключение**.
@@ -23,27 +28,28 @@
    1. **Имя**: задайте имя сети.
    1. **Сеть для подключения**: выберите значение из списка:
 
-      - `Создать новую сеть`: подробнее о создании новой сети в разделе {linkto(../../../../../networks/vnet/instructions/net#vnet-net)[text=Управление сетями и подсетями]}.
+      - `Создать новую сеть`: подробнее о создании новой сети в разделе [Управление сетями и подсетями](../../../../../networks/vnet/instructions/net#vnet-net).
       - `Внешняя сеть (<ИМЯ_СЕТИ>)`: виртуальной машине будет автоматически назначен IP-адрес.
       - Существующая сеть.
 
       При выборе уже существующей сети задайте следующие параметры:
 
       - **Назначить внешний IP**: включите, если нужен доступ к ВМ через интернет.
-      - **DNS-имя**: имя, по которому можно обратиться к ВМ через {ifdef(public)}{linkto(../../../../../networks/dns/instructions/private-dns#dns-private-dns)[text=приватный DNS]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef}.
+      - **DNS-имя**: имя, по которому можно обратиться к ВМ через [приватный DNS](../../../../../networks/dns/instructions/private-dns#dns-private-dns).
       - **Задать IP-адрес**: включите, чтобы задать конкретный IP-адрес из пула адресов подсети.
 
-   1. **Настройки Firewall**: укажите нужные группы безопасности. Подробнее в разделе {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups)[text=Группы безопасности]}.
+   1. **Настройки Firewall**: укажите нужные группы безопасности. Подробнее в разделе [Группы безопасности](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups).
 
 1. Нажмите кнопку **Сохранить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
 
-### {heading(Подключение к существующему порту)[id=iaas-vm-add-net-connect-port]}
+Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+
+### Подключение к существующему порту {params[number=1.1.1;position=prefix;anchor=iaas-vm-add-net-connect-port]}
 
 1. Получите идентификатор виртуальной машины, которую планируется подключить к сети:
 
@@ -75,7 +81,7 @@
    openstack port list --server <ID_ВМ>
    ```
 
-### {heading(Создание нового порта)[id=iaas-vm-add-net-create-port]}
+### Создание нового порта {params[number=1.1.2;position=prefix;anchor=iaas-vm-add-net-create-port]}
 
 1. Получите список сетей и входящих в них подсетей:
 
@@ -121,7 +127,7 @@
 
      Также возможно создать порт с [опциями DHCP](https://github.com/Juniper/contrail-controller/wiki/Extra-DHCP-Options).
 
-     При необходимости {linkto(../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add)[text=установите порту Floating IP-адрес]}.
+     При необходимости [установите порту Floating IP-адрес](../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add).
 
    В результате будет выведен идентификатор созданного порта и другая информация о нем.
 
@@ -143,17 +149,21 @@
    openstack port list --server <ID_ВМ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление сети ВМ {params[number=1.2;position=prefix;anchor=iaas-vm-add-net-delete]}
 
-## {heading(Удаление сети ВМ)[id=iaas-vm-add-net-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Выберите нужную ВМ и перейдите на вкладку **Сети**.
 1. Выполните одно из действий для нужной сети:
@@ -163,13 +173,14 @@
 
 1. В появившемся окне нажмите кнопку **Подтвердить**.
 
-Подключение сети к ВМ будет удалено, но созданный ранее порт останется в статусе **Не подключен**. Подробнее об удалении портов в разделе {linkto(../../../../../networks/vnet/instructions/ports#vnet-ports)[text=Управление портами]}.
+Подключение сети к ВМ будет удалено, но созданный ранее порт останется в статусе **Не подключен**. Подробнее об удалении портов в разделе [Управление портами](../../../../../networks/vnet/instructions/ports#vnet-ports).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Получите ID виртуальной машины:
 
    ```console
@@ -188,6 +199,5 @@
    openstack port delete <ИМЯ_ИЛИ_ID_ПОРТА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

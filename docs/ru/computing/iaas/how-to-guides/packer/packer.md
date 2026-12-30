@@ -1,45 +1,58 @@
-# {heading(Создание образа с помощью Packer)[id=iaas-packer]}
+# Создание образа с помощью Packer {params[number=1;position=prefix;anchor=iaas-packer]}
 
-Packer позволяет сконструировать новый образ ВМ на основе базового образа с желаемой гостевой ОС и любого из предустановленных в {var(cloud)} {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=шаблонов конфигурации]}. Параметры нового образа задаются при помощи конфигурационного файла Packer. 
+Packer позволяет сконструировать новый образ ВМ на основе базового образа с желаемой гостевой ОС и любого из предустановленных в VK Cloud [шаблонов конфигурации](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor). Параметры нового образа задаются при помощи конфигурационного файла Packer. 
 
 В качестве примера будет использован образ ОС Альт Сервер 10 в формате QCOW2.
 
-## {heading(Подготовительные шаги)[id=iaas-packer-preparatory-steps]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=iaas-packer-preparatory-steps]}
 
 1. [Установите](https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli) последнюю версию Packer.
 
-   {note:info}
-   Вы можете скачать Packer с [зеркала](https://hashicorp-releases.mcs.mail.ru/packer/) {var(cloud)}.
-   {/note}
+   <info>
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+   
+   Вы можете скачать Packer с [зеркала](https://hashicorp-releases.mcs.mail.ru/packer/) VK Cloud.
+   
+
+   </info>
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. [Загрузите образ](http://ftp.altlinux.org/pub/distributions/ALTLinux/p10/images/cloud/x86_64/) ОС Альт Сервер 10 локально (файл `alt-p10-cloud-x86_64.qcow2`).
 
-## {heading(1. Конвертируйте образ в формат RAW)[id=iaas-packer-convert-image]}
+## 1. Конвертируйте образ в формат RAW {params[number=1.2;position=prefix;anchor=iaas-packer-convert-image]}
 
 Используйте утилиту `qemu-img`:
 
 1. Установите `qemu-img`, если это не сделано ранее:
 
-   {tabs}
-
-   {tab(RHEL/Centos)}
+   <tabs>
+   <tablist>
+   <tab>RHEL/Centos</tab>
+   <tab>Ubuntu</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo yum install qemu-img
    ```
 
-   {/tab}
-
-   {tab(Ubuntu)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt install qemu-utils
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Запустите конвертацию файла с помощью команды:
 
@@ -49,11 +62,11 @@ Packer позволяет сконструировать новый образ �
 
    Синтаксис команды конвертации приведен в [официальной документации QEMU](https://www.qemu.org/docs/master/tools/qemu-img.html).
 
-## {heading(2. Загрузите базовый образ в облако)[id=iaas-packer-download-base-image]}
+## 2. Загрузите базовый образ в облако {params[number=1.3;position=prefix;anchor=iaas-packer-download-base-image]}
 
-Импортируйте образ по {linkto(../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import)[text=инструкции]}.
+Импортируйте образ по [инструкции](../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import).
 
-## {heading(3. Создайте конфигурационный Packer-файл)[id=iaas-packer-create-config-file]}
+## 3. Создайте конфигурационный Packer-файл {params[number=1.4;position=prefix;anchor=iaas-packer-create-config-file]}
 
 1. Выполните команду поиска сетей и скопируйте идентификатор нужной внешней сети:
 
@@ -70,7 +83,7 @@ Packer позволяет сконструировать новый образ �
 1. Запишите полученные значения в переменные:
 
    ```console
-   export NET_ID=<ID_СЕТИ>
+   export NETWORK_ID=<ID_СЕТИ>
    export SOURCE_IMAGE=<ID_ОБРАЗА>
    ```
 
@@ -81,13 +94,19 @@ Packer позволяет сконструировать новый образ �
 
 1. Выберите желаемый шаблон конфигурации для нового образа ВМ.
 
-   {note:info}
-   Актуальные шаблоны конфигурации представлены {ifdef(public)}на [странице создания ВМ](https://msk.cloud.vk.ru/app/services/infra/servers/add) личного кабинета {var(cloud)} в списке **Тип виртуальной машины**{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}в разделе {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=%text]}{/ifdef}.
-   {/note}
+   <info>
+
+   
+   Актуальные шаблоны конфигурации представлены на [странице создания ВМ](https://msk.cloud.vk.ru/app/services/infra/servers/add) личного кабинета VK Cloud в списке **Тип виртуальной машины**.
+   
+
+   </info>
 
 1. Создайте файл `altlinux.pkr.hcl`. Укажите имя выбранного шаблона конфигурации в параметре `flavor`.
 
-   {cut(altlinux.pkr.hcl)}
+   <details>
+   <summary>altlinux.pkr.hcl</summary>
+
 
    ```hcl
    variable "network_id" {
@@ -137,11 +156,16 @@ Packer позволяет сконструировать новый образ �
    }
    ```
 
-   {note:info}
-   При создании ВМ указывайте зону доступности, в которой должен быть создан диск. Подробная информация о синтаксисе конфигурационного файла в [официальной документации Packer](https://developer.hashicorp.com/packer/docs/templates/hcl_templates).
-   {/note}
+   <info>
 
-   {/cut}
+   
+   При создании ВМ указывайте зону доступности, в которой должен быть создан диск. Подробная информация о синтаксисе конфигурационного файла в [официальной документации Packer](https://developer.hashicorp.com/packer/docs/templates/hcl_templates).
+   
+
+   </info>
+
+   
+   </details>
 
 1. Проверьте созданную конфигурацию с помощью команды:
 
@@ -149,7 +173,7 @@ Packer позволяет сконструировать новый образ �
    packer validate altlinux.pkr.hcl
    ```
 
-## {heading(4. Загрузите подготовленный образ в облако)[id=iaas-packer-download-prepare-image]}
+## 4. Загрузите подготовленный образ в облако {params[number=1.5;position=prefix;anchor=iaas-packer-download-prepare-image]}
 
 1. Запустите создание образа с помощью команды:
 
@@ -166,9 +190,9 @@ Packer позволяет сконструировать новый образ �
 
 1. Запишите идентификатор `c6320138-035f-40d8-XXXX-e814edb2ce5f` — он понадобится на следующем шаге.
 
-## {heading(5. Завершите настройку образа)[id=iaas-packer-settings-end]}
+## 5. Завершите настройку образа {params[number=1.6;position=prefix;anchor=iaas-packer-settings-end]}
 
-1. Установите {ifdef(public)}{linkto(../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata)[text=метатеги]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}метатеги{/ifdef} созданному образу с помощью команды:
+1. Установите [метатеги](../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata) созданному образу с помощью команды:
 
    ```console
    openstack image set \
@@ -177,29 +201,36 @@ Packer позволяет сконструировать новый образ �
        --property mcs_name='Alt Linux 10' \
        c6320138-035f-40d8-XXXX-e814edb2ce5f
    ```
-   Используйте идентификатор, скопированный на {linkto(#iaas-packer-download-prepare-image)[text=шаге 4]}.
+   Используйте идентификатор, скопированный на [шаге 4](#iaas-packer-download-prepare-image).
 
 1. Убедитесь, что образ корректно отображается.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   <tab>OpenStack CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Личный кабинет)}
-
-   1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
    1. Перейдите в раздел **Облачные вычисления** → **Образы**.
    1. Найдите образ в списке и нажмите на него. Откроется страница образа.
 
    Образ также станет доступен при создании ВМ.
 
-   {/tab}
-
-   {tab(OpenStack CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack image show c6320138-035f-40d8-XXXX-e814edb2ce5f
    ```
 
-   {ifdef(public)}
    Результат выполнения команды:
 
    ```console
@@ -226,12 +257,13 @@ Packer позволяет сконструировать новый образ �
    | visibility       | private                                              |
    +------------------+------------------------------------------------------+
    ```
-   {/ifdef}
+   
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Удалите неиспользуемые ресурсы {params[number=1.7;position=prefix;anchor=iaas-packer-image-delete]}
 
-## {heading(Удалите неиспользуемые ресурсы)[id=iaas-packer-image-delete]}
-
-Если образ вам больше не нужен, {linkto(../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete)[text=удалите его]}.
+Если образ вам больше не нужен, [удалите его](../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete).

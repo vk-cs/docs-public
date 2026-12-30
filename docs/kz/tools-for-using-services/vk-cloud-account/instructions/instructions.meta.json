@@ -1,14 +1,8 @@
 {
-  "title": "Қадамдық нұсқаулықтар",
-  "shortDescription": "{var(cloud)} аккаунтымен жұмыс",
-  "metaDescription": "VK Cloud аккаунтымен жұмыс.",
-  "sectionTitle": "Қадамдық нұсқаулықтар",
-  "icon": "",
-  "weight": 2,
-  "uuid": "e1ed624b-9991-4828-9a63-4d752802afe7",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Қадамдық нұсқаулықтар",
+    "shortDescription": "VK Cloud аккаунтымен жұмыс",
+    "metaDescription": "VK Cloud аккаунтымен жұмыс.",
+    "sectionTitle": "Қадамдық нұсқаулықтар",
+    "icon": "",
+    "weight": 2
 }

@@ -1,32 +1,48 @@
-# {heading(GPU/vGPU драйверін жою)[id=gpu-instructions-driver-uninstall]}
+# GPU/vGPU драйверін жою {params[number=1;position=prefix;anchor=gpu-instructions-driver-uninstall]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Linux-жүйесіне арналған GPU драйверін жою)[id=gpu-instructions-driver-uninstall-gpu-linux]}
 
-1. GPU бар ВМ-ге {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]}.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Linux-жүйесіне арналған GPU драйверін жою {params[number=1.1;position=prefix;anchor=gpu-instructions-driver-uninstall-gpu-linux]}
+
+1. GPU бар ВМ-ге [қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect).
 1. Драйверді және оның тәуелділіктерін пакеттік менеджерден жойыңыз:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt purge cuda-drivers 'nvidia-driver-*' 'libnvidia-*' 'nvidia-utils-*' 'nvidia-dkms-*' 'nvidia-kernel-*'  'xserver-xorg-video-nvidia*' 'nvidia-settings'
    sudo apt autoremove --purge
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf remove 'nvidia-driver*' 'nvidia-kmod*' 'cuda-drivers*' 'akmod-nvidia*' 'kmod-nvidia*' 'xorg-x11-drv-nvidia*' 'nvidia-settings' 'nvidia-persistenced' 'nvidia-modprobe' 'nvidia-xconfig'
    sudo dnf autoremove
    ```
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. `nvidia-uninstall` немесе `nvidia-installer --uninstall` командасын іске қосыңыз.
 
@@ -38,9 +54,9 @@
 
 1. ВМ-ды қайта іске қосыңыз.
 
-## {heading(Linux-жүйесіне арналған vGPU драйверін жою)[id=gpu-instructions-driver-uninstall-vgpu-linux]}
+## Linux-жүйесіне арналған vGPU драйверін жою {params[number=1.2;position=prefix;anchor=gpu-instructions-driver-uninstall-vgpu-linux]}
 
-1. vGPU бар ВМ-ге {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]}.
+1. vGPU бар ВМ-ге [қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect).
 1. Драйверді жойыңыз:
 
    ```console
@@ -49,9 +65,9 @@
 
 1. ВМ-ды қайта іске қосыңыз.
 
-## {heading(Windows-жүйесіне арналған GPU/vGPU драйверін жою)[id=gpu-instructions-driver-uninstall-vgpu-windows]}
+## Windows-жүйесіне арналған GPU/vGPU драйверін жою {params[number=1.3;position=prefix;anchor=gpu-instructions-driver-uninstall-vgpu-windows]}
 
-1. vGPU бар ВМ-ге {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]}.
+1. vGPU бар ВМ-ге [қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect).
 1. WIN + X пернелер тіркесімін басыңыз.
 1. `appwiz.cpl` деп теріп, ENTER пернесін басыңыз.
 1. `NVIDIA Corporation` шығарушысының барлық компоненттерін жойыңыз.

@@ -1,6 +1,13 @@
-# {heading(ВМді резервтік көшіру жұмыс істемейді)[id=backup-vm-backup-unavailable]}
+# ВМді резервтік көшіру жұмыс істемейді {params[number=1;position=prefix;anchor=backup-vm-backup-unavailable]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ВМдің резервтік көшірмесін жасау мүмкін емес:
 
@@ -12,11 +19,16 @@
 - ВМде резервтік көшіру үшін қажетті метадеректер жоқ. Мысал: ВМ жүктелген образдан жасалған немесе Хайстекс көмегімен миграцияланған.
 - Резервтік көшірме алынған сәтте дискілік жүйеге жоғары жүктеме түседі.
 
-### {heading(Шешім)[id=backup-vm-backup-unavailable-solution]}
+### Шешім {params[anchor=backup-vm-backup-unavailable-solution]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>ВМ жүктелмеген және оны қайта жасауға болады</tab>
+<tab>ВМ жүктелген және оны қайта жасауға болмайды</tab>
+</tablist>
+<tabpanel>
 
-{tab(ВМ жүктелмеген және оны қайта жасауға болады)}
+
 
 1. ВМнің образына метадеректерді қосыңыз:
 
@@ -27,31 +39,41 @@
 1. ВМді образдан қайта жасаңыз.
 1. ВМге QEMU госттік агентін орнатыңыз (`qemu-guest-agent` пакеті):
 
-   {tabs}
-
-   {tab(Ubuntu, Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu, Debian</tab>
+   <tab>CentOS</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    apt-get install qemu-guest-agent
    ```
 
-   {/tab}
-
-   {tab(CentOS)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    yum install qemu-guest-agent
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. ВМді резервтік көшіру жұмыс істейтінін тексеріңіз. Егер мәселе сақталса, [техникалық қолдау көрсету қызметіне](/kz/contacts) жүгініңіз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(ВМ жүктелген және оны қайта жасауға болмайды)}
+
 
 1. ВМнің дискісіне метадеректерді қосыңыз:
 
@@ -76,26 +98,34 @@
 
 1. ВМге QEMU госттік агентін орнатыңыз (`qemu-guest-agent` пакеті):
 
-   {tabs}
-
-   {tab(Ubuntu, Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu, Debian</tab>
+   <tab>CentOS</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    apt-get install qemu-guest-agent
    ```
-   {/tab}
-
-   {tab(CentOS)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    yum install qemu-guest-agent
    ```
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. ВМді резервтік көшіру жұмыс істейтінін тексеріңіз. Егер мәселе сақталса, [техникалық қолдау көрсету қызметіне](/kz/contacts) жүгініңіз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

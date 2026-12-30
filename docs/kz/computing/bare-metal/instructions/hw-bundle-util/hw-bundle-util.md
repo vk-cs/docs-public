@@ -1,37 +1,58 @@
-# {heading(hw-bundle-util утилитасымен диагностикалық деректерді жинау)[id=bare-metal-instructions-hw-bundle-util]}
+# hw-bundle-util утилитасымен диагностикалық деректерді жинау {params[number=1;position=prefix;anchor=bare-metal-instructions-hw-bundle-util]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Bare Metal серверінің диагностикалық деректерін жинау үшін {linkto(../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util)[text=hw-bundle-util утилитасы]} пайдаланылады.
 
-1. `hw-bundle-util` пайдаланатын {linkto(../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util-collect)[text=көмекші утилиталары]} бар жетіспейтін пакеттерді орнатыңыз:
+<info>
 
-   {tabs}
 
-   {tab(Red Hat Enterprise Linux)}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Bare Metal серверінің диагностикалық деректерін жинау үшін [hw-bundle-util утилитасы](../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util) пайдаланылады.
+
+1. `hw-bundle-util` пайдаланатын [көмекші утилиталары](../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util-collect) бар жетіспейтін пакеттерді орнатыңыз:
+
+   <tabs>
+   <tablist>
+   <tab>Red Hat Enterprise Linux</tab>
+   <tab>Ubuntu/Debian</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf install -y dmidecode ethtool bind-utils smartmontools rasdaemon edac-utils
    ```
 
-   {/tab}
-
-   {tab(Ubuntu/Debian)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt update && \
    sudo apt install -y dmidecode ethtool dnsutils smartmontools rasdaemon edac-utils
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Утилитасы бар архивті жүктеп алып, оны ашыңыз, содан кейін файлға орындау құқығын беріңіз. Серверіңіздің архитектурасына сәйкес команданы таңдаңыз:
 
-   {tabs}
-
-   {tab(amd64)}
+   <tabs>
+   <tablist>
+   <tab>amd64</tab>
+   <tab>arm64</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    curl -fLO https://bm-hw-testing-util-art.hb.ru-msk.vkcloud-storage.ru/hw-bundle-util/latest/hw-bundle-util_linux_amd64.tar.gz && \
@@ -39,9 +60,12 @@ Bare Metal серверінің диагностикалық деректері�
    chmod +x ./hw-bundle-util
    ```
 
-   {/tab}
-
-   {tab(arm64)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    curl -fLO https://bm-hw-testing-util-art.hb.ru-msk.vkcloud-storage.ru/hw-bundle-util/latest/hw-bundle-util_linux_arm64.tar.gz && \
@@ -49,11 +73,12 @@ Bare Metal серверінің диагностикалық деректері�
    chmod +x ./hw-bundle-util
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-1. `hw-bundle-util` утилитасын қажетті {linkto(../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util-launch)[text=параметрлермен]} іске қосыңыз. Қосымша параметрлерсіз іске қосқанда `hw-bundle-util` орындалатын файлының жанында `bmaas-bundle.tar.gz` архиві жасалады. Мұндай файл бұрыннан бар болса, ол қайта жазылады.
+1. `hw-bundle-util` утилитасын қажетті [параметрлермен](../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util-launch) іске қосыңыз. Қосымша параметрлерсіз іске қосқанда `hw-bundle-util` орындалатын файлының жанында `bmaas-bundle.tar.gz` архиві жасалады. Мұндай файл бұрыннан бар болса, ол қайта жазылады.
 
    Ең толық диагностикалық деректерді алу үшін `hw-bundle-util` утилитасын `sudo` командасы арқылы суперпайдаланушы құқықтарымен іске қосу ұсынылады:
 
@@ -62,7 +87,7 @@ Bare Metal серверінің диагностикалық деректері�
    ```
 
 1. `hw-bundle-util` жұмысының аяқталуын күтіңіз.
-1. {linkto(../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util-exit-codes)[text=Қайтару кодын]} тексеріңіз:
+1. [Қайтару кодын](../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util-exit-codes) тексеріңіз:
 
    ```console
    echo $?
@@ -76,4 +101,4 @@ Bare Metal серверінің диагностикалық деректері�
    tar -xvf bmaas-bundle.tar.gz
    ```
 
-1. Қажетті файлдарды тексеріңіз. Есеп мазмұны туралы толық ақпарат — {linkto(../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util-report)[text=%text]} бөлімінде.
+1. Қажетті файлдарды тексеріңіз. Есеп мазмұны туралы толық ақпарат — [Есеп мазмұны](../../concepts/hw-bundle-util#bare-metal-concepts-hw-bundle-util-report) бөлімінде.

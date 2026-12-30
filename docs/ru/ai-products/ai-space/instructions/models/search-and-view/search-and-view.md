@@ -1,10 +1,41 @@
-# {heading(Просмотр информации о модели)[id=ai-space-instructions-models-view]}
+# Просмотр информации о модели {params[number=1;position=prefix;anchor=ai-space-instructions-models-view]}
 
-В VK AI Space вы можете найти {linkto(../../../concepts/models#ai-space-concepts-models)[text=модель]} в каталоге и посмотреть ее {linkto(../../../concepts/models#ai-space-concepts-models-card)[text=характеристики]}: цену, размер контекста и результаты бенчмарков.
+В VK AI Space вы можете найти [модель](../../../concepts/models#ai-space-concepts-models) в каталоге и посмотреть ее [характеристики](../../../concepts/models#ai-space-concepts-models-card): цену, размер контекста и результаты бенчмарков.
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на название проекта в шапке страницы и в списке **Проекты** выберите нужный проект.
 1. В разделе **Модели** перейдите на вкладку **Парк моделей**.

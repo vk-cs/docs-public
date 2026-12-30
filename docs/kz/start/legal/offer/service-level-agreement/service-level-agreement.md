@@ -1,4 +1,11 @@
-# {heading(Қызмет көрсету деңгейі туралы келісім)[id=start-legal-service-level-agreement]}
+# Қызмет көрсету деңгейі туралы келісім {params[number=1;position=prefix;anchor=start-legal-service-level-agreement]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

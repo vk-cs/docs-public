@@ -1,12 +1,19 @@
-# {heading(VPN tunnel does not work)[id=vnet-vpn-tunnel-psk]}
+# VPN tunnel does not work {params[number=1;position=prefix;anchor=vnet-vpn-tunnel-psk]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 If a created VPN tunnel is in the `DOWN` status and does not start working after a reboot, the cause may be the use of special characters in the pre-shared key (PSK).
 
 When creating a pre-shared key, you can use the special characters `-`, `+`, `&`, `!`, `@`, `#`, `$`, `%`, `^`, `*`, `(`, `)`, `,`, `.`, `:`, `;`, `_`, `=`, `<`, `>`, `{`, `}`, `/`, but some of them, such as `#`, `&`, or `{`, may be interpreted by the operating system. In this case, the key will be incorrect, and the VPN tunnel will not work.
 
-### {heading(Solution)[id=vnet-vpn-tunnel-psk-resolve]}
+### Solution {params[anchor=vnet-vpn-tunnel-psk-resolve]}
 
 1. On the client network side, escape the key contained in the `/etc/ipsec.secrets` file using double quotes `"`.
 

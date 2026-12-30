@@ -1,14 +1,19 @@
-# {heading(Switch port monitoring)[id=directconnect-port-monitoring]}
+# Switch port monitoring {params[number=1;position=prefix;anchor=directconnect-port-monitoring]}
 
-## {heading(Viewing switch port status)[id=directconnect-port-state]}
+## Viewing switch port status {params[number=1.1;position=prefix;anchor=directconnect-port-state]}
 
 You can obtain the parameters of switch ports used to connect to the Cloud Direct Connect service via the management console or by making an API request.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management Console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management Console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Select a project.
 1. Navigate to the **Virtual Networks** → **Direct Connect** section.
 
@@ -24,9 +29,10 @@ You can obtain the parameters of switch ports used to connect to the Cloud Direc
    - incoming and outgoing traffic rate in packets per second
    - optical power of the incoming and outgoing signal
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
+
 
 1. [Activate](../../../../tools-for-using-services/api/rest-api/enable-api) API access.
 1. Install [cURL](https://curl.se) and [jq](https://jqlang.org/) utilities if they are not already installed.
@@ -41,7 +47,9 @@ You can obtain the parameters of switch ports used to connect to the Cloud Direc
 
 1. Record the value of the `uuid` parameter from the received response.
 
-   {cut(Response Example)}
+   <details>
+   <summary>Response Example</summary>
+
 
    ```json
 
@@ -79,7 +87,8 @@ You can obtain the parameters of switch ports used to connect to the Cloud Direc
 
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Get detailed data about the port:
 
@@ -89,7 +98,9 @@ You can obtain the parameters of switch ports used to connect to the Cloud Direc
 
    Here `connectionUuid` is the value of the `uuid` parameter obtained when requesting the list of connections.
 
-   {cut(Response Example)}
+   <details>
+   <summary>Response Example</summary>
+
 
    ```json
    {
@@ -145,23 +156,30 @@ You can obtain the parameters of switch ports used to connect to the Cloud Direc
    - `rx_power` — optical power of the incoming signal
    - `tx_power` — optical power of the outgoing signal
 
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Optical power may not be displayed if the switch does not support transmitting this parameter.
-{/note}
 
-## {heading(Viewing status dashboards)[id=directconnect-port-dashboards]}
+</info>
 
-{tabs}
+## Viewing status dashboards {params[number=1.2;position=prefix;anchor=directconnect-port-dashboards]}
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Select a project.
 1. Navigate to the **Virtual Networks** → **Direct Connect** section.
 
@@ -177,10 +195,13 @@ Optical power may not be displayed if the switch does not support transmitting t
    - incoming and outgoing traffic rate in bits per second
    - incoming and outgoing traffic rate in packets per second
    - optical power of incoming and outgoing signals
-{/tab}
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-{note:info}
+<info>
+
+
 Port status changes are also recorded in the [event log](../../../../monitoring-services/event-log/instructions/view-event-log) of the Cloud Audit service.
-{/note}
+
+</info>

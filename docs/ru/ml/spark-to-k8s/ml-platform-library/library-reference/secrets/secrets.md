@@ -1,72 +1,101 @@
-# {heading(Работа с секретами)[id=mlspark-library-reference-secrets]}
+# Работа с секретами {params[number=1;position=prefix;anchor=mlspark-library-reference-secrets]}
 
 Эти методы позволяют работать с секретами кластера Kubernetes в сервисе Managed Containers, который обеспечивает работу кластера Managed Spark. [Секреты Kubernetes](https://kubernetes.io/docs/concepts/configuration/secret/) позволяют организовать безопасное хранение и использование чувствительных данных, которые могут понадобиться во время выполнения задания Spark.
 
-## {heading(create_secret_from_yaml)[id=mlspark-library-reference-secrets-create_secret_from_yaml]}
+## create_secret_from_yaml {params[number=1.1;position=prefix;anchor=mlspark-library-reference-secrets-create_secret_from_yaml]}
 
 Создать секрет в указанном пространстве имен на основе предоставленного манифеста. Манифест должен быть в формате YAML.
 
-Необходимая роль токена: `Администратор`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
+Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-secrets-create_secret_from_yaml-arguments]}
+### Аргументы метода {params[number=1.1.1;position=prefix;anchor=mlspark-library-reference-secrets-create_secret_from_yaml-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор кластера Managed Spark, в котором нужно создать секрет. Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`secret_yaml_path`
 
-(обязательный)
-|`str`
-|Идентификатор кластера Managed Spark, в котором нужно создать секрет. Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Путь к YAML-файлу с манифестом</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-|`secret_yaml_path`
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором нужно создать секрет. Это пространство имен должно существовать, иначе секрет не будет создан.
 
-(обязательный)
-|`str`
-|Путь к YAML-файлу с манифестом
+Если опустить этот аргумент при вызове метода, то будет использовано значение по умолчанию: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`namespace`
-
-(необязательный)
-|`str`
-|Имя пространства имен, в котором нужно создать секрет. Это пространство имен должно существовать, иначе секрет не будет создан.
-
-Если опустить этот аргумент при вызове метода, то будет использовано значение по умолчанию: `default`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-secrets-create_secret_from_yaml-result]}
+### Возвращаемое значение {params[number=1.1.2;position=prefix;anchor=mlspark-library-reference-secrets-create_secret_from_yaml-result]}
 
 Объект класса `K8sSecret` с информацией о созданном секрете.
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Поле
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Поле</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя секрета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тип секрета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором находится секрет</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`dict[str,str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Данные секрета в виде пар `ключ: значение`. Для безопасности данные не выводятся в открытом виде</p></td>
+</tr>
+</tbody>
+</table>
 
-|`name`
-|`str`
-|Имя секрета
+### Сигнатура метода и пример использования {params[number=1.1.3;position=prefix;anchor=mlspark-library-reference-secrets-create_secret_from_yaml-signature]}
 
-|`type`
-|`str`
-|Тип секрета
+<details>
+<summary>Сигнатура метода</summary>
 
-|`namespace`
-|`str`
-|Имя пространства имен, в котором находится секрет
-
-|`data`
-|`dict[str,str]`
-|Данные секрета в виде пар `ключ: значение`. Для безопасности данные не выводятся в открытом виде
-|===
-
-### {heading(Сигнатура метода и пример использования)[id=mlspark-library-reference-secrets-create_secret_from_yaml-signature]}
-
-{cut(Сигнатура метода)}
 
 ```python
 create_secret_from_yaml(cluster_id: str,
@@ -75,20 +104,24 @@ create_secret_from_yaml(cluster_id: str,
                         **kwargs
                        ) -> mlplatform_client.serializers.spark_proxy.K8sSecret
 ```
-{/cut}
+</details>
 
-{cut(Пример использования метода)}
+<details>
+<summary>Пример использования метода</summary>
 
-{note:err}
+
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
-При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../authz#mlspark-library-authz)[text=Подробнее про токены]}.
+При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор`, если это еще не сделано.
+1. [Установите библиотеку](../../install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../authz#mlspark-library-authz) с ролью `Администратор`, если это еще не сделано.
 1. Выполните скрипт Python:
 
    ```python
@@ -104,49 +137,62 @@ create_secret_from_yaml(cluster_id: str,
    
    print(secret)
    ```
+</details>
 
-{/cut}
-
-## {heading(list_secrets)[id=mlspark-library-reference-secrets-list_secrets]}
+## list_secrets {params[number=1.2;position=prefix;anchor=mlspark-library-reference-secrets-list_secrets]}
 
 Получить список имен секретов в указанном пространстве имен.
 
 Чтобы получить детальную информацию об отдельном секрете из списка, используйте метод [get_secret_detail](#mlspark-library-reference-secrets-get_secret_detail).
 
-Необходимая роль токена: `Администратор` или `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
+Необходимая роль токена: `Администратор` или `Пользователь`. [Подробнее о ролях токенов](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-secrets-list_secrets-arguments]}
+### Аргументы метода {params[number=1.2.1;position=prefix;anchor=mlspark-library-reference-secrets-list_secrets-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор кластера Managed Spark, для которого нужно получить список секретов.
 
-(необязательный)
-|`str`
-|Идентификатор кластера Managed Spark, для которого нужно получить список секретов.
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, из которого нужно получить список секретов.
 
-|`namespace`
+Если опустить этот аргумент при вызове метода, то будет использовано значение по умолчанию: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-(необязательный)
-|`str`
-|Имя пространства имен, из которого нужно получить список секретов.
-
-Если опустить этот аргумент при вызове метода, то будет использовано значение по умолчанию: `default`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-secrets-list_secrets-result]}
+### Возвращаемое значение {params[number=1.2.2;position=prefix;anchor=mlspark-library-reference-secrets-list_secrets-result]}
 
 Объект класса `K8sObjectNamesList`, который содержит в себе список имен секретов.
 
-### {heading(Сигнатура метода и пример использования)[id=mlspark-library-reference-secrets-list_secrets-signature]}
+### Сигнатура метода и пример использования {params[number=1.2.3;position=prefix;anchor=mlspark-library-reference-secrets-list_secrets-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 list_secrets(cluster_id: str,
@@ -154,21 +200,24 @@ list_secrets(cluster_id: str,
              **kwargs
             ) -> mlplatform_client.serializers.spark_proxy.K8sObjectNamesList[str]
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
-При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../authz#mlspark-library-authz)[text=Подробнее про токены]}.
+При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор` или `Пользователь`, если это еще не сделано.
+1. [Установите библиотеку](../../install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../authz#mlspark-library-authz) с ролью `Администратор` или `Пользователь`, если это еще не сделано.
 1. Выполните скрипт Python:
 
    ```python
@@ -185,80 +234,108 @@ list_secrets(cluster_id: str,
    ```
 
    В случае успеха будут выведен список секретов в пространстве имен `default`.
+</details>
 
-{/cut}
-
-## {heading(get_secret_detail)[id=mlspark-library-reference-secrets-get_secret_detail]}
+## get_secret_detail {params[number=1.3;position=prefix;anchor=mlspark-library-reference-secrets-get_secret_detail]}
 
 Получить подробную информацию о [секрете Kubernetes](https://kubernetes.io/docs/concepts/configuration/secret/) по его имени.
 
-Необходимая роль токена: `Администратор` или `Пользователь`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
+Необходимая роль токена: `Администратор` или `Пользователь`. [Подробнее о ролях токенов](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-secrets-get_secret_detail-arguments]}
+### Аргументы метода {params[number=1.3.1;position=prefix;anchor=mlspark-library-reference-secrets-get_secret_detail-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор кластера Managed Spark, для которого нужно получить информацию о секрете.
 
-(обязательный)
-|`str`
-|Идентификатор кластера Managed Spark, для которого нужно получить информацию о секрете.
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`secret_name`
 
-Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя секрета, информацию о котором нужно получить.
 
-|`secret_name`
+Список имен секретов можно получить с помощью метода [list_secrets](#mlspark-library-reference-secrets-list_secrets)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-(обязательный)
-|`str`
-|Имя секрета, информацию о котором нужно получить.
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором находится секрет.
 
-Список имен секретов можно получить с помощью метода [list_secrets](#mlspark-library-reference-secrets-list_secrets)
+Если опустить этот аргумент при вызове метода, то будет использовано значение по умолчанию: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`namespace`
-
-(необязательный)
-|`str`
-|Имя пространства имен, в котором находится секрет.
-
-Если опустить этот аргумент при вызове метода, то будет использовано значение по умолчанию: `default`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-secrets-get_secret_detail-result]}
+### Возвращаемое значение {params[number=1.3.2;position=prefix;anchor=mlspark-library-reference-secrets-get_secret_detail-result]}
 
 Объект класса `K8sSecret` с информацией о секрете.
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Поле
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Поле</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя секрета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тип секрета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором находится секрет</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`data`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`dict[str,str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Данные секрета в виде пар `ключ: значение`.
 
-|`name`
-|`str`
-|Имя секрета
+Для безопасности данные не выводятся в открытом виде</p></td>
+</tr>
+</tbody>
+</table>
 
-|`type`
-|`str`
-|Тип секрета
+### Сигнатура метода и пример использования {params[number=1.3.3;position=prefix;anchor=mlspark-library-reference-secrets-get_secret_detail-signature]}
 
-|`namespace`
-|`str`
-|Имя пространства имен, в котором находится секрет
+<details>
+<summary>Сигнатура метода</summary>
 
-|`data`
-|`dict[str,str]`
-|Данные секрета в виде пар `ключ: значение`.
-
-Для безопасности данные не выводятся в открытом виде
-|===
-
-### {heading(Сигнатура метода и пример использования)[id=mlspark-library-reference-secrets-get_secret_detail-signature]}
-
-{cut(Сигнатура метода)}
 
 ```python
 get_secret_detail(cluster_id: str,
@@ -267,21 +344,24 @@ get_secret_detail(cluster_id: str,
                   **kwargs
                  ) -> mlplatform_client.serializers.spark_proxy.K8sSecret
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
-При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../authz#mlspark-library-authz)[text=Подробнее про токены]}.
+При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор` или `Пользователь`, если это еще не сделано.
+1. [Установите библиотеку](../../install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../authz#mlspark-library-authz) с ролью `Администратор` или `Пользователь`, если это еще не сделано.
 1. Выполните скрипт Python:
 
    ```python
@@ -299,55 +379,69 @@ get_secret_detail(cluster_id: str,
    ```
 
    В случае успеха будет выведена информация о секрете `sample-secret`.
+</details>
 
-{/cut}
-
-## {heading(delete_secret)[id=mlspark-library-reference-secrets-delete_secret]}
+## delete_secret {params[number=1.4;position=prefix;anchor=mlspark-library-reference-secrets-delete_secret]}
 
 Удалить секрет по его имени.
 
-Необходимая роль токена: `Администратор`. {linkto(../../authz#mlspark-library-authz)[text=Подробнее о ролях токенов]}.
+Необходимая роль токена: `Администратор`. [Подробнее о ролях токенов](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-secrets-delete_secret-arguments]}
+### Аргументы метода {params[number=1.4.1;position=prefix;anchor=mlspark-library-reference-secrets-delete_secret-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Тип
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Тип</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор кластера Managed Spark, для которого нужно получить информацию о секрете.
 
-(обязательный)
-|`str`
-|Идентификатор кластера Managed Spark, для которого нужно получить информацию о секрете.
+Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`secret_name`
 
-Список кластеров Managed Spark и их идентификаторов можно получить с помощью метода [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters)
+(обязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя секрета, который нужно удалить.
 
-|`secret_name`
+Список имен секретов можно получить с помощью метода [list_secrets](#mlspark-library-reference-secrets-list_secrets)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`namespace`
 
-(обязательный)
-|`str`
-|Имя секрета, который нужно удалить.
+(необязательный)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Имя пространства имен, в котором находится секрет.
 
-Список имен секретов можно получить с помощью метода [list_secrets](#mlspark-library-reference-secrets-list_secrets)
+Если опустить этот аргумент при вызове метода, то будет использовано значение по умолчанию: `default`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`namespace`
-
-(необязательный)
-|`str`
-|Имя пространства имен, в котором находится секрет.
-
-Если опустить этот аргумент при вызове метода, то будет использовано значение по умолчанию: `default`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-secrets-delete_secret-result]}
+### Возвращаемое значение {params[number=1.4.2;position=prefix;anchor=mlspark-library-reference-secrets-delete_secret-result]}
 
 Возвращаемого значения нет.
 
-### {heading(Сигнатура метода и пример использования)[id=mlspark-library-reference-secrets-delete_secret-signature]}
+### Сигнатура метода и пример использования {params[number=1.4.3;position=prefix;anchor=mlspark-library-reference-secrets-delete_secret-signature]}
 
-{cut(Сигнатура метода)}
+<details>
+<summary>Сигнатура метода</summary>
+
 
 ```python
 delete_secret(cluster_id: str,
@@ -355,21 +449,24 @@ delete_secret(cluster_id: str,
               namespace: str = 'default',
               **kwargs)
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример использования метода</summary>
 
-{cut(Пример использования метода)}
 
-{note:err}
+<err>
+
+
 
 Для простоты значение токена доступа указано в примере скрипта Python.
 
-При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../authz#mlspark-library-authz)[text=Подробнее про токены]}.
+При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Установите библиотеку]}, если это еще не сделано.
-1. {linkto(../../authz#mlspark-library-authz)[text=Создайте токен доступа]} с ролью `Администратор`, если это еще не сделано.
+1. [Установите библиотеку](../../install#mlspark-library-install), если это еще не сделано.
+1. [Создайте токен доступа](../../authz#mlspark-library-authz) с ролью `Администратор`, если это еще не сделано.
 1. Выполните скрипт Python:
 
    ```python
@@ -385,5 +482,4 @@ delete_secret(cluster_id: str,
    ```
 
    Секрет будет удален из кластера Managed Spark. Это можно проверить с помощью метода [list_secrets](#mlspark-library-reference-secrets-list_secrets).
-
-{/cut}
+</details>

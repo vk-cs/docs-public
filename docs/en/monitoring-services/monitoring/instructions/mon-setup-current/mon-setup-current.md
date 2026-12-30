@@ -19,9 +19,14 @@ If the **Configuring monitoring** tab is missing:
 1. [Connect](/en/computing/iaas/instructions/vm/vm-connect) to the virtual machine.
 1. Run the command:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   <tab>Windows (powershell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    curl \
@@ -31,9 +36,12 @@ If the **Configuring monitoring** tab is missing:
    -X POST  https://mcs.mail.ru/monitoring/templater/v2/project/<Project ID>/link
    ```
 
-   {/tab}
-
-   {tab(Windows (powershell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Place the request body parameters into the `params` variable:
 
@@ -63,34 +71,46 @@ If the **Configuring monitoring** tab is missing:
       -Body $params | Select-Object -Expand Content
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Execute the command from the contents of the response `script` parameter.
 
-   {tabs}
-
-   {tab(Example for Linux)}
+   <tabs>
+   <tablist>
+   <tab>Example for Linux</tab>
+   <tab>Example for Windows (powershell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo curl -s -H 'content-type: application/json' -X POST https://mcs.mail.ru/monitoring/templater/v2/project/<Project ID>/link/XXXXUm5Yb33LJ7otcPnWSUXXXXXXXXXX/instance/<virtual machine ID> | sudo bash
    ```
 
-   {/tab}
-
-   {tab(Example for Windows (powershell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    [Net.SecurityProtocolType]::Tls12; Invoke-WebRequest -Method 'POST' -Headers @{'Content-Type' = 'application/json'} -Uri https://mcs.mail.ru/monitoring/templater/v2/project/<Project ID>/link/XXXXUm5Yb33LJ7otcPnWSUXXXXXXXXXX/instance/<virtual machine ID> | iex
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+<info>
 
-{note:info}
+
 
 Metrics for this VM can be found by the label `host` with the value `hostname` of the VM.
 
-{/note}
+</info>

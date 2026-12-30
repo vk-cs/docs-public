@@ -1,23 +1,36 @@
-# {heading(Снэпшоттармен жұмыс)[id=iaas-fs-snapshots]}
+# Снэпшоттармен жұмыс {params[number=1;position=prefix;anchor=iaas-fs-snapshots]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Снэпшот жасау)[id=iaas-fs-snapshots-creating]}
 
-{tabs}
+<info>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Снэпшот жасау {params[number=1.1;position=prefix;anchor=iaas-fs-snapshots-creating]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті файлдық қойма орналасқан [жобаны](/kz/tools-for-using-services/account/concepts/projects) таңдаңыз.
 1. **Бұлтты есептеулер** → **Файлдық қойма** бөліміне өтіңіз.
 1. Қажетті қойма үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Снэпшот жасау** тармағын таңдаңыз.
 1. (Опционалды) Снэпшот атауын өзгертіп, сипаттама қосыңыз.
 1. **Снэпшот жасау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіп, жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Manila клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#openstack-install-package) көз жеткізіңіз.
@@ -31,24 +44,29 @@
    - `<ИМЯ_СНИМКА>` — жасалатын файлдық қойма снэпшотының атауы.
    - `<ХРАНИЛИЩЕ>` — файлдық қойманың атауы немесе идентификаторы.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Снэпшоттар тізімін алу {params[number=1.2;position=prefix;anchor=iaas-fs-snapshots-getting]}
 
-## {heading(Снэпшоттар тізімін алу)[id=iaas-fs-snapshots-getting]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті файлдық қойма орналасқан [жобаны](/kz/tools-for-using-services/account/concepts/projects) таңдаңыз.
 1. **Бұлтты есептеулер** → **Файлдық қойма** бөліміне өтіңіз.
 1. Қажетті қойма үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Снэпшоттар тізімі** тармағын таңдаңыз. Снэпшоттар туралы ақпарат көрсетіледі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіп, жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Manila клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#openstack-install-package) көз жеткізіңіз.
@@ -60,26 +78,31 @@
 
    Мұнда `<ХРАНИЛИЩЕ>` — файлдық қойманың атауы немесе идентификаторы.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Қойманы снэпшоттан қалпына келтіру {params[number=1.3;position=prefix;anchor=iaas-fs-snapshots-restoring]}
 
-## {heading(Қойманы снэпшоттан қалпына келтіру)[id=iaas-fs-snapshots-restoring]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті файлдық қойма орналасқан [жобаны](/kz/tools-for-using-services/account/concepts/projects) таңдаңыз.
 1. **Бұлтты есептеулер** → **Файлдық қойма** бөліміне өтіңіз.
 1. Қажетті қойма үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Снэпшоттар тізімі** тармағын таңдаңыз.
 1. Қажетті снэпшот үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Файлдық қойманы қалпына келтіру** тармағын таңдаңыз.
 1. **Растау** батырмасын басыңыз. Снэпшоттан жаңа қойма жасау процесі басталады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіп, жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Manila клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#openstack-install-package) көз жеткізіңіз.
@@ -99,26 +122,31 @@
 
    `<ТИП_ХРАНИЛИЩА>`, `<ПРОТОКОЛ>` және `<РАЗМЕР>` мәндері снэпшоттың сәйкес сипаттамаларымен бірдей болуы тиіс.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Снэпшотты жою {params[number=1.4;position=prefix;anchor=iaas-fs-snapshots-deleting]}
 
-## {heading(Снэпшотты жою)[id=iaas-fs-snapshots-deleting]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті файлдық қойма орналасқан [жобаны](/kz/tools-for-using-services/account/concepts/projects) таңдаңыз.
 1. **Бұлтты есептеулер** → **Файлдық қойма** бөліміне өтіңіз.
 1. Қажетті қойма үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Снэпшоттар тізімі** тармағын таңдаңыз.
 1. Қажетті снэпшот үшін ![ ](/kz/assets/more-icon.svg "inline") батырмасын басып, **Снэпшотты жою** тармағын таңдаңыз.
 1. **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіп, жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Manila клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#openstack-install-package) көз жеткізіңіз.
@@ -130,6 +158,5 @@
 
    Мұнда `<СНИМОК>` — жою қажет снэпшоттың атауы немесе идентификаторы.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

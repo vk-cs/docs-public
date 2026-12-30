@@ -18,7 +18,7 @@ Several [counters and graphs](#available_monitoring_metrics) will be displayed:
   On the ruler at the top, you can select the time period of interest for which you want to display data on the charts.
   The default period is 12 hours.
 
-## {heading(Available monitoring metrics)[id=available_monitoring_metrics]}
+## Available monitoring metrics {params[anchor=available_monitoring_metrics]}
 
 ### Counters
 
@@ -44,11 +44,15 @@ Several [counters and graphs](#available_monitoring_metrics) will be displayed:
 
   Replica lag time (in seconds) from the replication source.
 
-  {note:info}
+  <info>
+
+  
 
   This metric is only shown when viewing replica host monitoring data.
 
-  {/note}
+  
+
+  </info>
 
 ### Graphs
 

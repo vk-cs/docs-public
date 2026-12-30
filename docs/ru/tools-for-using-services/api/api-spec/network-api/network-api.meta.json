@@ -1,14 +1,8 @@
 {
-  "title": "Cloud Networks",
-  "metaDescription": "Изучите спецификации API сервиса Cloud Networks VK Cloud: описание методов, параметры, примеры запросов и ответов. Получите подробную документацию для интеграции и автоматизации облачных сервисов.",
-  "shortDescription": "OpenAPI-спецификации сервиса Cloud Networks",
-  "sectionTitle": "Cloud Networks",
-  "icon": "",
-  "weight": 6,
-  "uuid": "42affd86-804c-4175-ab24-82fc9fa24d8d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cloud Networks",
+    "metaDescription": "Изучите спецификации API сервиса Cloud Networks VK Cloud: описание методов, параметры, примеры запросов и ответов. Получите подробную документацию для интеграции и автоматизации облачных сервисов.",
+    "shortDescription": "OpenAPI-спецификации сервиса Cloud Networks",
+    "sectionTitle": "Cloud Networks",
+    "icon": "",
+    "weight": 6
 }

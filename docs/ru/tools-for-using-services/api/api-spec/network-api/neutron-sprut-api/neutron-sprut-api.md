@@ -1,18 +1,22 @@
-# {heading(Управление объектами сетевой инфраструктуры)[id=api-spec-neutron-sprut]}
+# Управление объектами сетевой инфраструктуры {params[number=1;position=prefix;anchor=api-spec-neutron-sprut]}
 
-{cut(Получение эндпоинта и токена аутентификации)}
+<details>
+<summary>Получение эндпоинта и токена аутентификации</summary>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
-1. {linkto(../../../rest-api/enable-api#rest-api-enable-activate)[text=Включите]} доступ по API, если это еще не сделано.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Включите](../../../rest-api/enable-api#rest-api-enable-activate) доступ по API, если это еще не сделано.
 1. Нажмите на имя пользователя в шапке страницы и выберите **Настройки проекта**.
 1. Перейдите на вкладку **API Endpoints**.
 1. Найдите эндпоинт **Neutron** в блоке **Сервис OpenStack**.
-1. {linkto(../../../rest-api/case-keystone-token#rest-api-keystone-token)[text=Получите]} токен доступа `X-Auth-Token`.
+1. [Получите](../../../rest-api/case-keystone-token#rest-api-keystone-token) токен доступа `X-Auth-Token`.
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 Исходная спецификация в формате JSON доступна по [ссылке](./assets/neutron-sprut-api.json "download").
-{/note}
+
+</info>
 
 ![{swagger}](assets/neutron-sprut-api.json)

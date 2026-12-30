@@ -1,23 +1,8 @@
 {
-  "title": "Сервис туралы",
-  "shortDescription": "Қолданбалар дүкенінің мүмкіндіктері, сервис түрлері және олардың негізгі айырмашылықтары",
-  "metaDescription": "VK Cloud-тағы Marketplace сервисінің мүмкіндіктерінің сипаттамасы.",
-  "sectionTitle": "Сервис туралы",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "6c2db0db-e851-497a-8615-5f7de579e4f6"
+    "title": "Сервис туралы",
+    "shortDescription": "Қолданбалар дүкенінің мүмкіндіктері, сервис түрлері және олардың негізгі айырмашылықтары",
+    "metaDescription": "VK Cloud-тағы Marketplace сервисінің мүмкіндіктерінің сипаттамасы.",
+    "sectionTitle": "Сервис туралы",
+    "icon": "",
+    "weight": 1
 }

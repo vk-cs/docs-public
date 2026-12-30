@@ -1,47 +1,67 @@
-# {heading(Packer көмегімен бейне жасау)[id=iaas-packer]}
+# Packer көмегімен бейне жасау {params[number=1;position=prefix;anchor=iaas-packer]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Packer қалаған госттік ОС бар базалық бейнеге және {var(cloud)} алдын ала орнатылған {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=конфигурация шаблондарының]} кез келгеніне негізделген жаңа ВМ бейнесін жасауға мүмкіндік береді. Жаңа бейненің параметрлері Packer конфигурациялық файлы арқылы орнатылады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Packer қалаған госттік ОС бар базалық бейнеге және VK Cloud алдын ала орнатылған [конфигурация шаблондарының](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) кез келгеніне негізделген жаңа ВМ бейнесін жасауға мүмкіндік береді. Жаңа бейненің параметрлері Packer конфигурациялық файлы арқылы орнатылады.
 
 Мысал ретінде QCOW2 форматындағы Альт Сервер 10 ОС бейнесі қолданылады.
 
-## {heading(Дайындық қадамдар)[id=iaas-packer-preparatory-steps]}
+## Дайындық қадамдар {params[number=1.1;position=prefix;anchor=iaas-packer-preparatory-steps]}
 
 1. Packerдің соңғы нұсқасын [орнатыңыз](https://developer.hashicorp.com/packer/tutorials/docker-get-started/get-started-install-cli).
 
-   {note:info}
-   Packerді {var(cloud)} [айнасынан](https://hashicorp-releases.mcs.mail.ru/packer/) жүктеп алуға болады.
-   {/note}
+   <info>
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанын]} тексеріп, жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+   
+   Packerді VK Cloud [айнасынан](https://hashicorp-releases.mcs.mail.ru/packer/) жүктеп алуға болады.
+   
+
+   </info>
+
+1. OpenStack клиенті [орнатылғанын](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) тексеріп, жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Альт Сервер 10 ОС бейнесін [жүктеп алыңыз](http://ftp.altlinux.org/pub/distributions/ALTLinux/p10/images/cloud/x86_64/) локальды түрде (`alt-p10-cloud-x86_64.qcow2` файлы).
 
-## {heading(1. Бейнені RAW форматына түрлендіріңіз)[id=iaas-packer-convert-image]}
+## 1. Бейнені RAW форматына түрлендіріңіз {params[number=1.2;position=prefix;anchor=iaas-packer-convert-image]}
 
 `qemu-img` утилитасын қолданыңыз:
 
 1. Бұрын жасалмаса, `qemu-img` орнатыңыз:
 
-   {tabs}
-
-   {tab(RHEL/Centos)}
+   <tabs>
+   <tablist>
+   <tab>RHEL/Centos</tab>
+   <tab>Ubuntu</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo yum install qemu-img
    ```
 
-   {/tab}
-
-   {tab(Ubuntu)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt install qemu-utils
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Файлды түрлендіруді мына командамен іске қосыңыз:
 
@@ -51,11 +71,11 @@ Packer қалаған госттік ОС бар базалық бейнеге �
 
    Түрлендіру командасының синтаксисі [QEMU ресми құжаттамасында](https://www.qemu.org/docs/master/tools/qemu-img.html) келтірілген.
 
-## {heading(2. Базалық образды бұлтқа жүктеңіз)[id=iaas-packer-download-base-image]}
+## 2. Базалық образды бұлтқа жүктеңіз {params[number=1.3;position=prefix;anchor=iaas-packer-download-base-image]}
 
 Образды [нұсқаулық бойынша](../../instructions/images/images-manage#iaas-images-manage-import) импорттаңыз.
 
-## {heading(3. Packer конфигурациялық файлын жасаңыз)[id=iaas-packer-create-config-file]}
+## 3. Packer конфигурациялық файлын жасаңыз {params[number=1.4;position=prefix;anchor=iaas-packer-create-config-file]}
 
 1. Желілерді іздеу командасын орындап, қажетті сыртқы желінің идентификаторын көшіріңіз:
 
@@ -72,7 +92,7 @@ Packer қалаған госттік ОС бар базалық бейнеге �
 1. Алынған мәндерді айнымалыларға жазыңыз:
 
    ```console
-   export NET_ID=<ID_СЕТИ>
+   export NETWORK_ID=<ID_СЕТИ>
    export SOURCE_IMAGE=<ID_ОБРАЗА>
    ```
 
@@ -83,13 +103,19 @@ Packer қалаған госттік ОС бар базалық бейнеге �
 
 1. Жаңа ВМ образды үшін қалаған конфигурация шаблонын таңдаңыз.
 
-   {note:info}
-   Өзекті конфигурация шаблондары {var(cloud)} жеке кабинетінің {ifdef(public)}[ВМ жасау бетінде](https://kz.cloud.vk.kz/app/services/infra/servers/add) **Виртуалды машина түрі** тізімінде{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=%text]} бөлімінде{/ifdef} ұсынылған.
-   {/note}
+   <info>
+
+   
+   Өзекті конфигурация шаблондары VK Cloud жеке кабинетінің [ВМ жасау бетінде](https://kz.cloud.vk.kz/app/services/infra/servers/add) **Виртуалды машина түрі** тізімінде ұсынылған.
+   
+
+   </info>
 
 1. `altlinux.pkr.hcl` файлын жасаңыз. `flavor` параметріне таңдалған конфигурация шаблонының атауын көрсетіңіз.
 
-   {cut(altlinux.pkr.hcl)}
+   <details>
+   <summary>altlinux.pkr.hcl</summary>
+
 
    ```hcl
    variable "network_id" {
@@ -139,11 +165,16 @@ Packer қалаған госттік ОС бар базалық бейнеге �
    }
    ```
 
-   {note:info}
-   ВМ жасағанда диск жасалуы тиіс қолжетімділік аймағын көрсетіңіз. Конфигурациялық файл синтаксисі туралы толық ақпарат [Packer ресми құжаттамасында](https://developer.hashicorp.com/packer/docs/templates/hcl_templates) бар.
-   {/note}
+   <info>
 
-   {/cut}
+   
+   ВМ жасағанда диск жасалуы тиіс қолжетімділік аймағын көрсетіңіз. Конфигурациялық файл синтаксисі туралы толық ақпарат [Packer ресми құжаттамасында](https://developer.hashicorp.com/packer/docs/templates/hcl_templates) бар.
+   
+
+   </info>
+
+   
+   </details>
 
 1. Жасалған конфигурацияны мына командамен тексеріңіз:
 
@@ -151,7 +182,7 @@ Packer қалаған госттік ОС бар базалық бейнеге �
    packer validate altlinux.pkr.hcl
    ```
 
-## {heading(4. Дайындалған образды бұлтқа жүктеңіз)[id=iaas-packer-download-prepare-image]}
+## 4. Дайындалған образды бұлтқа жүктеңіз {params[number=1.5;position=prefix;anchor=iaas-packer-download-prepare-image]}
 
 1. Команда арқылы образ жасауды іске қосыңыз:
 
@@ -168,9 +199,9 @@ Packer қалаған госттік ОС бар базалық бейнеге �
 
 1. `c6320138-035f-40d8-XXXX-e814edb2ce5f` идентификаторын жазып алыңыз — ол келесі қадамда қажет болады.
 
-## {heading(5. Образты баптауды аяқтаңыз)[id=iaas-packer-settings-end]}
+## 5. Образты баптауды аяқтаңыз {params[number=1.6;position=prefix;anchor=iaas-packer-settings-end]}
 
-1. Жасалған образға келесі команданың көмегімен {ifdef(public)}{linkto(../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata)[text=метатегтерді]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}метатегтерді{/ifdef} орнатыңыз:
+1. Жасалған образға келесі команданың көмегімен [метатегтерді](../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata) орнатыңыз:
 
    ```console
    openstack image set \
@@ -179,29 +210,36 @@ Packer қалаған госттік ОС бар базалық бейнеге �
        --property mcs_name='Alt Linux 10' \
        c6320138-035f-40d8-XXXX-e814edb2ce5f
    ```
-   {linkto(#iaas-packer-download-prepare-image)[text=4-қадамда]} көшірілген идентификаторды пайдаланыңыз.
+   [4-қадамда](#iaas-packer-download-prepare-image) көшірілген идентификаторды пайдаланыңыз.
 
 1. Образтың дұрыс көрсетілетініне көз жеткізіңіз.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>OpenStack CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-   1. {var(cloud)} жеке кабинетына {ifdef(public)}[өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=өтіңіз]}{/ifdef}.
+   1. VK Cloud жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app/).
    1. **Бұлтты есептеулер** → **Образтар** бөліміне өтіңіз.
    1. Образты тізімнен тауып, оны басыңыз. Образ беті ашылады.
 
    Образ ВМ жасаған кезде де қолжетімді болады.
 
-   {/tab}
-
-   {tab(OpenStack CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack image show c6320138-035f-40d8-XXXX-e814edb2ce5f
    ```
 
-   {ifdef(public)}
    Команданы орындау нәтижесі:
 
    ```console
@@ -228,12 +266,13 @@ Packer қалаған госттік ОС бар базалық бейнеге �
    | visibility       | private                                              |
    +------------------+------------------------------------------------------+
    ```
-   {/ifdef}
+   
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=iaas-packer-image-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.7;position=prefix;anchor=iaas-packer-image-delete]}
 
 Егер образ енді қажет болмаса, оны [жойыңыз](../../instructions/images/images-manage#iaas-images-manage-delete).

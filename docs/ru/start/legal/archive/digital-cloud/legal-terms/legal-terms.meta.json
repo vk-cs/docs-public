@@ -1,16 +1,10 @@
 {
-  "title": "Условия использования",
-  "shortDescription": "",
-  "metaDescription": "Условия использования платформы «VK Cloud» с 01.02.2025",
-  "sectionTitle": "Условия использования",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 0,
-  "uuid": "3909eef9-829b-463b-b447-0e8d57efbf7c",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Условия использования",
+    "shortDescription": "",
+    "metaDescription": "Условия использования платформы «VK Cloud» с 01.02.2025",
+    "sectionTitle": "Условия использования",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 0
 }

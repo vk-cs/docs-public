@@ -1,7 +1,14 @@
-# {heading(Tariffication)[id=tools-vendor-account-tariffication]}
+# Tariffication {params[number=1;position=prefix;anchor=tools-vendor-account-tariffication]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Using the vendor account is not charged.
 
-Service prices are listed in the [price list](https://cloud.vk.ru/pricelist) and in the [project settings](https://msk.cloud.vk.ru/app/project/prices). To calculate the cost of the selected service configuration, use the [calculator](https://cloud.vk.ru/pricing/). For information on how to pay for {var(cloud)} services, see the {ifdef(public,private,private-pg)}[Billing](../../../intro/billing){/ifdef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../intro/billing#billing)[text=Billing]}{/ifdef} section.
+Service prices are listed in the [price list](https://cloud.vk.ru/pricelist) and in the [project settings](https://msk.cloud.vk.ru/app/project/prices). To calculate the cost of the selected service configuration, use the [calculator](https://cloud.vk.ru/pricing/). For information on how to pay for VK Cloud services, see the [Billing](../../../intro/billing) section.

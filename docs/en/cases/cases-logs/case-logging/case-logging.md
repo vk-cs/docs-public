@@ -2,17 +2,19 @@
 
 This scenario requires an installed and configured server for ELK on Ubuntu 18.04 LTS x86_64.
 
-{note:warn}
+<warn>
+
+
 
 **Attention!**
 
 If you use other servers and hardware, some script steps may differ from those described below.
 
-{/note}
+</warn>
 
 ## Scheme of work
 
-![Scheme of work](assets/1575925083095-1575925083095.png){params[width=68%; height=68%; noBorder=true]}
+<img src="assets/1575925083095-1575925083095.png" alt="Scheme of work" class="pp-img--align-left pp-img-noBorder" width="68%" height="68%" />
 
 The ELK stack consists of three components:
 
@@ -342,13 +344,15 @@ setup.kibana:
   password: "password"
 ```
 
-{note:info}
+<info>
+
+
 
 **Note**
 
 Login and password are required for Filebeat access to Kibana in order to load typical dashboards for known datasets.
 
-{/note}
+</info>
 
 5. The logs will be sent to Logstash, so comment out the output.elasticsearch section and specify the IP address of the server hosting Logstash in the output.logstash section:
 

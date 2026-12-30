@@ -1,14 +1,8 @@
 {
-  "title": "Справочник SDK для iOS",
-  "shortDescription": "Описание методов VK Капча SDK для разработки iOS-приложений",
-  "metaDescription": "Как отобразить капчу в iOS-приложении — методы VK Капча SDK: getCaptchaViewController, closeCaptcha, конфигурация и обработка результатов.",
-  "sectionTitle": "Справочник SDK для iOS",
-  "icon": "",
-  "weight": 2,
-  "uuid": "2ff0e223-0800-4447-bf9e-a58c4ba6bd85",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Справочник SDK для iOS",
+    "shortDescription": "Описание методов VK Капча SDK для разработки iOS-приложений",
+    "metaDescription": "Как отобразить капчу в iOS-приложении — методы VK Капча SDK: getCaptchaViewController, closeCaptcha, конфигурация и обработка результатов.",
+    "sectionTitle": "Справочник SDK для iOS",
+    "icon": "",
+    "weight": 2
 }

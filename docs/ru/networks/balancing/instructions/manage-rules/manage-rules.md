@@ -1,15 +1,20 @@
-# {heading(Управление правилами балансировки)[id=balancing-manage-rules]}
+# Управление правилами балансировки {params[number=1;position=prefix;anchor=balancing-manage-rules]}
 
 Вы можете управлять правилами балансировки выбранного балансировщика нагрузки: просматривать, добавлять, редактировать и удалять их.
 
-## {heading(Добавление правила)[id=balancing-manage-rules-add]}
+## Добавление правила {params[number=1.1;position=prefix;anchor=balancing-manage-rules-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 1. Нажмите на имя балансировщика.
 1. В секции **Правила балансировки** нажмите кнопку **Добавить правило**.
@@ -54,16 +59,26 @@
 
    - **Применить для следующих инстансов**: инструменты для выбора инстансов виртуальных машин, которые будут выступать бэкендами для балансировщика. Можно добавить инстанс либо выбрав его из списка, либо выбрав тег, назначенный инстансу.
 
-     {note:info}
+     <info>
+
+     
      Группы безопасности для выбранных виртуальных машин должны быть настроены так, чтобы разрешать трафик на порт и протокол назначения.
-     {/note}
+     
+
+     </info>
 
    - **Сертификат** (только для протокола TERMINATED_HTTPS): сертификат, который будет использоваться балансировщиком для терминирования SSL-соединения.
 
      Можно загрузить новый SSL-сертификат или выбрать загруженный ранее.
 
-     {tabs}
-     {tab(Загрузить новый сертификат)}
+     <tabs>
+     <tablist>
+     <tab>Загрузить новый сертификат</tab>
+     <tab>Выбрать из существующих</tab>
+     </tablist>
+     <tabpanel>
+     
+     
 
      1. Выберите **Загрузить новый сертификат** из выпадающего списка.
      1. Заполните поля:
@@ -73,13 +88,19 @@
         - **Приватный ключ**: загрузите файл приватного ключа.
         - **Пароль**: загрузите файл с паролем приватного ключа, если он зашифрован.
          
-     {/tab}
-     {tab(Выбрать из существующих)}
+     
+     
+     </tabpanel>
+     <tabpanel>
+     
+     
 
      Если сертификат был загружен ранее, выберите его из выпадающего списка.
 
-     {/tab}
-     {/tabs}
+     
+     
+     </tabpanel>
+     </tabs>
 
 1. Нажмите кнопку **Следующий шаг**.
 1. Заполните параметры проверки доступности бэкендов (healthcheck):
@@ -97,31 +118,41 @@
 
 1. Нажмите кнопку **Добавить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:info}
+
+<info>
+
+
 Здесь приведены только основные аргументы команд. Подробнее о командах и их аргументах читайте в справке OpenStack CLI:
 
 ```console
 openstack loadbalancer --help
 openstack loadbalancer <КОМАНДА> --help
 ```
-{/note}
+
+</info>
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Чтобы создать правило балансировки:
 
-   1. {linkto(../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb-list)[text=Получите идентификатор балансировщика нагрузки]}, для которого нужно создать правило.
+   1. [Получите идентификатор балансировщика нагрузки](../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb-list), для которого нужно создать правило.
    1. Создайте пул, в котором будут размещены потребители трафика:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool create \
@@ -131,8 +162,12 @@ openstack loadbalancer <КОМАНДА> --help
           --lb-algorithm <АЛГОРИТМ_БАЛАНСИРОВКИ>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool create `
@@ -142,19 +177,27 @@ openstack loadbalancer <КОМАНДА> --help
           --lb-algorithm <АЛГОРИТМ_БАЛАНСИРОВКИ>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Запишите идентификатор созданного пула (`id`).
 
-   1. Определите IP-адреса виртуальных машин, которые будут участниками пула. Также {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=определите идентификатор]} подсети, в которой находятся виртуальные машины.
+   1. Определите IP-адреса виртуальных машин, которые будут участниками пула. Также [определите идентификатор](../../../../networks/vnet/instructions/net#vnet-net-view) подсети, в которой находятся виртуальные машины.
 
       Эти виртуальные машины должны быть либо размещены в подсети, где находится балансировщик, для которого создается правило балансировки, либо доступны из этой подсети.
 
    1. Для каждой такой виртуальной машины создайте бэкенд, который будет участником созданного пула:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member create \
@@ -165,8 +208,12 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_ПУЛА>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member create `
@@ -177,17 +224,29 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_ПУЛА> 
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
       Все бэкенды в рамках одного пула должны использовать один и тот же порт.
-      {/note}
+      
+
+      </warn>
 
    1. Создайте для пула healthmonitor-объект. Он будет проверять состояние и доступность бэкендов:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor create \
@@ -200,8 +259,12 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_ПУЛА>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor create `
@@ -214,14 +277,21 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_ПУЛА>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Создайте прослушиватель, который будет обрабатывать входящие соединения:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Linux/macOS (bash, zsh))}
+      
 
       ```console
       openstack loadbalancer listener create \
@@ -237,8 +307,12 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_БАЛАНСИРОВЩИКА>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer listener create `
@@ -253,8 +327,10 @@ openstack loadbalancer <КОМАНДА> --help
           --timeout-tcp-inspect <ТАЙМ-АУТ_4> `
           <ID_БАЛАНСИРОВЩИКА>
       ```
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Здесь:
 
@@ -271,43 +347,55 @@ openstack loadbalancer <КОМАНДА> --help
 
 1. Чтобы применить (`set`) нужные настройки к объектам, которые входят в правило балансировки, или отменить настройки (`unset`), используйте соответствующие команды (например, `openstack loadbalancer pool set`).
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Редактирование правила)[id=balancing-manage-rules-edit]}
+## Редактирование правила {params[number=1.2;position=prefix;anchor=balancing-manage-rules-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 1. Нажмите на имя балансировщика.
 1. В секции **Правила балансировки** в строке с нужным правилом нажмите на значок карандаша.
 1. Внесите изменения и нажмите **Редактировать**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:info}
+
+<info>
+
+
 Здесь приведены только основные аргументы команд. Подробнее о командах и их аргументах читайте в справке OpenStack CLI:
 
 ```console
 openstack loadbalancer --help
 openstack loadbalancer <КОМАНДА> --help
 ```
-{/note}
 
-{note:warn}
+</info>
+
+<warn>
+
+
 Протокол и порт прослушивателя, балансировщик и протокол пула, а также адрес, подсеть и порт бэкенда, тип проверки доступности изменить нельзя. Чтобы изменить эти параметры, удалите соответствующий объект и создайте его заново.
-{/note}
+
+</warn>
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Определите идентификатор балансировщика нагрузки. Для этого выведите список балансировщиков:
 
@@ -322,9 +410,14 @@ openstack loadbalancer <КОМАНДА> --help
    Запишите идентификаторы пулов и прослушивателей, связанных с балансировщиком.
 1. Измените параметры прослушивателя, который обрабатывает входящие соединения:
 
-      {tabs}
-
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer listener set \
@@ -338,8 +431,12 @@ openstack loadbalancer <КОМАНДА> --help
           <ИМЯ_ИЛИ_ID_ПРОСЛУШИВАТЕЛЯ>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer listener set `
@@ -353,8 +450,10 @@ openstack loadbalancer <КОМАНДА> --help
           <ИМЯ_ИЛИ_ID_ПРОСЛУШИВАТЕЛЯ>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Здесь:
 
@@ -375,8 +474,14 @@ openstack loadbalancer <КОМАНДА> --help
    Запишите идентификатор объекта, проверяющего доступность бэкендов (`healthmonitor_id`).
 1. Измените параметры пула, в котором будут размещены потребители трафика:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool set \
@@ -386,8 +491,12 @@ openstack loadbalancer <КОМАНДА> --help
 
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer pool set `
@@ -396,8 +505,10 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_ПУЛА>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 1. Получите идентификаторы участников пула (бэкендов):
 
    ```console
@@ -406,8 +517,14 @@ openstack loadbalancer <КОМАНДА> --help
 
 1. Измените параметры участников пула (бэкендов):
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member set \
@@ -415,8 +532,12 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_ПУЛА> <ID_БЭКЕНДА>
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer member set `
@@ -424,17 +545,29 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_ПУЛА> <ID_БЭКЕНДА>
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
       Все бэкенды в рамках одного пула должны использовать один и тот же порт.
-      {/note}
+      
+
+      </warn>
 
 1. Измените параметры проверки доступности:
 
-      {tabs}
-      {tab(Linux/macOS (bash, zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS (bash, zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor set \
@@ -446,8 +579,12 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_HEALTHMONITOR-ОБЪЕКТА> 
       ```
 
-      {/tab}
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       openstack loadbalancer healthmonitor set `
@@ -459,41 +596,52 @@ openstack loadbalancer <КОМАНДА> --help
           <ID_HEALTHMONITOR-ОБЪЕКТА> 
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Удаление правила)[id=balancing-manage-rules-delete]}
+## Удаление правила {params[number=1.3;position=prefix;anchor=balancing-manage-rules-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 1. Нажмите на имя балансировщика.
 1. В секции **Правила балансировки** в строке с нужным правилом нажмите на значок корзины и подтвердите удаление.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-{note:info}
+
+<info>
+
+
 Здесь приведены только основные аргументы команд. Подробнее о командах и их аргументах читайте в справке OpenStack CLI:
 
 ```console
 openstack loadbalancer --help
 openstack loadbalancer <КОМАНДА> --help
 ```
-{/note}
+
+</info>
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
    
 1. Определите идентификатор балансировщика нагрузки. Для этого выведите список балансировщиков:
 
@@ -527,5 +675,5 @@ openstack loadbalancer <КОМАНДА> --help
    openstack loadbalancer pool delete <ID_ПУЛА>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

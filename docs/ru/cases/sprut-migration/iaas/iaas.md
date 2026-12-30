@@ -1,6 +1,6 @@
 ## Подготовительные шаги
 
-1. {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]} для миграции.
+1. [Выберите проект](../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) для миграции.
 1. [Посмотрите](/ru/tools-for-using-services/account/instructions/project-settings/manage#project-sdn-view), какие SDN подключены в вашем проекте. Если SDN Sprut не подключена, обратитесь в [техническую поддержку](/ru/contacts).
 1. Подготовьте рабочее место администратора для выполнения миграции:
 
@@ -75,7 +75,7 @@
 1. Группы по умолчанию `all`, `default`, `ssh+www` имеют одинаковые названия в SDN Sprut и Neutron. Узнайте и сохраните идентификаторы этих групп:
 
     1. [Перейдите](https://cloud.vk.ru/app/) в личный кабинет VK Cloud.
-    1. {linkto(../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+    1. [Выберите проект](../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
     1. Перейдите в раздел **Виртуальные сети** → **Настройки firewall**.
     1. Найдите и сохраните ID групп `all`, `default`, `ssh+www` в SDN Sprut и Neutron.
 
@@ -160,9 +160,13 @@
     echo ""
     ```
 
-    {note:info}
+    <info>
+
+    
     OpenStack CLI не показывает продвинутые маршрутизаторы в списке.
-    {/note}
+    
+
+    </info>
 
 ## 4. (Опционально) Настройте продвинутый маршрутизатор
 
@@ -228,9 +232,12 @@ Floating IP-адреса нельзя перенести в другую SDN. Е
 
 ## 9. Переключите сетевые интерфейсы ВМ в SDN Sprut
 
-{note:warn}
+<warn>
+
+
 Эта операция выполняется с разрывом сетевой связности. Если вы выполняете миграцию рабочей сетевой инфраструктуры, предупредите пользователей сервиса о технических работах и выполняйте эту операцию в часы наименьшей нагрузки.
-{/note}
+
+</warn>
 
 Чтобы переместить ВМ в SDN Sprut, нужно подключить ее порты к новым подсетям. Это выполняется различными способами в зависимости от количества портов ВМ и типа подключений:
 
@@ -241,9 +248,14 @@ Floating IP-адреса нельзя перенести в другую SDN. Е
   - [Добавьте](/ru/networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add) Floating IP-адрес в SDN Sprut и подключите к нему ВМ.
   - [Пересоздайте](/ru/computing/iaas/instructions/vm/vm-create) ВМ в SDN Sprut и подключите ее к внешней сети `internet`.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Миграция нескольких ВМ</tab>
+<tab>Миграция одной ВМ</tab>
+</tablist>
+<tabpanel>
 
-{tab(Миграция нескольких ВМ)}
+
 
 1. Подключитесь к ВМ администратора по SSH и перейдите в директорию `neutron-2-sprut`.
 1. Создайте файл формата CSV со списком ВМ, которые нужно перенести.
@@ -303,28 +315,38 @@ Floating IP-адреса нельзя перенести в другую SDN. Е
 
 1. Для каждой ВМ откройте консоль или подключитесь по SSH и выполните опрос DHCP-сервера для получения IP-адреса на добавленный сетевой интерфейс:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Linux</tab>
+    <tab>Windows</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Linux)}
+    
         
     ```console
     dhclient
     ```
-    {/tab}
     
-    {tab(Windows)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```console
     ipconfig /release
     ipconfig /renew
     ```
-    {/tab}
+    
+    
+    </tabpanel>
+    </tabs>
 
-    {/tabs}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(Миграция одной ВМ)}
 
 1. Соберите необходимую информацию:
 
@@ -358,28 +380,36 @@ Floating IP-адреса нельзя перенести в другую SDN. Е
 1. Введите имя подсети в SDN Sprut, к которой нужно подключить ВМ.
 1. После выполнения скрипта откройте консоль ВМ, которая была перенесена, или подключитесь по SSH и выполните опрос DHCP-сервера для получения IP-адреса на добавленные сетевые интерфейсы:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Linux</tab>
+    <tab>Windows</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Linux)}
+    
         
     ```console
     dhclient
     ```
-    {/tab}
     
-    {tab(Windows)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ```console
     ipconfig /release
     ipconfig /renew
     ```
-    {/tab}
     
-    {/tabs}
+    
+    </tabpanel>
+    </tabs>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## 10. Проверьте созданную конфигурацию
 

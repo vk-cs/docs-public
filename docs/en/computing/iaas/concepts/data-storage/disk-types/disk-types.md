@@ -1,14 +1,21 @@
-# {heading(Block storage disks)[id=iaas-disk-types]}
+# Block storage disks {params[number=1;position=prefix;anchor=iaas-disk-types]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-A disk in {var(cloud)} is a block data storage device that is attached to a VM. The amount of stored data and the access speed depend on the disk size and type.
 
-The disk subsystem of {var(cloud)} uses local and network disks:
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+A disk in VK Cloud is a block data storage device that is attached to a VM. The amount of stored data and the access speed depend on the disk size and type.
+
+The disk subsystem of VK Cloud uses local and network disks:
 
 - A local disk is a physical disk located on the same storage system (data storage system, DSS) server as the VM.
 
-  In {var(cloud)}, local disks of the {ifdef(public)}{linkto(#iaas-disk-types-list)[text=Low Latency NVMe]}{/ifdef}{ifdef(private,private-pg)}Local Low Latency NVMe (ef-nvme){/ifdef} type are available in high-performance configurations. To create such a configuration, contact {ifdef(public)}[technical support](/en/contacts){/ifdef}{ifdef(private,private-pg)}the {var(cloud)} administrator{/ifdef}
+  In VK Cloud, local disks of the [Low Latency NVMe](#iaas-disk-types-list) type are available in high-performance configurations. To create such a configuration, contact [technical support](/en/contacts)
 
 - A network disk is a virtual disk attached to a VM over the network. All other things being equal, a network disk may be slower than a local disk due to network latency, but it has a number of advantages:
 
@@ -16,143 +23,175 @@ The disk subsystem of {var(cloud)} uses local and network disks:
   - Multiple network disks can be attached to a single VM.
   - The size of a network disk can be changed in either direction without interrupting the operation of the VM it is attached to. You can also change the disk type and its availability zone. A disk can be cloned or deleted. A bootable disk can be made non-bootable and vice versa.
 
-{ifdef(public)}
-All disks in {var(cloud)} are provided with data replication, i.e. maintaining several identical copies of a disk on one or different devices in the network. This ensures fault tolerance of disks: continuous access to data and their safety. {var(cloud)} provides disks with double and triple replication. For more details, see the table below.
-{/ifdef}
+All disks in VK Cloud are provided with data replication, i.e. maintaining several identical copies of a disk on one or different devices in the network. This ensures fault tolerance of disks: continuous access to data and their safety. VK Cloud provides disks with double and triple replication. For more details, see the table below.
 
 A virtual machine can have multiple disks of the same or different types attached, but at least one of them must be bootable and contain an installed operating system.
 
-## {heading(Block storage disk types)[id=iaas-disk-types-list]}
+## Block storage disk types {params[number=1.1;position=prefix;anchor=iaas-disk-types-list]}
 
-{ifdef(public)}
 
-[cols="1,1,1,2,2", options="header"]
-|===
-|Disk type
-|API name
-|Availability zones
-|Replication
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 28.5714%;">
+<col style="width: 28.5715%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Disk type</th>
+<th class="tableblock halign-left valign-top">API name</th>
+<th class="tableblock halign-left valign-top">Availability zones</th>
+<th class="tableblock halign-left valign-top">Replication</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network </br>HDD disk</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ceph-hdd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1, GZ1, ME1, PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 replicas on different storage system servers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Suitable for storing large amounts of information</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network </br>SSD disk</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ceph-ssd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1, GZ1, ME1, PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3 replicas on different storage system servers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Performance, read and write speeds are higher than those of an HDD disk</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network </br>High-IOPS </br>SSD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">high-iops</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1, GZ1, ME1, PA2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 replicas: both are located on the same storage system server.
 
-|Network </br>HDD disk
-|ceph-hdd
-|MS1, GZ1, ME1, PA2
-|3 replicas on different storage system servers
-|Suitable for storing large amounts of information
+In case of a storage system server failure, preparing a new server and transferring physical disks with user data to the new server will be required</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SSD disk with increased performance</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network </br>High-IOPS </br>HA SSD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">high-iops-ha</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ME1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 replicas on different storage system servers. Switchover time in case of a storage system server failure is from 30 s to 5 min.
 
-|Network </br>SSD disk
-|ceph-ssd
-|MS1, GZ1, ME1, PA2
-|3 replicas on different storage system servers
-|Performance, read and write speeds are higher than those of an HDD disk
+Using the ISCSI protocol, the disk wait time upon loss of availability is 300 s. During this time, the VM operating system will switch to the backup storage system server. Perform additional testing with disk failure emulation if you plan to use the disk for hosting high-load DBMS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SSD disk with increased performance and data storage reliability</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Local </br>Low Latency </br>NVMe</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ef-nvme</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1, GZ1, ME1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2 replicas: both are located on the same hypervisor</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">High-speed NVMe disk located on the same hypervisor as the VM. With high performance and fast response</p></td>
+</tr>
+</tbody>
+</table>
 
-|Network </br>High-IOPS </br>SSD
-|high-iops
-|MS1, GZ1, ME1, PA2
-|2 replicas: both are located on the same storage system server.
+<details>
+<summary>Information about outdated resource names</summary>
 
-In case of a storage system server failure, preparing a new server and transferring physical disks with user data to the new server will be required
-|SSD disk with increased performance
-
-|Network </br>High-IOPS </br>HA SSD
-|high-iops-ha
-|ME1
-|2 replicas on different storage system servers. Switchover time in case of a storage system server failure is from 30 s to 5 min.
-
-Using the ISCSI protocol, the disk wait time upon loss of availability is 300 s. During this time, the VM operating system will switch to the backup storage system server. Perform additional testing with disk failure emulation if you plan to use the disk for hosting high-load DBMS
-|SSD disk with increased performance and data storage reliability
-
-|Local </br>Low Latency </br>NVMe
-|ef-nvme
-|MS1, GZ1, ME1
-|2 replicas: both are located on the same hypervisor
-|High-speed NVMe disk located on the same hypervisor as the VM. With high performance and fast response
-|===
-
-{cut(Information about outdated resource names)}
 
 Some disk type and availability zone names are outdated but still appear in command output.
 
 Correspondence between outdated and current names:
 
-[cols="1,1,1,1,1", options="header"]
-|===
-|Disk type
-|Outdated<br/>API name
-|Availability<br/>zone
-|Current<br/>API name
-|Current availability<br/>zone
-
-.2+|Network HDD
-|dp1
-|DP1
-|ceph-hdd
-|GZ1
-
-|ms1
-|MS1
-|ceph-hdd
-|MS1
-
-.2+|Network SSD
-|dp1-ssd
-|DP1
-|ceph-ssd
-|GZ1
-
-|ko1-ssd
-|MS1
-|ceph-ssd
-|MS1
-
-.2+|Network High-IOPS SSD
-|dp1-high-iops
-|DP1
-|high-iops
-|GZ1
-
-|ko1-high-iops
-|MS1
-|high-iops
-|MS1
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Disk type</th>
+<th class="tableblock halign-left valign-top">Outdated<br/>API name</th>
+<th class="tableblock halign-left valign-top">Availability<br/>zone</th>
+<th class="tableblock halign-left valign-top">Current<br/>API name</th>
+<th class="tableblock halign-left valign-top">Current availability<br/>zone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">Network HDD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dp1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DP1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ceph-hdd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GZ1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ms1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ceph-hdd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">Network SSD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dp1-ssd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DP1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ceph-ssd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GZ1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ko1-ssd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ceph-ssd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">Network High-IOPS SSD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">dp1-high-iops</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DP1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">high-iops</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GZ1</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ko1-high-iops</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">high-iops</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MS1</p></td>
+</tr>
+</tbody>
+</table>
 
 Unavailable disk types:
 
-[cols="2,1,1", options="header"]
-|===
-|Disk type
-|API name
-|Availability zone
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Disk type</th>
+<th class="tableblock halign-left valign-top">API name</th>
+<th class="tableblock halign-left valign-top">Availability zone</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network HDD with geo-replication</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ceph</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nova</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Network SSD with geo-replication</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ssd</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">nova</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
-|Network HDD with geo-replication
-|ceph
-|nova
 
-|Network SSD with geo-replication
-|ssd
-|nova
-|===
+## Boot and root disks {params[number=1.2;position=prefix;anchor=iaas-disk-types-root-boot]}
 
-{/cut}
-{/ifdef}
-
-{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-The following disk types are supported in {var(cloud)}:
-
-- Network HDD (ceph) — a regular magnetic hard disk. Suitable for storing large amounts of information.
-- Network High-IOPS SSD (high-iops) — a disk for applications with increased storage speed requirements. The disk does not support geo-replication.
-- Local Low Latency NVMe (ef-nvme) — an NVMe disk with high performance and fast response. Located on the same hypervisor as the VM.
-- External disk (storage system) — disk space of arbitrary data storage systems (DSS).
-
-{note:warn}
-The list of available disk types depends on the configuration of the installed {var(cloud)}. For more details, contact the {var(cloud)} administrator.
-{/note}
-{/ifdef}
-
-## {heading(Boot and root disks)[id=iaas-disk-types-root-boot]}
-
-A root disk is the main disk of a virtual machine from which the operating system starts when the VM boots. Such a disk is created and mounted to the virtual machine automatically upon its creation, but it can be {linkto(../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=replaced]}.
+A root disk is the main disk of a virtual machine from which the operating system starts when the VM boots. Such a disk is created and mounted to the virtual machine automatically upon its creation, but it can be [replaced](../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace).
 
 A boot disk is a disk that contains the components and system files necessary for starting and operating the virtual machine's operating system.
 

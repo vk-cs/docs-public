@@ -5,9 +5,16 @@
 - [cloud-init пакеті](https://cloudinit.readthedocs.io/en/latest) арқылы;
 - [Marketplace агенті](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/ib_image_agent) арқылы.
 
-## {heading(Скрипттерді Cloud-init арқылы орындау)[id=tf_script_userdata]}
+## Скрипттерді Cloud-init арқылы орындау {params[anchor=tf_script_userdata]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ### Тәсілдің мүмкіндіктері
 
@@ -26,7 +33,7 @@ Cloud-init скрипттердің орындалу кезегін конфиг
 
 [VK CS Infra (iVK CS) провайдері бойынша анықтамалықта](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#user_script) Terraform манифестінің `ivkcs_user_data` ресурсында скрипттерді сипаттау мысалы келтірілген.
 
-## {heading(Скрипттерді Marketplace агенті арқылы орындау)[id=tf_script_agentexec]}
+## Скрипттерді Marketplace агенті арқылы орындау {params[anchor=tf_script_agentexec]}
 
 ### Тәсілдің мүмкіндіктері
 
@@ -62,8 +69,10 @@ Marketplace агенті конфигурацияларды басқару се�
 
 [Terraform манифесті](../tf-manifest) бөлімінде `ivkcs_agent_exec` ресурсында скрипттерді қолданатын манифест мысалы келтірілген.
 
-{note:info}
+<info>
+
+
 
 Ресурстар мен деректер көздері [VK CS Infra (iVK CS) провайдері бойынша анықтамалықта](/kz/tools-for-using-services/vendor-account/manage-apps/ivkcs) сипатталған.
 
-{/note}
+</info>

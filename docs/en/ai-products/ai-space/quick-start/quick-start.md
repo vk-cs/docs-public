@@ -1,4 +1,4 @@
-# {heading(Quick start)[id=ai-space-quick-start]}
+# Quick start {params[number=1;position=prefix;anchor=ai-space-quick-start]}
 
 Quick start will help you get started with the service and explore its capabilities.
 
@@ -12,59 +12,74 @@ After completing all the quick start steps, you will:
 1. Issue an API key.
 1. Send your first request via the API.
 
-{note:warn}
-To send your first request via the API, you will need to pay the invoice by bank transfer. Requests are paid from the billing account in VK AI Space; the {var(cloud)} wallet is not used.
-{/note}
+<warn>
 
-## {heading(1. Connect to VK AI Space)[id=ai-space-quick-start-open]}
 
-{note:info}
-If your company already uses VK AI Space, you do not need to connect the service again. Ask the organization administrator to {linkto(../instructions/users/org-users#ai-space-instructions-users-invite)[text=invite you]} and {linkto(../instructions/connect#ai-space-instructions-connect-invite)[text=log in with the invitation]}.
-{/note}
+To send your first request via the API, you will need to pay the invoice by bank transfer. Requests are paid from the billing account in VK AI Space; the VK Cloud wallet is not used.
+
+</warn>
+
+## 1. Connect to VK AI Space {params[number=1.1;position=prefix;anchor=ai-space-quick-start-open]}
+
+<info>
+
+
+If your company already uses VK AI Space, you do not need to connect the service again. Ask the organization administrator to [invite you](../instructions/users/org-users#ai-space-instructions-users-invite) and [log in with the invitation](../instructions/connect#ai-space-instructions-connect-invite).
+
+</info>
 
 1. Contact your personal manager to start working with VK AI Space.
 
-   If you have a {var(cloud)} account, the manager will enable access to VK AI Space in the management console.
+   If you have a VK Cloud account, the manager will enable access to VK AI Space in the management console.
 
-   If you do not have a {var(cloud)} account, the manager will send you a link to connect to VK AI Space.
+   If you do not have a VK Cloud account, the manager will send you a link to connect to VK AI Space.
 
 1. Log in to VK AI Space:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Management console)}
-
-   1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
    1. Go to the **AI Space** section.
    1. In the model catalog card, click the **Go to** button.
    1. Log in with VK Tech ID.
 
-   {/tab}
-
-   {tab(By link)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Follow the VK AI Space link that your personal manager sent you.
    1. In the authorization window, enter your email address.
    1. Enter the one-time password from the email that will be sent to the specified email address.
    1. Set a new password. Use it for subsequent logins to VK AI Space.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 On your first login, the **Set up organization** page opens.
 
-## {heading(2. Create an organization in VK AI Space)[id=ai-space-quick-start-organization]}
+## 2. Create an organization in VK AI Space {params[number=1.2;position=prefix;anchor=ai-space-quick-start-organization]}
 
 1. On the **Set up organization** page, enter the organization name. It can be the name of your company, department, or team.
 1. Review the VK AI Space terms of use and accept them.
 1. Click the **Continue** button.
 
-The service will create an {linkto(../concepts/organization#ai-space-concepts-organization-org)[text=organization]}, its {linkto(../concepts/billing#ai-space-concepts-billing)[text=billing account]}, and the first {linkto(../concepts/organization#ai-space-concepts-organization-project)[text=project]}. You will become the {linkto(../concepts/roles#ai-space-concepts-roles-org-owner)[text=organization owner]} and the {linkto(../concepts/roles#ai-space-concepts-roles-project-owner)[text=owner]} of this project. You can {linkto(../instructions/users/org-users#ai-space-instructions-users-invite)[text=invite other users to the organization]} later.
+The service will create an [organization](../concepts/organization#ai-space-concepts-organization-org), its [billing account](../concepts/billing#ai-space-concepts-billing), and the first [project](../concepts/organization#ai-space-concepts-organization-project). You will become the [organization owner](../concepts/roles#ai-space-concepts-roles-org-owner) and the [owner](../concepts/roles#ai-space-concepts-roles-project-owner) of this project. You can [invite other users to the organization](../instructions/users/org-users#ai-space-instructions-users-invite) later.
 
-## {heading(3. Top up the organization's billing account)[id=ai-space-quick-start-balance]}
+## 3. Top up the organization's billing account {params[number=1.3;position=prefix;anchor=ai-space-quick-start-balance]}
 
-Requests to models are paid from the organization's {linkto(../concepts/billing#ai-space-concepts-billing)[text=billing account]}. It is separate from the {var(cloud)} wallet and is topped up by a bank transfer from a legal entity or individual entrepreneur — the payer company. First, specify the details of this company, then request an invoice.
+Requests to models are paid from the organization's [billing account](../concepts/billing#ai-space-concepts-billing). It is separate from the VK Cloud wallet and is topped up by a bank transfer from a legal entity or individual entrepreneur — the payer company. First, specify the details of this company, then request an invoice.
 
 1. Click the project name in the page header and select **Organization settings**.
 1. Go to the **General** section.
@@ -86,9 +101,9 @@ Requests to models are paid from the organization's {linkto(../concepts/billing#
 
 The manager will contact you, clarify the details, and issue an invoice. After the invoice is paid, the amount excluding VAT is credited to the billing account. Until then, the operation has the `Pending` status, and models cannot be used.
 
-## {heading(4. Set spending limits)[id=ai-space-quick-start-limits]}
+## 4. Set spending limits {params[number=1.4;position=prefix;anchor=ai-space-quick-start-limits]}
 
-A {linkto(../concepts/billing#ai-space-concepts-balance-control)[text=spending limit]} is the amount in rubles that can be spent on requests to models per day, week, or month. When the limit is exhausted, new requests are rejected until the end of the period. The limit protects you from accidental spending. For example, when a faulty script sends requests in a loop.
+A [spending limit](../concepts/billing#ai-space-concepts-balance-control) is the amount in rubles that can be spent on requests to models per day, week, or month. When the limit is exhausted, new requests are rejected until the end of the period. The limit protects you from accidental spending. For example, when a faulty script sends requests in a loop.
 
 1. Go to the **General** section.
 1. Go to the **Limits** tab.
@@ -103,11 +118,11 @@ A {linkto(../concepts/billing#ai-space-concepts-balance-control)[text=spending l
 
 1. Save the changes.
 
-When other projects and users appear in the organization, you can {linkto(../instructions/billing/limits#ai-space-instructions-billing-limits)[text=set separate limits]} for them.
+When other projects and users appear in the organization, you can [set separate limits](../instructions/billing/limits#ai-space-instructions-billing-limits) for them.
 
-## {heading(5. Select a model)[id=ai-space-quick-start-model]}
+## 5. Select a model {params[number=1.5;position=prefix;anchor=ai-space-quick-start-model]}
 
-The VK AI Space {linkto(../concepts/models#ai-space-concepts-models)[text=catalog]} brings together models from different providers. They differ in the tasks they are best at, context size, and price. For your first request, any inexpensive text model will do.
+The VK AI Space [catalog](../concepts/models#ai-space-concepts-models) brings together models from different providers. They differ in the tasks they are best at, context size, and price. For your first request, any inexpensive text model will do.
 
 1. Click the project name in the page header and, in the **Projects** list, select the project that was created together with the organization.
 1. In the **Models** section, go to the **Model fleet** tab.
@@ -122,21 +137,44 @@ The VK AI Space {linkto(../concepts/models#ai-space-concepts-models)[text=catalo
 
       To set your own conditions, click the **Filters** button. If you know the model name, enter it in the **Search** field.
 
-   1. Click the model name and review the {linkto(../concepts/models#ai-space-concepts-models-card)[text=information]} about it: the price per 1 million tokens, context size, and benchmarks.
-   1. (Optional) {linkto(../instructions/models/test#ai-space-instructions-models-test)[text=Test the model]} with different settings or {linkto(../instructions/models/comparison#ai-space-instructions-models-comparison)[text=compare several models]} and select a suitable one.
+   1. Click the model name and review the [information](../concepts/models#ai-space-concepts-models-card) about it: the price per 1 million tokens, context size, and benchmarks.
+   1. (Optional) [Test the model](../instructions/models/test#ai-space-instructions-models-test) with different settings or [compare several models](../instructions/models/comparison#ai-space-instructions-models-comparison) and select a suitable one.
 
-## {heading(6. Issue an API key)[id=ai-space-quick-start-key]}
+## 6. Issue an API key {params[number=1.6;position=prefix;anchor=ai-space-quick-start-key]}
 
-To make requests to a model, issue an {linkto(../concepts/api-keys#ai-space-concepts-api-keys)[text=API key]}.
+To make requests to a model, issue an [API key](../concepts/api-keys#ai-space-concepts-api-keys).
 
 1. On the model page, open the **API** tab.
 1. In the **AI Space API key** block, click the **Create key** button.
 1. Select a personal key.
 1. Set the parameters:
 
-{include(../_includes/_api-keys.md)[tags=create-form]}
 
-## {heading(7. Copy and send your first request)[id=ai-space-quick-start-api]}
+   - **Name**: keep the suggested name or enter your own.
+
+     Name requirements: 2 to 100 characters; letters, digits, a dot, and the characters `!`, `_`, `(`, `)`, `-`, `[`, `]`, `@`; no spaces.
+
+   - (Optional) **Edit advanced settings**: when enabled, set the parameters:
+
+     - **Description**: specify what the key is for.
+     - **Expiration date**: select a date. The default term is 1 year, and the maximum is 100 years.
+
+1. Click the **Create** button.
+1. Copy the key.
+
+   <warn>
+
+   
+   The generated API key is displayed only once.
+   Save it in a secure place.
+   
+
+   </warn>
+
+1. Click the **Close** button.
+
+
+## 7. Copy and send your first request {params[number=1.7;position=prefix;anchor=ai-space-quick-start-api]}
 
 1. On the model page, on the **API** tab, in the **Request to the model** area, select cURL as the request language.
 1. Copy the request.
@@ -171,16 +209,16 @@ To make requests to a model, issue an {linkto(../concepts/api-keys#ai-space-conc
 
 The model will analyze the request and return a response.
 
-After a successful request, {linkto(../instructions/billing/statistics#ai-space-instructions-billing-statistics-personal)[text=view your personal statistics]}. They show how many tokens the request consumed and how much it cost. You can use this data to estimate the cost of similar requests and adjust the limits.
+After a successful request, [view your personal statistics](../instructions/billing/statistics#ai-space-instructions-billing-statistics-personal). They show how many tokens the request consumed and how much it cost. You can use this data to estimate the cost of similar requests and adjust the limits.
 
-## {heading(Delete unused resources)[id=ai-space-quick-start-delete]}
+## Delete unused resources {params[number=1.8;position=prefix;anchor=ai-space-quick-start-delete]}
 
-With the created API key, you can send {linkto(../tariffication#ai-space-tariffication)[text=paid requests]} to models until the key expires. To control the use of the service:
+With the created API key, you can send [paid requests](../tariffication#ai-space-tariffication) to models until the key expires. To control the use of the service:
 
-- {linkto(../instructions/access/personal-keys#ai-space-instructions-access-personal-keys-disable)[text=Temporarily disable]} the key to use it later, or {linkto(../instructions/access/personal-keys#ai-space-instructions-access-personal-keys-delete)[text=delete]} it permanently.
-- {linkto(../instructions/billing/limits#ai-space-instructions-billing-limits-org)[text=Adjust the spending limits]} of the organization.
+- [Temporarily disable](../instructions/access/personal-keys#ai-space-instructions-access-personal-keys-disable) the key to use it later, or [delete](../instructions/access/personal-keys#ai-space-instructions-access-personal-keys-delete) it permanently.
+- [Adjust the spending limits](../instructions/billing/limits#ai-space-instructions-billing-limits-org) of the organization.
 
-## {heading(What's next?)[id=ai-space-quick-start-next]}
+## What's next? {params[number=1.9;position=prefix;anchor=ai-space-quick-start-next]}
 
-- {linkto(../concepts/about#ai-space-concepts-about)[text=Learn the concepts]} of the VK AI Space service.
-- {linkto(../instructions#ai-space-instructions)[text=Explore the step-by-step instructions]} on connecting the service and working with organizations, models, and API keys.
+- [Learn the concepts](../concepts/about#ai-space-concepts-about) of the VK AI Space service.
+- [Explore the step-by-step instructions](../instructions#ai-space-instructions) on connecting the service and working with organizations, models, and API keys.

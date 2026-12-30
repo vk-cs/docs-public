@@ -1,8 +1,15 @@
-# {heading(Желімен жұмыс)[id=dbaas-network]}
+# Желімен жұмыс {params[number=1;position=prefix;anchor=dbaas-network]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Жүктеме теңгергішін пайдалану)[id=dbaas-network-using]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Жүктеме теңгергішін пайдалану {params[number=1.1;position=prefix;anchor=dbaas-network-using]}
 
 Әрбір PG/MySQL кластері үшін 3 порты бар TCP-теңгергіш жасалады. Олар келесілерге көрсетеді:
 
@@ -10,6 +17,6 @@
 - синхронды репликаға;
 - асинхронды репликаға.
 
-## {heading(Қауіпсіздік топтарын баптау)[id=dbaas-network-sg-settings]}
+## Қауіпсіздік топтарын баптау {params[number=1.2;position=prefix;anchor=dbaas-network-sg-settings]}
 
-Қауіпсіздік топтарын ДҚ инстансын {linkto(../../instructions/create#dbaas-create)[text=жасау]} кезінде де, оны өрістеткеннен кейін де {linkto(../../../../networks/vnet/instructions/secgroups#vnet-secgroups)[text=Виртуалды желілер]} → **Firewall баптаулары** бөлімі арқылы баптай аласыз.
+Қауіпсіздік топтарын ДҚ инстансын [жасау](../../instructions/create#dbaas-create) кезінде де, оны өрістеткеннен кейін де [Виртуалды желілер](../../../../networks/vnet/instructions/secgroups#vnet-secgroups) → **Firewall баптаулары** бөлімі арқылы баптай аласыз.

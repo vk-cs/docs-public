@@ -1,32 +1,50 @@
-# {heading(Кеширование)[id=cdn-caching]}
+# Кеширование {params[number=1;position=prefix;anchor=cdn-caching]}
 
-## {heading(Настройка кеширования на CDN-ресурсах)[id=cdn-caching-cdn-resource]}
+## Настройка кеширования на CDN-ресурсах {params[number=1.1;position=prefix;anchor=cdn-caching-cdn-resource]}
 
-Настройка позволяет задать параметры хранения контента в кеше CDN-ресурса. Подробнее в разделе {linkto({@root}/networks/cdn/concepts/cache#cdn-cache)[text=Кеширование контента]}
+Настройка позволяет задать параметры хранения контента в кеше CDN-ресурса. Подробнее в разделе [Кеширование контента](/ru/networks/cdn/concepts/cache#cdn-cache)
 
 Чтобы настроить кеширование на CDN-ресурсе:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Кеширование**.
 1. Включите опцию **Кеширование на CDN**.
 1. Выберите вариант настройки:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Настройка источника</tab>
+   <tab>Задать настройки</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Настройка источника)}
+   
       
       CDN-ресурс будет кешировать контент на время, заданное на источнике в заголовке Cache-Control.
 
       Если на источнике не указан Cache-Control, то используется время по умолчанию (4 дня). Чтобы изменить это время, выберите значение в списке **Время жизни кеша по умолчанию**. Выбранное значение будет применяться для ответов с кодами 200, 201, 204, 206, 301, 302, 303, 304, 307, 308. Ответы с остальными кодами кешироваться не будут.
 
-   {/tab}
    
-   {tab(Задать настройки)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
       CDN-ресурс будет кешировать контент на время, заданное в его настройках:
 
@@ -37,17 +55,23 @@
          1. Выберите код ответа. Для всех ответов выберите значение `any`.
          1. Выберите время кеширования для этого ответа.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `edge_cache_settings`.
 
@@ -81,53 +105,76 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 - для ответов с кодом 100 — контент кешируется на 1 час;
 - для ответов с кодом 404 — контент не кешируется.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Настройка кеширования в браузере)[id=cdn-caching-browser]}
+## Настройка кеширования в браузере {params[number=1.2;position=prefix;anchor=cdn-caching-browser]}
 
 Настройка позволяет задать параметры хранения контента в кеше браузеров конечных пользователей.
 
 Чтобы настроить кеширование в браузере пользователя:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Кеширование**.
 1. Включите опцию **Кеширование в браузере**.
 1. Выберите вариант настройки:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Настройка источника</tab>
+   <tab>Задать настройки</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Настройка источника)}
+   
       
       Браузер пользователя будет кешировать контент на время, заданное на источнике в заголовке Cache-Control.
 
       Если на источнике не указан Cache-Control, то контент не будет кешироваться в браузере.
 
-   {/tab}
    
-   {tab(Задать настройки)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
       Настройки кеширования для пользовательских браузеров задаются в настройках CDN-ресурса.
 
       Укажите время жизни кеша. Значение будет применяться для ответов с кодами 200, 201, 204, 206, 301, 302, 303, 304, 307, 308, если на источнике не настроены заголовки кеширования. Ответы с остальными кодами кешироваться не будут.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `browser_cache_settings`.
 
@@ -151,31 +198,45 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Игнорирование заголовка Set-Cookie при кешировании)[id=cdn-caching-ignore-set-cookie]}
+## Игнорирование заголовка Set-Cookie при кешировании {params[number=1.3;position=prefix;anchor=cdn-caching-ignore-set-cookie]}
 
 Запросы к CDN-серверу на получение одного и того же файла могут содержать один путь до файла, но разные значения в HTTP-заголовке `Set-Cookie`. По умолчанию CDN-ресурс считает такие запросы разными и перенаправляет их на сервер-источник. Это снижает скорость передачи данных. Игнорирование заголовка `Set-Cookie` позволяет CDN-ресурсу использовать свой кеш, а не отправлять запрос на источник.
 
 Чтобы CDN-ресурс игнорировал заголовки `Set-Cookie` в HTTP-запросах:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Кеширование**.
 1. Включите опцию **Игнорировать Set-Cookie**.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры `ignore_cookie`.
 
@@ -199,21 +260,30 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Игнорирование параметров запроса при кешировании)[id=cdn-caching-ignore-parameters]}
+## Игнорирование параметров запроса при кешировании {params[number=1.4;position=prefix;anchor=cdn-caching-ignore-parameters]}
 
 Запросы к CDN-серверу на получение одного и того же файла могут содержать один путь до файла, но разные query-параметры. По умолчанию CDN-ресурс считает такие запросы разными и перенаправляет их на сервер-источник. Это снижает скорость передачи данных. Игнорирование всех или некоторых параметров позволяет CDN-ресурсу использовать свой кеш, а не отправлять запрос на источник.
 
 Чтобы CDN-ресурс игнорировал параметры в HTTP-запросах:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Кеширование**.
 1. Включите опцию **Игнорировать параметры запроса**.
@@ -226,11 +296,16 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 1. Для типов `Игнорировать все, кроме` и `Игнорировать только` укажите параметры. Каждый параметр запишите с новой строки.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в блоке `options` пропишите параметры:
 
@@ -238,7 +313,9 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 - для игнорирования указанных параметров — `ignoreQueryString` (`value`=`false`), `query_params_blacklist`;
 - для игнорирования всех параметров, кроме указанных — `ignoreQueryString` (`value`=`false`), `query_params_whitelist`.
 
-{cut(Пример запроса для настройки CDN-ресурса на игнорирование всех query-параметров в HTTP-запросах)}
+<details>
+<summary>Пример запроса для настройки CDN-ресурса на игнорирование всех query-параметров в HTTP-запросах</summary>
+
 
 ```json
 curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/examplef8f67/resources/175281'\
@@ -257,9 +334,10 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
     }
 }'
 ```
+</details>
+<details>
+<summary>Пример запроса для настройки CDN-ресурса на игнорирование указанных query-параметров в HTTP-запросах</summary>
 
-{/cut}
-{cut(Пример запроса для настройки CDN-ресурса на игнорирование указанных query-параметров в HTTP-запросах)}
 
 ```json
 curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/examplef8f67/resources/175281'\
@@ -285,9 +363,10 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
     }
 }'
 ```
+</details>
+<details>
+<summary>Пример запроса для настройки CDN-ресурса на игнорирование всех query-параметров в HTTP-запросах, кроме указанных</summary>
 
-{/cut}
-{cut(Пример запроса для настройки CDN-ресурса на игнорирование всех query-параметров в HTTP-запросах, кроме указанных)}
 
 ```json
 curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/examplef8f67/resources/175281'\
@@ -313,9 +392,7 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
     }
 }'
 ```
+</details>
 
-{/cut}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

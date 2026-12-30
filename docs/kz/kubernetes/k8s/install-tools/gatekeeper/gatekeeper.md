@@ -1,27 +1,42 @@
-# {heading(Gatekeeper орнату)[id=k8s-gatekeeper]}
+# Gatekeeper орнату {params[number=1;position=prefix;anchor=k8s-gatekeeper]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Gatekeeper — жасалатын, өзгертілетін және жойылатын Kubernetes ресурстарының саясаттарға сәйкестігін тексеру үшін Kubernetes API мен Open Policy Agent (OPA) саясаттар қозғалтқышының арасына ендірілетін контроллер. Gatekeeper туралы толығырақ ақпарат {linkto(../../reference/gatekeeper#k8s-gatekeeper)[text=Kubernetes анықтамалығында]} және [Gatekeeper ресми құжаттамасында](https://open-policy-agent.github.io/gatekeeper/website/docs/) берілген.
 
-## {heading(Орнату)[id=k8s-gatekeeper-install]}
+<info>
 
-1. Егер утилита әлі орнатылмаған болса, {linkto(../helm#k8s-helm)[text=Helm орнатыңыз]}.
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Gatekeeper — жасалатын, өзгертілетін және жойылатын Kubernetes ресурстарының саясаттарға сәйкестігін тексеру үшін Kubernetes API мен Open Policy Agent (OPA) саясаттар қозғалтқышының арасына ендірілетін контроллер. Gatekeeper туралы толығырақ ақпарат [Kubernetes анықтамалығында](../../reference/gatekeeper#k8s-gatekeeper) және [Gatekeeper ресми құжаттамасында](https://open-policy-agent.github.io/gatekeeper/website/docs/) берілген.
+
+## Орнату {params[number=1.1;position=prefix;anchor=k8s-gatekeeper-install]}
+
+1. Егер утилита әлі орнатылмаған болса, [Helm орнатыңыз](../helm#k8s-helm).
 
 1. Командаларды орындаңыз:
 
-   {tabs}
-
-   {tab(Windows (PowerShell))}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add gatekeeper https://open-policy-agent.github.io/gatekeeper/charts; `
    helm install gatekeeper/gatekeeper --name-template=gatekeeper --namespace opa-gatekeeper --create-namespace
    ```
 
-   {/tab}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add gatekeeper https://open-policy-agent.github.io/gatekeeper/charts
@@ -29,11 +44,12 @@ Gatekeeper — жасалатын, өзгертілетін және жойыл�
 
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Жұмысқа қабілеттілігін тексеру)[id=k8s-gatekeeper-check]}
+## Жұмысқа қабілеттілігін тексеру {params[number=1.2;position=prefix;anchor=k8s-gatekeeper-check]}
 
 Келесі команданы орындап, Gatekeeper подтары жасалғанына және жұмыс істеп тұрғанына көз жеткізіңіз:
 
@@ -51,21 +67,28 @@ gatekeeper-audit-...                             1/1     Running   0          ..
 gatekeeper-controller-manager-...                1/1     Running   0          ...
 ```
 
-## {heading((Опционалды) Шектеулер мен үлгілерді баптау)[id=k8s-gatekeeper-set-constraint]}
+## (Опционалды) Шектеулер мен үлгілерді баптау {params[number=1.3;position=prefix;anchor=k8s-gatekeeper-set-constraint]}
 
-Managed Containers сервисіндегі Kubernetes кластерлерінде {linkto(../../concepts/addons-and-settings/settings#k8s-settings-templates-and-limitations)[text=әдепкі қауіпсіздік саясаттары]} әрекет етеді, олар кластерді бірнеше кең таралған осалдықтан базалық деңгейде қорғайды. 1.20 немесе одан төмен нұсқадағы кластерлерді қорғау үшін осы саясаттарға сәйкес келетін Gatekeeper шектеулері мен шектеу үлгілерін өзіңіз жасаңыз.
+Managed Containers сервисіндегі Kubernetes кластерлерінде [әдепкі қауіпсіздік саясаттары](../../concepts/addons-and-settings/settings#k8s-settings-templates-and-limitations) әрекет етеді, олар кластерді бірнеше кең таралған осалдықтан базалық деңгейде қорғайды. 1.20 немесе одан төмен нұсқадағы кластерлерді қорғау үшін осы саясаттарға сәйкес келетін Gatekeeper шектеулері мен шектеу үлгілерін өзіңіз жасаңыз.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>host-namespaces шектеуі</tab>
+<tab>host-filesystem шектеуі</tab>
+</tablist>
+<tabpanel>
 
-{tab(host-namespaces шектеуі)}
 
-Бұл саясат `hostIPC: true` және `hostPID: true` параметрлері арқылы Kubernetes кластері түйінінің процесстеріне және процесаралық байланыс (IPC) құралдарына қол жеткізуге тыйым салады. Толығырақ {linkto(../../concepts/security-policies#k8s-security-policies-host-namespaces)[text=саясат сипаттамасынан]} оқыңыз.
+
+Бұл саясат `hostIPC: true` және `hostPID: true` параметрлері арқылы Kubernetes кластері түйінінің процесстеріне және процесаралық байланыс (IPC) құралдарына қол жеткізуге тыйым салады. Толығырақ [саясат сипаттамасынан](../../concepts/security-policies#k8s-security-policies-host-namespaces) оқыңыз.
 
 Бұл саясатты кластерде баптау үшін:
 
 1. Gatekeeper ресурстары үшін манифесттер жасаңыз:
 
-   {cut(host-namespaces-template.yaml шектеу үлгісі)}
+   <details>
+   <summary>host-namespaces-template.yaml шектеу үлгісі</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -113,9 +136,12 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
            }
    ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(host-namespaces-constraint.yaml шектеуі )}
+   <details>
+   <summary>host-namespaces-constraint.yaml шектеуі </summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -132,7 +158,8 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
          - Pod
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Жасалған манифесттерді қолданыңыз:
 
@@ -144,7 +171,9 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
 
    1. Саясатқа сәйкес келмейтін под манифестін жасаңыз:
 
-      {cut(pod_namespace.yaml манифесті)}
+      <details>
+      <summary>pod_namespace.yaml манифесті</summary>
+
 
       <!-- prettier-ignore -->
       ```yaml
@@ -162,7 +191,8 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
             image: nginx
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Осы манифестті қолданып көріңіз:
 
@@ -178,17 +208,20 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
 
    Саясатты бұзған под жасалмайды.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(host-filesystem шектеуі)}
 
-[hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath) көмегімен Kubernetes кластері түйінінің файлдық жүйесі директорияларын контейнерге монтирлеуге тыйым салады. Толығырақ {linkto(../../concepts/security-policies#k8s-security-policies-host-filesystem)[text=тиісті қауіпсіздік саясатының сипаттамасынан]} оқыңыз.
+
+[hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath) көмегімен Kubernetes кластері түйінінің файлдық жүйесі директорияларын контейнерге монтирлеуге тыйым салады. Толығырақ [тиісті қауіпсіздік саясатының сипаттамасынан](../../concepts/security-policies#k8s-security-policies-host-filesystem) оқыңыз.
 
 Бұл саясатты кластерде баптау үшін:
 
 1. Gatekeeper ресурстары үшін манифесттер жасаңыз:
 
-   {cut(host-filesystem-template.yaml шектеу үлгісі)}
+   <details>
+   <summary>host-filesystem-template.yaml шектеу үлгісі</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -330,9 +363,12 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
            }
    ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(host-filesystem-constraint.yaml шектеуі)}
+   <details>
+   <summary>host-filesystem-constraint.yaml шектеуі</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -353,7 +389,8 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
          readOnly: true
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Жасалған манифесттерді қолданыңыз:
 
@@ -365,7 +402,9 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
 
    1. Саясатқа сәйкес келмейтін под манифестін жасаңыз:
 
-      {cut(pod_filesystem.yaml манифесті)}
+      <details>
+      <summary>pod_filesystem.yaml манифесті</summary>
+
 
       <!-- prettier-ignore -->
       ```yaml
@@ -389,7 +428,8 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
               path: /tmp # directory on host
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Осы манифестті қолданып көріңіз:
 
@@ -405,11 +445,10 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
 
    Саясатты бұзған под жасалмайды.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Жою)[id=k8s-gatekeeper-delete]}
+## Жою {params[number=1.4;position=prefix;anchor=k8s-gatekeeper-delete]}
 
 1. Gatekeeper-ді жою үшін команданы орындаңыз:
 
@@ -423,8 +462,12 @@ Managed Containers сервисіндегі Kubernetes кластерлерін�
    kubectl delete crd -l gatekeeper.sh/system=yes
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    Бұл операция шектеулер мен олардың үлгілерін жоюға әкеледі.
 
-   {/note}
+   
+
+   </warn>

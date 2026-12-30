@@ -1,14 +1,8 @@
 {
-  "title": "Container Storage Interface for S3 (S3-CSI)",
-  "shortDescription": "",
-  "metaDescription": "Installing the Container Storage Interface for S3 (S3-CSI) add-on in Kubernetes: step-by-step instructions for VK Cloud, dedicated worker nodes and quick installation",
-  "sectionTitle": "Container Storage Interface for S3 (S3-CSI)",
-  "icon": "",
-  "weight": 40,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "c51baee1-d383-427c-b4bf-d761473607d7"
+    "title": "Container Storage Interface for S3 (S3-CSI)",
+    "shortDescription": "",
+    "metaDescription": "Installing the Container Storage Interface for S3 (S3-CSI) add-on in Kubernetes: step-by-step instructions for VK Cloud, dedicated worker nodes and quick installation",
+    "sectionTitle": "Container Storage Interface for S3 (S3-CSI)",
+    "icon": "",
+    "weight": 40
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Управление VLAN",
-  "shortDescription": "Как создать, изменить и удалить VLAN",
-  "metaDescription": "Пошаговая инструкция по управлению VLAN для серверов Bare Metal в личном кабинете VK Cloud: как создать VLAN типа Sprut или L2Only, изменить его наименование и описание, а также удалить VLAN.",
-  "sectionTitle": "Управление VLAN",
-  "icon": "",
-  "weight": 5,
-  "uuid": "2a07f6bd-31a3-47c3-85db-4e24bf519912",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Управление VLAN",
+    "shortDescription": "Как создать, изменить и удалить VLAN",
+    "metaDescription": "Пошаговая инструкция по управлению VLAN для серверов Bare Metal в личном кабинете VK Cloud: как создать VLAN типа Sprut или L2Only, изменить его наименование и описание, а также удалить VLAN.",
+    "sectionTitle": "Управление VLAN",
+    "icon": "",
+    "weight": 5
 }

@@ -1,18 +1,21 @@
-# {heading(Управление инстансом сервиса)[id=marketplace-pr-instance-manage]}
+# Управление инстансом сервиса {params[number=1;position=prefix;anchor=marketplace-pr-instance-manage]}
 
-## {heading(Просмотр информации об инстансе сервиса)[id=marketplace-pr-instance-manage-view]}
+## Просмотр информации об инстансе сервиса {params[number=1.1;position=prefix;anchor=marketplace-pr-instance-manage-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Магазин приложений** → **Мои сервисы**.
 1. Откройте страницу инстанса сервиса, нажав на его имя в списке.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 На странице отобразится информация об инстансе, включая идентификатор и статус инстанса.
 
@@ -26,63 +29,63 @@
 - **Удален** — инстанс сервиса удален.
 - **Приостанавливается** — инстанс сервиса в процессе деактивации из-за недостаточной суммы, чтобы оплатить использование сервиса.
 - **Ошибка приостановки** — не удалось деактивировать инстанс сервиса из-за ошибки.
-- **Неактивный** — инстанс сервиса деактивирован. Деактивированный инстанс сервиса недоступен для использования.
-  {ifdef(public)} **Возобновляется** — инстанс сервиса в процессе {linkto(#marketplace-pr-instance-manage-active)[text=активации]}.
+- **Неактивный** — инстанс сервиса деактивирован. Деактивированный инстанс сервиса недоступен для использования. **Возобновляется** — инстанс сервиса в процессе [активации](#marketplace-pr-instance-manage-active).
 
-## {heading(Активация инстанса сервиса)[id=marketplace-pr-instance-manage-active]}
+## Активация инстанса сервиса {params[number=1.2;position=prefix;anchor=marketplace-pr-instance-manage-active]}
 
 Активация потребуется:
 
-- при {linkto(../../../../applications-and-services/marketplace/tariffication#marketplace-tariffication)[text=тарификации]} по предоплате;
+- при [тарификации](../../../../applications-and-services/marketplace/tariffication#marketplace-tariffication) по предоплате;
 - после пополнения счета проекта, если инстанс сервиса был деактивирован из-за недостатка средств.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Магазин приложений** → **Мои сервисы**.
 1. Откройте страницу инстанса сервиса, нажав на его имя в списке.
 1. Перейдите на вкладку **Свойства сервиса**.
 1. Нажмите кнопку **Активировать**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Редактирование тарифного плана {params[number=1.3;position=prefix;anchor=marketplace-pr-instance-manage-edit]}
 
-## {heading(Редактирование тарифного плана)[id=marketplace-pr-instance-manage-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Магазин приложений** → **Мои сервисы**.
 1. Откройте страницу инстанса сервиса, нажав на его имя в списке.
 1. Перейдите на вкладку **Тарифные планы**.
 1. Нажмите кнопку **Настроить тариф**.
 1. Укажите новые значения тарифных опций и нажмите кнопку **Подключить тариф**.
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-Подтвердите подключение тарифного плана с обновленными тарифными опциями. Инстанс сервиса будет обновлен.
+</tabpanel>
+</tabs>
 
-Обновление инстанса image-based приложения может занимать до 1,5 ч.
+## Смена тарифного плана {params[number=1.4;position=prefix;anchor=marketplace-pr-instance-manage-change]}
 
-Если обновление инстанса сервиса завершилось с ошибкой (статус инстанса сервиса **Ошибка обновления**), перезапустите {linkto(#marketplace-pr-instance-manage-update-service)[text=обновление сервиса]}.
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{/tab}
 
-{/tabs}
 
-## {heading(Смена тарифного плана)[id=marketplace-pr-instance-manage-change]}
-
-{tabs}
-
-{tab(Личный кабинет)}
-
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Магазин приложений** → **Мои сервисы**.
 1. Откройте страницу инстанса сервиса, нажав на его имя в списке.
 1. Перейдите на вкладку **Тарифные планы**.
@@ -90,21 +93,21 @@
 1. Укажите новый тарифный план и нажмите кнопку **Подключить тариф**.
 1. Сохраните изменения.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-Начнется обновление инстанса сервиса, процесс может занять длительное время. Если обновление завершилось со статусом **Ошибка обновления**, {linkto(#marketplace-pr-instance-manage-update-access)[text=обновите доступ]} к инстансу сервиса.
-{/ifdef}
+## Обновление доступа к инстансу сервиса {params[number=1.5;position=prefix;anchor=marketplace-pr-instance-manage-update-access]}
 
-## {heading(Обновление доступа к инстансу сервиса)[id=marketplace-pr-instance-manage-update-access]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Магазин приложений** → **Мои сервисы**.
 1. Откройте страницу инстанса сервиса, нажав на его имя в списке.
 1. Перейдите на вкладку **Свойства сервиса**.
@@ -113,35 +116,41 @@
 
    Письмо для обновления доступа к инстансу сервиса будет отправлено на почту пользователя, создавшего инстанс.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Пересоздание или повторное обновление инстанса сервиса)[id=marketplace-pr-instance-manage-update-service]}
+## Пересоздание или повторное обновление инстанса сервиса {params[number=1.6;position=prefix;anchor=marketplace-pr-instance-manage-update-service]}
 
 Операция доступна, если инстанс сервиса находится в статусе **Ошибка создания** или **Ошибка обновления**.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Магазин приложений** → **Мои сервисы**.
 1. Откройте страницу инстанса сервиса, нажав на его имя в списке.
 1. Перейдите на вкладку **Свойства сервиса**.
 1. Нажмите кнопку **Повторить**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление инстанса сервиса {params[number=1.7;position=prefix;anchor=marketplace-pr-instance-manage-delete]}
 
-## {heading(Удаление инстанса сервиса)[id=marketplace-pr-instance-manage-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Магазин приложений** → **Мои сервисы**.
 1. Откройте страницу инстанса сервиса, нажав на его имя в списке.
 1. Перейдите на вкладку **Свойства сервиса**.
@@ -150,6 +159,5 @@
 
    Инстанс сервиса будет удален, но останется в общем списке.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

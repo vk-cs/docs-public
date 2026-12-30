@@ -1,14 +1,8 @@
 {
-  "title": "Manila компонентінің оқиғалары",
-  "shortDescription": "Cloud Audit-ке файлдық қоймалар сервисі жіберетін оқиғалар",
-  "metaDescription": "Cloud Audit-ке файлдық қоймалар сервисі жіберетін оқиғалар",
-  "sectionTitle": "Manila компонентінің оқиғалары",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "b0314926-3dbb-4b3b-a80b-1a47c9c22f69"
+    "title": "Manila компонентінің оқиғалары",
+    "shortDescription": "Cloud Audit-ке файлдық қоймалар сервисі жіберетін оқиғалар",
+    "metaDescription": "Cloud Audit-ке файлдық қоймалар сервисі жіберетін оқиғалар",
+    "sectionTitle": "Manila компонентінің оқиғалары",
+    "icon": "",
+    "weight": 2
 }

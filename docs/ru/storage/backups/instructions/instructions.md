@@ -1,5 +1,3 @@
-# {heading(Пошаговые инструкции)[id=backup-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=backup-instructions]}
 
-{ifdef(public)}
 Инструкции по работе с планами резервного копирования и резервными копиями виртуальных машин и баз данных.
-{/ifdef}

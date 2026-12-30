@@ -1,16 +1,28 @@
-# {heading(Бакет шифрлауын басқару)[id=s3-instructions-manage-encryption]}
+# Бакет шифрлауын басқару {params[number=1;position=prefix;anchor=s3-instructions-manage-encryption]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Бакет үшін әдепкі {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлауын қосуға болады. Қосылғаннан кейін бакетке жүктелген немесе көшірілген әрбір объект үшін SSE-S3 шифрлауының берілген параметрлері қолданылады. Бұл бакетке бұрын қосылған объектілер үшін шифрлау қолданылмайды.
 
-{tabs}
+<info>
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-1. {var(cloud)} жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
+Жасанды интеллект көмегімен аударылған мақала.
 
-1. Қажетті бакет орналасқан {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=жобаны таңдаңыз]}.
+</info>
+
+Бакет үшін әдепкі [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) шифрлауын қосуға болады. Қосылғаннан кейін бакетке жүктелген немесе көшірілген әрбір объект үшін SSE-S3 шифрлауының берілген параметрлері қолданылады. Бұл бакетке бұрын қосылған объектілер үшін шифрлау қолданылмайды.
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. VK Cloud жеке кабинетына [өтіңіз](https://kz.cloud.vk.kz/app).
+
+1. Қажетті бакет орналасқан [жобаны таңдаңыз](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
 1. Бакеттің баптауларына келесі тәсілдердің бірімен өтіңіз:
 
@@ -25,16 +37,23 @@
 
 1. **Сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Әлі орнатылмаған болса, {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз.
 1. Консольді ашып, бакеттің әдепкі шифрлауымен қажетті әрекетті орындаңыз:
 
-   {tabs}
-
-   {tab(Күйді білу)}
+   <tabs>
+   <tablist>
+   <tab>Күйді білу</tab>
+   <tab>Қосу</tab>
+   <tab>Өшіру</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    aws s3api get-bucket-encryption \
@@ -45,12 +64,14 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — шифрлау баптауларын көру қажет бакеттің аты.
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
 
-   {cut(Шифрлау баптауларын көру командасының мысалы)}
+   <details>
+   <summary>Шифрлау баптауларын көру командасының мысалы</summary>
+
 
    Команда мысалы:
 
@@ -76,11 +97,15 @@
    }
    ```
 
-   {/cut}
+   
+   </details>
 
-   {/tab}
-
-   {tab(Қосу)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Шифрлау қосылған кезде жаңа объектілер шифрлаумен жүктеледі, ал бұрын шифрланбаған объектілер шифрланбай қалады.
 
@@ -94,12 +119,14 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — шифрлауды қосу қажет бакеттің аты.
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
 
-   {cut(Шифрлауды қосу командасының мысалы)}
+   <details>
+   <summary>Шифрлауды қосу командасының мысалы</summary>
+
 
    ```console
    aws s3api put-bucket-encryption \
@@ -110,11 +137,15 @@
 
    Команда жауап шығармайды.
 
-   {/cut}
+   
+   </details>
 
-   {/tab}
-
-   {tab(Өшіру)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Шифрлау өшірілген кезде жаңа объектілер шифрлаусыз жүктеледі, ал бұрын шифрланған объектілер шифрланған күйде қалады.
 
@@ -127,12 +158,14 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — шифрлауды өшіру қажет бакеттің аты.
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
 
-   {cut(Шифрлауды өшіру командасының мысалы)}
+   <details>
+   <summary>Шифрлауды өшіру командасының мысалы</summary>
+
 
    ```console
    aws s3api delete-bucket-encryption \
@@ -142,12 +175,13 @@
 
    Команда жауап шығармайды.
 
-   {/cut}
+   
+   </details>
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

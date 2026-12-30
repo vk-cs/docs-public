@@ -1,18 +1,8 @@
 {
-  "title": "Концепции",
-  "shortDescription": "Подробное описание принципов функционирования и устройства кластеров сервиса Managed Containers",
-  "metaDescription": "Managed Containers: подробное описание принципов функционирования и устройства кластеров Kubernetes",
-  "sectionTitle": "Концепции",
-  "icon": "",
-  "weight": 2,
-  "uuid": "1c23d710-7408-4c2c-9c9f-a5a8c12719cc",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Концепции",
+    "shortDescription": "Подробное описание принципов функционирования и устройства кластеров сервиса Managed Containers",
+    "metaDescription": "Managed Containers: подробное описание принципов функционирования и устройства кластеров Kubernetes",
+    "sectionTitle": "Концепции",
+    "icon": "",
+    "weight": 2
 }

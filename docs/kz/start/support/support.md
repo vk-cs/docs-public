@@ -1,5 +1,12 @@
-# {heading(Бұлт туралы негізгі және құқықтық ақпарат)[id=start-support]}
+# Бұлт туралы негізгі және құқықтық ақпарат {params[number=1;position=prefix;anchor=start-support]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервистерді техникалық қолдау туралы ақпарат.

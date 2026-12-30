@@ -1,13 +1,7 @@
 {
-  "title": "Image-based қосымшаны жаңарту",
-  "shortDescription": "",
-  "metaDescription": "Image-based қосымшаны жаңарту",
-  "sectionTitle": "Image-based қосымшаны жаңарту",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "d52a45c3-b702-472b-9220-19cfd82ec152"
+    "title": "Image-based қосымшаны жаңарту",
+    "shortDescription": "",
+    "metaDescription": "Image-based қосымшаны жаңарту",
+    "sectionTitle": "Image-based қосымшаны жаңарту",
+    "weight": 3
 }

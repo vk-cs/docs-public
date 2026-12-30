@@ -1,15 +1,22 @@
-# {heading(Object lifecycle)[id=s3-concepts-lifecycle]}
+# Object lifecycle {params[number=1;position=prefix;anchor=s3-concepts-lifecycle]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{var(s3)} allows you to configure the lifecycle of objects in a bucket. Lifecycle is the automated deletion of objects or their {linkto(../versioning#s3-concepts-versioning)[text=versions]} from a bucket according to specified rules.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+VK Object Storage allows you to configure the lifecycle of objects in a bucket. Lifecycle is the automated deletion of objects or their [versions](../versioning#s3-concepts-versioning) from a bucket according to specified rules.
 
 Rules are set at the level of a single bucket. It is not possible to configure the lifecycle for a group of buckets or for a project.
 
-In the management console{ifdef(s3,s3-pdf)} IAM Only{/ifdef}, lifecycle rules can be {linkto(../../instructions/manage-lifecycle#s3-instructions-manage-lifecycle)[text=managed]} only one at a time. Adding, deleting, and modifying multiple rules at once is possible via:
+In the management console, lifecycle rules can be [managed](../../instructions/manage-lifecycle#s3-instructions-manage-lifecycle) only one at a time. Adding, deleting, and modifying multiple rules at once is possible via:
 
-- {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} using a lifecycle {linkto(#s3-concepts-lifecycle-config)[text=JSON configuration]}.  
-- {linkto(../../api/lifecycle#s3-api-lifecycle)[text=API]} using an XML configuration.
+- [AWS CLI](../../connect/s3-cli#s3-connect-cli) using a lifecycle [JSON configuration](#s3-concepts-lifecycle-config).  
+- [API](../../api/lifecycle#s3-api-lifecycle) using an XML configuration.
 
 Features of creating lifecycle rules:
 
@@ -19,11 +26,11 @@ Features of creating lifecycle rules:
 
   - A filter (the `Filter` parameter) to select objects covered by the rule. It may contain one or two types of filtering:
 
-    - By object {linkto(../about#s3-concepts-about-object-key)[text=key]} prefix (the `Prefix` parameter). Prefix examples: `image`, `image/`, `image/photo`.
+    - By object [key](../about#s3-concepts-about-object-key) prefix (the `Prefix` parameter). Prefix examples: `image`, `image/`, `image/photo`.
 
       A single rule can contain only one prefix. To filter objects by multiple prefixes, you need to create a separate rule for each prefix.
 
-    - By object {linkto(../features#s3-concepts-features-tagging)[text=tags]} (the `Tag` or `Tags` parameter).
+    - By object [tags](../features#s3-concepts-features-tagging) (the `Tag` or `Tags` parameter).
 
   - Object lifetime (the `Expiration` parameter). It defines the number of days after which the object will be deleted.
 
@@ -38,18 +45,20 @@ Limitations:
 - Each bucket can have no more than 50 rules.
 - When creating rules via the API, the size of the XML file with rules must not exceed 512 KB.
 
-Lifecycle rules operate asynchronously in the background and do not affect the performance of the {var(s3)} service.
+Lifecycle rules operate asynchronously in the background and do not affect the performance of the VK Object Storage service.
 
-## {heading(Lifecycle rule configuration)[id=s3-concepts-lifecycle-config]}
+## Lifecycle rule configuration {params[number=1.1;position=prefix;anchor=s3-concepts-lifecycle-config]}
 
 - `ID` — a unique rule identifier.
 - `Status` — the rule status. Possible values:
 
 For a JSON configuration, all rules are specified as a `Rules` array containing elements `Rules[i]` of the `object` format.
 
-{note:warn}
+<warn>
 
-Before using the templates for {linkto(../../instructions/manage-lifecycle#s3-instructions-manage-lifecycle)[text=setting]} the configuration, you must:
+
+
+Before using the templates for [setting](../../instructions/manage-lifecycle#s3-instructions-manage-lifecycle) the configuration, you must:
 
 - in the `Expiration` block, from the `Days` and `ExpiredObjectDeleteMarker` elements, keep only one and delete the rest;
 - delete all comments `// <COMMENT_TEXT>`;
@@ -58,9 +67,11 @@ Before using the templates for {linkto(../../instructions/manage-lifecycle#s3-in
 
 Otherwise, the AWS CLI command may fail.
 
-{/note}
+</warn>
 
-{cut(JSON configuration template with a prefix and multiple tags)}
+<details>
+<summary>JSON configuration template with a prefix and multiple tags</summary>
+
 
 ```json
 {
@@ -96,18 +107,21 @@ Otherwise, the AWS CLI command may fail.
 }
 ```
 
-{ifdef(s3-pdf)}
-The description of the configuration parameters is provided in {linkto(#tab_lifecycle-config1)[text=table %number]}.
-
-{caption(Table {counter(table)[id=numb_tab_lifecycle-config1]} — Configuration parameters)[align=right;position=above;id=tab_lifecycle-config1;number={const(numb_tab_lifecycle-config1)}]}
-{/ifdef}
-[cols="2,5", options="header"]
-|===
-|Name
-|Description
-
-|`Expiration`
-|The object lifetime. Depending on the current version of the object, the {linkto(../versioning#s3-concepts-versioning-status)[text=versioning status]} and the presence of a {linkto(../versioning#s3-concepts-versioning-delete-marker)[text=delete marker]}, one of the actions will be applied to the object after this period expires.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Expiration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The object lifetime. Depending on the current version of the object, the [versioning status](../versioning#s3-concepts-versioning-status) and the presence of a [delete marker](../versioning#s3-concepts-versioning-delete-marker), one of the actions will be applied to the object after this period expires.
 
 For a bucket with versioning disabled, the object is deleted permanently.
 
@@ -127,35 +141,39 @@ Specified using the `Days` or `ExpiredObjectDeleteMarker` configuration elements
 
 Format: `object`.
 
-Full path: `Rules[i]` → `Expiration`
-
-|`Days`
-|The number of days after upload to the bucket.
+Full path: `Rules[i]` → `Expiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of days after upload to the bucket.
 
 Incompatible with the `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker` configuration element.
 
 Format: `integer`.
 
-Full path: `Rules[i]` → `Expiration` → `Days`
+Full path: `Rules[i]` → `Expiration` → `Days`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ExpiredObjectDeleteMarker`
 
-|`ExpiredObjectDeleteMarker`
-
-(only for versioned buckets)
-|An option that determines whether to remove the object delete marker from the bucket when no other versions of this object remain.
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An option that determines whether to remove the object delete marker from the bucket when no other versions of this object remain.
 
 Format: `boolean` with the value `true`.
 
-Full path: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`
-
-|`ID`
-|A unique rule identifier.
+Full path: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ID`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A unique rule identifier.
 
 Format: `string`.
 
-Full path: `Rules[i]` → `ID`
-
-|`Status`
-|The rule status.
+Full path: `Rules[i]` → `ID`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The rule status.
 
 Format: `string`.
 
@@ -164,108 +182,118 @@ Possible values:
 - `Enabled` — the rule is applied;
 - `Disabled` — the rule is not applied.
 
-Full path: `Rules[i]` → `Status`
-
-|`Filter`
-|A filter for the objects to which the rule applies.
-
-Format: `object`.
-
-Full path: `Rules[i]` → `Filter`
-
-|`And`
-|A configuration element that is used when both prefix-based and multiple tag-based filtering are applied in a single rule.
+Full path: `Rules[i]` → `Status`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A filter for the objects to which the rule applies.
 
 Format: `object`.
 
-Full path: `Rules[i]` → `Filter` → `And`
+Full path: `Rules[i]` → `Filter`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`And`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A configuration element that is used when both prefix-based and multiple tag-based filtering are applied in a single rule.
 
-|`Prefix`
-|The prefix of the {linkto(../about#s3-concepts-about-object-key)[text=object key]}
+Format: `object`.
+
+Full path: `Rules[i]` → `Filter` → `And`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Prefix`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The prefix of the [object key](../about#s3-concepts-about-object-key)
 
 Format: `string`.
 
-Full path: `Rules[i]` → `Filter` → `And` → `Prefix`
-
-|`Tags`
-|The object {linkto(../features#s3-concepts-features-tagging)[text=tags]} as an array. Each element of the `Tags[i]` array has the `object` format and contains the `Key`/`Value` key-value pairs.
+Full path: `Rules[i]` → `Filter` → `And` → `Prefix`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Tags`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The object [tags](../features#s3-concepts-features-tagging) as an array. Each element of the `Tags[i]` array has the `object` format and contains the `Key`/`Value` key-value pairs.
 
 Format: `array`.
 
-Full path: `Rules[i]` → `Filter` → `And` → `Tags`
-
-|`Key`
-|The {linkto(../features#s3-concepts-features-tagging)[text=tag]} key.
-
-Format: `string`.
-
-Full path: `Rules[i]` → `Filter` → `And` → `Tags[i]` → `Key`
-
-|`Value`
-|The {linkto(../features#s3-concepts-features-tagging)[text=tag]} value.
+Full path: `Rules[i]` → `Filter` → `And` → `Tags`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Key`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The [tag](../features#s3-concepts-features-tagging) key.
 
 Format: `string`.
 
-Full path: `Rules[i]` → `Filter` → `And` → `Tags[i]` → `Value`
+Full path: `Rules[i]` → `Filter` → `And` → `Tags[i]` → `Key`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Value`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The [tag](../features#s3-concepts-features-tagging) value.
 
-|`NoncurrentVersionExpiration`
+Format: `string`.
 
-(only for versioned buckets)
-|Conditions for deleting noncurrent versions of an object.
+Full path: `Rules[i]` → `Filter` → `And` → `Tags[i]` → `Value`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentVersionExpiration`
+
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conditions for deleting noncurrent versions of an object.
 
 Format: `object`.
 
-Full path: `Rules[i]` → `NoncurrentVersionExpiration`
+Full path: `Rules[i]` → `NoncurrentVersionExpiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentDays`
 
-|`NoncurrentDays`
-
-(only for versioned buckets)
-|The number of days a noncurrent version of an object is stored, after which this version is deleted.
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of days a noncurrent version of an object is stored, after which this version is deleted.
 
 If used together with `NewerNoncurrentVersions`, the noncurrent version will be deleted only when both limits are reached.
 
 Format: `integer`.
 
-Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`
+Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NewerNoncurrentVersions`
 
-|`NewerNoncurrentVersions`
-
-(only for versioned buckets)
-|The number of stored noncurrent versions of an object. When the specified limit is reached, older versions of the object will be deleted automatically.
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of stored noncurrent versions of an object. When the specified limit is reached, older versions of the object will be deleted automatically.
 
 If used together with `NoncurrentDays`, the noncurrent version will be deleted only when both limits are reached.
 
 Format: `integer`, but no more than 100.
 
-Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`
+Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`AbortIncompleteMultipartUpload`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conditions for aborting incomplete multipart uploads.
 
-|`AbortIncompleteMultipartUpload`
-|Conditions for aborting incomplete multipart uploads.
-
-- If a multipart upload is not completed within the number of days after initiation specified in `DaysAfterInitiation`, {var(s3)} aborts the multipart upload and deletes all uploaded parts associated with it.
+- If a multipart upload is not completed within the number of days after initiation specified in `DaysAfterInitiation`, VK Object Storage aborts the multipart upload and deletes all uploaded parts associated with it.
 - If the multipart upload is completed within the specified number of days, no actions under this rule are performed.
 
 The rule applies to all incomplete uploads, including existing ones. `AbortIncompleteMultipartUpload` does not delete objects, only incomplete parts of an uploaded object.
 
 Format: `object`.
 
-Full path: `Rules[i]` → `AbortIncompleteMultipartUpload`
-
-|`DaysAfterInitiation`
-|The number of days after multipart upload initiation, after which the incomplete upload is aborted.
+Full path: `Rules[i]` → `AbortIncompleteMultipartUpload`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DaysAfterInitiation`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of days after multipart upload initiation, after which the incomplete upload is aborted.
 
 Format: `integer`.
 
-Full path: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`
+Full path: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
-|===
-{ifdef(s3-pdf)}
-{/caption}
-{/ifdef}
+<details>
+<summary>JSON configuration template with prefixes only</summary>
 
-{/cut}
-
-{cut(JSON configuration template with prefixes only)}
 
 ```json
 {
@@ -292,18 +320,21 @@ Full path: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiat
 }
 ```
 
-{ifdef(s3-pdf)}
-The description of the configuration parameters is provided in {linkto(#tab_lifecycle-config2)[text=table %number]}.
-
-{caption(Table {counter(table)[id=numb_tab_lifecycle-config2]} — Configuration parameters)[align=right;position=above;id=tab_lifecycle-config2;number={const(numb_tab_lifecycle-config2)}]}
-{/ifdef}
-[cols="2,5", options="header"]
-|===
-|Name
-|Description
-
-|`Expiration`
-|The object lifetime. Depending on the current version of the object, the {linkto(../versioning#s3-concepts-versioning-status)[text=versioning status]} and the presence of a {linkto(../versioning#s3-concepts-versioning-delete-marker)[text=delete marker]}, one of the actions will be applied to the object after this period expires.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Expiration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The object lifetime. Depending on the current version of the object, the [versioning status](../versioning#s3-concepts-versioning-status) and the presence of a [delete marker](../versioning#s3-concepts-versioning-delete-marker), one of the actions will be applied to the object after this period expires.
 
 For a bucket with versioning disabled, the object is deleted permanently.
 
@@ -323,35 +354,39 @@ Specified using the `Days` or `ExpiredObjectDeleteMarker` configuration elements
 
 Format: `object`.
 
-Full path: `Rules[i]` → `Expiration`
-
-|`Days`
-|The number of days after upload to the bucket.
+Full path: `Rules[i]` → `Expiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of days after upload to the bucket.
 
 Incompatible with the `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker` configuration element.
 
 Format: `integer`.
 
-Full path: `Rules[i]` → `Expiration` → `Days`
+Full path: `Rules[i]` → `Expiration` → `Days`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ExpiredObjectDeleteMarker`
 
-|`ExpiredObjectDeleteMarker`
-
-(only for versioned buckets)
-|An option that determines whether to remove the object delete marker from the bucket when no other versions of this object remain.
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An option that determines whether to remove the object delete marker from the bucket when no other versions of this object remain.
 
 Format: `boolean` with the value `true`.
 
-Full path: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`
-
-|`ID`
-|A unique rule identifier.
+Full path: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ID`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A unique rule identifier.
 
 Format: `string`.
 
-Full path: `Rules[i]` → `ID`
-
-|`Status`
-|The rule status.
+Full path: `Rules[i]` → `ID`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The rule status.
 
 Format: `string`.
 
@@ -360,79 +395,86 @@ Possible values:
 - `Enabled` — the rule is applied;
 - `Disabled` — the rule is not applied.
 
-Full path: `Rules[i]` → `Status`
-
-|`Filter`
-|A filter for the objects to which the rule applies.
+Full path: `Rules[i]` → `Status`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A filter for the objects to which the rule applies.
 
 Format: `object`.
 
-Full path: `Rules[i]` → `Filter`
-
-|`Prefix`
-|The prefix of the {linkto(../about#s3-concepts-about-object-key)[text=object key]}
+Full path: `Rules[i]` → `Filter`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Prefix`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The prefix of the [object key](../about#s3-concepts-about-object-key)
 
 Format: `string`.
 
-Full path: `Rules[i]` → `Filter` → `Prefix`
+Full path: `Rules[i]` → `Filter` → `Prefix`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentVersionExpiration`
 
-|`NoncurrentVersionExpiration`
-
-(only for versioned buckets)
-|Conditions for deleting noncurrent versions of an object.
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conditions for deleting noncurrent versions of an object.
 
 Format: `object`.
 
-Full path: `Rules[i]` → `NoncurrentVersionExpiration`
+Full path: `Rules[i]` → `NoncurrentVersionExpiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentDays`
 
-|`NoncurrentDays`
-
-(only for versioned buckets)
-|The number of days a noncurrent version of an object is stored, after which this version is deleted.
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of days a noncurrent version of an object is stored, after which this version is deleted.
 
 If used together with `NewerNoncurrentVersions`, the noncurrent version will be deleted only when both limits are reached.
 
 Format: `integer`.
 
-Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`
+Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NewerNoncurrentVersions`
 
-|`NewerNoncurrentVersions`
-
-(only for versioned buckets)
-|The number of stored noncurrent versions of an object. When the specified limit is reached, older versions of the object will be deleted automatically.
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of stored noncurrent versions of an object. When the specified limit is reached, older versions of the object will be deleted automatically.
 
 If used together with `NoncurrentDays`, the noncurrent version will be deleted only when both limits are reached.
 
 Format: `integer`, but no more than 100.
 
-Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`
+Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`AbortIncompleteMultipartUpload`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conditions for aborting incomplete multipart uploads.
 
-|`AbortIncompleteMultipartUpload`
-|Conditions for aborting incomplete multipart uploads.
-
-- If a multipart upload is not completed within the number of days after initiation specified in `DaysAfterInitiation`, {var(s3)} aborts the multipart upload and deletes all uploaded parts associated with it.
+- If a multipart upload is not completed within the number of days after initiation specified in `DaysAfterInitiation`, VK Object Storage aborts the multipart upload and deletes all uploaded parts associated with it.
 - If the multipart upload is completed within the specified number of days, no actions under this rule are performed.
 
 The rule applies to all incomplete uploads, including existing ones. `AbortIncompleteMultipartUpload` does not delete objects, only incomplete parts of an uploaded object.
 
 Format: `object`.
 
-Full path: `Rules[i]` → `AbortIncompleteMultipartUpload`
-
-|`DaysAfterInitiation`
-|The number of days after multipart upload initiation, after which the incomplete upload is aborted.
+Full path: `Rules[i]` → `AbortIncompleteMultipartUpload`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DaysAfterInitiation`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of days after multipart upload initiation, after which the incomplete upload is aborted.
 
 Format: `integer`.
 
-Full path: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`
+Full path: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`</p></td>
+</tr>
+</tbody>
+</table>
+</details>
 
-|===
-{ifdef(s3-pdf)}
-{/caption}
-{/ifdef}
-{/cut}
+<details>
+<summary>JSON configuration template with a single tag only</summary>
 
-{cut(JSON configuration template with a single tag only)}
 
 ```json
 {
@@ -458,18 +500,21 @@ Full path: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiat
   ]
 }
 ```
-{ifdef(s3-pdf)}
-The description of the configuration parameters is provided in {linkto(#tab_lifecycle-config3)[text=table %number]}.
-
-{caption(Table {counter(table)[id=numb_tab_lifecycle-config3]} — Configuration parameters)[align=right;position=above;id=tab_lifecycle-config3;number={const(numb_tab_lifecycle-config3)}]}
-{/ifdef}
-[cols="2,5", options="header"]
-|===
-|Name
-|Description
-
-|`Expiration`
-|The object lifetime. Depending on the current version of the object, the {linkto(../versioning#s3-concepts-versioning-status)[text=versioning status]} and the presence of a {linkto(../versioning#s3-concepts-versioning-delete-marker)[text=delete marker]}, one of the actions will be applied to the object after this period expires.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Expiration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The object lifetime. Depending on the current version of the object, the [versioning status](../versioning#s3-concepts-versioning-status) and the presence of a [delete marker](../versioning#s3-concepts-versioning-delete-marker), one of the actions will be applied to the object after this period expires.
 
 For a bucket with versioning disabled, the object is deleted permanently.
 
@@ -489,37 +534,41 @@ Specified using the `Days` or `ExpiredObjectDeleteMarker` configuration elements
 
 Format: `object`.
 
-Full path: `Rules[i]` → `Expiration`
-
-|`Days`
-|The number of days after upload to the bucket.
+Full path: `Rules[i]` → `Expiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of days after upload to the bucket.
 
 Incompatible with the `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker` configuration element.
 
 Format: `integer`.
 
-Full path: `Rules[i]` → `Expiration` → `Days`
+Full path: `Rules[i]` → `Expiration` → `Days`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ExpiredObjectDeleteMarker`
 
-|`ExpiredObjectDeleteMarker`
-
-(only for versioned buckets)
-|An option that determines whether to remove the object delete marker from the bucket when no other versions of this object remain.
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">An option that determines whether to remove the object delete marker from the bucket when no other versions of this object remain.
 
 Incompatible with the `Rules[i]` → `Expiration` → `Days` configuration element.
 
 Format: `boolean` with the value `true`.
 
-Full path: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`
-
-|`ID`
-|A unique rule identifier.
+Full path: `Rules[i]` → `Expiration` → `ExpiredObjectDeleteMarker`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ID`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A unique rule identifier.
 
 Format: `string`.
 
-Full path: `Rules[i]` → `ID`
-
-|`Status`
-|The rule status.
+Full path: `Rules[i]` → `ID`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Status`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The rule status.
 
 Format: `string`.
 
@@ -528,74 +577,79 @@ Possible values:
 - `Enabled` — the rule is applied;
 - `Disabled` — the rule is not applied.
 
-Full path: `Rules[i]` → `Status`
-
-|`Filter`
-|A filter for the objects to which the rule applies.
-
-Format: `object`.
-
-Full path: `Rules[i]` → `Filter`
-
-|`Tag`
-|The object {linkto(../features#s3-concepts-features-tagging)[text=tag]} as a `Key`/`Value` key-value pair.
+Full path: `Rules[i]` → `Status`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Filter`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">A filter for the objects to which the rule applies.
 
 Format: `object`.
 
-Full path: `Rules[i]` → `Filter` → `Tag`
-
-|`NoncurrentVersionExpiration`
-
-(only for versioned buckets)
-|Conditions for deleting noncurrent versions of an object.
+Full path: `Rules[i]` → `Filter`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Tag`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The object [tag](../features#s3-concepts-features-tagging) as a `Key`/`Value` key-value pair.
 
 Format: `object`.
 
-Full path: `Rules[i]` → `NoncurrentVersionExpiration`
+Full path: `Rules[i]` → `Filter` → `Tag`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentVersionExpiration`
 
-|`NoncurrentDays`
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conditions for deleting noncurrent versions of an object.
 
-(only for versioned buckets)
-|The number of days a noncurrent version of an object is stored, after which this version is deleted.
+Format: `object`.
+
+Full path: `Rules[i]` → `NoncurrentVersionExpiration`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NoncurrentDays`
+
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of days a noncurrent version of an object is stored, after which this version is deleted.
 
 If used together with `NewerNoncurrentVersions`, the noncurrent version will be deleted only when both limits are reached.
 
 Format: `integer`.
 
-Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`
+Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NoncurrentDays`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NewerNoncurrentVersions`
 
-|`NewerNoncurrentVersions`
-
-(only for versioned buckets)
-|The number of stored noncurrent versions of an object. When the specified limit is reached, older versions of the object will be deleted automatically.
+(only for versioned buckets)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of stored noncurrent versions of an object. When the specified limit is reached, older versions of the object will be deleted automatically.
 
 If used together with `NoncurrentDays`, the noncurrent version will be deleted only when both limits are reached.
 
 Format: `integer`, but no more than 100.
 
-Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`
+Full path: `Rules[i]` → `NoncurrentVersionExpiration` → `NewerNoncurrentVersions`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`AbortIncompleteMultipartUpload`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Conditions for aborting incomplete multipart uploads.
 
-|`AbortIncompleteMultipartUpload`
-|Conditions for aborting incomplete multipart uploads.
-
-- If a multipart upload is not completed within the number of days after initiation specified in `DaysAfterInitiation`, {var(s3)} aborts the multipart upload and deletes all uploaded parts associated with it.
+- If a multipart upload is not completed within the number of days after initiation specified in `DaysAfterInitiation`, VK Object Storage aborts the multipart upload and deletes all uploaded parts associated with it.
 - If the multipart upload is completed within the specified number of days, no actions under this rule are performed.
 
 The rule applies to all incomplete uploads, including existing ones. `AbortIncompleteMultipartUpload` does not delete objects, only incomplete parts of an uploaded object.
 
 Format: `object`.
 
-Full path: `Rules[i]` → `AbortIncompleteMultipartUpload`
-
-|`DaysAfterInitiation`
-|The number of days after multipart upload initiation, after which the incomplete upload is aborted.
+Full path: `Rules[i]` → `AbortIncompleteMultipartUpload`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DaysAfterInitiation`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The number of days after multipart upload initiation, after which the incomplete upload is aborted.
 
 Format: `integer`.
 
-Full path: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`
-
-|===
-{ifdef(s3-pdf)}
-{/caption}
-{/ifdef}
-{/cut}
+Full path: `Rules[i]` → `AbortIncompleteMultipartUpload` → `DaysAfterInitiation`</p></td>
+</tr>
+</tbody>
+</table>
+</details>

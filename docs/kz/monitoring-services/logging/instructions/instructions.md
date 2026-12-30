@@ -1,7 +1,12 @@
-# {heading(Қадамдық нұсқаулықтар)[id=logging-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=logging-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Сервисте базалық операцияларды орындауға арналған қысқаша қадамдық нұсқаулықтар.
-{/ifdef}

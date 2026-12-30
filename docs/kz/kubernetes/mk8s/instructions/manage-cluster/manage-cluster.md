@@ -1,85 +1,107 @@
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-# {heading(Кластерді басқару)[id=mk8s-manage-cluster]}
 
-{note:warn}
-Managed Containers қызметі арқылы {linkto(../../../../data-platform#data-platform-main)[text={var(data-p)}]} кластерлерін басқару мүмкін емес. Ол үшін {var(cloud)} жеке кабинетінің {var(data-p)} бөлімін пайдаланыңыз.
-{/note}
+<info>
 
-## {heading(Кластерді іске қосу немесе тоқтату)[id=mk8s-manage-cluster-start-stop]}
 
-### {heading(Кластерді іске қосу)[id=mk8s-manage-cluster-start]}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tabs}
+</info>
 
-{tab(Жеке кабинет)}
+# Кластерді басқару {params[number=1;position=prefix;anchor=mk8s-manage-cluster]}
+
+<warn>
+
+
+Managed Containers қызметі арқылы [VK Data Platform](../../../../data-platform#data-platform-main) кластерлерін басқару мүмкін емес. Ол үшін VK Cloud жеке кабинетінің VK Data Platform бөлімін пайдаланыңыз.
+
+</warn>
+
+## Кластерді іске қосу немесе тоқтату {params[number=1.1;position=prefix;anchor=mk8s-manage-cluster-start-stop]}
+
+### Кластерді іске қосу {params[number=1.1.1;position=prefix;anchor=mk8s-manage-cluster-start]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы таңдап, бірден бірнеше тоқтатылған кластерді іске қосуға болады.
 
 Кластерді іске қосу үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **Кластеры Kubernetes** → **Кластеры Kubernetes** бөліміне өтіңіз.
 1. Жалауша арқылы қажетті кластерді таңдаңыз.
 1. **Запустить** түймесін басыңыз.
 1. Операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Кластерді тоқтату {params[number=1.1.2;position=prefix;anchor=mk8s-manage-cluster-stop]}
 
-### {heading(Кластерді тоқтату)[id=mk8s-manage-cluster-stop]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы таңдап, бірден бірнеше белсенді кластерді тоқтатуға болады.
 
 Кластерді тоқтату үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **Кластеры Kubernetes** → **Кластеры Kubernetes** бөліміне өтіңіз.
 1. Жалауша арқылы қажетті кластерді таңдаңыз.
 1. **Остановить** түймесін басыңыз.
 1. Операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Кластер туралы ақпарат алу)[id=mk8s-manage-cluster-get-info]}
+## Кластер туралы ақпарат алу {params[number=1.2;position=prefix;anchor=mk8s-manage-cluster-get-info]}
 
 Іске қосылған және тоқтатылған кластерлер үшін әртүрлі ақпарат қолжетімді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **Кластеры Kubernetes** → **Кластеры Kubernetes** бөліміне өтіңіз.
 1. Қажетті кластердің атауын басыңыз. Ақпарат бар бет ашылады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+## Кластер күйінің дашбордын қарау {params[number=1.3;position=prefix;anchor=mk8s-manage-cluster-view-state]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Кластер күйінің дашбордын қарау)[id=mk8s-manage-cluster-view-state]}
 
-{tabs}
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **Кластеры Kubernetes → Кластеры Kubernetes** бөліміне өтіңіз.
 1. Қажетті кластердің атауын басып, **Мониторинг** қойындысына өтіңіз.
 
-   Кластер күйі туралы деректері бар {linkto(../../monitoring#mk8s-monitoring-dashboard)[text=дашборд]} көрсетіледі:
+   Кластер күйі туралы деректері бар [дашборд](../../monitoring#mk8s-monitoring-dashboard) көрсетіледі:
 
    - CPU, жад, дискілер мен тұрақты томдарды пайдаланудың негізгі көрсеткіштері;
    - CPU мен жадты тұтыну динамикасы, түйіндер утилизациясы және желілік трафик;
@@ -90,59 +112,76 @@ Managed Containers қызметі арқылы {linkto(../../../../data-platform
 
 Cloud Monitoring-те графиктермен және хабарландырулармен жұмыс істеу туралы толығырақ мына бөлімдерде:
 
-- {linkto(../../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-manage-dashboards)[text=%text]};
-- {linkto(../../../../monitoring-services/alerting/instructions/triggers#alerting-triggers-add)[text=%text]}.
+- [Дашбордтарды басқару](../../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-manage-dashboards);
+- [Триггер жасау](../../../../monitoring-services/alerting/instructions/triggers#alerting-triggers-add).
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Кластерге қосылу үшін реквизиттерді алу)[id=mk8s-manage-cluster-get-requisites]}
+## Кластерге қосылу үшін реквизиттерді алу {params[number=1.4;position=prefix;anchor=mk8s-manage-cluster-get-requisites]}
 
 Қолжетімді реквизиттер:
 
 - Kubernetes кластерін пәрмен жолынан басқара алу үшін `kubectl` конфигурация файлы;
 - Headlamp үшін құпия сөз (оны тек кластер іске қосылған кезде алуға болады).
 
-Бұл реквизиттерді алу операциялары {linkto(../../connect#mk8s-connect)[text=Кластерге қосылу]} бөлімінде толық сипатталған.
+Бұл реквизиттерді алу операциялары [Кластерге қосылу](../../connect#mk8s-connect) бөлімінде толық сипатталған.
 
-## {heading(master-түйіндер үшін виртуалды машина түрін өзгерту)[id=mk8s-manage-cluster-change-master-type]}
+## master-түйіндер үшін виртуалды машина түрін өзгерту {params[number=1.5;position=prefix;anchor=mk8s-manage-cluster-change-master-type]}
 
-Бұл операция {linkto(../scale#mk8s-instructions-scale)[text=Кластер түйіндерін масштабтау]} бөлімінде толық сипатталған. Оны тек кластер іске қосылған кезде орындауға болады.
+Бұл операция [Кластер түйіндерін масштабтау](../scale#mk8s-instructions-scale) бөлімінде толық сипатталған. Оны тек кластер іске қосылған кезде орындауға болады.
 
-{ifdef(public)}
-## {heading(Биллингке арналған белгілерді орнату)[id=mk8s-manage-cluster-labels]}
+## Биллингке арналған белгілерді орнату {params[number=1.6;position=prefix;anchor=mk8s-manage-cluster-labels]}
 
-{include(/kz/_includes/_billing-labels.md)[tags=description]}
 
-{tabs}
-{tab(Жеке кабинет)}
+[Биллингке арналған белгілер](/kz/intro/billing/concepts/balance#billing-details-labels) — VK Cloud ресурстары бойынша шығыстарды талдауға және оларды логикалық топтарға бөлуге көмектесетін кілт/мән жұптары. Кілт шығыстарды топтастыратын санатқа (мысалы, жоба немесе орта), ал мән осы санаттағы көрсеткішке жауап береді. Белгілер ресурстарды тұтыну туралы [гранулярлық есепте](/kz/intro/billing/concepts/balance#billing-details) көрсетіледі.
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+Белгілерді тек бұрыннан бар ресурстар үшін орнатуға болады. Ресурста бірнеше белгі болуы мүмкін.
+
+
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **Kubernetes кластерлері** → **Kubernetes кластерлері** бөліміне өтіңіз.
 1. Қажетті кластер үшін ![ ](/kz/assets/more-icon.svg "inline") басып, **Биллинг белгілерін қосу** тармағын таңдаңыз.
 1. Кластерге биллингке арналған белгіні мына тәсілдердің бірімен тағайындаңыз:
 
-   {include(/kz/_includes/_billing-labels.md)[tags=steps]}
+   
+   
+   - Жаңа белгі қосыңыз: белгінің кілті мен мәнін көрсетіп, ![ ](/kz/assets/plus-icon.svg "inline") белгішесін басыңыз.
+   - Бар белгіні пайдаланыңыз: **Жасалған белгілерді көрсету** опциясын қосып, қажетті белгілерді таңдаңыз.
+   
+   
 
 1. Бұл белгі осы кластермен байланысты барлық ресурстарға (мысалы, түйіндердің ВМ-дері мен дискілеріне) мұралануы үшін **Ресурстың барлық байланысты сервистеріне белгілерді қосу** опциясын қосыңыз. Осылайша бұл белгі гранулярлық есепте тек осы кластер бар жолда ғана емес, онымен байланысты барлық ресурстар бар жолдарда да көрсетіледі.
 1. **Қосу** түймесін басыңыз.
 
-{/tab}
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
-## {heading(Кластерді жою)[id=mk8s-manage-cluster-delete]}
+## Кластерді жою {params[number=1.7;position=prefix;anchor=mk8s-manage-cluster-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы таңдап, бірден бірнеше кластерді жоюға болады.
 
 Кластерді жою үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **Кластеры Kubernetes** → **Кластеры Kubernetes** бөліміне өтіңіз.
 1. Қажетті кластер үшін мына әрекеттердің бірін орындаңыз:
@@ -152,6 +191,5 @@ Cloud Monitoring-те графиктермен және хабарландыру
    1. Қажет болса, кластерді оның дискілерімен бірге жоюға арналған тиісті опцияны таңдаңыз.
    1. **Удалить кластер** түймесін басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,8 +1,15 @@
-# {heading(Cloud Databases)[id=api-spec-dbaas]}
+# Cloud Databases {params[number=1;position=prefix;anchor=api-spec-dbaas]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../../../../dbs/dbaas#dbaas-dbaas)[text=Cloud Databases]} сервисінің API бұлтты дерекқорлармен жұмыс істеуді қолдайды:
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Cloud Databases](../../../../dbs/dbaas#dbaas-dbaas) сервисінің API бұлтты дерекқорлармен жұмыс істеуді қолдайды:
 
 - инстанстардың, кластерлердің және деректер қоймаларының мүмкіндіктері туралы ақпарат алу;
 - дерекқорларды, деректер қоймаларын, инстанстарды және кластерлерді басқару;
@@ -11,19 +18,23 @@
 - пайдаланушыларды басқару;
 - биллинг журналын көру.
 
-{cut(Эндпоинтті алу, авторизация және аутентификация)}
+<details>
+<summary>Эндпоинтті алу, авторизация және аутентификация</summary>
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
-1. API арқылы қолжетімділікті әлі жасалмаса, {linkto(../../rest-api/enable-api#rest-api-enable-activate)[text=қосыңыз]}.
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. API арқылы қолжетімділікті әлі жасалмаса, [қосыңыз](../../rest-api/enable-api#rest-api-enable-activate).
 1. Беттің жоғарғы жағындағы пайдаланушы атын басып, **Жобаны баптау** тармағын таңдаңыз.
 1. **API Endpoints** қойындысына өтіңіз.
 1. **OpenStack сервисі** блогынан **Trove** эндпоинтін тауып алыңыз.
-1. `X-Auth-Token` қолжетімділік токенін {linkto(../../rest-api/case-keystone-token#rest-api-keystone-token)[text=алыңыз]}.
+1. `X-Auth-Token` қолжетімділік токенін [алыңыз](../../rest-api/case-keystone-token#rest-api-keystone-token).
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 JSON форматындағы бастапқы спецификацияны [сілтеме](assets/dbaasapi-swagger.json "download") арқылы жүктеп алуға болады.
-{/note}
+
+</info>
 
 ![{swagger}](assets/dbaasapi-swagger.json)

@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=event-log-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=event-log-concepts]}
 
-{ifdef(public)}
 Раздел описывает возможности сервиса и язык запросов для поиска в журнале событий.
-{/ifdef}

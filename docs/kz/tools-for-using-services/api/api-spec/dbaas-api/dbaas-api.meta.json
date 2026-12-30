@@ -1,15 +1,9 @@
 {
-  "title": "Cloud Databases",
-  "shortDescription": "Cloud Databases сервисінің OpenAPI-спецификациясы",
-  "metaDescription": "VK Cloud: DBaaS API арқылы Cloud Databases басқаруы.",
-  "sectionTitle": "Cloud Databases",
-  "hidden": false,
-  "icon": "",
-  "weight": 2,
-  "uuid": "165ffc1f-747a-45ea-a44f-905466991f38",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cloud Databases",
+    "shortDescription": "Cloud Databases сервисінің OpenAPI-спецификациясы",
+    "metaDescription": "VK Cloud: DBaaS API арқылы Cloud Databases басқаруы.",
+    "sectionTitle": "Cloud Databases",
+    "hidden": false,
+    "icon": "",
+    "weight": 2
 }

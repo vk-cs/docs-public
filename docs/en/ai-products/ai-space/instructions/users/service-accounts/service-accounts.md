@@ -1,12 +1,43 @@
-# {heading(Managing virtual users)[id=ai-space-instructions-users-sa]}
+# Managing virtual users {params[number=1;position=prefix;anchor=ai-space-instructions-users-sa]}
 
-In VK AI Space, you can create a project {linkto(../../../concepts/organization#ai-space-concepts-organization-users)[text=virtual user]}, view the virtual users of the organization, and disable, enable, or delete a virtual user. The {linkto(../../../concepts/roles#ai-space-concepts-roles)[text=project owner and administrators]}, as well as organization administrators, can create and manage virtual users.
+In VK AI Space, you can create a project [virtual user](../../../concepts/organization#ai-space-concepts-organization-users), view the virtual users of the organization, and disable, enable, or delete a virtual user. The [project owner and administrators](../../../concepts/roles#ai-space-concepts-roles), as well as organization administrators, can create and manage virtual users.
 
-## {heading(Creating a project virtual user)[id=ai-space-instructions-users-sa-create]}
+## Creating a project virtual user {params[number=1.1;position=prefix;anchor=ai-space-instructions-users-sa-create]}
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Click the project name in the page header and, in the **Projects** list, select the desired project.
 1. In the **Project settings** section, go to the **Virtual users** tab.
@@ -19,19 +50,55 @@ In VK AI Space, you can create a project {linkto(../../../concepts/organization#
 
 1. Click the **Create** button.
 
-To allow the virtual user to send requests to models, {linkto(../../access/sa-keys#ai-space-instructions-access-sa-keys-create)[text=create an API key for it]}.
+To allow the virtual user to send requests to models, [create an API key for it](../../access/sa-keys#ai-space-instructions-access-sa-keys-create).
 
-## {heading(Viewing virtual users)[id=ai-space-instructions-users-sa-list]}
+## Viewing virtual users {params[number=1.2;position=prefix;anchor=ai-space-instructions-users-sa-list]}
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. View information about virtual users:
 
-   {tabs}
-
-   {tab(Organization settings)}
+   <tabs>
+   <tablist>
+   <tab>Organization settings</tab>
+   <tab>Project settings</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    The organization settings bring together the virtual users of all projects. The list is available to the organization owner and administrators.
 
@@ -39,91 +106,206 @@ To allow the virtual user to send requests to models, {linkto(../../access/sa-ke
    1. Go to the **Virtual users** section.
    1. (Optional) Find the desired virtual user in the list.
 
-   {/tab}
-
-   {tab(Project settings)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Click the project name in the page header and, in the **Projects** list, select the desired project.
    1. In the **Project settings** section, go to the **Virtual users** tab.
    1. (Optional) Find the desired virtual user in the list.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+The [virtual user limit](../../billing/limits#ai-space-instructions-billing-limits-sa) is set separately. To view spending for a period, go to the [statistics](../../billing/statistics#ai-space-instructions-billing-statistics-view) on the **By virtual users** tab.
 
-The {linkto(../../billing/limits#ai-space-instructions-billing-limits-sa)[text=virtual user limit]} is set separately. To view spending for a period, go to the {linkto(../../billing/statistics#ai-space-instructions-billing-statistics-view)[text=statistics]} on the **By virtual users** tab.
-
-## {heading(Disabling a virtual user)[id=ai-space-instructions-users-sa-disable]}
+## Disabling a virtual user {params[number=1.3;position=prefix;anchor=ai-space-instructions-users-sa-disable]}
 
 The API keys of a disabled virtual user do not accept requests.
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Disable the virtual user account:
 
-   {tabs}
-
-   {tab(Organization settings)}
+   <tabs>
+   <tablist>
+   <tab>Organization settings</tab>
+   <tab>Project settings</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Click the project name in the page header and select **Organization settings**.
    1. Go to the **Virtual users** section.
    1. Click ![](../../../../assets/more-icon.svg "inline") for the desired virtual user and select **Disable**.
    1. Confirm the action.
 
-   {/tab}
-
-   {tab(Project settings)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Click the project name in the page header and, in the **Projects** list, select the desired project.
    1. In the **Project settings** section, go to the **Virtual users** tab.
    1. Click ![](../../../../assets/more-icon.svg "inline") for the desired virtual user and select **Disable**.
    1. Confirm the action.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Enabling a virtual user)[id=ai-space-instructions-users-sa-enable]}
+## Enabling a virtual user {params[number=1.4;position=prefix;anchor=ai-space-instructions-users-sa-enable]}
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Enable the virtual user account:
 
-   {tabs}
-
-   {tab(Organization settings)}
+   <tabs>
+   <tablist>
+   <tab>Organization settings</tab>
+   <tab>Project settings</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Click the project name in the page header and select **Organization settings**.
    1. Go to the **Virtual users** section.
    1. Click ![](../../../../assets/more-icon.svg "inline") for the disabled virtual user and select **Activate**.
 
-   {/tab}
-
-   {tab(Project settings)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Click the project name in the page header and, in the **Projects** list, select the desired project.
    1. In the **Project settings** section, go to the **Virtual users** tab.
    1. Click ![](../../../../assets/more-icon.svg "inline") for the disabled virtual user and select **Activate**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+API keys that were disabled together with the virtual user remain disabled after the user is enabled. [Enable them separately](../../access/sa-keys#ai-space-instructions-access-sa-keys-enable).
 
-API keys that were disabled together with the virtual user remain disabled after the user is enabled. {linkto(../../access/sa-keys#ai-space-instructions-access-sa-keys-enable)[text=Enable them separately]}.
-
-## {heading(Deleting a virtual user)[id=ai-space-instructions-users-sa-delete]}
+## Deleting a virtual user {params[number=1.5;position=prefix;anchor=ai-space-instructions-users-sa-delete]}
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Click the project name in the page header and, in the **Projects** list, select the desired project.
 1. In the **Project settings** section, go to the **Virtual users** tab.
 1. Click ![](../../../../assets/more-icon.svg "inline") for the virtual user and select **Delete**.
 1. Confirm the action.
 
-After deletion, all API keys of the virtual user stop working, and integrations that use them can no longer send requests to models. If you only need to stop the keys temporarily, {linkto(#ai-space-instructions-users-sa-disable)[text=disable the virtual user]} instead of deleting it.
+After deletion, all API keys of the virtual user stop working, and integrations that use them can no longer send requests to models. If you only need to stop the keys temporarily, [disable the virtual user](#ai-space-instructions-users-sa-disable) instead of deleting it.

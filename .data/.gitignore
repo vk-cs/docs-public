@@ -1,7 +1,0 @@
-*
-!redirectNetwork.json
-!ru/redirects/*.json
-!ru/uuidSnapshot.json
-!en/redirects/*.json
-!en/uuidSnapshot.json
-!.gitignore

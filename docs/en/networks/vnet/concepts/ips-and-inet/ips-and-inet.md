@@ -1,4 +1,4 @@
-## {heading(Network addressing)[id=vnet-ips-and-inet-network-addressing]}
+## Network addressing {params[anchor=vnet-ips-and-inet-network-addressing]}
 
 When you create a subnet, you specify:
 
@@ -15,7 +15,7 @@ The following rules apply:
 
 1. If a router with a public IP address is connected to the subnet, the `SNAT` port of the router will be assigned a random address from the remaining DHCP IP address pool.
 
-## {heading(Internet access)[id=vnet-ips-and-inet-internet-access]}
+## Internet access {params[anchor=vnet-ips-and-inet-internet-access]}
 
 In order for objects in the subnet to have access to the Internet, you need to connect a [router](../router) to the subnet with access to [external network](../net-types#external_net).
 
@@ -29,13 +29,17 @@ For [virtual machine](/en/computing/iaas/concepts/about#virtual_machines) the In
 - Connect the VM to an external network. In this way, a subnet and external IP address will be automatically assigned to it.
 - Connect the VM to a private subnet that is connected to a router with access to an external network, and assign it a floating IP address. In this way, the IP address can be set manually or automatically.
 
-   {note:warn}
+   <warn>
+
+   
    All ranges of addresses that are used by services and sites listed by the Russian Ministry of Digital Development as accessible during mobile internet restrictions have been disabled to prevent their unauthorized and illegal use.
 
    Any attempts to select, scan, or sort through such addresses will be automatically blocked.
-   {/note}
+   
 
-## {heading(Floating IP address)[id=floating-ip]}
+   </warn>
+
+## Floating IP address {params[anchor=floating-ip]}
 
 A floating IP address (DNAT) is a static IP address that can be dynamically reassigned between resources in a cloud environment. Floating IP is used through [SDN](../architecture#sdns_used), which allows the network administrator to move IP addresses between devices without having to change the physical or virtual network configuration. This allows you to switch traffic between different servers without changing the configuration of the servers themselves.
 
@@ -47,19 +51,21 @@ Floating IP addresses are used for:
 
 - Flexible network reconfiguration — in environments with frequently changing requirements, floating IP addresses allow you to quickly redistribute resources without the need to change IP addressing and associated settings.
 
-Floating IP addresses belong to the `ext-net` or `internet` {linkto(../../../../networks/vnet/concepts/net-types#external_net)[text=external networks]}. To {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-associate)[text=bind]} a floating IP address to an instance port, the port must be located in a subnet that is connected to a router. This router must be connected to the same external network to which the floating IP address belongs. If the router has no access to an external network, you cannot bind a floating IP address to objects in its subnets.
+Floating IP addresses belong to the `ext-net` or `internet` [external networks](../../../../networks/vnet/concepts/net-types#external_net). To [bind](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-associate) a floating IP address to an instance port, the port must be located in a subnet that is connected to a router. This router must be connected to the same external network to which the floating IP address belongs. If the router has no access to an external network, you cannot bind a floating IP address to objects in its subnets.
 
 The number of floating IP addresses per project is limited by [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits#nets).
 
 If the floating IP addresses quota in your project is higher than 0, the maximum number of floating IP addresses not attached to virtual machines is 1.
 
-## {heading(Anycast IP address)[id=anycast-ip]}
+## Anycast IP address {params[anchor=anycast-ip]}
 
-{note:warn}
+<warn>
+
+
 
 Anycast IP addresses work only in Sprut SDN.
 
-{/note}
+</warn>
 
 The anycast IP service enables building a fault-tolerant infrastructure with optimal routing.
 
@@ -72,28 +78,42 @@ An anycast IP address performs the following tasks:
 
 Differences from floating IP address:
 
-[cols="1,2,2", options="header"]
-|===
-|
-|Floating IP address
-|Anycast IP address
-
-|What it is bound to
-|Bound to the private IP address of a virtual machine, load balancer, or other cloud resource
-|Bound to other public IP addresses
-
-|Binding type
-|One-to-one
-|One-to-many
-
-|Primary purpose
-|Local fault tolerance: allows shifting the load to a backup resource instance if the primary one fails
-|Regional fault tolerance: automatically redistributes traffic if one of the availability zones fails
-
-|Pre-check
-|No pre-check of resource availability, so redistribution takes time
-|Performs a pre-check of resource availability, traffic is immediately routed optimally
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"></th>
+<th class="tableblock halign-left valign-top">Floating IP address</th>
+<th class="tableblock halign-left valign-top">Anycast IP address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">What it is bound to</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bound to the private IP address of a virtual machine, load balancer, or other cloud resource</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bound to other public IP addresses</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Binding type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One-to-one</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">One-to-many</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Primary purpose</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Local fault tolerance: allows shifting the load to a backup resource instance if the primary one fails</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Regional fault tolerance: automatically redistributes traffic if one of the availability zones fails</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Pre-check</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">No pre-check of resource availability, so redistribution takes time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Performs a pre-check of resource availability, traffic is immediately routed optimally</p></td>
+</tr>
+</tbody>
+</table>
 
 An anycast IP address can be bound to the following IP addresses:
 
@@ -109,7 +129,7 @@ If the anycast IP addresses quota in your project is higher than 0, the maximum 
 
 If the anycast IP addresses quota in your project is higher than 0, the maximum number of anycast IP addresses not attached to virtual machines is 1.
 
-## {heading(Public IP address pool of the internet external network)[id=vnet-ips-and-inet-internet-address-pool]}
+## Public IP address pool of the internet external network {params[anchor=vnet-ips-and-inet-internet-address-pool]}
 
 All projects in SDN Sprut are connected to an external network `internet`.
 
@@ -164,7 +184,7 @@ In all subnets of the external network `internet`:
 | ext-sub40   | 95.163.182.0/23  | 95.163.182.1–95.163.183.253   | 95.163.183.254  |
 <!-- prettier-ignore-end -->
 
-## {heading(Public IP address pool of the ext-net external network)[id=vnet-ips-and-inet-extnet-address-pool]}
+## Public IP address pool of the ext-net external network {params[anchor=vnet-ips-and-inet-extnet-address-pool]}
 
 All projects in SDN Neutron are connected to an external network `ext-net`.
 
@@ -218,7 +238,7 @@ On all subnets of the external network `ext-net`:
 | ext-subnet42 | 90.156.150.0/23  | 90.156.150.1–90.156.150.254   | 90.156.151.254  |
 <!-- prettier-ignore-end -->
 
-## {heading(Shadow port)[id=shadow_port]}
+## Shadow port {params[anchor=shadow_port]}
 
 The _Shadow port_ technology allows you to launch Kubernetes clusters in private networks. Usually, Kubernetes needs internet access to get all the information from related services to configure the cluster. Shadow port allows you to connect to VK Cloud internal services without connecting to the internet.
 

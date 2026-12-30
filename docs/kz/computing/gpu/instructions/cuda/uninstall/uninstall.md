@@ -1,36 +1,54 @@
-# {heading(CUDA компоненттерін жою)[id=gpu-instructions-cuda-uninstall]}
+# CUDA компоненттерін жою {params[number=1;position=prefix;anchor=gpu-instructions-cuda-uninstall]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:warn}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<warn>
+
+
 
 Орнатылған барлық CUDA компоненттерін толығымен жою орындалады.
 
-{/note}
+</warn>
 
-1. GPU бар ВМ-ге {linkto(../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]}.
+1. GPU бар ВМ-ге [қосылыңыз](../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect).
 1. Пакеттік менеджерден орнатылған CUDA компоненттерін жойыңыз:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt remove --purge -y "*cuda*" "*cublas*" "*cufft*" "*cufile*" "*curand*" "*cusolver*" "*cusparse*" "*gds-tools*" "*npp*" "*nvjpeg*" "nsight*" "*nvvm*"
    sudo apt autoremove --purge -y
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf remove "cuda*" "*cublas*" "*cufft*" "*cufile*" "*curand*" "*cusolver*" "*cusparse*" "*gds-tools*" "*npp*" "*nvjpeg*" "nsight*" "*nvvm*"
    sudo dnf autoremove -y
    ```
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Кеңейтілімі `*.run` файлынан орнатылған компоненттерді жою үшін `cuda-uninstaller` іске қосыңыз.
 

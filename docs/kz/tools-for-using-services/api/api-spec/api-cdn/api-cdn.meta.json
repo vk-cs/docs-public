@@ -1,14 +1,8 @@
 {
-  "title": "CDN",
-  "shortDescription": "CDN қызметінің OpenAPI-спецификациясы",
-  "metaDescription": "CDN қызметінің OpenAPI-спецификациясы",
-  "sectionTitle": "CDN",
-  "icon": "",
-  "weight": 0,
-  "uuid": "bd2a6ee2-39a5-4f05-a933-8db9aa96b0ff",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "CDN",
+    "shortDescription": "CDN қызметінің OpenAPI-спецификациясы",
+    "metaDescription": "CDN қызметінің OpenAPI-спецификациясы",
+    "sectionTitle": "CDN",
+    "icon": "",
+    "weight": 0
 }

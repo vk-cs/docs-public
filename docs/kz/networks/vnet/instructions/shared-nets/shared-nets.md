@@ -1,20 +1,30 @@
-# {heading(Ортақ желілер)[id=vnet-shared-nets]}
+# Ортақ желілер {params[number=1;position=prefix;anchor=vnet-shared-nets]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
-{linkto(../../concepts/net-types#vnet-net-types-shared-net)[text=Ортақ желілер]} бір {linkto(../../concepts/sdn#vnet-sdn)[text=SDN]} аясында бірнеше жобада бір желімен жұмыс істеуге мүмкіндік береді.
 
-{note:info}
-{linkto(../../concepts/sdn#vnet-sdn-sprut)[text=SDN Sprut]} бар жобаларда ортақ желілерді жасау мүмкіндігі әдепкі бойынша қолжетімді. {linkto(../../concepts/sdn#vnet-sdn-neutron)[text=SDN Neutron]} бар жобада ортақ желі жасау үшін [техникалық қолдау қызметіне](/kz/contacts) хабарласыңыз.
-{/note}
-{/ifdef}
+<info>
 
-## {heading(Басқа жобалардан желіге қол жеткізу)[id=vnet-shared-nets-share]}
 
-{cut(Кім желіні басқа жобалармен бөлісе алады?)}
+Жасанды интеллект көмегімен аударылған мақала.
 
-Басқа жобалармен желіні келесі {linkto(../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=рөлдері]} бар пайдаланушылар бөлісе алады:
+</info>
+
+[Ортақ желілер](../../concepts/net-types#vnet-net-types-shared-net) бір [SDN](../../concepts/sdn#vnet-sdn) аясында бірнеше жобада бір желімен жұмыс істеуге мүмкіндік береді.
+
+<info>
+
+
+[SDN Sprut](../../concepts/sdn#vnet-sdn-sprut) бар жобаларда ортақ желілерді жасау мүмкіндігі әдепкі бойынша қолжетімді. [SDN Neutron](../../concepts/sdn#vnet-sdn-neutron) бар жобада ортақ желі жасау үшін [техникалық қолдау қызметіне](/kz/contacts) хабарласыңыз.
+
+</info>
+
+## Басқа жобалардан желіге қол жеткізу {params[number=1.1;position=prefix;anchor=vnet-shared-nets-share]}
+
+<details>
+<summary>Кім желіні басқа жобалармен бөлісе алады?</summary>
+
+
+Басқа жобалармен желіні келесі [рөлдері](../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) бар пайдаланушылар бөлісе алады:
 
 - жоба иесі;
 - суперәкімші;
@@ -24,16 +34,19 @@
 - желі әкімшісі;
 - ішкі желілер әкімшісі;
 - Kubernetes әкімшісі.
-
-{/cut}
+</details>
 
 Басқа жобалардан желіге қол жеткізуді беру үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. Желі үшін ![more-icon](../../../../assets/more-icon.svg "inline") басып, ![sharing-icon](../../../../assets/sharing-icon.svg "inline") **Желімен бөлісу** тармағын таңдаңыз.
@@ -41,26 +54,29 @@
 
    - **Менің жобаларым**: сіз иесі болып табылатын жобалармен желіні бөлісуге мүмкіндік береді.
 
-     Егер осы түр таңдалса, **Жоба ID** өрісінде тізімнен `mcsNNNNNNNNNN` түріндегі {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)[text=жобаның бірегей идентификаторын (PID)]} таңдаңыз. Бірнеше жобаны қосуға болады.
+     Егер осы түр таңдалса, **Жоба ID** өрісінде тізімнен `mcsNNNNNNNNNN` түріндегі [жобаның бірегей идентификаторын (PID)](../../../../tools-for-using-services/account/instructions/project-settings/manage#project-pid-view) таңдаңыз. Бірнеше жобаны қосуға болады.
 
    - **Басқа жобалар**: қалған барлық жобалармен желіні бөлісуге мүмкіндік береді.
 
-     Егер осы түр таңдалса, **OpenStack жүйесіндегі жоба ID** өрісінде `exampled4ef0547e5b222f445` түріндегі {linkto(../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints-get-project-id)[text=Project ID]} көрсетіңіз, ол жобаның бірегей идентификаторымен сәйкес келмейді. Бірнеше жобаны қосуға болады.
+     Егер осы түр таңдалса, **OpenStack жүйесіндегі жоба ID** өрісінде `exampled4ef0547e5b222f445` түріндегі [Project ID](../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints-get-project-id) көрсетіңіз, ол жобаның бірегей идентификаторымен сәйкес келмейді. Бірнеше жобаны қосуға болады.
 1. **Жіберу** батырмасын басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Көрсетілген жобалардың пайдаланушылары ортақ желіге шақыру туралы хабарландыру алады және оны қабылдай немесе қабылдамай тастай алады. Пайдаланушының шешімі бүкіл жобаға таралады: егер бір пайдаланушы желіге кіру ұсынысын қабылдамаса, желі бүкіл жоба үшін қолжетімсіз болады.
 
-## {heading(Ортақ желі қолжетімді жобаларды қарау)[id=vnet-shared-nets-view-shared]}
+## Ортақ желі қолжетімді жобаларды қарау {params[number=1.2;position=prefix;anchor=vnet-shared-nets-view-shared]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. Қажетті ортақ желінің атауын басыңыз.
@@ -70,23 +86,26 @@
 
 **Желі пайдаланушылары** параметрінде желіге қол жеткізуге рұқсат берілген жобалардың PID-тері көрсетіледі. Параметр тек желі иесіне көрсетіледі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Жобаны ортақ желіден ажырату {params[number=1.3;position=prefix;anchor=vnet-shared-nets-unshare]}
 
-## {heading(Жобаны ортақ желіден ажырату)[id=vnet-shared-nets-unshare]}
+Жобаны ортақ желіден тек [желі иесі](../../concepts/net-types#vnet-net-types-shared-net) ажырата алады.
 
-Жобаны ортақ желіден тек {linkto(../../concepts/net-types#vnet-net-types-shared-net)[text=желі иесі]} ажырата алады.
-
-Жобаны ажыратпас бұрын, байланысқан жобаларда ортақ желіге қосылған барлық ВМ, {linkto(../../../../start/concepts/architecture)[text=PaaS-сервистері]}, файлдық қоймалар, теңгергіштер және жетілдірілген маршруттауыштар жойылғанына көз жеткізіңіз.
+Жобаны ажыратпас бұрын, байланысқан жобаларда ортақ желіге қосылған барлық ВМ, LINK_NOT_DEFINED(../../../../start/concepts/architecture), файлдық қоймалар, теңгергіштер және жетілдірілген маршруттауыштар жойылғанына көз жеткізіңіз.
 
 Жобаны ортақ желіден ажырату үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. Ортақ желінің атауын басыңыз.
@@ -96,29 +115,44 @@
 1. Сәйкес порттар ажыратылатыны туралы ескертетін терезе ашылады. **Тоқтату** батырмасын басыңыз.
 1. **Өзгерістерді сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Ортақ желіні жою {params[number=1.4;position=prefix;anchor=vnet-shared-nets-delete-shared]}
 
-## {heading(Ортақ желіні жою)[id=vnet-shared-nets-delete-shared]}
-
-Ортақ желіні тек {linkto(../../concepts/net-types#vnet-net-types-shared-net)[text=желі иесі]} жоя алады.
+Ортақ желіні тек [желі иесі](../../concepts/net-types#vnet-net-types-shared-net) жоя алады.
 
 Ортақ желіні жою үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. Жобаңыздағы ортақ желінің барлық бос емес порттарын {linkto(../ports#vnet-ports-delete)[text=жойыңыз]}. Кейбір порттарды жою үшін оларға қосылған сервистерді жою немесе ажырату керек: ВМ, {linkto(../../../../start/concepts/architecture)[text=PaaS-сервистері]}, файлдық қоймалар, теңгергіштер, ортақ желіге бағытталған жетілдірілген маршруттауыштардың интерфейстері.
+
+1. Жобаңыздағы ортақ желінің барлық бос емес порттарын [жойыңыз](../ports#vnet-ports-delete). Кейбір порттарды жою үшін оларға қосылған сервистерді жою немесе ажырату керек: ВМ, LINK_NOT_DEFINED(../../../../start/concepts/architecture), файлдық қоймалар, теңгергіштер, ортақ желіге бағытталған жетілдірілген маршруттауыштардың интерфейстері.
 1. Қосылған жобаларда да ортақ желіде орналасқан барлық сервистердің жойылғанына немесе ажыратылғанына көз жеткізіңіз.
 
-   {note:warn}
+   <warn>
+
+   
    Ортақ желіде бос емес порттар бар болғанша, желіні жою мүмкін емес.
-   {/note}
+   
 
-{include(../../../../_includes/_delete_net.md)}
+   </warn>
 
-{/tab}
 
-{/tabs}
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. Желі орналасқан жобаны таңдаңыз.
+1. **Виртуалды желілер → Желілер** бөліміне өтіңіз.
+1. Желіні келесі тәсілдердің бірімен жойыңыз:
+
+   - Желі үшін ![more-icon](../../../../assets/more-icon.svg "inline") белгішесін басып, ![trash-icon](../../../../assets/trash-icon.svg "inline") **Жою** тармағын таңдаңыз.
+   - Қажетті желіні жалауша арқылы таңдап, содан кейін кестенің үстіндегі ![trash-icon](../../../../assets/trash-icon.svg "inline") **Жою** батырмасын басыңыз.
+
+1. Жоюды растаңыз.
+
+</tabpanel>
+</tabs>

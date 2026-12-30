@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is an official offer of LLC "VK" (hereinafter referred to as the "Company") to conclude a user agreement (hereinafter referred to as the "Agreement") with you (hereinafter referred to as the "Customer") on the provision of services of granting access to the Cloud Servers virtual infrastructure Service within the "VK Cloud" Platform (hereinafter referred to as the "Platform"), on the terms set out in this Agreement, which is available on the Internet at: [https://cloud.vk.ru/docs/ru/start/legal/archive/vk/cloud-servers](/ru/start/legal/archive/vk/cloud-servers).
 

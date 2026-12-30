@@ -1,1 +1,0 @@
-1. {linkto(/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=Жасаңыз]} Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.

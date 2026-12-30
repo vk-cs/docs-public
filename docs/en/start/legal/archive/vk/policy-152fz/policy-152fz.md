@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is an offer under Art. 435 of the Civil Code of the Russian Federation (hereinafter referred to as the "Offer") for concluding a user agreement between VK LLC (125167, Moscow, Leningradsky Prospekt, 39, bldg. 79, OGRN 1027739850962) (hereinafter referred to as the "Company") and you, a legal entity (hereinafter referred to as the "Customer"), on the terms of this Offer (hereinafter referred to as the "Agreement"), the subject of which is the provision of services for granting access to the "FZ-152 Cloud" Service within the "VK Cloud" Platform (hereinafter referred to as the "Platform").
 

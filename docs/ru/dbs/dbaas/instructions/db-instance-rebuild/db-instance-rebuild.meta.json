@@ -1,18 +1,8 @@
 {
-  "title": "Восстановление инстанса БД",
-  "shortDescription": "Восстановление инстанса БД из резервной копии",
-  "metaDescription": "Cloud Databases: восстановление инстанса базы данных из резервной копии в VK Cloud",
-  "sectionTitle": "Восстановление инстанса БД",
-  "icon": "",
-  "weight": 9,
-  "uuid": "b2b4f895-eed2-4275-8d18-8343f7cb3193",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pdf",
-      "private-pg",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Восстановление инстанса БД",
+    "shortDescription": "Восстановление инстанса БД из резервной копии",
+    "metaDescription": "Cloud Databases: восстановление инстанса базы данных из резервной копии в VK Cloud",
+    "sectionTitle": "Восстановление инстанса БД",
+    "icon": "",
+    "weight": 9
 }

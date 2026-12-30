@@ -1,18 +1,8 @@
 {
-  "title": "Концепции",
-  "shortDescription": "Описание принципов функционирования и устройства Cloud GPU",
-  "metaDescription": "Описание принципов функционирования и устройства Cloud GPU",
-  "sectionTitle": "Концепции",
-  "icon": "",
-  "weight": 0,
-  "uuid": "b97eb302-010a-4c03-9f47-1ff1b85b186c",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Концепции",
+    "shortDescription": "Описание принципов функционирования и устройства Cloud GPU",
+    "metaDescription": "Описание принципов функционирования и устройства Cloud GPU",
+    "sectionTitle": "Концепции",
+    "icon": "",
+    "weight": 0
 }

@@ -1,19 +1,19 @@
-# {heading(Мониторинг Redis с помощью Prometheus, Node exporter и Grafana)[id=dbaas-case-node-exporter]}
+# Мониторинг Redis с помощью Prometheus, Node exporter и Grafana {params[number=1;position=prefix;anchor=dbaas-case-node-exporter]}
 
 [Prometheus](https://prometheus.io/) — сервер, предназначенный для сбора и хранения метрик, получаемых от процессов (exporters). Накопленные данные можно смотреть как через веб-интерфейс Prometheus, так и через отдельные средства визуализации, например, [Grafana](https://grafana.com/docs/grafana/latest/).
 
 Данная инструкция поможет:
 
-- развернуть сервер Prometheus 2.45.1 в операционной системе CentOS 8.4 в {var(cloud)};
+- развернуть сервер Prometheus 2.45.1 в операционной системе CentOS 8.4 в VK Cloud;
 - установить расширение Node exporter в СУБД Redis 5 конфигурации Single;
 - настроить визуализацию данных из Redis в Prometheus и Grafana 10.
 
 Сервер Prometheus, СУБД и Grafana будут развернуты на отдельных ВМ.
 
-## {heading(Подготовительные шаги)[id=dbaas-case-node-exporter-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=dbaas-case-node-exporter-prepare]}
 
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Создайте]} виртуальную сеть, например, `monitoring-net`.
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте]} ВМ для сервера Prometheus:
+1. [Создайте](../../../../networks/vnet/instructions/net#vnet-net-add) виртуальную сеть, например, `monitoring-net`.
+1. [Создайте](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) ВМ для сервера Prometheus:
 
    - имя: `Centos_8_5_Prometheus`;
    - операционная система: CentOS 8.4;
@@ -23,7 +23,7 @@
 
    Внутренний IP-адрес созданного инстанса: `10.0.3.7`.
 
-1. {linkto(../../instructions/create/create-single-replica#dbaas-create-single-replica)[text=Создайте инстанс БД]}:
+1. [Создайте инстанс БД](../../instructions/create/create-single-replica#dbaas-create-single-replica):
 
    - имя: `Redis-5`;
    - СУБД: Redis 5;
@@ -34,10 +34,10 @@
 
 1. [Разверните](../../../../applications-and-services/marketplace/initial-configuration/grafana-start) Grafana 10 в сети `monitoring-net`.
 
-## {heading(2. Установите и настройте Prometheus)[id=dbaas-case-node-exporter-install-prometheus]}
+## 2. Установите и настройте Prometheus {params[number=1.2;position=prefix;anchor=dbaas-case-node-exporter-install-prometheus]}
 
-1. {linkto(../../instructions/managing-extensions#dbaas-managing-extensions-install)[text=Установите]} расширение **Node exporter** для инстанса БД `Redis-5`. При установке укажите параметр `listen_port` = `9100`.
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=Подключитесь]} к ВМ `Centos_8_5_Prometheus`.
+1. [Установите](../../instructions/managing-extensions#dbaas-managing-extensions-install) расширение **Node exporter** для инстанса БД `Redis-5`. При установке укажите параметр `listen_port` = `9100`.
+1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) к ВМ `Centos_8_5_Prometheus`.
 1. Скачайте Prometheus и распакуйте скачанный архив:
 
    ```console
@@ -119,7 +119,9 @@
 
    Вывод команды должен содержать статус `active`.
 
-   {cut(Пример ожидаемого вывода)}
+   <details>
+   <summary>Пример ожидаемого вывода</summary>
+
 
     ```console
     prometheus.service - Prometheus
@@ -143,7 +145,8 @@
     Nov 20 16:11:25 centos-8-5-prometheus.novalocal prometheus[1065]: ts=2023-11-20T16:11:25.327Z caller=manager.go:995 level=info component="rule manager" msg="Starting rule manager..."
     ```
 
-   {/cut}
+   
+   </details>
 
 1. Подождите несколько минут, чтобы накопились данные.
 1. Перейдите по адресу `http://87.239.239.239:9090`.
@@ -155,19 +158,21 @@
    - Сформируйте [поисковый запрос](https://prometheus.io/docs/prometheus/2.45/querying/examples/), чтобы просмотреть данные в табличном виде.
    - Откройте [шаблонные наборы графиков](https://prometheus.io/docs/visualization/consoles/) по адресу `http://87.239.239.239:9090/consoles/index.html.example`.
 
-1. (Опционально) {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate)[text=Отвяжите]} Floating IP-адрес от ВМ `Centos_8_5_Prometheus`.
+1. (Опционально) [Отвяжите](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate) Floating IP-адрес от ВМ `Centos_8_5_Prometheus`.
 
-## {heading(3. Настройте визуализацию данных в Grafana)[id=dbaas-case-node-exporter-grafana]}
+## 3. Настройте визуализацию данных в Grafana {params[number=1.3;position=prefix;anchor=dbaas-case-node-exporter-grafana]}
 
 1. Перейдите в веб-интерфейс Grafana.
 1. [Добавьте](https://grafana.com/docs/grafana/v10.0/administration/data-source-management/) новый источник данных (data source): в **Prometheus server URL** укажите `http://10.0.3.7:9090`.
 1. [Установите](https://grafana.com/docs/grafana/v10.0/dashboards/build-dashboards/create-dashboard/) наборы графиков для визуализации получаемых данных, например, импортировав готовый вариант — [Node Exporter Full](https://grafana.com/grafana/dashboards/1860-node-exporter-full/).
 
-## {heading(4. (Опционально) Проверьте данные мониторинга после тестовой нагрузки)[id=dbaas-case-node-exporter-check-data]}
+## 4. (Опционально) Проверьте данные мониторинга после тестовой нагрузки {params[number=1.4;position=prefix;anchor=dbaas-case-node-exporter-check-data]}
 
 1. Создайте тестовую нагрузку на ВМ `Redis-5` удобным для вас способом.
 
-   {cut(Пример с утилитой sysbench)}
+   <details>
+   <summary>Пример с утилитой sysbench</summary>
+
 
    ```console
    sysbench cpu  --cpu-max-prime=2000000 --time=60 run
@@ -177,20 +182,25 @@
    sysbench mutex --time=60 run
    ```
 
-   {/cut}
+   
+   </details>
 
-   {note:warn}
+   <warn>
+
+   
    Установка дополнительного ПО на виртуальные машины сервиса Cloud Databases возможно только через запрос в [техническую поддержку](/ru/contacts).
-   {/note}
+   
+
+   </warn>
 
 1. Убедитесь в изменении показателей графиков Grafana.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=dbaas-case-node-exporter-delete-resources]}
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=dbaas-case-node-exporter-delete-resources]}
 
 Созданные ресурсы тарифицируются и расходуют квоты. Если они вам больше не нужны:
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Удалите]} развернутые виртуальные машины.
+1. [Удалите](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) развернутые виртуальные машины.
 1. [Удалите](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete) виртуальную машину с Grafana.
-1. {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete)[text=Удалите]} Floating IP-адрес, назначенный виртуальной машине `Centos_8_5_Prometheus`.
-1. {linkto(../../../../networks/vnet/instructions/ports#vnet-ports-delete)[text=Удалите]} порт, которому назначен виртуальный IP-адрес.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=Удалите]} сеть `monitoring-net`.
+1. [Удалите](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete) Floating IP-адрес, назначенный виртуальной машине `Centos_8_5_Prometheus`.
+1. [Удалите](../../../../networks/vnet/instructions/ports#vnet-ports-delete) порт, которому назначен виртуальный IP-адрес.
+1. [Удалите](../../../../networks/vnet/instructions/net#vnet-net-delete) сеть `monitoring-net`.

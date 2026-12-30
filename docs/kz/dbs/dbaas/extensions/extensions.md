@@ -1,5 +1,12 @@
-# {heading(Кеңейтімдер мен плагиндер)[id=dbaas-extensions]}
+# Кеңейтімдер мен плагиндер {params[number=1;position=prefix;anchor=dbaas-extensions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Cloud Databases жүйесінде қолжетімді кеңейтімдер мен плагиндер ДҚ инстансының конфигурациясын өзгертпей-ақ дерекқорға жаңа функциялар қосуға мүмкіндік береді.

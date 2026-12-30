@@ -1,16 +1,10 @@
 {
-  "title": "Лицензионное соглашение «Security Gate»",
-  "shortDescription": "",
-  "metaDescription": "Лицензионное соглашение «Security Gate»",
-  "sectionTitle": "Лицензионное соглашение «Security Gate»",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 20,
-  "uuid": "95d8c6e0-5d25-4f84-aa70-2d7f52e773d1",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Лицензионное соглашение «Security Gate»",
+    "shortDescription": "",
+    "metaDescription": "Лицензионное соглашение «Security Gate»",
+    "sectionTitle": "Лицензионное соглашение «Security Gate»",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 20
 }

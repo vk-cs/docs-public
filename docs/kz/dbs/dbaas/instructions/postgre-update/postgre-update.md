@@ -1,6 +1,13 @@
-# {heading(PostgreSQL нұсқасын жаңарту)[id=dbaas-postgre-update]}
+# PostgreSQL нұсқасын жаңарту {params[number=1;position=prefix;anchor=dbaas-postgre-update]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ДБ инстанстары үшін PostgreSQL нұсқаларын мерзімді түрде жаңартып отыру ұсынылады. Жаңа нұсқаларда жаңа мүмкіндіктер қосылып, қателер түзетілген.
 
@@ -11,17 +18,24 @@
 1. Сақтық көшірмеден жаңартылуы жоспарланған инстанспен бірдей инстансты өрістетіңіз. Ол үшін
    жаңартуды орындап, барлық деректердің қолжетімді болып қалатынын тексеріңіз.
 
-{note:warn}
+<warn>
+
+
 
 Жаңарту кезінде ДҚ инстансы қолжетімсіз болады. Жаңартуды алдын ала жоспарлаңыз.
 
-{/note}
+</warn>
 
 PostgreSQL ДБ инстансын жаңарту үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. VK Cloud [жеке кабинетіне](https://kz.cloud.vk.kz/app/) өтіңіз.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -32,9 +46,10 @@ PostgreSQL ДБ инстансын жаңарту үшін:
 1. Пайда болған терезеде тізімнен қажетті нұсқаны таңдаңыз.
 1. **Нұсқаны өзгерту** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
+
 
 1. [Trove сервисінің API пайдалану үшін URL алыңыз](../../../../tools-for-using-services/api/rest-api/endpoints).
 
@@ -42,17 +57,27 @@ PostgreSQL ДБ инстансын жаңарту үшін:
 
 1. API-ге сұрауларды авторизациялау үшін [токен алыңыз](../../../../tools-for-using-services/api/rest-api/case-keystone-token).
 
-1. Жаңартуды орындаңыз. Жаңарту рәсімі {linkto(../../concepts/work-configs#dbaas-work-configs)[text=конфигурацияға]} байланысты:
+1. Жаңартуды орындаңыз. Жаңарту рәсімі [конфигурацияға](../../concepts/work-configs#dbaas-work-configs) байланысты:
 
-   {tabs}
-
-   {tab(Single и Master-Replica)}
+   <tabs>
+   <tablist>
+   <tab>Single и Master-Replica</tab>
+   <tab>Кластер</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. ДҚ инстанстарының тізімін алыңыз:
 
-       {tabs}
-
-       {tab(cURL (Linux bash \ macOS zsh))}
+       <tabs>
+       <tablist>
+       <tab>cURL (Linux bash \ macOS zsh)</tab>
+       <tab>cURL (Windows PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        curl \
@@ -61,9 +86,12 @@ PostgreSQL ДБ инстансын жаңарту үшін:
          --header 'X-Auth-Token: <токен>'
        ```
 
-       {/tab}
-
-       {tab(cURL (Windows PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        curl `
@@ -72,9 +100,10 @@ PostgreSQL ДБ инстансын жаңарту үшін:
          --header 'X-Auth-Token: <токен>'
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
     1. API сұрауына берілген жауаптан `Master` рөлі бар инстанстың идентификаторын анықтаңыз. **Master-Replica** конфигурациясында
        барлық инстанстарды жаңарту `Master` рөлі бар ДҚ инстансын жаңарту арқылы орындалады. Жаңартуды тек
@@ -165,9 +194,14 @@ PostgreSQL ДБ инстансын жаңарту үшін:
 
     1. Жаңарту процесін іске қосыңыз:
 
-       {tabs}
-
-       {tab(cURL (Linux bash \ macOS zsh))}
+       <tabs>
+       <tablist>
+       <tab>cURL (Linux bash \ macOS zsh)</tab>
+       <tab>cURL (Windows PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        curl \
@@ -182,9 +216,12 @@ PostgreSQL ДБ инстансын жаңарту үшін:
           }'
        ```
 
-       {/tab}
-
-       {tab(cURL (Windows PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        curl `
@@ -199,17 +236,23 @@ PostgreSQL ДБ инстансын жаңарту үшін:
           }'
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Жаңарту басталады, процесс ұзақ уақыт алуы мүмкін.
 
     1. Жеке `Master` немесе `Replica` рөлі бар инстанстар үшін (бар болса) жаңарту барысын мерзімді түрде тексеріп отырыңыз:
 
-       {tabs}
-
-       {tab(cURL (Linux bash \ macOS zsh))}
+       <tabs>
+       <tablist>
+       <tab>cURL (Linux bash \ macOS zsh)</tab>
+       <tab>cURL (Windows PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        curl \
@@ -218,9 +261,12 @@ PostgreSQL ДБ инстансын жаңарту үшін:
          --header 'X-Auth-Token: <токен>'
        ```
 
-       {/tab}
-
-       {tab(cURL (Windows PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        curl `
@@ -229,9 +275,10 @@ PostgreSQL ДБ инстансын жаңарту үшін:
          --header 'X-Auth-Token: <токен>'
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Жаңарту кезінде `instance.status` өрісінің мәні ретімен `BACKUP`, `UPGRADE` болып өзгереді.
 
@@ -240,15 +287,23 @@ PostgreSQL ДБ инстансын жаңарту үшін:
         - `instance.status` өрісіндегі мән `ACTIVE` болып өзгереді.
         - `instance.last_task_result` өрісінде соңғы орындалған операцияның нәтижесі туралы ақпарат пайда болады. Сәтті жаңартылғандағы мәні — `MAJOR_UPGRADE_COMPLETED`.
 
-   {/tab}
-
-   {tab(Кластер)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. ДҚ кластерлерінің тізімін алыңыз:
 
-       {tabs}
-
-       {tab(cURL (Linux bash \ macOS zsh))}
+       <tabs>
+       <tablist>
+       <tab>cURL (Linux bash \ macOS zsh)</tab>
+       <tab>cURL (Windows PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        curl \
@@ -257,9 +312,12 @@ PostgreSQL ДБ инстансын жаңарту үшін:
          --header 'X-Auth-Token: <токен>'
        ```
 
-       {/tab}
-
-       {tab(cURL (Windows PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        curl `
@@ -268,9 +326,10 @@ PostgreSQL ДБ инстансын жаңарту үшін:
          --header 'X-Auth-Token: <токен>'
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
     1. API сұрауына берілген жауаптан жаңартылуы керек кластердің идентификаторын және кластерді қандай нұсқаға дейін
        жаңартуға болатынын анықтаңыз:
@@ -307,9 +366,14 @@ PostgreSQL ДБ инстансын жаңарту үшін:
 
     1. ДҚ кластерін жаңарту процесін іске қосыңыз:
 
-       {tabs}
-
-       {tab(cURL (Linux bash \ macOS zsh))}
+       <tabs>
+       <tablist>
+       <tab>cURL (Linux bash \ macOS zsh)</tab>
+       <tab>cURL (Windows PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        curl \
@@ -325,9 +389,12 @@ PostgreSQL ДБ инстансын жаңарту үшін:
            }'
        ```
 
-       {/tab}
-
-       {tab(cURL (Windows PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        curl \
@@ -343,17 +410,23 @@ PostgreSQL ДБ инстансын жаңарту үшін:
            }'
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Жаңарту басталады, процесс ұзақ уақыт алуы мүмкін.
 
     1. Жаңарту барысын мерзімді түрде тексеріңіз: жаңартылып жатқан ДҚ кластеры туралы толық ақпаратты сұратыңыз:
 
-       {tabs}
-
-       {tab(cURL (Linux bash \ macOS zsh))}
+       <tabs>
+       <tablist>
+       <tab>cURL (Linux bash \ macOS zsh)</tab>
+       <tab>cURL (Windows PowerShell)</tab>
+       </tablist>
+       <tabpanel>
+       
+       
 
        ```console
        curl \
@@ -362,9 +435,12 @@ PostgreSQL ДБ инстансын жаңарту үшін:
          --header 'X-Auth-Token: <токен>'
        ```
 
-       {/tab}
-
-       {tab(cURL (Windows PowerShell))}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
 
        ```console
        curl `
@@ -373,9 +449,10 @@ PostgreSQL ДБ инстансын жаңарту үшін:
          --header 'X-Auth-Token: <токен>'
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
        Жаңарту кезінде:
 
@@ -388,10 +465,10 @@ PostgreSQL ДБ инстансын жаңарту үшін:
         - `cluster.task.name` өрісінде `NONE` мәні болады.
         - `cluster.last_task_result` өрісінде соңғы орындалған операцияның нәтижесі туралы ақпарат пайда болады. Сәтті жаңартылғандағы мәні — `MAJOR_UPGRADE_COMPLETED`.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

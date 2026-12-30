@@ -1,19 +1,26 @@
-# {heading(Data backup to object storage using rclone)[id=rclone-backup-scenarios]}
+# Data backup to object storage using rclone {params[number=1;position=prefix;anchor=rclone-backup-scenarios]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Using the {var(s3)} service, you can organize data backup by choosing a tool suitable for a specific task. For command-line work, rclone is a good fit — a utility that supports S3-compatible storage, on-the-fly encryption, and flexible storage policies.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Using the VK Object Storage service, you can organize data backup by choosing a tool suitable for a specific task. For command-line work, rclone is a good fit — a utility that supports S3-compatible storage, on-the-fly encryption, and flexible storage policies.
 
 The following data is used as an example below:
 
 - Bucket name: `backup-bucket`
 - Region: `ru-msk`
-- {var(s3)} endpoint: `https://hb.ru-msk.vkcloud-storage.ru`
+- VK Object Storage endpoint: `https://hb.ru-msk.vkcloud-storage.ru`
 
-## {heading(Preparation steps)[id=rclone-backup-scenarios-prepare]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=rclone-backup-scenarios-prepare]}
 
-1. Create an account for the {var(s3)} service if this has not been done yet:
-   1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. Create an account for the VK Object Storage service if this has not been done yet:
+   1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
    1. Select a project.
    1. Go to the **Object Storage** → **Accounts** section.
    1. Click the **Add account** or **Add** button.
@@ -21,15 +28,19 @@ The following data is used as an example below:
    1. Click the **Create** button.
    1. In the window that opens, copy and save the access key ID (**Access Key ID**) and the secret key (**Secret Key**).
 
-      {note:warn}
-      After closing the window, the secret key cannot be restored. If the key is lost, create a new one.
-      {/note}
+      <warn>
 
-1. Make sure that [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) is installed and configured to work with the created {var(s3)} account. This will be needed if you plan to manage the object lifecycle via the CLI.
-1. {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Create]} a bucket named `backup-bucket`.
+      
+      After closing the window, the secret key cannot be restored. If the key is lost, create a new one.
+      
+
+      </warn>
+
+1. Make sure that [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) is installed and configured to work with the created VK Object Storage account. This will be needed if you plan to manage the object lifecycle via the CLI.
+1. [Create](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) a bucket named `backup-bucket`.
 1. Install the rclone utility by following the [official documentation](https://rclone.org/install/).
 
-## {heading(1. Configure rclone to work with {var(s3)})[id=rclone-backup-scenarios-step1]}
+## 1. Configure rclone to work with VK Object Storage {params[number=1.2;position=prefix;anchor=rclone-backup-scenarios-step1]}
 
 1. Run the interactive rclone configuration:
 
@@ -59,10 +70,10 @@ The following data is used as an example below:
 
     Here:
 
-    - `<ACCESS_KEY>` — the **Access Key ID** value obtained when creating the {var(s3)} account.
-    - `<SECRET_KEY>` — the **Secret Key** value obtained when creating the {var(s3)} account.
+    - `<ACCESS_KEY>` — the **Access Key ID** value obtained when creating the VK Object Storage account.
+    - `<SECRET_KEY>` — the **Secret Key** value obtained when creating the VK Object Storage account.
     - `ru-msk` — the region code of the account. For the Kazakhstan region, use `kz-ast`.
-    - `https://hb.ru-msk.vkcloud-storage.ru` — the endpoint of the {var(s3)} service in the Moscow region. For the Kazakhstan region, use `https://hb.kz-ast.vkcloud-storage.ru`.
+    - `https://hb.ru-msk.vkcloud-storage.ru` — the endpoint of the VK Object Storage service in the Moscow region. For the Kazakhstan region, use `https://hb.kz-ast.vkcloud-storage.ru`.
 
 1. Verify the connection by running the command:
 
@@ -72,7 +83,7 @@ The following data is used as an example below:
 
    The created bucket `backup-bucket` should appear in the output.
 
-## {heading(2. (Optional) Configure filters to optimize traffic)[id=rclone-backup-scenarios-step2]}
+## 2. (Optional) Configure filters to optimize traffic {params[number=1.3;position=prefix;anchor=rclone-backup-scenarios-step2]}
 
 When performing a backup, you can exclude temporary and unnecessary files to reduce the amount of data transferred and the operation time. To do this, create a filter file `filter.txt` and specify in it the files that should be excluded:
 
@@ -92,13 +103,16 @@ The `+` sign before a file name means that the file should be included in the ba
 * exclude the `node_modules` folder and all its contents recursively;
 * include everything else that did not match the previous rules.
 
-{note:info}
+<info>
+
+
 The order of filters in `--filter-from` matters: rclone processes the rules from top to bottom. The first matching rule determines whether a file is included or excluded.
-{/note}
+
+</info>
 
 If your case is complex or there are only a few files to filter, you can specify them directly in the `sync` command via the `--exclude` or `--include` flags.
 
-## {heading(3. (Optional) Configure on-the-fly data encryption)[id=rclone-backup-scenarios-step3]}
+## 3. (Optional) Configure on-the-fly data encryption {params[number=1.4;position=prefix;anchor=rclone-backup-scenarios-step3]}
 
 The rclone utility supports data encryption before sending it to the storage using a `crypt` connection type. This allows you to store data in an encrypted form even if the bucket does not have server-side encryption.
 
@@ -133,11 +147,15 @@ To configure encryption when synchronizing the local and remote storage:
    * `<PASSWORD>` — the encrypted password.
    * `<PASSWORD_SALT>` — the additional encrypted password that the rclone utility's algorithm combines with the main password to compute the final cryptographic key.
 
-   {note:warn}
-   The main and additional passwords cannot be recovered. Save them in a safe place — without them, data decryption will be impossible.
-   {/note}
+   <warn>
 
-## {heading(4. (Optional) Configure backup retention policies)[id=rclone-backup-scenarios-step4]}
+   
+   The main and additional passwords cannot be recovered. Save them in a safe place — without them, data decryption will be impossible.
+   
+
+   </warn>
+
+## 4. (Optional) Configure backup retention policies {params[number=1.5;position=prefix;anchor=rclone-backup-scenarios-step4]}
 
 To automatically delete outdated backups, use the built-in rclone capabilities:
 
@@ -154,7 +172,7 @@ Here:
 
 For incremental backups while keeping previous versions, use the `--backup-dir` flag directly in the `sync` command.
 
-## {heading(5. Verify that the backup works)[id=rclone-backup-scenarios-check]}
+## 5. Verify that the backup works {params[number=1.6;position=prefix;anchor=rclone-backup-scenarios-check]}
 
 1. Create a test file:
 
@@ -180,7 +198,9 @@ For incremental backups while keeping previous versions, use the `--backup-dir` 
       * `--backup-dir` — an option to override the behavior of the `sync` command: on each run, the current version of the files from the `current` folder will be moved to the `archive/<DATE>` folder, and new files will be uploaded to `current`.
       * `--verbose` — an option to enable detailed output: file names, transfer status, skips, errors, statistics, and per-thread progress.
 
-   {cut(Example of the command output)}
+   <details>
+   <summary>Example of the command output</summary>
+
 
    ```console
    Transferred:        16 B / 16 B, 100%, 0 B/s, ETA -
@@ -188,7 +208,8 @@ For incremental backups while keeping previous versions, use the `--backup-dir` 
    Elapsed time:         0.5s
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Verify that the file has appeared in the bucket:
 
@@ -221,9 +242,9 @@ For incremental backups while keeping previous versions, use the `--backup-dir` 
 
    The output should contain: `test backup data`.
 
-## {heading(Delete unused resources)[id=rclone-backup-scenarios-delete]}
+## Delete unused resources {params[number=1.7;position=prefix;anchor=rclone-backup-scenarios-delete]}
 
-The bucket and the objects uploaded to it are {linkto(../../tariffication#s3-tariffication)[text=billed]}. If you no longer need them:
+The bucket and the objects uploaded to it are [billed](../../tariffication#s3-tariffication). If you no longer need them:
 
-1. {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=Delete the objects]} from the bucket.
-1. {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Delete the bucket]}.
+1. [Delete the objects](../../instructions/objects/manage-object#s3-instructions-manage-object-delete) from the bucket.
+1. [Delete the bucket](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).

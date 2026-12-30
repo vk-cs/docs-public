@@ -1,16 +1,26 @@
-# {heading(Объектілік қойманы басқаруды қолданба кодының ішіне интеграциялау)[id=s3-integration]}
+# Объектілік қойманы басқаруды қолданба кодының ішіне интеграциялау {params[number=1;position=prefix;anchor=s3-integration]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Объектілік қойманы басқаруды қолданбаларға және DevOps-процестерге интеграциялау үшін SDK арқылы бағдарламалық қолжетімділік пайдаланылады. Python үшін ресми SDK — Boto3, {var(s3)} қызметінің S3-үйлесімділігі арқасында толық қолдау табады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Объектілік қойманы басқаруды қолданбаларға және DevOps-процестерге интеграциялау үшін SDK арқылы бағдарламалық қолжетімділік пайдаланылады. Python үшін ресми SDK — Boto3, VK Object Storage қызметінің S3-үйлесімділігі арқасында толық қолдау табады.
 
 ## Дайындық қадамдары
 
-SDK көмегімен {var(s3)} қызметіне қосылу үшін {linkto(../../connect/s3-sdk#s3-connect-sdk)[text=Boto3-ті баптаңыз]}.
+SDK көмегімен VK Object Storage қызметіне қосылу үшін [Boto3-ті баптаңыз](../../connect/s3-sdk#s3-connect-sdk).
 
-{note:info}
+<info>
+
+
 SDK-ның AWS стандартты эндпоинттеріне қосылуға әрекет етуін болдырмау үшін `endpoint_url` және `region_name` параметрлерін айқын түрде көрсетіңіз.
-{/note}
+
+</info>
 
 Python тілінде Boto3 клиентін инициализациялау мысалы:
 
@@ -39,7 +49,7 @@ s3_client = boto3.client(
 
 Объектілік қойманы басқаруды қолданба кодының ішіне интеграциялау үшін Python тілінде скрипт жасаңыз.
 
-Бұғаттауларды бағдарламалық түрде басқаруды көрсете отырып, {linkto(../../how-to-guides/critical-backups-protect#s3-critical-backups-protect)[text=сындарлы резервтік көшірмелерді қорғау]} процесін автоматтандыратын скрипт мысалы:
+Бұғаттауларды бағдарламалық түрде басқаруды көрсете отырып, [сындарлы резервтік көшірмелерді қорғау](../../how-to-guides/critical-backups-protect#s3-critical-backups-protect) процесін автоматтандыратын скрипт мысалы:
 
 ```python
 import boto3
@@ -94,7 +104,7 @@ except Exception as e:
 print(f"A general error occurred: {e}")
 ```
 
-`COMPLIANCE` {linkto(../../how-to-guides/regulatory-requirements#s3-regulatory-requirements)[text=қатаң бұғаттаумен]} жүктеу процесін автоматтандыратын скрипт фрагментінің мысалы:
+`COMPLIANCE` [қатаң бұғаттаумен](../../how-to-guides/regulatory-requirements#s3-regulatory-requirements) жүктеу процесін автоматтандыратын скрипт фрагментінің мысалы:
 
 ```python
 import datetime

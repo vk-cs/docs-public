@@ -11,19 +11,30 @@ To deploy the VictoriaMetrics service in a project:
 1. In the [settings of the subnet](/en/networks/vnet/instructions/net#vnet-net-add) where one or more servers with the deployed service will be located, disable the **Private DNS** option.
 1. [Deploy](../../instructions/pr-instance-add) service in the project by choosing the appropriate tariff plan (**Single**, **Cluster Mini**, **Cluster Maxi**):
 
-   {cut(Learn more about configurations for tariff plans)}
+   <details>
+   <summary>Learn more about configurations for tariff plans</summary>
 
-   {tabs}
 
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Cluster Mini</tab>
+   <tab>Cluster Maxi</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    One server responsible for receiving, storing and processing metrics. The service is deployed on a single VM, supports vertical scaling (increasing CPU and RAM).
 
    ![](./assets/single_scheme.png)
 
-   {/tab}
-
-   {tab(Cluster Mini)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    A cluster of several nodes with [components](https://docs.victoriametrics.com/Cluster-VictoriaMetrics.html#architecture-overview):
 
@@ -37,9 +48,12 @@ To deploy the VictoriaMetrics service in a project:
 
    ![](./assets/cluster_mini_scheme.png)
 
-   {/tab}
-
-   {tab(Cluster Maxi)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    A cluster of several nodes with [components](https://docs.victoriametrics.com/Cluster-VictoriaMetrics.html#architecture-overview):
 
@@ -53,15 +67,23 @@ To deploy the VictoriaMetrics service in a project:
 
    ![](./assets/cluster_maxi_scheme.png)
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   
+   </details>
 
-   {/cut}
-
-   {tabs}
-
-   {tab(Single)}
+   <tabs>
+   <tablist>
+   <tab>Single</tab>
+   <tab>Cluster Mini</tab>
+   <tab>Cluster Maxi</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. At the **VictoriaMetrics settings** step:
 
@@ -83,9 +105,12 @@ To deploy the VictoriaMetrics service in a project:
    1. Click the **Next step** button.
    1. At the **Confirmation** step, review the calculated cost of the service and click **Connect the tariff**.
 
-   {/tab}
-
-   {tab(Cluster Mini)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. At the **VictoriaMetrics settings** step:
 
@@ -109,9 +134,12 @@ To deploy the VictoriaMetrics service in a project:
    1. Click the **Next step** button.
    1. At the **Confirmation** step, review the calculated cost of the service and click **Connect the tariff**.
 
-   {/tab}
-
-   {tab(Cluster Maxi)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. At the **Cluster settings** step:
 
@@ -139,20 +167,25 @@ To deploy the VictoriaMetrics service in a project:
 
    1. At the **Confirmation** step, review the calculated cost of the service and click **Connect the tariff**.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    After the installation is completed, a one-time link with access will be sent to your email.
 
 1. Follow the link from the email.
 1. Save the data to access VictoriaMetrics.
 
-   {note:info}
+   <info>
+
+   
 
    If you have not saved the access data, [generate](../../instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) new one.
 
-   {/note}
+   
+
+   </info>
 
 1. (Optional) Configure the collection of metrics depending on the selected configuration:
 

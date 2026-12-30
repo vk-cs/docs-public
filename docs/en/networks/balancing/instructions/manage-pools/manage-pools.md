@@ -1,21 +1,32 @@
-# {heading(Managing balancing pools and backends)[id=balancing-manage-pools]}
+# Managing balancing pools and backends {params[number=1;position=prefix;anchor=balancing-manage-pools]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[text=balancing pools, backends, and their health monitors]}: view, add, edit, disable, and delete them.
 
-## {heading(Managing pools)[id=balancing-manage-balancer-pools]}
+<info>
 
-### {heading(Viewing pool information)[id=balancing-manage-pools-list]}
 
-{tabs}
+This article was translated with the help of artificial intelligence.
 
-{tab(OpenStack CLI)}
+</info>
+
+You can manage [balancing pools, backends, and their health monitors](../../concepts/about#balancing-load-balancer-objects): view, add, edit, disable, and delete them.
+
+## Managing pools {params[number=1.1;position=prefix;anchor=balancing-manage-balancer-pools]}
+
+### Viewing pool information {params[number=1.1.1;position=prefix;anchor=balancing-manage-pools-list]}
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. List the pools:
 
@@ -31,23 +42,27 @@ You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[tex
 
    In the command output:
 
-   - `operating_status` — the {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=operating status]} of the pool.
+   - `operating_status` — the [operating status](../../concepts/lb-statuses#balancing-lb-statuses-operating) of the pool.
    - `healthmonitor_id` — the ID of the object that checks backend availability.
    - `members` — the IDs of the pool backends.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Creating a pool)[id=balancing-manage-pools-add]}
+### Creating a pool {params[number=1.1.2;position=prefix;anchor=balancing-manage-pools-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the ID of the load balancer for which you are creating the pool:
 
@@ -63,8 +78,14 @@ You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[tex
 
 1. Create the pool:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer pool create \
@@ -76,8 +97,12 @@ You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[tex
        --lb-algorithm <BALANCING_ALGORITHM>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer pool create `
@@ -89,8 +114,10 @@ You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[tex
        --lb-algorithm <BALANCING_ALGORITHM>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Here:
 
@@ -99,21 +126,25 @@ You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[tex
    - `<LOAD_BALANCER_ID>` — the ID of the load balancer for which the pool is created.
    - `<DESTINATION_PROTOCOL>` — the protocol the load balancer uses to connect to the backends. Possible values: `HTTP`, `HTTPS`, `TCP`, `PROXY`, `UDP`. The destination protocol must be compatible with the balancing protocol set for the listener.
    - `<SESSION_PERSISTENCE>` — enables session persistence (sticky sessions). Specified in the `key=value` format, for example: `type=APP_COOKIE,cookie_name=PHPSESSIONID`.
-   - `<BALANCING_ALGORITHM>` — the {linkto(../../concepts/about#balancing-load-balancer-methods)[text=balancing method]}. Possible values: `ROUND_ROBIN`, `LEAST_CONNECTIONS`, `SOURCE_IP`.
+   - `<BALANCING_ALGORITHM>` — the [balancing method](../../concepts/about#balancing-load-balancer-methods). Possible values: `ROUND_ROBIN`, `LEAST_CONNECTIONS`, `SOURCE_IP`.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Editing a pool)[id=balancing-manage-pools-edit]}
+### Editing a pool {params[number=1.1.3;position=prefix;anchor=balancing-manage-pools-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -123,8 +154,14 @@ You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[tex
 
 1. Change the pool parameters. Specify only the arguments you want to change:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer pool set \
@@ -133,8 +170,12 @@ You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[tex
        --lb-algorithm <BALANCING_ALGORITHM> \
        <POOL_ID>
    ```
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer pool set `
@@ -143,14 +184,16 @@ You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[tex
        --lb-algorithm <BALANCING_ALGORITHM> `
        <POOL_ID>
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Here:
 
    - `<POOL_NAME>` — the new pool name.
    - `<SESSION_PERSISTENCE>` — session persistence (sticky sessions) settings in the `key=value` format, for example: `type=APP_COOKIE,cookie_name=PHPSESSIONID`.
-   - `<BALANCING_ALGORITHM>` — the {linkto(../../concepts/about#balancing-load-balancer-methods)[text=balancing method]}. Possible values: `ROUND_ROBIN`, `LEAST_CONNECTIONS`, `SOURCE_IP`.
+   - `<BALANCING_ALGORITHM>` — the [balancing method](../../concepts/about#balancing-load-balancer-methods). Possible values: `ROUND_ROBIN`, `LEAST_CONNECTIONS`, `SOURCE_IP`.
    - `<POOL_ID>` — the pool ID.
 
 1. (Optional) To disable session persistence, run the command:
@@ -159,23 +202,30 @@ You can manage {linkto(../../concepts/about#balancing-load-balancer-objects)[tex
    openstack loadbalancer pool unset --session-persistence <POOL_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Disabling and enabling a pool)[id=balancing-manage-pools-state]}
+### Disabling and enabling a pool {params[number=1.1.4;position=prefix;anchor=balancing-manage-pools-state]}
 
-{note:warn}
+<warn>
+
+
 After a pool is disabled, no traffic is sent to its backends. Make sure this does not make your service unavailable.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -189,7 +239,7 @@ After a pool is disabled, no traffic is sent to its backends. Make sure this doe
    openstack loadbalancer pool set --disable <POOL_ID>
    ```
 
-   The pool will switch to the `OFFLINE` state. The load balancer {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=operating status]} will not change to `ERROR`.
+   The pool will switch to the `OFFLINE` state. The load balancer [operating status](../../concepts/lb-statuses#balancing-lb-statuses-operating) will not change to `ERROR`.
 
 1. To enable the pool, run the command:
 
@@ -197,23 +247,30 @@ After a pool is disabled, no traffic is sent to its backends. Make sure this doe
    openstack loadbalancer pool set --enable <POOL_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Deleting a pool)[id=balancing-manage-pools-delete]}
+### Deleting a pool {params[number=1.1.5;position=prefix;anchor=balancing-manage-pools-delete]}
 
-{note:warn}
+<warn>
+
+
 You cannot delete a pool while a listener uses it as the default pool. Deleting a pool also deletes its backends and its health monitor object.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -221,7 +278,7 @@ You cannot delete a pool while a listener uses it as the default pool. Deleting 
    openstack loadbalancer pool list
    ```
 
-1. Find the {linkto(../manage-listeners#balancing-manage-listeners)[text=listener]} that uses the pool. To do this, list the listeners and find the one whose `default_pool_id` field contains the pool ID:
+1. Find the [listener](../manage-listeners#balancing-manage-listeners) that uses the pool. To do this, list the listeners and find the one whose `default_pool_id` field contains the pool ID:
 
    ```console
    openstack loadbalancer listener list
@@ -240,21 +297,25 @@ You cannot delete a pool while a listener uses it as the default pool. Deleting 
    openstack loadbalancer pool delete <POOL_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Managing backends)[id=balancing-manage-members]}
+## Managing backends {params[number=1.2;position=prefix;anchor=balancing-manage-members]}
 
-### {heading(Viewing backends)[id=balancing-manage-pools-members-list]}
+### Viewing backends {params[number=1.2.1;position=prefix;anchor=balancing-manage-pools-members-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -272,7 +333,7 @@ You cannot delete a pool while a listener uses it as the default pool. Deleting 
 
    - `id` — the backend ID.
    - `address` and `protocol_port` — the IP address and port of the backend.
-   - `operating_status` — the {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=operating status]} of the backend.
+   - `operating_status` — the [operating status](../../concepts/lb-statuses#balancing-lb-statuses-operating) of the backend.
    - `weight` — the weight of the backend.
 
 1. To get detailed information about a backend, run the command:
@@ -281,25 +342,32 @@ You cannot delete a pool while a listener uses it as the default pool. Deleting 
    openstack loadbalancer member show <POOL_ID> <BACKEND_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Adding a backend)[id=balancing-manage-pools-members-add]}
+### Adding a backend {params[number=1.2.2;position=prefix;anchor=balancing-manage-pools-members-add]}
 
-{note:warn}
+<warn>
+
+
 All backends within one pool must use the same port.
 
 The virtual machine security groups must allow traffic on the destination port and protocol, as well as health check traffic.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -307,11 +375,17 @@ The virtual machine security groups must allow traffic on the destination port a
    openstack loadbalancer pool list
    ```
 
-1. Find the IP address of the virtual machine that will be a pool member, and the {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=ID]} of the subnet it belongs to. The virtual machine must be in the load balancer subnet or be reachable from it.
+1. Find the IP address of the virtual machine that will be a pool member, and the [ID](../../../../networks/vnet/instructions/net#vnet-net-view) of the subnet it belongs to. The virtual machine must be in the load balancer subnet or be reachable from it.
 1. Add the backend to the pool:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer member create \
@@ -323,8 +397,12 @@ The virtual machine security groups must allow traffic on the destination port a
        <POOL_ID>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer member create `
@@ -336,24 +414,30 @@ The virtual machine security groups must allow traffic on the destination port a
        <POOL_ID>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Optional) Add the next backend.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Editing a backend)[id=balancing-manage-pools-members-edit]}
+### Editing a backend {params[number=1.2.3;position=prefix;anchor=balancing-manage-pools-members-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -369,8 +453,14 @@ The virtual machine security groups must allow traffic on the destination port a
 
 1. Change the backend parameters. Specify only the arguments you want to change:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer member set \
@@ -380,8 +470,12 @@ The virtual machine security groups must allow traffic on the destination port a
        --enable-backup \
        <POOL_ID> <BACKEND_ID>
    ```
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer member set `
@@ -391,8 +485,10 @@ The virtual machine security groups must allow traffic on the destination port a
        --enable-backup `
        <POOL_ID> <BACKEND_ID>
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Here:
 
@@ -405,25 +501,32 @@ The virtual machine security groups must allow traffic on the destination port a
 
    You cannot change the IP address and port of a backend. To change them, delete the backend and add it again.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Taking a backend out of service (DRAINING))[id=balancing-manage-pools-members-drain]}
+### Taking a backend out of service (DRAINING) {params[number=1.2.4;position=prefix;anchor=balancing-manage-pools-members-drain]}
 
 A backend in the `DRAINING` state does not accept new connections but completes the connections that are already established.
 
-{note:warn}
-If you switch all backends of a pool to the `DRAINING` state, the load balancer {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=operating status]} will change to `ERROR`.
-{/note}
+<warn>
 
-{tabs}
 
-{tab(OpenStack CLI)}
+If you switch all backends of a pool to the `DRAINING` state, the load balancer [operating status](../../concepts/lb-statuses#balancing-lb-statuses-operating) will change to `ERROR`.
+
+</warn>
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -453,23 +556,30 @@ To return the backend to service, set its weight to a value greater than `0`. Ex
 
    The backend operating status will change to `ONLINE`.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Disabling and enabling a backend)[id=balancing-manage-pools-members-state]}
+### Disabling and enabling a backend {params[number=1.2.5;position=prefix;anchor=balancing-manage-pools-members-state]}
 
-{note:warn}
-If you disable all backends of a pool, the load balancer {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=operating status]} will change to `ERROR`.
-{/note}
+<warn>
 
-{tabs}
 
-{tab(OpenStack CLI)}
+If you disable all backends of a pool, the load balancer [operating status](../../concepts/lb-statuses#balancing-lb-statuses-operating) will change to `ERROR`.
+
+</warn>
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -497,19 +607,23 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
    openstack loadbalancer member set --enable <POOL_ID> <BACKEND_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Deleting a backend)[id=balancing-manage-pools-members-delete]}
+### Deleting a backend {params[number=1.2.6;position=prefix;anchor=balancing-manage-pools-members-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -523,28 +637,32 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
    openstack loadbalancer member list <POOL_ID>
    ```
 
-1. (Optional) To avoid interrupting active connections, {linkto(#balancing-manage-pools-members-drain)[text=switch the backend to the DRAINING state]} and wait for them to complete.
+1. (Optional) To avoid interrupting active connections, [switch the backend to the DRAINING state](#balancing-manage-pools-members-drain) and wait for them to complete.
 1. Delete the backend:
 
    ```console
    openstack loadbalancer member delete --wait <POOL_ID> <BACKEND_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Managing health monitors)[id=balancing-manage-healthmonitor]}
+## Managing health monitors {params[number=1.3;position=prefix;anchor=balancing-manage-healthmonitor]}
 
-### {heading(Adding a health monitor)[id=balancing-manage-pools-healthmonitor-add]}
+### Adding a health monitor {params[number=1.3.1;position=prefix;anchor=balancing-manage-pools-healthmonitor-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -554,8 +672,14 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
 
 1. Create the healthmonitor:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer healthmonitor create \
@@ -568,8 +692,12 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
        <POOL_ID>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer healthmonitor create `
@@ -582,8 +710,10 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
        <POOL_ID>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Here:
 
@@ -595,19 +725,23 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
    - `<FAILED_CHECKS_COUNT>` — how many consecutive checks can fail before the backend gets the `ERROR` status.
    - `<POOL_ID>` — the balancing pool ID.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Viewing the health monitor configuration)[id=balancing-manage-pools-healthmonitor-info]}
+### Viewing the health monitor configuration {params[number=1.3.2;position=prefix;anchor=balancing-manage-pools-healthmonitor-info]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -627,19 +761,23 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
    openstack loadbalancer healthmonitor show <HEALTHMONITOR_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Editing a health monitor)[id=balancing-manage-pools-healthmonitor-edit]}
+### Editing a health monitor {params[number=1.3.3;position=prefix;anchor=balancing-manage-pools-healthmonitor-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -655,8 +793,14 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
 
 1. Change the health monitor parameters. Specify only the arguments you want to change:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer healthmonitor set \
@@ -667,8 +811,12 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
        --max-retries-down <FAILED_CHECKS_COUNT> \
        <HEALTHMONITOR_ID>
    ```
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer healthmonitor set `
@@ -679,8 +827,10 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
        --max-retries-down <FAILED_CHECKS_COUNT> `
        <HEALTHMONITOR_ID>
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Here:
 
@@ -691,23 +841,30 @@ If you disable all backends of a pool, the load balancer {linkto(../../concepts/
    - `<FAILED_CHECKS_COUNT>` — how many consecutive checks can fail before the backend gets the `ERROR` status.
    - `<HEALTHMONITOR_ID>` — the health monitor ID.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Disabling and enabling a health monitor)[id=balancing-manage-pools-healthmonitor-state]}
+### Disabling and enabling a health monitor {params[number=1.3.4;position=prefix;anchor=balancing-manage-pools-healthmonitor-state]}
 
-{note:warn}
+<warn>
+
+
 While the health monitor is disabled, the state of the backends is not tracked. Traffic may be sent to unavailable backends.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -733,19 +890,23 @@ While the health monitor is disabled, the state of the backends is not tracked. 
    openstack loadbalancer healthmonitor set --enable <HEALTHMONITOR_ID>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-### {heading(Deleting a health monitor)[id=balancing-manage-pools-healthmonitor-delete]}
+### Deleting a health monitor {params[number=1.3.5;position=prefix;anchor=balancing-manage-pools-healthmonitor-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that:
 
-   1. OpenStack CLI is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} together with the {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=additional package]} `python-octaviaclient`.
-   1. You can {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authorize]} in OpenStack CLI.
+   1. OpenStack CLI is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) together with the [additional package](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. You can [authorize](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in OpenStack CLI.
 
 1. Get the pool ID:
 
@@ -767,5 +928,5 @@ While the health monitor is disabled, the state of the backends is not tracked. 
 
    After deletion, the pool backends will get the `NO_MONITOR` status.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

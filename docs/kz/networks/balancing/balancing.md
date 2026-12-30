@@ -1,7 +1,12 @@
-# {heading(Load Balancing)[id=balancing]}
+# Load Balancing {params[number=1;position=prefix;anchor=balancing]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Серверлер арасында жүктемені бөлу.
-{/ifdef}

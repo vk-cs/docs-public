@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=s3-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=s3-concepts]}
 
-{ifdef(public)}
-Подробное описание принципов функционирования и устройства объектного хранилища {var(s3)}.
-{/ifdef}
+Подробное описание принципов функционирования и устройства объектного хранилища VK Object Storage.

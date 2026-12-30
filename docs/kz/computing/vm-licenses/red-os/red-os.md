@@ -1,10 +1,17 @@
-# {heading(РЕД ОС)[id=vm-licenses-red-os]}
+# РЕД ОС {params[number=1;position=prefix;anchor=vm-licenses-red-os]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{var(cloud)} аясында [РЕД ОС](https://redos.red-soft.ru) компаниясының бейнелерін қолдайтын виртуалды машиналарды орнату қолданылады.
 
-Операциялық жүйенің қолжетімді редакциялары {var(cloud)} [жеке кабинет](https://kz.cloud.vk.kz/app/services/infra/servers/add) арқылы ВМ жасау кезінде **Операциялық жүйе** ашылмалы тізімінде көрсетіледі.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud аясында [РЕД ОС](https://redos.red-soft.ru) компаниясының бейнелерін қолдайтын виртуалды машиналарды орнату қолданылады.
+
+Операциялық жүйенің қолжетімді редакциялары VK Cloud [жеке кабинет](https://kz.cloud.vk.kz/app/services/infra/servers/add) арқылы ВМ жасау кезінде **Операциялық жүйе** ашылмалы тізімінде көрсетіледі.
 
 РЕД ОС — толықтай отандық операциялық жүйе, RPM-пішіміндегі Linux дистрибутиві. Ресей Цифрлық даму министрлігінің Ресейлік бағдарламалық қамтамасыз ету тізіліміне енгізілген (№3751) және Ресей ФСТЭК-тің қолданыстағы сертификатына ие. Қосымша артықшылықтары:
 
@@ -49,13 +56,13 @@
 
 - e2k (Эльбрус).
 
-## {heading(Пайдалану шарттары)[id=vm-licenses-red-os-use-conditions]}
+## Пайдалану шарттары {params[number=1.1;position=prefix;anchor=vm-licenses-red-os-use-conditions]}
 
 Бір ВМ-ге тек бір лицензия ғана орнатылуы мүмкін.
 
 **Осы өнімді пайдалану арқылы сіз келесі өнімдерді пайдалану шарттарымен келісесіз**: [РЕД ОС](https://redos.red-soft.ru/docs/%D0%A0%D0%95%D0%94_%D0%9E%D0%A1_%D0%9B%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D0%BE%D0%BD%D0%BD%D0%BE%D0%B5_%D1%81%D0%BE%D0%B3%D0%BB%D0%B0%D1%88%D0%B5%D0%BD%D0%B8%D0%B5_%D1%81_%D0%BA%D0%BE%D0%BD%D0%B5%D1%87%D0%BD%D1%8B%D0%BC_%D0%BF%D0%BE%D0%BB%D1%8C%D0%B7%D0%BE%D0%B2%D0%B0%D1%82%D0%B5%D0%BB%D0%B5%D0%BC.pdf).
 
-## {heading(Бағасы)[id=vm-licenses-red-os-price]}
+## Бағасы {params[number=1.2;position=prefix;anchor=vm-licenses-red-os-price]}
 
 БҚ-ны бір ай пайдалану бағасын мына жерден білуге болады:
 

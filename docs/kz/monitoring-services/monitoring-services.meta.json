@@ -1,17 +1,7 @@
 {
-  "title": "Мониторинг сервистері",
-  "sectionTitle": "Мониторинг сервистері",
-  "metaDescription": "VK Cloud мониторинг сервистері",
-  "weight": 10,
-  "icon": "",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  },
-  "uuid": "438364bb-e770-40aa-9d3f-fe4752cfd4fe"
+    "title": "Мониторинг сервистері",
+    "sectionTitle": "Мониторинг сервистері",
+    "metaDescription": "VK Cloud мониторинг сервистері",
+    "weight": 10,
+    "icon": ""
 }

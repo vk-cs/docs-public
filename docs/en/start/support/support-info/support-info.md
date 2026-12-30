@@ -1,10 +1,17 @@
-# {heading(Support terms)[id=support-info]}
+# Support terms {params[number=1;position=prefix;anchor=support-info]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-The {var(cloud)} team provides technical support to customers who use {var(cloud)} platform services.
 
-## {heading(Ways to contact)[id=support-info-contact]}
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+The VK Cloud team provides technical support to customers who use VK Cloud platform services.
+
+## Ways to contact {params[number=1.1;position=prefix;anchor=support-info-contact]}
 
 You can submit a request to technical support through the following communication channels:
 
@@ -22,44 +29,54 @@ If possible, attach any available diagnostic information: screenshots, logs, and
 
 If the information in the request is insufficient for analysis and performing the work, the support specialist will request additional details. Request processing will be suspended while the details are being provided.
 
-You can also ask questions about how the {var(cloud)} platform works to the {linkto(../chatbots/ai-bot#support-ai-bot)[text=AI consultant]}, which is available 24/7.
+You can also ask questions about how the VK Cloud platform works to the [AI consultant](../chatbots/ai-bot#support-ai-bot), which is available 24/7.
 
-## {heading(Available service versions)[id=support-info-stages]}
+## Available service versions {params[number=1.2;position=prefix;anchor=support-info-stages]}
 
-[cols="1,3", options="header"]
-|===
-| Version
-| Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Version</th>
+<th class="tableblock halign-left valign-top"> Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Beta</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Preliminary versions of services at the testing stage. Suitable for developers willing to use the maximum set of new features whose stability is not guaranteed at this stage: failures or incorrect functioning are possible.
 
-| Beta
-| Preliminary versions of services at the testing stage. Suitable for developers willing to use the maximum set of new features whose stability is not guaranteed at this stage: failures or incorrect functioning are possible.
+Beta versions of services are not billed; their use is free of charge. If a beta version of a service uses any billable VK Cloud service during operation, this is charged according to the [price list](https://cloud.vk.ru/pricelist).
 
-Beta versions of services are not billed; their use is free of charge. If a beta version of a service uses any billable {var(cloud)} service during operation, this is charged according to the [price list](https://cloud.vk.ru/pricelist).
+Technical support for beta versions is limited: providing a response and fixing even critical errors is not guaranteed, the [Technical Support SLA](../sla#support-sla) does not apply, and the response waiting time is not regulated.
 
-Technical support for beta versions is limited: providing a response and fixing even critical errors is not guaranteed, the {linkto(../sla#support-sla)[text=Technical Support SLA]} does not apply, and the response waiting time is not regulated.
+Documentation for beta versions may be incomplete or missing.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> General Availability</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Stable versions of services available to all users for purchase and use. They can be fully used to solve customer business tasks.
 
-Documentation for beta versions may be incomplete or missing.
+Billing terms apply to these services, and technical support is provided in full in accordance with the [Technical Support SLA](../sla#support-sla).</p></td>
+</tr>
+</tbody>
+</table>
 
-| General Availability
-| Stable versions of services available to all users for purchase and use. They can be fully used to solve customer business tasks.
-
-Billing terms apply to these services, and technical support is provided in full in accordance with the {linkto(../sla#support-sla)[text=Technical Support SLA]}.
-
-|===
-
-## {heading(Standard support)[id=support-info-base]}
+## Standard support {params[number=1.3;position=prefix;anchor=support-info-base]}
 
 Standard technical support:
 
 - Receives, registers, and processes user requests.
-- Provides consultations on the functionality, configuration, and use of {var(cloud)} services.
-- Performs diagnostics and troubleshooting of issues in the operation of the {var(cloud)} platform.
+- Provides consultations on the functionality, configuration, and use of VK Cloud services.
+- Performs diagnostics and troubleshooting of issues in the operation of the VK Cloud platform.
 
 Standard technical support does not cover work related to the administration and maintenance of operating systems, user infrastructure, and user services created using the platform.
 
-## {heading(Premium support)[id=support-info-individual]}
+## Premium support {params[number=1.4;position=prefix;anchor=support-info-individual]}
 
-For an additional fee, you can extend the list of {var(cloud)} platform technical support services by switching to premium support.
+For an additional fee, you can extend the list of VK Cloud platform technical support services by switching to premium support.
 
 Additional features within premium technical support:
 

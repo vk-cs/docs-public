@@ -1,5 +1,3 @@
-# {heading(Troubleshooting)[id=balancing-troubleshooting]}
+# Troubleshooting {params[number=1;position=prefix;anchor=balancing-troubleshooting]}
 
-{ifdef(public)}
 Methods for diagnosing and resolving common issues with load balancers.
-{/ifdef}

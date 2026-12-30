@@ -1,5 +1,12 @@
-# {heading(Tariffication)[id=kms-tariffication]}
+# Tariffication {params[number=1;position=prefix;anchor=kms-tariffication]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The service is not charged.

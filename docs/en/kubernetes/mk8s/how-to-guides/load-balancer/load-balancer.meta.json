@@ -1,14 +1,8 @@
 {
-  "title": "Using load balancers",
-  "shortDescription": "How to create load balancers for different purposes",
-  "metaDescription": "",
-  "sectionTitle": "Using load balancers",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "4fc884ac-316c-4546-879a-da4da1e4646b"
+    "title": "Using load balancers",
+    "shortDescription": "How to create load balancers for different purposes",
+    "metaDescription": "",
+    "sectionTitle": "Using load balancers",
+    "icon": "",
+    "weight": 2
 }

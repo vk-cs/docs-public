@@ -1,25 +1,10 @@
 {
-  "title": "Контрибьютормен лицензиялық келісім",
-  "shortDescription": "",
-  "metaDescription": "«VK Cloud» платформасының Контрибьюторымен лицензиялық келісім",
-  "sectionTitle": "Контрибьютормен лицензиялық келісім",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 13,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "0183c076-4493-4604-b5c7-7ffeac061eeb"
+    "title": "Контрибьютормен лицензиялық келісім",
+    "shortDescription": "",
+    "metaDescription": "«VK Cloud» платформасының Контрибьюторымен лицензиялық келісім",
+    "sectionTitle": "Контрибьютормен лицензиялық келісім",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 13
 }

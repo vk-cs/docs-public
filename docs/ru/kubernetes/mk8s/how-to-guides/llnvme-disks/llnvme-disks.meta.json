@@ -1,14 +1,8 @@
 {
-  "title": "Подключение дисков LL NVMe к worker-узлам",
-  "shortDescription": "Как подключить диск LL NVMe к worker-узлам кластера Kubernetes",
-  "metaDescription": "LL NVMe (Low Latency NVMe) — локальные диски с быстрым откликом. Узнайте, как подключить диск LL NVMe к worker-узлам кластера Kubernetes в VK Cloud",
-  "sectionTitle": "Подключение дисков LL NVMe к worker-узлам",
-  "icon": "",
-  "weight": 7,
-  "uuid": "6be3528d-5247-466e-9ce8-774c3937e589",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Подключение дисков LL NVMe к worker-узлам",
+    "shortDescription": "Как подключить диск LL NVMe к worker-узлам кластера Kubernetes",
+    "metaDescription": "LL NVMe (Low Latency NVMe) — локальные диски с быстрым откликом. Узнайте, как подключить диск LL NVMe к worker-узлам кластера Kubernetes в VK Cloud",
+    "sectionTitle": "Подключение дисков LL NVMe к worker-узлам",
+    "icon": "",
+    "weight": 7
 }

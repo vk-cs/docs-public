@@ -1,6 +1,13 @@
-# {heading(Ішкі желіні жою мүмкін емес)[id=vnet-subnet-delete-problem]}
+# Ішкі желіні жою мүмкін емес {params[number=1;position=prefix;anchor=vnet-subnet-delete-problem]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Ішкі желіні жою кезінде қате пайда болады:
 
@@ -12,7 +19,7 @@ Unable to complete operation on subnet: One or more ports have an IP allocation 
 
 Мәселе виртуалды машина жойылғаннан кейін порт қалып қойып, әлі де осы ВМ-ге қосылған болып есептелген жағдайда туындайды. Сондықтан осындай порты бар ішкі желіні жою әрекеті кезінде қате пайда болады.
 
-### {heading(Шешім)[id=vnet-subnet-delete-problem-resolve]}
+### Шешім {params[anchor=vnet-subnet-delete-problem-resolve]}
 
 1. Портты өшірілген ВМ-ден ажыратыңыз, ол үшін оны жоқ ресурсқа байланыстырыңыз:
 
@@ -29,6 +36,6 @@ Unable to complete operation on subnet: One or more ports have an IP allocation 
    ```console
    openstack subnet delete <ПОДЖЕЛІ_ID_СІ>
    ```
-   Мұнда `<ПОДЖЕЛІ_ID_СІ>` — {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=поджель идентификаторы]}, оны жою қажет.
+   Мұнда `<ПОДЖЕЛІ_ID_СІ>` — [поджель идентификаторы](../../../../networks/vnet/instructions/net#vnet-net-view), оны жою қажет.
 
-1. Егер мәселе сақталса, {ifdef(public)}[техникалық қолдау көрсету қызметіне](/kz/contacts){/ifdef}{ifdef(private,private-pg)}{var(cloud)} әкімшісіне өтініңіз{/ifdef}.
+1. Егер мәселе сақталса, [техникалық қолдау көрсету қызметіне](/kz/contacts).

@@ -1,19 +1,8 @@
 {
-  "title": "Қадамдық нұсқаулықтар",
-  "shortDescription": "ДҚ инстанстарын баптау және басқару",
-  "metaDescription": "VK Cloud ДҚБЖ инстанстарын және олардың ресурстарын басқаруға арналған стандартты операциялар",
-  "sectionTitle": "Қадамдық нұсқаулықтар",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "2f581be3-e518-48e4-ab91-7d932856ee23"
+    "title": "Қадамдық нұсқаулықтар",
+    "shortDescription": "ДҚ инстанстарын баптау және басқару",
+    "metaDescription": "VK Cloud ДҚБЖ инстанстарын және олардың ресурстарын басқаруға арналған стандартты операциялар",
+    "sectionTitle": "Қадамдық нұсқаулықтар",
+    "icon": "",
+    "weight": 4
 }

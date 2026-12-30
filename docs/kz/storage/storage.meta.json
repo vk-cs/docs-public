@@ -1,22 +1,7 @@
 {
-  "title": "Қойма",
-  "sectionTitle": "Қойма",
-  "metaDescription": "Қойма",
-  "weight": 3,
-  "icon": "",
-  "uuid": "0067ea7c-2fba-4cd3-a3d9-70210a4990bf",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "Қойма",
+    "sectionTitle": "Қойма",
+    "metaDescription": "Қойма",
+    "weight": 3,
+    "icon": ""
 }

@@ -1,26 +1,36 @@
-# {heading(Тіркелгі деректерін жасау)[id=logging-generate-userdata]}
+# Тіркелгі деректерін жасау {params[number=1;position=prefix;anchor=logging-generate-userdata]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Cloud Logging сервисіне логтарды жазу үшін келесі тіркелгі деректері пайдаланылады:
 
 - `user_id` — логтар оның атынан жазылатын пайдаланушы идентификаторы;
 - `password` — көрсетілген пайдаланушының құпиясөзі;
-- `project_id` — OpenStack жүйесіндегі {var(cloud)} жобасының {linkto(../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints-get-project-id)[text=идентификаторы]}.
+- `project_id` — OpenStack жүйесіндегі VK Cloud жобасының [идентификаторы](../../../../tools-for-using-services/api/rest-api/endpoints#rest-api-endpoints-get-project-id).
 
 Тіркелгі деректерін жасау үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Мониторинг** → **Логтау** бөліміне өтіңіз.
 1. **Баптаулар** батырмасын басыңыз.
 1. **Тіркелгі деректерін жасау** қойындысына өтіңіз.
 1. **Жасау** батырмасын басыңыз.
 1. Алынған тіркелгі деректерін сақтаңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

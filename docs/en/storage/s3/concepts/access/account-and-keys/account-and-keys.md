@@ -1,27 +1,34 @@
-# {heading(Accounts and access keys)[id=s3-concepts-account-and-keys]}
+# Accounts and access keys {params[number=1;position=prefix;anchor=s3-concepts-account-and-keys]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{var(s3)} uses two types of keys independent of each other to access buckets and objects:
 
-- {linkto(#s3-concepts-account-and-keys-access-keys)[text=Access keys tied to the {ifdef(public)}{var(s3)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} account]}. They provide access to all account buckets.
-- {linkto(#s3-concepts-account-and-keys-bucket-access-keys)[text=Access keys tied to a bucket]}. They provide access to one bucket or a subset of objects in that bucket.
+<info>
 
-## {heading({ifdef(public)}{var(s3)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} account and its access keys)[id=s3-concepts-account-and-keys-access-keys]}
 
-In the {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} management console, access keys are not used to work with the {var(s3)} service. However, if you want to work with buckets and objects via {linkto(../../../connect/s3-cli#s3-connect-cli)[text=CLI]}, {linkto(../../../api#s3-api)[text=API]} or {linkto(../../../connect/s3-file-managers#s3-connect-file-managers)[text=file managers]}, you need to {linkto(../../../instructions/access-management/access-keys#s3-instructions-access-keys-new-account-access-key)[text=create]} a {var(s3)} account and access keys tied to it in the project.
+This article was translated with the help of artificial intelligence.
 
-You can create multiple {var(s3)} accounts. Their number in a single project is limited by {linkto(../../../concepts/about#s3-concepts-about-limits)[text=limits]}. An access key is created automatically along with the account. An account access key is a pair consisting of a public key identifier (Access Key ID) and a secret key (Secret Key). The secret key is available only when the pair is created; it cannot be recovered later, but you can {linkto(../../../instructions/access-management/access-keys#s3-instructions-access-keys-existing-account-access-key)[text=create]} a new access key. Up to two keys can be tied to one account.
+</info>
 
-Managing {var(s3)} accounts and their tied keys is available only in the {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} management console.
+VK Object Storage uses two types of keys independent of each other to access buckets and objects:
 
-## {heading(Bucket access keys)[id=s3-concepts-account-and-keys-bucket-access-keys]}
+- [Access keys tied to the VK Object Storage account](#s3-concepts-account-and-keys-access-keys). They provide access to all account buckets.
+- [Access keys tied to a bucket](#s3-concepts-account-and-keys-bucket-access-keys). They provide access to one bucket or a subset of objects in that bucket.
+
+## VK Object Storage account and its access keys {params[number=1.1;position=prefix;anchor=s3-concepts-account-and-keys-access-keys]}
+
+In the VK Cloud management console, access keys are not used to work with the VK Object Storage service. However, if you want to work with buckets and objects via [CLI](../../../connect/s3-cli#s3-connect-cli), [API](../../../api#s3-api) or [file managers](../../../connect/s3-file-managers#s3-connect-file-managers), you need to [create](../../../instructions/access-management/access-keys#s3-instructions-access-keys-new-account-access-key) a VK Object Storage account and access keys tied to it in the project.
+
+You can create multiple VK Object Storage accounts. Their number in a single project is limited by [limits](../../../concepts/about#s3-concepts-about-limits). An access key is created automatically along with the account. An account access key is a pair consisting of a public key identifier (Access Key ID) and a secret key (Secret Key). The secret key is available only when the pair is created; it cannot be recovered later, but you can [create](../../../instructions/access-management/access-keys#s3-instructions-access-keys-existing-account-access-key) a new access key. Up to two keys can be tied to one account.
+
+Managing VK Object Storage accounts and their tied keys is available only in the VK Cloud management console.
+
+## Bucket access keys {params[number=1.2;position=prefix;anchor=s3-concepts-account-and-keys-bucket-access-keys]}
 
 Bucket access keys are tied to a specific bucket, not to an account. They grant the user the right to work with objects only in that bucket or in one of its directories, but do not provide access to other buckets and objects in the project.
 
-A bucket access key is a pair consisting of a public key identifier (Access Key ID) and a secret key (Secret Key). The secret key is available only when the pair is created; it cannot be recovered later, but you can {linkto(../../../instructions/access-management/bucket-keys#s3-instructions-bucket-keys-add)[text=create]} a new access key.
+A bucket access key is a pair consisting of a public key identifier (Access Key ID) and a secret key (Secret Key). The secret key is available only when the pair is created; it cannot be recovered later, but you can [create](../../../instructions/access-management/bucket-keys#s3-instructions-bucket-keys-add) a new access key.
 
-When adding an access key to a bucket, you can specify {linkto(../../../concepts/about#s3-concepts-about-object-key)[text=a prefix to the object name]} as a parameter, which {var(s3)} interprets as a directory name in the bucket. Such a key is called a prefix access key. A prefix key provides access only to objects in the bucket directory specified by the prefix. A key created without a prefix provides access to all objects in the bucket.
+When adding an access key to a bucket, you can specify [a prefix to the object name](../../../concepts/about#s3-concepts-about-object-key) as a parameter, which VK Object Storage interprets as a directory name in the bucket. Such a key is called a prefix access key. A prefix key provides access only to objects in the bucket directory specified by the prefix. A key created without a prefix provides access to all objects in the bucket.
 
 The following limitations apply when working with prefix access keys:
 

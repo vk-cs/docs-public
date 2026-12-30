@@ -1,8 +1,8 @@
-# {heading(Порт не переименовывается после отвязки группы безопасности)[id=vnet-port-renaming-problem]}
+# Порт не переименовывается после отвязки группы безопасности {params[number=1;position=prefix;anchor=vnet-port-renaming-problem]}
 
 Отвязка группы безопасности от порта не должна влиять на возможность его переименования в интерфейсе.
 
-### {heading(Решение)[id=vnet-port-renaming-problem-resolve]}
+### Решение {params[anchor=vnet-port-renaming-problem-resolve]}
 
 Измените имя порта через OpenStack CLI:
 

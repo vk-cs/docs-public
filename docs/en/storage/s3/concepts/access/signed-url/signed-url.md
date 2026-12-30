@@ -1,24 +1,36 @@
-# {heading(Access via signed URL)[id=s3-concepts-signed-url]}
+# Access via signed URL {params[number=1;position=prefix;anchor=s3-concepts-signed-url]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 By default, all objects and buckets in a project are private. However, you can allow other users to download objects from a bucket or upload them to it by creating a pre-signed URL. It specifies:
 
-- A public access key. For example, the public {linkto(../../access/account-and-keys#s3-concepts-account-and-keys-access-keys)[text=access key associated with the {var(s3)} account]}, or a public {linkto(../../access/account-and-keys#s3-concepts-account-and-keys-bucket-access-keys)[text=bucket access key]}.
+- A public access key. For example, the public [access key associated with the VK Object Storage account](../../access/account-and-keys#s3-concepts-account-and-keys-access-keys), or a public [bucket access key](../../access/account-and-keys#s3-concepts-account-and-keys-bucket-access-keys).
 - The bucket name.
 - The object key.
 - The URL expiration time.
 - A signature encrypted with the secret access key.
 
-{note:info}
+<info>
+
+
 By default, a pre-signed URL allows downloading the object specified in it. You can also create URLs for uploading objects to a bucket. For more information, see the [official Amazon AWS documentation](https://docs.amazonaws.cn/en_us/AmazonS3/latest/userguide/PresignedUrlUploadObject.html).
-{/note}
+
+</info>
 
 Anyone who has the signed URL gains access to the object specified in it. No authorization is required. A signed URL can be used multiple times, but only within its specified validity period.
 
-The capabilities of a signed URL are limited by the permissions of the one who signed it. For example, the URL will stop working if the {var(s3)} account whose key was used to sign the URL is deleted.
+The capabilities of a signed URL are limited by the permissions of the one who signed it. For example, the URL will stop working if the VK Object Storage account whose key was used to sign the URL is deleted.
 
-{cut(General format of a signed URL)}
+<details>
+<summary>General format of a signed URL</summary>
+
 
 ```console
 https://hb.ru-msk.vkcloud-storage.ru/<BUCKET_NAME>/<OBJECT_KEY>?
@@ -41,7 +53,6 @@ Where:
 - `<ACCESS_KEY>` — the Access Key ID, the access key identifier.
 - `<YYYYMMDD>` — the date in `YYYYMMDD` format to be substituted into the `X-Amz-Credential` header. It must match the date set in the `X-Amz-Date` header.  
 - `<SIGNATURE>` — the request signature. The request is signed using the secret access key.
+</details>
 
-{/cut}
-
-A signed URL can be {linkto(../../../instructions/access-management/signed-url#s3-instructions-signed-url)[text=generated]} using the AWS CLI or SDK.
+A signed URL can be [generated](../../../instructions/access-management/signed-url#s3-instructions-signed-url) using the AWS CLI or SDK.

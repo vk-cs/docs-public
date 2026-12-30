@@ -1,6 +1,13 @@
-# {heading(Terraform негізгі командалары)[id=tools-terraform-commands]}
+# Terraform негізгі командалары {params[number=1;position=prefix;anchor=tools-terraform-commands]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Terraform командасы жолы](https://www.terraform.io/cli/commands) — бұл көптеген ішкі командаларды қабылдайтын `terraform` командасы.
 

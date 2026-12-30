@@ -1,4 +1,4 @@
-# {heading(О сервисе)[id=monitoring-architecture]}
+# О сервисе {params[number=1;position=prefix;anchor=monitoring-architecture]}
 
 Сервис Cloud Monitoring состоит из нескольких частей:
 
@@ -9,91 +9,73 @@
 - Пользовательский интерфейс с возможностью строить дашборды и графики.
 - Сервис централизованного обновления агентов мониторинга.
 
-## {heading(Пространства имен (namespace))[id=monitoring-namespace]}
+## Пространства имен (namespace) {params[number=1.1;position=prefix;anchor=monitoring-namespace]}
 
-Каждый сервис пишет данные в свое пространство имен. Стандартные названия для пространств имен, формируемые сервисами {var(cloud)}, имеют вид: `mcs/servicename`. Если необходимо писать пользовательские метрики, то название для пространства имен не должно начинаться с символов `mcs/`.
+Каждый сервис пишет данные в свое пространство имен. Стандартные названия для пространств имен, формируемые сервисами VK Cloud, имеют вид: `mcs/servicename`. Если необходимо писать пользовательские метрики, то название для пространства имен не должно начинаться с символов `mcs/`.
 
-#### {heading(Стандартные пространства имен)[id=monitoring-standard-namespace]}
+#### Стандартные пространства имен {params[anchor=monitoring-standard-namespace]}
 
-{ifdef(public)}
-[cols="1,1", options="header"]
-|===
-|Название сервиса
-|Название пространства имен
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Название сервиса</th>
+<th class="tableblock halign-left valign-top">Название пространства имен</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud Servers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/vm`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud Networks</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/network`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK Object Storage</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/cloudstorage`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed Containers</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/containers`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud Databases</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/databases`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">SQS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/managedqueue`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Marketplace</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/marketplace`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CDN</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/cdn`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Arenadata DB as a Service</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/dwh`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cloud Monitoring</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/monitoring`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Bare Metal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`mcs/baremetal`</p></td>
+</tr>
+</tbody>
+</table>
 
-|Cloud Servers
-|`mcs/vm`
 
-|Cloud Networks
-|`mcs/network`
-
-|{var(s3)}
-|`mcs/cloudstorage`
-
-|Managed Containers
-|`mcs/containers`
-
-|Cloud Databases
-|`mcs/databases`
-
-|SQS
-|`mcs/managedqueue`
-
-|Marketplace
-|`mcs/marketplace`
-
-|CDN
-|`mcs/cdn`
-
-|Arenadata DB as a Service
-|`mcs/dwh`
-
-|Cloud Monitoring
-|`mcs/monitoring`
-
-|Bare Metal
-|`mcs/baremetal`
-|===
-{/ifdef}
-
-{ifdef(private-pdf,private-pg-pdf)}
-В {linkto(#tab_comparison_operators)[text=таблице %number]} приведены стандартные названия пространств имен, используемые в {var(cloud)}.
-
-<!--- //todo Таблицу ниже необходимо актуализировать для релиза 4.3 -->
-
-{caption(Таблица {counter(table)[id=numb_tab_comparison_operators]} — Пространства имен для ресурсов)[align=right;position=above;id=tab_comparison_operators;number={const(numb_tab_comparison_operators)}]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-[cols="1,1", options="header"]
-|===
-|Название ресурса
-|Название пространства имен
-
-|Виртуальные машины
-|`mcs/vm`
-
-|Базы данных
-|`mcs/dbaas`
-
-|Кластеры Kubernetes
-|`mcs/kubernetes`
-
-|Резервные копии
-|`mcs/backup`
-
-|Магазин приложений
-|`mcs/marketplace`
-|===
-{/ifdef}{ifdef(private-pdf,private-pg-pdf)}
-{/caption}{/ifdef}
-{ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-Пространство имен задается в процессе интеграции сторонней системы с {var(cloud)}.
-
-{note:info}
-Если указать несуществующее название пространства имен, график нельзя будет создать из-за отсутствия параметров для ресурса.
-{/note}
-
-{/ifdef}
-
-## {heading(Метки (label))[id=monitoring-label]}
+## Метки (label) {params[number=1.2;position=prefix;anchor=monitoring-label]}
 
 В метках передается дополнительная метаинформация, которая может идентифицировать целевой ресурс, например для ВМ это могут быть название или идентификатор ВМ.
 
@@ -111,13 +93,13 @@ SUM BY(host) (cpu:Minimum{instance="<"span >"server1", app!="<"span >"system"})
 SUM BY(job) (cpu:Average{host="<"span >"server1", job!="<"span >"system"}[12h] offset 24h)
 ```
 
-## {heading(Язык запросов PromQL)[id=monitoring-mon-read-metrics]}
+## Язык запросов PromQL {params[number=1.3;position=prefix;anchor=monitoring-mon-read-metrics]}
 
 Для получения значений метрик Cloud Monitoring предоставляет API с поддержкой подмножества языка запросов PromQL.
 
 Синтаксис запросов, операторы фильтрации и функции агрегации описаны в [официальной документации Prometheus](https://prometheus.io/docs/prometheus/latest/querying/basics/).
 
-## {heading(Агрегирование)[id=monitoring-aggregation]}
+## Агрегирование {params[number=1.4;position=prefix;anchor=monitoring-aggregation]}
 
 Основные характеристики процесса агрегирования:
 
@@ -133,7 +115,7 @@ SUM BY(job) (cpu:Average{host="<"span >"server1", job!="<"span >"system"}[12h] o
 - Агрегированные метрики хранятся в течение 30 дней.
 - Пользователь может получить значения агрегированных метрик с фильтрацией по необходимым значениям меток.
 
-## {heading(Единицы измерения)[id=monitoring-units-of-measurement]}
+## Единицы измерения {params[number=1.5;position=prefix;anchor=monitoring-units-of-measurement]}
 
 В Cloud Monitoring есть стандартные единицы измерений, которые можно передавать и по которым можно агрегировать:
 

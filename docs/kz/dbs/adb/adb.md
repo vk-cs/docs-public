@@ -1,5 +1,12 @@
-# {heading(Arenadata DB as a Service)[id=adb-adb]}
+# Arenadata DB as a Service {params[number=1;position=prefix;anchor=adb-adb]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Arenadata DB – Greenplum негізіндегі басқарылатын сервис түріндегі қуатты таратылған талдамалық дерекқор. Бұл — сызықтық масштабталуы бар жаппай-параллельді СУБД. Arenadata DB үлкен көлемдегі деректермен жұмыс істейтін аса маңызды жүйелерде қолданылады және басқа СУБД-ларға қарағанда 20% жылдамырақ жұмыс істейді.

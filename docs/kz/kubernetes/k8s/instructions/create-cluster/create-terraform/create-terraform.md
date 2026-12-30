@@ -1,38 +1,52 @@
-# {heading(Terraform көмегімен кластер құру)[id=k8s-create-terraform]}
+# Terraform көмегімен кластер құру {params[number=1;position=prefix;anchor=k8s-create-terraform]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Kubernetes кластерін тек Terraform арқылы ғана емес, сонымен қатар {linkto(../create-webui#k8s-create-webui)[text={var(cloud)} жеке кабинеті]} арқылы да құруға болады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Kubernetes кластерін тек Terraform арқылы ғана емес, сонымен қатар [VK Cloud жеке кабинеті](../create-webui#k8s-create-webui) арқылы да құруға болады.
 
 Әртүрлі кластерлерді құруға арналған дайын конфигурациялық файлдар мысалдары Terraform бөлімінде [келтірілген](../../../../../tools-for-using-services/terraform/how-to-guides/k8s/create).
 
-{note:warn}
-Кластерді құру кезінде оған {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=сервистік жүктемелік балансировщик]} құрылады. NGINX Ingress Controller {linkto(../../../concepts/addons-and-settings/addons#k8s-addons)[text=аддоны]} таңдалған жағдайда оған {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктемелік балансировщик]} құрылады.
+<warn>
 
-Балансировщиктерді пайдалану {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеленеді]}.
-{/note}
 
-## {heading(Кластерді құру алдында)[id=k8s-create-terraform-prepare]}
+Кластерді құру кезінде оған [сервистік жүктемелік балансировщик](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) құрылады.
 
-1. Кластерді құру жоспарланып отырған {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймақ]} үшін қолжетімді ресурстармен және {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоталармен]} танысыңыз. Әртүрлі аймақтар үшін әртүрлі квоталар бапталған болуы мүмкін.
+Балансировщикті пайдалану [тарифтеленеді](../../../../../networks/vnet/tariffication#vnet-tariffication).
 
-   Қажет болса, квоталарды {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=ұлғайтыңыз]}.
+</warn>
 
-1. Managed Containers сервисіндегі {linkto(../../helpers/terraform-howto#k8s-terraform-howto)[text=Terraform пайдалану ерекшеліктерімен]} танысыңыз.
+## Кластерді құру алдында {params[number=1.1;position=prefix;anchor=k8s-create-terraform-prepare]}
+
+1. Кластерді құру жоспарланып отырған [аймақ](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) үшін қолжетімді ресурстармен және [квоталармен](../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) танысыңыз. Әртүрлі аймақтар үшін әртүрлі квоталар бапталған болуы мүмкін.
+
+   Қажет болса, квоталарды [ұлғайтыңыз](../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota).
+
+1. Managed Containers сервисіндегі [Terraform пайдалану ерекшеліктерімен](../../helpers/terraform-howto#k8s-terraform-howto) танысыңыз.
 
 1. Егер бұл әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../../tools-for-using-services/terraform/quick-start).
 
-1. Егер бұл әлі жасалмаса, {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=OpenStack CLI орнатыңыз]} және {linkto(../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=авторизациядан өтіңіз]}.
+1. Егер бұл әлі жасалмаса, [OpenStack CLI орнатыңыз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және [авторизациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack).
 
 1. Terraform конфигурациялық файлын жасаңыз.
 
-   {note:info}
+   <info>
+
+   
 
    Келесі қадамдарда осы файлда көрсету қажет Terraform ресурстарының тек негізгі параметрлері келтірілген. Параметрлердің толық тізімі [құжаттамада](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs) [Kubernetes кластеріне](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_cluster.md) арналған Terraform-провайдер үшін берілген.
 
-   {/note}
+   
 
-## {heading(1. Қажетті дереккөздерді дайындаңыз)[id=k8s-create-terraform-prepare-data-sources]}
+   </info>
+
+## 1. Қажетті дереккөздерді дайындаңыз {params[number=1.2;position=prefix;anchor=k8s-create-terraform-prepare-data-sources]}
 
 1. Кластердің master-түйіндері үшін виртуалды машинаның қай түрі пайдаланылатынын анықтаңыз:
 
@@ -76,7 +90,7 @@ Kubernetes кластерін тек Terraform арқылы ғана емес, �
 
 1. Конфигурациялық файлға дереккөздерді қосыңыз:
 
-   1. Master-түйіндерге арналған {linkto(../../../concepts/flavors#k8s-flavors-vm-flavor)[text=виртуалды машина шаблоны]}. Мысал:
+   1. Master-түйіндерге арналған [виртуалды машина шаблоны](../../../concepts/flavors#k8s-flavors-vm-flavor). Мысал:
 
       ```hcl
       data "vkcs_compute_flavor" "k8s-master-flavor" {
@@ -96,7 +110,7 @@ Kubernetes кластерін тек Terraform арқылы ғана емес, �
 
       Нұсқа ретінде бұрын алынған нұсқа нөмірін көрсетіңіз.
 
-## {heading(2. Кластер конфигурациясын сипаттаңыз)[id=k8s-create-terraform-describe-conf]}
+## 2. Кластер конфигурациясын сипаттаңыз {params[number=1.3;position=prefix;anchor=k8s-create-terraform-describe-conf]}
 
 Кластер ресурсын конфигурациялық файлға қосыңыз:
 
@@ -121,23 +135,33 @@ resource "vkcs_kubernetes_cluster" "k8s-cluster" {
 
 - `cluster_type` — кластер түрі:
 
-  - `standard` (әдепкі бойынша) — кластердің барлық master-тобтары бір {linkto(../../../../../start/concepts/architecture#architecture-az)[text=қолжетімділік зонасында]} орналасады. Ақауға төзімділік зона деңгейінде қамтамасыз етіледі.
+  - `standard` (әдепкі бойынша) — кластердің барлық master-тобтары бір [қолжетімділік зонасында](../../../../../start/concepts/architecture#architecture-az) орналасады. Ақауға төзімділік зона деңгейінде қамтамасыз етіледі.
   - `regional` — кластердің master-тобтары үш қолжетімділік зонасының әрқайсысында орналасады, бұл зоналардың бірі істен шыққанда да басқаруды сақтауға мүмкіндік береді. Master-тобтардың жалпы саны — 3 немесе одан көп.
 
-- `master_count` — master-тобтардың саны. Тақ сан болуы тиіс. Стандартты кластер үшін master-тобтардың саны `1`, `3` немесе `5` болуы керек. Өңірлік кластер үшін — `3` немесе `5`. Толығырақ {linkto(../../../concepts/architecture#k8s-architecture)[text=Сервистің архитектурасы]} бөлімінде.
-- `labels.cluster_node_volume_type` — {linkto(../../../concepts/storage#k8s-storage-supported-storage-types)[text=деректерді сақтау]} үшін master-тобының дискінің түрі. Таңдалған диск түрі кластердің өнімділігіне әсер етеді. Қолжетімді мәндер: `ceph-ssd` (әдепкі бойынша) және `high-iops`.
+- `master_count` — master-тобтардың саны. Тақ сан болуы тиіс. Стандартты кластер үшін master-тобтардың саны `1`, `3` немесе `5` болуы керек. Өңірлік кластер үшін — `3` немесе `5`. Толығырақ [Сервистің архитектурасы](../../../concepts/architecture#k8s-architecture) бөлімінде.
+- `labels.cluster_node_volume_type` — [деректерді сақтау](../../../concepts/storage#k8s-storage-supported-storage-types) үшін master-тобының дискінің түрі. Таңдалған диск түрі кластердің өнімділігіне әсер етеді. Қолжетімді мәндер: `ceph-ssd` (әдепкі бойынша) және `high-iops`.
 - `availability_zone` — кластердің қолжетімділік зонасы. Параметрді кластер түрі стандартты болғанда қолданыңыз. `Мәскеу` өңірі үшін үш қолжетімділік зонасының бірін көрсетіңіз: `GZ1`, `ME1` немесе `PA2`.
 
-   {note:info}
-   `PA2` қолжетімділік зонасын {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut)[text=SDN Sprut]} қолданатын жобалар үшін ғана таңдауға болады.
-   {/note}
+   <info>
+
+   
+   `PA2` қолжетімділік зонасын [SDN Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut) қолданатын жобалар үшін ғана таңдауға болады.
+   
+
+   </info>
 
 - `availability_zones` — кластердің қолжетімділік зоналары. Параметрді кластер түрі өңірлік болғанда қолданыңыз. `Мәскеу` өңірі үшін үш қолжетімділік зонасын көрсетіңіз: `["GZ1", "ME1", "PA2"]`. Егер кластер өңірлік болса және `availability_zones` параметрі көрсетілмесе, қолжетімділік зоналары автоматты түрде орнатылады.
 - `network_id` және `subnet_id` — сәйкесінше желі мен ішкі желінің идентификаторлары. Оларды әртүрлі тәсілдермен көрсетуге болады:
 
-  {tabs}
-
-  {tab(Идентификаторларды көрсету)}
+  <tabs>
+  <tablist>
+  <tab>Идентификаторларды көрсету</tab>
+  <tab>Деректер көздерін қолдану</tab>
+  <tab>Жасалған ресурстарды қолдану</tab>
+  </tablist>
+  <tabpanel>
+  
+  
 
   Егер қажетті желілер мен ішкі желілер бұрыннан бар болса және олардың идентификаторларын білсеңіз, идентификаторларды тікелей көрсетіңіз.
 
@@ -153,9 +177,12 @@ resource "vkcs_kubernetes_cluster" "k8s-cluster" {
   }
   ```
 
-  {/tab}
-
-  {tab(Деректер көздерін қолдану)}
+  
+  
+  </tabpanel>
+  <tabpanel>
+  
+  
 
   Егер қажетті желілер мен ішкі желілер бұрыннан бар болса, бірақ олардың идентификаторларын білмесеңіз, сәйкес деректер көздерін көрсетіп, идентификаторларды алыңыз.
 
@@ -180,9 +207,12 @@ resource "vkcs_kubernetes_cluster" "k8s-cluster" {
   }
   ```
 
-  {/tab}
-
-  {tab(Жасалған ресурстарды қолдану)}
+  
+  
+  </tabpanel>
+  <tabpanel>
+  
+  
 
   Егер қажетті желілер мен ішкі желілер әлі жоқ болса, оларды жасап, идентификаторларын алыңыз:
 
@@ -207,33 +237,40 @@ resource "vkcs_kubernetes_cluster" "k8s-cluster" {
   }
   ```
 
-  {/tab}
+  
+  
+  </tabpanel>
+  </tabs>
 
-  {/tabs}
+    <info>
 
-    {note:info}
-    Интернетке шығу мүмкіндігі жоқ кластерді жасау үшін {linkto(../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-shadow-port)[text=Shadow port]} қосылған желіні көрсетіңіз.
-    {/note}
+    
+    Интернетке шығу мүмкіндігі жоқ кластерді жасау үшін [Shadow port](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-shadow-port) қосылған желіні көрсетіңіз.
+    
+
+    </info>
 
 - `floating_ip_enabled` — кластер API-сі үшін публичный IP-адрес тағайындау:
 
-  - `true` — кластер жасалғанда оған интернеттен кластерге қолжетімділік үшін {linkto(../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-адрес]} тағайындалады. Мұндай IP-адресті тағайындау үшін `subnet_id` идентификаторы бар кластердің ішкі желісі сыртқы желіге қолжетімділігі бар маршрутизаторға {linkto(../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-internet-access)[text=қосылған]} болуы қажет.
+  - `true` — кластер жасалғанда оған интернеттен кластерге қолжетімділік үшін [Floating IP-адрес](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip) тағайындалады. Мұндай IP-адресті тағайындау үшін `subnet_id` идентификаторы бар кластердің ішкі желісі сыртқы желіге қолжетімділігі бар маршрутизаторға [қосылған](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-internet-access) болуы қажет.
   - `false` — кластерге Floating IP-адрес тағайындалмайды.
 
-Terraform көмегімен кластерге аддондарды орнату үшін {linkto(../../addons/manage-addons#k8s-manage-addons-available)[text=қолжетімді аддондар тізімін алыңыз]} және {linkto(../../addons/advanced-installation#k8s-advanced-installation)[text=қажеттілерін орнатыңыз]}.
+Terraform көмегімен кластерге аддондарды орнату үшін [қолжетімді аддондар тізімін алыңыз](../../addons/manage-addons#k8s-manage-addons-available) және [қажеттілерін орнатыңыз](../../addons/advanced-installation#k8s-advanced-installation).
 
-## {heading(3. Бір немесе бірнеше worker-түйіндер тобының конфигурациясын сипаттаңыз)[id=k8s-create-terraform-describe-workers]}
+## 3. Бір немесе бірнеше worker-түйіндер тобының конфигурациясын сипаттаңыз {params[number=1.4;position=prefix;anchor=k8s-create-terraform-describe-workers]}
 
-{note:info}
+<info>
+
+
 
 Бұл міндетті емес қадам.
 Terraform көмегімен тек master-түйіндерден тұратын кластер құрып, worker-түйіндер топтарын кейінірек қосуға болады.
 
-{/note}
+</info>
 
-Бұл операция {linkto(../../manage-node-group#k8s-manage-node-group)[text=Worker-түйіндер тобын басқару]} бөлімінде егжей-тегжейлі сипатталған.
+Бұл операция [Worker-түйіндер тобын басқару](../../manage-node-group#k8s-manage-node-group) бөлімінде егжей-тегжейлі сипатталған.
 
-## {heading(4. Кластерді құру процедурасын іске қосыңыз)[id=k8s-create-terraform-apply]}
+## 4. Кластерді құру процедурасын іске қосыңыз {params[number=1.5;position=prefix;anchor=k8s-create-terraform-apply]}
 
 1. Terraform конфигурациялық файлының дұрыстығын тексеріңіз:
 
@@ -255,8 +292,8 @@ Terraform көмегімен тек master-түйіндерден тұратын
 
    Kubernetes кластерін құру басталады. Бұл процесс кластер өлшеміне байланысты ұзақ уақыт алуы мүмкін.
 
-## {heading(Келесі не?)[id=k8s-create-terraform-what-next]}
+## Келесі не? {params[number=1.6;position=prefix;anchor=k8s-create-terraform-what-next]}
 
-- Кластерге қосылу жоспарланып отырған хостта {linkto(../../../connect#k8s-connect)[text=ортаны баптаңыз]}.
-- Кластерді {linkto(../../../how-to-guides#k8s-how-to-guides)[text=пайдалану сценарийлерімен танысыңыз]}.
-- Managed Containers сервисінің {linkto(../../../concepts#k8s-concepts)[text=тұжырымдамаларымен танысыңыз]}.
+- Кластерге қосылу жоспарланып отырған хостта [ортаны баптаңыз](../../../connect#k8s-connect).
+- Кластерді [пайдалану сценарийлерімен танысыңыз](../../../how-to-guides#k8s-how-to-guides).
+- Managed Containers сервисінің [тұжырымдамаларымен танысыңыз](../../../concepts#k8s-concepts).

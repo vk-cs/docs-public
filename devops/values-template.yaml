@@ -1,7 +1,0 @@
-envSecret:
-  MAILER_TOKEN: new-help-secret
-  VKTEAMS_ALERT_TOKEN: new-help-secret
-  GITHUB_BOT_TOKEN: new-help-secret
-  AI_SEARCH_TOKEN: new-help-secret
-  # SATORI_API_KEY: new-help-secret
-

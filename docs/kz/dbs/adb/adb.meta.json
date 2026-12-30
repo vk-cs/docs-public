@@ -1,14 +1,8 @@
 {
-  "title": "Arenadata DB as a Service",
-  "shortDescription": "Greenplum негізіндегі ірі жобаларға арналған қуатты таратылған талдамалық дерекқор",
-  "metaDescription": "Arenadata DB – Greenplum негізіндегі басқарылатын сервис түріндегі қуатты таратылған талдамалық дерекқор. Бұл — сызықтық масштабталуы бар жаппай-параллельді СУБД.",
-  "sectionTitle": "Arenadata DB as a Service",
-  "icon": "",
-  "weight": 9,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "3d771566-93f0-4102-b166-73a77f6d4aff"
+    "title": "Arenadata DB as a Service",
+    "shortDescription": "Greenplum негізіндегі ірі жобаларға арналған қуатты таратылған талдамалық дерекқор",
+    "metaDescription": "Arenadata DB – Greenplum негізіндегі басқарылатын сервис түріндегі қуатты таратылған талдамалық дерекқор. Бұл — сызықтық масштабталуы бар жаппай-параллельді СУБД.",
+    "sectionTitle": "Arenadata DB as a Service",
+    "icon": "",
+    "weight": 9
 }

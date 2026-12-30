@@ -1,14 +1,8 @@
 {
-  "title": "Logged events",
-  "shortDescription": "Events that VK Cloud services report to Cloud Audit",
-  "metaDescription": "Events that VK Cloud services report to Cloud Audit",
-  "sectionTitle": "Logged events",
-  "icon": "",
-  "weight": 3,
-  "uuid": "7da44a97-b08f-4bce-a8bd-188806e6576c",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Logged events",
+    "shortDescription": "Events that VK Cloud services report to Cloud Audit",
+    "metaDescription": "Events that VK Cloud services report to Cloud Audit",
+    "sectionTitle": "Logged events",
+    "icon": "",
+    "weight": 3
 }

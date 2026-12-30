@@ -1,14 +1,8 @@
 {
-  "title": "Standard metrics",
-  "shortDescription": "List of metrics collected by a standard monitoring agent",
-  "metaDescription": "The article describes the standard metrics collected and displayed in VK Cloud services. On Linux virtual machines, the standard monitoring agent collects the foll",
-  "sectionTitle": "Standard metrics",
-  "icon": "",
-  "weight": 2,
-  "uuid": "2687400f-3cf7-4640-b1c0-813b974ca6f4",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Standard metrics",
+    "shortDescription": "List of metrics collected by a standard monitoring agent",
+    "metaDescription": "The article describes the standard metrics collected and displayed in VK Cloud services. On Linux virtual machines, the standard monitoring agent collects the foll",
+    "sectionTitle": "Standard metrics",
+    "icon": "",
+    "weight": 2
 }

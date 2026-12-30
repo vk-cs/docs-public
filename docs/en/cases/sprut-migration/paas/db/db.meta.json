@@ -1,14 +1,8 @@
 {
-  "title": "Database Migration",
-  "shortDescription": "How to migrate databases to SDN Sprut",
-  "metaDescription": "How to migrate databases to SDN Sprut",
-  "sectionTitle": "Database Migration",
-  "icon": "",
-  "weight": 6,
-  "uuid": "cf7e7206-fbb6-4f1f-8409-aacdd49544cb",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Database Migration",
+    "shortDescription": "How to migrate databases to SDN Sprut",
+    "metaDescription": "How to migrate databases to SDN Sprut",
+    "sectionTitle": "Database Migration",
+    "icon": "",
+    "weight": 6
 }

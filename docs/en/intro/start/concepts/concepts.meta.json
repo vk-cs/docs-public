@@ -1,14 +1,8 @@
 {
-  "title": "Concepts",
-  "shortDescription": "General terms and the principles of the VK Cloud platform operation",
-  "metaDescription": "General terms and the principles of the VK Cloud platform operation",
-  "sectionTitle": "Concepts",
-  "icon": "",
-  "weight": 1,
-  "uuid": "423037b0-f614-41d6-9fca-dc78cc6a7dee",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Concepts",
+    "shortDescription": "General terms and the principles of the VK Cloud platform operation",
+    "metaDescription": "General terms and the principles of the VK Cloud platform operation",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 1
 }

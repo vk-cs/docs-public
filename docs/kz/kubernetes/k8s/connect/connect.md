@@ -1,5 +1,12 @@
-# {heading(Кластерге қосылу)[id=k8s-connect]}
+# Кластерге қосылу {params[number=1;position=prefix;anchor=k8s-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Managed Containers кластеріне және оның құрамдастарына бірнеше тәсілмен қосылуға болады. Мұнда қосылудың барлық қолжетімді нұсқалары қарастырылады.

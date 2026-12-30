@@ -1,14 +1,8 @@
 {
-  "title": "События компонента Octavia",
-  "shortDescription": "События, которые сервис балансировки нагрузки передает в Cloud Audit",
-  "metaDescription": "События, которые сервис балансировки нагрузки передает в Cloud Audit",
-  "sectionTitle": "События компонента Octavia",
-  "icon": "",
-  "weight": 4,
-  "uuid": "20d56066-38fb-452c-8867-6dc8e7a72a15",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "События компонента Octavia",
+    "shortDescription": "События, которые сервис балансировки нагрузки передает в Cloud Audit",
+    "metaDescription": "События, которые сервис балансировки нагрузки передает в Cloud Audit",
+    "sectionTitle": "События компонента Octavia",
+    "icon": "",
+    "weight": 4
 }

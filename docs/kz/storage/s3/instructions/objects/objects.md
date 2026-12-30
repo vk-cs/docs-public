@@ -1,7 +1,12 @@
-# {heading(Объекттер)[id=s3-instructions-objects]}
+# Объекттер {params[number=1;position=prefix;anchor=s3-instructions-objects]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
-Объекттік қоймадағы объекттермен операциялар {var(s3)}.
-{/ifdef}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Объекттік қоймадағы объекттермен операциялар VK Object Storage.

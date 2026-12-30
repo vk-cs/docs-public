@@ -24,13 +24,17 @@ To see the list of endpoints for your region:
 | Karboii           | https://mcs.mail.ru/infra/karboii/v1              | Managing [backups](/en/storage/backups/how-to-guides/api-examples) of VMs and database instances |
 | Manila            | https://public.infra.mail.ru:8786/v2/<project_id> | Managing [file shares](/en/computing/iaas/instructions/fs-manage)                                |
 
-{note:info}
+<info>
+
+
 
 The Cloudlogs endpoint (https://mcs.mail.ru/cloudlogs/v1/logs) that is not shown in the management console allows [viewing VM logs](/en/monitoring-services/logging/instructions/view-logs).
 
-{/note}
+</info>
 
-{cut(Other endpoints)}
+<details>
+<summary>Other endpoints</summary>
+
 
 ### Managed Containers
 
@@ -77,15 +81,16 @@ The Cloudlogs endpoint (https://mcs.mail.ru/cloudlogs/v1/logs) that is not shown
 | Quota-manager     | https://mcs.mail.ru/quota-manager             | Viewing project [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits) |
 | Heat              | https://infra.mail.ru:8004/v1/<project_id>    | Cloud services orchestration (deprecated)                                               |
 
-{note:info}
+<info>
+
+
 
 The Service Users (https://msk.cloud.vk.com/service-users/) endpoint is not displayed in the management console. This endpoint is used to manage [service accounts](/en/access/iam/concepts//service-accounts).
 
-{/note}
+</info>
+</details>
 
-{/cut}
-
-## {heading(Getting Project ID)[id=getting_project_id]}
+## Getting Project ID {params[anchor=getting_project_id]}
 
 The addresses of some endpoints contain the variable `<project_id>`. When creating a request, replace this variable with the Project ID of the current project.
 
@@ -103,8 +108,12 @@ To get the Project ID value for a project:
 
     The value is available on both tabs, under the headings **Project ID** and **Project ID / tenant_id**, respectively.
 
-    {note:info}
+    <info>
+
+    
 
     On the **API Access** tab, the **Project ID** value is displayed if API access is activated.
 
-    {/note}
+    
+
+    </info>

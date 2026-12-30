@@ -1,10 +1,10 @@
-# {heading(Ошибка 403 при создании сервера)[id=terraform-forbidden-error]}
+# Ошибка 403 при создании сервера {params[number=1;position=prefix;anchor=terraform-forbidden-error]}
 
-Ошибка `Working with SDN=NEUTRON is not allowed` при создании сервера через Terraform указывает на то, что ваш проект использует сетевую архитектуру {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut)[text=SDN Sprut]}, а конфигурация Terraform пытается обратиться к ресурсам {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron)[text=SDN Neutron]}.
+Ошибка `Working with SDN=NEUTRON is not allowed` при создании сервера через Terraform указывает на то, что ваш проект использует сетевую архитектуру [SDN Sprut](../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut), а конфигурация Terraform пытается обратиться к ресурсам [SDN Neutron](../../../../networks/vnet/concepts/sdn#vnet-sdn-neutron).
 
-### {heading(Решение)[id=terraform-forbidden-error-solution]}
+### Решение {params[anchor=terraform-forbidden-error-solution]}
 
-1. Убедитесь, что вы используете актуальную версию провайдера {var(cloud)}. Проверьте версию в файле `vkcs_provider.tf`:
+1. Убедитесь, что вы используете актуальную версию провайдера VK Cloud. Проверьте версию в файле `vkcs_provider.tf`:
 
    ```hcl
    terraform {

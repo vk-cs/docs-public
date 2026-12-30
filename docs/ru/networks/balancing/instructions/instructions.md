@@ -1,5 +1,3 @@
-# {heading(Пошаговые инструкции)[id=balancing-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=balancing-instructions]}
 
-{ifdef(public)}
 Краткие пошаговые инструкции по выполнению базовых операций в сервисе.
-{/ifdef}

@@ -1,126 +1,105 @@
-# {heading(GPU Operator)[id=k8s-install-advanced-gpu-operator]}
+# GPU Operator {params[number=1;position=prefix;anchor=k8s-install-advanced-gpu-operator]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifndef(public)}
-NVIDIA GPU Operator аддоны Kubernetes кластеріне NVIDIA драйверлерін, device plugin плагинінің (device plugin) құрылғыларын және GPU-мен жабдықталған түйіндер белгілерін орнатады. Аддон машиналық оқыту және үлкен деректерді өңдеу үшін қолданылады.
-{/ifndef}
 
-{ifdef(public)}
+<info>
 
-## {heading(Дайындық қадамдары)[id=k8s-install-advanced-gpu-operator-prep]}
 
-{include(/kz/_includes/_addon-prep.md)}
-{/ifdef}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{ifdef(public)}
+</info>
 
-## {heading(Аддонды орнату)[id=k8s-install-advanced-gpu-operator-install]}
 
-{linkto(../../../../concepts/addons-and-settings/addons#k8s-addons-gpu-operator)[text=GPU Operator]} аддоны GPU-мен жабдықталған worker-түйіндерде жұмыс істейді, сондықтан ол үшін тек {linkto(../../../../concepts/addons-and-settings/addons#k8s-addons-install-features)[text=жеке түйіндерге орнату]} қолжетімді. Кластерге GPU-мен жабдықталған worker-түйіндерді қосу мүмкіндігі болуы үшін [Cloud GPU қызметін қосыңыз](https://cloud.vk.ru/cloud-gpu/).
-{/ifdef}
-{ifndef(public)}
-Аддон тек GPU-мен жабдықталған worker-түйіндерде жұмыс істейді, сондықтан ол жеке түйіндер тобына орнатылады.
-{/ifndef}
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-install-advanced-gpu-operator-prep]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=k8s-install-advanced-gpu-operator-install]}
+
+[GPU Operator](../../../../concepts/addons-and-settings/addons#k8s-addons-gpu-operator) аддоны GPU-мен жабдықталған worker-түйіндерде жұмыс істейді, сондықтан ол үшін тек [жеке түйіндерге орнату](../../../../concepts/addons-and-settings/addons#k8s-addons-install-features) қолжетімді. Кластерге GPU-мен жабдықталған worker-түйіндерді қосу мүмкіндігі болуы үшін [Cloud GPU қызметін қосыңыз](https://cloud.vk.ru/cloud-gpu/).
 
 1. Аддонды орнатуға арналған жеке worker-түйіндер тобын дайындаңыз, егер бұл әлі жасалмаса:
 
-   {ifdef(public)}
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-   1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
-   {/ifdef}
-   {ifndef(public)}
-   1. {var(cloud)} жеке кабинетіне {linkto(../../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=өтіңіз]}.
-   {/ifndef}
+   1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+   
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
    1. **Кластеры Kubernetes → Кластеры Kubernetes** бөліміне өтіңіз.
    1. Тізімнен қажетті кластерді табыңыз.
 
    1. Кластерде аддондар орналастырылатын GPU-мен жабдықталған жеке worker-түйіндер тобы бар екеніне көз жеткізіңіз.
 
-      Мұндай топ болмаса — {linkto(../../../manage-node-group#k8s-manage-node-group-add-group)[text=топты қосыңыз]}.
+      Мұндай топ болмаса — [топты қосыңыз](../../../manage-node-group#k8s-manage-node-group-add-group).
 
-   {ifdef(public)}
-   1. (Қалауыңыз бойынша) Егер GPU-мен жабдықталған түйіндерде тек GPU ресурстарын қажет ететін процестер орындалуы керек болса, осы түйіндер тобына шектеу (taint) {linkto(../../../manage-node-group#k8s-manage-node-group-labels-taints)[text=орнатыңыз]}:
-   {/ifdef}
-   {ifndef(public)}
-   1. (Қалауыңыз бойынша) Егер GPU-мен жабдықталған түйіндерде тек GPU ресурстарын қажет ететін процестер орындалуы керек болса, осы түйіндер тобына шектеу (taint) орнатыңыз:
-   {/ifndef}
+   1. (Қалауыңыз бойынша) Егер GPU-мен жабдықталған түйіндерде тек GPU ресурстарын қажет ететін процестер орындалуы керек болса, осы түйіндер тобына шектеу (taint) [орнатыңыз](../../../manage-node-group#k8s-manage-node-group-labels-taints):
+   
 
       - `NoSchedule` әсері (effect);
       - `nvidia.com` кілті;
       - `gpu` мәні.
 
-   {ifdef(public)}
-   {/tab}
-
-   {/tabs}
-   {/ifdef}
+   
+   
+   </tabpanel>
+   </tabs>
+   
 
 1. Аддонды орнатыңыз:
 
-   {ifdef(public)}
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-   1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
-   {/ifdef}
-   {ifndef(public)}
-   1. {var(cloud)} жеке кабинетіне {linkto(../../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=өтіңіз]}.
-   {/ifndef}
+   1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+   
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
    1. **Кластеры Kubernetes → Кластеры Kubernetes** бөліміне өтіңіз.
    1. Қажетті кластердің атын басыңыз.
    1. **Аддоны** қойындысына өтіңіз.
-   {ifdef(public)}
    1. `gpu-operator` аддонының карточкасындағы **Установить** түймесін басып, **Установить аддон** түймесін басыңыз.
    1. (Қалауыңыз бойынша) Өзгертіңіз:
 
       - таңдалған нұсқаны;
       - қосымшаның атауын;
       - аддон орнатылатын атаулар кеңістігінің атауын;
-      - {linkto(#k8s-install-advanced-gpu-operator-edit-code)[text=аддонды баптау кодын]}.
+      - [аддонды баптау кодын](#k8s-install-advanced-gpu-operator-edit-code).
 
-        {note:warn}
+        <warn>
+
+        
         Дұрыс берілмеген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-        {/note}
-   {/ifdef}
-   {ifndef(public)}
-   1. `gpu-operator` аддонының карточкасындағы **Установить** түймесін басыңыз.
-   1. **Версия** өрісінде аддонның қажетті нұсқасын таңдап, **Установить аддон** түймесін басыңыз.
-   1. Қажет болса, қосымшаның атауын және аддон орнатылатын атаулар кеңістігінің атауын өзгертіңіз.
-   1. **Код настройки аддона** өрісінде орнату бейнелерінің реестрін көрсетіңіз. `node-feature-discovery` секциясында `repository` және `tag` параметрлерін беріңіз:
+        
 
-      ```yaml
-      node-feature-discovery:
-        image:
-          repository: "<АДРЕС_РЕЕСТРА_ИНСТАЛЛЯЦИИ>/nfd/node-feature-discovery"
-          tag: "v0.16.6"
-        enableNodeFeatureApi: true
-        priorityClassName: system-node-critical
-      ```
-
-      Мұнда: `<АДРЕС_РЕЕСТРА_ИНСТАЛЛЯЦИИ>` — орнату бейнелерінің реестрінің адресі.
-
-      {note:err}
-      `"mcs.mail.ru/gpu-exists"` өрісін және оның `true` мәнін өшірмеңіз.
-
-      Бұл өріс `nfd-worker` плагинінің тек GPU-мен жабдықталған түйіндерге орнатылуын анықтайды. Өрісті және мәнді өшірсеңіз, `nfd-worker` және онымен байланысты плагиндер кластердің барлық түйіндеріне орнатылады және ресурстар тұтынуы артады.
-      {/note}
-   {/ifndef}
+        </warn>
+   
 
    1. **Установить аддон** түймесін басыңыз.
 
       Аддонның кластерге орнатылуы басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {ifdef(public)}
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. [Terraform орнатыңыз және ортаны баптаңыз](../../../../../../tools-for-using-services/terraform/quick-start), егер бұл әлі жасалмаса.
    1. Кластерді сипаттайтын Terraform конфигурациялық файлдарыңызға қосыңыз:
@@ -143,24 +122,26 @@ NVIDIA GPU Operator аддоны Kubernetes кластеріне NVIDIA драй
       terraform apply
       ```
 
-   {/tab}
-
-   {/tabs}
-   {/ifdef}
+   
+   
+   </tabpanel>
+   </tabs>
+   
 
 1. (Қалауыңыз бойынша) [Аддонмен жұмыс істеу бойынша NVIDIA ресми құжаттамасымен танысыңыз](https://docs.nvidia.com/datacenter/cloud-native/gpu-operator/latest/index.html).
 
-{ifdef(public)}
 
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=k8s-install-advanced-gpu-operator-edit-code]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=k8s-install-advanced-gpu-operator-edit-code]}
 
 Аддонды баптау кодының толық мәтіні өрістер сипаттамасымен бірге [GitHub](https://github.com/NVIDIA/k8s-device-plugin?tab=readme-ov-file#nvidia-device-plugin-for-kubernetes) жазылуында қолжетімді.
 
-{note:err}
+<err>
+
+
 `"mcs.mail.ru/gpu-exists"` өрісін және оның `true` мәнін өшірмеңіз.
 
 Бұл өріс nfd-worker плагинінің тек GPU-мен жабдықталған түйіндерге орнатылуын анықтайды. Өрісті және мәнді өшірсеңіз, nfd-worker және онымен байланысты плагиндер кластердің барлық түйіндеріне орнатылады, бұл ресурстардың артық тұтынылуына әкеледі.
-{/note}
 
-Кодты өңдегеннен кейін {linkto(#k8s-install-advanced-gpu-operator-install)[text=аддонды орнатуды жалғастырыңыз]}.
-{/ifdef}
+</err>
+
+Кодты өңдегеннен кейін [аддонды орнатуды жалғастырыңыз](#k8s-install-advanced-gpu-operator-install).

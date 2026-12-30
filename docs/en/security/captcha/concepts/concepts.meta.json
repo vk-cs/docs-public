@@ -1,14 +1,8 @@
 {
-  "title": "Concepts",
-  "shortDescription": "How the VK Капча service works and its features",
-  "metaDescription": "How the VK Капча service works — operating principle, captcha types, trust level, difficulty escalation, and SDK references for integration.",
-  "sectionTitle": "Concepts",
-  "icon": "",
-  "weight": 1,
-  "uuid": "74153399-56e7-4b4d-99f4-975e3314b5a8",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Concepts",
+    "shortDescription": "How the VK Капча service works and its features",
+    "metaDescription": "How the VK Капча service works — operating principle, captcha types, trust level, difficulty escalation, and SDK references for integration.",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 1
 }

@@ -1,33 +1,51 @@
-# {heading(Configuring the network)[id=bare-metal-network-config]}
+# Configuring the network {params[number=1;position=prefix;anchor=bare-metal-network-config]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 You can assign VLANs to the network interfaces of a Bare Metal server and combine interfaces into an aggregated interface (LAG interface).
 
-   {note:warn}
+   <warn>
+
+   
    Network configuration in the management console is applied only on the Bare Metal service side. After saving the settings, update the network configuration in the OS.
-   {/note}
+   
 
-## {heading(Configuring a network interface or LAG interface)[id=bare-metal-network-config-nic-or-bond]}
+   </warn>
 
-{tabs}
+## Configuring a network interface or LAG interface {params[number=1.1;position=prefix;anchor=bare-metal-network-config-nic-or-bond]}
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
-1. {linkto(../manage-server#bare-metal-server-get-info)[text=Find out]} the number of network interfaces of your server.
-1. Define the desired network configuration. If necessary, {linkto(#bare-metal-network-config-aggregate)[text=combine]} network interfaces into a LAG interface.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+1. [Find out](../manage-server#bare-metal-server-get-info) the number of network interfaces of your server.
+1. Define the desired network configuration. If necessary, [combine](#bare-metal-network-config-aggregate) network interfaces into a LAG interface.
 1. Calculate the number of network interface and VLAN combinations required for the desired network configuration. For example, the server has two network interfaces, `nic0` and `nic1`.
 
-   {cut(Examples of configurations with the number of combinations)}
+   <details>
+   <summary>Examples of configurations with the number of combinations</summary>
+
 
    - `nic0` and `nic1` work as two independent network interfaces and both use only the Native VLAN: `nic0 + Native VLAN` and `nic1 + Native VLAN`. Number of combinations: `2`.
-   - `nic0` and `nic1` are {linkto(#bare-metal-network-config-aggregate)[text=combined]} into the LAG interface `bond0`, which uses only the Native VLAN: `bond0 + Native VLAN`. Number of combinations: `1`.
+   - `nic0` and `nic1` are [combined](#bare-metal-network-config-aggregate) into the LAG interface `bond0`, which uses only the Native VLAN: `bond0 + Native VLAN`. Number of combinations: `1`.
    - `nic0` and `nic1` work as two independent network interfaces, both use the Native VLAN, and `nic0` uses an additional VLAN: `nic0 + Native VLAN`, `nic0 + Additional VLAN`, `nic1 + Native VLAN`. Number of combinations: `3`.
 
-   {/cut}
+   
+   </details>
 
-1. Determine which VLANs will be used for each combination of a network interface and a VLAN. Each interface must have its own VLAN. If necessary, {linkto(../manage-vlan#bare-metal-vlan-add)[text=create]} the missing ones.
+1. Determine which VLANs will be used for each combination of a network interface and a VLAN. Each interface must have its own VLAN. If necessary, [create](../manage-vlan#bare-metal-vlan-add) the missing ones.
 1. Go to the **Bare Metal** → **Servers** section.
 1. Open the network configuration window in one of the following ways:
 
@@ -42,7 +60,7 @@ You can assign VLANs to the network interfaces of a Bare Metal server and combin
      1. On the server page, click ![ ](../../../../assets/more-icon.svg "inline").
      1. Select **Configure network settings**.
 
-1. Each interface (`nic`) in the list corresponds to a separate physical network card of the server. If necessary, {linkto(#bare-metal-network-config-aggregate)[text=configure]} the combining of interfaces into a LAG interface.
+1. Each interface (`nic`) in the list corresponds to a separate physical network card of the server. If necessary, [configure](#bare-metal-network-config-aggregate) the combining of interfaces into a LAG interface.
 
    Network interfaces included in a LAG interface cannot be configured separately.
 
@@ -60,18 +78,23 @@ You can assign VLANs to the network interfaces of a Bare Metal server and combin
 
 1. Click **Save** and update the network interface settings. You can do this automatically or manually.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Automatic</tab>
+   <tab>Manual</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Automatic)}
-
-   Automatic configuration update is supported in OSs installed from {var(cloud)} images or [cloud images of popular distributions](https://docs.openstack.org/image-guide/obtain-images.html), as well as when you install [cloud-init](https://cloud-init.io/) in the OS yourself.
+   Automatic configuration update is supported in OSs installed from VK Cloud images or [cloud images of popular distributions](https://docs.openstack.org/image-guide/obtain-images.html), as well as when you install [cloud-init](https://cloud-init.io/) in the OS yourself.
 
    Automatic configuration is not available for network interfaces that use a VLAN of the `L2Only` type.
 
    To initialize `cloud-init`:
 
    1. Restart the server, wait for the OS to boot, and check that the server is available over the network.
-   1. If connectivity is not restored, {linkto(../../connect/console#bare-metal-connect-console)[text=connect]} to the server via the VNC console and start initialization manually with the following command:
+   1. If connectivity is not restored, [connect](../../connect/console#bare-metal-connect-console) to the server via the VNC console and start initialization manually with the following command:
 
       ```console
       cloudinit init
@@ -81,37 +104,44 @@ You can assign VLANs to the network interfaces of a Bare Metal server and combin
 
       If the server is still unavailable, configure the network interfaces manually.
 
-   {/tab}
-
-   {tab(Manual)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    If a network interface is used with a VLAN of the `L2Only` type, define the desired L2 addressing yourself and perform the configuration using the network configurator of your OS (`netplan`, `ifupdown`, `network-scripts`, `wicked`, and others). In such a network, you can use any addressing from the private address pool ([RFC 1918](https://www.rfc-editor.org/info/rfc1918/)). To assign IP addresses automatically in such a network, you need your own DHCP server.
 
-   When using a VLAN of the `Sprut` type, to change network settings and to connect the server to the internet, use the how-to guide {linkto(../../how-to-guides/configure-public-access#bare-metal-configure-public-access)[text=%text]}.
+   When using a VLAN of the `Sprut` type, to change network settings and to connect the server to the internet, use the how-to guide [Configuring public access via an advanced router](../../how-to-guides/configure-public-access#bare-metal-configure-public-access).
 
    If network interfaces are combined into a LAG interface, you must create a combined interface (`bond`) with LACP (Link Aggregation Control Protocol) support in the OS.
 
-   If connection to the server is lost while configuring the network in the OS, {linkto(../../connect/console#bare-metal-connect-console)[text=connect]} to the server via the VNC console.
+   If connection to the server is lost while configuring the network in the OS, [connect](../../connect/console#bare-metal-connect-console) to the server via the VNC console.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
-
-{/tabs}
-
-## {heading(Combining network interfaces into a LAG interface)[id=bare-metal-network-config-aggregate]}
+## Combining network interfaces into a LAG interface {params[number=1.2;position=prefix;anchor=bare-metal-network-config-aggregate]}
 
 Several network interfaces of a server (`nic`) can be combined into an aggregated interface (LAG interface). Each network interface participating in a LAG interface is connected to two different switches, which provides network redundancy at the L2 link level.
 
 After combining, you cannot configure the network configuration on individual interfaces. Instead, the configuration of the LAG interface is configured.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Bare Metal** → **Servers** section.
 1. In the list of Bare Metal servers, click ![ ](../../../../assets/more-icon.svg "inline") for the desired server.
 1. Select **Configure network settings**.
@@ -128,6 +158,5 @@ After combining, you cannot configure the network configuration on individual in
 
 1. Click **Save**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

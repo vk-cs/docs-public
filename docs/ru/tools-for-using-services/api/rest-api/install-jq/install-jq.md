@@ -1,18 +1,21 @@
-# {heading(Установка jq)[id=rest-api-jq]}
+# Установка jq {params[number=1;position=prefix;anchor=rest-api-jq]}
 
 Для фильтрации вывода данных в формате JSON используйте утилиту [jq](https://jqlang.github.io/jq/). Она применима для получаемых от платформы данных API и OpenStack.
 
 jq должна быть предварительно установлена в вашей системе.
 
-{cut(Пример неотформатированного JSON)}
+<details>
+<summary>Пример неотформатированного JSON</summary>
+
 
   ```json
   {"status":200,"body":{"object_labels":[{"status":0,"name":"file","labels":[{"eng":"Close-up","rus":"Крупный план","eng_categories":[],"rus_categories":[],"prob":0.4843,"coord":[165,0,834,477]},{"eng":"Macro Photography","rus":"Макросъемка","eng_categories":[],"rus_categories":[],"prob":0.5021,"coord":[165,0,834,477]},{"eng":"Plant","rus":"Растение","eng_categories":["Plants"],"rus_categories":["Растения"],"prob":0.827,"coord":[165,0,834,668]},{"eng":"Leaf","rus":"Листок","eng_categories":[],"rus_categories":[],"prob":0.6623,"coord":[165,0,834,573]}]}],"scene_labels":[{"status":0,"name":"file","labels":[{"eng":"Rice Paddy","rus":"Рисовое поле","eng_categories":[],"rus_categories":[],"prob":0.6255}]}]},"htmlencoded":false,"last_modified":0}
   ```
+</details>
 
-{/cut}
+<details>
+<summary>Пример JSON с использованием jq</summary>
 
-{cut(Пример JSON с использованием jq)}
 
   ```json
       {
@@ -102,22 +105,29 @@ jq должна быть предварительно установлена в 
       "last_modified": 0
       }
   ```
+</details>
 
-{/cut}
+## Установка {params[number=1.1;position=prefix;anchor=rest-api-jq-install]}
 
-## {heading(Установка)[id=rest-api-jq-install]}
+<tabs>
+<tablist>
+<tab>Debian/Ubuntu</tab>
+<tab>RHEL/CentOS 7/8</tab>
+<tab>Windows</tab>
+<tab>Mac OS</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Debian/Ubuntu)}
 
 ```console
 sudo apt-get install jq
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(RHEL/CentOS 7/8)}
+
 
 ```console
 yum install epel-release -y
@@ -125,9 +135,10 @@ yum update -y
 yum install jq -y
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 1. [Установите](https://community.chocolatey.org/courses/installation/installing) менеджер пакетов [Chocolatey](https://chocolatey.org), если он еще не установлен.
 1. Откройте PowerShell и выполните команду:
@@ -136,9 +147,10 @@ yum install jq -y
    choco install jq -y
    ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Mac OS)}
+
 
 Воспользуйтесь удобным для вас менеджером пакетов:
 
@@ -160,13 +172,12 @@ yum install jq -y
   port install jq
   ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Пример использования {params[number=1.2;position=prefix;anchor=rest-api-jq-example]}
 
-## {heading(Пример использования)[id=rest-api-jq-example]}
-
-{linkto(../../../../storage/backups/how-to-guides/api-examples#backup-api-examples-get-plan)[text=Получить список]} планов через Karboii API в отформатированном JSON.
+[Получить список](../../../../storage/backups/how-to-guides/api-examples#backup-api-examples-get-plan) планов через Karboii API в отформатированном JSON.
 
 Команда:
 
@@ -174,7 +185,9 @@ yum install jq -y
 curl -X GET -H "Accept: application/json" -H "X-Auth-Token: <token>" "https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans" | jq "."
 ```
 
-{cut(Результат выполнения команды)}
+<details>
+<summary>Результат выполнения команды</summary>
+
 
   ```json
       {
@@ -230,9 +243,11 @@ curl -X GET -H "Accept: application/json" -H "X-Auth-Token: <token>" "https://mc
         ]
       }
   ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 Подробная информация о синтаксисе и использовании утилиты в [официальной документации](https://jqlang.github.io/jq/manual/).
-{/note}
+
+</info>

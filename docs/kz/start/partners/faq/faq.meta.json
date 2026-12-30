@@ -1,23 +1,8 @@
 {
-  "title": "Сұрақтар мен жауаптар",
-  "shortDescription": "Жиі қойылатын сұрақтарға жауаптар",
-  "metaDescription": "Серіктестерді қолдаумен байланыс арналары және жиі қойылатын сұрақтарға жауаптар",
-  "sectionTitle": "Сұрақтар мен жауаптар",
-  "icon": "",
-  "weight": 4,
-  "uuid": "5c7f039c-0ea7-4271-ab79-4678b18037bd",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "Сұрақтар мен жауаптар",
+    "shortDescription": "Жиі қойылатын сұрақтарға жауаптар",
+    "metaDescription": "Серіктестерді қолдаумен байланыс арналары және жиі қойылатын сұрақтарға жауаптар",
+    "sectionTitle": "Сұрақтар мен жауаптар",
+    "icon": "",
+    "weight": 4
 }

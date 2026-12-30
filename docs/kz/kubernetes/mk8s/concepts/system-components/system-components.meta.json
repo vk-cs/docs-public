@@ -1,14 +1,8 @@
 {
-  "title": "Кластерлердің жүйелік компоненттері",
-  "shortDescription": "Managed Containers сервисінде Kubernetes кластерінің қандай жүйелік компоненттерін баптауға болады",
-  "metaDescription": "VK Cloud Managed Containers сервисіндегі Kubernetes кластерлерінің жүйелік компоненттері: қандай компоненттер қолжетімді және Cluster Autoscaler параметрлері нені анықтайды",
-  "sectionTitle": "Кластерлердің жүйелік компоненттері",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "712c15d6-dbce-425f-b63f-db9c04ea7365"
+    "title": "Кластерлердің жүйелік компоненттері",
+    "shortDescription": "Managed Containers сервисінде Kubernetes кластерінің қандай жүйелік компоненттерін баптауға болады",
+    "metaDescription": "VK Cloud Managed Containers сервисіндегі Kubernetes кластерлерінің жүйелік компоненттері: қандай компоненттер қолжетімді және Cluster Autoscaler параметрлері нені анықтайды",
+    "sectionTitle": "Кластерлердің жүйелік компоненттері",
+    "icon": "",
+    "weight": 5
 }

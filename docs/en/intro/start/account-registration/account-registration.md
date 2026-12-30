@@ -5,13 +5,15 @@ These instructions will help you to register in VK Cloud. Access to VK Cloud ser
 - [phone number confirmed](#confirm_phone)
 - [card linked to the project](#bind_card)
 
-{note:info}
+<info>
+
+
 
 To join an existing VK Cloud project, follow the instructions in [Join a project by invitation](/en/tools-for-using-services/account/instructions/project-invitation).
 
-{/note}
+</info>
 
-## {heading(1. Create an account)[id=create_account]}
+## 1. Create an account {params[anchor=create_account]}
 
 1. Go to [VK Cloud main page](https://cloud.vk.com/en/) and click **Create a VK Cloud Account** in the upper right corner.
 1. In the window that appears, fill in the fields:
@@ -22,11 +24,15 @@ To join an existing VK Cloud project, follow the instructions in [Join a project
 
       The maximum length of email address is 320 characters.
 
-      {note:warn}
+      <warn>
+
+      
 
       You cannot use the `+` character in the address.
 
-      {/note}
+      
+
+      </warn>
 
     - **Password**: a new password.
 
@@ -41,43 +47,51 @@ To join an existing VK Cloud project, follow the instructions in [Join a project
 
    A confirmation email is sent to the specified email address.
 
-## {heading(2. Confirm your email)[id=confirm_email]}
+## 2. Confirm your email {params[anchor=confirm_email]}
 
 Wait for an email from VK Cloud with the "Complete your registration now" subject and follow the **Confirm email** link.
 
 If necessary, request the email repeatedly by clicking **Send confirmation again** in the registration form.
 
-{note:info}
+<info>
+
+
 
 If the email is not in your **Inbox**, check your **Spam** folder.
 
-{/note}
+</info>
 
-## {heading(3. Confirm your phone)[id=confirm_phone]}
+## 3. Confirm your phone {params[anchor=confirm_phone]}
 
-{note:warn}
+<warn>
+
+
 
 One number can only be assigned to one account.
 
 For the Moscow [region](/en/tools-for-using-services/account/concepts/regions), only phone numbers registered in the Russian Federation (starting with +7) are accepted.
 
-{/note}
+</warn>
 
 1. In the **Phone Number** field, enter the number in the specified format and press **Confirm**.
 1. Call the number on the screen from your phone number.
 1. Enter the digits received from the robot operator in the tone mode on your mobile device.
 
-## {heading(4. Bind card to your project)[id=bind_card]}
+## 4. Bind card to your project {params[anchor=bind_card]}
 
 To complete registration, bind the card of the [supported payment system](/en/intro/billing/concepts/payment-methods) to your project:
 
 1. In the card binding window, specify its details in the same fields: number, month and year, CV code.
 
-   {note:warn}
+   <warn>
+
+   
 
    A virtual card cannot be linked to the project during registration.
 
-   {/note}
+   
+
+   </warn>
 
 1. Click the **Add card** button.
 

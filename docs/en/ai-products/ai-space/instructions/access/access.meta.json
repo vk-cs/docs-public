@@ -1,14 +1,8 @@
 {
-  "title": "Access management",
-  "shortDescription": "How to change a user's role, transfer project ownership, and manage API keys",
-  "metaDescription": "Learn how to manage access in VK AI Space in VK Cloud: organization roles, project ownership transfer, personal keys, and virtual user keys.",
-  "sectionTitle": "Access management",
-  "icon": "",
-  "weight": 4,
-  "uuid": "ece18906-a79f-4b0c-a15a-be43f1dc65dd",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Access management",
+    "shortDescription": "How to change a user's role, transfer project ownership, and manage API keys",
+    "metaDescription": "Learn how to manage access in VK AI Space in VK Cloud: organization roles, project ownership transfer, personal keys, and virtual user keys.",
+    "sectionTitle": "Access management",
+    "icon": "",
+    "weight": 4
 }

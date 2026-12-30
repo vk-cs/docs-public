@@ -1,31 +1,42 @@
-# {heading(Настройка зеркала Docker)[id=mk8s-docker-mirror]}
+# Настройка зеркала Docker {params[number=1;position=prefix;anchor=mk8s-docker-mirror]}
 
-{note:warn}
+<warn>
+
+
 Используйте сторонние зеркала Docker Hub с осторожностью. Владельцы зеркал могут подменять содержимое образа при загрузке.
 
-Команда {var(cloud)} работает над предоставлением официального зеркала hub.docker.com.
-{/note}
+Команда VK Cloud работает над предоставлением официального зеркала hub.docker.com.
+
+</warn>
 
 Чтобы настроить Docker Hub:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Приватный реестр с аддоном Docker Registry</tab>
+<tab>Daemonset для Managed Containers</tab>
+</tablist>
+<tabpanel>
 
-{tab(Приватный реестр с аддоном Docker Registry)}
 
-  1. {linkto(../../../mk8s/instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry)[text=Установите аддон]} Docker Registry, если этого еще не сделано.
+
+  1. [Установите аддон](../../../mk8s/instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry) Docker Registry, если этого еще не сделано.
   1. Скачайте нужный образ на локальный компьютер. Для этого выполните команду:
 
       ```console
       docker pull mirror.gcr.io/<ИМЯ_ОБРАЗА>
       ```
   
-  1. {linkto(../../../mk8s/quick-start#mk8s-quick-start-upload-to-registry)[text=Загрузите]} скачанный образ в приватный репозиторий.
+  1. [Загрузите](../../../mk8s/quick-start#mk8s-quick-start-upload-to-registry) скачанный образ в приватный репозиторий.
 
-  {/tab}
+  
 
-{tab(Daemonset для Managed Containers)}
+</tabpanel>
+<tabpanel>
 
-  Используйте зеркало в конфигурации [CRI-O](https://cri-o.io/) на рабочих узлах кластера. Для этого примените следующий манифест в кластере {linkto(../kubectl#mk8s-kubectl)[text=с помощью kubectl]} или в {linkto(../../instructions/manage-resources#mk8s-manage-resources)[text=личном кабинете]}:
+
+
+  Используйте зеркало в конфигурации [CRI-O](https://cri-o.io/) на рабочих узлах кластера. Для этого примените следующий манифест в кластере [с помощью kubectl](../kubectl#mk8s-kubectl) или в [личном кабинете](../../instructions/manage-resources#mk8s-manage-resources):
 
   ```yaml
 
@@ -114,6 +125,7 @@
             name: registries-conf-d
   ```
 
-  {/tab}
+  
 
-{/tabs}
+</tabpanel>
+</tabs>

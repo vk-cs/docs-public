@@ -1,16 +1,8 @@
 {
-  "title": "Cannot continue with installation қатесі",
-  "shortDescription": "ВМ жасау кезінде Cannot continue with installation, no valid storage devices detected хабарламасы пайда болады",
-  "metaDescription": "ВМ жасау кезінде Cannot continue with installation, no valid storage devices detected хабарламасы пайда болады",
-  "sectionTitle": "Cannot continue with installation қатесі",
-  "icon": "",
-  "weight": 24,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg"
-    ]
-  },
-  "uuid": "3d250bd5-7b13-45d1-9f37-6a7f8676e640"
+    "title": "Cannot continue with installation қатесі",
+    "shortDescription": "ВМ жасау кезінде Cannot continue with installation, no valid storage devices detected хабарламасы пайда болады",
+    "metaDescription": "ВМ жасау кезінде Cannot continue with installation, no valid storage devices detected хабарламасы пайда болады",
+    "sectionTitle": "Cannot continue with installation қатесі",
+    "icon": "",
+    "weight": 24
 }

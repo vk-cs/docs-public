@@ -1,8 +1,8 @@
-# {heading(О сервисе)[id=ai-space-concepts-about]}
+# О сервисе {params[number=1;position=prefix;anchor=ai-space-concepts-about]}
 
-VK AI Space — сервис доступа к генеративным {linkto(../models#ai-space-concepts-models)[text=моделям]} через API без необходимости покупать GPU и обслуживать модели самостоятельно.
+VK AI Space — сервис доступа к генеративным [моделям](../models#ai-space-concepts-models) через API без необходимости покупать GPU и обслуживать модели самостоятельно.
 
-## {heading(Для каких задач подходит сервис)[id=ai-space-about-tasks]}
+## Для каких задач подходит сервис {params[number=1.1;position=prefix;anchor=ai-space-about-tasks]}
 
 VK AI Space помогает встроить генеративные модели в продукты и рабочие процессы компании. С помощью сервиса можно:
 
@@ -13,27 +13,27 @@ VK AI Space помогает встроить генеративные моде�
 - Решать задачи, которые требуют расчетов и рассуждений.
 - Встраивать модели в интеграции и автоматические процессы: модели могут возвращать ответы в строгом формате JSON.
 
-## {heading(Возможности сервиса)[id=ai-space-about-features]}
+## Возможности сервиса {params[number=1.2;position=prefix;anchor=ai-space-about-features]}
 
-- Единый {linkto(../../instructions/models/search-and-view#ai-space-instructions-models-view)[text=каталог моделей]} разных провайдеров. В каталоге показаны цены за 1 млн токенов, размер контекста, форматы входных и выходных данных, а также результаты бенчмарков.
+- Единый [каталог моделей](../../instructions/models/search-and-view#ai-space-instructions-models-view) разных провайдеров. В каталоге показаны цены за 1 млн токенов, размер контекста, форматы входных и выходных данных, а также результаты бенчмарков.
 
-- {linkto(../../instructions/models/test#ai-space-instructions-models-test)[text=Тестирование моделей]} в интерфейсе, без подключения к приложению. Один и тот же запрос можно отправить нескольким моделям и {linkto(../../instructions/models/comparison#ai-space-instructions-models-comparison)[text=сравнить]} их ответы, скорость и стоимость, чтобы выбрать модель для своей задачи.
+- [Тестирование моделей](../../instructions/models/test#ai-space-instructions-models-test) в интерфейсе, без подключения к приложению. Один и тот же запрос можно отправить нескольким моделям и [сравнить](../../instructions/models/comparison#ai-space-instructions-models-comparison) их ответы, скорость и стоимость, чтобы выбрать модель для своей задачи.
 
-- {linkto(../../instructions/models/api#ai-space-instructions-api)[text=Подключение моделей через API]}, совместимый с API OpenAI, с готовыми примерами кода для каждой модели. Приложения, которые уже работают с API OpenAI, можно перевести в VK AI Space без переписывания кода: достаточно заменить базовый URL, API-ключ и идентификатор модели.
+- [Подключение моделей через API](../../instructions/models/api#ai-space-instructions-api), совместимый с API OpenAI, с готовыми примерами кода для каждой модели. Приложения, которые уже работают с API OpenAI, можно перевести в VK AI Space без переписывания кода: достаточно заменить базовый URL, API-ключ и идентификатор модели.
 
-- Раздельный {linkto(../api-keys#ai-space-concepts-api-keys)[text=доступ к API]} для сотрудников и внешних систем. Сотрудники отправляют запросы по личным ключам, а приложения и интеграции — по ключам {linkto(../organization#ai-space-concepts-organization-users)[text=виртуальных пользователей]}.
+- Раздельный [доступ к API](../api-keys#ai-space-concepts-api-keys) для сотрудников и внешних систем. Сотрудники отправляют запросы по личным ключам, а приложения и интеграции — по ключам [виртуальных пользователей](../organization#ai-space-concepts-organization-users).
 
-- Управление проектами и пользователями. Проекты используются для разделения работы команд, а {linkto(../roles#ai-space-concepts-roles)[text=роли]} определяют, что каждый пользователь может делать в {linkto(../organization#ai-space-concepts-organization-org)[text=организации]} и в {linkto(../organization#ai-space-concepts-organization-project)[text=проекте]}.
+- Управление проектами и пользователями. Проекты используются для разделения работы команд, а [роли](../roles#ai-space-concepts-roles) определяют, что каждый пользователь может делать в [организации](../organization#ai-space-concepts-organization-org) и в [проекте](../organization#ai-space-concepts-organization-project).
 
-- Контроль расходов. {linkto(../billing#ai-space-concepts-balance-control)[text=Лимиты расходов]} ограничивают сумму, которую могут потратить организация, проект, пользователь или внешняя система.
+- Контроль расходов. [Лимиты расходов](../billing#ai-space-concepts-balance-control) ограничивают сумму, которую могут потратить организация, проект, пользователь или внешняя система.
 
-- Оплата по факту потребления токенов с {linkto(../billing#ai-space-concepts-billing)[text=лицевого счета организации]}, без подписок и фиксированных пакетов.
+- Оплата по факту потребления токенов с [лицевого счета организации](../billing#ai-space-concepts-billing), без подписок и фиксированных пакетов.
 
-- {linkto(../../instructions/billing/statistics#ai-space-instructions-billing-statistics)[text=Статистика потребления]} по проектам, пользователям и моделям с выгрузкой в XLSX.
+- [Статистика потребления](../../instructions/billing/statistics#ai-space-instructions-billing-statistics) по проектам, пользователям и моделям с выгрузкой в XLSX.
 
-## {heading(Что дальше)[id=ai-space-about-next]}
+## Что дальше {params[number=1.3;position=prefix;anchor=ai-space-about-next]}
 
-- {linkto(../../quick-start#ai-space-quick-start)[text=Пройдите быстрый старт]}.
-- {linkto(../models#ai-space-concepts-models)[text=Познакомьтесь с типами моделей]}.
-- {linkto(../roles#ai-space-concepts-roles)[text=Познакомьтесь с ролевой моделью доступа]}.
-- {linkto(../billing#ai-space-concepts-balance-control)[text=Познакомьтесь с лимитами расходов]}.
+- [Пройдите быстрый старт](../../quick-start#ai-space-quick-start).
+- [Познакомьтесь с типами моделей](../models#ai-space-concepts-models).
+- [Познакомьтесь с ролевой моделью доступа](../roles#ai-space-concepts-roles).
+- [Познакомьтесь с лимитами расходов](../billing#ai-space-concepts-balance-control).

@@ -1,14 +1,8 @@
 {
-  "title": "Gatekeeper пайдалану",
-  "shortDescription": "Корпоративтік саясаттарды сақтау үшін Gatekeeper шектеулерін Kubernetes ресурстарына қалай қолдануға болады",
-  "metaDescription": "Корпоративтік саясаттарды сақтау үшін Gatekeeper шектеулерін Kubernetes ресурстарына қалай қолдануға болатынын біліңіз",
-  "sectionTitle": "Gatekeeper пайдалану",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "569b66e9-c954-4eda-9742-132038488812"
+    "title": "Gatekeeper пайдалану",
+    "shortDescription": "Корпоративтік саясаттарды сақтау үшін Gatekeeper шектеулерін Kubernetes ресурстарына қалай қолдануға болады",
+    "metaDescription": "Корпоративтік саясаттарды сақтау үшін Gatekeeper шектеулерін Kubernetes ресурстарына қалай қолдануға болатынын біліңіз",
+    "sectionTitle": "Gatekeeper пайдалану",
+    "icon": "",
+    "weight": 3
 }

@@ -6,9 +6,14 @@ If you don't see the invitation in your **Inbox**, check the **Spam** folder.
 
 The authorization procedure depends on whether an account with your email is registered in VK Cloud or not.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>The account is not registered</tab>
+<tab>The account is registered</tab>
+</tablist>
+<tabpanel>
 
-{tab(The account is not registered)}
+
 
 1. Click on the link provided in the invitation email.
 
@@ -21,15 +26,18 @@ The authorization procedure depends on whether an account with your email is reg
 
     The password must not contain repeating groups of characters, such as ``aaa123123123``.
 
-{note:info}
+<info>
+
+
 
 If the **Enable two-factor authentication** page opens, [configure](/en/access/iam/instructions/manage-2fa) two-factor authentication to access VK Cloud Management Console.
 
-{/note}
+</info>
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(The account is registered)}
+
 
 1. Click on the link provided in the invitation email.
 
@@ -45,9 +53,8 @@ If the **Enable two-factor authentication** page opens, [configure](/en/access/i
 
     2. Select the target project identifier from the drop-down list.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## What's next?
 

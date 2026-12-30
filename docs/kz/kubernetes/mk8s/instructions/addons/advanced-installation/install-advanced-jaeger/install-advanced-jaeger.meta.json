@@ -1,14 +1,8 @@
 {
-  "title": "Jaeger",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud-тағы Managed Containers сервисі: Jaeger аддонын баптау және орнату.",
-  "sectionTitle": "Jaeger",
-  "icon": "",
-  "weight": 140,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "643f87b1-2c2f-46ca-aa78-22cc36d4f86d"
+    "title": "Jaeger",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud-тағы Managed Containers сервисі: Jaeger аддонын баптау және орнату.",
+    "sectionTitle": "Jaeger",
+    "icon": "",
+    "weight": 140
 }

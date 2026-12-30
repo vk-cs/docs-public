@@ -1,4 +1,4 @@
-# {heading(Соглашение о стандартном уровне технической поддержки услуг)[id=support-standard]}
+# Соглашение о стандартном уровне технической поддержки услуг {params[number=1;position=prefix;anchor=support-standard]}
 
 Соглашение об уровне предоставления технической поддержки (далее — «ТП») Услуг содержит параметры предоставления ТП Услуг и целевые пороговые значения для этих параметров.
 
@@ -45,31 +45,44 @@
 
 Таблица 1. Признаки для классификации Обращения по приоритету.
 
-[cols="1,1,3", options="header"]
-|===
-
-|Тип Обращения
-|Приоритет
-|Признаки присвоения приоритета
-
-.4+|Инцидент
-|Критический (4)
-|Полностью отсутствует возможность использовать основную функциональность Услуги
-
-|Высокий (3)
-|Использование основной функциональности Услуги вызывает затруднения. Полностью отсутствует возможность использовать дополнительную функциональность Услуги
-
-|Средний (2)
-|Использование дополнительной функциональности Услуги вызывает затруднения. Полностью отсутствует возможность использовать вспомогательную функциональность Услуги
-
-|Низкий (1)
-|Отсутствует возможность использования вспомогательной функциональности. Влияние сбоя на бизнес-процессы Заказчика не выявлено
-
-|Запрос на обслуживание (ЗНО)
-|Низкий (1)
-|Обращения, по которым необходимо выполнить определенные работы, не связанные со сбоем, снижением качества или прерыванием Услуги
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 60%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Тип Обращения</th>
+<th class="tableblock halign-left valign-top">Приоритет</th>
+<th class="tableblock halign-left valign-top">Признаки присвоения приоритета</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock">Инцидент</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Критический (4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Полностью отсутствует возможность использовать основную функциональность Услуги</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Высокий (3)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Использование основной функциональности Услуги вызывает затруднения. Полностью отсутствует возможность использовать дополнительную функциональность Услуги</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Средний (2)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Использование дополнительной функциональности Услуги вызывает затруднения. Полностью отсутствует возможность использовать вспомогательную функциональность Услуги</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Низкий (1)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Отсутствует возможность использования вспомогательной функциональности. Влияние сбоя на бизнес-процессы Заказчика не выявлено</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Запрос на обслуживание (ЗНО)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Низкий (1)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Обращения, по которым необходимо выполнить определенные работы, не связанные со сбоем, снижением качества или прерыванием Услуги</p></td>
+</tr>
+</tbody>
+</table>
 
 **Контрольные сроки обработки Обращений по типу и приоритету.**
 
@@ -77,42 +90,57 @@
 
 Таблица 2. Контрольные сроки обработки Обращений.
 
-[cols="2,1,1,2", options="header"]
-|===
-
-|Тип обращения
-|Приоритет
-|Время реакции
-|Время предоставления решения
-
-.4+|Инцидент
-|Критический
-|60 минут
-|Не регламентировано
-
-|Высокий
-|60 минут
-|Не регламентировано
-
-|Средний
-|60 минут
-|Не регламентировано
-
-|Низкий
-|60 минут
-|Не регламентировано
-
-|ЗНО (Запрос на обслуживание, Консультации)
-|Низкий
-|60 минут
-|Не регламентировано
-
-|ЗНИ (Запрос на изменение)
-|Низкий
-|60 минут
-|В соответствии с Дорожной картой развития Продукта, либо в рамках дополнительного соглашения
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 33.3335%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Тип обращения</th>
+<th class="tableblock halign-left valign-top">Приоритет</th>
+<th class="tableblock halign-left valign-top">Время реакции</th>
+<th class="tableblock halign-left valign-top">Время предоставления решения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock">Инцидент</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Критический</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60 минут</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не регламентировано</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Высокий</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60 минут</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не регламентировано</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Средний</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60 минут</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не регламентировано</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Низкий</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60 минут</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не регламентировано</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ЗНО (Запрос на обслуживание, Консультации)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Низкий</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60 минут</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не регламентировано</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ЗНИ (Запрос на изменение)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Низкий</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">60 минут</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">В соответствии с Дорожной картой развития Продукта, либо в рамках дополнительного соглашения</p></td>
+</tr>
+</tbody>
+</table>
 
 ## 5. Перечень стандартных запросов в рамках ТП Продукта
 
@@ -122,30 +150,42 @@
 
 Таблица 3. Перечень ЗНО, включенных в ТП Услуг
 
-[cols="1,3,2", options="header"]
-|===
-
-|№
-|Запрос на обслуживание
-|Комментарий
-
-|1
-|Консультации по функциональным возможностям ПО
-|ЗНО
-
-|2
-|Предоставление доступа к актуальной документации ПО
-|ЗНО
-
-|3
-|Консультации по миграции ресурсов и информационных систем
-|В рамках онбординга
-
-|4
-|Фича-реквест (Запрос на доработку функциональности Продукта)
-|ЗНИ
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 50%;">
+<col style="width: 33.3334%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">№</th>
+<th class="tableblock halign-left valign-top">Запрос на обслуживание</th>
+<th class="tableblock halign-left valign-top">Комментарий</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консультации по функциональным возможностям ПО</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ЗНО</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Предоставление доступа к актуальной документации ПО</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ЗНО</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Консультации по миграции ресурсов и информационных систем</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">В рамках онбординга</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Фича-реквест (Запрос на доработку функциональности Продукта)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">ЗНИ</p></td>
+</tr>
+</tbody>
+</table>
 
 ## 6. Заключительные положения
 

@@ -1,8 +1,15 @@
-# {heading(Partner management console)[id=partner-platform-ui]}
+# Partner management console {params[number=1;position=prefix;anchor=partner-platform-ui]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-The partner management console of {var(cloud)} is an interface through which you can manage your clients' projects on the {var(cloud)} platform. The partner account is part of the VK Tech partner infrastructure.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+The partner management console of VK Cloud is an interface through which you can manage your clients' projects on the VK Cloud platform. The partner account is part of the VK Tech partner infrastructure.
 
 The management console tools allow you to:
 

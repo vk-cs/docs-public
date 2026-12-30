@@ -1,16 +1,23 @@
-## {heading(Before you begin)[id=prep]}
+## Before you begin {params[anchor=prep]}
 
-{include(/en/_includes/_addon-prep.md)}
 
-## {heading(Installing add-on)[id=installing_addon]}
+1. Review the [system requirements](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) of the add-on to make sure you have enough resources to install it.
+1. (Optional) Perform [manual scaling](/en/kubernetes/mk8s/instructions/scale#scale_worker_nodes) of worker node groups or set up [automatic scaling](/en/kubernetes/mk8s/instructions/scale#autoscale_worker_nodes).
+
+## Installing add-on {params[anchor=installing_addon]}
 
 Only [standard installation](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-install-features) is available for the add-on.
 
 The add-on is installed as a [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) controller on all nodes in the cluster, including master nodes.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -26,19 +33,26 @@ The add-on is installed as a [DaemonSet](https://kubernetes.io/docs/concepts/wor
 
    1. Edit the [add-on settings code](#editing_addon_settings_code_during_installation): in the `Output` section set the parameters of logs delivery to the selected service. Leave other parameters at your discretion.
 
-        {note:warn}
+        <warn>
+
+        
 
         Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-        {/note}
+        
+
+        </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. [Install Terraform and configure the environment](/en/tools-for-using-services/terraform/quick-start), if it is not already done.
    1. Add to your Terraform configuration files that describe the cluster the following resource and data sources:
@@ -49,9 +63,13 @@ The add-on is installed as a [DaemonSet](https://kubernetes.io/docs/concepts/wor
 
       If necessary, adapt the given examples of the resource and the data sources usage to your task and Terraform configuration. For example, you can edit the add-on settings code by changing the `vkcs_kubernetes_addon` resource.
 
-      {note:warn}
+      <warn>
+
+      
       Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
-      {/note}
+      
+
+      </warn>
 
    1. Make sure the configuration files are correct and contain the necessary changes:
 
@@ -65,11 +83,12 @@ The add-on is installed as a [DaemonSet](https://kubernetes.io/docs/concepts/wor
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-## {heading(Editing add-on settings code during installation)[id=editing_addon_settings_code_during_installation]}
+## Editing add-on settings code during installation {params[anchor=editing_addon_settings_code_during_installation]}
 
 The full add-on settings code along with the description of the fields is available:
 
@@ -80,7 +99,9 @@ Installation of the add-on is impossible without editing the settings code. It i
 
 1. In the `Output` section of the code, set the delivery parameters to the selected service.
 
-   {cut(Example for configuring log delivery to Elasticsearch)}
+   <details>
+   <summary>Example for configuring log delivery to Elasticsearch</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -119,9 +140,12 @@ Installation of the add-on is impossible without editing the settings code. It i
    ```
    See the [official documentation](https://docs.fluentbit.io/manual/pipeline/outputs/elasticsearch) for details on parameters for Elasticsearch.
 
-   {/cut}
+   
+   </details>
 
-   {cut(Example for configuring log delivery to Loki)}
+   <details>
+   <summary>Example for configuring log delivery to Loki</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -141,17 +165,22 @@ Installation of the add-on is impossible without editing the settings code. It i
 
    See the [official Fluent Bit documentation](https://docs.fluentbit.io/manual/pipeline/outputs/loki) for details on parameters for Loki.
 
-   {/cut}
+   
+   </details>
 
 1. (Optional) Edit other parameters of the settings code. Read more about configuration file parameters in the [official Fluent Bit documentation](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit/classic-mode/configuration-file). Also, an example of the Fluent Bit settings code is available on [GitHub](https://github.com/fluent/helm-charts/blob/main/charts/fluent-bit/values.yaml).
 
-   {note:warn}
+   <warn>
+
+   
 
    Do not delete fields that are required for correct installation and operation of the add-on, as well as the values set in these fields.
 
    Comments in the add-on settings code allow you to find such fields.
 
-   {/note}
+   
+
+   </warn>
 
 1. Once done with editing the add-on code, continue with the installation process.
 

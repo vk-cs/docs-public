@@ -1,8 +1,15 @@
-# {heading(Tags)[id=iaas-tags]}
+# Tags {params[number=1;position=prefix;anchor=iaas-tags]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-A tag is a string used to classify virtual machines in {var(cloud)}. Tags allow you to group VMs, for example by environment, team, or purpose, and find the needed ones faster during {ifndef(private-cert)}[filtering](../../../instructions/vm/vm-filter){/ifndef}{ifdef(private-cert)}filtering{/ifdef}.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+A tag is a string used to classify virtual machines in VK Cloud. Tags allow you to group VMs, for example by environment, team, or purpose, and find the needed ones faster during [filtering](../../../instructions/vm/vm-filter).
 
 You can [assign](../../../instructions/vm/vm-manage#iaas-vm-manage-tags) a tag to a virtual machine by specifying its name and color. In the OpenStack CLI, a tag has the format `<NAME>^<COLOR>`, for example `env:prod^positive`. The color is specified by one of the following values:
 

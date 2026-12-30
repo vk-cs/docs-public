@@ -1,20 +1,32 @@
-# {heading(Client registration)[id=partner-platform-accept-invitation]}
+# Client registration {params[number=1;position=prefix;anchor=partner-platform-accept-invitation]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-A partner's client joins {var(cloud)} via an {linkto(../invite-client#partner-platform-invite-client)[text=invitation]} that is sent to their email.
 
-The invitation email arrives with the subject **You are invited to join a partner project in {var(cloud)}**.
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+A partner's client joins VK Cloud via an [invitation](../invite-client#partner-platform-invite-client) that is sent to their email.
+
+The invitation email arrives with the subject **You are invited to join a partner project in VK Cloud**.
 
 If the invitation is not in your **Inbox**, check the **Spam** folder.
 
-## {heading(Accepting the invitation)[id=partner-platform-accept]}
+## Accepting the invitation {params[number=1.1;position=prefix;anchor=partner-platform-accept]}
 
-The sign-in procedure depends on whether a {var(cloud)} account is registered for your email.
+The sign-in procedure depends on whether a VK Cloud account is registered for your email.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Account is not registered</tab>
+<tab>Account is registered</tab>
+</tablist>
+<tabpanel>
 
-{tab(Account is not registered)}
+
 
 1. Follow the **Accept invitation** link in the email.
 1. In the window that opens, set a new password and click **Register**.
@@ -26,30 +38,36 @@ The sign-in procedure depends on whether a {var(cloud)} account is registered fo
 
    The password must not contain repeating groups of characters — for example, `aaa123123123`.
 
-{note:info}
-If, after signing in to {var(cloud)}, the **Enable two-factor authentication** page opens, {linkto(../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on)[text=configure]} this option to gain access to your management console.
-{/note}
+<info>
 
-{/tab}
 
-{tab(Account is registered)}
+If, after signing in to VK Cloud, the **Enable two-factor authentication** page opens, [configure](../../../../access/iam/instructions/manage-2fa#iam-manage-2fa-on) this option to gain access to your management console.
+
+</info>
+
+</tabpanel>
+<tabpanel>
+
+
 
 1. Follow the **Accept invitation** link in the email.
 1. In the project invitation window that opens, click **Accept**.
-1. In the authorization window, enter as the login the address to which the invitation was sent, along with your current {var(cloud)} password.
+1. In the authorization window, enter as the login the address to which the invitation was sent, along with your current VK Cloud password.
 
-{note:warn}
-If you accept a partner's invitation on an existing account, all your projects will be transferred to the {var(cloud)} partner. Payment will be processed only through the partner.
-{/note}
+<warn>
 
-{/tab}
 
-{/tabs}
+If you accept a partner's invitation on an existing account, all your projects will be transferred to the VK Cloud partner. Payment will be processed only through the partner.
 
-## {heading(What's next?)[id=partner-platform-accept-whats-next]}
+</warn>
 
-After signing in, you will be taken to a project automatically created for you with the project owner {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference)[text=role]}.
+</tabpanel>
+</tabs>
 
-{linkto(../../concepts/client-account#partner-platform-client-account)[text=Explore]} the features of the partner client's management console.
+## What's next? {params[number=1.2;position=prefix;anchor=partner-platform-accept-whats-next]}
 
-[Explore](../../../../start/support) the information about technical support for {var(cloud)} services.
+After signing in, you will be taken to a project automatically created for you with the project owner [role](../../../../access/iam/concepts/roles-reference#iam-roles-reference).
+
+[Explore](../../concepts/client-account#partner-platform-client-account) the features of the partner client's management console.
+
+[Explore](../../../../start/support) the information about technical support for VK Cloud services.

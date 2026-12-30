@@ -1,405 +1,481 @@
-# {heading(События VK Object Storage)[id=event-log-s3]}
+# События VK Object Storage {params[number=1;position=prefix;anchor=event-log-s3]}
 
 События, которые VK Object Storage передает в Cloud Audit.
 
-[cols="2,1,1,3", options="header"]
-|===
-|Событие
-|Метод
-|Тип ответа
-|Описание
-
-4+|**Аккаунты и ключи доступа**
-
-|Создание аккаунта
-|PUT
-|Все
-|![](../../../../../assets/no.svg "inline")
-
-|Добавление второго ключа доступа в существующий аккаунт
-|PUT
-|Все
-|![](../../../../../assets/no.svg "inline")
-
-|Деактивация ключа доступа
-|PUT
-|Все
-|![](../../../../../assets/no.svg "inline")
-
-|Удаление ключа доступа
-|DEL
-|Все
-|![](../../../../../assets/no.svg "inline")
-
-|Удаление аккаунта
-|DEL
-|Все
-|![](../../../../../assets/no.svg "inline")
-
-4+|**Ключи доступа с префиксом**
-
-|`CreatePrefixKey`
-|PUT
-|Все
-|Создание ключа доступа с префиксом
-
-|`ListPrefixKeys`
-|GET
-|Все
-|Получение списка ключей доступа с префиксом
-
-|`DeletePrefixKey`
-|DEL
-|Все
-|Удаление ключа доступа с префиксом
-
-4+|**Бакеты**
-
-|`CreateBucket`
-|PUT
-|Все
-|Создание бакета
-
-|`HeadBucket`
-|HEAD
-|Только неуспешные
-|Проверка существования бакета
-
-|`ListBuckets`
-|GET
-|Только неуспешные
-|Получение списка бакетов
-
-|`ListObjects`
-|GET
-|Только неуспешные
-|Получение списка объектов в бакете
-
-|`ListObjectsV2`
-|GET
-|Только неуспешные
-|Получение списка объектов в бакете (версия 2 API)
-
-|`GetBucketLocation`
-|GET
-|Только неуспешные
-|Получение региона размещения бакета
-
-|`DeleteBucket`
-|DEL
-|Все
-|Удаление бакета
-
-4+|**Статический сайт**
-
-|`GetBucketWebsite`
-|GET
-|Все
-|Получение настроек статического сайта бакета
-
-|`PutBucketWebsite`
-|PUT
-|Все
-|Настройка статического сайта бакета
-
-|`DeleteBucketWebsite`
-|DEL
-|Все
-|Отключение статического сайта бакета
-
-4+|**Списки доступа (ACL)**
-
-|`GetBucketACL`
-|GET
-|Все
-|Получение списка доступа бакета
-
-|`PutBucketACL`
-|PUT
-|Все
-|Изменение списка доступа бакета
-
-|`GetObjectACL`
-|GET
-|Все
-|Получение списка доступа объекта
-
-|`PutObjectACL`
-|PUT
-|Все
-|Изменение списка доступа объекта
-
-4+|**Политики**
-
-|`GetBucketPolicy`
-|GET
-|Все
-|Получение политики бакета
-
-|`GetBucketPolicyStatus`
-|GET
-|Все
-|Получение статуса политики бакета
-
-|`PutBucketPolicy`
-|PUT
-|Все
-|Установка политики бакета
-
-|`DeleteBucketPolicy`
-|DEL
-|Все
-|Удаление политики бакета
-
-4+|**Жизненный цикл**
-
-|`GetBucketLifecycle`
-|GET
-|Все
-|Получение правил жизненного цикла бакета
-
-|`PutBucketLifecycle`
-|PUT
-|Все
-|Установка правил жизненного цикла бакета
-
-|`DeleteBucketLifecycle`
-|DEL
-|Все
-|Удаление правил жизненного цикла бакета
-
-|`GetBucketLifecycleConfiguration`
-|GET
-|Все
-|Получение конфигурации жизненного цикла бакета
-
-|`PutBucketLifecycleConfiguration`
-|PUT
-|Все
-|Установка конфигурации жизненного цикла бакета
-
-4+|**CORS**
-
-|`GetBucketCORS`
-|GET
-|Все
-|Получение настроек CORS бакета
-
-|`PutBucketCors`
-|PUT
-|Все
-|Установка настроек CORS бакета
-
-|`DeleteBucketCORS`
-|DEL
-|Все
-|Удаление настроек CORS бакета
-
-{ifdef(s3,s3-pdf)}
-4+|**Шифрование**
-
-|`GetBucketEncryption`
-|GET
-|Все
-|Получение настроек шифрования бакета
-
-|`PutBucketEncryption`
-|PUT
-|Все
-|Установка шифрования бакета
-
-|`DeleteBucketEncryption`
-|DEL
-|Все
-|Отключение шифрования бакета
-
-{/ifdef}
-4+|**Уведомления**
-
-|`GetBucketNotification`
-|GET
-|Все
-|Получение настроек уведомлений бакета
-
-|`PutBucketNotification`
-|PUT
-|Все
-|Установка уведомлений бакета
-
-|`DeleteBucketNotification`
-|DEL
-|Все
-|Удаление уведомлений бакета
-
-|`GetBucketNotificationConfiguration`
-|GET
-|Все
-|Получение конфигурации уведомлений бакета
-
-|`PutBucketNotificationConfiguration`
-|PUT
-|Все
-|Установка конфигурации уведомлений бакета
-
-|`DeleteBucketNotificationConfiguration`
-|DEL
-|Все
-|Удаление конфигурации уведомлений бакета
-
-4+|**OwnershipControls**
-
-|`GetBucketOwnershipControls`
-|GET
-|Все
-|Получение настроек владения объектами бакета, в частности {linkto(../../../../../storage/s3/concepts/access/bucket-policy#s3-concepts-bucket-policy)[text=политики доступа]}
-
-|`PutBucketOwnershipControls`
-|PUT
-|Все
-|Установка настроек владения объектами бакета
-
-|`DeleteBucketOwnershipControls`
-|DEL
-|Все
-|Удаление настроек владения объектами бакета
-
-4+|**Объекты**
-
-|`HeadObject`
-|HEAD
-|Только неуспешные
-|Проверка существования объекта
-
-|`PutObjectCopy`
-|PUT
-|Все
-|Копирование объекта
-
-|`GetObjectRange`
-|GET
-|Только неуспешные
-|Получение части объекта по диапазону байтов
-
-|`GetObject`
-|GET
-|Только неуспешные
-|Получение объекта
-
-|`PutObject`
-|PUT
-|Только неуспешные
-|Загрузка объекта
-
-|`OptionsObject`
-|OPTIONS
-|Все
-|Проверка разрешенных CORS-запросов к объекту
-
-|`DeleteObject`
-|DEL
-|Все
-|Удаление объекта
-
-|`DeleteMultipleObjects` / `DeleteObjects`
-|DEL
-|Все
-|Удаление нескольких объектов
-
-|`GetObjectAttributes`
-|GET
-|Только неуспешные
-|Получение атрибутов объекта
-
-4+|**Версии объектов**
-
-|`ListObjectVersions`
-|GET
-|Все
-|Получение списка версий объектов бакета
-
-4+|**Составная загрузка**
-
-|`InitiateMultipart`
-|POST
-|Все
-|Начало составной загрузки объекта
-
-|`UploadPart`
-|PUT
-|Все
-|Загрузка части объекта
-
-|`AbortMultipart`
-|DEL
-|Все
-|Отмена составной загрузки объекта
-
-|`ListParts`
-|GET
-|Все
-|Получение списка загруженных частей объекта
-
-|`CompleteMultipart`
-|POST
-|Все
-|Завершение составной загрузки объекта
-
-|`ListMultiparts`
-|GET
-|Все
-|Получение списка незавершенных составных загрузок
-
-|`UploadPartCopy`
-|PUT
-|Все
-|Копирование части объекта из другого объекта
-
-4+|**Object Lock**
-
-|`GetObjectLegalHold`
-|GET
-|Все
-|Получение статуса бессрочной блокировки объекта
-
-|`GetObjectLockConfiguration`
-|GET
-|Все
-|Получение конфигурации блокировки объектов бакета
-
-|`GetObjectRetention`
-|GET
-|Все
-|Получить статус временной блокировки объекта
-
-|`PutObjectLegalHold`
-|PUT
-|Все
-|Установка бессрочной блокировки объекта
-
-|`PutObjectLockConfiguration`
-|PUT
-|Все
-|Установка конфигурации блокировки объектов бакета
-
-|`PutObjectRetention`
-|PUT
-|Все
-|Установить или изменить временную блокировку объекта
-
-4+|**Теги объектов**
-
-|`GetObjectTagging`
-|GET
-|Все
-|Получение тегов объекта
-
-|`PutObjectTagging`
-|PUT
-|Все
-|Установка тегов объекта
-
-|`DeleteObjectTagging`
-|DEL
-|Все
-|Удаление тегов объекта
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Событие</th>
+<th class="tableblock halign-left valign-top">Метод</th>
+<th class="tableblock halign-left valign-top">Тип ответа</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Аккаунты и ключи доступа**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создание аккаунта</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Добавление второго ключа доступа в существующий аккаунт</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Деактивация ключа доступа</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление ключа доступа</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление аккаунта</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Ключи доступа с префиксом**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`CreatePrefixKey`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создание ключа доступа с префиксом</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListPrefixKeys`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение списка ключей доступа с префиксом</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeletePrefixKey`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление ключа доступа с префиксом</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Бакеты**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`CreateBucket`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Создание бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`HeadBucket`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HEAD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Проверка существования бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListBuckets`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение списка бакетов</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListObjects`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение списка объектов в бакете</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListObjectsV2`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение списка объектов в бакете (версия 2 API)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketLocation`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение региона размещения бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucket`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Статический сайт**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketWebsite`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение настроек статического сайта бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketWebsite`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Настройка статического сайта бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketWebsite`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Отключение статического сайта бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Списки доступа (ACL)**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketACL`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение списка доступа бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketACL`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Изменение списка доступа бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectACL`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение списка доступа объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectACL`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Изменение списка доступа объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Политики**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketPolicy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение политики бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketPolicyStatus`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение статуса политики бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketPolicy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка политики бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketPolicy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление политики бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Жизненный цикл**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketLifecycle`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение правил жизненного цикла бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketLifecycle`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка правил жизненного цикла бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketLifecycle`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление правил жизненного цикла бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketLifecycleConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение конфигурации жизненного цикла бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketLifecycleConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка конфигурации жизненного цикла бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**CORS**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketCORS`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение настроек CORS бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketCors`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка настроек CORS бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketCORS`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление настроек CORS бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Уведомления**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketNotification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение настроек уведомлений бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketNotification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка уведомлений бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketNotification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление уведомлений бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketNotificationConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение конфигурации уведомлений бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketNotificationConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка конфигурации уведомлений бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketNotificationConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление конфигурации уведомлений бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**OwnershipControls**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketOwnershipControls`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение настроек владения объектами бакета, в частности [политики доступа](../../../../../storage/s3/concepts/access/bucket-policy#s3-concepts-bucket-policy)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketOwnershipControls`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка настроек владения объектами бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketOwnershipControls`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление настроек владения объектами бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Объекты**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`HeadObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HEAD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Проверка существования объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectCopy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Копирование объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectRange`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение части объекта по диапазону байтов</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Загрузка объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`OptionsObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OPTIONS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Проверка разрешенных CORS-запросов к объекту</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteMultipleObjects` / `DeleteObjects`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление нескольких объектов</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectAttributes`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Только неуспешные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение атрибутов объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Версии объектов**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListObjectVersions`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение списка версий объектов бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Составная загрузка**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`InitiateMultipart`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">POST</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Начало составной загрузки объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`UploadPart`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Загрузка части объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`AbortMultipart`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Отмена составной загрузки объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListParts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение списка загруженных частей объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`CompleteMultipart`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">POST</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Завершение составной загрузки объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListMultiparts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение списка незавершенных составных загрузок</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`UploadPartCopy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Копирование части объекта из другого объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Object Lock**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectLegalHold`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение статуса бессрочной блокировки объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectLockConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение конфигурации блокировки объектов бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectRetention`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получить статус временной блокировки объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectLegalHold`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка бессрочной блокировки объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectLockConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка конфигурации блокировки объектов бакета</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectRetention`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установить или изменить временную блокировку объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">**Теги объектов**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectTagging`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Получение тегов объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectTagging`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Установка тегов объекта</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteObjectTagging`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Все</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Удаление тегов объекта</p></td>
+</tr>
+</tbody>
+</table>

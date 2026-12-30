@@ -1,14 +1,8 @@
 {
-  "title": "Deployment of Nexus 3",
-  "shortDescription": "Deployment of Sonatype Nexus 3 service in the project",
-  "metaDescription": "Marketplace VK Cloud: steps to deploy the Sonatype Nexus 3 to the target project",
-  "sectionTitle": "Deployment of Nexus 3",
-  "icon": "",
-  "weight": 13,
-  "uuid": "6c17dbdd-c35c-4253-8a71-3aa2f79034db",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Deployment of Nexus 3",
+    "shortDescription": "Deployment of Sonatype Nexus 3 service in the project",
+    "metaDescription": "Marketplace VK Cloud: steps to deploy the Sonatype Nexus 3 to the target project",
+    "sectionTitle": "Deployment of Nexus 3",
+    "icon": "",
+    "weight": 13
 }

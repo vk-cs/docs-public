@@ -1,11 +1,20 @@
-# {heading(ДҚ инстансын басқару)[id=dbaas-manage-instance]}
+# ДҚ инстансын басқару {params[number=1;position=prefix;anchor=dbaas-manage-instance]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Әртүрлі ДҚБЖ түрлерінің инстанстарымен орындалатын негізгі операциялар.
 
-{note:warn}
+<warn>
 
-Дискілерді автоматты масштабтау функциясын қолдау {linkto(../../concepts/disks-autoscaling#dbaas-disks-autoscaling-autoscaling)[text=ДҚБЖ түрі мен нұсқасына]} байланысты.
 
-{/note}
+
+Дискілерді автоматты масштабтау функциясын қолдау [ДҚБЖ түрі мен нұсқасына](../../concepts/disks-autoscaling#dbaas-disks-autoscaling-autoscaling) байланысты.
+
+</warn>

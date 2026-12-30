@@ -1,14 +1,8 @@
 {
-  "title": "Migration of platform services",
-  "shortDescription": "How to migrate load balancers, IPsec tunnels, file storages, Kubernetes clusters, and databases to SDN Sprut",
-  "metaDescription": "How to migrate load balancers, IPsec tunnels, file storages, Kubernetes clusters, and databases to SDN Sprut",
-  "sectionTitle": "Migration of platform services",
-  "icon": "",
-  "weight": 4,
-  "uuid": "c84b523b-41b9-49fa-bb80-1f72adeecb1e",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Migration of platform services",
+    "shortDescription": "How to migrate load balancers, IPsec tunnels, file storages, Kubernetes clusters, and databases to SDN Sprut",
+    "metaDescription": "How to migrate load balancers, IPsec tunnels, file storages, Kubernetes clusters, and databases to SDN Sprut",
+    "sectionTitle": "Migration of platform services",
+    "icon": "",
+    "weight": 4
 }

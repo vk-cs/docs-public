@@ -1,21 +1,37 @@
-# {heading(Порттар)[id=vnet-ports]}
+# Порттар {params[number=1;position=prefix;anchor=vnet-ports]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сіз OpenStack порттарын басқара аласыз: порттарды қарау, қосу, өңдеу және жою.
 
-{note:warn}
+<warn>
+
+
 - Төменде көрсетілген барлық операциялар сыртқы желіде қолжетімсіз.
 - `SNAT` құрылғысының порттарын басқаруға болмайды.
-  {/note}
+  
 
-## {heading(Порттар тізімін және олар туралы ақпаратты қарау)[id=vnet-ports-view]}
+</warn>
 
-{tabs}
+## Порттар тізімін және олар туралы ақпаратты қарау {params[number=1.1;position=prefix;anchor=vnet-ports-view]}
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. Қажетті желінің атауын, содан кейін қажетті ішкі желінің атауын басыңыз.
@@ -27,11 +43,12 @@
 
    Ол туралы ақпарат көрсетіледі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Барлық порттардың тізімін көру үшін пәрменді орындаңыз:
 
@@ -73,17 +90,21 @@ openstack subnet list --help
 openstack port show --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Портты қосу {params[number=1.2;position=prefix;anchor=vnet-ports-add]}
 
-## {heading(Портты қосу)[id=vnet-ports-add]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. Қажетті желінің атауын, содан кейін қажетті ішкі желінің атауын басыңыз.
@@ -97,11 +118,12 @@ openstack port show --help
 
 1. **Портты жасау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Пәрменді орындаңыз:
 
@@ -115,21 +137,25 @@ openstack port show --help
 openstack port create --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Портты қосу немесе өшіру {params[number=1.3;position=prefix;anchor=vnet-ports-on-off]}
 
-## {heading(Портты қосу немесе өшіру)[id=vnet-ports-on-off]}
+### Портты қосу {params[number=1.3.1;position=prefix;anchor=vnet-ports-on]}
 
-### {heading(Портты қосу)[id=vnet-ports-on]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірнеше өшірілген портты бірден қоса аласыз.
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. Қажетті желінің атауын, содан кейін қажетті ішкі желінің атауын басыңыз.
@@ -147,13 +173,14 @@ openstack port create --help
         1. Қажетті порт үшін ![ ](../../../../assets/more-icon.svg "inline") белгішесін басып, **Портты қосу** тармағын таңдаңыз.
         1. Операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
 
-1. {linkto(#vnet-ports-view)[text=Қажетті порттың атауын немесе идентификаторын алыңыз]}.
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+
+1. [Қажетті порттың атауын немесе идентификаторын алыңыз](#vnet-ports-view).
 
 1. Пәрменді орындаңыз:
 
@@ -167,21 +194,25 @@ openstack port create --help
 openstack port set --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Портты өшіру)[id=vnet-ports-off]}
+### Портты өшіру {params[number=1.3.2;position=prefix;anchor=vnet-ports-off]}
 
 Өшірілген порт ешқандай трафикті өткізбейді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірнеше қосылған портты бірден өшіре аласыз.
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. Қажетті желінің атауын, содан кейін қажетті ішкі желінің атауын басыңыз.
@@ -199,13 +230,14 @@ openstack port set --help
         1. Қажетті порт үшін ![ ](../../../../assets/more-icon.svg "inline") белгішесін басып, **Портты өшіру** тармағын таңдаңыз.
         1. Операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
 
-1. {linkto(#vnet-ports-view)[text=Қажетті порттың атауын немесе идентификаторын алыңыз]}.
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+
+1. [Қажетті порттың атауын немесе идентификаторын алыңыз](#vnet-ports-view).
 
 1. Пәрменді орындаңыз:
 
@@ -219,17 +251,21 @@ openstack port set --help
 openstack port set --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Портты өңдеу {params[number=1.4;position=prefix;anchor=vnet-ports-edit]}
 
-## {heading(Портты өңдеу)[id=vnet-ports-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. Қажетті желінің атауын, содан кейін — қажетті ішкі желінің атауын басыңыз.
@@ -243,13 +279,14 @@ openstack port set --help
 
 1. **Өзгерістерді сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
 
-1. {linkto(#vnet-ports-view)[text=Қажетті порттың атауын немесе идентификаторын алыңыз]}.
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+
+1. [Қажетті порттың атауын немесе идентификаторын алыңыз](#vnet-ports-view).
 
 1. Порт параметрлерін өзгертіңіз:
 
@@ -277,33 +314,106 @@ openstack port set --help
 openstack port set --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Порт үшін қауіпсіздік топтарын баптау {params[number=1.5;position=prefix;anchor=vnet-ports-sg-manage]}
 
-## {heading(Порт үшін қауіпсіздік топтарын баптау)[id=vnet-ports-sg-manage]}
+### Топты портқа тағайындау {params[number=1.5.1;position=prefix;anchor=vnet-ports-sg-set]}
 
-### {heading(Топты портқа тағайындау)[id=vnet-ports-sg-set]}
 
-{include(../../../../_includes/_sg-port-set.md)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-### {heading(Топты порттан ажырату)[id=vnet-ports-sg-unset]}
 
-{include(../../../../_includes/_sg-port-unset.md)}
 
-{ifdef(public)}
+1. OpenStack клиентінің [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+1. Қажетті порттың [атауын немесе идентификаторын алыңыз](../../../../networks/vnet/instructions/ports#vnet-ports-view).
+1. Қажетті қауіпсіздік тобының [атауын немесе идентификаторын алыңыз](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view).
+1. Қауіпсіздік тобын портқа тағайындаңыз:
 
-## {heading(Порт үшін IP Source Guard баптау)[id=vnet-ports-ip-source-guard-manage]}
+     ```console
+
+     openstack port set --security-group <ИМЯ_ИЛИ_ID_ГРУППЫ> <ИМЯ_ИЛИ_ID_ПОРТА>
+
+     ```
+
+</tabpanel>
+</tabs>
+
+
+### Топты порттан ажырату {params[number=1.5.2;position=prefix;anchor=vnet-ports-sg-unset]}
+
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. OpenStack клиентінің [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+1. Қажетті порттың [атауын немесе идентификаторын алыңыз](../../../../networks/vnet/instructions/ports#vnet-ports-view).
+1. Қажетті қауіпсіздік тобының [атауын немесе идентификаторын алыңыз](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view).
+1. Порттан ажыратыңыз:
+
+    <tabs>
+    <tablist>
+    <tab>Одну группу безопасности</tab>
+    <tab>Все группы безопасности</tab>
+    </tablist>
+    <tabpanel>
+    
+    
+
+    ```console
+
+    openstack port unset --security-group <ИМЯ_ИЛИ_ID_ГРУППЫ> <ИМЯ_ИЛИ_ID_ПОРТА>
+
+    ```
+
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
+
+    ```console
+
+    openstack port set --no-security-group <ИМЯ_ИЛИ_ID_ПОРТА>
+
+    ```
+
+    
+    
+    </tabpanel>
+    </tabs>
+
+</tabpanel>
+</tabs>
+
+
+
+## Порт үшін IP Source Guard баптау {params[number=1.6;position=prefix;anchor=vnet-ports-ip-source-guard-manage]}
 
 Бұл механизм бастапқы IP мекенжайы `allowed-address` тізімінде қамтылған трафиктің ғана порттан шығуына рұқсат береді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
 
-1. {linkto(#vnet-ports-view)[text=Қажетті порттың атауын немесе идентификаторын алыңыз]}.
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+
+1. [Қажетті порттың атауын немесе идентификаторын алыңыз](#vnet-ports-view).
 
 1. Бір бастапқы IP мекенжайын қосу үшін пәрменді орындаңыз:
 
@@ -331,25 +441,30 @@ openstack port set --help
 openstack port unset --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Портты жою {params[number=1.7;position=prefix;anchor=vnet-ports-delete]}
 
-{/ifdef}
+<info>
 
-## {heading(Портты жою)[id=vnet-ports-delete]}
 
-{note:info}
 Егер портты маршрутизатор пайдаланып тұрса, оны жою мүмкін емес.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 Бұл топтық операция: қажет болса, жалаушалар арқылы бірнеше портты бірден жоя аласыз.
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. **Виртуалды желілер** → **Желілер** бөліміне өтіңіз.
 1. Қажетті желінің атауын, содан кейін қажетті ішкі желінің атауын басыңыз.
@@ -367,13 +482,14 @@ openstack port unset --help
         1. Қажетті порт үшін ![ ](../../../../assets/more-icon.svg "inline") белгішесін басып, **Портты жою** тармағын таңдаңыз.
         1. Операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
 
-1. {linkto(#vnet-ports-view)[text=Қажетті порттың атауын немесе идентификаторын алыңыз]}.
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+
+1. [Қажетті порттың атауын немесе идентификаторын алыңыз](#vnet-ports-view).
 
 1. Пәрменді орындаңыз:
 
@@ -387,6 +503,5 @@ openstack port unset --help
 openstack port delete --help
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -2,14 +2,22 @@
 
 Рекомендуемый способ создания образа — с помощью Packer.
 
-{note:warn}
+<warn>
+
+
 
 Перед публикацией сервиса на Marketplace образ вашего image-based приложения будет [опубликован](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_upload/ibservice_upload_publish_image) в VK Cloud. На основе публичного образа будут развертываться инстансы вашего приложения у пользователей, подключивших его через Marketplace. Данные образа будут общедоступными.
 
-{/note}
+</warn>
 
-{tabs}
-{tab(Создание с помощью Packer)}
+<tabs>
+<tablist>
+<tab>Создание с помощью Packer</tab>
+<tab>Создание через личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Установите Packer:
 
@@ -26,33 +34,48 @@
 
    На [официальном сайте OpenStack](https://docs.openstack.org/image-guide/obtain-images.html) размещены ссылки на образы некоторых ОС, поддерживающих работу с облачными платформами.
 
-   {note:info}
+   <info>
+
+   
 
    Чтобы не загружать самостоятельно базовый образ в облачную платформу, используйте уже загруженные в VK Cloud. Список доступных образов ОС приведен в таблице раздела [Аргумент target_os](/ru/tools-for-using-services/vendor-account/manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data#target_os). В этом случае сразу переходите к созданию packer-файла.
 
-   {/note}
+   
+
+   </info>
 
 1. Конвертируйте базовый образ в формат `RAW`:
 
    1. Установите утилиту [qemu-img](https://www.qemu.org/docs/master/tools/qemu-img.html) на локальный компьютер:
 
-      {tabs}
-      {tab(Для образов на базе RHEL (CentOS, AlmaLinux, Rocky Linux))}
+      <tabs>
+      <tablist>
+      <tab>Для образов на базе RHEL (CentOS, AlmaLinux, Rocky Linux)</tab>
+      <tab>Для образов на базе Debian (Ubuntu)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       sudo yum install qemu-img
       ```
 
-      {/tab}
-
-      {tab(Для образов на базе Debian (Ubuntu))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       sudo apt install qemu-utils
       ```
 
-      {/tab}
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Запустите конвертацию файла с помощью команды:
 
@@ -95,7 +118,9 @@
    1. Создайте packer-файл с именем `<ИМЯ_ОС>.pkr.hcl`. Например, `altlinux.pkr.hcl`.
    1. В файле опишите конфигурацию ВМ, на базе которой будет создан образ. Описание синтаксиса конфигурационного файла — на [официальном сайте Packer](https://developer.hashicorp.com/packer/docs/templates/hcl_templates).
 
-      {cut(Пример конфигурации ВМ с ОС Alt Linux P9 и развертыванием image-based приложения из плейбука Ansible)}
+      <details>
+      <summary>Пример конфигурации ВМ с ОС Alt Linux P9 и развертыванием image-based приложения из плейбука Ansible</summary>
+
       ```console
       # ID сети
       variable "network_id" {
@@ -153,13 +178,18 @@
         }
       }
       ```
-      {/cut}
+      
+      </details>
 
-      {note:info}
+      <info>
+
+      
 
       Если требуется отправлять метрики в сервис Cloud Monitoring, в конфигурации ВМ опишите [установку агента мониторинга](/ru/tools-for-using-services/vendor-account/manage-apps/ib_cloud_monitoring).
 
-      {/note}
+      
+
+      </info>
 
       Имя пользователя ОС, которое указывается в аргументах `ssh_username` и `user` конфигурации, зависит от операционной системы. Список имен приведен в разделе [Подключение к ВМ Linux](/ru/computing/iaas/instructions/vm/vm-connect/vm-connect-nix).
 
@@ -203,9 +233,10 @@
 
    1. В личном кабинете VK Cloud перейдите на вкладку **Облачные вычисления** → **Образы** и убедитесь, что в списке образов появился образ ВМ сервиса.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Создание через личный кабинет)}
+
 
 1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 1. Создайте ВМ:
@@ -214,11 +245,15 @@
    1. Нажмите кнопку **Добавить**.
    1. В форме создания ВМ задайте параметры виртуальной машины.
 
-      {note:warn}
+      <warn>
+
+      
 
       ОС должна удовлетворять [требованиям к образу ВМ сервиса](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/image_based#image_based_req_image).
 
-      {/note}
+      
+
+      </warn>
 
    1. Подтвердите создание ВМ.
 
@@ -251,8 +286,14 @@
 
 1. Очистите ВМ от чувствительных данных с помощью команд:
 
-   {tabs}
-   {tab(Для ОС RHEL (CentOS, AlmaLinux, Rocky Linux))}
+   <tabs>
+   <tablist>
+   <tab>Для ОС RHEL (CentOS, AlmaLinux, Rocky Linux)</tab>
+   <tab>Для ОС Debian (Ubuntu)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
       ```console
       # Очистить логи cloud-init
@@ -278,8 +319,12 @@
       $ sudo sync
       ```
 
-   {/tab}
-   {tab(Для ОС Debian (Ubuntu))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
       ```console
       # Очистить логи cloud-init
@@ -304,8 +349,10 @@
       $ sudo sync
       ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Остановите ВМ:
 
@@ -325,5 +372,5 @@
    1. Укажите имя для образа.
    1. Подтвердите создание образа. ID созданного образа ВМ сервиса будет отображаться в строке этого образа.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,1 +1,1 @@
-# {heading(Вычисления)[id=computing]}
+# Вычисления {params[number=1;position=prefix;anchor=computing]}

@@ -1,5 +1,3 @@
-# {heading(Пошаговые инструкции)[id=s3-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=s3-instructions]}
 
-{ifdef(public)}
-Стандартные операции для управления объектным хранилищем {var(s3)} и его ресурсами.
-{/ifdef}
+Стандартные операции для управления объектным хранилищем VK Object Storage и его ресурсами.

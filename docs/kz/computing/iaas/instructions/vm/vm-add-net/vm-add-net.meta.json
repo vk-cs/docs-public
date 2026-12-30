@@ -1,19 +1,8 @@
 {
-  "title": "ВМ-ге желіні қосу",
-  "sectionTitle": "ВМ-ге желіні қосу",
-  "shortDescription": "Портты қалай құруға және желіні ВМ-ге қосуға болады",
-  "metaDescription": "ВМ-ге желіні қосу",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "03ba03da-5d22-4d12-a852-72b089330042"
+    "title": "ВМ-ге желіні қосу",
+    "sectionTitle": "ВМ-ге желіні қосу",
+    "shortDescription": "Портты қалай құруға және желіні ВМ-ге қосуға болады",
+    "metaDescription": "ВМ-ге желіні қосу",
+    "icon": "",
+    "weight": 4
 }

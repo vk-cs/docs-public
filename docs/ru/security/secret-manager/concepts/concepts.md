@@ -1,1 +1,1 @@
-# {heading(Концепции)[id=sm-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=sm-concepts]}

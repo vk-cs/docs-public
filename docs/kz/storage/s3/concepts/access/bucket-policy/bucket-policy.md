@@ -1,14 +1,21 @@
-# {heading(Кіру саясаттары (bucket policy))[id=s3-concepts-bucket-policy]}
+# Кіру саясаттары (bucket policy) {params[number=1;position=prefix;anchor=s3-concepts-bucket-policy]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-_Кіру саясаты (bucket policy)_ — {linkto(../../about#s3-concepts-about-bucket)[text=бакеттің]} мазмұны мен баптауларына кіруді басқару тәсілі. {linkto(../s3-acl#s3-concepts-acl)[text=Кіруді басқару тізімімен (ACL)]} салыстырғанда, кіру саясаты болжамды және икемді кіру моделін ұсынады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+_Кіру саясаты (bucket policy)_ — [бакеттің](../../about#s3-concepts-about-bucket) мазмұны мен баптауларына кіруді басқару тәсілі. [Кіруді басқару тізімімен (ACL)](../s3-acl#s3-concepts-acl) салыстырғанда, кіру саясаты болжамды және икемді кіру моделін ұсынады.
 
 Кіру саясаты мен ACL-ді бірлесіп қолдану `OwnershipControls` бакет параметрімен реттеледі, оның екі режимі бар:
 - `BucketOwnerEnforced` — тек кіру саясаты қолданылады, ACL қолданылмайды (өшірілген). Құқықтарды бір жерде икемді басқарудың ұсынылатын тәсілі.
 - `BucketOwnerPreferred` — алдымен саясат бойынша кіру тексеріледі, содан кейін ACL тексеріледі. Мысалы, кері үйлесімділікті сақтау жағдайында қолданылуы мүмкін. Әдепкі бойынша қосулы.
 
-`BucketOwnerPreferred` режимін қолдану кіру саясаты мен ACL арасында қақтығыстар тудыруы мүмкін. Мүмкіндігінше бакет баптауларында ACL-ді {linkto(../../../instructions/access-management/bucket-policy#s3-instructions-bucket-acl-enable-and-disable)[text=өшіру]} ұсынылады, содан кейін `OwnershipControls` режимі `BucketOwnerEnforced` режиміне өзгертіледі.
+`BucketOwnerPreferred` режимін қолдану кіру саясаты мен ACL арасында қақтығыстар тудыруы мүмкін. Мүмкіндігінше бакет баптауларында ACL-ді [өшіру](../../../instructions/access-management/bucket-policy#s3-instructions-bucket-acl-enable-and-disable) ұсынылады, содан кейін `OwnershipControls` режимі `BucketOwnerEnforced` режиміне өзгертіледі.
 
 Кіру саясатын қолдану мысалдары:
 
@@ -17,7 +24,7 @@ _Кіру саясаты (bucket policy)_ — {linkto(../../about#s3-concepts-ab
 - жеке пайдаланушыларға немесе жобаларға кіру құқықтарын тағайындау;
 - IP-адрестер, жол префикстері немесе басқа шарттар бойынша кіруді шектеу.
 
-## {heading(Конфигурация)[id=s3-concepts-bucket-policy-config]}
+## Конфигурация {params[number=1.1;position=prefix;anchor=s3-concepts-bucket-policy-config]}
 
 Кіру саясатының конфигурациясы бір немесе бірнеше ереже қамтитын JSON форматында беріледі.
 
@@ -50,176 +57,229 @@ JSON-файлының құрылымы:
 - `Id` — кіру саясатының бірегей идентификаторы (атауы).
 - `Statement` — кіру саясатының ережелер массиві.
 - `Sid` — ереженің бірегей идентификаторы (атауы).
-- `Action` — ереже қолданылатын {linkto(#s3-concepts-bucket-policy-actions)[text=әрекеттердің]} жолы немесе жолдар массиві.
-- `Effect` — әрекетті орындауға {linkto(#s3-concepts-bucket-policy-effect)[text=рұқсат немесе тыйым]}.
-- `Principal` — ереже қолданылатын {linkto(#s3-concepts-bucket-policy-principal)[text=принципалдардың]} (субъектілердің) жолы немесе жолдар массиві.
-- `Condition` — ереженің қандай {linkto(#s3-concepts-bucket-policy-conditions)[text=шарттарда]} іске қосылатынын анықтайды.
-- `Resource` — ереже орнатылатын {linkto(#s3-concepts-bucket-policy-resources)[text=ресурс]} көрсетілген `arn:aws:s3:::<РЕСУРС>` форматындағы жол немесе жолдар массиві.
+- `Action` — ереже қолданылатын [әрекеттердің](#s3-concepts-bucket-policy-actions) жолы немесе жолдар массиві.
+- `Effect` — әрекетті орындауға [рұқсат немесе тыйым](#s3-concepts-bucket-policy-effect).
+- `Principal` — ереже қолданылатын [принципалдардың](#s3-concepts-bucket-policy-principal) (субъектілердің) жолы немесе жолдар массиві.
+- `Condition` — ереженің қандай [шарттарда](#s3-concepts-bucket-policy-conditions) іске қосылатынын анықтайды.
+- `Resource` — ереже орнатылатын [ресурс](#s3-concepts-bucket-policy-resources) көрсетілген `arn:aws:s3:::<РЕСУРС>` форматындағы жол немесе жолдар массиві.
 
 `Action`, `Effect`, `Principal`, `Condition` және `Resource` параметрлерінің толық сипаттамалары төменде берілген.
 
-## {heading(Әрекеттер)[id=s3-concepts-bucket-policy-actions]}
+## Әрекеттер {params[number=1.2;position=prefix;anchor=s3-concepts-bucket-policy-actions]}
 
-`Action` параметрі бакеттер мен нысандармен қандай әрекеттердің {linkto(#s3-concepts-bucket-policy-effect)[text=рұқсат етілетінін немесе тыйым салынатынын]} анықтайды.
+`Action` параметрі бакеттер мен нысандармен қандай әрекеттердің [рұқсат етілетінін немесе тыйым салынатынын](#s3-concepts-bucket-policy-effect) анықтайды.
 
-[cols="1,2"]
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:AbortMultipartUpload`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Құрамдас жүктеуді тоқтатып, жүктелген бөліктерді өшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:ListMultipartUploadParts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Құрамдас жүктеудің бөліктерін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:ListBucketMultipartUploadParts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттегі аяқталмаған құрамдас жүктеулер тізімін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның мазмұнын сұрау (жүктеп алу)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetObjectVersion`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның нақты нұсқасының мазмұнын сұрау (жүктеп алу)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetObjectAttributes`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның кеңейтілген атрибуттарын сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetObjectVersionAttributes`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның нақты нұсқасының кеңейтілген атрибуттарын сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанды жүктеу немесе қайта жазу (версиялау қосылғанда — жаңа нұсқа жасау)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:DeleteObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанды өшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:DeleteObjectVersion`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның нақты нұсқасын өшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetObjectAcl`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның ACL-ін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetObjectVersionAcl`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның нақты нұсқасының ACL-ін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutObjectAcl`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның ACL-ін орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutObjectVersionAcl`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның нақты нұсқасының ACL-ін орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetObjectTagging`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысан тегтерін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutObjectTagging`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысан тегтерін орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:DeleteObjectTagging`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысан тегтерін өшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetObjectLegalHold`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның мерзімсіз құлыптау күйін тексеру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutObjectLegalHold`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның мерзімсіз құлыптауын орнату немесе алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetObjectRetention`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның уақытша құлыптау күйін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutObjectRetention`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның уақытша құлыптауын орнату немесе өзгерту</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:BypassGovernanceRetention`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Уақытша құлыптауды айналып өту</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:ListBucket`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттегі нысандар тізімін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:ListBucketVersions`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысандар нұсқаларының және өшіру маркерлерінің тізімін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketAcl`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің ACL-ін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutBucketAcl`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің ACL-ін орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketPolicy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің кіру саясатын сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutBucketPolicy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің кіру саясатын орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:DeleteBucketPolicy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің кіру саясатын өшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketPolicyStatus`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Публичтік кіруді көрсететін бакет күйін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketOwnershipControls`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттегі кіруді басқару конфигурациясын сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutBucketOwnershipControls`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттегі кіруді басқару конфигурациясын орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketObjectLockConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет деңгейіндегі нысандарды құлыптау конфигурациясын сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutBucketObjectLockConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет деңгейіндегі нысандарды құлыптау конфигурациясын орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketCORS`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің CORS-конфигурациясын сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutBucketCORS`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің CORS-конфигурациясын орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketWebsite`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің статикалық веб-сайт конфигурациясын сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutBucketWebsite`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің статикалық веб-сайт конфигурациясын орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:DeleteBucketWebsite`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттен статикалық веб-сайт конфигурациясын өшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketNotification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Хабарландырулар конфигурациясын сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutBucketNotification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Хабарландырулар конфигурациясын орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketVersioning`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің версиялау күйін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutBucketVersioning`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің версиялауын қосу немесе уақытша тоқтату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetEncryptionConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттегі шифрлау конфигурациясын сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutEncryptionConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттегі шифрлау конфигурациясын орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetLifecycleConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің өмірлік цикл ережелерін сұрау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:PutLifecycleConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің өмірлік цикл ережелерін орнату немесе қайта жазу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:GetBucketLocation`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің өңірін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3:DeleteBucket`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакетті өшіру</p></td>
+</tr>
+</tbody>
+</table>
 
-|`S3:AbortMultipartUpload`
-|Құрамдас жүктеуді тоқтатып, жүктелген бөліктерді өшіру
+## Рұқсат және тыйым {params[number=1.3;position=prefix;anchor=s3-concepts-bucket-policy-effect]}
 
-|`S3:ListMultipartUploadParts`
-|Құрамдас жүктеудің бөліктерін сұрау
-
-|`S3:ListBucketMultipartUploadParts`
-|Бакеттегі аяқталмаған құрамдас жүктеулер тізімін сұрау
-
-|`S3:GetObject`
-|Нысанның мазмұнын сұрау (жүктеп алу)
-
-|`S3:GetObjectVersion`
-|Нысанның нақты нұсқасының мазмұнын сұрау (жүктеп алу)
-
-|`S3:GetObjectAttributes`
-|Нысанның кеңейтілген атрибуттарын сұрау
-
-|`S3:GetObjectVersionAttributes`
-|Нысанның нақты нұсқасының кеңейтілген атрибуттарын сұрау
-
-|`S3:PutObject`
-|Нысанды жүктеу немесе қайта жазу (версиялау қосылғанда — жаңа нұсқа жасау)
-
-|`S3:DeleteObject`
-|Нысанды өшіру
-
-|`S3:DeleteObjectVersion`
-|Нысанның нақты нұсқасын өшіру
-
-|`S3:GetObjectAcl`
-|Нысанның ACL-ін сұрау
-
-|`S3:GetObjectVersionAcl`
-|Нысанның нақты нұсқасының ACL-ін сұрау
-
-|`S3:PutObjectAcl`
-|Нысанның ACL-ін орнату немесе қайта жазу
-
-|`S3:PutObjectVersionAcl`
-|Нысанның нақты нұсқасының ACL-ін орнату немесе қайта жазу
-
-|`S3:GetObjectTagging`
-|Нысан тегтерін сұрау
-
-|`S3:PutObjectTagging`
-|Нысан тегтерін орнату немесе қайта жазу
-
-|`S3:DeleteObjectTagging`
-|Нысан тегтерін өшіру
-
-|`S3:GetObjectLegalHold`
-|Нысанның мерзімсіз құлыптау күйін тексеру
-
-|`S3:PutObjectLegalHold`
-|Нысанның мерзімсіз құлыптауын орнату немесе алу
-
-|`S3:GetObjectRetention`
-|Нысанның уақытша құлыптау күйін алу
-
-|`S3:PutObjectRetention`
-|Нысанның уақытша құлыптауын орнату немесе өзгерту
-
-|`S3:BypassGovernanceRetention`
-|Уақытша құлыптауды айналып өту
-
-|`S3:ListBucket`
-|Бакеттегі нысандар тізімін сұрау
-
-|`S3:ListBucketVersions`
-|Нысандар нұсқаларының және өшіру маркерлерінің тізімін сұрау
-
-|`S3:GetBucketAcl`
-|Бакеттің ACL-ін сұрау
-
-|`S3:PutBucketAcl`
-|Бакеттің ACL-ін орнату немесе қайта жазу
-
-|`S3:GetBucketPolicy`
-|Бакеттің кіру саясатын сұрау
-
-|`S3:PutBucketPolicy`
-|Бакеттің кіру саясатын орнату немесе қайта жазу
-
-|`S3:DeleteBucketPolicy`
-|Бакеттің кіру саясатын өшіру
-
-|`S3:GetBucketPolicyStatus`
-|Публичтік кіруді көрсететін бакет күйін сұрау
-
-|`S3:GetBucketOwnershipControls`
-|Бакеттегі кіруді басқару конфигурациясын сұрау
-
-|`S3:PutBucketOwnershipControls`
-|Бакеттегі кіруді басқару конфигурациясын орнату немесе қайта жазу
-
-|`S3:GetBucketObjectLockConfiguration`
-|Бакет деңгейіндегі нысандарды құлыптау конфигурациясын сұрау
-
-|`S3:PutBucketObjectLockConfiguration`
-|Бакет деңгейіндегі нысандарды құлыптау конфигурациясын орнату немесе қайта жазу
-
-|`S3:GetBucketCORS`
-|Бакеттің CORS-конфигурациясын сұрау
-
-|`S3:PutBucketCORS`
-|Бакеттің CORS-конфигурациясын орнату немесе қайта жазу
-
-|`S3:GetBucketWebsite`
-|Бакеттің статикалық веб-сайт конфигурациясын сұрау
-
-|`S3:PutBucketWebsite`
-|Бакеттің статикалық веб-сайт конфигурациясын орнату немесе қайта жазу
-
-|`S3:DeleteBucketWebsite`
-|Бакеттен статикалық веб-сайт конфигурациясын өшіру
-
-|`S3:GetBucketNotification`
-|Хабарландырулар конфигурациясын сұрау
-
-|`S3:PutBucketNotification`
-|Хабарландырулар конфигурациясын орнату немесе қайта жазу
-
-|`S3:GetBucketVersioning`
-|Бакеттің версиялау күйін сұрау
-
-|`S3:PutBucketVersioning`
-|Бакеттің версиялауын қосу немесе уақытша тоқтату
-
-|`S3:GetEncryptionConfiguration`
-|Бакеттегі шифрлау конфигурациясын сұрау
-
-|`S3:PutEncryptionConfiguration`
-|Бакеттегі шифрлау конфигурациясын орнату немесе қайта жазу
-
-|`S3:GetLifecycleConfiguration`
-|Бакеттің өмірлік цикл ережелерін сұрау
-
-|`S3:PutLifecycleConfiguration`
-|Бакеттің өмірлік цикл ережелерін орнату немесе қайта жазу
-
-|`S3:GetBucketLocation`
-|Бакеттің өңірін алу
-
-|`S3:DeleteBucket`
-|Бакетті өшіру
-
-|===
-
-## {heading(Рұқсат және тыйым)[id=s3-concepts-bucket-policy-effect]}
-
-{linkto(#s3-concepts-bucket-policy-actions)[text=Әрекеттерге]} рұқсат (`Allow`) немесе тыйым (`Deny`) жасырын (implicit) және ашық (explicit) түрде қолданылуы мүмкін.
-- Жасырын рұқсат (implicit allow): {var(s3)} автоматты түрде орнатылады және барлық ішкі {linkto(#s3-concepts-bucket-policy-principal)[text=принципалдарға]} әдепкі түрде қолданылады.
-- Жасырын тыйым (implicit deny): {var(s3)} автоматты түрде орнатылады және барлық сыртқы {linkto(#s3-concepts-bucket-policy-principal)[text=принципалдарға]} әдепкі түрде қолданылады.
-- Ашық рұқсат (explicit allow): {linkto(../../../instructions/access-management/bucket-policy#s3-instructions-bucket-policy)[text=қолданушы]} қол жетімділік саясаттары арқылы `Effect` параметрі арқылы орнатылады:
+[Әрекеттерге](#s3-concepts-bucket-policy-actions) рұқсат (`Allow`) немесе тыйым (`Deny`) жасырын (implicit) және ашық (explicit) түрде қолданылуы мүмкін.
+- Жасырын рұқсат (implicit allow): VK Object Storage автоматты түрде орнатылады және барлық ішкі [принципалдарға](#s3-concepts-bucket-policy-principal) әдепкі түрде қолданылады.
+- Жасырын тыйым (implicit deny): VK Object Storage автоматты түрде орнатылады және барлық сыртқы [принципалдарға](#s3-concepts-bucket-policy-principal) әдепкі түрде қолданылады.
+- Ашық рұқсат (explicit allow): [қолданушы](../../../instructions/access-management/bucket-policy#s3-instructions-bucket-policy) қол жетімділік саясаттары арқылы `Effect` параметрі арқылы орнатылады:
 
     ```json
     ...
@@ -227,7 +287,7 @@ JSON-файлының құрылымы:
     ...
     ```
 
-- Ашық тыйым (explicit deny): {linkto(../../../instructions/access-management/bucket-policy#s3-instructions-bucket-policy)[text=қолданушы]} қол жетімділік саясаттары арқылы `Effect` параметрі арқылы орнатылады:
+- Ашық тыйым (explicit deny): [қолданушы](../../../instructions/access-management/bucket-policy#s3-instructions-bucket-policy) қол жетімділік саясаттары арқылы `Effect` параметрі арқылы орнатылады:
 
     ```json
     ...
@@ -240,21 +300,29 @@ JSON-файлының құрылымы:
 - ішкі принципалдарға әдепкі бойынша барлық әрекеттер рұқсат етіледі (implicit allow), ал кіру айқын тыйымдармен (explicit deny) шектеледі.
 - сыртқы принципалдарға: әдепкі бойынша барлық әрекеттерге тыйым салынады (implicit deny), ал кіру айқын рұқсаттардың (explicit allow) есебінен кеңейтіледі.
 
-## {heading(Принципалдар)[id=s3-concepts-bucket-policy-principal]}
+## Принципалдар {params[number=1.4;position=prefix;anchor=s3-concepts-bucket-policy-principal]}
 
-  {note:info}
+  <info>
 
-  {var(s3)} [Canonical User ID](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#principal-federated-web-identity) бойынша принципалды идентификациялауды, сондай-ақ [федерация](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#principal-federated-web-identity) құрамындағы принципалды қолдамайды.
+  
 
-  {/note}
+  VK Object Storage [Canonical User ID](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#principal-federated-web-identity) бойынша принципалды идентификациялауды, сондай-ақ [федерация](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html#principal-federated-web-identity) құрамындағы принципалды қолдамайды.
+
+  
+
+  </info>
 
 `Principal` параметрі әрекеттердің дәл кімге рұқсат етілетінін немесе тыйым салынатынын анықтайды. Принципалдардың бірнеше нұсқасы қолдау көрсетіледі.
 
 - Аутентификациясыз публичтік кіру (анонимді). Мысалы, статикалық сайттарды жариялау үшін.
 
-  {note:warn}
-  Қажеттілік болмаса, аутентификациясыз анонимді кіруді {linkto(#s3-concepts-bucket-policy-effect)[text=рұқсат ету]} ұсынылмайды. Ашық жариялау белгілі бір қауіптермен байланысты: деректерді жоғалту, сақтауышқа жағымсыз жүктеулер, конфигурацияны жоспарланбаған өзгерту.
-  {/note}
+  <warn>
+
+  
+  Қажеттілік болмаса, аутентификациясыз анонимді кіруді [рұқсат ету](#s3-concepts-bucket-policy-effect) ұсынылмайды. Ашық жариялау белгілі бір қауіптермен байланысты: деректерді жоғалту, сақтауышқа жағымсыз жүктеулер, конфигурацияны жоспарланбаған өзгерту.
+  
+
+  </warn>
 
   ```json
   ...
@@ -262,7 +330,7 @@ JSON-файлының құрылымы:
   ...
   ```
 
-- Жоба бойынша кіру — саясат {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} жобасының пайдаланушыларына және сервистік есеп жазбаларына қолданылады.
+- Жоба бойынша кіру — саясат VK Cloud жобасының пайдаланушыларына және сервистік есеп жазбаларына қолданылады.
 
   ```json
   ...
@@ -272,9 +340,9 @@ JSON-файлының құрылымы:
   ...
   ```
 
-  Мұнда `<ID_ПРОЕКТА>` — саясат қолданылатын жобаның идентификаторы. Ол өзіндік жобаны да, {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} басқа жобаны да көрсете алады.
+  Мұнда `<ID_ПРОЕКТА>` — саясат қолданылатын жобаның идентификаторы. Ол өзіндік жобаны да, VK Cloud басқа жобаны да көрсете алады.
 
-- {var(s3)} белгілі бір аккаунтына кіруді беру.
+- VK Object Storage белгілі бір аккаунтына кіруді беру.
 
   ```json
   ...
@@ -286,8 +354,8 @@ JSON-файлының құрылымы:
 
   Мұнда:
 
-    - `<ID_ПРОЕКТА>` — саясат қолданылатын жобаның идентификаторы. Ол өзіндік жобаны да, {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} басқа жобаны да көрсете алады.
-    - `<АККАУНТ_S3>` — {var(s3)} аккаунтының атауы.
+    - `<ID_ПРОЕКТА>` — саясат қолданылатын жобаның идентификаторы. Ол өзіндік жобаны да, VK Cloud басқа жобаны да көрсете алады.
+    - `<АККАУНТ_S3>` — VK Object Storage аккаунтының атауы.
 
 - Сервистік есеп жазбасы арқылы қосымшаларға немесе сервистерге кіру.
 
@@ -301,10 +369,10 @@ JSON-файлының құрылымы:
 
   Мұнда:
 
-    - `<ID_ПРОЕКТА>` — саясат қолданылатын жобаның идентификаторы. Ол өзіндік жобаны да, {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} басқа жобаны да көрсете алады.
-    - `<СЕРВИСНЫЙ_ПОЛЬЗОВАТЕЛЬ>` — {var(s3)} үшін арналған {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} сервистік пайдаланушының атауы.
+    - `<ID_ПРОЕКТА>` — саясат қолданылатын жобаның идентификаторы. Ол өзіндік жобаны да, VK Cloud басқа жобаны да көрсете алады.
+    - `<СЕРВИСНЫЙ_ПОЛЬЗОВАТЕЛЬ>` — VK Object Storage үшін арналған VK Cloud сервистік пайдаланушының атауы.
 
-- {var(s3)} префикстік кілті:
+- VK Object Storage префикстік кілті:
 
   ```json
   ...
@@ -317,73 +385,95 @@ JSON-файлының құрылымы:
   Мұнда:
 
     - `<ID_ПРОЕКТА>` — саясат қолданылатын жобаның идентификаторы. Жобадағы бакеттердің біріне байланған тек префикстік кілттер қолдау көрсетіледі.
-    - `<ПРЕФИКСНЫЙ_КЛЮЧ>` — {var(s3)} префикстік кілтінің атауы.
+    - `<ПРЕФИКСНЫЙ_КЛЮЧ>` — VK Object Storage префикстік кілтінің атауы.
 
-## {heading(Шарттар)[id=s3-concepts-bucket-policy-conditions]}
+## Шарттар {params[number=1.5;position=prefix;anchor=s3-concepts-bucket-policy-conditions]}
 
-`Condition` параметрі ереженің қандай шарттарда іске қосылатынын анықтайды. Екі параметр көмегімен беріледі: {linkto(#s3-concepts-bucket-policy-conditions-operator)[text=оператор]} және {linkto(#s3-concepts-bucket-policy-conditions-keys)[text=кілт]}.
+`Condition` параметрі ереженің қандай шарттарда іске қосылатынын анықтайды. Екі параметр көмегімен беріледі: [оператор](#s3-concepts-bucket-policy-conditions-operator) және [кілт](#s3-concepts-bucket-policy-conditions-keys).
 
-### {heading(Операторлар)[id=s3-concepts-bucket-policy-conditions-operator]}
+### Операторлар {params[number=1.5.1;position=prefix;anchor=s3-concepts-bucket-policy-conditions-operator]}
 
 `Condition` блогының ішінде көрсетіледі және мәндердің тексерудің қалай өтетінін анықтайды.
 
-[cols="1,5"]
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 83.3334%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`StringEquals`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шарт кілтінің жолдық мәнінің көрсетілген мәнге (немесе тізімдегі мәндердің біріне) қатаң сәйкестігін тексеру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`StringNotEquals`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шарт кілтінің жолдық мәнінің көрсетілген мәнге сәйкес келмеуін (немесе тізімдегі ешбір мәнге сәйкес келмеуін) тексеру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NumericEquals`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шарт кілтінің сандық мәнінің көрсетілген санға (немесе тізімдегі сандардың біріне) қатаң сәйкестігін тексеру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NumericLessThan`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шарт кілтінің сандық мәні көрсетілген саннан кіші болса — ақиқат</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DateEquals`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Күні мен уақытының мәні [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) форматындағы көрсетілген мәнге тең болса — ақиқат</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`IpAddress`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұраныс көзінің IP-адресі көрсетілген IPv4 немесе IPv6 CIDR-диапазонына кірсе — ақиқат</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NotIpAddress`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұраныс көзінің IP-адресі көрсетілген IPv4 немесе IPv6 CIDR-диапазонына кірмесе — ақиқат</p></td>
+</tr>
+</tbody>
+</table>
 
-|`StringEquals`
-|Шарт кілтінің жолдық мәнінің көрсетілген мәнге (немесе тізімдегі мәндердің біріне) қатаң сәйкестігін тексеру
+### Кілттер {params[number=1.5.2;position=prefix;anchor=s3-concepts-bucket-policy-conditions-keys]}
 
-|`StringNotEquals`
-|Шарт кілтінің жолдық мәнінің көрсетілген мәнге сәйкес келмеуін (немесе тізімдегі ешбір мәнге сәйкес келмеуін) тексеру
+[Оператордың](#s3-concepts-bucket-policy-conditions-operator) ішінде кілт/мән форматында көрсетіледі.
 
-|`NumericEquals`
-|Шарт кілтінің сандық мәнінің көрсетілген санға (немесе тізімдегі сандардың біріне) қатаң сәйкестігін тексеру
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 36.3636%;">
+<col style="width: 63.6364%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3:object-lock-legal-hold`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның мерзімсіз құлыптау күйі. Мерзімсіз құлыптау қосулы болуына байланысты операцияларды рұқсат етеді немесе тыйым салады. Мүмкін мәндер: `ON`, `OFF`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3:object-lock-mode`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның уақытша құлыптау режимі. Ұстау режиміне байланысты операцияларды бақылау үшін қолданылады. Мүмкін мәндер: `GOVERNANCE`, `COMPLIANCE`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3:object-lock-remaining-retention-days`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысанның уақытша құлыптауы аяқталғанға дейінгі қалған күндер саны. Құлыптаудың қалған күндер санына байланысты операцияларды бақылау үшін қолданылады. 0 және одан үлкен сандық мәндер қолдау көрсетіледі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3:object-lock-retain-until-date`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нысан ұсталатын күн мен уақыт, [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) форматында. Құлыптау аяқталу күніне байланысты операцияларды бақылау үшін қолданылады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`aws:SourceIp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сұраныс келген клиенттің IP-адресі. IPv4 немесе IPv6 CIDR-диапазондары бойынша кіруді шектеу үшін қолданылады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3:x-amz-server-side-encryption`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шифрлау алгоритмі. [SSE-S3](../../encryption#s3-concepts-encryption-process-sse-s3) шифрлауынсыз қоймаға жүктеуді шектеу үшін қолданылады. Мүмкін мән: `AES256`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`s3:x-amz-server-side-encryption-customer-algorithm`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Шифрлау алгоритмі. [SSE-C](../../encryption#s3-concepts-encryption-process-sse-c) шифрлауынсыз қоймаға жүктеуді шектеу үшін қолданылады. Мүмкін мән: `AES256`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`NumericLessThan`
-|Шарт кілтінің сандық мәні көрсетілген саннан кіші болса — ақиқат
-
-|`DateEquals`
-|Күні мен уақытының мәні [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) форматындағы көрсетілген мәнге тең болса — ақиқат
-
-|`IpAddress`
-|Сұраныс көзінің IP-адресі көрсетілген IPv4 немесе IPv6 CIDR-диапазонына кірсе — ақиқат
-
-|`NotIpAddress`
-|Сұраныс көзінің IP-адресі көрсетілген IPv4 немесе IPv6 CIDR-диапазонына кірмесе — ақиқат
-
-|===
-
-### {heading(Кілттер)[id=s3-concepts-bucket-policy-conditions-keys]}
-
-{linkto(#s3-concepts-bucket-policy-conditions-operator)[text=Оператордың]} ішінде кілт/мән форматында көрсетіледі.
-
-[cols="4,7"]
-|===
-
-|`s3:object-lock-legal-hold`
-|Нысанның мерзімсіз құлыптау күйі. Мерзімсіз құлыптау қосулы болуына байланысты операцияларды рұқсат етеді немесе тыйым салады. Мүмкін мәндер: `ON`, `OFF`
-
-|`s3:object-lock-mode`
-|Нысанның уақытша құлыптау режимі. Ұстау режиміне байланысты операцияларды бақылау үшін қолданылады. Мүмкін мәндер: `GOVERNANCE`, `COMPLIANCE`
-
-|`s3:object-lock-remaining-retention-days`
-|Нысанның уақытша құлыптауы аяқталғанға дейінгі қалған күндер саны. Құлыптаудың қалған күндер санына байланысты операцияларды бақылау үшін қолданылады. 0 және одан үлкен сандық мәндер қолдау көрсетіледі
-
-|`s3:object-lock-retain-until-date`
-|Нысан ұсталатын күн мен уақыт, [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) форматында. Құлыптау аяқталу күніне байланысты операцияларды бақылау үшін қолданылады
-
-|`aws:SourceIp`
-|Сұраныс келген клиенттің IP-адресі. IPv4 немесе IPv6 CIDR-диапазондары бойынша кіруді шектеу үшін қолданылады
-
-|`s3:x-amz-server-side-encryption`
-|Шифрлау алгоритмі. {linkto(../../encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} шифрлауынсыз қоймаға жүктеуді шектеу үшін қолданылады. Мүмкін мән: `AES256`
-
-|`s3:x-amz-server-side-encryption-customer-algorithm`
-|Шифрлау алгоритмі. {linkto(../../encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} шифрлауынсыз қоймаға жүктеуді шектеу үшін қолданылады. Мүмкін мән: `AES256`
-
-|===
-
-## {heading(Ресурстар)[id=s3-concepts-bucket-policy-resources]}
+## Ресурстар {params[number=1.6;position=prefix;anchor=s3-concepts-bucket-policy-resources]}
 
 `Resource` параметрі мыналарды қамтуы мүмкін:
 - бакетке көрсететін жол:
@@ -427,9 +517,9 @@ JSON-файлының құрылымы:
 
   Бұл жағдайда бакеттерге арналған әрекеттер тек бакеттерге қолданылады, ал нысандарға арналған әрекеттер — тек нысандарға қолданылады.
 
-## {heading(Конфигурация мысалдары)[id=s3-concepts-bucket-policy-examples]}
+## Конфигурация мысалдары {params[number=1.7;position=prefix;anchor=s3-concepts-bucket-policy-examples]}
 
-- Объекттерді тек көрсетілген IP-адрестер диапазонынан анонимді пайдаланушыларға (сыртқы {linkto(#s3-concepts-bucket-policy-effect)[text=принципалдарға]}) жүктеп алуға рұқсат беру:
+- Объекттерді тек көрсетілген IP-адрестер диапазонынан анонимді пайдаланушыларға (сыртқы [принципалдарға](#s3-concepts-bucket-policy-effect)) жүктеп алуға рұқсат беру:
 
   ```json
   {
@@ -451,7 +541,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Объекттерді көрсетілген IP-адрестен жүктеп алуды белгілі бір пайдаланушыға (ішкі {linkto(#s3-concepts-bucket-policy-effect)[text=принципалға]}) тыйым салу:
+- Объекттерді көрсетілген IP-адрестен жүктеп алуды белгілі бір пайдаланушыға (ішкі [принципалға](#s3-concepts-bucket-policy-effect)) тыйым салу:
 
   ```json
   {
@@ -475,7 +565,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Кейбір пайдаланушыларға (басқа `mcs9876543210` жобасының сыртқы {linkto(#s3-concepts-bucket-policy-effect)[text=принципалдарына]}) белгілі бір префиксті объекттерге толық қолжетімділік беру:
+- Кейбір пайдаланушыларға (басқа `mcs9876543210` жобасының сыртқы [принципалдарына](#s3-concepts-bucket-policy-effect)) белгілі бір префиксті объекттерге толық қолжетімділік беру:
 
   ```json
   {
@@ -527,7 +617,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Пайдаланушыларға немесе сервистік аккаунттарға (басқа `mcs9876543210` жобасының сыртқы {linkto(#s3-concepts-bucket-policy-effect)[text=принципалдарына]}) белгілі бір префиксті объекттерге толық қолжетімділік беру:
+- Пайдаланушыларға немесе сервистік аккаунттарға (басқа `mcs9876543210` жобасының сыртқы [принципалдарына](#s3-concepts-bucket-policy-effect)) белгілі бір префиксті объекттерге толық қолжетімділік беру:
 
   ```json
   {
@@ -558,7 +648,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Пайдаланушыларға немесе сервистік аккаунттарға (басқа `mcs9876543210` жобасының сыртқы {linkto(#s3-concepts-bucket-policy-effect)[text=принципалдарына]}) объекттерді тек белгілі бір IP-адрестерден жазуға рұқсат беру:
+- Пайдаланушыларға немесе сервистік аккаунттарға (басқа `mcs9876543210` жобасының сыртқы [принципалдарына](#s3-concepts-bucket-policy-effect)) объекттерді тек белгілі бір IP-адрестерден жазуға рұқсат беру:
 
   ```json
   {
@@ -582,7 +672,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Кез келген объектті жүктеп алуды және осы тыйымды айналып өтуді белгілі бір пайдаланушыға (ішкі {linkto(#s3-concepts-bucket-policy-effect)[text=принципалға]}) тыйым салу:
+- Кез келген объектті жүктеп алуды және осы тыйымды айналып өтуді белгілі бір пайдаланушыға (ішкі [принципалға](#s3-concepts-bucket-policy-effect)) тыйым салу:
 
   ```json
   {
@@ -617,7 +707,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Кез келген объектті жоюды және осы тыйымды айналып өтуді белгілі бір пайдаланушыға (ішкі {linkto(#s3-concepts-bucket-policy-effect)[text=принципалға]}) тыйым салу:
+- Кез келген объектті жоюды және осы тыйымды айналып өтуді белгілі бір пайдаланушыға (ішкі [принципалға](#s3-concepts-bucket-policy-effect)) тыйым салу:
 
   ```json
   {
@@ -666,7 +756,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Объекттерді блоктау мерзімін орнатуға немесе өзгертуге белгілі бір пайдаланушыға (басқа `mcs9876543210` жобасының сыртқы {linkto(#s3-concepts-bucket-policy-effect)[text=принципалына]}) рұқсат беру, егер сұралған мерзім 10 күннен аспаса:
+- Объекттерді блоктау мерзімін орнатуға немесе өзгертуге белгілі бір пайдаланушыға (басқа `mcs9876543210` жобасының сыртқы [принципалына](#s3-concepts-bucket-policy-effect)) рұқсат беру, егер сұралған мерзім 10 күннен аспаса:
 
   ```json
   {
@@ -692,7 +782,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Бакетке қолжетімділікті пайдаланушыға (ішкі {linkto(#s3-concepts-bucket-policy-effect)[text=принципалға]}) толықтай тыйым салу:
+- Бакетке қолжетімділікті пайдаланушыға (ішкі [принципалға](#s3-concepts-bucket-policy-effect)) толықтай тыйым салу:
 
   ```json
   {
@@ -714,7 +804,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Пайдаланушыға (басқа `mcs9876543210` жобасының сыртқы {linkto(#s3-concepts-bucket-policy-effect)[text=принципалына]}) тек өзінің бакетінің нұсқалар тізімін (тарихын) көруге рұқсат беру:
+- Пайдаланушыға (басқа `mcs9876543210` жобасының сыртқы [принципалына](#s3-concepts-bucket-policy-effect)) тек өзінің бакетінің нұсқалар тізімін (тарихын) көруге рұқсат беру:
 
   ```json
   {
@@ -736,7 +826,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Белгілі бір бакет, объект, префикс үшін ережелер жинағын сыртқы және ішкі {linkto(#s3-concepts-bucket-policy-effect)[text=принципалдарға]} орнату:
+- Белгілі бір бакет, объект, префикс үшін ережелер жинағын сыртқы және ішкі [принципалдарға](#s3-concepts-bucket-policy-effect) орнату:
 
   ```json
   {
@@ -813,7 +903,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Мерзімсіз объекттерді блоктауды өзгертуді белгілі бір пайдаланушыға (ішкі {linkto(#s3-concepts-bucket-policy-effect)[text=принципалға]}) тыйым салу, егер ол қосылған болса:
+- Мерзімсіз объекттерді блоктауды өзгертуді белгілі бір пайдаланушыға (ішкі [принципалға](#s3-concepts-bucket-policy-effect)) тыйым салу, егер ол қосылған болса:
 
   ```json
   {
@@ -839,7 +929,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Уақытша объекттерді блоктауды өзгертуді, онда `GOVERNANCE` режимі орнатылған, белгілі бір пайдаланушыға (ішкі {linkto(#s3-concepts-bucket-policy-effect)[text=принципалға]}) тыйым салу:
+- Уақытша объекттерді блоктауды өзгертуді, онда `GOVERNANCE` режимі орнатылған, белгілі бір пайдаланушыға (ішкі [принципалға](#s3-concepts-bucket-policy-effect)) тыйым салу:
 
   ```json
   {
@@ -866,7 +956,7 @@ JSON-файлының құрылымы:
   }
   ```
 
-- Объекттерді сақтау мерзімін орнатуға пайдаланушыларға (басқа `mcs9876543210` жобасының сыртқы {linkto(#s3-concepts-bucket-policy-effect)[text=принципалдарына]}) рұқсат беру, егер сұралған күн `2026-09-17` болса:
+- Объекттерді сақтау мерзімін орнатуға пайдаланушыларға (басқа `mcs9876543210` жобасының сыртқы [принципалдарына](#s3-concepts-bucket-policy-effect)) рұқсат беру, егер сұралған күн `2026-09-17` болса:
 
   ```json
   {

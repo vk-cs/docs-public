@@ -1,4 +1,4 @@
-# {heading(Настройка федерации удостоверений через Active Directory)[id=iam-ad-fim]}
+# Настройка федерации удостоверений через Active Directory {params[number=1;position=prefix;anchor=iam-ad-fim]}
 
 К VK Cloud можно подключить ваш поставщик удостоверений (Identity Provider). Это позволит вашим сотрудникам заходить в VK Cloud без ввода логина и пароля, используя корпоративные аутентификационные данные поставщика удостоверений. Такой режим называется федерация удостоверений.
 
@@ -6,26 +6,48 @@
 
 Далее будет показана настройка федерации удостоверений для входа в VK Cloud на примере [службы федерации Active Directory](https://learn.microsoft.com/ru-ru/windows-server/identity/ad-fs/ad-fs-overview) (AD FS).
 
-{note:info}
-Чтобы настроить вход на портал технической поддержки VK Cloud с помощью федерации удостоверений, ознакомьтесь с [инструкцией](/ru/access/iam/instructions/support-fim).
-{/note}
+<info>
 
-## {heading(Подготовительные шаги)[id=iam-ad-fim-prepare]}
+
+Чтобы настроить вход на портал технической поддержки VK Cloud с помощью федерации удостоверений, ознакомьтесь с [инструкцией](/ru/access/iam/instructions/support-fim).
+
+</info>
+
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=iam-ad-fim-prepare]}
 
 1. [Настройте](https://learn.microsoft.com/ru-ru/windows-server/identity/ad-fs/ad-fs-deployment) AD FS, [создайте](https://learn.microsoft.com/en-us/powershell/module/activedirectory/add-adgroupmember?view=windowsserver2022-ps) пользователей и группы.
 1. [Экспортируйте](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-tshoot-endpoints#federation-metadata-test) XML-файл с метаданными вашей AD FS.
 
-## {heading({counter(ad-fim)}. Создайте федерацию удостоверений в {var(cloud)})[id=iam-ad-fim-create]}
+## 1. Создайте федерацию удостоверений в VK Cloud {params[number=1.2;position=prefix;anchor=iam-ad-fim-create]}
 
-{include(../../../../../_includes/_create-fim.md)[tags=ad-fs]}
 
-{note:info}
+Создавать федерации удостоверений VK Cloud могут только пользователи с [ролью](/ru/access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) владельца проекта.
+
+1. [Перейдите](https://cloud.vk.ru/account) в аккаунт VK Cloud.
+1. Перейдите в раздел **Федерация удостоверений** на вкладку **Федерации**.
+1. Нажмите кнопку **Создать**.
+1. Нажмите кнопку **Загрузить метаданные IdP**.
+
+1. Добавьте XML-файл с метаданными AD FS и нажмите кнопку **Загрузить**.
+   
+
+
+1. Нажмите кнопку **Скачать метаданные**, чтобы сохранить XML-файл с метаданными федерации. Далее этот файл будет использован для создания отношения доверия с проверяющей стороной (relying party trust).
+
+На вкладке **Федерации** появятся данные федерации:
+
+- URL для входа федеративных пользователей в личный кабинет VK Cloud, например: `https://cloud.vk.ru/v1/federation/saml/54f0267b-31f6-XXXX-XXX-2a24c5f436fb/signin`.
+- ID федерации, например: `54f0267b-31f6-XXXX-XXX-2a24c5f436fb`.
+
+<info>
+
+
 
 При смене домена Active Directory удалите существующую федерацию и настройте новую.
 
-{/note}
+</info>
 
-## {heading({counter(ad-fim)}. Настройте AD FS)[id=iam-ad-fim-set]}
+## 2. Настройте AD FS {params[number=1.3;position=prefix;anchor=iam-ad-fim-set]}
 
 1. [Создайте отношение доверия](https://learn.microsoft.com/ru-ru/windows-server/identity/ad-fs/operations/create-a-relying-party-trust#to-create-a-claims-aware-relying-party-trust-using-federation-metadata) с помощью метаданных федерации. Используйте XML-файл с метаданными, полученный при создании федерации.
 1. Настройте соответствие между атрибутами пользователя и типами исходящих утверждений AD FS (Claims Mapping), для этого [добавьте](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/checklist--creating-claim-rules-for-a-relying-party-trust) правила:
@@ -57,11 +79,14 @@
         - **Outgoing claim type**: `Group`.
         - **Outgoing claim value**: `<НАЗВАНИЕ_ГРУППЫ>`.
 
-## {heading({counter(ad-fim)}. Настройте связь групп и ролей в {var(cloud)})[id=iam-ad-fim-connect]}
+## 3. Настройте связь групп и ролей в VK Cloud {params[number=1.4;position=prefix;anchor=iam-ad-fim-connect]}
 
-{note:info}
+<info>
+
+
 Операции по настройке связи групп AD FS и ролей VK Cloud доступны только следующим [ролям](/ru/access/iam/concepts/roles-reference) личного кабинета: владельцу, суперадминистратору и администратору пользователей (IAM). Просмотр связей доступен также администратору проекта и наблюдателю.
-{/note}
+
+</info>
 
 1. [Перейдите](https://cloud.vk.ru/account) в аккаунт VK Cloud.
 1. Перейдите в раздел **Федерация удостоверений**.
@@ -80,7 +105,7 @@
 
     1. Нажмите кнопку **Добавить**.
 
-## {heading({counter(ad-fim)}. Проверьте возможность входа через федерацию)[id=iam-ad-fim-check]}
+## 4. Проверьте возможность входа через федерацию {params[number=1.5;position=prefix;anchor=iam-ad-fim-check]}
 
 1. [Перейдите](https://cloud.vk.ru/account) в аккаунт VK Cloud.
 1. Перейдите в раздел **Федерация удостоверений** на вкладку **Федерации**.
@@ -89,8 +114,10 @@
 1. Введите свои корпоративные аутентификационные данные. После успешной авторизации вы будете перенаправлены на главную страницу личного кабинета VK Cloud.
 1. Проверьте, что автоматически назначенная роль пользователя VK Cloud соответствует выбранной при [добавлении группы](#iam-ad-fim-connect).
 
-{note:warn}
+<warn>
+
+
 
 Active Directory автоматически не синхронизируется с VK Cloud. После блокировки пользователя в Active Directory [удалите](../../../instructions/access-manage#iam-access-manage-delete-user) его из проектов в личном кабинете VK Cloud.
 
-{/note}
+</warn>

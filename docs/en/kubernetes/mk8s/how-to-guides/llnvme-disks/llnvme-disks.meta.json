@@ -1,14 +1,8 @@
 {
-  "title": "Connecting LL NVMe disks to worker nodes",
-  "shortDescription": "How to connect an LL NVMe disk to a Kubernetes cluster",
-  "metaDescription": "",
-  "sectionTitle": "Connecting LL NVMe disks to worker nodes",
-  "icon": "",
-  "weight": 7,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "bda1a55c-32d8-4b76-8009-d0a462b24a4d"
+    "title": "Connecting LL NVMe disks to worker nodes",
+    "shortDescription": "How to connect an LL NVMe disk to a Kubernetes cluster",
+    "metaDescription": "",
+    "sectionTitle": "Connecting LL NVMe disks to worker nodes",
+    "icon": "",
+    "weight": 7
 }

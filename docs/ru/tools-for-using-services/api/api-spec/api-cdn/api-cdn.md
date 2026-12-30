@@ -1,6 +1,6 @@
-# {heading(CDN)[id=api-spec-cdn]}
+# CDN {params[number=1;position=prefix;anchor=api-spec-cdn]}
 
-REST API {linkto(../../../../networks/cdn#cdn)[text=CDN]} поддерживает управление и мониторинг работы CDN-ресурсов:
+REST API [CDN](../../../../networks/cdn#cdn) поддерживает управление и мониторинг работы CDN-ресурсов:
 
 - просмотр канонической доменной записи (CNAME) текущего аккаунта;
 - создание и управление группами источников;
@@ -11,13 +11,15 @@ REST API {linkto(../../../../networks/cdn#cdn)[text=CDN]} поддерживае
 - очистку кеша CDN-сервера;
 - мониторинг работоспособности CDN-ресурсов.
 
-{cut(Получение эндпоинта, авторизация и аутентификация)}
+<details>
+<summary>Получение эндпоинта, авторизация и аутентификация</summary>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
-1. {linkto(../../rest-api/enable-api#rest-api-enable-activate)[text=Включите]} доступ по API, если это еще не сделано.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+1. [Включите](../../rest-api/enable-api#rest-api-enable-activate) доступ по API, если это еще не сделано.
 1. Нажмите на имя пользователя в шапке страницы и выберите **Настройки проекта**.
 1. Перейдите на вкладку **Доступ по API**.
-1. {linkto(../../rest-api/case-keystone-token#rest-api-keystone-token)[text=Получите]} токен доступа `X-Auth-Token`. Используйте токен в заголовке при отправке запросов.
+1. [Получите](../../rest-api/case-keystone-token#rest-api-keystone-token) токен доступа `X-Auth-Token`. Используйте токен в заголовке при отправке запросов.
 1. Используйте эндпоинт `https://msk.cloud.vk.ru/api/cdn/api/v1/` в строке запроса.
 
 Пример запроса:
@@ -26,11 +28,13 @@ REST API {linkto(../../../../networks/cdn#cdn)[text=CDN]} поддерживае
 curl --location "https://msk.cloud.vk.ru/api/cdn/api/v1/projects/example4ef0547e5b222f/resources" \
 --header "X-Auth-Token: gAAAAABlcqk9GAzdp-XXXX"
 ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 Исходную спецификацию в формате JSON вы можете скачать по [ссылке](assets/api-cdn.json "download").
-{/note}
+
+</info>
 
 ![{swagger}](assets/api-cdn.json)

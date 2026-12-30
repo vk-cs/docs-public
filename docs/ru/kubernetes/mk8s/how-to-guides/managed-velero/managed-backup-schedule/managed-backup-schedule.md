@@ -1,18 +1,183 @@
-# {heading(Резервное копирование по расписанию)[id=mk8s-backup-schedule-managed]}
+# Резервное копирование по расписанию {params[number=1;position=prefix;anchor=mk8s-backup-schedule-managed]}
 
-Используйте аддон {linkto(../../../concepts/addons-and-settings/addons#mk8s-addons-velero)[text=Velero]}, чтобы настраивать резервное копирование кластеров по заданному расписанию в формате [cron](https://crontab.guru/every-1-minute) и восстанавливать кластер на основании этого расписания.
+Используйте аддон [Velero](../../../concepts/addons-and-settings/addons#mk8s-addons-velero), чтобы настраивать резервное копирование кластеров по заданному расписанию в формате [cron](https://crontab.guru/every-1-minute) и восстанавливать кластер на основании этого расписания.
 
-## {heading(Подготовительные шаги)[id=mk8s-backup-schedule-managed-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-backup-schedule-managed-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=managed]}
-1. {linkto(../../../connect/kubectl#mk8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
-1. {linkto(../../../instructions/addons/advanced-installation/install-advanced-velero#mk8s-install-advanced-velero)[text=Установите аддон Velero]}, если это еще не сделано.
 
-## {heading({counter(managed-velero-schedule)}. Создайте приложение)[id=mk8s-velero-backup-schedule-managed-create-app]}
 
-{include(/ru/_includes/_velero-magnum-how-to.md)[tags=create-app]}
 
-## {heading({counter(managed-velero-schedule)}. Создайте расписание резервного копирования)[id=mk8s-backup-schedule-managed-create-schedule]}
+1. [Создайте](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер актуальной версии, если это еще не сделано.
+1. [Убедитесь](../../../connect/kubectl#mk8s-kubectl), что вы можете подключиться к кластеру с помощью `kubectl`.
+1. [Установите аддон Velero](../../../instructions/addons/advanced-installation/install-advanced-velero#mk8s-install-advanced-velero), если это еще не сделано.
+
+## 1. Создайте приложение {params[number=1.2;position=prefix;anchor=mk8s-velero-backup-schedule-managed-create-app]}
+
+
+
+
+
+Чтобы познакомиться с созданием резервной копии и восстановлением из нее, создайте демоприложение `coffee`. К этому приложению будет подключен постоянный том (persistent volume).
+
+1. Создайте файл манифеста с указанием [класса хранения](../../../concepts/storage#k8s-storage-storage-classes) в зоне доступности, где расположена ваша группа worker-узлов:
+
+   <details>
+   <summary>coffee.yaml</summary>
+
+   ```yaml
+   apiVersion: v1
+   kind: Namespace
+   metadata:
+     name: example-app
+   ---
+   apiVersion: v1
+   kind: PersistentVolumeClaim
+   metadata:
+     name: coffee-pvc
+     namespace: example-app
+   spec:
+     accessModes:
+       - ReadWriteOnce
+     resources:
+       requests:
+         storage: 1Gi
+     storageClassName: "<КЛАСС_ХРАНЕНИЯ>"
+   ---
+   apiVersion: apps/v1
+   kind: Deployment
+   metadata:
+     name: coffee
+     namespace: example-app
+   spec:
+     replicas: 1
+     selector:
+       matchLabels:
+         app: coffee
+     template:
+       metadata:
+         labels:
+           app: coffee
+       spec:
+         volumes:
+           - name: coffee-volume
+             persistentVolumeClaim:
+               claimName: coffee-pvc
+         initContainers:
+           - name: write-html-for-nginx
+             image: busybox
+             volumeMounts:
+               - name: coffee-volume
+                 mountPath: /usr/share/nginx/html
+             command: ["/bin/sh", "-c"]
+             args:
+               [
+                 'echo "The coffee pod says Hello World to everyone! This file is located on the dynamically claimed Cinder ReadWriteOnce persistent volume." > /usr/share/nginx/html/index.html',
+               ]
+         containers:
+           - name: coffee
+             image: nginxdemos/nginx-hello
+             volumeMounts:
+               - name: coffee-volume
+                 mountPath: /usr/share/nginx/html
+             ports:
+               - containerPort: 8080
+   ---
+   apiVersion: v1
+   kind: Service
+   metadata:
+     name: coffee-svc
+     namespace: example-app
+   spec:
+     type: LoadBalancer
+     ports:
+       - port: 80
+         targetPort: 8080
+         protocol: TCP
+         name: http
+     selector:
+       app: coffee
+   ```
+   
+   </details>
+
+1. Примените манифест в кластере:
+
+   ```console
+   kubectl apply -f coffee.yaml
+   ```
+
+   Манифест создаст все необходимые для работы приложения ресурсы Kubernetes в пространстве имен `example-app`.
+
+1. Убедитесь, что создан диск для постоянного тома:
+
+    1. Найдите созданный для приложения постоянный том:
+
+       ```console
+       kubectl get pv -n example-app
+       ```
+
+       В выводе найдите идентификатор постоянного тома, у которого в столбце `CLAIM` указано `example-app/coffee-pvc`.
+       Пример вывода команды:
+
+       ```text
+       NAME                    ...   STATUS   CLAIM                    ...
+       ...                     ...   ...      ...                      ...
+       <ID_ПОСТОЯННОГО_ТОМА>   ...   Bound    example-app/coffee-pvc   ...
+       ```
+
+    1. Получите идентификатор диска для созданного постоянного тома:
+
+       ```console
+       kubectl describe pv <ID_ПОСТОЯННОГО_ТОМА> -n example-app
+       ```
+
+       В выводе команды будет содержаться идентификатор диска в параметре `VolumeHandle`.
+       Пример вывода:
+
+       ```text
+       ...
+       Source:
+           Type:          CSI (a Container Storage Interface (CSI) volume source)
+           Driver:        cinder.csi.openstack.org
+           FSType:        ...
+           VolumeHandle:  <ID_ДИСКА>
+           ...
+       ```
+
+    1. Получите подробную информацию о диске с таким идентификатором, используя OpenStack CLI:
+
+       ```console
+       openstack volume show <ID_ДИСКА> --fit-width
+       ```
+
+1. Дождитесь, когда балансировщику будет назначен [Floating IP-адрес](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip).
+
+   Периодически проверяйте статус балансировщика:
+
+   ```console
+   kubectl get svc -n example-app
+   ```
+
+   В столбце `EXTERNAL-IP` должен появиться Floating IP-адрес, назначенный балансировщику.
+
+1. Убедитесь, что NGINX отвечает на запросы:
+
+   ```console
+   curl <FLOATING_IP_АДРЕС_БАЛАНСИРОВЩИКА>
+   ```
+
+   Ожидаемый вывод:
+
+   ```text
+   The coffee pod says Hello World to everyone! This file is located on the dynamically claimed Cinder ReadWriteOnce persistent volume.
+   ```
+
+
+
+
+
+
+## 2. Создайте расписание резервного копирования {params[number=1.3;position=prefix;anchor=mk8s-backup-schedule-managed-create-schedule]}
 
 1. Создайте манифест `coffee-schedule.yaml`:
 
@@ -34,7 +199,9 @@
    - `coffee-schedule` — название расписания, по которому вы сможете в дальнейшем найти его в списке расписаний резервного копирования. 
    - `velero` — пространство имен кластера, для которого вы настраиваете расписание.
 
-      {cut(Как в резервном копировании использовать несколько пространств имен)}
+      <details>
+      <summary>Как в резервном копировании использовать несколько пространств имен</summary>
+
    
       Укажите необходимые пространства имен в блоке `includedNamespaces`. Пример:
       
@@ -45,9 +212,12 @@
         - logging
       ```
    
-      {/cut}
+      
+      </details>
 
-      {cut(Как из резервного копирования исключить определенные пространства имен)}
+      <details>
+      <summary>Как из резервного копирования исключить определенные пространства имен</summary>
+
    
       Добавьте блок `excludedNamespaces` и укажите в нем необходимые пространства имен. Пример:
    
@@ -56,11 +226,14 @@
        - example-app-test
       ```
    
-      {/cut}
+      
+      </details>
    
    - `schedule` — параметр, который задает время создания резервных копий в формате [cron](https://crontab.guru/every-1-minute), например `*/10 * * * *` — каждые 10 минут. Каждый символ отвечает за конкретное значение времени.
     
-      {cut(Как задать время создания резервных копий)}  
+      <details>
+      <summary>Как задать время создания резервных копий</summary>
+  
       
       ```txt
       ┌───────────── минуты (0 - 59)
@@ -73,7 +246,8 @@
       │ │ │ │ │
       * * * * *
       ```
-      {/cut} 
+      
+      </details> 
 
 1. Примените манифест в кластере: 
 
@@ -85,7 +259,7 @@
 
 Время жизни резервной копии по умолчанию — 72 часа. По истечении этого времени резервная копия будет удалена.
 
-## {heading({counter(managed-velero-schedule)}. Просмотрите созданное расписание)[id=mk8s-backup-schedule-managed-view-schedule]}
+## 3. Просмотрите созданное расписание {params[number=1.4;position=prefix;anchor=mk8s-backup-schedule-managed-view-schedule]}
 
 Проверьте параметры созданного расписания с помощью команды:
 
@@ -118,7 +292,7 @@ Status:
 Events:   <none>
 ```
 
-## {heading({counter(managed-velero-schedule)}. Выполните восстановление данных из копии, созданной по расписанию)[id=mk8s-backup-schedule-managed-perform-backup]}
+## 4. Выполните восстановление данных из копии, созданной по расписанию {params[number=1.5;position=prefix;anchor=mk8s-backup-schedule-managed-perform-backup]}
 
 1. Создайте манифест `coffee-schedule-restore.yaml`:
 
@@ -138,6 +312,79 @@ Events:   <none>
    kubectl apply -f coffee-schedule-restore.yaml
    ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-backup-schedule-managed-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=mk8s-backup-schedule-managed-delete]}
 
-{include(/ru/_includes/_velero-magnum-how-to.md)[tags=delete-managed]}
+
+
+
+
+
+
+
+
+Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки резервного копирования с помощью аддона Velero, вам больше не нужны, удалите их:
+
+1. Удалите созданное пространство имен `example-app` и связанные с ним ресурсы, а также созданную резервную копию:
+
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   ```console
+   kubectl delete ns example-app
+   ```
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   ```console
+   kubectl delete ns example-app; `
+   ```
+   
+   
+   </tabpanel>
+   </tabs>
+
+1. (Опционально) Удалите пространство имен `velero`. Для этого:
+
+   1. [Удалите](../../../instructions/addons/manage-addons#k8s-manage-addons-delete) созданные экземпляры ресурсов, относящиеся к Custom Resource Definitions (CRD) аддона.
+   1. Выполните команду:
+
+      <tabs>
+      <tablist>
+      <tab>Linux/macOS</tab>
+      <tab>Windows</tab>
+      </tablist>
+      <tabpanel>
+      
+      
+      ```console
+      kubectl delete ns velero
+      ```
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
+      ```console
+      kubectl delete ns velero; `
+      ```
+      
+      
+      </tabpanel>
+      </tabs>
+
+1. [Удалите](/ru/storage/s3/instructions/objects/manage-object#s3-instructions-manage-object-delete) резервные копии из бакета, который использовался аддоном Velero.
+
+   При необходимости также [удалите сам бакет](/ru/storage/s3/instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).
+
+
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.
+

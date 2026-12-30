@@ -1,33 +1,45 @@
-# {heading(Создание файла kubeconfig для сервисного аккаунта)[id=mk8s-sa-kubeconfig]}
+# Создание файла kubeconfig для сервисного аккаунта {params[number=1;position=prefix;anchor=mk8s-sa-kubeconfig]}
 
-В сервисе Managed Containers при подключении к кластеру Kubernetes {linkto(../../connect/kubectl#mk8s-kubectl)[text=с помощью kubectl]} используется [kubeconfig](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/), файл конфигурации кластера. Обычно для работы с кластером используется kubeconfig из личного кабинета {var(cloud)}, который настроен на использование {linkto(../../concepts/access-management#mk8s-access-management)[text=технологии единого входа]}. Поэтому при работе с `kubectl` периодически нужно вводить пароль пользователя.
+В сервисе Managed Containers при подключении к кластеру Kubernetes [с помощью kubectl](../../connect/kubectl#mk8s-kubectl) используется [kubeconfig](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/), файл конфигурации кластера. Обычно для работы с кластером используется kubeconfig из личного кабинета VK Cloud, который настроен на использование [технологии единого входа](../../concepts/access-management#mk8s-access-management). Поэтому при работе с `kubectl` периодически нужно вводить пароль пользователя.
 
 Такой процесс аутентификации неудобен при работе с автоматизированными инструментами, которым нужен доступ к кластеру. Для работы с ними удобнее использовать файл kubeconfig для сервисного аккаунта. Этот kubeconfig позволяет аутентифицироваться с помощью токена с бесконечным временем жизни, без ввода пароля.
 
-## {heading(Подготовительные шаги)[id=mk8s-sa-kubeconfig-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-sa-kubeconfig-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=managed]}
+
+
+
+1. [Создайте](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер актуальной версии, если это еще не сделано.
 
    При создании кластера выберите опцию **Назначить внешний IP**. Прочие параметры кластера выберите на свое усмотрение.
 
-1. {linkto(../../connect/kubectl#mk8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к созданному кластеру с помощью `kubectl`.
+1. [Убедитесь](../../connect/kubectl#mk8s-kubectl), что вы можете подключиться к созданному кластеру с помощью `kubectl`.
 
-   При этом будет использоваться kubeconfig, загруженный из личного кабинета {var(cloud)}.
+   При этом будет использоваться kubeconfig, загруженный из личного кабинета VK Cloud.
 
 1. Задайте переменные среды окружения, указывающие на kubeconfig:
 
-   - `VKCLOUD_KUBECONFIG`: путь к kubeconfig, загруженному из личного кабинета {var(cloud)}.
+   - `VKCLOUD_KUBECONFIG`: путь к kubeconfig, загруженному из личного кабинета VK Cloud.
    - `SA_KUBECONFIG`: путь к kubeconfig для сервисного аккаунта (сам файл будет создан позднее).
 
    Это упростит дальнейшую работу с `kubectl`.
 
-   {note:info}
+   <info>
+
+   
    Путь к вашим файлам kubeconfig может отличаться от примера ниже.
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    export VKCLOUD_KUBECONFIG="/home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml"
@@ -35,9 +47,12 @@
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    $VKCLOUD_KUBECONFIG="C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml"
@@ -45,9 +60,10 @@
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Убедитесь, что после подключения к кластеру есть права на создание необходимых ресурсов Kubernetes:
 
@@ -60,17 +76,22 @@
 
    Для каждой из команд должен быть выведен ответ `yes`.
 
-   Если нет прав на создание любого из этих ресурсов (ответ `no`), {linkto(../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit)[text=скорректируйте роль пользователя {var(cloud)}]}, от имени которого выполняется подключение к кластеру.
+   Если нет прав на создание любого из этих ресурсов (ответ `no`), [скорректируйте роль пользователя VK Cloud](../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit), от имени которого выполняется подключение к кластеру.
 
-   Подробнее о ролевой модели и доступных ролях читайте в разделе {linkto(../../concepts/access-management#mk8s-access-management)[text=Управление доступом]}.
+   Подробнее о ролевой модели и доступных ролях читайте в разделе [Управление доступом](../../concepts/access-management#mk8s-access-management).
 
-## {heading(1. Создайте сервисный аккаунт и свяжите его с ролью)[id=mk8s-sa-kubeconfig-create-sa]}
+## 1. Создайте сервисный аккаунт и свяжите его с ролью {params[number=1.2;position=prefix;anchor=mk8s-sa-kubeconfig-create-sa]}
 
 1. Создайте сервисный аккаунт `example-sa` в пространстве имен `kube-system`:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -78,9 +99,12 @@
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -88,9 +112,10 @@
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Пример вывода команды:
 
@@ -108,15 +133,20 @@
 
    При выборе роли следуйте [принципу наименьших привилегий](https://ru.wikipedia.org/wiki/Принцип_минимальных_привилегий), чтобы повысить безопасность при работе с кластером. Подробнее о ролевой модели читайте в [официальной документации Kubernetes](https://kubernetes.io/docs/reference/access-authn-authz/rbac/).
 
-   В качестве примера далее будет назначена роль `edit`. Она {linkto(../../concepts/iam-access#mk8s-concepts-iam-k8s-roles)[text=соответствует]} роли `Оператор Kubernetes` в личном кабинете.
+   В качестве примера далее будет назначена роль `edit`. Она [соответствует](../../concepts/iam-access#mk8s-concepts-iam-k8s-roles) роли `Оператор Kubernetes` в личном кабинете.
 
 1. Свяжите созданный сервисный аккаунт с выбранной кластерной ролью. Для этого создайте ресурс `ClusterRoleBinding` с именем `example-binding`.
 
    Сервисный аккаунт должен указываться вместе с пространством имен, к которому он принадлежит.
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -125,9 +155,12 @@
        --clusterrole=edit
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -137,9 +170,10 @@
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Пример вывода команды:
 
@@ -147,13 +181,15 @@
    clusterrolebinding.rbac.authorization.k8s.io/example-binding created
    ```
 
-## {heading(2. Получите токен для сервисного аккаунта)[id=mk8s-sa-kubeconfig-get-token]}
+## 2. Получите токен для сервисного аккаунта {params[number=1.3;position=prefix;anchor=mk8s-sa-kubeconfig-get-token]}
 
 1. Создайте секрет `example-token`, содержащий токен для сервисного аккаунта:
 
    1. Создайте файл манифеста:
 
-      {cut(example-token.yaml)}
+      <details>
+      <summary>example-token.yaml</summary>
+
 
       <!-- prettier-ignore -->
       ```yaml
@@ -167,7 +203,8 @@
           kubernetes.io/service-account.name: example-sa
       ```
 
-      {/cut}
+      
+      </details>
 
       Пояснения к полям манифеста:
 
@@ -189,9 +226,14 @@
 
 1. Убедитесь, что сервисному аккаунту был назначен токен из созданного секрета:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -199,9 +241,12 @@
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -209,13 +254,16 @@
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    В выводе должно содержаться указание на секрет в поле `Tokens`.
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    ```text
    Name:                example-sa
@@ -228,15 +276,21 @@
    Events:              <none>
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Получите значение токена.
 
    Секрет хранит в себе токен в закодированном виде (схема кодирования [Base64](https://developer.mozilla.org/en-US/docs/Glossary/Base64)). Токен необходимо декодировать, чтобы его можно было использовать в kubeconfig:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -245,9 +299,12 @@
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    [System.Text.Encoding]::UTF8.GetString( `
@@ -258,19 +315,24 @@
 
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Будет выведено значение токена. Сохраните его.
 
-   {note:err}
-   Значение токена — конфиденциальная информация. При его компрометации {linkto(#mk8s-sa-kubeconfig-revoke-token)[text=отзовите токен]}.
-   {/note}
+   <err>
 
-## {heading(4. Создайте kubeconfig для сервисного аккаунта)[id=mk8s-sa-kubeconfig-create]}
+   
+   Значение токена — конфиденциальная информация. При его компрометации [отзовите токен](#mk8s-sa-kubeconfig-revoke-token).
+   
 
-1. Создайте основу для этого kubeconfig путем копирования kubeconfig, загруженного из личного кабинета {var(cloud)}.
+   </err>
+
+## 4. Создайте kubeconfig для сервисного аккаунта {params[number=1.4;position=prefix;anchor=mk8s-sa-kubeconfig-create]}
+
+1. Создайте основу для этого kubeconfig путем копирования kubeconfig, загруженного из личного кабинета VK Cloud.
 
    ```console
    cp $VKCLOUD_KUBECONFIG $SA_KUBECONFIG
@@ -284,7 +346,9 @@
 
    Будет выведено содержимое kubeconfig в сжатом виде: значения некоторых полей будут опущены.
 
-   {cut(Упрощенный пример kubeconfig)}
+   <details>
+   <summary>Упрощенный пример kubeconfig</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -306,7 +370,8 @@
          token: <данные для аутентификации>
    ```
 
-   {/cut}
+   
+   </details>
 
    Kubeconfig содержит в себе все параметры, необходимые для работы с кластером:
 
@@ -328,13 +393,18 @@
 
    1. Удалите существующего пользователя.
 
-      Этот пользователь соответствует пользователю {var(cloud)} и не должен фигурировать в kubeconfig, который будет использоваться автоматизированными инструментами.
+      Этот пользователь соответствует пользователю VK Cloud и не должен фигурировать в kubeconfig, который будет использоваться автоматизированными инструментами.
 
       1. Получите список пользователей:
 
-         {tabs}
-
-         {tab(Linux (bash)/macOS (zsh))}
+         <tabs>
+         <tablist>
+         <tab>Linux (bash)/macOS (zsh)</tab>
+         <tab>Windows (PowerShell)</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG \
@@ -342,9 +412,12 @@
 
          ```
 
-         {/tab}
-
-         {tab(Windows (PowerShell))}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG `
@@ -352,15 +425,21 @@
 
          ```
 
-         {/tab}
-
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
       1. Удалите пользователя, используя нужное имя из списка:
 
-         {tabs}
-
-         {tab(Linux (bash)/macOS (zsh))}
+         <tabs>
+         <tablist>
+         <tab>Linux (bash)/macOS (zsh)</tab>
+         <tab>Windows (PowerShell)</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG \
@@ -368,9 +447,12 @@
 
          ```
 
-         {/tab}
-
-         {tab(Windows (PowerShell))}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          ```console
          kubectl --kubeconfig $SA_KUBECONFIG `
@@ -378,9 +460,10 @@
 
          ```
 
-         {/tab}
-
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
          Пример частичного вывода команды:
 
@@ -392,9 +475,14 @@
 
       Этот пользователь соответствует созданному ранее сервисному аккаунту. Для аутентификации будет использоваться полученный ранее токен.
 
-      {tabs}
-
-      {tab(Linux (bash)/macOS (zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux (bash)/macOS (zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG \
@@ -402,9 +490,12 @@
 
       ```
 
-      {/tab}
-
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG `
@@ -412,9 +503,10 @@
 
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Пример вывода команды:
 
@@ -424,9 +516,14 @@
 
    1. Настройте текущий контекст на использование добавленного пользователя:
 
-      {tabs}
-
-      {tab(Linux (bash)/macOS (zsh))}
+      <tabs>
+      <tablist>
+      <tab>Linux (bash)/macOS (zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG \
@@ -434,9 +531,12 @@
 
       ```
 
-      {/tab}
-
-      {tab(Windows (PowerShell))}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```console
       kubectl --kubeconfig $SA_KUBECONFIG `
@@ -444,9 +544,10 @@
 
       ```
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
       Пример вывода:
 
@@ -462,7 +563,9 @@
 
    Этот kubeconfig не должен содержать других пользователей, кроме добавленного ранее `example-sa`. Единственный контекст должен использовать этого пользователя.
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -486,9 +589,10 @@
        token: REDACTED
    ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(5. Проверьте работу созданного kubeconfig)[id=mk8s-sa-kubeconfig-check]}
+## 5. Проверьте работу созданного kubeconfig {params[number=1.5;position=prefix;anchor=mk8s-sa-kubeconfig-check]}
 
 Используйте команды `kubectl` и созданный ранее kubeconfig для сервисного аккаунта, чтобы получить информацию о кластере и его ресурсах, например:
 
@@ -498,14 +602,17 @@
    kubectl --kubeconfig $SA_KUBECONFIG cluster-info
    ```
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    ```text
    Kubernetes control plane is running at https://203.0.113.123:6443
    CoreDNS is running at https://203.0.113.123:6443/api/v1/namespaces/kube-system/services/kube-dns:dns/proxy
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Получите список основных ресурсов в пространстве имен `default`:
 
@@ -513,24 +620,30 @@
    kubectl --kubeconfig $SA_KUBECONFIG get all -n default
    ```
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    ```text
    NAME                 TYPE        CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
    service/kubernetes   ClusterIP   10.254.0.1   <none>        443/TCP   3d1h
    ```
 
-   {/cut}
+   
+   </details>
 
 Если при выполнении команд пароль не был запрошен, то полученный kubeconfig можно использовать в комбинации с автоматизированными инструментами для доступа к кластеру Kubernetes.
 
-{note:err}
+<err>
+
+
 Обеспечьте необходимые меры по защите файла kubeconfig. Он содержит конфиденциальную информацию: значение токена в открытом виде.
 
-При компрометации kubeconfig {linkto(#mk8s-sa-kubeconfig-revoke-token)[text=отзовите токен]}.
-{/note}
+При компрометации kubeconfig [отзовите токен](#mk8s-sa-kubeconfig-revoke-token).
 
-## {heading(Отзовите скомпрометированный токен)[id=mk8s-sa-kubeconfig-revoke-token]}
+</err>
+
+## Отзовите скомпрометированный токен {params[number=1.6;position=prefix;anchor=mk8s-sa-kubeconfig-revoke-token]}
 
 Если созданный ранее токен или содержащий его kubeconfig были скомпрометированы, отзовите токен, чтобы предотвратить несанкционированный доступ к кластеру.
 
@@ -540,15 +653,20 @@
 kubectl --kubeconfig $VKCLOUD_KUBECONFIG delete secret example-token -n kube-system
 ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-sa-kubeconfig-revoke-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.7;position=prefix;anchor=mk8s-sa-kubeconfig-revoke-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы kubeconfig, вам больше не нужны, удалите их: 
 
 1. Удалите ресурс `example-binding`, секрет `example-token` и сервисный аккаунт `example-sa`:
 
-   {tabs}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG \
@@ -560,9 +678,12 @@ kubectl --kubeconfig $VKCLOUD_KUBECONFIG delete secret example-token -n kube-sys
 
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl --kubeconfig $VKCLOUD_KUBECONFIG `
@@ -574,8 +695,10 @@ kubectl --kubeconfig $VKCLOUD_KUBECONFIG delete secret example-token -n kube-sys
 
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/ru/_includes/_delete-test-cluster-short.md)}
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

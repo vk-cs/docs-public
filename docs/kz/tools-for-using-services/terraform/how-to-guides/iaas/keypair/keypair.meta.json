@@ -1,14 +1,8 @@
 {
-  "title": "Кілттік жұптарды жасау",
-  "shortDescription": "",
-  "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін пайдалану. Cloud Servers сервисінің нысандарын басқару үшін Terraform-ды қалай пайдалану керек. Кілттік жұптарды жасау",
-  "sectionTitle": "Кілттік жұптарды жасау",
-  "icon": "",
-  "weight": 3,
-  "uuid": "42e0bc44-a89a-4bc8-820a-8f1ddeaa0a37",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Кілттік жұптарды жасау",
+    "shortDescription": "",
+    "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін пайдалану. Cloud Servers сервисінің нысандарын басқару үшін Terraform-ды қалай пайдалану керек. Кілттік жұптарды жасау",
+    "sectionTitle": "Кілттік жұптарды жасау",
+    "icon": "",
+    "weight": 3
 }

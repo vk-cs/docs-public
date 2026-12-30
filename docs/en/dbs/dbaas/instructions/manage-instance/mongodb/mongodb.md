@@ -1,66 +1,96 @@
-# {heading(MongoDB)[id=dbaas-mongodb]}
+# MongoDB {params[number=1;position=prefix;anchor=dbaas-mongodb]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Starting, restarting and stopping a DB instance)[id=dbaas-mongodb-start-restart]}
 
-{note:info}
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Starting, restarting and stopping a DB instance {params[number=1.1;position=prefix;anchor=dbaas-mongodb-start-restart]}
+
+<info>
+
+
 A DB instance in the **Cluster** configuration cannot be started, restarted or stopped.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Start an instance</tab>
+   <tab>Restart an instance</tab>
+   <tab>Stop an instance</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Start an instance)}
+   
       
    Perform one of the following actions:
 
    - Select one or more DB instances using the checkboxes, then click **Start**.
    - Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host and select **Start**.
 
-   {/tab}
    
-   {tab(Restart an instance)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Perform one of the following actions:
 
    - Select one or more DB instances using the checkboxes, then click **Restart**.
    - Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host and select **Restart**.
 
-   {/tab}
    
-   {tab(Stop an instance)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Perform one of the following actions:
 
    - Select one or more DB instances using the checkboxes, then click **Stop**.
    - Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host and select **Stop**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Getting information about a DB instance and its hosts)[id=dbaas-mongodb-get-info]}
+## Getting information about a DB instance and its hosts {params[number=1.2;position=prefix;anchor=dbaas-mongodb-get-info]}
 
 Different information is available for an active and a stopped DB instance.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
@@ -71,119 +101,154 @@ Different information is available for an active and a stopped DB instance.
 
    A page with the information will open.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Managing an external IP address)[id=dbaas-mongodb-ip-management]}
+## Managing an external IP address {params[number=1.3;position=prefix;anchor=dbaas-mongodb-ip-management]}
 
 You can assign an external IP address or unbind it at the level of an individual host that is part of a DB instance:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Assign an external IP address to a host</tab>
+   <tab>Unbind an external IP address from a host</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Assign an external IP address to a host)}
+   
       
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired host and select **Assign external IP**.
    1. Select an existing IP address or the **Add new IP** option from the drop-down list.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Unbind an external IP address from a host)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired host and select **Unbind external IP**.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating a backup {params[number=1.4;position=prefix;anchor=dbaas-mongodb-create-backup]}
 
-## {heading(Creating a backup)[id=dbaas-mongodb-create-backup]}
+The operation is described in detail in the section [Manually creating a backup](../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create).
 
-The operation is described in detail in the section {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Manually creating a backup]}.
-
-## {heading(Vertical scaling)[id=dbaas-mongodb-vertical-autoscaling]}
+## Vertical scaling {params[number=1.5;position=prefix;anchor=dbaas-mongodb-vertical-autoscaling]}
 
 You can change the virtual machine type used by a host (in the **Single** configuration) or a shard (in the **Cluster** configuration):
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. To perform vertical scaling:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host and select **Vertical scaling**.
    1. Select the desired virtual machine category and type.
    1. Click **Save size**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired shard of the DB instance and select **Vertical scaling**.
    1. Select the desired virtual machine category and type.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Assigning a master)[id=dbaas-mongodb-set-master]}
+## Assigning a master {params[number=1.6;position=prefix;anchor=dbaas-mongodb-set-master]}
 
 In the **Cluster** configuration, a shard host can be assigned as the master.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired shard host of the DB instance and select **Assign as master**.
 1. Click **Assign**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Configuring disk size auto-scaling {params[number=1.7;position=prefix;anchor=dbaas-mongodb-disk-autoscaling]}
 
-## {heading(Configuring disk size auto-scaling)[id=dbaas-mongodb-disk-autoscaling]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Configure auto-scaling of the disk where the data is stored:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Perform one of the following actions:
 
@@ -194,56 +259,75 @@ In the **Cluster** configuration, a shard host can be assigned as the master.
    1. If the auto-scaling option is enabled, set the maximum disk size.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, the disk auto-scaling settings are changed for all hosts that are part of the shard.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired shard of the DB instance and select **Edit disk auto-scaling**.
    1. Enable or disable the disk auto-scaling option.
    1. If the auto-scaling option is enabled, set the maximum disk size.
    1. Click **Confirm**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Deleting a DB instance {params[number=1.8;position=prefix;anchor=dbaas-mongodb-delete-instance]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Deleting a DB instance)[id=dbaas-mongodb-delete-instance]}
 
-{tabs}
 
-{tab(Management console)}
-
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. To delete a DB instance:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete**.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete cluster**.
    1. Click **Confirm**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

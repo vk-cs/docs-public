@@ -1,12 +1,16 @@
-# {heading(Управление версиями секрета)[id=sm-versions]}
+# Управление версиями секрета {params[number=1;position=prefix;anchor=sm-versions]}
 
-## {heading(Создание новой версии секрета)[id=sm-versions-create]}
+## Создание новой версии секрета {params[number=1.1;position=prefix;anchor=sm-versions-create]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности → Менеджер секретов**.
 1. В списке секретов нажмите на имя нужного секрета.
 1. Перейдите на вкладку **История версий**.
@@ -31,17 +35,20 @@
 1. (Опционально) Заполните поле **Описание**.
 1. Нажмите кнопку **Создать**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Просмотр версий секретов {params[number=1.2;position=prefix;anchor=sm-versions-view]}
 
-## {heading(Просмотр версий секретов)[id=sm-versions-view]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Сервисы безопасности → Менеджер секретов**.
 1. В списке секретов нажмите на имя нужного секрета.
 1. Перейдите во вкладку **История версий**.
@@ -52,6 +59,5 @@
 
         Чтобы просмотреть значение, нажмите на значок ![ ](../../../../assets/eye-icon.svg "inline").
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

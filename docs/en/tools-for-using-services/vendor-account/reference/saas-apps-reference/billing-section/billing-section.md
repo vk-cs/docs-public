@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The `billing` section in the [service configuration JSON file](../../../instructions/manage-saas-apps/saas-add#service_config) contains the following information:
 
@@ -15,11 +22,13 @@ The `billing` section in the [service configuration JSON file](../../../instruct
 
 For more information about billing types, see the [Billing](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing) section.
 
-{note:warn}
+<warn>
+
+
 
 A tariff plan cannot use both prepaid and postpaid options at the same time. Postpaid tariff options can only be used in a free tariff plan.
 
-{/note}
+</warn>
 
 The billing type applied depends on where the tariff options are described in the [schemas section](../schemas-section):
 
@@ -68,95 +77,126 @@ Here:
 
 The parameters of the `<BILLING_OPTIONS>` section depend on the option type:
 
-[cols="2,5,2,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
-
-4+^|**Prepaid option of the `integer` type with a step increment**
-
-|`base`
-|Defines the default value of the tariff option included in the cost of the tariff plan.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-center valign-top" colspan="4"><p class="tableblock">**Prepaid option of the `integer` type with a step increment**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`base`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the default value of the tariff option included in the cost of the tariff plan.
 
 The default value is the minimum value that a user can set.
 
-If the parameter is not set, the default value is `0`
-|integer
-| ![](/en/assets/no.svg "inline")
+If the parameter is not set, the default value is `0`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the cost of the step by which the value of the tariff option can be changed. If `0` is specified, the option change is free of charge</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the parameters of the option step increment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">Parameters of the `unit` section</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the size of the step by which the value of the tariff option can be changed</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer, > 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.measurement`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the units of measurement for the step specified in the `unit.size` parameter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, up to 255 characters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top" colspan="4"><p class="tableblock">**Prepaid `boolean` toggle option**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Defines the cost of the option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-center valign-top" colspan="4"><p class="tableblock">**Postpaid option of the `integer` or `number` type**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cost`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the cost of one unit of the tariff option.
 
-|`cost`
-|Defines the cost of the step by which the value of the tariff option can be changed. If `0` is specified, the option change is free of charge
+<warn>
 
-|float64, >= 0
-| ![](/en/assets/check.svg "inline")
 
-|`unit`
-|Defines the parameters of the option step increment
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/check.svg "inline")
-
-4+|Parameters of the `unit` section
-
-|`unit.size`
-|Defines the size of the step by which the value of the tariff option can be changed
-|integer, > 0
-| ![](/en/assets/check.svg "inline")
-
-|`unit.measurement`
-|Defines the units of measurement for the step specified in the `unit.size` parameter
-|string, up to 255 characters
-| ![](/en/assets/no.svg "inline")
-
-4+^|**Prepaid `boolean` toggle option**
-
-|`cost`
-|
-Defines the cost of the option
-|float64, >= 0
-| ![](/en/assets/check.svg "inline")
-
-4+^|**Postpaid option of the `integer` or `number` type**
-
-|`cost`
-|Defines the cost of one unit of the tariff option.
-
-{note:warn}
 
 If metrics are collected using the [pull model](../../../manage-apps/concepts/about#billing_pull), the cost must match the `price` value [specified in the broker method](../../../instructions/manage-saas-apps/saas-add) for submitting a report to Marketplace.
 
-{/note}
-|float64, >= 0
-| ![](/en/assets/check.svg "inline")
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the parameters of the option step increment</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">Parameters of the `unit` section</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.size`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the size of the option step increment. The value must be equal to `1`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`unit.measurement`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the units of measurement of the option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, up to 255 characters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|`unit`
-|Defines the parameters of the option step increment
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/check.svg "inline")
+<info>
 
-4+|Parameters of the `unit` section
 
-|`unit.size`
-|Defines the size of the option step increment. The value must be equal to `1`
-|integer
-| ![](/en/assets/check.svg "inline")
-
-|`unit.measurement`
-|Defines the units of measurement of the option
-|string, up to 255 characters
-| ![](/en/assets/no.svg "inline")
-|===
-
-{note:info}
 
 To effectively use the [bonuses](../../../instructions/manage-saas-apps/saas-add#saas_test_marketplace) provided for testing and debugging a service in Marketplace, specify the test cost of the tariff plan and its options before publishing the service.
 
-{/note}
+</info>
 
 ### Examples of the billing section description
 
-{cut(Example of the billing section with a free tariff option of the integer type with a step increment)}
+<details>
+<summary>Example of the billing section with a free tariff option of the integer type with a step increment</summary>
+
 
 ```json
 "billing": {
@@ -177,17 +217,18 @@ Below is an example of how the tariff plan cost and the option from this example
 
 * In the tariff plan settings, the default value is selected for the option:
 
-  ![](../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_prepayed4.png" alt="" class="pp-img--align-left" width="90%" />
 
 * In the tariff plan settings, the option value is increased by 2 steps compared to the default value:
 
-  ![](../assets/Option_int_with_user_step_free_SaaS1.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_free_SaaS1.png" alt="" class="pp-img--align-left" width="90%" />
 
   The plan cost has not changed since the option is free of charge.
+</details>
 
-{/cut}
+<details>
+<summary>Example of the billing section with a prepaid tariff option of the integer type with a step increment</summary>
 
-{cut(Example of the billing section with a prepaid tariff option of the integer type with a step increment)}
 
 ```json
 "billing": {
@@ -208,17 +249,18 @@ Below is an example of how the tariff plan cost and the option from this example
 
 * In the tariff plan settings, the default value is selected for the option:
 
-  ![](../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_prepayed4.png" alt="" class="pp-img--align-left" width="90%" />
 
 * In the tariff plan settings, the value of the prepaid option is increased by 1 step compared to the default value:
 
-  ![](../assets/Option_int_with_user_step_prepayed1.png){params[width=90%]}
+  <img src="../assets/Option_int_with_user_step_prepayed1.png" alt="" class="pp-img--align-left" width="90%" />
 
   The plan cost has increased by the price of the prepaid option step.
+</details>
 
-{/cut}
+<details>
+<summary>Example of the billing section with a prepaid boolean toggle tariff option</summary>
 
-{cut(Example of the billing section with a prepaid boolean toggle tariff option)}
 
 ```json
 "billing": {
@@ -233,11 +275,12 @@ Below is an example of how the tariff plan cost and the option from this example
 
 Below is an example of how the tariff plan cost and the option from this example are displayed in the tariff plan configuration wizard. The option name displayed in the wizard is set by the `<OPTION_NAME>.description` parameter in the `schemas` section. In this example, `notifications.description` is set to `Уведомления о новых отчетах` (Notifications about new reports).
 
-![](../assets/option_bool_paid.png){params[width=90%]}
+<img src="../assets/option_bool_paid.png" alt="" class="pp-img--align-left" width="90%" />
+</details>
 
-{/cut}
+<details>
+<summary>Example of the billing section with a postpaid numeric tariff option</summary>
 
-{cut(Example of the billing section with a postpaid numeric tariff option)}
 
 ```json
 "billing": {
@@ -258,6 +301,5 @@ In this example, the tariff plan is free, one unit of the postpaid tariff option
 
 The figure below shows the tariff plan configuration wizard. The option name displayed in the wizard is set by the `<OPTION_NAME>.description` parameter in the `schemas` section. In this example, `storage.description` is set to `Хранение в ДЦ Киберпротект для продуктов Кибер Бэкап Облачный` (Storage in the Cyberprotect data center for Cyber Backup Cloud products).
 
-![](../assets/Option_postpayed_billing.png){params[width=70%]}
-
-{/cut}
+<img src="../assets/Option_postpayed_billing.png" alt="" class="pp-img--align-left" width="70%" />
+</details>

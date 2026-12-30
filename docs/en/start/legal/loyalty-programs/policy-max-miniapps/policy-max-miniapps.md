@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 These Rules of the Promotion "Hosting mini-apps in MAX on VK Cloud" (hereinafter — the "Rules") constitute an agreement between You (hereinafter — the "Participant") and the Organizer of the Promotion, the subject matter of which is participation in the Promotion, the establishment of the rights and obligations of the Participants of the Promotion, as well as the procedure for organizing and conducting the Promotion. By participating in the Promotion, You unconditionally and in full accept these Rules.
 
@@ -63,14 +70,24 @@ The Organizer has the right to exclude a Participant from participation in the P
 
 5.2. The Organizer processes information about Participants and potential participants of the Promotion in accordance with the conditions provided below:
 
-[cols="1,1", options="header"]
-|===
-| Information collected
-| Purpose of processing
-
-| a) company name; b) full name of the representative of the potential participant; c) phone number (if available); d) email address; e) additional information provided by the participant (potential participant) in connection with participation in the Promotion.
-| Conclusion, execution, modification, maintenance, and termination of the Rules of the Promotion in accordance with the requirements of the current legislation
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Information collected</th>
+<th class="tableblock halign-left valign-top"> Purpose of processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> a) company name; b) full name of the representative of the potential participant; c) phone number (if available); d) email address; e) additional information provided by the participant (potential participant) in connection with participation in the Promotion.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Conclusion, execution, modification, maintenance, and termination of the Rules of the Promotion in accordance with the requirements of the current legislation</p></td>
+</tr>
+</tbody>
+</table>
 
 5.3. The Organizer processes the data of Participants (potential participants) by collecting, obtaining, recording, systematizing, accumulating, storing, clarifying (updating, changing), matching, using, blocking, deleting, and destroying the data.
 

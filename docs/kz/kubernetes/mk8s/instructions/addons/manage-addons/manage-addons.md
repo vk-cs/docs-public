@@ -1,16 +1,27 @@
-# {heading(Аддондарды басқару)[id=mk8s-manage-addons]}
+# Аддондарды басқару {params[number=1;position=prefix;anchor=mk8s-manage-addons]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Managed Containers сервисінің Kubernetes кластерлеріне арналған {linkto(../../../concepts/addons-and-settings/addons#mk8s-addons)[text=аддондарын]} {linkto(../../create-cluster/create-terraform#mk8s-create-terraform)[text=Terraform көмегімен кластерді құру кезінде]} де, бұрыннан бар кластерге де орнатуға болады. Орнатылған аддондарды қарауға және жоюға болады.
 
-## {heading(Аддондарды қарау)[id=mk8s-manage-addons-view]}
+<info>
 
-### {heading(Орнатуға қолжетімді аддондар)[id=mk8s-manage-addons-available]}
 
-{tabs}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tab(Жеке кабинет)}
+</info>
+
+Managed Containers сервисінің Kubernetes кластерлеріне арналған [аддондарын](../../../concepts/addons-and-settings/addons#mk8s-addons) [Terraform көмегімен кластерді құру кезінде](../../create-cluster/create-terraform#mk8s-create-terraform) де, бұрыннан бар кластерге де орнатуға болады. Орнатылған аддондарды қарауға және жоюға болады.
+
+## Аддондарды қарау {params[number=1.1;position=prefix;anchor=mk8s-manage-addons-view]}
+
+### Орнатуға қолжетімді аддондар {params[number=1.1.1;position=prefix;anchor=mk8s-manage-addons-available]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -23,17 +34,18 @@ Managed Containers сервисінің Kubernetes кластерлеріне а
 
 1. Аддон туралы толық ақпаратты көру үшін аддон карточкасындағы ![Ақпарат](./assets/info_icon.svg "inline") белгішесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+### Орнатылған аддондар {params[number=1.1.2;position=prefix;anchor=mk8s-manage-addons-installed]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-### {heading(Орнатылған аддондар)[id=mk8s-manage-addons-installed]}
 
-{tabs}
-
-{tab(Жеке кабинет)}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -46,29 +58,32 @@ Managed Containers сервисінің Kubernetes кластерлеріне а
    - Аддон күйі туралы ақпарат: `Устанавливается`, `Установлено`, `Ошибка`, `Удаляется`.
    - Аддон туралы қосымша ақпарат.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=mk8s-manage-addons-install]}
 
-{/tabs}
+<warn>
 
-## {heading(Аддонды орнату)[id=mk8s-manage-addons-install]}
 
-{note:warn}
 
-Docker Registry және Ingress NGINX аддондарын орнату кезінде олар үшін {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіштері]} құрылады.
+Docker Registry аддонын орнату кезінде ол үшін [стандартты жүктеме теңгергіші](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) құрылады.
 
-Теңгергіштерді пайдалану {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеледі]}.
+Теңгергішті пайдалану [тарифтеледі](../../../../../networks/vnet/tariffication#vnet-tariffication).
 
-{/note}
+</warn>
 
-Аддондарды орнату процедурасы {linkto(../advanced-installation#mk8s-advanced-installation)[text=тиісті бөлімде]} қарастырылған.
+Аддондарды орнату процедурасы [тиісті бөлімде](../advanced-installation#mk8s-advanced-installation) қарастырылған.
 
-## {heading(Аддон кодын өңдеу)[id=mk8s-manage-addons-edit-code]}
+## Аддон кодын өңдеу {params[number=1.3;position=prefix;anchor=mk8s-manage-addons-edit-code]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -80,17 +95,20 @@ Docker Registry және Ingress NGINX аддондарын орнату кез�
 1. **Баптауларды өзгерту** батырмасын басыңыз.
 1. Ашылған терезеде операцияның орындалуын растаңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Егер өңдеу қате аяқталса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {linkto(#mk8s-manage-addons-installed)[text=орнатылған аддондардың]} жалпы тізімінде **Өңдеуді қайталау** батырмасын басыңыз.
+
+1. [орнатылған аддондардың](#mk8s-manage-addons-installed) жалпы тізімінде **Өңдеуді қайталау** батырмасын басыңыз.
 1. Ақаулықты жою нұсқаларының бірін таңдаңыз:
 
    - **Қалпына келтіру**: аддонның соңғы баптауларына өзгерістер енгізу.
@@ -100,19 +118,22 @@ Docker Registry және Ingress NGINX аддондарын орнату кез�
 1. **Баптауларды өзгерту** батырмасын басыңыз.
 1. Ашылған терезеде операцияның орындалуын растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Аддон нұсқасын жаңарту)[id=mk8s-manage-addons-update]}
+## Аддон нұсқасын жаңарту {params[number=1.4;position=prefix;anchor=mk8s-manage-addons-update]}
 
 Тек аддон нұсқасын арттыру қолжетімді. Кейбір аддондарды жаңарту үшін алдымен алдыңғы нұсқасын жою қажет.
 
-Барлық аддондарды VK Cloud интерфейстері арқылы жаңартуға болмайды. {linkto(../../../concepts/addons-and-settings/addons#mk8s-addons)[text=Kube Prometheus Stack]} аддонын тек қолмен {linkto(../../../how-to-guides/update-monitoring-addon#mk8s-update-monitoring-addon)[text=жаңартуға]} болады.
+Барлық аддондарды VK Cloud интерфейстері арқылы жаңартуға болмайды. [Kube Prometheus Stack](../../../concepts/addons-and-settings/addons#mk8s-addons) аддонын тек қолмен [жаңартуға](../../../how-to-guides/update-monitoring-addon#mk8s-update-monitoring-addon) болады.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://mcs.mail.ru/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -121,21 +142,24 @@ Docker Registry және Ingress NGINX аддондарын орнату кез�
 1. **Аддондар** қойындысына өтіңіз.
 1. Қажетті аддон үшін ![](../../../../../assets/more-icon.svg "inline") басып, **Жаңарту** тармағын таңдаңыз.
 1. Ашылған терезеде өзгерістермен танысыңыз.
-1. (Опционалды) Аддонмен үйлесімді болуы үшін кластер нұсқасын {linkto(../../update#mk8s-update)[text=жаңартыңыз]}.
+1. (Опционалды) Аддонмен үйлесімді болуы үшін кластер нұсқасын [жаңартыңыз](../../update#mk8s-update).
 1. Аддон баптауларына қажетті өзгерістерді енгізіңіз.
 1. **Жаңарту** батырмасын басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Егер жаңарту қате аяқталса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {linkto(#mk8s-manage-addons-installed)[text=орнатылған аддондардың]} жалпы тізімінде **Жаңартуды қайталау** батырмасын басыңыз.
+
+1. [орнатылған аддондардың](#mk8s-manage-addons-installed) жалпы тізімінде **Жаңартуды қайталау** батырмасын басыңыз.
 1. Ақаулықты жою нұсқаларының бірін таңдаңыз:
 
    - **Қалпына келтіру**: аддонды жаңартудың соңғы баптауларына өзгерістер енгізу.
@@ -144,15 +168,18 @@ Docker Registry және Ingress NGINX аддондарын орнату кез�
 1. Ашылған терезеде аддон баптауларына қажетті өзгерістерді енгізіңіз.
 1. **Жаңарту** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Аддонды жою {params[number=1.5;position=prefix;anchor=mk8s-manage-addons-delete]}
 
-## {heading(Аддонды жою)[id=mk8s-manage-addons-delete]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 Бұл топтық операция: қажет болса, құсбелгілердің көмегімен бірден бірнеше аддонды жоюға болады.
 
@@ -164,7 +191,7 @@ Docker Registry және Ingress NGINX аддондарын орнату кез�
 1. Қажетті кластердің атауын басыңыз.
 1. **Аддондар** қойындысына өтіңіз.
 1. Егер сіз External Secrets Operator қосымшасын жойғыңыз келсе, алдын-ала қадамдарды орындаңыз:
-   1. Кластерге `kubectl` арқылы қосыла алатыныңызға көз {linkto(../../../connect/kubectl#mk8s-kubectl)[text=жеткізіңіз]}.
+   1. Кластерге `kubectl` арқылы қосыла алатыныңызға көз [жеткізіңіз](../../../connect/kubectl#mk8s-kubectl).
    1. Барлық имен кеңістігінен аддонның Custom Resource Definitions (CRD) қатысты барлық жасалған ресурс даналарын жойыңыз:
 
       ```console
@@ -186,15 +213,16 @@ Docker Registry және Ingress NGINX аддондарын орнату кез�
 
 1. Жоюды растаңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-<!-- удалена таба Terraform, при работе над задачей по TF забрать её из k8s и подставить нужные значения -->
+<warn>
 
-{/tabs}
 
-{note:warn}
 Қосымша үшін жасалған тұрақты көлемдер (PV) автоматты түрде жойылмайды, өйткені оларда қажетті деректер қалуы мүмкін. Қажет болса, оларды бір әдіспен өзіңіз алып тастаңыз:
 
-- {linkto(../../manage-pvs#mk8s-manage-pvs)[text=жеке кабинет арқылы]};
-- {linkto(../../../concepts/storage#mk8s-storage-reclaim-policies)[text=томдарды босату саясаты]}.
-  {/note}
+- [жеке кабинет арқылы](../../manage-pvs#mk8s-manage-pvs);
+- [томдарды босату саясаты](../../../concepts/storage#mk8s-storage-reclaim-policies).
+  
+
+</warn>

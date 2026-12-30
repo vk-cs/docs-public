@@ -7,13 +7,15 @@ When registering a new user account in VK Cloud, a project is automatically crea
 
 Each VK Cloud project has a separate [balance](/en/intro/billing/concepts/balance) which can be replenished using the [card](/en/intro/billing/instructions/add-card) linked to the project or other [payment methods](/en/intro/billing/concepts/payment-methods).
 
-## {heading(Automatic freezing of the project)[id=projects-auto-freeze]}
+## Automatic freezing of the project {params[anchor=projects-auto-freeze]}
 
-{note:info}
+<info>
+
+
 
 Automatic freezing is not used in projects in which services are provided on a post-payment basis.
 
-{/note}
+</info>
 
 If the payment account balance of the project becomes negative, the project is frozen:
 
@@ -28,15 +30,19 @@ If the payment account balance of the project becomes negative, the project is f
 
 The project owner's mail receives consecutive notifications: about the project freezing, about the upcoming deletion of objects, and about the fact that the objects have been deleted.
 
-{note:err}
+<err>
+
+
 
 After the project is frozen, the funds continue to be deducted from the payment account balance. You can [conserve the project](../../instructions/project-settings/manage#project-freeze) to stop debiting funds.
 
-{/note}
+</err>
 
 A number of services may have their own terms for freezing and deleting objects.
 
-{cut(Example for the Object storage service)}
+<details>
+<summary>Example for the Object storage service</summary>
+
 
 - When the payment account balance becomes negative, the service objects are frozen.
 
@@ -47,8 +53,7 @@ A number of services may have their own terms for freezing and deleting objects.
     When objects are blocked, write-offs for them stop. There is no access to objects, including read access. 7 days after switching to this state, if the payment account balance does not become positive, the objects are deleted.
 
 For more information about the service, see [Object storage](/en/storage/s3).
-
-{/cut}
+</details>
 
 After the payment account balance becomes positive, the services in the project are automatically activated after a while. Objects that have been stopped must be started manually after defrosting.
 

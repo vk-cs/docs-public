@@ -1,14 +1,8 @@
 {
-  "title": "Managed Spark кластерлерімен жұмыс істеу",
-  "shortDescription": "",
-  "metaDescription": "Managed Spark кластерлерімен жұмыс істеуге арналған Cloud ML Platform кітапханасы әдістерінің тізімі.",
-  "sectionTitle": "Managed Spark кластерлерімен жұмыс істеу",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "cfb9e07f-1374-48c2-af22-a0710dcff1a8"
+    "title": "Managed Spark кластерлерімен жұмыс істеу",
+    "shortDescription": "",
+    "metaDescription": "Managed Spark кластерлерімен жұмыс істеуге арналған Cloud ML Platform кітапханасы әдістерінің тізімі.",
+    "sectionTitle": "Managed Spark кластерлерімен жұмыс істеу",
+    "icon": "",
+    "weight": 2
 }

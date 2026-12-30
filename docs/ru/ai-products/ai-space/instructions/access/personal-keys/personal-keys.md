@@ -1,12 +1,43 @@
-# {heading(Управление личным ключом)[id=ai-space-instructions-access-personal-keys]}
+# Управление личным ключом {params[number=1;position=prefix;anchor=ai-space-instructions-access-personal-keys]}
 
-В VK AI Space вы можете просмотреть, создать, отключить, включить, перевыпустить и удалить {linkto(../../../concepts/api-keys#ai-space-concepts-api-keys)[text=личный API-ключ]}.
+В VK AI Space вы можете просмотреть, создать, отключить, включить, перевыпустить и удалить [личный API-ключ](../../../concepts/api-keys#ai-space-concepts-api-keys).
 
-## {heading(Просмотр информации о личном API-ключе)[id=ai-space-instructions-access-personal-keys-view]}
+## Просмотр информации о личном API-ключе {params[number=1.1;position=prefix;anchor=ai-space-instructions-access-personal-keys-view]}
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на имя пользователя в шапке страницы и выберите пункт **Мои ключи**.
 1. Перейдите на вкладку **API-ключи AI Space**.
@@ -14,25 +45,110 @@
 
 На странице ключа его значение не отображается. Оно показывается один раз при создании или перевыпуске.
 
-## {heading(Создание личного API-ключа)[id=ai-space-instructions-access-personal-keys-create]}
+## Создание личного API-ключа {params[number=1.2;position=prefix;anchor=ai-space-instructions-access-personal-keys-create]}
 
 Личный ключ действует во всех проектах организации, в которых вы состоите.
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на имя пользователя в шапке страницы и выберите пункт **Мои ключи**.
 1. Перейдите на вкладку **API-ключи AI Space**.
 1. Нажмите кнопку **Создать ключ**.
 1. Задайте параметры:
 
-{include(../../../_includes/_api-keys.md)[tags=create-form]}
 
-## {heading(Отключение личного API-ключа)[id=ai-space-instructions-access-personal-keys-disable]}
+   - **Название**: оставьте предложенное название или укажите свое.
+
+     Требование к названию: от 2 до 100 символов, буквы, цифры, точка и знаки `!`, `_`, `(`, `)`, `-`, `[`, `]`, `@`, без пробелов.
+
+   - (Опционально) **Редактировать дополнительные настройки**: при включении задайте параметры:
+
+     - **Описание**: укажите, для чего ключ.
+     - **Срок действия**: выберите дату. По умолчанию срок — 1 год, максимум — 100 лет.
+
+1. Нажмите кнопку **Создать**.
+1. Скопируйте ключ.
+
+   <warn>
+
+   
+   Сгенерированный API-ключ отображается один раз.
+   Сохраните его в надежном месте.
+   
+
+   </warn>
+
+1. Нажмите кнопку **Закрыть**.
+
+
+## Отключение личного API-ключа {params[number=1.3;position=prefix;anchor=ai-space-instructions-access-personal-keys-disable]}
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на имя пользователя в шапке страницы и выберите пункт **Мои ключи**.
 1. Перейдите на вкладку **API-ключи AI Space**.
@@ -41,13 +157,44 @@
 
 Владелец и администраторы организации видят личные ключи пользователей без значений и тоже могут их отключить. Если пользователя исключили из организации, его личные ключи удаляются.
 
-## {heading(Включение личного API-ключа)[id=ai-space-instructions-access-personal-keys-enable]}
+## Включение личного API-ключа {params[number=1.4;position=prefix;anchor=ai-space-instructions-access-personal-keys-enable]}
 
-Отключенный ключ с истекшим сроком действия включить нельзя. Его можно только {linkto(#ai-space-instructions-access-personal-keys-reissue)[text=перевыпустить]} или {linkto(#ai-space-instructions-access-personal-keys-delete)[text=удалить]}.
+Отключенный ключ с истекшим сроком действия включить нельзя. Его можно только [перевыпустить](#ai-space-instructions-access-personal-keys-reissue) или [удалить](#ai-space-instructions-access-personal-keys-delete).
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на имя пользователя в шапке страницы и выберите пункт **Мои ключи**.
 1. Перейдите на вкладку **API-ключи AI Space**.
@@ -56,15 +203,46 @@
 
 Значение включенного ключа не меняется.
 
-## {heading(Перевыпуск личного API-ключа)[id=ai-space-instructions-access-personal-keys-reissue]}
+## Перевыпуск личного API-ключа {params[number=1.5;position=prefix;anchor=ai-space-instructions-access-personal-keys-reissue]}
 
 Перевыпуск заменяет значение ключа новым. Старое значение сразу перестает работать — обновите его во всех приложениях. Срок действия начинается заново.
 
-Отключенный ключ с действующим сроком перед перевыпуском нужно {linkto(#ai-space-instructions-access-personal-keys-enable)[text=включить]}. Отключенный ключ с истекшим сроком перевыпускается без включения.
+Отключенный ключ с действующим сроком перед перевыпуском нужно [включить](#ai-space-instructions-access-personal-keys-enable). Отключенный ключ с истекшим сроком перевыпускается без включения.
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на имя пользователя в шапке страницы и выберите пункт **Мои ключи**.
 1. Перейдите на вкладку **API-ключи AI Space**.
@@ -76,20 +254,55 @@
 1. Подтвердите действие.
 1. Скопируйте новое значение ключа.
 
-   {note:warn}
+   <warn>
+
+   
    Сгенерированный API-ключ отображается один раз.
    Сохраните его в надежном месте.
-   {/note}
+   
+
+   </warn>
 
 1. Закройте окно.
 
-## {heading(Удаление личного API-ключа)[id=ai-space-instructions-access-personal-keys-delete]}
+## Удаление личного API-ключа {params[number=1.6;position=prefix;anchor=ai-space-instructions-access-personal-keys-delete]}
 
 Удаленный ключ перестает работать навсегда. Отменить удаление нельзя.
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на имя пользователя в шапке страницы и выберите пункт **Мои ключи**.
 1. Перейдите на вкладку **API-ключи AI Space**.

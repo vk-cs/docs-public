@@ -1,13 +1,15 @@
-# {heading(Балансировщик нагрузки)[id=balancing-load-balancer]}
+# Балансировщик нагрузки {params[number=1;position=prefix;anchor=balancing-load-balancer]}
 
-Балансировщик нагрузки сервиса Load Balancing позволяет распределять входящий трафик между несколькими виртуальными бэкенд-серверами и тем самым обеспечивать высокую доступность для сервисов, предоставляемых этими серверами. При выходе из строя одного или нескольких серверов трафик будет перенаправлен на оставшиеся серверы. {ifdef(public)}Также {linkto(#balancing-load-balancer-types)[text=отдельный тип]} балансировщика используется для обеспечения работы других сервисов {var(cloud)}.
+Балансировщик нагрузки сервиса Load Balancing позволяет распределять входящий трафик между несколькими виртуальными бэкенд-серверами и тем самым обеспечивать высокую доступность для сервисов, предоставляемых этими серверами. При выходе из строя одного или нескольких серверов трафик будет перенаправлен на оставшиеся серверы. Также [отдельный тип](#balancing-load-balancer-types) балансировщика используется для обеспечения работы других сервисов VK Cloud.
 
-{note:warn}
-Рекомендуется использовать в проектах балансировщики нагрузки от {var(cloud)}. Работоспособность сторонних решений не гарантируется. В частности, не поддерживается работа Windows Server Network Load Balancer (NLB) и Software Load Balancer (SLB).
-{/note}
-{/ifdef}
+<warn>
 
-Балансировщик нагрузки {var(cloud)} построен на базе [OpenStack Octavia](https://docs.openstack.org/octavia/latest/), который в своей основе имеет [HAProxy](http://www.haproxy.org/). OpenStack Octavia дает балансировщику следующие возможности:
+
+Рекомендуется использовать в проектах балансировщики нагрузки от VK Cloud. Работоспособность сторонних решений не гарантируется. В частности, не поддерживается работа Windows Server Network Load Balancer (NLB) и Software Load Balancer (SLB).
+
+</warn>
+
+Балансировщик нагрузки VK Cloud построен на базе [OpenStack Octavia](https://docs.openstack.org/octavia/latest/), который в своей основе имеет [HAProxy](http://www.haproxy.org/). OpenStack Octavia дает балансировщику следующие возможности:
 
 - Проксирование и балансировка HTTP-, HTTPS-, UDP- и TCP-соединений (последние — в том числе с поддержкой proxy-протокола).
 
@@ -19,7 +21,6 @@
 - Различные методы балансировки.
 - Настройка весов для бэкендов.
 
-{ifdef(public)}
 Для отказоустойчивости поддерживаются два экземпляра балансировщика, один из которых находится в режиме `active`, а другой — в режиме `standby`. Синхронизация состояний и переключение трафика между этими балансировщиками происходят с помощью протокола VRRP. С точки зрения пользователя такая отказоустойчивая конфигурация выглядит как один балансировщик.
 
 Для обеспечения максимальной производительности балансировщика:
@@ -28,27 +29,31 @@
 - Используйте стандартный Ethernet MTU 1500 байт для входящего на балансировщик трафика.
 
 При выполнении этих условий балансировщик может демонстрировать пиковую производительность, обрабатывая от 1 до 1,5 гигабитов трафика в секунду и порядка 10000 запросов в секунду.
-{/ifdef}
 
-{ifdef(public)}
-## {heading(Типы балансировщиков нагрузки)[id=balancing-load-balancer-types]}
+## Типы балансировщиков нагрузки {params[number=1.1;position=prefix;anchor=balancing-load-balancer-types]}
 
-В {var(cloud)} существует два типа балансировщиков. Тип балансировщика можно {linkto(../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb-list)[text=посмотреть]} в личном кабинете.
+В VK Cloud существует два типа балансировщиков. Тип балансировщика можно [посмотреть](../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb-list) в личном кабинете.
 
 Разные типы балансировщиков тарифицируются по-разному.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Стандартный балансировщик</tab>
+<tab>Сервисный балансировщик</tab>
+</tablist>
+<tabpanel>
 
-{tab(Стандартный балансировщик)}
+
 
 Такой балансировщик создается пользователем и может использоваться для обеспечения отказоустойчивости и гибкого масштабирования приложений:
 
 - При работе с [сервисом Cloud Servers](/ru/computing/iaas) для распределения входящего трафика между виртуальными серверами.
-- При работе с [сервисом Managed Containers](/ru/kubernetes), например при использовании [Ingress-контроллеров](/ru/kubernetes/k8s/how-to-guides/ingress) (в том числе {linkto(../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-ingress-controller-nginx)[text=предустановленного]}) или сервисов типа [Load Balancer](/ru/kubernetes/k8s/how-to-guides/load-balancer).
+- При работе с [сервисом Managed Containers](/ru/kubernetes), например при использовании [Ingress-контроллеров](/ru/kubernetes/k8s/how-to-guides/ingress) или сервисов типа [Load Balancer](/ru/kubernetes/k8s/how-to-guides/load-balancer).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Сервисный балансировщик)}
+
 
 Такой балансировщик создается автоматически для обеспечения работы сервисов и применяется:
 
@@ -58,16 +63,21 @@
   - MySQL;
   - PostgreSQL.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Методы балансировки {params[number=1.2;position=prefix;anchor=balancing-load-balancer-methods]}
 
-## {heading(Методы балансировки)[id=balancing-load-balancer-methods]}
 
-{include(../../../../_includes/_load_balancer.md)[tags=concepts]}
+В VK Cloud поддерживается три метода балансировки:
 
-## {heading(Объекты балансировщика)[id=balancing-load-balancer-objects]}
+- `LEAST_CONNECTIONS` — используется бэкенд, к которому установлено наименьшее количество соединений.
+- `ROUND_ROBIN` — перебираются последовательно все бэкенды.
+- `SOURCE_IP` — бэкенд выбирается произвольным образом и закрепляется на сессию за конкретным IP-адресом клиента.
+
+Метод балансировки выбирается при [добавлении правила балансировки](../../../../networks/balancing/instructions/manage-rules#balancing-manage-rules) в личном кабинете.
+
+## Объекты балансировщика {params[number=1.3;position=prefix;anchor=balancing-load-balancer-objects]}
 
 Чтобы балансировщик нагрузки мог принимать трафик и распределять его между серверами, вы настраиваете в балансировщике объекты четырех типов:
 
@@ -76,6 +86,6 @@
 - Участник пула (бэкенд, member) — сервер, например виртуальная машина, который находится за балансировщиком и принимает запросы. Бэкенд определяется IP-адресом и портом. Все бэкенды одного пула должны использовать один и тот же порт. У каждого бэкенда есть вес: чем он больше, тем большая доля трафика направляется на этот бэкенд.
 - Проверка доступности (healthmonitor) — периодически проверяет, отвечают ли бэкенды пула. Бэкенд, не прошедший проверку, не получает трафик, а после восстановления автоматически возвращается в работу.
 
-Состояние пулов и бэкендов отображается в {linkto(../lb-statuses#balancing-lb-statuses)[text=статусах]}.
+Состояние пулов и бэкендов отображается в [статусах](../lb-statuses#balancing-lb-statuses).
 
-Вы можете {linkto(../../../../networks/balancing/instructions/manage-listeners#balancing-manage-listeners)[text=управлять]} прослушивателями, а также {linkto(../../../../networks/balancing/instructions/manage-pools#balancing-manage-pools)[text=пулами, бэкендами и проверками доступности]} с помощью Openstack CLI.
+Вы можете [управлять](../../../../networks/balancing/instructions/manage-listeners#balancing-manage-listeners) прослушивателями, а также [пулами, бэкендами и проверками доступности](../../../../networks/balancing/instructions/manage-pools#balancing-manage-pools) с помощью Openstack CLI.

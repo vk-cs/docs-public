@@ -24,11 +24,16 @@ A browser must be installed on the host to connect.
       - at `/usr/local/bin` for Linux/macOS;
       - at `C:\` for Windows.
 
-## {heading(Connecting to the add-on web interface)[id=web-ui]}
+## Connecting to the add-on web interface {params[anchor=web-ui]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Jaeger</tab>
+<tab>Kube Prometheus Stack (Grafana)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Jaeger)}
+
 
 1. [Make sure](/en/kubernetes/mk8s/instructions/addons/manage-addons#viewing_addons) that `jaeger` add-on [is installed](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-jaeger) to the cluster.
 1. On the host, in a separate terminal session, run the command:
@@ -41,15 +46,20 @@ A browser must be installed on the host to connect.
 
    A browser will open and you will be directed to the Query UI web interface. The web interface is available only via HTTP.
 
-   {note:warn}
+   <warn>
+
+   
 
    Do not close this terminal session, otherwise access to the web interface will be lost.
 
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{tab(Kube Prometheus Stack (Grafana))}
+</tabpanel>
+<tabpanel>
+
+
 
 The Kube Prometheus Stack addon includes [Grafana](https://grafana.com/) — a tool for visualizing metrics and the status of clusters. To connect to it:
 
@@ -64,9 +74,13 @@ The Kube Prometheus Stack addon includes [Grafana](https://grafana.com/) — a t
 
    The command output will show the Grafana service name in the format `<APP_NAME>-grafana`. If the app name was auto-generated when installed via the management console, the service name will look like `addon-<HASH>-grafana`, for example, `addon-c01ea19419-grafana`.
 
-   {note:info}
-   Service names for other addon components are also based on the app name. The exception is Prometheus and Alertmanager: their names are always `prometheus-prometheus` and `prometheus-alertmanager`. See {linkto(../../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-additional)[text=the addon installation instructions]} for details.
-   {/note}
+   <info>
+
+   
+   Service names for other addon components are also based on the app name. The exception is Prometheus and Alertmanager: their names are always `prometheus-prometheus` and `prometheus-alertmanager`. See [the addon installation instructions](../../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-additional) for details.
+   
+
+   </info>
 
 1. Grant external access to Grafana via `port-forward` using the service name:
 
@@ -75,6 +89,5 @@ The Kube Prometheus Stack addon includes [Grafana](https://grafana.com/) — a t
    ```
 1. In a browser, open the address: http://127.0.0.1:8001.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

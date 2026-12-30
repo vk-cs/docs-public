@@ -1,61 +1,313 @@
-# {heading(Рұқсаттарды басқару)[id=mk8s-concepts-iam]}
+# Рұқсаттарды басқару {params[number=1;position=prefix;anchor=mk8s-concepts-iam]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../../../../tools-for-using-services/account/instructions/project-invitation#tools-account-project-invitation)[text=шақырылған]} {linkto(../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=жоба]} қатысушыларына немесе {linkto(../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts)[text=сервистік тіркелгілерге]} құқықтарды шектеу үшін Managed Containers қызметінде бірыңғай идентификация және рұқсаттарды басқару қызметі — {linkto(../../../../access/iam#iam)[text=IAM]} қолданылады. Рұқсаттарды {var(cloud)} жеке кабинетынан орталықтандырылған түрде басқаруға болады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[шақырылған](../../../../tools-for-using-services/account/instructions/project-invitation#tools-account-project-invitation) [жоба](../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) қатысушыларына немесе [сервистік тіркелгілерге](../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts) құқықтарды шектеу үшін Managed Containers қызметінде бірыңғай идентификация және рұқсаттарды басқару қызметі — [IAM](../../../../access/iam#iam) қолданылады. Рұқсаттарды VK Cloud жеке кабинетынан орталықтандырылған түрде басқаруға болады.
 
 Managed Containers қызметінде жоба қатысушысына қолжетімді әрекеттер тізімін анықтайды:
 
-- {linkto(#mk8s-concepts-iam-basic-roles)[text=Негізгі рөл]} — пайдаланушының {var(cloud)} барлық қызметтері деңгейіндегі құқықтарын анықтайды.
-- {linkto(#mk8s-concepts-iam-special-roles)[text=Мамандандырылған рөл]} — пайдаланушының {var(cloud)} жекелеген қызметтері деңгейіндегі құқықтарын анықтайды.
+- [Негізгі рөл](#mk8s-concepts-iam-basic-roles) — пайдаланушының VK Cloud барлық қызметтері деңгейіндегі құқықтарын анықтайды.
+- [Мамандандырылған рөл](#mk8s-concepts-iam-special-roles) — пайдаланушының VK Cloud жекелеген қызметтері деңгейіндегі құқықтарын анықтайды.
 
-Managed Containers үшін жекелеген {linkto(../../../../access/iam/concepts/permissions-reference#iam-permissions-reference)[text=рұқсаттарды]} баптауға қолдау көрсетілмейді.
+Managed Containers үшін жекелеген [рұқсаттарды](../../../../access/iam/concepts/permissions-reference#iam-permissions-reference) баптауға қолдау көрсетілмейді.
 
-Рөлдерді {linkto(../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit)[text=тағайындау]} тек `Жоба иесі`, `Суперәкімші` және `Пайдаланушылар әкімшісі (IAM)` рөлдері бар жоба қатысушыларына ғана болады. Рөлдерді таңдауда ең аз артықшылық қағидасын ұстаныңыз: пайдаланушыда тек оның міндеттерін орындауға қажетті құқықтар ғана болуы тиіс.
+Рөлдерді [тағайындау](../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit) тек `Жоба иесі`, `Суперәкімші` және `Пайдаланушылар әкімшісі (IAM)` рөлдері бар жоба қатысушыларына ғана болады. Рөлдерді таңдауда ең аз артықшылық қағидасын ұстаныңыз: пайдаланушыда тек оның міндеттерін орындауға қажетті құқықтар ғана болуы тиіс.
 
-## {heading(Негізгі рөлдер)[id=mk8s-concepts-iam-basic-roles]}
+## Негізгі рөлдер {params[number=1.1;position=prefix;anchor=mk8s-concepts-iam-basic-roles]}
 
 `Жоба иесі`, `Суперәкімші` және `Жоба әкімшісі` негізгі рөлдері Managed Containers-тің барлық операцияларына толық рұқсат алады, жекелеген рөлдерді баптаудың қажеті жоқ.
 
-### {heading(mcs_owner)[id=mk8s-concepts-iam-basic-roles-mcs_owner]}
+### mcs_owner {params[number=1.1.1;position=prefix;anchor=mk8s-concepts-iam-basic-roles-mcs_owner]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_owner]}
 
-### {heading(mcs_co_owner)[id=mk8s-concepts-iam-basic-roles-mcs_co_owner]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_co_owner]}
+Жеке кабинеттегі атауы: `Жоба иесі`.
 
-### {heading(mcs_admin)[id=mk8s-concepts-iam-basic-roles-mcs_admin]}
+Жобадағы ең жоғары рұқсаттар жиынтығы бар рөл. Бұл рөл жобаны өзі құрған пайдаланушыға немесе аккаунтты тіркеу кезінде өзі үшін жоба автоматты түрде жасалған пайдаланушыға автоматты түрде тағайындалады.
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_admin]}
+Жобада тек бір ғана иесі болуы мүмкін. Бұл рөлді қолмен тағайындауға немесе оған шақыруға болмайды.
 
-### {heading(mcs_admin_security)[id=mk8s-concepts-iam-basic-roles-mcs_admin_security]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_admin_security]}
 
-### {heading(mcs_viewer)[id=mk8s-concepts-iam-basic-roles-mcs_viewer]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=mcs_viewer]}
 
-## {heading(Мамандандырылған рөлдер)[id=mk8s-concepts-iam-special-roles]}
 
-Managed Containers қызметі үшін {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-special)[text=мамандандырылған рөлдердің]} бірнешеуі қолжетімді, оларды {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic)[text=негізгі рөлмен]} бірге немесе жеке қолдануға болады.
 
-### {heading(mcs_k8s_viewer)[id=mk8s-concepts-iam_viewer]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=k8s-viewer-managed]}
 
-### {heading(mcs_k8s_editor)[id=mk8s-concepts-iam_editor]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=k8s-editor-managed]}
 
-### {heading(mcs_k8s_admin)[id=mk8s-concepts-iam_admin]}
 
-{include(/kz/_includes/_iam_roles.md)[tags=k8s-admin-managed]}
 
-## {heading(Жеке кабинет рөлдері мен Kubernetes байланысы)[id=mk8s-concepts-iam-k8s-roles]}
 
-Пайдаланушы Kubernetes кластерінде {var(cloud)} жеке кабинетына кіру кезіндегімен бірдей деректемелермен, бірыңғай кіру технологиясы (Single Sign-On, SSO) арқылы {linkto(../access-management#mk8s-access-management)[text=ауттендификацияланады]}. Әрбір мамандандырылған рөл — Kubernetes әкімшісі, операторы немесе аудиторы — пайдаланушыға қолжетімді ішкі [Kubernetes рөлін](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles) де анықтайды. Kubernetes рөлі пайдаланушыға кластердің қандай объектілері қолжетімді екенін және осы объектілер үстінде қандай әрекеттер жасауға рұқсат етілгенін анықтайды.
+
+
+
+
+
+### mcs_co_owner {params[number=1.1.2;position=prefix;anchor=mk8s-concepts-iam-basic-roles-mcs_co_owner]}
+
+
+
+
+Жеке кабинеттегі атауы: `Суперадминистратор`.
+
+Жоба ресурстарының барлығын басқаруға рұқсаттар беретін рөл. Бұл рөлді пайдаланушыға тек жоба иесі ғана тағайындай алады.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_admin {params[number=1.1.3;position=prefix;anchor=mk8s-concepts-iam-basic-roles-mcs_admin]}
+
+
+
+
+
+Жеке кабинеттегі атауы: `Жоба әкімшісі`.
+
+Пайдаланушылар топтары мен баланстан басқа, жоба ресурстарының барлығын басқаруға рұқсаттар беретін рөл.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_admin_security {params[number=1.1.4;position=prefix;anchor=mk8s-concepts-iam-basic-roles-mcs_admin_security]}
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `Пайдаланушылар әкімшісі (IAM)`.
+
+Қолжетімділікті басқару бетінде жоба қатысушыларын басқаруға арналған рөл. Пайдаланушылар әкімшісі қатысушыларды жобаға шақыра алады және одан жоя алады, қатысушыларға тағайындалған рөлдерді өңдей алады. Бұл рөл үшін сервистер мен жоба балансы туралы ақпарат қолжетімсіз.
+
+Cloud Logging сервисінде рөл журналдарды қарауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға мүмкіндік береді.
+
+Cloud Audit сервисінде рөл IAM сервисінің оқиғаларын және пайдаланушының өз әрекеттерін қарауға мүмкіндік береді.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_viewer {params[number=1.1.5;position=prefix;anchor=mk8s-concepts-iam-basic-roles-mcs_viewer]}
+
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `Бақылаушы`.
+
+Жоба мен ресурстар туралы ақпараттың басым бөлігін қарауға рұқсаттар беретін, бірақ оларды жасауға және өзгертуге рұқсаттары жоқ рөл.
+
+Cloud Logging сервисінде рөл журналдарды қарауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға мүмкіндік береді.
+
+Cloud Audit сервисінде рөл жобаның барлық оқиғаларын қарауға және осы деректерді экспорттауға мүмкіндік береді.
+
+Managed Containers сервисінде рөл кластер және түйіндер топтары туралы ақпаратты қарауға, сондай-ақ Headlamp-қа қол жеткізу үшін құпияны алуға мүмкіндік береді.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Мамандандырылған рөлдер {params[number=1.2;position=prefix;anchor=mk8s-concepts-iam-special-roles]}
+
+Managed Containers қызметі үшін [мамандандырылған рөлдердің](../../../../access/iam/concepts/roles-reference#iam-roles-reference-special) бірнешеуі қолжетімді, оларды [негізгі рөлмен](../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic) бірге немесе жеке қолдануға болады.
+
+### mcs_k8s_viewer {params[number=1.2.1;position=prefix;anchor=mk8s-concepts-iam_viewer]}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `Kubernetes аудиторы`.
+
+Managed Containers сервисін қарауға арналған рұқсаттары бар рөл.
+
+Осы рөлі бар пайдаланушы мыналарды орындай алады:
+
+- кластер және түйіндер топтары туралы ақпаратты көрсету;
+- Headlamp-қа қол жеткізуге арналған құпияны алу;
+- `kubeconfig` файлын алу.
+
+Cloud Logging сервисінде рөл журналдарды қарауға және есептік деректерді генерациялауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға, жасауға және өңдеуге, сондай-ақ мониторинг жүйесіне жазба жасауға мүмкіндік береді.
+
+Cloud Audit сервисінде рөл Managed Containers сервисінің оқиғаларын және пайдаланушының өз әрекеттерін қарауға, сондай-ақ осы деректерді экспорттауға мүмкіндік береді.
+
+
+
+
+
+
+
+
+### mcs_k8s_editor {params[number=1.2.2;position=prefix;anchor=mk8s-concepts-iam_editor]}
+
+
+
+
+
+
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `Kubernetes операторы`.
+
+Managed Containers сервисімен жұмыс істеуге арналған рұқсаттары бар рөл. Кейбір әрекеттер тек кластердің белгілі бір күйінде қолжетімді. Мысалы, аддондарды орнату және жою тек кластер іске қосылған кезде ғана мүмкін.
+
+Осы рөлі бар пайдаланушы мыналарды орындай алады:
+
+- кластерлерді іске қосу және тоқтату;
+- кластер және түйіндер топтары туралы ақпаратты көрсету;
+- `kubeconfig` файлын алу;
+- Headlamp-қа қол жеткізуге арналған құпияны алу;
+- кластер нұсқасын жаңарту;
+- виртуалды машина түрін өзгерту;
+- Prometheus дискісінің өлшемін өзгерту;
+- түйіндер тобын қосу немесе жою;
+- түйіндер топтарының масштабтау баптауларын өзгерту;
+- белгілерді (labels) және шектеулерді (taints) өзгерту;
+- аддондарды орнату немесе жою.
+
+Cloud Logging сервисінде рөл журналдарды қарауға және есептік деректерді генерациялауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға, жасауға және өңдеуге, сондай-ақ мониторинг жүйесіне жазба жасауға мүмкіндік береді.
+
+Cloud Audit сервисінде рөл Managed Containers сервисінің оқиғаларын және пайдаланушының өз әрекеттерін қарауға, сондай-ақ осы деректерді экспорттауға мүмкіндік береді.
+
+
+
+
+
+
+
+
+
+
+### mcs_k8s_admin {params[number=1.2.3;position=prefix;anchor=mk8s-concepts-iam_admin]}
+
+
+
+
+
+
+
+
+
+
+Жеке кабинеттегі атауы: `Kubernetes әкімшісі`.
+
+Managed Containers сервисімен жұмыс істеу үшін ең кең рұқсаттар жиынтығы бар рөл. Кейбір әрекеттер тек кластердің белгілі бір күйінде қолжетімді. Мысалы, аддондарды орнату және жою тек кластер іске қосылған кезде ғана мүмкін.
+
+Осы рөлі бар пайдаланушы мыналарды орындай алады:
+
+- кластерлерді жасау және жою;
+- кластерлерді іске қосу және тоқтату;
+- кластер және түйіндер топтары туралы ақпаратты көрсету;
+- `kubeconfig` файлын алу;
+- Headlamp-қа қол жеткізуге арналған құпияны алу;
+- кластер нұсқасын жаңарту;
+- виртуалды машина түрін өзгерту;
+- Prometheus дискісінің өлшемін өзгерту;
+- түйіндер тобын қосу немесе жою;
+- түйіндер топтарының масштабтау баптауларын өзгерту;
+- белгілерді (labels) және шектеулерді (taints) өзгерту;
+- аддондарды орнату немесе жою.
+
+Cloud Logging сервисінде рөл журналдарды қарауға және есептік деректерді генерациялауға мүмкіндік береді.
+
+Cloud Monitoring сервисінде рөл дашбордтарды қарауға, жасауға және өңдеуге, сондай-ақ мониторинг жүйесіне жазба жасауға мүмкіндік береді.
+
+Cloud Audit сервисінде рөл Managed Containers сервисінің оқиғаларын және пайдаланушының өз әрекеттерін қарауға, сондай-ақ осы деректерді экспорттауға мүмкіндік береді.
+
+
+
+
+
+
+
+
+
+
+
+
+## Жеке кабинет рөлдері мен Kubernetes байланысы {params[number=1.3;position=prefix;anchor=mk8s-concepts-iam-k8s-roles]}
+
+Пайдаланушы Kubernetes кластерінде VK Cloud жеке кабинетына кіру кезіндегімен бірдей деректемелермен, бірыңғай кіру технологиясы (Single Sign-On, SSO) арқылы [ауттендификацияланады](../access-management#mk8s-access-management). Әрбір мамандандырылған рөл — Kubernetes әкімшісі, операторы немесе аудиторы — пайдаланушыға қолжетімді ішкі [Kubernetes рөлін](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles) де анықтайды. Kubernetes рөлі пайдаланушыға кластердің қандай объектілері қолжетімді екенін және осы объектілер үстінде қандай әрекеттер жасауға рұқсат етілгенін анықтайды.
 
 Рөл үшін қолжетімді ресурстар тізімін көру үшін кластерге қосылып, мына пәрменді орындаңыз:
 
@@ -63,9 +315,15 @@ Managed Containers қызметі үшін {linkto(../../../../access/iam/concep
 kubectl describe clusterrole <KUBERNETES_РЕӨЛІ>
 ```
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Kubernetes аудиторы</tab>
+<tab>Kubernetes операторы</tab>
+<tab>Kubernetes әкімшісі</tab>
+</tablist>
+<tabpanel>
 
-{tab(Kubernetes аудиторы)}
+
 
 Kubernetes-тегі рөл: `view`.
 
@@ -78,9 +336,10 @@ Kubernetes-тегі рөл: `view`.
 
   Құпияларға рұқсаты бар пайдаланушы атау кеңістігіндегі кез келген сервистік тіркелгінің тіркелу деректеріне қол жеткізе алады. Бұл атау кеңістігіндегі кез келген сервистік тіркелгі атынан API-ға қол жеткізуге мүмкіндік береді. «Тек оқу» құқықтары бар рөл үшін бұл артықшылықтан асып кету (privilege escalation) ретінде бағаланады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Kubernetes операторы)}
+
 
 Kubernetes-тегі рөл: `edit`.
 
@@ -94,9 +353,10 @@ Kubernetes-тегі рөл: `edit`.
 - Рөлдерді және рөлдерді байланыстыруды көру немесе өзгерту рұқсаты.
 - 1.22 және одан жоғары нұсқалы Kubernetes кластерлерінің [эндпоинттерге жазу рұқсаты](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#write-access-for-endpoints).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Kubernetes әкімшісі)}
+
 
 Kubernetes-тегі рөл: `admin`.
 
@@ -114,6 +374,5 @@ Kubernetes-тегі рөл: `admin`.
 
 Kubernetes әкімшісі пайдаланушының тіркелгісін өшіргенде немесе оның рөлін жеке кабинеттен алып тастағанда, бұл пайдаланушының Kubernetes кластерлеріне қолжетімділік құқықтары да алынып тасталады.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

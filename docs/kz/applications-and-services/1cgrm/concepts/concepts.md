@@ -1,5 +1,12 @@
-# {heading(Концепциялар)[id=bare-metal-concepts]}
+# Концепциялар {params[number=1;position=prefix;anchor=bare-metal-concepts]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} қызметіндегі 1С:Дайын жұмыс орны сервисінің жұмыс істеу және құрылым принциптерінің сипаттамасы.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud қызметіндегі 1С:Дайын жұмыс орны сервисінің жұмыс істеу және құрылым принциптерінің сипаттамасы.

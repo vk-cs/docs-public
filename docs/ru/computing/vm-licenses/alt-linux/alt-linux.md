@@ -1,10 +1,10 @@
-# {heading(Альт Линукс)[id=vm-licenses-alt-linux]}
+# Альт Линукс {params[number=1;position=prefix;anchor=vm-licenses-alt-linux]}
 
-В рамках {var(cloud)} поддерживается установка виртуальных машин с поддержкой образов от компании [Альт Линукс](https://www.basealt.ru/alt-server).
+В рамках VK Cloud поддерживается установка виртуальных машин с поддержкой образов от компании [Альт Линукс](https://www.basealt.ru/alt-server).
 
-Доступные редакции операционной системы отображаются в раскрывающемся списке **Операционная система** при создании ВМ через [личный кабинет](https://msk.cloud.vk.ru/app/services/infra/servers/add) {var(cloud)}.
+Доступные редакции операционной системы отображаются в раскрывающемся списке **Операционная система** при создании ВМ через [личный кабинет](https://msk.cloud.vk.ru/app/services/infra/servers/add) VK Cloud.
 
-## {heading(Альт СП Сервер релиз 10)[id=vm-licenses-alt-linux-sp10]}
+## Альт СП Сервер релиз 10 {params[number=1.1;position=prefix;anchor=vm-licenses-alt-linux-sp10]}
 
 «Альт СП» Cервер — серверная операционная система со встроенными программными средствами защиты информации, сертифицирована ФСТЭК России. Включена в Единый реестр российских программ, регистрационный номер 4305.
 
@@ -34,7 +34,7 @@
 
 Операционная система «Альт СП» Сервер содержит полный набор служб и сервисов для функционирования корпоративной инфраструктуры. Основные компоненты приведены в спецификации на сайте [вендора](https://www.basealt.ru/fileadmin/docs/Specification_SP_9_10.pdf).
 
-## {heading(Альт Сервер)[id=vm-licenses-alt-linux-server]}
+## Альт Сервер {params[number=1.2;position=prefix;anchor=vm-licenses-alt-linux-server]}
 
 «Альт Сервер» — серверная операционная система, позволяющая развертывать и поддерживать корпоративную инфраструктуру предприятий. Включена в Единый реестр российских программ, регистрационный номер № 1541.
 
@@ -67,17 +67,17 @@
 - сервер печати CUPS;
 - системы резервного копирования Bacula, PBS.
 
-## {heading(Условия использования)[id=vm-licenses-alt-linux-use-conditions]}
+## Условия использования {params[number=1.3;position=prefix;anchor=vm-licenses-alt-linux-use-conditions]}
 
 На одну ВМ может быть поставлена только одна лицензия.
 
 **Используя данный продукт, вы соглашаетесь с условиями использования следующих продуктов**: [Альт Линукс](https://www.basealt.ru/alt-server/license).
 
-## {heading(Цена)[id=vm-licenses-alt-linux-price]}
+## Цена {params[number=1.4;position=prefix;anchor=vm-licenses-alt-linux-price]}
 
 Цену за месяц использования ПО можно узнать:
 
 - в [прайс-листе](https://cloud.vk.ru/pricelist);
-- при {linkto(../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создании]} виртуальной машины;
+- при [создании](../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) виртуальной машины;
 - в [настройках проекта](https://msk.cloud.vk.ru/app/project/) на вкладке **Цены**.
 - в разделе **Баланс** [личного кабинета](https://msk.cloud.vk.ru/app/services/billing).

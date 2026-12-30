@@ -1,1 +1,1 @@
-# {heading(«Кибер Бэкап Облачный» үшін S3 шлюзі)[id=s3-cyber-backup]}
+# «Кибер Бэкап Облачный» үшін S3 шлюзі {params[number=1;position=prefix;anchor=s3-cyber-backup]}

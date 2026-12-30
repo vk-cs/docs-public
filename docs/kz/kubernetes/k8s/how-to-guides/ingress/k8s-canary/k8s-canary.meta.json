@@ -1,14 +1,8 @@
 {
-  "title": "Canary Deployment Ingress баптауы",
-  "shortDescription": "VK Cloud жобасында Kubernetes кластерін қалай жайып орналастыруға және онда Nginx Ingress Annotations көмегімен Canary Deployment қалай баптауға болады",
-  "metaDescription": "Бұл мақала Kubernetes кластерін жайып орналастыруға және онда Nginx Ingress Annotations көмегімен Canary Deployment баптауға көмектеседі",
-  "sectionTitle": "Canary Deployment Ingress баптауы",
-  "icon": "",
-  "weight": 7,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "1b882f4a-aba8-4c63-957e-399d00d8d964"
+    "title": "Canary Deployment Ingress баптауы",
+    "shortDescription": "VK Cloud жобасында Kubernetes кластерін қалай жайып орналастыруға және онда Nginx Ingress Annotations көмегімен Canary Deployment қалай баптауға болады",
+    "metaDescription": "Бұл мақала Kubernetes кластерін жайып орналастыруға және онда Nginx Ingress Annotations көмегімен Canary Deployment баптауға көмектеседі",
+    "sectionTitle": "Canary Deployment Ingress баптауы",
+    "icon": "",
+    "weight": 7
 }

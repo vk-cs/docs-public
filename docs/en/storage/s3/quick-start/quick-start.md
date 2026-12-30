@@ -2,11 +2,13 @@ Quick Start will help you get started with the service and get acquainted with i
 
 After completing all the steps of the quick start, you will learn how to upload objects to a bucket and provide access to the uploaded objects via a link.
 
-{note:warn}
+<warn>
+
+
 
 Objects uploaded to the bucket [are subject to tariffication](../tariffication). After completing the quick start, [delete these objects and the bucket](#delete_unused_resources) if you no longer need them.
 
-{/note}
+</warn>
 
 ## Before you start
 
@@ -21,11 +23,15 @@ Objects uploaded to the bucket [are subject to tariffication](../tariffication).
    1. Click the **Create** button.
    1. In the window, copy and save the **Access Key ID** and **Secret Key** values.
 
-   {note:warn}
+   <warn>
+
+   
 
    After you close the window, the **Secret Key** value cannot be restored. If the value is lost, create a new account.
 
-   {/note}
+   
+
+   </warn>
 
 1. Configure the AWS CLI to work with the created account:
 
@@ -53,7 +59,7 @@ Objects uploaded to the bucket [are subject to tariffication](../tariffication).
 1. Select the default ACL setting `private`.
 1. Click the **Add bucket** button.
 
-## {heading(2. Add object with private ACL settings and grant access to it)[id=2_add_object_with_private_acl_settings_and_grant_access_to_it]}
+## 2. Add object with private ACL settings and grant access to it {params[anchor=2_add_object_with_private_acl_settings_and_grant_access_to_it]}
 
 1. Add an object:
 
@@ -71,7 +77,9 @@ Objects uploaded to the bucket [are subject to tariffication](../tariffication).
    aws s3 presign s3://<bucket name>/<object name> --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-   {cut(Example)}
+   <details>
+   <summary>Example</summary>
+
 
    Let's the object `cat_image_private_acl.png` was uploaded to the bucket `my-cloud-bucket`.
 
@@ -81,7 +89,8 @@ Objects uploaded to the bucket [are subject to tariffication](../tariffication).
    aws s3 presign s3://my-cloud-bucket/cat_image_private_acl.png --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Save the generated temporary link.
 
@@ -91,13 +100,17 @@ Objects uploaded to the bucket [are subject to tariffication](../tariffication).
    https://hb.ru-msk.vkcloud-storage.ru/<bucket name>/...?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=...%2F...%2Fru-msk%2Fs3%2Faws4_request&X-Amz-Date=...&X-Amz-Expires=3600&X-Amz-SignedHeaders=host&X-Amz-Signature=...
    ```
 
-   {note:info}
+   <info>
+
+   
 
    Such a link is valid for a limited time (by default 1 hour). After this time, you need to generate a new link.
 
-   {/note}
+   
 
-## {heading(3. Add object with public ACL settings and grant access to it)[id=3_add_object_with_public_acl_settings_and_grant_access_to_it]}
+   </info>
+
+## 3. Add object with public ACL settings and grant access to it {params[anchor=3_add_object_with_public_acl_settings_and_grant_access_to_it]}
 
 1. Add an object:
 
@@ -125,7 +138,7 @@ Objects uploaded to the bucket [are subject to tariffication](../tariffication).
 
 1. Go to the generated direct link in the browser. The object [added earlier with public ACL settings](#3_add_object_with_public_acl_settings_and_grant_access_to_it) should load.
 
-## {heading(Delete unused resources)[id=delete_unused_resources]}
+## Delete unused resources {params[anchor=delete_unused_resources]}
 
 1. You have to [pay](../tariffication) for uploaded objects. If you no longer need them, [delete them](../instructions/objects/manage-object).
 1. If you no longer need a bucket, [delete it](../instructions/buckets/bucket#removing_a_bucket).

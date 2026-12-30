@@ -1,10 +1,17 @@
-# {heading(Windows ВМ-ге қосылу)[id=iaas-vm-connect-win]}
+# Windows ВМ-ге қосылу {params[number=1;position=prefix;anchor=iaas-vm-connect-win]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Windows виртуалды машинасына қосылудың ұсынылатын тәсілі — RDP (Remote Desktop Protocol) протоколы арқылы.
 
-## {counter(vm_win)}. RDP арқылы қосылу мүмкіндігін тексеріңіз
+## 1. RDP арқылы қосылу мүмкіндігін тексеріңіз
 
 Келесі шарттардың орындалғанына көз жеткізіңіз:
 
@@ -12,29 +19,42 @@ Windows виртуалды машинасына қосылудың ұсыныл�
 - ВМ желі баптауларында RDP протоколы бойынша қашықтан қол жеткізуге рұқсат берілген (TCP порты `3389`);
 - ВМ-де қосылуға қолжетімді сыртқы IP-мекенжайы ([Floating IP](/kz/networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)) бар.
 
-  {note:info}
+  <info>
+
+  
   ВМ-нің сыртқы IP-мекенжайын VK Cloud [жеке кабинетінің](https://kz.cloud.vk.kz/app/) **Облачные вычисления → Виртуальные машины** бөлімінен көруге болады.
-  {/note}
+  
+
+  </info>
 
 Сыртқы IP-мекенжайының орнына виртуалды машинаның толық домендік атын (FQDN) пайдалануға болады. Толық домендік ат арқылы қосылу үшін DNS жазбалары дұрыс бапталған болуы керек.
 
-{note:info}
+<info>
+
+
 VK Cloud сіз өз доменіңізді делегирлей алатын [DNS-серверлерін](/kz/networks/dns/instructions/publicdns) ұсынады.
-{/note}
+
+</info>
 
 Егер виртуалды машинаға RDP арқылы қосылу мүмкін болмаса немесе қолжетімсіз болса, [VNC-консольді](/kz/computing/iaas/instructions/vm/vm-console#vm-console-vnc) пайдаланыңыз.
 
-## {heading({counter(vm_win)}. Деректемелерді дайындаңыз)[id=iaas-vm-connect-win-credentials]}
+## 2. Деректемелерді дайындаңыз {params[number=1.1;position=prefix;anchor=iaas-vm-connect-win-credentials]}
 
-1. {linkto(../../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=Біліңіз]} ОС-де әдепкі бойынша жасалған пайдаланушының атын.
-1. {linkto(../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password)[text=Орнатыңыз]} ОС-ке кіру үшін құпиясөзді және пайдаланушы аты мен құпиясөзді жазып алыңыз.
-1. Егер құпиясөз жоғалған болса, оны {linkto(../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password)[text=қалпына келтіріңіз]}.
+1. [Біліңіз](../../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account) ОС-де әдепкі бойынша жасалған пайдаланушының атын.
+1. [Орнатыңыз](../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password) ОС-ке кіру үшін құпиясөзді және пайдаланушы аты мен құпиясөзді жазып алыңыз.
+1. Егер құпиясөз жоғалған болса, оны [қалпына келтіріңіз](../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password).
 
-## {counter(vm_win)}. ВМ-ге қосылыңыз
+## 3. ВМ-ге қосылыңыз
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>macOS</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux)}
+
 
 Linux жүйесінде RDP арқылы қосылу үшін Remmina утилитасын пайдаланыңыз.
 
@@ -60,9 +80,10 @@ Linux жүйесінде RDP арқылы қосылу үшін Remmina утил
 
 4. ВМ-ге қосылу үшін **Save and Connect** батырмасын басыңыз. Осыдан кейін жаңа қосылым тізімде сақталады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(macOS)}
+
 
 macOS жүйесінде RDP арқылы қосылу үшін Microsoft Remote Desktop бағдарламасын пайдаланыңыз. Қосылым параметрлерін қолмен немесе RDP конфигурация файлының көмегімен көрсетіңіз.
 
@@ -98,21 +119,23 @@ RDP конфигурация файлын алу үшін:
 
 1. Тізімнен жаңа қосылымды тауып, ВМ-ге қосылу үшін оны екі рет шертіңіз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 RDP арқылы қосылу үшін қосылым параметрлерін қолмен немесе RDP конфигурация файлының көмегімен көрсетіңіз.
 
-{cut(ВМ VK Cloud үшін RDP конфигурация файлын қалай алуға болады)}
+<details>
+<summary>ВМ VK Cloud үшін RDP конфигурация файлын қалай алуға болады</summary>
+
 
 1. VK Cloud [жеке кабинетіне](https://kz.cloud.vk.kz/app/) өтіңіз.
 1. **Облачные вычисления → Виртуальные машины** бөліміне өтіңіз.
 1. ВМ бетіне өту үшін қажетті ВМ атауын басыңыз.
 1. **Общая информация** қойындысына өтіп, беттің төменгі жағындағы **Windows** қойындысын таңдаңыз.
 1. **Скачать конфиг RDP** батырмасын басыңыз.
-
-{/cut}
+</details>
 
 Виртуалды машинаға қосылыңыз:
 
@@ -138,10 +161,12 @@ RDP арқылы қосылу үшін қосылым параметрлерін
         1. **Подключить** батырмасын басып, ашылған терезеде қосылымды қайта растаңыз.
         1. Операциялық жүйеге кіру терезесінде `<ПАРОЛЬ>` енгізіңіз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 Алғашқы қосылу кезінде сертификатты пайдалануды растаңыз.
-{/note}
+
+</info>

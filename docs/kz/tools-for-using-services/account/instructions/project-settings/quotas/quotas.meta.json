@@ -1,19 +1,8 @@
 {
-  "title": "Жоба квоталарын басқару",
-  "shortDescription": "{var(cloud)} жобасының квоталарын көру және арттыру",
-  "metaDescription": "VK Cloud жүйесінде жоба квоталарын көру және арттыру.",
-  "sectionTitle": "Жоба квоталарын басқару",
-  "icon": "",
-  "weight": 2,
-  "uuid": "eaec5317-34f3-4f7d-ad38-f99fff0804f4",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Жоба квоталарын басқару",
+    "shortDescription": "VK Cloud жобасының квоталарын көру және арттыру",
+    "metaDescription": "VK Cloud жүйесінде жоба квоталарын көру және арттыру.",
+    "sectionTitle": "Жоба квоталарын басқару",
+    "icon": "",
+    "weight": 2
 }

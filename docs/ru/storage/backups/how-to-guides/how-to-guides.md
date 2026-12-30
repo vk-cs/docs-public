@@ -1,5 +1,3 @@
-# {heading(Практические руководства)[id=backup-how-to]}
+# Практические руководства {params[number=1;position=prefix;anchor=backup-how-to]}
 
-{ifdef(public)}
 Примеры использования сервиса Cloud Backup.
-{/ifdef}

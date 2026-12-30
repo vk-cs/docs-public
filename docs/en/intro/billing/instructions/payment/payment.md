@@ -1,8 +1,10 @@
-{note:info}
+<info>
+
+
 
 Viewing project expenses details and making payments is available to users whose [role](/en/access/iam/concepts/rolesandpermissions) in the [project](/en/tools-for-using-services/account/concepts/projects) is Project owner, Superadministrator, or Billing administrator.
 
-{/note}
+</info>
 
 ## Viewing the balance
 
@@ -11,13 +13,19 @@ At the top of the management console page, [the payment account balance and the 
 To see details and costs of services:
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
-{include(/en/_includes/_balance_page.md)}
 
-{note:info}
+1. Open the balance page using one of the options:
+
+    - Click the username in the page header and select the **Balance and payments** option.
+    - Go to the **Balance** page by clicking ![balance](/en/intro/billing/assets/balance.svg "inline") in the page header.
+
+<info>
+
+
 
 The [detailing](../detail) is available on all projects in which your [role](/en/access/iam/concepts/rolesandpermissions) is Owner, Superadministrator, or Billing Administrator. The data on the **Detail** and **Expenses on services** tabs is filtered by the current project by default.
 
-{/note}
+</info>
 
 ## Making a payment
 
@@ -43,9 +51,13 @@ To make a payment:
       - A new card.
       - The Faster Payments System (FPS). You can link this method to your project by setting the **Save for payment** checkbox.
 
-         {note:info}
+         <info>
+
+         
          To disconnect payments via the FPS from your project, contact [technical support](mailto:support@mcs.mail.ru).
-         {/note}
+         
+
+         </info>
      
       - Electronic money via SberPay and YooMoney.
 
@@ -61,7 +73,11 @@ To set up an expenses limitation and notifications:
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 
-{include(/en/_includes/_balance_page.md)}
+
+1. Open the balance page using one of the options:
+
+    - Click the username in the page header and select the **Balance and payments** option.
+    - Go to the **Balance** page by clicking ![balance](/en/intro/billing/assets/balance.svg "inline") in the page header.
 
 1. On the balance page, go to the **Limitation** tab.
 

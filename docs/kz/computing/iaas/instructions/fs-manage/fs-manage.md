@@ -1,1 +1,1 @@
-# {heading(Файлдық қоймалар)[id=iaas-fs-manage]}
+# Файлдық қоймалар {params[number=1;position=prefix;anchor=iaas-fs-manage]}

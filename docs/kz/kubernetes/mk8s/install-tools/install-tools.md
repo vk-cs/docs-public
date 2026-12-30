@@ -1,5 +1,12 @@
-# {heading(Қосымша құралдарды орнату)[id=mk8s-install-tools]}
+# Қосымша құралдарды орнату {params[number=1;position=prefix;anchor=mk8s-install-tools]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes кластеріне онымен жұмысты жеңілдететін әртүрлі қосымша құралдарды орнатуға болады.

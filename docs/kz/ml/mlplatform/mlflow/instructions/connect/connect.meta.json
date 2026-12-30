@@ -1,14 +1,8 @@
 {
-  "title": "MLflow-қа қосылу",
-  "shortDescription": "MLflow инстансының веб-интерфейсіне қалай қосылуға болады",
-  "metaDescription": "MLflow инстансының веб-интерфейсіне қалай қосылуға болады",
-  "sectionTitle": "MLflow-қа қосылу",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "1dffce37-de14-4652-9826-84c95b61c19e"
+    "title": "MLflow-қа қосылу",
+    "shortDescription": "MLflow инстансының веб-интерфейсіне қалай қосылуға болады",
+    "metaDescription": "MLflow инстансының веб-интерфейсіне қалай қосылуға болады",
+    "sectionTitle": "MLflow-қа қосылу",
+    "icon": "",
+    "weight": 2
 }

@@ -1,4 +1,4 @@
-# {heading(CDN)[id=api-spec-cdn]}
+# CDN {params[number=1;position=prefix;anchor=api-spec-cdn]}
 
 The [CDN](../../../../networks/cdn) REST API supports managing and monitoring CDN resources:
 
@@ -11,13 +11,15 @@ The [CDN](../../../../networks/cdn) REST API supports managing and monitoring CD
 - purging the CDN server cache;
 - monitoring the health of CDN resources.
 
-{cut(Getting the endpoint, authorization, and authentication)}
+<details>
+<summary>Getting the endpoint, authorization, and authentication</summary>
 
-1. [Go to](https://msk.cloud.vk.com/app) your {var(cloud)} management console.
-1. {linkto(../../rest-api/enable-api#rest-api-enable-activate)[text=Enable]} API access if it has not been done yet.
+
+1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
+1. [Enable](../../rest-api/enable-api#rest-api-enable-activate) API access if it has not been done yet.
 1. Click the username in the page header and select **Project settings**.
 1. Go to the **API access** tab.
-1. {linkto(../../rest-api/case-keystone-token#rest-api-keystone-token-gen)[text=Obtain]} the `X-Auth-Token` access token. Use the token in the header when sending requests.
+1. [Obtain](../../rest-api/case-keystone-token#rest-api-keystone-token-gen) the `X-Auth-Token` access token. Use the token in the header when sending requests.
 1. In the query string, use the endpoint `https://msk.cloud.vk.com/api/cdn/api/v1/`.
 
 Request example:
@@ -26,11 +28,13 @@ Request example:
 curl --location "https://msk.cloud.vk.com/api/cdn/api/v1/projects/example4ef0547e5b222f/resources" \
 --header "X-Auth-Token: gAAAAABlcqk9GAzdp-XXXX"
 ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 You can download the source JSON specification via the [link](assets/api-cdn.json "download").
-{/note}
+
+</info>
 
 ![{swagger}](assets/api-cdn.json)

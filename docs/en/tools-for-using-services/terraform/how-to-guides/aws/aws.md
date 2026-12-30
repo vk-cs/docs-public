@@ -115,9 +115,13 @@ Here:
     - IP addresses and similar formatting (for example, `192.168.5.4`), as this may cause confusion between the bucket name and the IP address of the site.
     - `xn--` at the beginning: everything that comes after will be perceived by the browser as [Punycode](https://ru.wikipedia.org/wiki/Punycode).
 
-    {note:warn}
+    <warn>
+
+    
     Once a bucket is created, its name cannot be changed.
-    {/note}
+    
+
+    </warn>
 
   - `bucket = aws_s3_bucket.example-bucket.bucket` — if you create an object, specify here the resource that creates the bucket. In this example, the object will be placed in `example-bucket`, which will be created by the `aws_s3_bucket` resource.
 
@@ -165,11 +169,13 @@ Here:
 
 The example below will grant read permissions to a bucket ACL by user ID and PID.
 
-{note:info}
+<info>
+
+
 
 It is not possible to specify an ACL for a single VK Object Storage [account](/ru/storage/s3/instructions/access-management/access-keys "change-lang") from another project.
 
-{/note}
+</info>
 
 Add the following content to the `main.tf` file:
 

@@ -1,120 +1,175 @@
-# {heading(Управление проектом)[id=tools-account-project-manage]}
+# Управление проектом {params[number=1;position=prefix;anchor=tools-account-project-manage]}
 
-{ifdef(public,private,private-pg,private-pdf,private-pg-pdf)}
-## {heading(Выбор проекта)[id=tools-account-project-select]}
+## Выбор проекта {params[number=1.1;position=prefix;anchor=tools-account-project-select]}
 
-1. {ifndef(public)}{linkto(../../lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} {ifndef(private,private-pg,private-pdf,private-pg-pdf)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifndef} в личный кабинет {var(cloud)}.
-1. В шапке личного кабинета нажмите на имя {linkto(../../../concepts/projects#tools-account-concepts-projects)[text=проекта]}.
+1.  [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. В шапке личного кабинета нажмите на имя [проекта](../../../concepts/projects#tools-account-concepts-projects).
 
    Откроется список проектов, в которых вы являетесь участником.
 
-1. Выберите проект. Если в {var(cloud)} больше пяти проектов, воспользуйтесь:
+1. Выберите проект. Если в VK Cloud больше пяти проектов, воспользуйтесь:
 
    * поиском по идентификатору или названию проекта;
    * фильтром по ролям пользователя.
-{/ifdef}
 
-## {heading(Получение идентификатора проекта)[id=project-pid-view]}
+## Получение идентификатора проекта {params[number=1.2;position=prefix;anchor=project-pid-view]}
 
-{include(../../../../../_includes/_project_pid_common.md)}
+
+У каждого проекта есть уникальный идентификатор (PID) вида `mcsNNNNNNNNNN`, например, **mcs0123456789**. Он назначается автоматически и используется при обращении в техническую поддержку.
+
 
 Чтобы получить идентификатор проекта:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>VK Cloud Аккаунт</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-{include(../../../../../_includes/_project_pid_tab_lk.md)}
 
-{ifdef(public)}
-{/tab}
 
-{tab({var(cloud)} Аккаунт)}
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет
+   VK Cloud.
+1. В шапке личного кабинета нажмите на имя проекта.
 
-{include(../../../../../_includes/_project_pid_tab_account.md)}
+   Откроется список проектов, в которых вы являетесь участником.
 
-{/tab}
+1. Чтобы скопировать PID нужного проекта, наведите курсор мыши на имя проекта и нажмите на значок ![Копировать](../../../../../assets/copy-icon.svg "inline"), который появится справа.
 
-{/tabs}
-{/ifdef}
+</tabpanel>
+<tabpanel>
 
-## {heading(Изменение имени проекта)[id=project-name-edit]}
+
+
+
+1. [Перейдите](https://cloud.vk.ru/account) в аккаунт VK Cloud.
+1. Скопируйте PID нужного проекта.
+
+</tabpanel>
+</tabs>
+
+## Изменение имени проекта {params[number=1.3;position=prefix;anchor=project-name-edit]}
 
 Имя проекта можно изменить на любом этапе жизни проекта.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>VK Cloud Аккаунт</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-{include(../../../../../_includes/_project_rename_tab_lk.md)}
 
-{ifdef(public)}
-{/tab}
 
-{tab({var(cloud)} Аккаунт)}
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. В шапке личного кабинета нажмите на имя проекта.
 
-{include(../../../../../_includes/_project_rename_tab_account.md)}
+   Откроется список проектов, в которых вы являетесь участником.
 
-{/tab}
+1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного проекта и выберите пункт **Изменить название**.
+1. Задайте новое имя.
 
-{/tabs}
-{/ifdef}
+   Требования к имени:
 
-{include(../../../../../_includes/_project_rename_common.md)}
+   - длина от 4 до 63 символов;
+   - допускаются только строчные латинские буквы, цифры и спецсимволы:
 
-{ifdef(public)}
-## {heading(Смена владельца проекта)[id=project-owner-edit]}
+     - `_`, `-` – кроме последнего символа;
+     - `.`, `+`, `@`, `#` — кроме первого и последнего символов.
 
-У проекта может быть только один владелец. После назначения владельцем другого пользователя вы поменяетесь с ним {linkto(../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=ролями]}.
+1. Нажмите кнопку **Сохранить**.
 
-Перед сменой владельца убедитесь, что новый владелец {linkto(../../../../../access/iam/instructions/access-manage#iam-access-manage)[text=добавлен в список участников проекта]} и принял приглашение: в списке у него должен отображаться статус активации **Да**.
+</tabpanel>
+<tabpanel>
+
+
+
+
+1. [Перейдите](https://cloud.vk.ru/account) в аккаунт VK Cloud.
+1. Нажмите ![](../../../../../assets/more-icon.svg "inline") для нужного проекта и выберите пункт **Переименовать**.
+1. Задайте новое имя.
+
+   Требования к имени:
+
+   - длина от 4 до 63 символов;
+   - допускаются только строчные латинские буквы, цифры и спецсимволы:
+
+     - `_`, `-` – кроме последнего символа;
+     - `.`, `+`, `@`, `#` — кроме первого и последнего символов.
+
+1. Нажмите кнопку **Сохранить**.
+
+</tabpanel>
+</tabs>
+
+
+У проектов, созданных автоматически — например, при регистрации аккаунта — имя проекта по умолчанию совпадает с его идентификатором.
+
+<info>
+
+
+Изменить имя проекта могут только пользователи с [ролью](/ru/access/iam/concepts/rolesandpermissions) владельца проекта или суперадминистратора.
+
+</info>
+
+
+## Смена владельца проекта {params[number=1.4;position=prefix;anchor=project-owner-edit]}
+
+У проекта может быть только один владелец. После назначения владельцем другого пользователя вы поменяетесь с ним [ролями](../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions).
+
+Перед сменой владельца убедитесь, что новый владелец [добавлен в список участников проекта](../../../../../access/iam/instructions/access-manage#iam-access-manage) и принял приглашение: в списке у него должен отображаться статус активации **Да**.
 
 При необходимости отвяжите от проекта карту оплаты, обратившись в [техническую поддержку](/ru/contacts).
 
-{note:info}
+<info>
+
+
 Смена владельца возможна при любом состоянии баланса проекта.
-{/note}
+
+</info>
 
 Чтобы сменить владельца проекта:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 
 1. Обратитесь в [техническую поддержку](/ru/contacts) от имени текущего владельца проекта и укажите:
 
-   - {linkto(#project-pid-view)[text=идентификатор]} проекта (PID);
+   - [идентификатор](#project-pid-view) проекта (PID);
    - почту нового владельца.
 
-1. Убедитесь, что владелец проекта изменился. Для этого {linkto(../../../../../access/iam/instructions/access-manage#iam-access-manage-view-user)[text=откройте]} список участников проекта и проверьте, что роль **Владелец проекта** назначена новому владельцу. Если у нового владельца роль суперадминистратора, администратора проекта или администратора пользователей (IAM), он сможет проверить свою и вашу роли по тому же принципу.
+1. Убедитесь, что владелец проекта изменился. Для этого [откройте](../../../../../access/iam/instructions/access-manage#iam-access-manage-view-user) список участников проекта и проверьте, что роль **Владелец проекта** назначена новому владельцу. Если у нового владельца роль суперадминистратора, администратора проекта или администратора пользователей (IAM), он сможет проверить свою и вашу роли по тому же принципу.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+Новому владельцу может потребоваться [привязать карту оплаты](../../../../../intro/billing/instructions/add-card#billing-add-card-bind), если у проекта нет привязанной карты, и [подтвердить номер телефона](../../../../../intro/onboarding/account/create-account#onboarding-create-account-confirm-phone).
 
-Новому владельцу может потребоваться {linkto(../../../../../intro/billing/instructions/add-card#billing-add-card-bind)[text=привязать карту оплаты]}, если у проекта нет привязанной карты, и {linkto(../../../../../intro/onboarding/account/create-account#onboarding-create-account-confirm-phone)[text=подтвердить номер телефона]}.
+## Консервация проекта {params[number=1.5;position=prefix;anchor=project-freeze]}
 
-{/ifdef}
-
-## {heading(Консервация проекта)[id=project-freeze]}
-
-Если вы хотите приостановить работу в проекте, законсервируйте проект, чтобы прекратить списание средств.{ifdef(public)} Если проект уйдет в минус, он будет {linkto(../../../concepts/projects#projects-auto-freeze)[text=заморожен]} с последующим удалением объектов и данных.{/ifdef}
+Если вы хотите приостановить работу в проекте, законсервируйте проект, чтобы прекратить списание средств. Если проект уйдет в минус, он будет [заморожен](../../../concepts/projects#projects-auto-freeze) с последующим удалением объектов и данных.
 
 Чтобы законсервировать проект:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-{/ifdef}
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 
 1. Определите, какие данные из проекта вы хотите сохранить:
 
@@ -124,35 +179,61 @@
 1. Остановите все виртуальные машины, данные с которых вы хотите сохранить.
 1. Перенесите или скопируйте все необходимые данные.
 
-   Например, {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create)[text=создайте]} и {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-export)[text=экспортируйте]} образы дисков виртуальных машин, остановленных на предыдущем шаге.
+   Например, [создайте](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create) и [экспортируйте](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-export) образы дисков виртуальных машин, остановленных на предыдущем шаге.
 
-1. Удалите все объекты, которые тарифицируются или занимают дисковое пространство — Floating IP-адреса, диски, {ifdef(public)}бакеты, {/ifdef}балансировщики нагрузки и другие.
+1. Удалите все объекты, которые тарифицируются или занимают дисковое пространство — Floating IP-адреса, диски, бакеты, балансировщики нагрузки и другие.
 
    Полный список таких объектов — также на странице **Баланс и платежи**.
 
-   Так как загрузочные диски виртуальных машин нельзя удалить отдельно, {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=удалите]} виртуальные машины.
+   Так как загрузочные диски виртуальных машин нельзя удалить отдельно, [удалите](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) виртуальные машины.
 
    Объекты, которые не потребляют ресурсы — например, сети и подсети — можно оставить в проекте.
 
-{ifdef(public)}
-{/tab}
-{/tabs} 
-{/ifdef}
+</tabpanel>
+</tabs> 
 
 Вы сможете расконсервировать проект спустя любой период времени, загрузив в него сохраненные данные и восстановив инфраструктуру.
 
-{ifdef(public)}
-## {heading(Просмотр цен на услуги проекта)[id=project-prices-view]}
+## Просмотр цен на услуги проекта {params[number=1.6;position=prefix;anchor=project-prices-view]}
 
-{include(/ru/_includes/_project_prices.md)[tags=prices]}
 
-## {heading(Просмотр SDN проекта)[id=project-sdn-view]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+
+
+1. Откройте настройки проекта одним из способов:
+
+    - В шапке личного кабинета нажмите на имя проекта. Нажмите ![more-icon](/ru/assets/more-icon.svg "inline") для нужного проекта и выберите пункт **Настройки проекта**.
+    - В шапке личного кабинета нажмите на имя пользователя и выберите пункт **Настройки проекта**.
+
+1. Перейдите на вкладку **Цены**.
+
+   На вкладке доступны цены всех услуг проекта. Услуги тарифицируются в соответствии с [прайс-листом](https://cloud.vk.ru/pricelist) или актуальными условиями договора.
+
+1. (Опционально) Воспользуйтесь строкой поиска, чтобы найти цену на нужную услугу.
+
+</tabpanel>
+</tabs>
+
+
+## Просмотр SDN проекта {params[number=1.7;position=prefix;anchor=project-sdn-view]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Откройте настройки проекта одним из способов:
 
    - В шапке личного кабинета нажмите на имя проекта. Нажмите ![more-icon](../../../../../assets/more-icon.svg "inline") для нужного проекта и выберите пункт **Настройки проекта**.
@@ -160,47 +241,42 @@
 
 1. Перейдите на вкладку **Виртуальные сети**.
 
-На вкладке отображаются SDN по умолчанию и дополнительная {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=SDN]} проекта, если подключена. Если в проекте используется только SDN Neutron, обратитесь в [техническую поддержку](/ru/contacts), чтобы подключить SDN Sprut.
+На вкладке отображаются SDN по умолчанию и дополнительная [SDN](../../../../../networks/vnet/concepts/sdn#vnet-sdn) проекта, если подключена. Если в проекте используется только SDN Neutron, обратитесь в [техническую поддержку](/ru/contacts), чтобы подключить SDN Sprut.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление проекта {params[number=1.8;position=prefix;anchor=project-delete]}
 
-{/ifdef}
-
-## {heading(Удаление проекта)[id=project-delete]}
-
-{ifdef(public)}
 Удаление проекта возможно и при отрицательном балансе.
 
 Чтобы удалить проект:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Убедитесь, что вы перенесли из проекта все необходимые данные.
 1. Обратитесь в [техническую поддержку](/ru/contacts) от имени владельца проекта и укажите:
 
-   - {linkto(#project-pid-view)[text=идентификатор]} (PID);
-   - {linkto(../../../concepts/regions#tools-account-concepts-regions)[text=регион]} удаляемого проекта.
-1. (Для юридических лиц) Укажите, за какой период нужны {linkto(../../../../../intro/billing/concepts/report#billing-report-legal-entities)[text=отчетные документы]}.
+   - [идентификатор](#project-pid-view) (PID);
+   - [регион](../../../concepts/regions#tools-account-concepts-regions) удаляемого проекта.
+1. (Для юридических лиц) Укажите, за какой период нужны [отчетные документы](../../../../../intro/billing/concepts/report#billing-report-legal-entities).
 
     С вами свяжутся для подтверждения удаления.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
 
-{/ifdef}
+<err>
 
-{ifndef(public)}
-1. Убедитесь, что отсутствуют привязанные автоматические способы оплаты.
-1. Проверьте, что все необходимые данные экспортированы из проекта.
-1. Обратитесь к администратору {var(cloud)} от имени владельца проекта с просьбой удалить проект.
-{/ifndef}
 
-{note:err}
 После подтверждения проект и его данные удаляются без возможности восстановления.
-{/note}
+
+</err>

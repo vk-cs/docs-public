@@ -1,3 +1,0 @@
-1. Ознакомьтесь с {linkto(../../../../concepts/addons-and-settings/addons#k8s-addons-available)[text=системными требованиями]} аддона, чтобы убедиться, что у вас достаточно ресурсов для его установки.
-
-1. (Опционально) {linkto(../../../scale#k8s-instructions-scale-vertical-worker-nodes)[text=Выполните ручное масштабирование]} групп worker-узлов или {linkto(../../../scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes)[text=настройте автоматическое масштабирование]}.

@@ -1,5 +1,12 @@
-# {heading(Концепции)[id=vnet-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=vnet-concepts]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{var(cloud)} желілік сервистерінің жұмыс істеу қағидаттары мен құрылымы туралы толық сипаттама.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud желілік сервистерінің жұмыс істеу қағидаттары мен құрылымы туралы толық сипаттама.

@@ -1,20 +1,28 @@
-# {heading(Порты)[id=vnet-ports]}
+# Порты {params[number=1;position=prefix;anchor=vnet-ports]}
 
 Вы можете управлять портами OpenStack: просматривать порты, добавлять, редактировать и удалять их.
 
-{note:warn}
+<warn>
+
+
 - Все перечисленные ниже операции недоступны во внешней сети.
 - Нельзя управлять портами устройства `SNAT`.
-{/note}
 
-## {heading(Просмотр списка портов и информации о них)[id=vnet-ports-view]}
+</warn>
 
-{tabs}
+## Просмотр списка портов и информации о них {params[number=1.1;position=prefix;anchor=vnet-ports-view]}
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя нужной сети, затем на имя нужной подсети.
 1. Перейдите на вкладку **Порты**.
@@ -25,11 +33,12 @@
 
    Будет отображена информация о нем.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 
 1. Чтобы посмотреть список всех портов, выполните команду:
 
@@ -71,18 +80,22 @@ openstack subnet list --help
 openstack port show --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Добавление порта {params[number=1.2;position=prefix;anchor=vnet-ports-add]}
 
-## {heading(Добавление порта)[id=vnet-ports-add]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя нужной сети, затем на имя нужной подсети.
 1. Перейдите на вкладку **Порты**.
@@ -91,15 +104,16 @@ openstack port show --help
 
    - имя порта,
    - (опционально) DNS-имя порта,
-   - IP-адрес порта{ifndef(public)} — должен быть в диапазоне адресов, принадлежащих данной подсети{/ifndef}.
+   - IP-адрес порта.
 
 1. Нажмите кнопку **Создать порт**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 
 1. Выполните команду:
 
@@ -113,22 +127,26 @@ openstack port show --help
 openstack port create --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Включение или отключение порта {params[number=1.3;position=prefix;anchor=vnet-ports-on-off]}
 
-## {heading(Включение или отключение порта)[id=vnet-ports-on-off]}
+### Включение порта {params[number=1.3.1;position=prefix;anchor=vnet-ports-on]}
 
-### {heading(Включение порта)[id=vnet-ports-on]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
 Это групповая операция: при необходимости можно включить сразу несколько выключенных портов, выбрав их с помощью флажков.
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя нужной сети, затем на имя нужной подсети.
 1. Перейдите на вкладку **Порты**.
@@ -145,13 +163,14 @@ openstack port create --help
      1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного порта и выберите пункт **Включить порт**.
      1. Подтвердите выполнение операции.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
 
-1. {linkto(#vnet-ports-view)[text=Получите имя или идентификатор]} нужного порта.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+
+1. [Получите имя или идентификатор](#vnet-ports-view) нужного порта.
 
 1. Выполните команду:
 
@@ -165,22 +184,26 @@ openstack port create --help
 openstack port set --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Отключение порта)[id=vnet-ports-off]}
+### Отключение порта {params[number=1.3.2;position=prefix;anchor=vnet-ports-off]}
 
 Отключенный порт не пропускает никакой трафик.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
+
 
 Это групповая операция: при необходимости можно отключить сразу несколько включенных портов, выбрав их с помощью флажков.
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя нужной сети, затем на имя нужной подсети.
 1. Перейдите на вкладку **Порты**.
@@ -197,13 +220,14 @@ openstack port set --help
      1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного порта и выберите пункт **Выключить порт**.
      1. Подтвердите выполнение операции.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
 
-1. {linkto(#vnet-ports-view)[text=Получите имя или идентификатор]} нужного порта.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+
+1. [Получите имя или идентификатор](#vnet-ports-view) нужного порта.
 
 1. Выполните команду:
 
@@ -217,18 +241,22 @@ openstack port set --help
 openstack port set --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование порта {params[number=1.4;position=prefix;anchor=vnet-ports-edit]}
 
-## {heading(Редактирование порта)[id=vnet-ports-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя нужной сети, затем — на имя нужной подсети.
 1. Перейдите на вкладку **Порты**.
@@ -241,13 +269,14 @@ openstack port set --help
 
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
 
-1. {linkto(#vnet-ports-view)[text=Получите имя или идентификатор]} нужного порта.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+
+1. [Получите имя или идентификатор](#vnet-ports-view) нужного порта.
 
 1. Измените параметры порта:
 
@@ -275,33 +304,100 @@ openstack port set --help
 openstack port set --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Настройка групп безопасности для порта {params[number=1.5;position=prefix;anchor=vnet-ports-sg-manage]}
 
-## {heading(Настройка групп безопасности для порта)[id=vnet-ports-sg-manage]}
+### Назначение группы на порт {params[number=1.5.1;position=prefix;anchor=vnet-ports-sg-set]}
 
-### {heading(Назначение группы на порт)[id=vnet-ports-sg-set]}
 
-{include(../../../../_includes/_sg-port-set.md)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-### {heading(Отвязка группы от порта)[id=vnet-ports-sg-unset]}
 
-{include(../../../../_includes/_sg-port-unset.md)}
 
-{ifdef(public)}
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. [Получите имя или идентификатор](../../../../networks/vnet/instructions/ports#vnet-ports-view) нужного порта.
+1. [Получите имя или идентификатор](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view) нужной группы безопасности.
+1. Назначьте группу безопасности на порт:
 
-## {heading(Настройка IP Source Guard для порта)[id=vnet-ports-ip-source-guard-manage]}
+   ```console
+   openstack port set --security-group <ИМЯ_ИЛИ_ID_ГРУППЫ> <ИМЯ_ИЛИ_ID_ПОРТА>
+   ```
+
+</tabpanel>
+</tabs>
+
+
+### Отвязка группы от порта {params[number=1.5.2;position=prefix;anchor=vnet-ports-sg-unset]}
+
+
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+1. [Получите имя или идентификатор](../../../../networks/vnet/instructions/ports#vnet-ports-view) нужного порта.
+1. [Получите имя или идентификатор](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-view) нужной группы безопасности.
+1. Отвяжите от порта:
+
+   <tabs>
+   <tablist>
+   <tab>Одну группу безопасности</tab>
+   <tab>Все группы безопасности</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   openstack port unset --security-group <ИМЯ_ИЛИ_ID_ГРУППЫ> <ИМЯ_ИЛИ_ID_ПОРТА>
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   openstack port set --no-security-group <ИМЯ_ИЛИ_ID_ПОРТА>
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>
+
+</tabpanel>
+</tabs>
+
+
+
+## Настройка IP Source Guard для порта {params[number=1.6;position=prefix;anchor=vnet-ports-ip-source-guard-manage]}
 
 Этот механизм позволяет разрешать выход с порта только того трафика, для которого IP-адрес источника содержится в списке `allowed-address`.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
 
-1. {linkto(#vnet-ports-view)[text=Получите имя или идентификатор]} нужного порта.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+
+1. [Получите имя или идентификатор](#vnet-ports-view) нужного порта.
 
 1. Чтобы добавить один IP-адрес источника, выполните команду:
 
@@ -329,26 +425,31 @@ openstack port set --help
 openstack port unset --help
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление порта {params[number=1.7;position=prefix;anchor=vnet-ports-delete]}
 
-{/ifdef}
+<info>
 
-## {heading(Удаление порта)[id=vnet-ports-delete]}
 
-{note:info}
 Невозможно удалить порт, если он используется маршрутизатором.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 Это групповая операция: при необходимости можно удалить сразу несколько портов, выбрав их с помощью флажков.
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Сети**.
 1. Нажмите на имя нужной сети, затем на имя нужной подсети.
 1. Перейдите на вкладку **Порты**.
@@ -365,13 +466,14 @@ openstack port unset --help
      1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного порта и выберите пункт **Удалить порт**.
      1. Подтвердите выполнение операции.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
 
-1. {linkto(#vnet-ports-view)[text=Получите имя или идентификатор]} нужного порта.
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
+
+1. [Получите имя или идентификатор](#vnet-ports-view) нужного порта.
 
 1. Выполните команду:
 
@@ -385,6 +487,5 @@ openstack port unset --help
 openstack port delete --help
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

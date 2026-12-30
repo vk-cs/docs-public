@@ -1,47 +1,49 @@
-# {heading(Управление пользователями)[id=dbaas-users]}
+# Управление пользователями {params[number=1;position=prefix;anchor=dbaas-users]}
 
-Чтобы разграничить доступ к данным, вы можете добавить пользователей для инстанса БД и назначить им доступ к тем или иным базам данных, созданным на инстансе. Для всех типов СУБД, кроме Redis, первый пользователь для инстанса БД создается при {linkto(../create#dbaas-create)[text=добавлении инстанса]}.
+Чтобы разграничить доступ к данным, вы можете добавить пользователей для инстанса БД и назначить им доступ к тем или иным базам данных, созданным на инстансе. Для всех типов СУБД, кроме Redis, первый пользователь для инстанса БД создается при [добавлении инстанса](../create#dbaas-create).
 
-{ifdef(public)}
-{note:warn}
-На инстансах Redis 6 доступны только {linkto(#dbaas-users-add)[text=создание]} и {linkto(#dbaas-users-delete)[text=удаление]} пользователей. Для Redis 5 никакие операции по управлению пользователями недоступны.
-{/note}
-{/ifdef}
+<warn>
 
-## {heading(Просмотр списка пользователей)[id=dbaas-users-list]}
 
-{ifdef(public)}
-{tabs}
+На инстансах Redis 6 доступны только [создание](#dbaas-users-add) и [удаление](#dbaas-users-delete) пользователей. Для Redis 5 никакие операции по управлению пользователями недоступны.
 
-{tab(Личный кабинет)}
-{/ifdef}
+</warn>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+## Просмотр списка пользователей {params[number=1.1;position=prefix;anchor=dbaas-users-list]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите на имя нужного инстанса БД.
 1. На странице инстанса перейдите на вкладку **Пользователи**.
 
 Отобразится список пользователей и доступных им БД.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Добавление пользователя)[id=dbaas-users-add]}
+## Добавление пользователя {params[number=1.2;position=prefix;anchor=dbaas-users-add]}
 
 При добавлении пользователю назначаются доступные ему БД. В этих БД пользователь будет иметь полный набор разрешений.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите на имя нужного инстанса БД.
 1. На странице инстанса перейдите на вкладку **Пользователи**.
@@ -55,34 +57,42 @@
    - Не может начинаться с `mcs_`.
    - Не может быть из списка запрещенных имен:
 
-      [cols="1,6"]
-      |===
-
-      |PostgreSQL
-      |`os_admin`, `root`, `postgres`, `replicator`
-      {ifdef(public)}
-      |MySQL
-      |`clusterrepuser` (запрещено только для кластерной конфигурации), `os_admin`, `root`
-      {/ifdef}
-
-      |ClickHouse
-      |`os_admin`, `root`, `default`, `replicator`
-      {ifdef(public)}
-
-      |MongoDB
-      |`os_admin`, `root`
-
-      |Tarantool
-      |`os_admin`, `root`, `admin`, `guest`, `replicator`
-
-      |OpenSearch
-      |`os_admin`, `root`, `dbaasadmin`
-      {/ifdef}
-
-      |Redis
-      |`default`, `os_admin`, `root`
-
-      |===
+      <table class="tableblock frame-all grid-all stretch">
+      <colgroup>
+      <col style="width: 14.2857%;">
+      <col style="width: 85.7143%;">
+      </colgroup>
+      <tbody>
+      <tr>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">PostgreSQL</p></td>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">`os_admin`, `root`, `postgres`, `replicator`</p></td>
+      </tr>
+      <tr>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">MySQL</p></td>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">`clusterrepuser` (запрещено только для кластерной конфигурации), `os_admin`, `root`</p></td>
+      </tr>
+      <tr>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">ClickHouse</p></td>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">`os_admin`, `root`, `default`, `replicator`</p></td>
+      </tr>
+      <tr>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">MongoDB</p></td>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">`os_admin`, `root`</p></td>
+      </tr>
+      <tr>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">Tarantool</p></td>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">`os_admin`, `root`, `admin`, `guest`, `replicator`</p></td>
+      </tr>
+      <tr>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">OpenSearch</p></td>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">`os_admin`, `root`, `dbaasadmin`</p></td>
+      </tr>
+      <tr>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">Redis</p></td>
+      <td class="tableblock halign-left valign-top"><p class="tableblock">`default`, `os_admin`, `root`</p></td>
+      </tr>
+      </tbody>
+      </table>
 
 1. Придумайте или сгенерируйте пароль.
 
@@ -92,29 +102,28 @@
    - Может содержать только заглавные и строчные буквы латинского алфавита, цифры и спецсимволы `.`, `,`, `!`, `$`, `&`, `*`, `(`, `)`, `-`, `+`, `=`.
    - Должен содержать хотя бы одну заглавную букву, строчную букву, цифру и спецсимвол.
 
-   Если пароль будет утерян, его можно {linkto(#dbaas-users-change-password)[text=изменить]}. Восстановить пароль нельзя.
+   Если пароль будет утерян, его можно [изменить](#dbaas-users-change-password). Восстановить пароль нельзя.
 
 1. Выберите из списка базы данных, которые будут доступны пользователю.
 1. Нажмите кнопку **Создать пользователя**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Изменение списка доступных БД)[id=dbaas-users-change-db]}
+## Изменение списка доступных БД {params[number=1.3;position=prefix;anchor=dbaas-users-change-db]}
 
 Для пользователя можно изменить список доступных ему баз данных инстанса.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите на имя нужного инстанса БД.
 1. На странице инстанса перейдите на вкладку **Пользователи**.
@@ -124,30 +133,34 @@
 
 После назначения новой БД пользователь получает полные разрешения в ней.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Изменение пароля пользователя {params[number=1.4;position=prefix;anchor=dbaas-users-change-password]}
 
-## {heading(Изменение пароля пользователя)[id=dbaas-users-change-password]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для инстанса.
 
    Дальнейшие действия зависят от того, есть ли в меню опция **Изменить пароль**. Для некоторых типов СУБД и конфигураций пароль пользователя можно изменить только на странице самого инстанса.
 
-   {tabs}
-
-   {tab(Опция есть в меню)}
+   <tabs>
+   <tablist>
+   <tab>Опция есть в меню</tab>
+   <tab>Опции нет в меню</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Выберите опцию **Изменить пароль**.
    1. В открывшемся окне выберите пользователя из списка.
@@ -161,9 +174,12 @@
 
    1. Нажмите кнопку **Изменить пароль**.
 
-   {/tab}
-
-   {tab(Опции нет в меню)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Нажмите на имя нужного инстанса БД.
    1. На странице инстанса перейдите на вкладку **Пользователи**.
@@ -178,36 +194,33 @@
 
    1. Нажмите кнопку **Задать пароль**.
 
-    {/tab}
+    
+   
+   </tabpanel>
+   </tabs>
 
-    {/tabs}
+</tabpanel>
+</tabs>
 
-{ifdef(public)}
-{/tab}
+## Удаление пользователя {params[number=1.5;position=prefix;anchor=dbaas-users-delete]}
 
-{/tabs}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Удаление пользователя)[id=dbaas-users-delete]}
 
-{ifdef(public)}
-{tabs}
-
-{tab(Личный кабинет)}
-{/ifdef}
 
 Это групповая операция: при необходимости можно удалить сразу несколько пользователей, выбрав их с помощью флажков.
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных** → **Инстансы баз данных**.
 1. Нажмите на имя нужного инстанса БД.
 1. На странице инстанса перейдите на вкладку **Пользователи**.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужного пользователя и выберите пункт **Удалить пользователя**.
 1. Подтвердите удаление.
 
-{ifdef(public)}
-{/tab}
-
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>

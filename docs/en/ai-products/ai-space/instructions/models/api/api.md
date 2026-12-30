@@ -1,24 +1,55 @@
-# {heading(Sending a request to the model via API)[id=ai-space-instructions-api]}
+# Sending a request to the model via API {params[number=1;position=prefix;anchor=ai-space-instructions-api]}
 
 In VK AI Space, you can connect a model to an application, bot, or internal service: the API is compatible with OpenAI, so you can use OpenAI SDKs and HTTP clients. The base URL is the same for all models. You can get the connection parameters from the model page.
 
-## {heading(Prerequisites)[id=ai-space-instructions-api-prep]}
+## Prerequisites {params[number=1.1;position=prefix;anchor=ai-space-instructions-api-prep]}
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
-1. If you work on prepayment, make sure that your {linkto(../../billing/balance#ai-space-instructions-billing-balance-topup)[text=billing account balance]} is positive.
+1. If you work on prepayment, make sure that your [billing account balance](../../billing/balance#ai-space-instructions-billing-balance-topup) is positive.
 
    If there are not enough funds for the request or the spending limit is exhausted, the service rejects the request.
 
-## {heading(1. Choose a model)[id=ai-space-instructions-api-choose]}
+## 1. Choose a model {params[number=1.2;position=prefix;anchor=ai-space-instructions-api-choose]}
 
 1. Click the project name in the page header and select the project you need in the **Projects** list.
 1. In the **Models** section, go to the **Model fleet** tab.
 1. Find the model and click its name. To find the model faster, enter its name in the **Search** field or click the **Filters** button and set the conditions.
 
-## {heading(2. Select or create an API key)[id=ai-space-instructions-api-key]}
+## 2. Select or create an API key {params[number=1.3;position=prefix;anchor=ai-space-instructions-api-key]}
 
 1. On the model page, go to the **API** tab.
 1. In the **AI Space API key** block, select an API key.
@@ -31,9 +62,33 @@ In VK AI Space, you can connect a model to an application, bot, or internal serv
 
    1. Set the key parameters:
 
-   {include(../../../_includes/_api-keys.md)[tags=create-form]}
+   
+      - **Name**: keep the suggested name or enter your own.
+   
+        Name requirements: 2 to 100 characters; letters, digits, a dot, and the characters `!`, `_`, `(`, `)`, `-`, `[`, `]`, `@`; no spaces.
+   
+      - (Optional) **Edit advanced settings**: when enabled, set the parameters:
+   
+        - **Description**: specify what the key is for.
+        - **Expiration date**: select a date. The default term is 1 year, and the maximum is 100 years.
+   
+   1. Click the **Create** button.
+   1. Copy the key.
+   
+      <warn>
 
-## {heading(3. Copy the request to the model)[id=ai-space-instructions-api-sample]}
+      
+      The generated API key is displayed only once.
+      Save it in a secure place.
+      
+
+      </warn>
+   
+   1. Click the **Close** button.
+   
+   
+
+## 3. Copy the request to the model {params[number=1.4;position=prefix;anchor=ai-space-instructions-api-sample]}
 
 1. In the **Request to the model** area, select the request language: Python, JavaScript, or cURL.
 1. Copy the request and insert your key.
@@ -70,4 +125,4 @@ In VK AI Space, you can connect a model to an application, bot, or internal serv
 
 The model will analyze the request and return a response.
 
-After a successful request, {linkto(../../billing/statistics#ai-space-instructions-billing-statistics-personal)[text=view your personal statistics]}: it shows how many tokens the request consumed and how much it cost.
+After a successful request, [view your personal statistics](../../billing/statistics#ai-space-instructions-billing-statistics-personal): it shows how many tokens the request consumed and how much it cost.

@@ -1,14 +1,8 @@
 {
-  "title": "Add-ons management",
-  "shortDescription": "How to view, install and remove add-ons in a Kubernetes cluster",
-  "metaDescription": "How to view, install and remove add-ons in a Kubernetes cluster",
-  "sectionTitle": "Add-ons management",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "bc54bc6b-0f43-45a5-8b9b-87eff382e96e"
+    "title": "Add-ons management",
+    "shortDescription": "How to view, install and remove add-ons in a Kubernetes cluster",
+    "metaDescription": "How to view, install and remove add-ons in a Kubernetes cluster",
+    "sectionTitle": "Add-ons management",
+    "icon": "",
+    "weight": 1
 }

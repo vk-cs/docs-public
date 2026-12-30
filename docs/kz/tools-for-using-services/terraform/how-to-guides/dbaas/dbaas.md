@@ -1,5 +1,12 @@
-# {heading(Cloud Databases)[id=terraform-dbaas]}
+# Cloud Databases {params[number=1;position=prefix;anchor=terraform-dbaas]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Terraform қолданып {linkto(../../../../dbs/dbaas#dbaas-dbaas)[text=Cloud Databases қызметімен]} жұмыс істеу.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Terraform қолданып [Cloud Databases қызметімен](../../../../dbs/dbaas#dbaas-dbaas) жұмыс істеу.

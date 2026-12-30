@@ -1,11 +1,11 @@
-# {heading(Secure token)[id=cdn-secure-token]}
+# Secure token {params[number=1;position=prefix;anchor=cdn-secure-token]}
 
-*Secure token* — это {linkto(../../../../networks/cdn/instructions/manage-cdn/secure-token#cdn-secure-token)[text=подключаемая в личном кабинете]} опция, которая позволяет вам защитить файлы CDN-ресурса от нежелательных загрузок.
+*Secure token* — это [подключаемая в личном кабинете](../../../../networks/cdn/instructions/manage-cdn/secure-token#cdn-secure-token) опция, которая позволяет вам защитить файлы CDN-ресурса от нежелательных загрузок.
 С помощью Secure token можно организовать временный доступ к контенту и обеспечить безопасность ваших данных.
 
 Если включена опция Secure token, доступ к файлам, которые раздаются через CDN, осуществляется только по подписанным ссылкам, содержащим специальный код (secure token). Когда пользователь переходит по ссылке, CDN сверяет полученный secure token с хешем, вычисленным из секретного ключа ресурса и параметров запроса, и в зависимости от результата разрешает или запрещает доступ к контенту.
 
-Чтобы организовать доступ к части контента по обычным ссылкам, {linkto(../../../../networks/cdn/instructions/create-resource#cdn-create-resource)[text=создайте]} для него еще один ресурс с отдельным {linkto(../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups)[text=источником]}.
+Чтобы организовать доступ к части контента по обычным ссылкам, [создайте](../../../../networks/cdn/instructions/create-resource#cdn-create-resource) для него еще один ресурс с отдельным [источником](../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups).
 
 Подписанная ссылка имеет следующий вид:
 
@@ -26,12 +26,19 @@ http://cdn.example.com/files/image.jpg?md5=CUQ1rzAvtQCxwLS&expires=1301605293
 
 Подписанная ссылка генерируется вашим сайтом, на который для этого должен быть предварительно добавлен специальный скрипт.
 
-## {heading(Примеры скриптов)[id=cdn-secure-token-scripts]}
+## Примеры скриптов {params[number=1.1;position=prefix;anchor=cdn-secure-token-scripts]}
 
-### {heading(Скрипты для создания подписанной ссылки без ограничения доступа по IP-адресу)[id=cdn-secure-token-standardscripts]}
+### Скрипты для создания подписанной ссылки без ограничения доступа по IP-адресу {params[number=1.1.1;position=prefix;anchor=cdn-secure-token-standardscripts]}
 
-{tabs}
-{tab(PHP)}
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>OpenSSL</tab>
+</tablist>
+<tabpanel>
+
+
 ```php
 <?php
 
@@ -62,8 +69,11 @@ $url = "{$hostname}{$path}?md5={$md5}&expires={$expires}";
 echo $url;
 echo "\n";
 ```
-{/tab}
-{tab(Python)}
+
+</tabpanel>
+<tabpanel>
+
+
 ```python
 import base64 
 from hashlib import md5 
@@ -88,8 +98,11 @@ secured_url = f"{hostname}{path}?md5={token}&expires={expires}"
 ```python
 print(secured_url)
 ```
-{/tab}
-{tab(OpenSSL)}
+
+</tabpanel>
+<tabpanel>
+
+
 ```bash
 #!/bin/bash
 # Generate a pre-signed link without IP address restriction
@@ -107,13 +120,21 @@ echo $HOSTNAME$FILEPATH'?md5='$TOKEN'&expires='$EXPIRES
 - `<ПУТЬ_К_ФАЙЛУ>` — путь к файлу, к которому необходим доступ по ссылке. Пример: `/files/photo.jpg`.
 - `<СРОК_ДЕЙСТВИЯ_ССЫЛКИ>` — срок действия ссылки в секундах с момента генерации ссылки.
 - `<ДОМЕННОЕ_ИМЯ>` — доменное имя CDN-ресурса с указанием протокола `HTTP` или `HTTPS`. Пример: `https://cdn.example.com`.
-{/tab}
-{/tabs}
 
-### {heading(Скрипты для создания подписанной ссылки с ограничением доступа по IP-адресу)[id=cdn-secure-token-ipscripts]}
+</tabpanel>
+</tabs>
 
-{tabs}
-{tab(PHP)}
+### Скрипты для создания подписанной ссылки с ограничением доступа по IP-адресу {params[number=1.1.2;position=prefix;anchor=cdn-secure-token-ipscripts]}
+
+<tabs>
+<tablist>
+<tab>PHP</tab>
+<tab>Python</tab>
+<tab>OpenSSL</tab>
+</tablist>
+<tabpanel>
+
+
 ```php
 <?php
 
@@ -146,8 +167,11 @@ $url = "{$hostname}{$path}?md5={$md5}&expires={$expires}";
 echo $url;
 echo "\n";
 ```
-{/tab}
-{tab(Python)}
+
+</tabpanel>
+<tabpanel>
+
+
 ```python
 import base64 
 from hashlib import md 
@@ -174,8 +198,11 @@ secured_url = f"{hostname}{path}?md5={token}&expires={expires}"
 ```python
 print(secured_url)
 ```
-{/tab}
-{tab(OpenSSL)}
+
+</tabpanel>
+<tabpanel>
+
+
 ```bash
 #!/bin/bash
 # Generate a pre-signed link with IP-based access restriction
@@ -196,5 +223,6 @@ echo $HOSTNAME$FILEPATH'?md5='$TOKEN'&expires='$EXPIRES
 - `<IP-АДРЕС>` — IP-адрес, c которого будет разрешен доступ к файлу. Пример: `1.2.3.4`.
 - `<СРОК_ДЕЙСТВИЯ_ССЫЛКИ>` — срок действия ссылки в секундах с момента генерации ссылки.
 - `<ДОМЕННОЕ_ИМЯ>` — доменное имя CDN-ресурса с указанием протокола `HTTP` или `HTTPS`. Пример: `https://cdn.example.com`.
-{/tab}
-{/tabs}
+
+</tabpanel>
+</tabs>

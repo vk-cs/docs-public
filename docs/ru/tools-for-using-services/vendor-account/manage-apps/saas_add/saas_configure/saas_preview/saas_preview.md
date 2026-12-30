@@ -1,6 +1,6 @@
-# {heading(Секция preview)[id=saas_preview]}
+# Секция preview {params[number=1;position=prefix;anchor=saas_preview]}
 
-Секция `preview` определяет, какие тарифные опции будут отображаться в матрице тарифных планов (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_tariff_matrix)[text=%text]}).
+Секция `preview` определяет, какие тарифные опции будут отображаться в матрице тарифных планов (подробнее — в разделе [Матрица тарифных планов](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_tariff_matrix)).
 
 В матрице будут отображаться все тарифные планы, указанные в секции `plans`, и тарифные опции, указанные в секции `preview`.
 
@@ -22,13 +22,18 @@
 * Секция `parameters` — определяет тарифные опции для матрицы тарифных планов. Может быть пустой.
 * `<OPTION>` — имя тарифной опции в JSON-файле.
 
-{note:warn}
+<warn>
+
+
 
 В матрице тарифные опции будут отображаться с именами, заданными в параметре `description` этих опций.
 
-{/note}
+</warn>
 
-{caption(Пример заполнения секции `preview`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример заполнения секции `preview`</div>
+<div class="pp-caption-block__content">
+
 ```json
 "preview": {
         "parameters": [
@@ -44,4 +49,6 @@
         ]
       }
 ```
-{/caption}
+
+</div>
+</div>

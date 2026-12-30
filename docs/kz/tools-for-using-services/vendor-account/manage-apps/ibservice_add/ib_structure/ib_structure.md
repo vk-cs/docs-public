@@ -1,10 +1,17 @@
-# {heading(Сервистік пакеттің құрылымы)[id=ib_structure]}
+# Сервистік пакеттің құрылымы {params[number=1;position=prefix;anchor=ib_structure]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервистік пакет файлдарының құрылымы JSON-файл генераторының нұсқасымен анықталады. Генератор сервистік пакеттегі файлдарды image-based қолданбаны дүкенмен интеграциялау үшін брокер қажет ететін JSON-файлға түрлендіреді. Генератордың нұсқасы `version.yaml` файлында көрсетіледі.
 
-## {heading(JSON-файл генераторы 0.0.1)[id=ib_structure_file]}
+## JSON-файл генераторы 0.0.1 {params[number=1.1;position=prefix;anchor=ib_structure_file]}
 
 JSON-файл генераторы 0.0.1 үшін файлдық құрылымды жасау үшін:
 
@@ -21,7 +28,7 @@ JSON-файл генераторы 0.0.1 үшін файлдық құрылым�
    * `service.yaml` файлы — сервис параметрлері мен оның тарифтік жоспарларын сипаттайды.
    * `images` директориясы — дүкендегі сервис иконкасының суреті бар файлды қамтиды.
 
-      * `png` немесе `svg` кеңейтілімі бар файл, сервис иконкасы ретінде қолданылады (көбірек ақпарат — {linkto(../../service_description#service_description_icon)[text=%text]} бөлімінде). Файл атауы `service.yaml` файлын толтыру кезінде `icon` параметрінде қолданылады.
+      * `png` немесе `svg` кеңейтілімі бар файл, сервис иконкасы ретінде қолданылады (көбірек ақпарат — [Белгіше](../../service_description#service_description_icon) бөлімінде). Файл атауы `service.yaml` файлын толтыру кезінде `icon` параметрінде қолданылады.
 
          Файл өлшемі 1 МБ-тан аспауы тиіс. Сурет өлшемі кемінде 62×62 пиксель болуы қажет.
 
@@ -40,13 +47,17 @@ JSON-файл генераторы 0.0.1 үшін файлдық құрылым�
             * `deploy.tf` файлы — қолданбалы платформада сервистің нақтылы тарифтік жоспарының инфрақұрылымы мен орналастыру процесін сипаттайтын манифест.
             * `settings.yaml` файлы (міндетті емес) — манифестті орындау параметрлері.
 
-{note:warn}
+<warn>
+
+
 
 Файлдар мен директориялардың атаулары үшін латын әріптерін және бөлгіш ретінде астынғы сызық белгілерін қолданыңыз. Атауларда бос орындарды қолдану ұсынылмайды.
 
-{/note}
+</warn>
 
-{cut(JSON-файл генераторы 0.0.1 үшін сервистік пакет файлдарының құрылымы)}
+<details>
+<summary>JSON-файл генераторы 0.0.1 үшін сервистік пакет файлдарының құрылымы</summary>
+
 
 ```text
 image_based_service
@@ -72,16 +83,20 @@ image_based_service
 ├── service.yaml
 └── version.yaml
 ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 
 `deployment` директориясында орналастырылатын Terraform параметрлері бір `deploy.tf` файлының орнына бірнеше `.tf` манифесттерінде сипатталуы мүмкін.
 
-{/note}
+</info>
 
-{caption(`.tf` манифесттері бар `deployment` директориясының мазмұны мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`.tf` манифесттері бар `deployment` директориясының мазмұны мысалы</div>
+<div class="pp-caption-block__content">
+
 ```text
 image_based_service/plans/free/deployment
 │
@@ -92,4 +107,6 @@ image_based_service/plans/free/deployment
 ├── secgroup.tf
 └── variables.tf
 ```
-{/caption}
+
+</div>
+</div>

@@ -2,15 +2,26 @@ An advanced router allows you to establish connection between autonomous network
 
 ## Adding a BGP router
 
-{note:info}
+<info>
+
+
 You can only add one BGP router per advanced router.
-{/note}
 
-{tabs}
+</info>
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Click the **Add a BGP router** button.
@@ -21,17 +32,24 @@ You can only add one BGP router per advanced router.
 1. (Optional) Add a description for the BGP router.
 1. Click the **Create** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Editing a BGP router
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Open the editing page of the dynamic router by one of the following ways:
@@ -49,17 +67,24 @@ You can only add one BGP router per advanced router.
     - Disable the BGP router if you do not need to establish communication at the moment. The BGP router will become inactive.
 1. Click the **Save changes** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Deleting a BGP router
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Delete the router in one of the following ways:
@@ -68,19 +93,26 @@ You can only add one BGP router per advanced router.
     - Set the checkbox for the required router, then click the **Delete** button above the table.
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Adding a BGP neighbor
 
 To connect autonomous networks using the BGP protocol, you need to specify the BGP routers which will connect to each other.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Select the BGP router.
@@ -93,9 +125,8 @@ To connect autonomous networks using the BGP protocol, you need to specify the B
 1. (Optional) Add a description for the BGP neighbor.
 1. Click the **Add** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 After you add the BGP neighbor, the router will try to establish a connection with it. When this is done, you will see:
 
@@ -104,11 +135,19 @@ After you add the BGP neighbor, the router will try to establish a connection wi
 
 ## Editing a BGP neighbor
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Select the BGP router and then go to the **BGP neighbors** tab.
@@ -134,19 +173,26 @@ After you add the BGP neighbor, the router will try to establish a connection wi
     - Disable the BGP neighbor if the connection is not currently required. The BGP router will not send requests to the remote router.
 1. Click the **Save changes** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Deleting a BGP neighbor
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: you can delete several neighbors at once by setting the checkboxes.
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Select the BGP router and then go to the **BGP neighbors** tab.
@@ -158,9 +204,8 @@ This is a group operation: you can delete several neighbors at once by setting t
     - Click the name of the BGP neighbor, then click the **Delete** button above the table.
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## View a BGP announcement
 
@@ -168,11 +213,19 @@ After setting up a BGP neighbor, an advanced router will begin transmitting to t
 
 To view BGP announcements:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Select the BGP router.
@@ -180,26 +233,38 @@ To view BGP announcements:
 
 The tab displays a list of all BGP announcements. Active announcements are marked with green marks.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Adding a BGP announcement
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Select the BGP router and then go to the **BGP announcements** tab.
 1. Click the **Add a BGP announcement** button.
 1. Select the type of announcement:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Static</tab>
+   <tab>Connected</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Static)}
+   
       
    The announcement conveys information about a manually specified static route.
 
@@ -211,32 +276,43 @@ The tab displays a list of all BGP announcements. Active announcements are marke
        - (Optional) Add a description for the BGP announcement.
     1. Click the **Add** button.
 
-   {/tab}
    
-   {tab(Connected)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    The announcement conveys information about a subnet connected to the advanced router interface.
 
    1. Select a subnet connected to the router in the **Connected subnet** field.
    1. Click the **Connect** button.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Editing a BGP announcement
 
 You can only edit the **Static** announcements.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Select the BGP router and then go to the **BGP announcements** tab.
@@ -252,19 +328,26 @@ You can only edit the **Static** announcements.
 
 1. Click the **Save changes** button.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Deleting a BGP announcement
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 This is a group operation: you can delete several announcements at once by selecting them using the checkboxes.
 
-{include(/en/_includes/_open_advanced_router.md)}
+
+1. Go to your VK Cloud [management console](https://cloud.vk.com/app/en/).
+1. Go to **Cloud networks** → **Routers**.
+1. Click the name of the router you need.
+
 
 1. Go to the **Dynamic Routing** tab.
 1. Select the BGP router and then go to the **BGP announcements** tab.
@@ -276,6 +359,5 @@ This is a group operation: you can delete several announcements at once by selec
     - (For **Static** only) Click the BGP announcement name, then click the **Delete** button above the table.
 1. Confirm the deletion.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

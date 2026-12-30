@@ -1,19 +1,27 @@
-# {heading(Using cert-operator)[id=mk8s-cert-operator]}
+# Using cert-operator {params[number=1;position=prefix;anchor=mk8s-cert-operator]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Use the {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator)[text=cert-operator]} add-on to pull images from container registries that have self-signed certificates. The add-on automatically makes the registry a trusted one.
 
-## {heading(Before you start)[id=mk8s-cert-operator-prepare]}
+<info>
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Use the [cert-operator](../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator) add-on to pull images from container registries that have self-signed certificates. The add-on automatically makes the registry a trusted one.
+
+## Before you start {params[number=1.1;position=prefix;anchor=mk8s-cert-operator-prepare]}
+
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 1. [Make sure](/en/kubernetes/mk8s/connect/kubectl#check_connection) that you can connect to the cluster with `kubectl`.
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-cert-operator#mk8s-install-advanced-cert-operator)[text=Install the cert-operator add-on]}, if not done so already.
+1. [Install the cert-operator add-on](../../instructions/addons/advanced-installation/install-advanced-cert-operator#mk8s-install-advanced-cert-operator), if not done so already.
 1. Get the CA certificate of the registry in PEM format. To use a certificate chain, put the certificates one after another.
 
    The add-on works only with CA certificates and certificate chains. It does not use client certificates, private keys, or mutual TLS (mTLS) authentication.
 
-## {heading({counter(cert-operator)}. Create a RegistryCertificate object)[id=mk8s-cert-operator-create]}
+## 1. Create a RegistryCertificate object {params[number=1.2;position=prefix;anchor=mk8s-cert-operator-create]}
 
 1. Create the `registry-certificate.yaml` manifest with a `RegistryCertificate` object for the CA certificate of the registry:
 
@@ -49,7 +57,7 @@ Use the {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-cert-opera
 
    The add-on transfers the CA certificate to all worker nodes. By default, this takes up to 30 seconds. If you change the CA certificate in the object later, the add-on replaces the old certificate on the nodes with the new one.
 
-## {heading({counter(cert-operator)}. Check the add-on operation)[id=mk8s-cert-operator-check]}
+## 2. Check the add-on operation {params[number=1.3;position=prefix;anchor=mk8s-cert-operator-check]}
 
 To check that the add-on applied the CA certificate, run the command:
 
@@ -62,9 +70,9 @@ The `State` field shows the status of the CA certificate for each worker node:
 - `Synced` — the add-on applied the CA certificate.
 - `Failed` — the add-on did not apply the CA certificate. The `Message` field shows the reason.
 
-For more details about how `cert-operator` works and its limits, see the {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator)[text=Add-ons]} section.
+For more details about how `cert-operator` works and its limits, see the [Add-ons](../../concepts/addons-and-settings/addons#mk8s-addons-cert-operator) section.
 
-## {heading(Delete unused resources)[id=mk8s-cert-operator-delete]}
+## Delete unused resources {params[number=1.4;position=prefix;anchor=mk8s-cert-operator-delete]}
 
 A running cluster is billed and consumes computing resources. If you no longer need the Kubernetes resources that you created to test the cert-operator add-on, delete them:
 
@@ -76,8 +84,9 @@ A running cluster is billed and consumes computing resources. If you no longer n
 
    The add-on removes the CA certificate from the worker nodes. The add-on does not apply this certificate anymore, and the registry is not trusted.
 
-1. (Optional) {linkto(../../instructions/addons/manage-addons#removing_addon)[text=Delete the add-on]}.
+1. (Optional) [Delete the add-on](../../instructions/addons/manage-addons#removing_addon).
 
-   The CA certificates that are already on the nodes stay there, but the add-on stops the synchronization of `RegistryCertificate` objects. To resume the synchronization, {linkto(../../instructions/addons/advanced-installation/install-advanced-cert-operator#mk8s-install-advanced-cert-operator)[text=install]} the add-on again.
+   The CA certificates that are already on the nodes stay there, but the add-on stops the synchronization of `RegistryCertificate` objects. To resume the synchronization, [install](../../instructions/addons/advanced-installation/install-advanced-cert-operator#mk8s-install-advanced-cert-operator) the add-on again.
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

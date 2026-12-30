@@ -1,21 +1,34 @@
 ## Before you begin
 
-{include(/en/_includes/_addon-prep.md)}
+
+1. Review the [system requirements](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) of the add-on to make sure you have enough resources to install it.
+1. (Optional) Perform [manual scaling](/en/kubernetes/mk8s/instructions/scale#scale_worker_nodes) of worker node groups or set up [automatic scaling](/en/kubernetes/mk8s/instructions/scale#autoscale_worker_nodes).
 1. [Install](/en/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-monitoring) the `kube-prometheus-stack` add-on.
 
-## {heading(Installing add-on)[id=installing_addon]}
+## Installing add-on {params[anchor=installing_addon]}
 
 [Several installation options](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-install-features) are available for [Istio](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-istio).
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Standard installation</tab>
+<tab>Installation on dedicated worker nodes</tab>
+<tab>Quick installation</tab>
+</tablist>
+<tabpanel>
 
-{tab(Standard installation)}
+
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -29,19 +42,26 @@
       - the namespace where to install the add-on
       - the add-on settings code
 
-        {note:warn}
+        <warn>
+
+        
 
         Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-        {/note}
+        
+
+        </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. [Install Terraform and configure the environment](/en/tools-for-using-services/terraform/quick-start) if it is not already done.
    1. Create a Terraform configuration file with data about the add-on being installed in the `vkcs_kubernetes_addon` block:
@@ -50,7 +70,9 @@
       - Get the add-on settings from the `configuration_values` parameter using the data source [vcs_kubernetes_addon](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_addon.md).
       - (Optional) To dynamically change the add-on parameters (for example, via CI), add the add-on settings to a separate yaml file. Use the [templatefile](https://developer.hashicorp.com/terraform/language/functions/templatefile) function to add the required values.
 
-      {cut(Example of specifying an add-on)}
+      <details>
+      <summary>Example of specifying an add-on</summary>
+
 
          ```hcl
          resource "vkcs_kubernetes_addon" "istiod" {
@@ -65,7 +87,8 @@
          }
          ```
 
-      {/cut}
+      
+      </details>
 
    1. Check the Terraform configuration file for correctness:
 
@@ -85,21 +108,27 @@
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. If necessary, [install](/en/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-kiali) the `kiali` add-on in addition.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Installation on dedicated worker nodes)}
+
 
 1. Prepare a dedicated group of worker nodes to install the add-on, if it has not already been done:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -115,15 +144,21 @@
       - **Kubernetes labels**: key `addonNodes`, value `dedicated`.
       - **Node taints**: effect `NoSchedule`, key `addonNodes`, value `dedicated`.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -139,9 +174,14 @@
 
    1. Set the necessary tolerations and nodeSelector in the add-on settings code:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Tolerations</tab>
+      <tab>nodeSelector</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Tolerations)}
+      
             
       ```yaml
       tolerations:
@@ -153,9 +193,12 @@
 
       Set this toleration for the `tolerations` field.
 
-      {/tab}
       
-      {tab(nodeSelector)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```yaml
       nodeSelector:
@@ -164,49 +207,66 @@
 
       Set this selector for the `nodeSelector` field.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
 
       Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-      {/note}
+      
+
+      </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Use the instructions from the standard add-on installation. In the add-on settings, set the necessary exceptions (tolerations) and node selectors (nodeSelector).
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. If necessary, [install](/en/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-kiali) the `kiali` add-on in addition.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Quick installation)}
 
-{note:info}
+
+<info>
+
+
 
 During quick installation, the add-on settings code is not edited.
 
 If this does not suit you, perform a **standard installation** or **installation on dedicated worker nodes**.
 
-{/note}
+</info>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -223,18 +283,21 @@ If this does not suit you, perform a **standard installation** or **installation
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Use the instructions from the standard add-on installation.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. If necessary, [install](/en/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-kiali) the `kiali` add-on in addition.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

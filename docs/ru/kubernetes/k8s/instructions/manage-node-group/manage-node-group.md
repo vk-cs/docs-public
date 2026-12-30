@@ -1,34 +1,33 @@
-# {heading(Управление группой worker-узлов)[id=k8s-manage-node-group]}
+# Управление группой worker-узлов {params[number=1;position=prefix;anchor=k8s-manage-node-group]}
 
-{ifdef(public)}
-{note:warn}
-Перед выполнением любой операции с кластером из Terraform ознакомьтесь с информацией в разделе {linkto(../helpers/terraform-howto#k8s-terraform-howto-features)[text=Использование Terraform]}.
-{/note}
-{/ifdef}
+<warn>
 
-## {heading(Добавить группу worker-узлов)[id=k8s-manage-node-group-add-group]}
 
-{ifdef(public)}
-{tabs}
+Перед выполнением любой операции с кластером из Terraform ознакомьтесь с информацией в разделе [Использование Terraform](../helpers/terraform-howto#k8s-terraform-howto-features).
 
-{tab(Личный кабинет)}
-{/ifdef}
+</warn>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+## Добавить группу worker-узлов {params[number=1.1;position=prefix;anchor=k8s-manage-node-group-add-group]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Добавить группу узлов**.
-{ifdef(public)}
-1. Задайте {linkto(../helpers/node-group-settings#k8s-node-group-settings)[text=настройки]} для группы узлов.
-{/ifdef}
-{ifndef(public)}
-1. {linkto(../create-cluster#k8s-create-cluster-nodes-group)[text=Задайте]} параметры группы узлов.
-{/ifndef}
+1. Задайте [настройки](../helpers/node-group-settings#k8s-node-group-settings) для группы узлов.
 1. Нажмите кнопку **Добавить группу узлов**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Определите, какие типы виртуальных машин будет использоваться для группы worker-узлов кластера:
 
@@ -87,34 +86,39 @@
    terraform apply
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-{ifdef(public)}
-## {heading(Настроить параметры масштабирования)[id=k8s-manage-node-group-scaling-options]}
+## Настроить параметры масштабирования {params[number=1.2;position=prefix;anchor=k8s-manage-node-group-scaling-options]}
 
 Вы можете вручную изменить размер группы worker-узлов или настроить автомасштабирование. Вы также можете изменить шаблон ВМ для уже существующей группы worker-узлов. 
 
-Эти операции подробно описаны в разделе {linkto(../scale#k8s-instructions-scale)[text=Масштабирование узлов кластера]}.
+Эти операции подробно описаны в разделе [Масштабирование узлов кластера](../scale#k8s-instructions-scale).
 
-## {heading(Настроить метки и ограничения)[id=k8s-manage-node-group-labels-taints]}
+## Настроить метки и ограничения {params[number=1.3;position=prefix;anchor=k8s-manage-node-group-labels-taints]}
 
-{note:warn}
+<warn>
+
+
 Настраивайте ограничения (taints) с осторожностью, если на узле уже размещена рабочая нагрузка.
 
 Перенастройка ограничений может привести к расселению (eviction) подов на другие узлы. Если на них не хватит ресурсов для размещения этих подов, это приведет к частичной или полной недоступности приложений, которые используют эти поды.
-{/note}
 
-Метки и ограничения можно задать как с помощью интерфейсов, поддерживаемых платформой {var(cloud)} (личный кабинет и Terraform), так и с помощью `kubectl`. При назначении меток и ограничений учитывайте, что метки и ограничения, заданные с помощью интерфейсов платформы, периодически синхронизируются с кластером Kubernetes (только в одном направлении). При синхронизации метки, заданные с помощью платформы, перезапишут метки и ограничения, которые были заданы с помощью `kubectl`, если их ключи совпадают. Другие метки и ограничения, которые были заданы с помощью `kubectl` и не были перезаписаны значениями от платформы, действуют в кластере, но не отображаются, например, в личном кабинете или состоянии (state) Terraform.
+</warn>
 
-{tabs}
+Метки и ограничения можно задать как с помощью интерфейсов, поддерживаемых платформой VK Cloud (личный кабинет и Terraform), так и с помощью `kubectl`. При назначении меток и ограничений учитывайте, что метки и ограничения, заданные с помощью интерфейсов платформы, периодически синхронизируются с кластером Kubernetes (только в одном направлении). При синхронизации метки, заданные с помощью платформы, перезапишут метки и ограничения, которые были заданы с помощью `kubectl`, если их ключи совпадают. Другие метки и ограничения, которые были заданы с помощью `kubectl` и не были перезаписаны значениями от платформы, действуют в кластере, но не отображаются, например, в личном кабинете или состоянии (state) Terraform.
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Найдите нужный кластер и группу узлов в нем.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Labels и Taints**.
@@ -129,9 +133,10 @@
      - Изменить существующее ограничение.
      - Удалить существующее ограничение.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Измените нужный ресурс [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) в файле конфигурации Terraform :
 
@@ -202,31 +207,36 @@
    terraform apply
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+Подробнее в разделе [Метки и ограничения](../../reference/labels-and-taints#k8s-labels-and-taints).
 
-Подробнее в разделе {linkto(../../reference/labels-and-taints#k8s-labels-and-taints)[text=Метки и ограничения]}.
+## Настроить параметры обновления {params[number=1.4;position=prefix;anchor=k8s-manage-node-group-configure-node-update]}
 
-## {heading(Настроить параметры обновления)[id=k8s-manage-node-group-configure-node-update]}
+Для повышения скорости сервис Managed Containers обновляет сразу несколько worker-узлов в группе. Чтобы максимально сохранить доступность ваших приложений и сервисов во время обновления, укажите максимальный процент недоступных узлов для группы узлов перед [обновлением кластера](../update#k8s-update).
 
-Для повышения скорости сервис Managed Containers обновляет сразу несколько worker-узлов в группе. Чтобы максимально сохранить доступность ваших приложений и сервисов во время обновления, укажите максимальный процент недоступных узлов для группы узлов перед {linkto(../update#k8s-update)[text=обновлением кластера]}.
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Найдите нужный кластер и группу узлов в нем.
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Настройки обновления нод**.
 1. В появившемся окне задайте нужный процент.
 1. Нажмите кнопку **Сохранить настройки**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Добавьте или измените в файле конфигурации Terraform для нужного ресурса [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) параметр `max_node_unavailable`:
 
@@ -264,44 +274,38 @@
    terraform apply
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+Подробнее об особенностях обновления в разделе [Обновление версии кластера](../../concepts/update#k8s-update).
 
-Подробнее об особенностях обновления в разделе {linkto(../../concepts/update#k8s-update)[text=Обновление версии кластера]}.
-{/ifdef}
-
-## {heading(Удалить группу узлов)[id=k8s-manage-node-group-delete-node-group]}
+## Удалить группу узлов {params[number=1.5;position=prefix;anchor=k8s-manage-node-group-delete-node-group]}
 
 Эту операцию можно выполнить только когда кластер запущен.
 
 Единственную группу узлов кластера невозможно удалить с помощью личного кабинета. 
-{ifdef(public)}
 Однако это можно сделать с помощью Terraform.
-{/ifdef}
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
-{/ifdef}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
 1. Найдите нужный кластер и группу узлов в нем.
-{ifdef(public)}
 1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Удалить**.
-{/ifdef}
-{ifndef(public)}
-1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Удалить Node Group**.
-{/ifndef}
 1. Нажмите кнопку **Подтвердить**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Удалите нужный ресурс [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) из файла конфигурации Terraform.
 
@@ -323,7 +327,5 @@
    terraform apply
    ```
 
-{/tab}
-
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>

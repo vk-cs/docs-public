@@ -1,1 +1,1 @@
-# {heading(Концепции)[id=dns-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=dns-concepts]}

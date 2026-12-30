@@ -1,4 +1,4 @@
-# {heading(Перенос image-based приложения в архив)[id=archive]}
+# Перенос image-based приложения в архив {params[number=1;position=prefix;anchor=archive]}
 
 В архив переносится конкретная ревизия image-based приложения, размещенная в тестовом пространстве имен.
 
@@ -8,11 +8,16 @@
 
 Чтобы перенести ревизию сервиса в архив:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Кабинет поставщика</tab>
+<tab>Infra API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Кабинет поставщика)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. В разделе **Магазин приложений** нажмите кнопку **Перейти в кабинет поставщика**.
 1. Перейдите на вкладку **Управление сервисами**.
 1. Выберите нужный сервис в списке.
@@ -21,55 +26,64 @@
 
 Для выбранной ревизии в списке будет отображаться статус `Архив`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Infra API)}
 
-Выполните запрос с параметрами{ifdef(public)}:{/ifdef}{ifndef(public)}, приведенными в {linkto(#tab_service_archiving)[text=таблице %number]}.{/ifndef}
 
-{ifndef(public)}
-{caption(Таблица {counter(table)[id=numb_tab_service_archiving]} — Параметры запроса на архивацию сервиса)[align=right;position=above;id=tab_service_archiving;number={const(numb_tab_service_archiving)}]}
-{/ifndef}
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
+Выполните запрос с параметрами:
 
-|
-Метод запроса
-|
-`POST`
-
-|
-Путь запроса
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 `https://<CLOUD_HOST>/marketplace/api/infra-api/api/v1-public/product/archive`
 
-Здесь `<CLOUD_HOST>` — доменное имя облачной платформы `https://cloud.vk.ru`
-
-|
-`Content-Type`
-|
-`application/json`
-
-|
-Тело запроса (`--data`)
-|
+Здесь `<CLOUD_HOST>` — доменное имя облачной платформы `https://cloud.vk.ru`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`Content-Type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`application/json`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Тело запроса (`--data`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 В теле запроса передается список сервисов.
 
 Для каждого сервиса укажите следующие параметры:
 
 * `id` — ID сервиса в формате UUID4.
-* `revision` — ревизия сервиса
-
-|
-`x-service-token`
-|
-`<SERVICE_TOKEN>` — сервисный ключ
-|===
-{ifndef(public)}
-{/caption}
-{/ifndef}
+* `revision` — ревизия сервиса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`x-service-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`<SERVICE_TOKEN>` — сервисный ключ</p></td>
+</tr>
+</tbody>
+</table>
 
 Пример запроса на архивацию сервиса:
 
@@ -87,32 +101,38 @@ $ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/pr
 }'
 ```
 
-HTTP-коды ответа{ifdef(public)}:{/ifdef}{ifndef(public)} приведены в {linkto(#tab_http_response_codes1)[text=таблице %number]}.{/ifndef}
+HTTP-коды ответа:
 
-{ifndef(public)}
-{caption(Таблица {counter(table)[id=numb_tab_http_response_codes1]} — HTTP-коды ответа)[align=right;position=above;id=tab_http_response_codes1;number={const(numb_tab_http_response_codes1)}]}
-{/ifndef}
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">204</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис перенесен в архив</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сервис не найден</p></td>
+</tr>
+</tbody>
+</table>
 
-|204
-|Сервис перенесен в архив
-
-|400, 500
-|Ошибка выполнения запроса
-
-|401
-|Ошибка авторизации
-
-|404
-|Сервис не найден
-|===
-{ifndef(public)}
-{/caption}
-{/ifndef}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

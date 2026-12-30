@@ -1,0 +1,8 @@
+{
+    "title": "Certificate Manager",
+    "shortDescription": "OpenAPI specification of the Certificate Manager",
+    "metaDescription": "Certificate Manager API of VK Cloud: OpenAPI specification of the methods for importing, viewing, exporting, and deleting certificates, chains, and private keys.",
+    "sectionTitle": "Certificate Manager",
+    "icon": "",
+    "weight": 16
+}

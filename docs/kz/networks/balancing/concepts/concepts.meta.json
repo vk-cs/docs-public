@@ -1,18 +1,8 @@
 {
-  "title": "Концепциялар",
-  "shortDescription": "Load Balancing сервисі қалай ұйымдастырылған",
-  "metaDescription": "VK Cloud Load Balancing жүктеме теңгергіштері сервисі. Жұмыс істеу қағидаттары, түрлері және Load Balancing сервисінің негізгі мүмкіндіктері",
-  "sectionTitle": "Концепциялар",
-  "icon": "",
-  "weight": 10,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private_pg",
-      "private_pdf",
-      "private_pg_pdf"
-    ]
-  },
-  "uuid": "ddcc6fef-e0f6-4a6e-9fe1-5cdbed214354"
+    "title": "Концепциялар",
+    "shortDescription": "Load Balancing сервисі қалай ұйымдастырылған",
+    "metaDescription": "VK Cloud Load Balancing жүктеме теңгергіштері сервисі. Жұмыс істеу қағидаттары, түрлері және Load Balancing сервисінің негізгі мүмкіндіктері",
+    "sectionTitle": "Концепциялар",
+    "icon": "",
+    "weight": 10
 }

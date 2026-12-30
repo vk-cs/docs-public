@@ -1,6 +1,13 @@
-## {heading(Structure)[id=saas_plan_structure]}
+## Structure {params[anchor=saas_plan_structure]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 In the `plans` section, describe the service's tariff plans using the following structure:
 
@@ -21,69 +28,90 @@ In the `plans` section, describe the service's tariff plans using the following 
 
 Here:
 
-* `<PLAN_PARAMETERS>` — plan parameters (for details, see the section {linkto(#saas_plan_param)[text=%text]}).
-* The `display` section — describes the configuration wizard of a specific tariff plan (for details, see the section {linkto(#saas_plan_display)[text=%text]}).
-* The `billing` section — describes the cost of the plan and its options (for details, see the section {linkto(#saas_plan_billing)[text=%text]}).
-* The `schemas` section — describes the plan's tariff options (for details, see the section {linkto(#saas_plan_schema)[text=%text]}).
+* `<PLAN_PARAMETERS>` — plan parameters (for details, see the section [Tariff plan parameters](#saas_plan_param)).
+* The `display` section — describes the configuration wizard of a specific tariff plan (for details, see the section [The display section](#saas_plan_display)).
+* The `billing` section — describes the cost of the plan and its options (for details, see the section [The billing section](#saas_plan_billing)).
+* The `schemas` section — describes the plan's tariff options (for details, see the section [schemas section](#saas_plan_schema)).
 
-## {heading(Tariff plan parameters)[id=saas_plan_param]}
+## Tariff plan parameters {params[anchor=saas_plan_param]}
 
-For a tariff plan, specify the parameters listed in {linkto(#tab_plan_params)[text=table %number]}.
+For a tariff plan, specify the parameters listed in [table 2](#tab_plan_params).
 
-{caption(Table {counter(table)[id=numb_tab_plan_params]} — Tariff plan parameters)[align=right;position=above;id=tab_plan_params;number={const(numb_tab_plan_params)}]}
-[cols="2,4,2,1,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
-|Default value
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_plan_params" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Table 1 — Tariff plan parameters</div>
+<div class="pp-caption-block__content">
 
-|id
-|
-Tariff plan identifier UUID4 (ID) generated using the UUID4 generator
-|string (UUID4)
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 36.3636%;">
+<col style="width: 18.1818%;">
+<col style="width: 9.0909%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+<th class="tableblock halign-left valign-top">Default value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">id</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Tariff plan identifier UUID4 (ID) generated using the UUID4 generator</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string (UUID4)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Tariff plan revision. The combination of the revision and the tariff plan ID determines its uniqueness within the service. The remaining parameters describe the characteristics of a specific tariff plan revision</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, up to 255 characters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Technical name of the tariff plan that is not displayed in the store interface. It must consist of Latin letters with an underscore used instead of spaces</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, up to 255 characters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">description</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Name of the tariff plan that is displayed in the store interface</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, up to 255 characters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">free</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Defines whether the tariff plan is free or not</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">plan_updateable</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines whether the user can switch from one tariff plan to another without deleting the service.
 
-|revision
-|
-Tariff plan revision. The combination of the revision and the tariff plan ID determines its uniqueness within the service. The remaining parameters describe the characteristics of a specific tariff plan revision
-|string, up to 255 characters
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|name
-|
-Technical name of the tariff plan that is not displayed in the store interface. It must consist of Latin letters with an underscore used instead of spaces
-|string, up to 255 characters
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|description
-|
-Name of the tariff plan that is displayed in the store interface
-|string, up to 255 characters
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|free
-|
-Defines whether the tariff plan is free or not
-|boolean
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|plan_updateable
-|Defines whether the user can switch from one tariff plan to another without deleting the service.
-
-Overrides the value set in the identically named service parameter
-|boolean
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-
-|metadata
-|Defines the test and public store namespaces in which the tariff plan will be available.
+Overrides the value set in the identically named service parameter</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">boolean</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">metadata</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Defines the test and public store namespaces in which the tariff plan will be available.
 
 Test namespaces are specified in the `test_ns` key.
 
@@ -91,22 +119,28 @@ Public namespaces are specified in the `prod_ns` key.
 
 To obtain the namespace names, send an email to [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com).
 
-If the namespaces are not specified, the values set in the identically named service parameter will be used (for details, see the section {linkto(../saas_param#saas_param)[text=%text]})
-|map, keys — string
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+If the namespaces are not specified, the values set in the identically named service parameter will be used (for details, see the section [Service parameters](../saas_param#saas_param))</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">map, keys — string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-{note:err}
+</div>
+</div>
+
+<err>
+
+
 
 The combination of the tariff plan ID and revision must be unique within the service. If a plan with the same identifier and revision already exists in this service, the tariff plan will not be updated.
 
-{/note}
+</err>
 
-## {heading(The display section)[id=saas_plan_display]}
+## The display section {params[anchor=saas_plan_display]}
 
-In the `display` section, describe the configuration wizard of the tariff plan (for details, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard)[text=%text]}) using the following structure:
+In the `display` section, describe the configuration wizard of the tariff plan (for details, see the section [Tariff plan configuration wizard](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard)) using the following structure:
 
 ```json
 "display": {
@@ -139,52 +173,77 @@ Here:
 * `<GROUP_PARAMETERS>` — parameters of a group of tariff options.
 * The `parameters` section — defines tariff options within a single group.
 
-   {note:warn}
+   <warn>
+
+   
 
    The same tariff option can be specified in only one group.
 
-   {/note}
+   
+
+   </warn>
 * `<OPTION_PARAMETERS>` — parameters of tariff options.
 
 The `display` section describes all pages of the tariff plan configuration wizard except the first and the last ones. The maximum number of pages is 5.
 
-The parameters of pages, groups, and tariff options in groups are identical and are listed in {linkto(#tab_plan_params)[text=table %number]}.
+The parameters of pages, groups, and tariff options in groups are identical and are listed in [table 2](#tab_plan_params).
 
-{caption(Table {counter(table)[id=numb_tab_plan_params]} — Parameters of pages, groups, and tariff options for the tariff plan configuration wizard)[align=right;position=above;id=tab_plan_params;number={const(numb_tab_plan_params)}]}
-[cols="2,5,4,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Required
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_plan_params" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Table 2 — Parameters of pages, groups, and tariff options for the tariff plan configuration wizard</div>
+<div class="pp-caption-block__content">
 
-|name
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 30.7692%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Required</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">name</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Name of the page, group, or tariff option in the JSON file.
 
-{note:warn}
+<warn>
+
+
 
 In the store interface, tariff options will be displayed with the names specified in the `description` parameter of these options (the `plans.schemas` section).
 
-{/note}
-|
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 string.
 
 Page name — up to 32 characters.
 
-Group name — up to 255 characters
-| ![](../../../../../../assets/check.svg "inline")
+Group name — up to 255 characters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">index</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Sequential number of the page, the group on the page, or the tariff option in the group</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|index
-|
-Sequential number of the page, the group on the page, or the tariff option in the group
-|
-integer
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
-The tariff plan configuration wizard shown in {linkto(#pic_wizard_saas)[text=figure %number]} corresponds to the following content of the `display` section:
+The tariff plan configuration wizard shown in [figure 1](#pic_wizard_saas) corresponds to the following content of the `display` section:
 
 ```json
 "display": {
@@ -221,19 +280,30 @@ The tariff plan configuration wizard shown in {linkto(#pic_wizard_saas)[text=fig
 }
 ```
 
-{caption(Figure {counter(pic)[id=numb_pic_wizard_saas]} — Tariff plan configuration wizard)[align=center;position=under;id=pic_wizard_saas;number={const(numb_pic_wizard_saas)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_wizard_saas" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/Wizard_SaaS.png)
-{/caption}
 
-By default, all tariff option groups `groups` are displayed and can be configured in the tariff plan configuration wizard. To make a group appear only under certain conditions, use the `when` construct. The construct is described in the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when)[text=%text]}.
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 1 — Tariff plan configuration wizard</div>
+</div>
 
-{note:warn}
+By default, all tariff option groups `groups` are displayed and can be configured in the tariff plan configuration wizard. To make a group appear only under certain conditions, use the `when` construct. The construct is described in the section [Конструкция when](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when).
+
+<warn>
+
+
 
 The broker must support creating a service instance taking into account the conditions specified in the `when` constructs.
 
-{/note}
+</warn>
 
-{caption(The `when` structure in JSON format)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">The `when` structure in JSON format</div>
+<div class="pp-caption-block__content">
+
 ```json
 {
   "when": {
@@ -257,16 +327,21 @@ The broker must support creating a service instance taking into account the cond
   ]
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 Here:
 
 * `<OPTION>` — name of the tariff option in the JSON file.
 * `<VALUE>` — value of the constant.
 
-The `when` construct in the `pages` section is used in the same way as in image-based applications (for details, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when_in_pages)[text=%text]}).
+The `when` construct in the `pages` section is used in the same way as in image-based applications (for details, see the section [В массиве pages](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ib_display#IBdisplay_when_in_pages)).
 
-{caption(Example of using the when construct in the `pages` section)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of using the when construct in the `pages` section</div>
+<div class="pp-caption-block__content">
+
 ```json
 {
   "pages": [
@@ -298,7 +373,9 @@ The `when` construct in the `pages` section is used in the same way as in image-
   ]
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 In the example above, the backup creation frequency is configured for the high-frequency method: if the value of the `backup_method` tariff option is `high-frequency`, the tariff plan configuration wizard displays the `High-frequency бекап` group with the `frequency_per_day` tariff option.
 
@@ -312,7 +389,7 @@ The `frequency_per_day` tariff option cannot be used in other groups:
 * In the `when` construct, because only one level of dependency hierarchy is supported.
 * In `parameters`, because a single tariff option can be specified in only one group.
 
-## {heading(The billing section)[id=saas_plan_billing]}
+## The billing section {params[anchor=saas_plan_billing]}
 
 The `billing` section specifies:
 
@@ -326,15 +403,17 @@ The `billing` section specifies:
   * Numeric (`integer`, `number`). Both prepaid and postpaid billing are supported.
   * Boolean (`boolean`). Prepaid billing is supported.
 
-For more information about billing types, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing)[text=%text]}.
+For more information about billing types, see the section [Billing](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing).
 
-{note:warn}
+<warn>
+
+
 
 Within a single tariff plan, only options of one billing type are allowed: a tariff plan with prepaid options or a tariff plan with postpaid options.
 
-{/note}
+</warn>
 
-The applied billing method is determined by the location where the tariff options are described in the `plans.schemas` section (for details, see the section {linkto(#saas_plan_schema)[text=%text]}):
+The applied billing method is determined by the location where the tariff options are described in the `plans.schemas` section (for details, see the section [schemas section](#saas_plan_schema)):
 
 * If the options are described in the `service_instance.create` and `service_instance.update` sections, prepaid billing is applied.
 * If the options are described in the `service_instance.resource_usages` section, postpaid billing is applied.
@@ -377,21 +456,26 @@ Here:
 * (Optional) The `options` section — describes the cost of paid tariff options.
 
   * `<OPTION>` — name of the tariff option in the JSON file.
-  * `<OPTION_BILLING>` — cost of the tariff option and the change step parameters for an option of the `integer` type. The tariff option itself (type, value settings) is described in the section {linkto(#saas_plan_schema)[text=%text]}.
+  * `<OPTION_BILLING>` — cost of the tariff option and the change step parameters for an option of the `integer` type. The tariff option itself (type, value settings) is described in the section [schemas section](#saas_plan_schema).
 
-{note:info}
+<info>
 
-To make effective use of the bonuses provided for testing and debugging the service in the store (for details, see the section {linkto(../../saas_upload/saas_upload_testmarketplace#saas_upload_testmarketplace)[text=%text]}), specify a test cost for the tariff plan and its options.
 
-{/note}
 
-### {heading(The billing section with a free integer tariff option with a custom change step)[id=option_int_step_free]}
+To make effective use of the bonuses provided for testing and debugging the service in the store (for details, see the section [Service testing in the marketplace](../../saas_upload/saas_upload_testmarketplace#saas_upload_testmarketplace)), specify a test cost for the tariff plan and its options.
 
-The change step of an `integer` tariff option in `<OPTION_BILLING>` is described by the same parameters as for an image-based application (for details, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]}).
+</info>
+
+### The billing section with a free integer tariff option with a custom change step {params[anchor=option_int_step_free]}
+
+The change step of an `integer` tariff option in `<OPTION_BILLING>` is described by the same parameters as for an image-based application (for details, see the section [The billing section](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)).
 
 To make the option free, specify `0` in the `billing.options.<OPTION>.cost` parameter.
 
-{caption(Example of describing the `billing` section for a plan with a free `integer` tariff option with a change step)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing the `billing` section for a plan with a free `integer` tariff option with a change step</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 2000,  // Стоимость тарифного плана
@@ -406,29 +490,52 @@ To make the option free, specify `0` in the `billing.options.<OPTION>.cost` para
   }
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 Figures 1, 2, 3 show how the cost of the tariff plan and the option described above will be displayed in the tariff plan configuration wizard.
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_step_prepayed]} — Tariff plan with a free integer option with a change step (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed;number={const(numb_pic_option_int_step_prepayed)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_step_free]} — Tariff plan with a free integer option with a change step, the option value increased by 1 step (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_free;number={const(numb_pic_option_int_step_free)} ]}
-![pic1](../../../assets/Option_int_with_user_step_free_SaaS.png){params[width=90%]}
-{/caption}
+<img src="../../../assets/Option_int_with_user_step_prepayed4.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_step_free1]} — Tariff plan with a free integer option with a change step, the option value increased by 2 steps (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_free1;number={const(numb_pic_option_int_step_free1)} ]}
-![pic1](../../../assets/Option_int_with_user_step_free_SaaS1.png){params[width=90%]}
-{/caption}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 2 — Tariff plan with a free integer option with a change step (base = 25, size = 100)</div>
+</div>
 
-### {heading(The billing section with a prepaid integer tariff option with a change step)[id=option_int_step_prepaid]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_free" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-The cost and change step of a prepaid `integer` tariff option in `<OPTION_BILLING>` are described by the same parameters as for an image-based application (for details, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]}).
+<img src="../../../assets/Option_int_with_user_step_free_SaaS.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 3 — Tariff plan with a free integer option with a change step, the option value increased by 1 step (base = 25, size = 100)</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_free1" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_with_user_step_free_SaaS1.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 4 — Tariff plan with a free integer option with a change step, the option value increased by 2 steps (base = 25, size = 100)</div>
+</div>
+
+### The billing section with a prepaid integer tariff option with a change step {params[anchor=option_int_step_prepaid]}
+
+The cost and change step of a prepaid `integer` tariff option in `<OPTION_BILLING>` are described by the same parameters as for an image-based application (for details, see the section [The billing section](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)).
 
 To make the option prepaid, specify the cost per 1 change step in the `billing.options.<OPTION>.cost` parameter.
 
-{caption(Example of describing the `billing` section for a plan with a prepaid `integer` tariff option with a change step)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of describing the `billing` section for a plan with a prepaid `integer` tariff option with a change step</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 2000, // Стоимость тарифного плана
@@ -443,27 +550,50 @@ To make the option prepaid, specify the cost per 1 change step in the `billing.o
   }
 }
 ```
-{/caption}
+
+</div>
+</div>
 
 Figures 4, 5, 6 show how the cost of the tariff plan and the option described above will be displayed in the tariff plan configuration wizard.
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_step_prepayed4]} — Tariff plan with a prepaid integer option with a change step (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed4;number={const(numb_pic_option_int_step_prepayed4)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed4.png){params[width=90%]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed4" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_step_prepayed1]} — Tariff plan with a prepaid integer option with a change step, the option value increased by 1 step (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed1;number={const(numb_pic_option_int_step_prepayed1)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed1.png){params[width=90%]}
-{/caption}
+<img src="../../../assets/Option_int_with_user_step_prepayed4.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
-{caption(Figure {counter(pic)[id=numb_pic_option_int_step_prepayed2]} — Tariff plan with a prepaid integer option with a change step, the option value increased by 2 steps (base = 25, size = 100))[align=center;position=under;id=pic_option_int_step_prepayed2;number={const(numb_pic_option_int_step_prepayed2)} ]}
-![pic1](../../../assets/Option_int_with_user_step_prepayed2.png){params[width=90%]}
-{/caption}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 5 — Tariff plan with a prepaid integer option with a change step (base = 25, size = 100)</div>
+</div>
 
-### {heading(billing section with a prepaid boolean toggle option)[id=option_boolean]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed1" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_with_user_step_prepayed1.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 6 — Tariff plan with a prepaid integer option with a change step, the option value increased by 1 step (base = 25, size = 100)</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_prepayed2" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_with_user_step_prepayed2.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 7 — Tariff plan with a prepaid integer option with a change step, the option value increased by 2 steps (base = 25, size = 100)</div>
+</div>
+
+### billing section with a prepaid boolean toggle option {params[anchor=option_boolean]}
 
 For the `boolean` toggle option to be prepaid, specify the cost in the `billing.options.<OPTION>.cost` parameter.
 
-{caption(Example of the `billing` section description for a plan with a prepaid `boolean` toggle option)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of the `billing` section description for a plan with a prepaid `boolean` toggle option</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 2000, // Tariff plan cost
@@ -474,67 +604,104 @@ For the `boolean` toggle option to be prepaid, specify the cost in the `billing.
   }
 }
 ```
-{/caption}
 
-{linkto(#pic_option_bool)[text=Figure %number]} shows how the tariff plan cost and the option described above will be displayed in the tariff plan configuration wizard.
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_bool]} — Tariff plan with a prepaid boolean toggle option)[align=center;position=under;id=pic_option_bool;number={const(numb_pic_option_bool)} ]}
-![pic1](../../../assets/option_bool_paid.png){params[width=90%]}
-{/caption}
+[Figure 8](#pic_option_bool) shows how the tariff plan cost and the option described above will be displayed in the tariff plan configuration wizard.
 
-### {heading(billing section with a postpaid numeric tariff option)[id=option_number]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-The cost of a postpaid option of the `integer` or `number` type in `<OPTION_BILLING>` is described by the parameters given in {linkto(#tab_option_number)[text=table %number]}.
+<img src="../../../assets/option_bool_paid.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
-{caption(Table {counter(table)[id=numb_tab_option_number]} — Parameters of a numeric postpaid tariff option)[align=right;position=above;id=tab_option_number;number={const(numb_tab_option_number)}]}
-[cols="2,5,2,2", options="header"]
-|===
-|Name
-|Description
-|Format
-|Mandatory
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 8 — Tariff plan with a prepaid boolean toggle option</div>
+</div>
 
-|cost
-|
+### billing section with a postpaid numeric tariff option {params[anchor=option_number]}
+
+The cost of a postpaid option of the `integer` or `number` type in `<OPTION_BILLING>` is described by the parameters given in [table 3](#tab_option_number).
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_option_number" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Table 3 — Parameters of a numeric postpaid tariff option</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Name</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Format</th>
+<th class="tableblock halign-left valign-top">Mandatory</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">cost</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Defines the cost of a unit of the tariff option.
 
-{note:warn}
+<warn>
 
-If metrics are collected using the pull model, the cost must match the `price` value specified in the broker method for delivering the report to the store (for more details, see the section {linkto(../../saas_broker#saas_broker)[text=%text]}).
 
-{/note}
-|float64, >= 0
-| ![](../../../../../../assets/check.svg "inline")
 
-|unit
-|
-Defines the measurement units of the option
-| ![](../../../../../../assets/no.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
+If metrics are collected using the pull model, the cost must match the `price` value specified in the broker method for delivering the report to the store (for more details, see the section [Broker for a SaaS application](../../saas_broker#saas_broker)).
 
-4+|Parameters of the `unit` section
+</warn></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">float64, >= 0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Defines the measurement units of the option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="4"><p class="tableblock">Parameters of the `unit` section</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit.size</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Tariffication step of the option. The value must be `1`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">integer</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">unit.measurement</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Defines the measurement units of the option</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string, up to 255 characters</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|unit.size
-|
-Tariffication step of the option. The value must be `1`
-|integer
-| ![](../../../../../../assets/check.svg "inline")
+</div>
+</div>
 
-|unit.measurement
-|
-Defines the measurement units of the option
-|string, up to 255 characters
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+<warn>
 
-{note:warn}
+
 
 Postpaid tariff options can only exist in a free tariff plan.
 
-{/note}
+</warn>
 
-{caption(Example of the `billing` section description for a plan with a postpaid `storage` tariff option)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of the `billing` section description for a plan with a postpaid `storage` tariff option</div>
+<div class="pp-caption-block__content">
+
 ```json
 "billing": {
   "cost": 0, // Tariff plan cost
@@ -549,17 +716,25 @@ Postpaid tariff options can only exist in a free tariff plan.
   }
 }
 ```
-{/caption}
 
-In the example above, the tariff plan is free, and one unit of the `storage` tariff option costs 7 monetary units ({linkto(#pic_option_postpaid)[text=figure %number]}).
+</div>
+</div>
 
-{caption(Figure {counter(pic)[id=numb_pic_option_postpaid]} — Tariff plan with a postpaid option (billing.cost = 7, billing.unit.size = 1))[align=center;position=under;id=pic_option_postpaid;number={const(numb_pic_option_postpaid)} ]}
-![pic1](../../../assets/Option_postpayed_billing.png){params[width=70%]}
-{/caption}
+In the example above, the tariff plan is free, and one unit of the `storage` tariff option costs 7 monetary units ([figure 9](#pic_option_postpaid)).
 
-## {heading(schemas section)[id=saas_plan_schema]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_postpaid" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-In the `schemas` section, describe the tariff options of a specific plan (for more details, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)[text=%text]}) using the following structure:
+<img src="../../../assets/Option_postpayed_billing.png" alt="pic1" class="pp-img--align-left" width="70%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 9 — Tariff plan with a postpaid option (billing.cost = 7, billing.unit.size = 1)</div>
+</div>
+
+## schemas section {params[anchor=saas_plan_schema]}
+
+In the `schemas` section, describe the tariff options of a specific plan (for more details, see the section [Tariff option types](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)) using the following structure:
 
 ```json
 "schemas": {
@@ -609,33 +784,42 @@ Here:
    * The `service_instance.update` section — describes free and prepaid tariff options that will be active in the tariff plan configuration wizard when the service tariff plan is updated.
    * The `service_instance.resource_usages` section — describes postpaid tariff options.
 
-   {note:warn}
+   <warn>
 
-   All postpaid tariff options must be described in the broker (for more details, see the section {linkto(../../saas_broker#saas_broker)[text=%text]}).
+   
 
-   {/note}
+   All postpaid tariff options must be described in the broker (for more details, see the section [Broker for a SaaS application](../../saas_broker#saas_broker)).
+
+   
+
+   </warn>
 * The `service_binding` section — describes the creation of service bindings.
 
-{note:warn}
+<warn>
+
+
 
 Within a single tariff plan, only options with a single tariffication type can exist. The following can be described:
 
 * Only the `service_instance.create` and `service_instance.update` sections (both or only one).
 * Or only the `service_instance.resource_usages` section.
 
-{/note}
+</warn>
 
 All sections inside `schemas` are mandatory to declare in the JSON file. The sections can be empty.
 
-The parameters of tariff options are described by JSON schemas. The cost of paid options, as well as the increment step for an option of the `integer` type, is described in the `plans.billing.options` section (for more details, see the section {linkto(#saas_plan_billing)[text=%text]}).
+The parameters of tariff options are described by JSON schemas. The cost of paid options, as well as the increment step for an option of the `integer` type, is described in the `plans.billing.options` section (for more details, see the section [The billing section](#saas_plan_billing)).
 
-For a SaaS application, all types of tariff options are supported except `datasource` (for more details, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)[text=%text]}). Tariff options are described by the same parameters as for an image-based application (for more details, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)[text=%text]}). The cost of an option is described in the section {linkto(#saas_plan_billing)[text=%text]}.
+For a SaaS application, all types of tariff options are supported except `datasource` (for more details, see the section [Tariff option types](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)). Tariff options are described by the same parameters as for an image-based application (for more details, see the section [The schema section](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)). The cost of an option is described in the section [The billing section](#saas_plan_billing).
 
-Filling in the `schema` section with examples of how different types of options are displayed in the store interface is described in the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibopt_fill_in#IB_option_fill_in)[text=%text]}.
+Filling in the `schema` section with examples of how different types of options are displayed in the store interface is described in the section [Filling in YAML files of tariff options](/en/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/ibopt_fill_in#IB_option_fill_in).
 
 Examples of describing different types of options in `JSON` format are given below.
 
-{caption(Example of the `schemas` section description for free and prepaid tariff options)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of the `schemas` section description for free and prepaid tariff options</div>
+<div class="pp-caption-block__content">
+
 ```json
 "schemas": {
             "service_instance": {
@@ -729,9 +913,14 @@ Examples of describing different types of options in `JSON` format are given bel
             }
 }
 ```
-{/caption}
 
-{caption(Example of the `schemas` section description for postpaid tariff options)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of the `schemas` section description for postpaid tariff options</div>
+<div class="pp-caption-block__content">
+
 ```json
 "schemas": {
             "service_instance": {
@@ -775,12 +964,16 @@ Examples of describing different types of options in `JSON` format are given bel
             }
           }
 ```
-{/caption}
 
-{note:warn}
+</div>
+</div>
 
-If metrics are collected using the pull model, the option name in the JSON file must match the `kind` value specified in the broker method for delivering the report to the store (for more details, see the section {linkto(../../saas_broker#saas_broker)[text=%text]}).
+<warn>
 
-If metrics are collected using the push model, the option name in the JSON file must match the `param` value in the API request for delivering metrics (for more details, see the section {linkto(/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)[text=%text]}).
 
-{/note}
+
+If metrics are collected using the pull model, the option name in the JSON file must match the `kind` value specified in the broker method for delivering the report to the store (for more details, see the section [Broker for a SaaS application](../../saas_broker#saas_broker)).
+
+If metrics are collected using the push model, the option name in the JSON file must match the `param` value in the API request for delivering metrics (for more details, see the section [Push model of postpaid billing](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)).
+
+</warn>

@@ -1,25 +1,10 @@
 {
-  "title": "«Облачный Старт» бағдарламасының қағидалары",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud, VK WorkSpace және VK ID платформаларын пайдаланудың арнайы талаптарын көздейтін бағдарлама",
-  "sectionTitle": "«Облачный Старт» бағдарламасының қағидалары",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 19,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "f6a63222-b1f5-4695-930c-75680d236fb2"
+    "title": "«Облачный Старт» бағдарламасының қағидалары",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud, VK WorkSpace және VK ID платформаларын пайдаланудың арнайы талаптарын көздейтін бағдарлама",
+    "sectionTitle": "«Облачный Старт» бағдарламасының қағидалары",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 19
 }

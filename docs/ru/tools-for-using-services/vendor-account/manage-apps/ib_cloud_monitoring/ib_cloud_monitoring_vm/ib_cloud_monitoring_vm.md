@@ -1,4 +1,4 @@
-# {heading(Системные метрики ВМ)[id=ib_cloud_monitoring_vm]}
+# Системные метрики ВМ {params[number=1;position=prefix;anchor=ib_cloud_monitoring_vm]}
 
 Чтобы собирать системные метрики ВМ и отправлять их в Cloud Monitoring:
 
@@ -70,13 +70,20 @@
 
          Используйте ресурс `ivkcs_agent_exec`.
 
-         {note:warn}
+         <warn>
+
+         
 
          Чтобы обеспечить корректную работу Cloud Monitoring, для настройки output-плагина используйте информацию из источника данных `ivkcs_monitoring_user`.
 
-         {/note}
+         
 
-         {caption(Дополнительная конфигурация и перезагрузка агента мониторинга)[align=left;position=above]}
+         </warn>
+
+         <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+         <div class="pp-caption pp-caption--left pp-caption--above">Дополнительная конфигурация и перезагрузка агента мониторинга</div>
+         <div class="pp-caption-block__content">
+
          ```hcl
          resource "ivkcs_agent_exec" "monitoring" {
            hosts = [local.hosts_name]
@@ -131,4 +138,6 @@
            }
          }
          ```
-         {/caption}
+         
+         </div>
+         </div>

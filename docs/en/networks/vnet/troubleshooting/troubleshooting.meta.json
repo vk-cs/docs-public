@@ -1,15 +1,8 @@
 {
-  "title": "Troubleshooting",
-  "shortDescription": "Methods for diagnosing and solving typical problems with virtual networks",
-  "metaDescription": "How to troubleshoot the Cloud Networks service in VK Cloud. Methods for diagnosing and solving typical problems with virtual networks",
-  "sectionTitle": "Troubleshooting",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public",
-      "private"
-    ]
-  },
-  "uuid": "72120755-6661-4543-b305-83192357cec9"
+    "title": "Troubleshooting",
+    "shortDescription": "Methods for diagnosing and solving typical problems with virtual networks",
+    "metaDescription": "How to troubleshoot the Cloud Networks service in VK Cloud. Methods for diagnosing and solving typical problems with virtual networks",
+    "sectionTitle": "Troubleshooting",
+    "icon": "",
+    "weight": 6
 }

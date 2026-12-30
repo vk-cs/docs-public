@@ -1,14 +1,8 @@
 {
-  "title": "Подключение к веб-интерфейсам аддонов",
-  "shortDescription": "",
-  "metaDescription": "Контейнеры VK Cloud: подключение к веб-интерфейсам аддонов",
-  "sectionTitle": "Подключение к веб-интерфейсам аддонов",
-  "icon": "",
-  "weight": 6,
-  "uuid": "cb128857-b32b-4891-a4dd-3bddb3eaffb4",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Подключение к веб-интерфейсам аддонов",
+    "shortDescription": "",
+    "metaDescription": "Контейнеры VK Cloud: подключение к веб-интерфейсам аддонов",
+    "sectionTitle": "Подключение к веб-интерфейсам аддонов",
+    "icon": "",
+    "weight": 6
 }

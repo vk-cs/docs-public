@@ -1,19 +1,8 @@
 {
-  "title": "ДҚ инстансын шардтау",
-  "shortDescription": "ClickHouse және MongoDB ДҚБЖ-ларындағы шардтарды басқару",
-  "metaDescription": "Cloud Databases: VK Cloud-тағы ДҚБЖ шардтарын басқару",
-  "sectionTitle": "ДҚ инстансын шардтау",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "68e4723a-e62f-4ab8-b329-e16054f5a087"
+    "title": "ДҚ инстансын шардтау",
+    "shortDescription": "ClickHouse және MongoDB ДҚБЖ-ларындағы шардтарды басқару",
+    "metaDescription": "Cloud Databases: VK Cloud-тағы ДҚБЖ шардтарын басқару",
+    "sectionTitle": "ДҚ инстансын шардтау",
+    "icon": "",
+    "weight": 4
 }

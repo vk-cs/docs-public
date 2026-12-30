@@ -1,19 +1,8 @@
 {
-  "title": "Terraform-ның негізгі командалары",
-  "shortDescription": "",
-  "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін қалай пайдалану керек. Terraform-ның негізгі қолданылатын командаларының тізімі",
-  "sectionTitle": "Terraform-ның негізгі командалары",
-  "icon": "",
-  "weight": 0,
-  "uuid": "5f0b50ea-e485-490b-b91b-c4999df39167",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Terraform-ның негізгі командалары",
+    "shortDescription": "",
+    "metaDescription": "Платформаны басқару үшін VK Cloud Terraform-провайдерін қалай пайдалану керек. Terraform-ның негізгі қолданылатын командаларының тізімі",
+    "sectionTitle": "Terraform-ның негізгі командалары",
+    "icon": "",
+    "weight": 0
 }

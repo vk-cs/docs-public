@@ -4,54 +4,78 @@ The response time and resolution of the appeal depends on the urgency and impact
 
 #### Incident classification table
 
-[cols="1,3", options="header"]
-|===
-| The severity of the incident
-| Description of the problem
-
-| Critical
-|* The Customer's business processes are blocked: Services are not working / are not deployed / are operating in a significant degradation mode.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> The severity of the incident</th>
+<th class="tableblock halign-left valign-top"> Description of the problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Critical</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">* The Customer's business processes are blocked: Services are not working / are not deployed / are operating in a significant degradation mode.
 * The detected problem potentially jeopardizes the confidentiality,<br>availability and integrity of the Customer's information.
-* The detected problem leads to a violation of legal requirements regarding the protection of confidential information.
-
-| High
-| The customer's business processes are functioning with significant degradation: Significant degradation / slowdown of components and/or Services.
-
-| Medium
-| The customer's business processes are functioning normally: Minor degradation/slowdown of components or Services.
- The services continue to function without restrictions.
-
-| Low
-| Detection of errors and problems that do not lead to stopping or degradation of components and Services.
-
-|===
+* The detected problem leads to a violation of legal requirements regarding the protection of confidential information.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> High</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The customer's business processes are functioning with significant degradation: Significant degradation / slowdown of components and/or Services.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Medium</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> The customer's business processes are functioning normally: Minor degradation/slowdown of components or Services.
+ The services continue to function without restrictions.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Low</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Detection of errors and problems that do not lead to stopping or degradation of components and Services.</p></td>
+</tr>
+</tbody>
+</table>
 
 The types of requests **Service Request** and **Request for Information** are equated to incidents of low importance.
 
 #### Query Description table
 
-[cols="1,3", options="header"]
-|===
-| Name
-| Description
-
-| Service Request
-| Requests to support the functioning of the services: Creating/changing/enabling/disabling services, settings, entities).
-
-| Request for Information
-| Consultation on the settings and operation of the services<br>within the framework of technical support.
-
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Name</th>
+<th class="tableblock halign-left valign-top"> Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Service Request</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Requests to support the functioning of the services: Creating/changing/enabling/disabling services, settings, entities).</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Request for Information</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Consultation on the settings and operation of the services<br>within the framework of technical support.</p></td>
+</tr>
+</tbody>
+</table>
 
 #### Reaction time
 
 The response time to the appeal is no more than 60 minutes.
 
-{note:info}
+<info>
+
+
 
 The countdown of the response time to the appeal begins from the moment the Customer is notified of his registration and assignment of an identification number until the moment of the first response from the technical support service.
 
-{/note}
+</info>
 
 #### Solution statistics table
 

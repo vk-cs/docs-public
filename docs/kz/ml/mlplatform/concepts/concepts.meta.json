@@ -1,14 +1,8 @@
 {
-  "title": "Тұжырымдамалар",
-  "shortDescription": "Cloud ML Platform жұмыс істеу қағидаттары мен құрылымы",
-  "metaDescription": "Тұжырымдамалар",
-  "sectionTitle": "Тұжырымдамалар",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "0a39f3ab-8224-45b6-ae15-6ff9fcc113c9"
+    "title": "Тұжырымдамалар",
+    "shortDescription": "Cloud ML Platform жұмыс істеу қағидаттары мен құрылымы",
+    "metaDescription": "Тұжырымдамалар",
+    "sectionTitle": "Тұжырымдамалар",
+    "icon": "",
+    "weight": 2
 }

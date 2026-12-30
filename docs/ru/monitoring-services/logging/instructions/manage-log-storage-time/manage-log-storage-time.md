@@ -1,10 +1,14 @@
-# {heading(Установка времени хранения логов)[id=logging-manage-log-storage-time]}
+# Установка времени хранения логов {params[number=1;position=prefix;anchor=logging-manage-log-storage-time]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Мониторинг** → **Логирование**.
 1. Нажмите кнопку **Настройки**.
 1. На вкладке **Время хранения логов** задайте параметры:
@@ -14,6 +18,5 @@
 
 1. Нажмите кнопку **Сохранить**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

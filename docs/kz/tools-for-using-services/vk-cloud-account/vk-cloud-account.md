@@ -1,7 +1,12 @@
-# {heading(Аккаунт {var(cloud)})[id=tools-vk-cloud-account]}
+# Аккаунт VK Cloud {params[number=1;position=prefix;anchor=tools-vk-cloud-account]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
-{var(cloud)} Аккаунт — пайдаланушы профилін басқаруға мүмкіндік беретін интерфейс: жеке деректер мен баптауларды өзгерту, кілт жұптарын және 2FA басқару.
-{/ifdef}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud Аккаунт — пайдаланушы профилін басқаруға мүмкіндік беретін интерфейс: жеке деректер мен баптауларды өзгерту, кілт жұптарын және 2FA басқару.

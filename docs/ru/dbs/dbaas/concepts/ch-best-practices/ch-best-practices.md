@@ -1,4 +1,4 @@
-# {heading(Рекомендации по работе с данными в ClickHouse)[id=dbaas-ch-best-practices]}
+# Рекомендации по работе с данными в ClickHouse {params[number=1;position=prefix;anchor=dbaas-ch-best-practices]}
 
 Для эффективной и стабильной работы ClickHouse рекомендуется применять следующие практики:
 
@@ -14,9 +14,13 @@
      
      Для объединения используйте форматы CSV, TSV, Parquet.
 
-     {note:warn}
+     <warn>
+
+     
      Использование частых небольших вставок может привести к нестабильной работе инстанса ClickHouse.
-     {/note}
+     
+
+     </warn>
      
 - Минимизируйте или оптимизируйте JOIN-операции.
 

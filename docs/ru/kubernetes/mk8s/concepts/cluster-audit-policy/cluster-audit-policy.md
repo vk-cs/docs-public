@@ -1,6 +1,6 @@
-# {heading(Политика аудита кластеров)[id=mk8s-cluster-audit-policy]}
+# Политика аудита кластеров {params[number=1;position=prefix;anchor=mk8s-cluster-audit-policy]}
 
-Для кластеров Kubernetes в сервисе Managed Containers настроена политика аудита ([audit policy](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/#audit-policy)). Она определяет, какие события {linkto(../architecture#mk8s-architecture-kubernetes-api-integration)[text=Kubernetes API]} в кластере и в каком объеме записываются в журнал аудита {linkto(../../../../monitoring-services/event-log/concepts/about#event-log-about)[text=Cloud Audit]} на платформе {var(cloud)}. Политика аудита настроена для всех кластеров, которые вы создаете в сервисе Managed Containers, и изменить ее нельзя.
+Для кластеров Kubernetes в сервисе Managed Containers настроена политика аудита ([audit policy](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/#audit-policy)). Она определяет, какие события [Kubernetes API](../architecture#mk8s-architecture-kubernetes-api-integration) в кластере и в каком объеме записываются в журнал аудита [Cloud Audit](../../../../monitoring-services/event-log/concepts/about#event-log-about) на платформе VK Cloud. Политика аудита настроена для всех кластеров, которые вы создаете в сервисе Managed Containers, и изменить ее нельзя.
 
 Политика аудита помогает:
 
@@ -10,11 +10,13 @@
 
 Политика аудита определяет правила, через которые последовательно проходят все события в кластере. Если событие подходит под какое-то правило, то оно применяется. Попадет ли событие в журнал, зависит от установленного уровня аудита и дополнительных настроек.
 
-## {heading(Структура политики аудита)[id=mk8s-cluster-audit-policy-structure]}
+## Структура политики аудита {params[number=1.1;position=prefix;anchor=mk8s-cluster-audit-policy-structure]}
 
 Ниже представлен полный файл с настройками политики аудита кластеров Kubernetes.
 
-{cut(Файл политики аудита)}
+<details>
+<summary>Файл политики аудита</summary>
+
 ```yaml
 apiVersion: audit.k8s.io/v1
 kind: Policy
@@ -111,7 +113,7 @@ rules:
   - level: Metadata
     verbs: ["get", "list", "watch"]
 ```
-{/cut}
+</details>
 
 Здесь:
 
@@ -134,7 +136,7 @@ rules:
    - `verbs` — операции (`watch`, `create`, `update`, `patch`, `delete`) над пользователем или группой пользователей, которые, в зависимости от уровня, должны или не должны записываться в журнал аудита. Подробнее об этих операциях в [официальной документации Kubernetes](https://kubernetes.io/docs/reference/using-api/api-concepts/#api-verbs).
    - `resources` — ресурсы кластера, к которым применяется правило.
 
-## {heading(Какие события попадают в журнал аудита)[id=mk8s-cluster-audit-policy-events]}
+## Какие события попадают в журнал аудита {params[number=1.2;position=prefix;anchor=mk8s-cluster-audit-policy-events]}
 
 - Все запросы на изменение (`create`, `update`, `patch`, `delete`) на уровне `RequestResponse`:
 
@@ -145,7 +147,7 @@ rules:
 - Запросы на чтение информации (`get`, `list`, `watch`) на уровне `Metadata` для большинства ресурсов, не попавших под другие правила.
 - Все остальные запросы на изменение (`create`, `update`, `patch`, `delete`) на уровне `Request` для ресурсов, не попавших под другие правила.
 
-## {heading(Какие события исключаются из журнала аудита)[id=mk8s-cluster-audit-policy-excluded-events]}
+## Какие события исключаются из журнала аудита {params[number=1.3;position=prefix;anchor=mk8s-cluster-audit-policy-excluded-events]}
 
 - Запросы на наблюдение (`watch`) за ресурсами `endpoints`, `services`, `services/status` от системного пользователя `kube-proxy`.   
 - Запросы на получение информации (`get`) о ресурсах `nodes`, `nodes/status` от служб kubelet.

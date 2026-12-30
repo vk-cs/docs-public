@@ -1,22 +1,56 @@
-# {heading(Управление организацией)[id=ai-space-instructions-organization-manage]}
+# Управление организацией {params[number=1;position=prefix;anchor=ai-space-instructions-organization-manage]}
 
-## {heading(Создание организации)[id=ai-space-instructions-organization-manage-create]}
+## Создание организации {params[number=1.1;position=prefix;anchor=ai-space-instructions-organization-manage-create]}
 
-{note:warn}
+<warn>
+
+
 Создать организацию можно только при первом входе в VK AI Space.
-{/note}
+
+</warn>
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. На открывшейся странице укажите название организации.
-1. (Опционально) Добавьте пользователей, для каждого укажите почту и {linkto(../../../concepts/roles#ai-space-concepts-roles-org)[text=роль]}:
+1. (Опционально) Добавьте пользователей, для каждого укажите почту и [роль](../../../concepts/roles#ai-space-concepts-roles-org):
 
    - `Администратор` — занимается управлением организацией и проектом, их настройкой, пользователями и API-ключами.
    - `Участник` — работает с моделями и своими API-ключами, настройки организации и проекта не меняет.
 
-   Пользователей можно пригласить при создании организации или {linkto(../../users/org-users#ai-space-instructions-users-invite)[text=позже]}.
+   Пользователей можно пригласить при создании организации или [позже](../../users/org-users#ai-space-instructions-users-invite).
 
 1. Ознакомьтесь с условиями использования VK AI Space и примите их.
 1. Нажмите кнопку **Продолжить**.
@@ -25,13 +59,44 @@
 
 При первом входе пользователи должны принять условия использования VK AI Space.
 
-Вместе с организацией автоматически создается первый проект. Дополнительные проекты {linkto(../projects#ai-space-instructions-projects-create)[text=добавьте]} самостоятельно.
+Вместе с организацией автоматически создается первый проект. Дополнительные проекты [добавьте](../projects#ai-space-instructions-projects-create) самостоятельно.
 
-## {heading(Редактирование информации об организации)[id=ai-space-instructions-organization-manage-settings]}
+## Редактирование информации об организации {params[number=1.2;position=prefix;anchor=ai-space-instructions-organization-manage-settings]}
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на название проекта в шапке страницы и выберите пункт **Настройки организации**.
 1. Перейдите в раздел **Общее**.
@@ -54,4 +119,4 @@
 
 1. Сохраните изменения.
 
-Реквизиты будут автоматически подставлены при {linkto(../../billing/balance#ai-space-instructions-billing-balance-topup)[text=пополнении лицевого счета]}.
+Реквизиты будут автоматически подставлены при [пополнении лицевого счета](../../billing/balance#ai-space-instructions-billing-balance-topup).

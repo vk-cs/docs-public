@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document (hereinafter — the "Rules") is an integral part of the agreement on the use of VK Cloud Platform Services, concluded between Digital Cloud LLC (hereinafter — the "Company") and you (hereinafter — the "Customer"), and establishes the rules for using the Platform Services.
 

@@ -1,7 +1,12 @@
-# {heading(Қадамдық нұсқаулықтар)[id=monitoring-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=monitoring-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Виртуалды машиналарға мониторинг агентін қалай орнатуға және баптауға болады.
-{/ifdef}

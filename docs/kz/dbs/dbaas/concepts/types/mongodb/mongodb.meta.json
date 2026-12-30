@@ -1,19 +1,8 @@
 {
-  "title": "MongoDB",
-  "shortDescription": "",
-  "metaDescription": "MongoDB — С++ тілінде жазылған, ашық бастапқы коды бар NoSQL түріндегі құжатқа бағытталған ДҚБЖ. MongoDB-ны VK Cloud-та не үшін пайдалануға болады",
-  "sectionTitle": "MongoDB",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "f5e228cb-f6aa-4d97-9525-0b82016a78f5"
+    "title": "MongoDB",
+    "shortDescription": "",
+    "metaDescription": "MongoDB — С++ тілінде жазылған, ашық бастапқы коды бар NoSQL түріндегі құжатқа бағытталған ДҚБЖ. MongoDB-ны VK Cloud-та не үшін пайдалануға болады",
+    "sectionTitle": "MongoDB",
+    "icon": "",
+    "weight": 2
 }

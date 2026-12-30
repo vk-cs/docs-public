@@ -1,12 +1,19 @@
-# {heading(Альт Linux)[id=vm-licenses-alt-linux]}
+# Альт Linux {params[number=1;position=prefix;anchor=vm-licenses-alt-linux]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{var(cloud)} аясында [Альт Linux](https://www.basealt.ru/alt-server) компаниясының образдарын қолдайтын виртуалды машиналарды орнатуға қолдау көрсетіледі.
 
-Операциялық жүйенің қолжетімді редакциялары {var(cloud)} [жеке кабинет](https://kz.cloud.vk.kz/app/services/infra/servers/add) арқылы ВМ жасау кезінде **Операциялық жүйе** ашылмалы тізімінде көрсетіледі.
+<info>
 
-## {heading(Альт СП Сервер релизі 10)[id=vm-licenses-alt-linux-sp10]}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud аясында [Альт Linux](https://www.basealt.ru/alt-server) компаниясының образдарын қолдайтын виртуалды машиналарды орнатуға қолдау көрсетіледі.
+
+Операциялық жүйенің қолжетімді редакциялары VK Cloud [жеке кабинет](https://kz.cloud.vk.kz/app/services/infra/servers/add) арқылы ВМ жасау кезінде **Операциялық жүйе** ашылмалы тізімінде көрсетіледі.
+
+## Альт СП Сервер релизі 10 {params[number=1.1;position=prefix;anchor=vm-licenses-alt-linux-sp10]}
 
 «Альт СП» Cервер — ақпаратты қорғаудың кіріктірілген бағдарламалық құралдары бар серверлік операциялық жүйе, ФСТЭК России сертификаттаған. Ресейлік бағдарламалардың бірыңғай тізіліміне енгізілген, тіркеу нөмірі 4305.
 
@@ -36,7 +43,7 @@
 
 «Альт СП» Сервер операциялық жүйесінде корпоративтік инфрақұрылымның жұмыс істеуі үшін қызметтер мен сервистердің толық жиынтығы бар. Негізгі компоненттер [вендордың](https://www.basealt.ru/fileadmin/docs/Specification_SP_9_10.pdf) сайтындағы спецификацияда келтірілген.
 
-## {heading(Альт Сервер)[id=vm-licenses-alt-linux-server]}
+## Альт Сервер {params[number=1.2;position=prefix;anchor=vm-licenses-alt-linux-server]}
 
 «Альт Сервер» — кәсіпорындардың корпоративтік инфрақұрылымын өрістетуге және қолдауға мүмкіндік беретін серверлік операциялық жүйе. Ресейлік бағдарламалардың бірыңғай тізіліміне енгізілген, тіркеу нөмірі № 1541.
 
@@ -69,13 +76,13 @@
 - CUPS басып шығару сервері;
 - Bacula, PBS резервтік көшіру жүйелері.
 
-## {heading(Пайдалану шарттары)[id=vm-licenses-alt-linux-use-conditions]}
+## Пайдалану шарттары {params[number=1.3;position=prefix;anchor=vm-licenses-alt-linux-use-conditions]}
 
 Бір ВМ-ге тек бір лицензия ғана орнатылуы мүмкін.
 
 **Осы өнімді пайдалану арқылы сіз келесі өнімдерді пайдалану шарттарымен келісесіз**: [Альт Linux](https://www.basealt.ru/alt-server/license).
 
-## {heading(Бағасы)[id=vm-licenses-alt-linux-price]}
+## Бағасы {params[number=1.4;position=prefix;anchor=vm-licenses-alt-linux-price]}
 
 БҚ пайдаланудың айлық бағасын мына жерлерден білуге болады:
 

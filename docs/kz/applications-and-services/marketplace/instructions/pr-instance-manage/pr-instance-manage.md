@@ -1,20 +1,30 @@
-{include(/kz/_includes/_translated_by_ai.md)}
 
-# {heading(Сервис инстансын басқару)[id=marketplace-pr-instance-manage]}
 
-## {heading(Сервис инстансы туралы ақпаратты қарау)[id=marketplace-pr-instance-manage-view]}
+<info>
 
-{tabs}
 
-{tab(Личный кабинет)}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+# Сервис инстансын басқару {params[number=1;position=prefix;anchor=marketplace-pr-instance-manage]}
+
+## Сервис инстансы туралы ақпаратты қарау {params[number=1.1;position=prefix;anchor=marketplace-pr-instance-manage-view]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. VK Cloud [жеке кабинетін](https://kz.cloud.vk.kz/app) ашыңыз.
 1. **Қолданбалар дүкені** → **Менің сервистерім** бөліміне өтіңіз.
 1. Тізімдегі атауын басу арқылы сервис инстансы бетiн ашыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Бетте инстанс туралы ақпарат, соның ішінде ID және инстанс мәртебесі көрсетіледі.
 
@@ -31,16 +41,20 @@
 - **Белсенді емес** — сервис инстансының белсенділігі тоқтатылған. Белсенділігі тоқтатылған сервис инстансы пайдалануға қолжетімсіз.
 - **Қайта белсендіріліп жатыр** — сервис инстансы [белсендіру](#marketplace-pr-instance-manage-active) процесінде.
 
-## {heading(Сервис инстансын белсендіру)[id=marketplace-pr-instance-manage-active]}
+## Сервис инстансын белсендіру {params[number=1.2;position=prefix;anchor=marketplace-pr-instance-manage-active]}
 
 Белсендіру қажет болады:
 
 - алдын ала төлем бойынша [тарификациялау](../../tariffication) кезінде;
 - егер сервис инстансы қаражат жеткіліксіз болғандықтан белсенділігін тоқтатқан болса, жоба шотын толықтырғаннан кейін.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Қолданбалар дүкені** → **Менің сервистерім** бөліміне өтіңіз.
@@ -48,15 +62,18 @@
 1. **Сервис қасиеттері** қойындысына өтіңіз.
 1. **Белсендіру** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Тарифтік жоспарды өңдеу {params[number=1.3;position=prefix;anchor=marketplace-pr-instance-manage-edit]}
 
-## {heading(Тарифтік жоспарды өңдеу)[id=marketplace-pr-instance-manage-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Қолданбалар дүкені** → **Менің сервистерім** бөліміне өтіңіз.
@@ -65,15 +82,18 @@
 1. **Тарифті баптау** түймесін басыңыз.
 1. Тариф опцияларының жаңа мәндерін көрсетіп, **Тарифті қосу** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Тарифтік жоспарды ауыстыру {params[number=1.4;position=prefix;anchor=marketplace-pr-instance-manage-change]}
 
-## {heading(Тарифтік жоспарды ауыстыру)[id=marketplace-pr-instance-manage-change]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Қолданбалар дүкені** → **Менің сервистерім** бөліміне өтіңіз.
@@ -83,17 +103,20 @@
 1. Жаңа тарифтік жоспарды көрсетіп, **Тарифті қосу** түймесін басыңыз.
 1. Өзгерістерді сақтаңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Сервис инстансын жаңарту басталады, процесс ұзақ уақыт алуы мүмкін. Егер жаңарту **Жаңарту қатесі** мәртебесімен аяқталса, сервис инстансына [қолжетімділікті жаңартыңыз](#marketplace-pr-instance-manage-update-access).
 
-## {heading(Сервис инстансына қолжетімділікті жаңарту)[id=marketplace-pr-instance-manage-update-access]}
+## Сервис инстансына қолжетімділікті жаңарту {params[number=1.5;position=prefix;anchor=marketplace-pr-instance-manage-update-access]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Қолданбалар дүкені** → **Менің сервистерім** бөліміне өтіңіз.
@@ -104,17 +127,20 @@
 
    Сервис инстансына қолжетімділікті жаңарту туралы хат пайдаланушының email мекенжайына жіберіледі.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Сервис инстансын қайта жасау немесе қайта жаңарту)[id=marketplace-pr-instance-manage-update-service]}
+## Сервис инстансын қайта жасау немесе қайта жаңарту {params[number=1.6;position=prefix;anchor=marketplace-pr-instance-manage-update-service]}
 
 Операция сервис инстансы **Жасау қатесі** немесе **Жаңарту қатесі** мәртебесінде болса қолжетімді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
+
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Қолданбалар дүкені** → **Менің сервистерім** бөліміне өтіңіз.
@@ -122,15 +148,18 @@
 1. **Сервис қасиеттері** қойындысына өтіңіз.
 1. **Қайталау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Сервис инстансын жою {params[number=1.7;position=prefix;anchor=marketplace-pr-instance-manage-delete]}
 
-## {heading(Сервис инстансын жою)[id=marketplace-pr-instance-manage-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
 1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 1. **Қолданбалар дүкені** → **Менің сервистерім** бөліміне өтіңіз.
@@ -141,6 +170,5 @@
 
    Сервис инстансы жойылады, бірақ жалпы тізімде қалады.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

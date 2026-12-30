@@ -1,51 +1,64 @@
-# {heading(Подключение к ВМ Linux)[id=iaas-vm-connect-nix]}
+# Подключение к ВМ Linux {params[number=1;position=prefix;anchor=iaas-vm-connect-nix]}
 
 Рекомендуемый способ подключения к виртуальной машине Linux – по протоколу SSH с использованием ключевой пары.
 
-## {heading(1. Проверьте возможность подключения по SSH)[id=iaas-vm-connect-nix-ssh]}
+## 1. Проверьте возможность подключения по SSH {params[number=1.1;position=prefix;anchor=iaas-vm-connect-nix-ssh]}
 
-Для подключения по SSH необходимо, чтобы на виртуальной машине был запущен сервер SSH. На виртуальных машинах Linux, созданных в {var(cloud)}, по умолчанию устанавливается и запускается OpenSSH-сервер.
+Для подключения по SSH необходимо, чтобы на виртуальной машине был запущен сервер SSH. На виртуальных машинах Linux, созданных в VK Cloud, по умолчанию устанавливается и запускается OpenSSH-сервер.
 
 Перед подключением убедитесь, что выполняются следующие условия:
 
 - виртуальная машина запущена и процесс загрузки ОС завершился;
-- в настройках сети ВМ разрешен удаленный доступ по протоколу SSH (TCP-порт `22`) — {linkto(../../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg)[text=добавьте]} группу безопасности `ssh`;
-- у ВМ есть внешний IP-адрес ({linkto(../../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP]}), доступный для подключения.
+- в настройках сети ВМ разрешен удаленный доступ по протоколу SSH (TCP-порт `22`) — [добавьте](../../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg) группу безопасности `ssh`;
+- у ВМ есть внешний IP-адрес ([Floating IP](../../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)), доступный для подключения.
 
-  {note:info}
-  Внешний IP-адрес ВМ можно посмотреть в [личном кабинете](https://msk.cloud.vk.ru/app/) {var(cloud)} в разделе **Облачные вычисления** → **Виртуальные машины**.
-  {/note}
+  <info>
+
+  
+  Внешний IP-адрес ВМ можно посмотреть в [личном кабинете](https://msk.cloud.vk.ru/app/) VK Cloud в разделе **Облачные вычисления** → **Виртуальные машины**.
+  
+
+  </info>
 
 Вместо внешнего IP-адреса можно использовать полное доменное имя виртуальной машины (FQDN). Для подключения по полному доменному имени требуются правильно настроенные DNS-записи.
 
-{note:info}
-{var(cloud)} предоставляет {linkto(../../../../../../networks/dns/instructions/publicdns#dns-publicdns)[text=DNS-серверы]}, на которые вы можете делегировать свой домен.
-{/note}
+<info>
 
-В виртуальных машинах, которые были созданы из предлагаемых {var(cloud)} образов FreeBSD и Bitrix, не поддерживается работа с внешней сетью `ext-net`. Для подключения по SSH к такой ВМ необходимо, чтобы она находилась в приватной сети со включенным DHCP.
 
-Если подключение к виртуальной машине по SSH невозможно или недоступно, используйте {linkto(../../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=VNC-консоль]}.
+VK Cloud предоставляет [DNS-серверы](../../../../../../networks/dns/instructions/publicdns#dns-publicdns), на которые вы можете делегировать свой домен.
 
-## {heading(2. Подготовьте учетные данные)[id=iaas-vm-connect-nix-credentials]}
+</info>
 
-Для подключения к ВМ по SSH {linkto(../../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account)[text=узнайте]} имя созданного по умолчанию пользователя ОС. Запишите его.
+В виртуальных машинах, которые были созданы из предлагаемых VK Cloud образов FreeBSD и Bitrix, не поддерживается работа с внешней сетью `ext-net`. Для подключения по SSH к такой ВМ необходимо, чтобы она находилась в приватной сети со включенным DHCP.
 
-## {heading(3. Проверьте наличие ключевой пары)[id=iaas-vm-connect-nix-key-pared]}
+Если подключение к виртуальной машине по SSH невозможно или недоступно, используйте [VNC-консоль](../../../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc).
+
+## 2. Подготовьте учетные данные {params[number=1.2;position=prefix;anchor=iaas-vm-connect-nix-credentials]}
+
+Для подключения к ВМ по SSH [узнайте](../../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account) имя созданного по умолчанию пользователя ОС. Запишите его.
+
+## 3. Проверьте наличие ключевой пары {params[number=1.3;position=prefix;anchor=iaas-vm-connect-nix-key-pared]}
 
 Для подключения к ВМ по SSH с использованием ключевой пары необходимо, чтобы публичный ключ был сохранен на виртуальной машине в файле `~/.ssh/authorized_keys`, а файл с приватным ключом находился на компьютере, с которого выполняется подключение.
 
-Если виртуальная машина создавалась в {var(cloud)}:
+Если виртуальная машина создавалась в VK Cloud:
 
 - публичный ключ был сохранен на виртуальной машине автоматически;
 - при выборе опции **Создать новый ключ** приватный ключ в файле с расширением `.pem` был загружен на компьютер, с которого создавалась ВМ.
 
-В случае если один или оба ключа из пары утрачены, следуйте {linkto(../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-recovery-access-key)[text=инструкции по восстановлению]}.
+В случае если один или оба ключа из пары утрачены, следуйте [инструкции по восстановлению](../../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-recovery-access-key).
 
-## {heading(4. Подключитесь к ВМ)[id=iaas-vm-connect-nix-os]}
+## 4. Подключитесь к ВМ {params[number=1.4;position=prefix;anchor=iaas-vm-connect-nix-os]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux/macOS</tab>
+<tab>Windows 10/11</tab>
+<tab>Windows 7/8</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux/macOS)}
+
 
 1. (Опционально) Настройте права доступа к файлу ключа:
 
@@ -67,15 +80,30 @@
      ssh -i <ПУТЬ_К_КЛЮЧУ> <ИМЯ_ПОЛЬЗОВАТЕЛЯ>@<ПОЛНОЕ_ДОМЕННОЕ_ИМЯ_ВМ>
      ```
 
-   {include(../../../../../../_includes/_ssh-warning.md)[tags=new-host]}
+   
+   При первом подключении подтвердите подключение к неизвестному ранее хосту:
+   
+   ```txt
+   The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+   ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+   Are you sure you want to continue connecting (yes/no)?
+   ```
+   
+   Введите в терминале `yes` и нажмите ENTER.
+   
 
-   {note:info}
-   При первом подключении к виртуальной машине, созданной из образа Bitrix {var(cloud)}, в консоли появится запрос на изменение пароля для пользователя `root`. Укажите текущий пароль `bitrix` и дважды введите новый пароль.
-   {/note}
+   <info>
 
-{/tab}
+   
+   При первом подключении к виртуальной машине, созданной из образа Bitrix VK Cloud, в консоли появится запрос на изменение пароля для пользователя `root`. Укажите текущий пароль `bitrix` и дважды введите новый пароль.
+   
 
-{tab(Windows 10/11)}
+   </info>
+
+</tabpanel>
+<tabpanel>
+
+
 
 1. (Опционально) Настройте права доступа к файлу приватного ключа:
 
@@ -100,15 +128,30 @@
      ssh -i <ПУТЬ_К_КЛЮЧУ> <ИМЯ_ПОЛЬЗОВАТЕЛЯ>@<ПОЛНОЕ_ДОМЕННОЕ_ИМЯ_ВМ>
      ```
 
-   {include(../../../../../../_includes/_ssh-warning.md)[tags=new-host]}
+   
+   При первом подключении подтвердите подключение к неизвестному ранее хосту:
+   
+   ```txt
+   The authenticity of host 'XXX.XXX.XXX.XXX (XXX.XXX.XXX.XXX)' can't be established.
+   ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+j************
+   Are you sure you want to continue connecting (yes/no)?
+   ```
+   
+   Введите в терминале `yes` и нажмите ENTER.
+   
 
-   {note:info}
-   При первом подключении к виртуальной машине, созданной из образа Bitrix {var(cloud)}, в консоли появится запрос на изменение пароля для пользователя `root`. Укажите текущий пароль `bitrix` и дважды введите новый пароль.
-   {/note}
+   <info>
 
-{/tab}
+   
+   При первом подключении к виртуальной машине, созданной из образа Bitrix VK Cloud, в консоли появится запрос на изменение пароля для пользователя `root`. Укажите текущий пароль `bitrix` и дважды введите новый пароль.
+   
 
-{tab(Windows 7/8)}
+   </info>
+
+</tabpanel>
+<tabpanel>
+
+
 
 В Windows 7/8 для подключения по SSH используйте приложение PuTTY.
 
@@ -138,14 +181,20 @@
    1. В открывшемся окне терминала появится приглашение ввести имя пользователя ОС.
    1. Введите имя пользователя операционной системы ВМ. В результате должно быть установлено соединение с сервером.
 
-      {note:info}
-      При первом подключении к виртуальной машине, созданной из образа Bitrix {var(cloud)}, в консоли появится запрос на изменение пароля для пользователя `root`. Укажите текущий пароль `bitrix` и дважды введите новый пароль.
-      {/note}
+      <info>
 
-{/tab}
+      
+      При первом подключении к виртуальной машине, созданной из образа Bitrix VK Cloud, в консоли появится запрос на изменение пароля для пользователя `root`. Укажите текущий пароль `bitrix` и дважды введите новый пароль.
+      
 
-{/tabs}
+      </info>
 
-{note:warn}
-Если не удалось подключиться к ВМ по SSH, воспользуйтесь инструкцией из статьи {linkto(../../../../../../computing/iaas/troubleshooting/linux-vm-network#iaas-linux-vm-network)[text=Сеть в ВМ Linux]}.
-{/note}
+</tabpanel>
+</tabs>
+
+<warn>
+
+
+Если не удалось подключиться к ВМ по SSH, воспользуйтесь инструкцией из статьи [Сеть в ВМ Linux](../../../../../../computing/iaas/troubleshooting/linux-vm-network#iaas-linux-vm-network).
+
+</warn>

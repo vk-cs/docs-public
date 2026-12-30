@@ -1,10 +1,10 @@
-# {heading(Ресурсные записи)[id=dns-records]}
+# Ресурсные записи {params[number=1;position=prefix;anchor=dns-records]}
 
-Сервис DNS {var(cloud)} позволяет публиковать ваши зоны и записи в DNS, не разворачивая собственные DNS-сервера. Публичный DNS управляет DNS-зонами, которые видны в интернете.
+Сервис DNS VK Cloud позволяет публиковать ваши зоны и записи в DNS, не разворачивая собственные DNS-сервера. Публичный DNS управляет DNS-зонами, которые видны в интернете.
 
-## {heading(Настройка ролевой модели)[id=dns-records-role-model]}
+## Настройка ролевой модели {params[number=1.1;position=prefix;anchor=dns-records-role-model]}
 
-Для работы с публичным DNS настройте {linkto(../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=роли]} для пользователей [личного кабинета](https://msk.cloud.vk.ru/app/) {var(cloud)}:
+Для работы с публичным DNS настройте [роли](../../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) для пользователей [личного кабинета](https://msk.cloud.vk.ru/app/) VK Cloud:
 
 - Роль для просмотра DNS-зон и ресурсных записей:
 
@@ -16,26 +16,32 @@
   - Администратор сети.
   - Суперадминистратор.
 
-## {heading(Квоты и лимиты)[id=dns-records-quotas-limits]}
+## Квоты и лимиты {params[number=1.2;position=prefix;anchor=dns-records-quotas-limits]}
 
 - Максимальное количество DNS-зон внутри проекта — 100.
 - Максимальное количество ресурсных записей каждого типа для одной DNS-зоны — 500.
 
-## {heading(Просмотр списка DNS-зон)[id=dns-records-zone-list]}
+## Просмотр списка DNS-зон {params[number=1.3;position=prefix;anchor=dns-records-zone-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `GET /v2/dns/`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/`.
 
 Пример запроса:
 
@@ -66,29 +72,38 @@ content-length: 329
     "status": "pending"
 }]
 ```
-{/tab}
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Создание DNS-зоны)[id=dns-records-zone-add]}
+## Создание DNS-зоны {params[number=1.4;position=prefix;anchor=dns-records-zone-add]}
 
 DNS-зона — логическое объединение доменных имен ваших ресурсов, содержащее их ресурсные записи.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите кнопку **Добавить зону**.
 1. Задайте параметры DNS-зоны:
 
    - **DNS-зона**: имя создаваемой зоны, например, домен, который был ранее приобретен.
 
-     {note:info}
+     <info>
+
+     
      Имя DNS-зоны должно содержать минимум одну точку, не должно оканчиваться точкой или цифрами.
-     {/note}
+     
+
+     </info>
 
    - **Контактный email**: почта администратора зоны.
    - **Time to expire**: время (в секундах), после которого вторичный NS-сервер перестает отвечать на запросы для этой зоны, если первичный NS-сервер не отвечает. Значение должно быть больше, чем сумма в полях **Time to refresh** и **Time to retry**.
@@ -97,13 +112,14 @@ DNS-зона — логическое объединение доменных и
    - **Time to live (TTL)**: время жизни кеша при отрицательном ответе на запрос в зоне.
 
 1. Нажмите кнопку **Добавить зону**.
-1. Обратитесь к владельцу [указанного](https://msk.cloud.vk.ru/app/services/dns/list) домена, чтобы делегировать управление зоной на DNS-сервера {var(cloud)}.
+1. Обратитесь к владельцу [указанного](https://msk.cloud.vk.ru/app/services/dns/list) домена, чтобы делегировать управление зоной на DNS-сервера VK Cloud.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `POST /v2/dns/`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `POST /v2/dns/`.
 
 Пример запроса:
 
@@ -146,30 +162,38 @@ content-length: 319
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 У большинства провайдеров возможно самостоятельно делегировать управление зоной. Если у вас возникли вопросы, как это сделать, обратитесь за помощью к владельцу [указанного](https://msk.cloud.vk.ru/app/services/dns/list) домена.
-{/note}
 
-## {heading(Просмотр DNS-зоны)[id=dns-records-zone-view]}
+</info>
 
-{tabs}
+## Просмотр DNS-зоны {params[number=1.5;position=prefix;anchor=dns-records-zone-view]}
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной зоны и выберите пункт **Редактировать**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `GET /v2/dns/<dns-uuid>`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `GET /v2/dns/<dns-uuid>`.
 
 Пример запроса:
 
@@ -201,27 +225,32 @@ content-length: 321
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование DNS-зоны {params[number=1.6;position=prefix;anchor=dns-records-zone-edit]}
 
-## {heading(Редактирование DNS-зоны)[id=dns-records-zone-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной зоны и выберите пункт **Редактировать**.
 1. Внесите изменения и нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `PUT /v2/dns/<dns-uuid>`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `PUT /v2/dns/<dns-uuid>`.
 
 Пример запроса:
 
@@ -256,11 +285,10 @@ content-length: 330
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Создание подзоны DNS)[id=dns-records-subzone-add]}
+## Создание подзоны DNS {params[number=1.7;position=prefix;anchor=dns-records-subzone-add]}
 
 Подзона — это зона DNS, которая находится уровнем ниже текущей. Например, для домена `example.com` подзоной будет `subzone.example.com`.
 
@@ -269,37 +297,49 @@ content-length: 330
 - В том же проекте, где размещается основная зона. Этот подход применяется для отделения ресурсных записей подзоны от записей основной зоны.
 - У стороннего DNS-провайдера.
 
-{note:warn}
+<warn>
+
+
 Создать подзону для зоны в другом проекте нельзя.
-{/note}
 
-Чтобы создать подзону в проекте {var(cloud)}, {linkto(#dns-records-zone-add)[text=создайте]} две ресурсные NS-записи с именем подзоны, повторно делегирующие подзону на DNS-сервера {var(cloud)}.
+</warn>
 
-{note:info}
+Чтобы создать подзону в проекте VK Cloud, [создайте](#dns-records-zone-add) две ресурсные NS-записи с именем подзоны, повторно делегирующие подзону на DNS-сервера VK Cloud.
+
+<info>
+
+
 Если вы хотите создать подзону у стороннего провайдера, то созданные NS-записи должны будут указывать на DNS-сервера стороннего провайдера.
-{/note}
+
+</info>
 
 После создания NS-записей вы можете создать зону для делегированного поддомена.
 
-## {heading(Удаление DNS-зоны)[id=dns-records-zone-delete]}
+## Удаление DNS-зоны {params[number=1.8;position=prefix;anchor=dns-records-zone-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
+
 
 Это групповая операция: при необходимости можно удалить сразу несколько зон, выбрав их с помощью флажков.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной зоны и выберите пункт **Удалить**.
 1. Подтвердите действие.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методом]} `DELETE /v2/dns/<dns-uuid>`.
+
+Воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) `DELETE /v2/dns/<dns-uuid>`.
 
 Пример запроса:
 
@@ -315,19 +355,18 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/6f981b26
 HTTP/1.1 204 No Content
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Добавление ресурсных записей)[id=dns-records-add]}
+## Добавление ресурсных записей {params[number=1.9;position=prefix;anchor=dns-records-add]}
 
 Ресурсная запись — DNS-запись домена в системе доменных имен. С их помощью вы определяете, куда направлять запросы, которые поступают на доменные имена, а также предоставляете дополнительную информацию о домене.
 
-{var(cloud)} поддерживает типы ресурсных записей:
+VK Cloud поддерживает типы ресурсных записей:
 
 - `A` — запись DNS, которая сопоставляет доменное имя с адресом IPv4.
 - `AAAA` — запись DNS, которая сопоставляет доменное имя с адресом IPv6.
-- `NS` — запись DNS, которая содержит адрес обслуживающего данную зону или подзону сервера имен. По умолчанию в зоне будут установлены две записи `NS`. Эти записи устанавливаются на стороне владельца доменных имен, чтобы передать права управления доменом серверу имен {var(cloud)}.
+- `NS` — запись DNS, которая содержит адрес обслуживающего данную зону или подзону сервера имен. По умолчанию в зоне будут установлены две записи `NS`. Эти записи устанавливаются на стороне владельца доменных имен, чтобы передать права управления доменом серверу имен VK Cloud.
 - `CNAME` — запись DNS, привязывающая псевдоним к доменному имени. Обычно используется для привязки поддомена (например, `www`) к домену, в котором размещен контент этого поддомена.
 - `MX` — запись DNS, сообщающая адрес сервера, обрабатывающего электронную почту.
 - `SRV` — запись DNS, определяющая имя хоста и порт сервера для некоторых сетевых служб.
@@ -335,18 +374,25 @@ HTTP/1.1 204 No Content
 
 Чтобы добавить ресурсную запись:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите на имя зоны, для которой требуется добавить ресурсную запись.
 1. Нажмите кнопку **Добавить запись**.
 1. Заполните поля в зависимости от значения **Тип записи**:
 
-   {cut(CNAME)}
+   <details>
+   <summary>CNAME</summary>
+
 
     - **Имя** (добавляемый псевдоним):
 
@@ -359,8 +405,11 @@ HTTP/1.1 204 No Content
 
    Пример: необходимо создать CNAME-запись `www.example.com`, указывающую на `example.com`. Для этого в поле **Имя** укажите `www`, а в поле **Значение** — `example.com`.
 
-   {/cut}
-   {cut(A)}
+   
+   </details>
+   <details>
+   <summary>A</summary>
+
 
     - **Имя**:
 
@@ -371,8 +420,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: время жизни кеша в секундах.
     - **IP-адрес**: IP-адрес (IPv4). Выберите из списка существующих ВМ или укажите новый.
 
-   {/cut}
-   {cut(MX)}
+   
+   </details>
+   <details>
+   <summary>MX</summary>
+
 
     - **Имя**:
 
@@ -383,8 +435,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: время жизни кеша в секундах.
     - **Значение**: FQDN-адрес почтового сервера. Максимальная длина — 255 символов. Должно состоять из двух или более поддоменов. Максимальная длина поддомена — 63 символа. Допустимы только цифры, латинские буквы, спецсимволы `.` и `-`.
 
-   {/cut}
-   {cut(AAAA)}
+   
+   </details>
+   <details>
+   <summary>AAAA</summary>
+
 
     - **Имя**:
 
@@ -395,8 +450,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: время жизни кеша в секундах.
     - **IP-адрес**: IP-адрес (IPv6).
 
-   {/cut}
-   {cut(SRV)}
+   
+   </details>
+   <details>
+   <summary>SRV</summary>
+
 
     - **Имя**:
 
@@ -412,8 +470,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: время жизни кеша в секундах.
     - **Хост**: FQDN-хоста, на котором размещается служба. Максимальная длина — 255 символов. Должно состоять из двух или более поддоменов. Максимальная длина поддомена — 63 символа. Допустимы только цифры, латинские буквы, спецсимволы `.` и `-`.
 
-   {/cut}
-   {cut(TXT)}
+   
+   </details>
+   <details>
+   <summary>TXT</summary>
+
 
     - **Имя**:
 
@@ -424,8 +485,11 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: время жизни кеша в секундах.
     - **Значение**: текстовое значение ресурсной записи.
 
-   {/cut}
-   {cut(NS)}
+   
+   </details>
+   <details>
+   <summary>NS</summary>
+
 
     - **Имя**:
 
@@ -435,19 +499,23 @@ HTTP/1.1 204 No Content
     - **Time to live (TTL)**: время жизни кеша в секундах.
     - **Значение**: адрес NS-сервера, например, `ns1.mcs.mail.ru` или `ns2.mcs.mail.ru`.
 
-   {/cut}
+   
+   </details>
 
 1. Нажмите кнопку **Добавить запись**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методами]} из спецификации API.
+
+Воспользуйтесь [методами](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) из спецификации API.
 
 Примеры запросов:
 
-{cut(A)}
+<details>
+<summary>A</summary>
+
 
 Пример запроса:
 
@@ -477,9 +545,10 @@ content-length: 147
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>АААА</summary>
 
-{/cut}
-{cut(АААА)}
 
 Пример запроса:
 
@@ -510,9 +579,10 @@ content-length: 160
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Пример запроса:
 
@@ -539,9 +609,10 @@ content-length: 155
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Пример запроса:
 
@@ -569,9 +640,10 @@ content-length: 178
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Пример запроса:
 
@@ -598,9 +670,10 @@ content-length: 161
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Пример запроса:
 
@@ -638,9 +711,10 @@ content-length: 204
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Пример запроса:
 
@@ -671,33 +745,39 @@ content-length: 167
     "ttl": 86400
 }
 ```
+</details>
 
-{/cut}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Просмотр списка ресурсных записей {params[number=1.10;position=prefix;anchor=dns-records-list]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Просмотр списка ресурсных записей)[id=dns-records-list]}
 
-{tabs}
 
-{tab(Личный кабинет)}
-
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите на имя зоны, у которой нужно просмотреть ресурсные записи.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методами]} из спецификации API.
+
+Воспользуйтесь [методами](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) из спецификации API.
 
 Примеры запросов:
 
-{cut(A)}
+<details>
+<summary>A</summary>
+
 
 Пример запроса:
 
@@ -731,9 +811,10 @@ content-length: 298
     }
 ]
 ```
+</details>
+<details>
+<summary>AAAA</summary>
 
-{/cut}
-{cut(AAAA)}
 
 Пример запроса:
 
@@ -767,9 +848,10 @@ content-length: 324
     }
 ]
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Пример запроса:
 
@@ -796,9 +878,10 @@ content-length: 162
     }
 ]
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Пример запроса:
 
@@ -826,9 +909,10 @@ content-length: 180
     }
 ]
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Пример запроса:
 
@@ -869,9 +953,10 @@ content-length: 487
     }
 ]
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Пример запроса:
 
@@ -901,9 +986,10 @@ content-length: 206
     }
 ]
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Пример запроса:
 
@@ -930,34 +1016,40 @@ content-length: 169
     }
 ]
 ```
+</details>
 
-{/cut}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Просмотр параметров ресурсных записей {params[number=1.11;position=prefix;anchor=dns-records-view]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Просмотр параметров ресурсных записей)[id=dns-records-view]}
 
-{tabs}
 
-{tab(Личный кабинет)}
-
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите на имя зоны, для которой нужно просмотреть ресурсную запись.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной записи и выберите пункт **Редактировать**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методами]} из спецификации API.
+
+Воспользуйтесь [методами](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) из спецификации API.
 
 Примеры запросов:
 
-{cut(А)}
+<details>
+<summary>А</summary>
+
 
 Пример запроса:
 
@@ -982,9 +1074,10 @@ content-length: 147
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>AAAA</summary>
 
-{/cut}
-{cut(AAAA)}
 
 Пример запроса:
 
@@ -1009,9 +1102,10 @@ content-length: 160
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Пример запроса:
 
@@ -1036,9 +1130,10 @@ content-length: 155
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Пример запроса:
 
@@ -1064,9 +1159,10 @@ content-length: 178
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Пример запроса:
 
@@ -1092,9 +1188,10 @@ content-length: 161
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Пример запроса:
 
@@ -1122,9 +1219,10 @@ content-length: 204
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Пример запроса:
 
@@ -1149,35 +1247,41 @@ content-length: 167
     "ttl": 86400
 }
 ```
+</details>
 
-{/cut}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Редактирование ресурсных записей {params[number=1.12;position=prefix;anchor=dns-records-edit]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Редактирование ресурсных записей)[id=dns-records-edit]}
 
-{tabs}
 
-{tab(Личный кабинет)}
-
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите на имя зоны, для которой нужно изменить ресурсную запись.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной записи и выберите пункт **Редактировать**.
 1. Внесите изменения и нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методами]} из спецификации API.
+
+Воспользуйтесь [методами](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) из спецификации API.
 
 Примеры запросов:
 
-{cut(А)}
+<details>
+<summary>А</summary>
+
 
 Пример запроса:
 
@@ -1203,9 +1307,10 @@ content-length: 147
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>AAAA</summary>
 
-{/cut}
-{cut(AAAA)}
 
 Пример запроса:
 
@@ -1232,9 +1337,10 @@ content-length: 160
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Пример запроса:
 
@@ -1260,9 +1366,10 @@ content-length: 155
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Пример запроса:
 
@@ -1289,9 +1396,10 @@ content-length: 179
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Пример запроса:
 
@@ -1317,9 +1425,10 @@ content-length: 164
     "ttl": 60
 }
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Пример запроса:
 
@@ -1348,9 +1457,10 @@ content-length: 204
     "ttl": 86400
 }
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Пример запроса:
 
@@ -1376,35 +1486,41 @@ content-length: 171
     "ttl": 86400
 }
 ```
+</details>
 
-{/cut}
+</tabpanel>
+</tabs>
 
-{/tab}
+## Удаление ресурсных записей {params[number=1.13;position=prefix;anchor=dns-records-delete]}
 
-{/tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Удаление ресурсных записей)[id=dns-records-delete]}
 
-{tabs}
-
-{tab(Личный кабинет)}
 
 Это групповая операция: при необходимости можно удалить сразу несколько записей, выбрав их с помощью флажков.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **DNS** → **DNS-зоны**.
 1. Нажмите на имя зоны, для которой нужно удалить ресурсную запись.
 1. Нажмите ![ ](../../../../../assets/more-icon.svg "inline") для нужной записи и выберите пункт **Удалить**.
 1. Подтвердите действие.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Воспользуйтесь {linkto(../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns)[text=методами]} из спецификации API.
 
-{cut(A)}
+Воспользуйтесь [методами](../../../../../tools-for-using-services/api/api-spec/network-api/api-dns#api-spec-dns) из спецификации API.
+
+<details>
+<summary>A</summary>
+
 
 Пример запроса:
 
@@ -1419,9 +1535,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>AAAA</summary>
 
-{/cut}
-{cut(AAAA)}
 
 Пример запроса:
 
@@ -1436,9 +1553,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>CNAME</summary>
 
-{/cut}
-{cut(CNAME)}
 
 Пример запроса:
 
@@ -1452,9 +1570,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>MX</summary>
 
-{/cut}
-{cut(MX)}
 
 Пример запроса:
 
@@ -1468,9 +1587,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>NS</summary>
 
-{/cut}
-{cut(NS)}
 
 Пример запроса:
 
@@ -1484,9 +1604,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>SRV</summary>
 
-{/cut}
-{cut(SRV)}
 
 Пример запроса:
 
@@ -1500,9 +1621,10 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
+<details>
+<summary>TXT</summary>
 
-{/cut}
-{cut(TXT)}
 
 Пример запроса:
 
@@ -1516,9 +1638,7 @@ curl --location --request DELETE 'https://mcs.mail.ru/public-dns/v2/dns/12f67238
 ```json
 HTTP/1.1 204 No Content
 ```
+</details>
 
-{/cut}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

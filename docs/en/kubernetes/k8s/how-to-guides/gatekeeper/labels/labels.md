@@ -7,7 +7,8 @@ To demonstrate how Gatekeeper works, the following will be created:
 
 ## Before you begin
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
    Choose the cluster parameters at your own discretion.
 
@@ -31,7 +32,9 @@ To demonstrate how Gatekeeper works, the following will be created:
 
    1. Create a restriction manifest based on the template created earlier:
 
-      {cut(constraint.yaml)}
+      <details>
+      <summary>constraint.yaml</summary>
+
 
       ```yaml
       apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -50,7 +53,8 @@ To demonstrate how Gatekeeper works, the following will be created:
               allowedRegex: "(([A-Za-z0-9][-A-Za-z0-9_.]*)?[A-Za-z0-9])?"
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Create a constraint based on the constraint manifest:
 
@@ -77,13 +81,20 @@ To demonstrate how Gatekeeper works, the following will be created:
 
 1. Test the restriction by trying to create several namespaces:
 
-   {tabs}
-
-   {tab(Namespace that satisfies the constraint)}
+   <tabs>
+   <tablist>
+   <tab>Namespace that satisfies the constraint</tab>
+   <tab>Namespace that does not satisfy the constraint</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Create a manifest for the namespace:
 
-      {cut(example-allowed.yaml)}
+      <details>
+      <summary>example-allowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -94,7 +105,8 @@ To demonstrate how Gatekeeper works, the following will be created:
           creator-name: john.doe
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Try to create a namespace based on the manifest:
 
@@ -117,13 +129,18 @@ To demonstrate how Gatekeeper works, the following will be created:
       allowed-namespace   Active   ...
       ```
 
-   {/tab}
-
-   {tab(Namespace that does not satisfy the constraint)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Create a manifest for the namespace:
 
-      {cut(example-disallowed.yaml)}
+      <details>
+      <summary>example-disallowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -134,7 +151,8 @@ To demonstrate how Gatekeeper works, the following will be created:
           my-label: sample
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Try to create a namespace based on the manifest:
 
@@ -160,19 +178,26 @@ To demonstrate how Gatekeeper works, the following will be created:
       Error from server (NotFound): namespaces "disallowed-namespace" not found
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 ## Delete unused resources
 
-{include(/en/_includes/_remove-k8s-resources.md)} constraints, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test constraints, delete them:
 
 1. Delete the created `allowed-namespace` namespace and resources associated with it, as well as the constraint template and the constraint itself:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete ns allowed-namespace
@@ -181,9 +206,12 @@ To demonstrate how Gatekeeper works, the following will be created:
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete ns allowed-namespace; `
@@ -191,8 +219,10 @@ To demonstrate how Gatekeeper works, the following will be created:
    kubectl delete constrainttemplate.templates.gatekeeper.sh/k8srequiredlabels
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

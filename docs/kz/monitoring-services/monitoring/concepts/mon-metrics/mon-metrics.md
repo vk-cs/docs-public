@@ -1,6 +1,13 @@
-# {heading(Стандартты метрикалар)[id=monitoring-mon-metrics]}
+# Стандартты метрикалар {params[number=1;position=prefix;anchor=monitoring-mon-metrics]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Linux бар виртуалды машиналарда стандартты мониторинг агенті операциялық жүйеден мына ақпаратты жинайды:
 

@@ -1,12 +1,12 @@
-# {heading(Начало работы)[id=api-spec-s3-intro]}
+# Начало работы {params[number=1;position=prefix;anchor=api-spec-s3-intro]}
 
-## {heading(Получение эндпоинта)[id=api-spec-s3-intro-endpoint]}
+## Получение эндпоинта {params[number=1.1;position=prefix;anchor=api-spec-s3-intro-endpoint]}
 
 В [личном кабинете](https://msk.cloud.vk.ru/app/project/endpoints) уточните нужный эндпоинт в блоке **Объектное хранилище S3**.
 
-## {heading(Авторизация и аутентификация)[id=api-spec-s3-intro-auth]}
+## Авторизация и аутентификация {params[number=1.2;position=prefix;anchor=api-spec-s3-intro-auth]}
 
-Большинство запросов к {var(s3)} требуют аутентификации.
+Большинство запросов к VK Object Storage требуют аутентификации.
 
 Данные аутентификации прописываются в заголовке `Authorization` запроса:
 
@@ -17,7 +17,7 @@ Authorization: <ТИП_ПОДПИСИ>-<АЛГОРИТМ_ПОДПИСИ> Credent
 
 - `<ТИП_ПОДПИСИ>` — **AWS4**.
 - `<АЛГОРИТМ_ПОДПИСИ>` — **HMAC-SHA256**.
-- `<КЛЮЧ_ДОСТУПА>` — [идентификатор ключа](../../../../../storage/s3/instructions/access-management) доступа к {var(s3)}.
+- `<КЛЮЧ_ДОСТУПА>` — [идентификатор ключа](../../../../../storage/s3/instructions/access-management) доступа к VK Object Storage.
 - `<ДАТА>` — дата в формате ГГГГММДД.
 - `<РЕГИОН>` — [регион](../../../../account/concepts/regions) аккаунта. Доступные значения:
 

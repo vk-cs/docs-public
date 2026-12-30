@@ -5,85 +5,114 @@ The search language allows you to:
 
 Filtering is available by the following parameters:
 
-[cols="1,3", options="header"]
-|===
-|Parameter
-|Description
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Parameter</th>
+<th class="tableblock halign-left valign-top">Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`event_id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The unique event identifier</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`timestamp`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The event occurrence time, [RFC3339](https://www.ietf.org/rfc/rfc3339.txt).
 
-|`event_id`
-|The unique event identifier
+Example: 2006-01-02T15:04:05Z07:00</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`action`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The event type</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`request_id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The request ID used to communicate with Cloud Logging</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`severity`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The event severity. Available values: `DEFAULT`,`DEBUG`, `INFO`, `NOTICE`, `WARNING`, `ERROR`, `CRITICAL`, `ALERT`, `EMERGENCY`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`message`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The human-readable description of the event</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`source.id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The event source identifier</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`source.address`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The IP address of the event source</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`subject.user_id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The identifier of the user whose actions are associated with the event</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`subject.address`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The IP address of the user</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`subject.project_id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The project ID in OpenStack</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`subject.metadata`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Additional metadata identifying the user.
 
-|`timestamp`
-|The event occurrence time, [RFC3339](https://www.ietf.org/rfc/rfc3339.txt).
-
-Example: 2006-01-02T15:04:05Z07:00
-
-|`action`
-|The event type
-
-|`request_id`
-|The request ID used to communicate with Cloud Logging
-
-|`severity`
-|The event severity. Available values: `DEFAULT`,`DEBUG`, `INFO`, `NOTICE`, `WARNING`, `ERROR`, `CRITICAL`, `ALERT`, `EMERGENCY`
-
-|`message`
-|The human-readable description of the event
-
-|`source.id`
-|The event source identifier
-
-|`source.address`
-|The IP address of the event source
-
-|`subject.user_id`
-|The identifier of the user whose actions are associated with the event
-
-|`subject.address`
-|The IP address of the user
-
-|`subject.project_id`
-|The project ID in OpenStack
-
-|`subject.metadata`
-|Additional metadata identifying the user.
-
-Example: the `subject.metadata.email` parameter is the user's email
-
-|`resource.id`
-|The OpenStack resource ID or similar
-
-|`resource.type`
-|The resource type
-
-|`resource.metadata`
-|Additional metadata that defines the resource.
+Example: the `subject.metadata.email` parameter is the user's email</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`resource.id`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The OpenStack resource ID or similar</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`resource.type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The resource type</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`resource.metadata`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Additional metadata that defines the resource.
 
 For example:
 
 - `resource.metadata.service_id` — service name (`DBaaS`)
 - `resource.metadata.group_id` — subservice name (`Redis`)
-- `resource.metadata.stream_id` — name of the object where the resource is located (`DB_id`)
+- `resource.metadata.stream_id` — name of the object where the resource is located (`DB_id`)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`status.code`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The status code of operation execution.
 
-|`status.code`
-|The status code of operation execution.
-
-For example, [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) or [gRPC](https://developers.google.com/maps-booking/reference/grpc-api/status_codes)
-
-|`status.message`
-|The status description of operation execution
-
-|`labels`
-|The tags to search for events
-|===
+For example, [HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status) or [gRPC](https://developers.google.com/maps-booking/reference/grpc-api/status_codes)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`status.message`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The status description of operation execution</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`labels`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">The tags to search for events</p></td>
+</tr>
+</tbody>
+</table>
 
 To filter the list of log entries, use the `<PARAMETER_NAME>/<PARAMETER_VALUE>` pairs in the search string. To filter entries by multiple values of one parameter, list the values one after another.
 
-{note:info}
+<info>
+
+
 
 If you specify only the parameter value without its name in the search line, the entries will be filtered by the existence of this value in the `message` parameter.
 
-{/note}
+</info>
 
 ## Search features
 
@@ -98,67 +127,98 @@ If you specify only the parameter value without its name in the search line, the
 
 ## Comparison operators
 
-[cols="1,2,2", options="header"]
-|===
-|Operator
-|Description
-|Example
-
-|`=`
-|Equal
-|`message="search string"`
-
-|`<>`
-|Not equal
-|`message<>"search string"`
-
-|`>`
-|More
-|`severity > DEBUG`
-
-|`<`
-| Less
-|`severity < DEBUG`
-
-|`>=`
-|More or less
-|`timestamp >= "2023-04-10T10:20:00Z"`
-
-|`<=`
-|Less or more
-|`timestamp <= "2023-04-10T10:20:00Z"`
-
-|`:`
-|Include
-|`message: "строка"`
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Operator</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`=`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Equal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`message="search string"`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<>`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Not equal</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`message<>"search string"`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`>`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">More</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`severity > DEBUG`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Less</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`severity < DEBUG`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`>=`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">More or less</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`timestamp >= "2023-04-10T10:20:00Z"`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<=`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Less or more</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`timestamp <= "2023-04-10T10:20:00Z"`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`:`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Include</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`message: "строка"`</p></td>
+</tr>
+</tbody>
+</table>
 
 ## Logical operators
 
 You can combine multiple conditions in one filter expression using logical operators:
 
-[cols="1,2,2", options="header"]
-|===
-|Operator
-|Description
-|Example
-
-|`AND`
-|Meets all conditions
-|`service_id=databases AND severity=ERROR`
-
-|`OR`
-|Meets at least one condition
-|`severity=ERROR OR status.code=500`
-
-|`NOT`
-|Does not meet this condition
-|`NOT message: hello`
-
-|`EXIST`
-|This parameter is exist
-|`subject.metadata.email EXIST`
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Operator</th>
+<th class="tableblock halign-left valign-top">Description</th>
+<th class="tableblock halign-left valign-top">Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`AND`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Meets all conditions</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`service_id=databases AND severity=ERROR`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`OR`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Meets at least one condition</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`severity=ERROR OR status.code=500`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NOT`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Does not meet this condition</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`NOT message: hello`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`EXIST`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">This parameter is exist</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`subject.metadata.email EXIST`</p></td>
+</tr>
+</tbody>
+</table>
 
 ## Calculation order
 
@@ -174,17 +234,29 @@ This example will find records where `parameter1` contains the substring `"value
 
 ## Examples of expressions
 
-[cols="1,1", options="header"]
-|===
-|Expression
-|Search result
-
-|`source.id=iam AND (subject.address="127.0.0.1" OR status.code=500)`
-|All IAM service events that occurred to a user at the `127.0.0.1` IP address or that resulted in the 500 error code
-
-|`severity=CRITICAL AND subject.metadata.email: "@example.ru"`
-|All critical events that occurred for users with the `example.ru` mail domain
-
-|`timestamp > "2023-06-02T15:04:05Z03:00" AND source.address="127.0.0.1" AND resource.metadata.stream_id="2278584446"`
-|All events that occurred on the `2278584446` object at the `127.0.0.1` IP address after 15:04:05 on June 2, 2023. The time is specified for the UTC+3 time zone
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Expression</th>
+<th class="tableblock halign-left valign-top">Search result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`source.id=iam AND (subject.address="127.0.0.1" OR status.code=500)`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All IAM service events that occurred to a user at the `127.0.0.1` IP address or that resulted in the 500 error code</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`severity=CRITICAL AND subject.metadata.email: "@example.ru"`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All critical events that occurred for users with the `example.ru` mail domain</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`timestamp > "2023-06-02T15:04:05Z03:00" AND source.address="127.0.0.1" AND resource.metadata.stream_id="2278584446"`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">All events that occurred on the `2278584446` object at the `127.0.0.1` IP address after 15:04:05 on June 2, 2023. The time is specified for the UTC+3 time zone</p></td>
+</tr>
+</tbody>
+</table>

@@ -1,29 +1,91 @@
-# {heading(Управление лицевым счетом)[id=ai-space-instructions-billing-balance]}
+# Управление лицевым счетом {params[number=1;position=prefix;anchor=ai-space-instructions-billing-balance]}
 
-В VK AI Space вы можете управлять {linkto(../../../concepts/billing#ai-space-concepts-billing)[text=лицевым счетом]} организации. Модели оплачиваются с него, кошелек {var(cloud)} не используется.
+В VK AI Space вы можете управлять [лицевым счетом](../../../concepts/billing#ai-space-concepts-billing) организации. Модели оплачиваются с него, кошелек VK Cloud не используется.
 
-Просматривать баланс, пополнять лицевой счет и выгружать детализацию могут {linkto(../../../concepts/roles#ai-space-concepts-roles)[text=владелец и администраторы организации]}.
+Просматривать баланс, пополнять лицевой счет и выгружать детализацию могут [владелец и администраторы организации](../../../concepts/roles#ai-space-concepts-roles).
 
-## {heading(Просмотр баланса)[id=ai-space-instructions-billing-balance-view]}
+## Просмотр баланса {params[number=1.1;position=prefix;anchor=ai-space-instructions-billing-balance-view]}
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на название проекта в шапке страницы и выберите пункт **Настройки организации**.
 1. Перейдите в раздел **Баланс**.
 
-На странице показаны {linkto(../../../concepts/billing#ai-space-concepts-billing)[text=баланс]}, расход за последние 30 дней и {linkto(../../../concepts/billing#ai-space-concepts-balance-control)[text=прогноз]} — на сколько дней хватит средств.
+На странице показаны [баланс](../../../concepts/billing#ai-space-concepts-billing), расход за последние 30 дней и [прогноз](../../../concepts/billing#ai-space-concepts-balance-control) — на сколько дней хватит средств.
 
 Баланс и прогноз также можно посмотреть, нажав на сумму баланса в шапке страницы.
 
-## {heading(Пополнение лицевого счета)[id=ai-space-instructions-billing-balance-topup]}
+## Пополнение лицевого счета {params[number=1.2;position=prefix;anchor=ai-space-instructions-billing-balance-topup]}
 
 Пополнить лицевой счет можно только банковским переводом от юридического лица или ИП.
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Откройте окно **Запросить счёт** одним из способов:
 
@@ -32,7 +94,7 @@
 
 1. Задайте параметры:
 
-   - **Плательщик**: проверьте название организации, **ИНН** и **КПП**. Если реквизиты заполнены заранее при {linkto(../../organization/organization-manage#ai-space-instructions-organization-manage-settings)[text=редактировании информации об организации]}, они подставятся автоматически.
+   - **Плательщик**: проверьте название организации, **ИНН** и **КПП**. Если реквизиты заполнены заранее при [редактировании информации об организации](../../organization/organization-manage#ai-space-instructions-organization-manage-settings), они подставятся автоматически.
 
      Если реквизиты плательщика нужно отредактировать, нажмите **Изменить** и отредактируйте параметры:
 
@@ -51,11 +113,42 @@
 
 Менеджер свяжется с вами, уточнит детали и выставит счет. Счет придет на почту, указанную в параметре **Почта для счетов и актов**. Пополнение появится в списке операций со статусом `Ожидает`. Пока оплата не поступила, сумма не учитывается в балансе. После оплаты статус изменится на `Проведено`, и на лицевой счет зачислится сумма без НДС.
 
-## {heading(Просмотр операций)[id=ai-space-instructions-billing-balance-operations]}
+## Просмотр операций {params[number=1.3;position=prefix;anchor=ai-space-instructions-billing-balance-operations]}
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Откройте раздел **Баланс** одним из способов:
 
@@ -64,13 +157,44 @@
 
 1. Перейдите на вкладку **Операции**. По умолчанию показаны операции за последний месяц.
 
-## {heading(Выгрузка детализации)[id=ai-space-instructions-billing-balance-detail]}
+## Выгрузка детализации {params[number=1.4;position=prefix;anchor=ai-space-instructions-billing-balance-detail]}
 
-{linkto(../../../concepts/billing#ai-space-concepts-balance-control)[text=Детализация]} помогает сверить списания по моделям, пользователям и ключам.
+[Детализация](../../../concepts/billing#ai-space-concepts-balance-control) помогает сверить списания по моделям, пользователям и ключам.
 
 1. Войдите в VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Через личный кабинет</tab>
+   <tab>По ссылке</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. Перейдите в раздел **AI Space**.
+   1. В карточке каталога моделей нажмите кнопку **Перейти**.
+   1. Выполните вход с помощью VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Перейдите по ссылке VK AI Space.
+   1. Введите почту и пароль, который вы задали при первом входе.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
 1. Нажмите на название проекта в шапке страницы и выберите пункт **Настройки организации**.
 1. Перейдите в раздел **Баланс**.

@@ -1,14 +1,8 @@
 {
-  "title": "RWX режимі жұмыс істемейді",
-  "shortDescription": "ReadWriteMany (RWX) томына қол жеткізу режимін пайдалану кезіндегі мәселелер",
-  "metaDescription": "ReadWriteMany (RWX) томына қол жеткізу режимін пайдалану кезіндегі мәселелер",
-  "sectionTitle": "RWX режимі жұмыс істемейді",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "e2d1abad-85b0-4d27-afb2-c01d14e55d36"
+    "title": "RWX режимі жұмыс істемейді",
+    "shortDescription": "ReadWriteMany (RWX) томына қол жеткізу режимін пайдалану кезіндегі мәселелер",
+    "metaDescription": "ReadWriteMany (RWX) томына қол жеткізу режимін пайдалану кезіндегі мәселелер",
+    "sectionTitle": "RWX режимі жұмыс істемейді",
+    "icon": "",
+    "weight": 3
 }

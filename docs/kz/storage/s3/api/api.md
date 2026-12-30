@@ -1,4 +1,11 @@
-# {heading(API)[id=s3-api]}
+# API {params[number=1;position=prefix;anchor=s3-api]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

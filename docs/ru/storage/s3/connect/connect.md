@@ -1,5 +1,3 @@
-# {heading(Подключение к хранилищу)[id=s3-connect]}
+# Подключение к хранилищу {params[number=1;position=prefix;anchor=s3-connect]}
 
-{ifdef(public)}
-Подключение к {var(s3)} с использованием AWS CLI, файловых менеджеров, SDK.
-{/ifdef}
+Подключение к VK Object Storage с использованием AWS CLI, файловых менеджеров, SDK.

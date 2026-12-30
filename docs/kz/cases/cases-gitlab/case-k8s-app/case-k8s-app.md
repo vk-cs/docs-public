@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұл мақалада қосымшаны Kubernetes кластеріне автоматты түрде жайып орналастыруды қалай баптау керектігі сипатталған. Мысалда келесі жабдық пайдаланылады:
 
@@ -13,11 +20,13 @@
 
 ## 1. GitLab-runner-ді баптаңыз
 
-{note:info}
+<info>
+
+
 
 Мысалда ортақ runner (shared runner) бапталады.
 
-{/note}
+</info>
 
 1. GitLab веб-интерфейсіне әкімші құқықтарымен авторизациялаңыз:
 
@@ -47,7 +56,9 @@
 
 1. Жүктеп алынған репозиторийі бар директорияға өтіп, келесі мазмұндағы `.gitlab-ci.yml` файлын жасаңыз:
 
-   {cut(.gitlab-ci.yml)}
+   <details>
+   <summary>.gitlab-ci.yml</summary>
+
 
    ```yaml
    image: docker:latest
@@ -93,13 +104,18 @@
    - `build` — образды жинақтау. Репозиторийдегі Dockerfile пайдаланыла отырып орындалатын Docker-образын стандартты жинақтау.
    - `release` — соңғы образды қалыптастыру бөлімі. Мысалда алдыңғы кезеңде жиналған образды алып, оған `latest` тегін қосып, репозиторийге жүктейміз.
 
-   {note:warn}
+   <warn>
+
+   
 
    `tags: shared_runner` — runner тіркелген кезде көрсетілген тег. Осы тегті `.gitlab-ci.yml` файлында көрсету GitLab-runner-ге осы сценарийді орындауға рұқсат береді. Жинақ аяқталғаннан кейін жиналған образ `CI_COMMIT_REF_NAME` тегімен registry-ге енгізіледі. Жинақтау кезінде пайдалануға болатын айнымалылар туралы [мақаладан оқыңыз](https://docs.gitlab.com/ee/ci/variables). Мысалда `master` тармағына commit жасалатындықтан, образ атауы `k8s/k8s-conf-demo:master` болады.
 
-   {/note}
+   
 
-   {/cut}
+   </warn>
+
+   
+   </details>
 
 1. Жасалған файлды репозиторийге жүктеңіз:
 
@@ -123,7 +139,9 @@
 
 1. Жинақтың аяқталуын күтіңіз.
 
-   {cut(Жинақ процесін қайдан бақылауға болады?)}
+   <details>
+   <summary>Жинақ процесін қайдан бақылауға болады?</summary>
+
 
    1. GitLab интерфейсінде **CI/CD** → **Pipelines** бөліміне өтіңіз.
    1. Жинақ күйін басыңыз. Ағымдағы pipeline ашылады:
@@ -140,7 +158,8 @@
 
       ![](assets/1583700851963-1583700851963.png)
 
-   {/cut}
+   
+   </details>
 
 1. (Опционалды) Harbor-да жиналған образдың бар-жоғын тексеріңіз:
 
@@ -166,7 +185,9 @@
 
 1. `deployment.yml` қосымша файлын жасаңыз:
 
-   {cut(deployment.yml)}
+   <details>
+   <summary>deployment.yml</summary>
+
 
    ```yaml
    apiVersion: apps/v1
@@ -195,7 +216,8 @@
          - name: myprivateregistry
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Қосымшаны іске қосыңыз:
 
@@ -218,7 +240,9 @@
 
 1. `service.yml` файлын жасаңыз:
 
-   {cut(service.yml)}
+   <details>
+   <summary>service.yml</summary>
+
 
    ```yaml
    apiVersion: v1
@@ -236,7 +260,8 @@
        run: myapp
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Сервисті жасаңыз:
 
@@ -246,7 +271,9 @@
 
 1. Қосымшаға сыртқы желіден қолжетімділікті қамтамасыз ету үшін ingress-контроллерді баптаңыз. Ол үшін `ingress.yaml` файлын жасаңыз:
 
-   {cut(ingress.yaml)}
+   <details>
+   <summary>ingress.yaml</summary>
+
 
    ```yaml
    apiVersion: extensions/v1beta1 
@@ -266,7 +293,8 @@
 
    Бұл файлда қосымшаға өту орындалатын доменді көрсетіңіз. Кез келген доменді көрсетуге болады, мысалда ол тесттер үшін жергілікті түрде көрсетілген.
 
-   {/cut}
+   
+   </details>
 
 1. Ingress-контроллерді қолданыңыз:
 
@@ -306,11 +334,15 @@
    ash-work:~ curl --resolve echo.com:80:<INGRESS_EXTERNAL_IP> http://echo.com/handler
    ```
 
-   {note:info}
+   <info>
+
+   
 
    `--resolve` опциясы curl сұрауы кезінде жергілікті resolve үшін жауап береді, өйткені домен жергілікті және нақты resolve жоқ.
 
-   {/note}
+   
+
+   </info>
 
 1. (Опционалды) Кластерде жасалған сервистерді жойыңыз:
 
@@ -354,7 +386,9 @@ GitLab әдепкі бойынша Kubernetes кластерімен интег�
 
 1. GitLab-тың кластерге қол жеткізу құқықтарын сипаттайтын `gitlab-admin-service-account.yaml` файлын жасаңыз.
 
-   {cut(gitlab-admin-service-account.yaml)}
+   <details>
+   <summary>gitlab-admin-service-account.yaml</summary>
+
 
    ```yaml
    apiVersion: v1
@@ -377,7 +411,8 @@ GitLab әдепкі бойынша Kubernetes кластерімен интег�
      namespace: kube-system
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Құқықтарды қолданыңыз және кластерге қол жеткізу токенін алыңыз:
 
@@ -397,7 +432,9 @@ GitLab әдепкі бойынша Kubernetes кластерімен интег�
 1. `deployment.yaml`, `service.yaml`, `ingress.yaml` файлдарын жобаның `deployments` директориясына жылжытыңыз.
 1. `.gitlab-ci.yml` файлына `deploy` секциясын қосыңыз:
 
-   {cut(.gitlab-ci.yml)}
+   <details>
+   <summary>.gitlab-ci.yml</summary>
+
 
    ```yaml
    image: docker:latest
@@ -455,7 +492,8 @@ GitLab әдепкі бойынша Kubernetes кластерімен интег�
        - ./kubectl rollout restart deployment
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Кластердің namespace мәнін тексеріңіз:
 

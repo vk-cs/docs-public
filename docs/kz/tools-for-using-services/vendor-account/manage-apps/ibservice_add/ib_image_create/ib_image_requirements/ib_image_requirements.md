@@ -1,11 +1,18 @@
-# {heading(Сервис образына қойылатын талаптар)[id=ib_image_requirements]}
+# Сервис образына қойылатын талаптар {params[number=1;position=prefix;anchor=ib_image_requirements]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервис образында келесі бағдарламалық пакеттер болуы керек:
 
 * [Cloud-init](https://cloudinit.readthedocs.io/en/latest/) — бұлтты платформада ВМ баптауға мүмкіндік береді.
-* Егер агент пайдаланылса (толығырақ — {linkto(../../../ibservice_add/ib_image_create/ib_image_agent#ib_image_agent)[text=%text]} бөлімінде):
+* Егер агент пайдаланылса (толығырақ — [Агент](../../../ibservice_add/ib_image_create/ib_image_agent#ib_image_agent) бөлімінде):
 
    * Curl — агентті жүктеуді инициализациялауға мүмкіндік береді.
    * Systemd — агентті іске қосуға және оның жұмысқа қабілеттілігін бақылауға мүмкіндік береді.

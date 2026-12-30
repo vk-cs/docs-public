@@ -1,58 +1,76 @@
-# {heading(Установка и настройка плагина Fluent Bit для слоя данных)[id=event-log-connect-plugin]}
+# Установка и настройка плагина Fluent Bit для слоя данных {params[number=1;position=prefix;anchor=event-log-connect-plugin]}
 
-## {heading(Установка плагина)[id=event-log-connect-plugin-install]}
+## Установка плагина {params[number=1.1;position=prefix;anchor=event-log-connect-plugin-install]}
 
 1. Установите на ВМ ПО [Fluent Bit](https://docs.fluentbit.io/manual/installation/downloads), если это не было сделано ранее.
-1. Установите {linkto(../../concepts/audit-plugin#event-log-audit-plugin)[text=плагин]} `vkcloudaudit-fluent-bit-plugin` для сбора событий аудита слоя данных.
+1. Установите [плагин](../../concepts/audit-plugin#event-log-audit-plugin) `vkcloudaudit-fluent-bit-plugin` для сбора событий аудита слоя данных.
 
-   {tabs}
-
-   {tab(CentOS 7.X, CentOS 8.X, AlmaLinux 9)}
+   <tabs>
+   <tablist>
+   <tab>CentOS 7.X, CentOS 8.X, AlmaLinux 9</tab>
+   <tab>Ubuntu 22.X, Astra Linux SE 1.7.2 «Орел»</tab>
+   <tab>AltLinux Server p10</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo rpm -i https://cloudaudit.hb.ru-msk.vkcloud-storage.ru/vkcloudaudit-fluent-bit-plugin/vkcloudaudit-fluent-bit-plugin-0.2.1-1.x86_64.rpm
    ```
 
-   {/tab}
-
-   {tab(Ubuntu 22.X, Astra Linux SE 1.7.2 «Орел»)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    wget https://cloudaudit.hb.ru-msk.vkcloud-storage.ru/vkcloudaudit-fluent-bit-plugin/vkcloudaudit-fluent-bit-plugin_0.2.1_amd64.deb
    sudo dpkg -i vkcloudaudit-fluent-bit-plugin_0.2.1_amd64.deb
    ```
 
-   {/tab}
-
-   {tab(AltLinux Server p10)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt-get install https://cloudaudit.hb.ru-msk.vkcloud-storage.ru/vkcloudaudit-fluent-bit-plugin/vkcloudaudit-fluent-bit-plugin-0.2.1-1.x86_64.rpm
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    После установки в службах ВМ появится агент сбора логов `vkcloudaudit-fluent-bit.service`. По умолчанию он выключен.
 
-## {heading(Настройка плагина)[id=event-log-connect-plugin-configure]}
+## Настройка плагина {params[number=1.2;position=prefix;anchor=event-log-connect-plugin-configure]}
 
-{note:info}
+<info>
+
+
 Для FluentBit версии 3.2 и выше добавлена поддержка файлов YAML для конфигурации агентов. При этом возможность использовать формат CONF сохраняется, но в будущем он будет выведен из употребления. Подробнее — в [официальной документации FluentBit](https://docs.fluentbit.io/manual/administration/configuring-fluent-bit).
-{/note}
+
+</info>
 
 1. Перейдите в директорию `/etc/vkcloudaudit-fluent-bit-plugin`, где должны размещаться файлы YAML, содержащие настройки плагина. Примеры:
 
-   - `/etc/vkcloudaudit-fluent-bit-plugin/fluent-bit.yaml` — основной файл конфигурации плагина. Подробнее в разделе {linkto(../../concepts/audit-plugin#event-log-audit-plugin)[text=Плагин аудита слоя данных]}.
+   - `/etc/vkcloudaudit-fluent-bit-plugin/fluent-bit.yaml` — основной файл конфигурации плагина. Подробнее в разделе [Плагин аудита слоя данных](../../concepts/audit-plugin#event-log-audit-plugin).
    - `/etc/vkcloudaudit-fluent-bit-plugin/input-kubernetes.yaml` — файл, где описан источник событий слоя данных.
 
 1. Настройте плагин для отправки логов в сервис Cloud Audit.
 
-   1. {linkto(../../concepts/audit-plugin#event-log-auth-parameters)[text=Узнайте]} параметры авторизации плагина для вашего проекта.
+   1. [Узнайте](../../concepts/audit-plugin#event-log-auth-parameters) параметры авторизации плагина для вашего проекта.
    1. Отредактируйте файл `fluent-bit.yaml`, указав параметры подключения для агента:
 
-      {cut(fluent-bit.yaml)}
+      <details>
+      <summary>fluent-bit.yaml</summary>
+
       В этом примере настраивается сбор событий Kubernetes в сервис Cloud Audit для региона Москва.
 
       ```yaml
@@ -81,11 +99,14 @@
             password: "<ПАРОЛЬ_ПОЛЬЗОВАТЕЛЯ>"
             project_id: "<ID_ПРОЕКТА>"     
       ```
-      {/cut}
+      
+      </details>
 
    1. Добавьте в директорию файл с параметрами источника. Например, `input-kubernetes.yaml` для Kubernetes:
 
-      {cut(input-kubernetes.yaml)}
+      <details>
+      <summary>input-kubernetes.yaml</summary>
+
 
       ```yaml
       multiline_parsers:
@@ -132,11 +153,14 @@
             script: filters/kubernetes.lua
             call: create_event
       ```
-      {/cut}
+      
+      </details>
 
    1. Чтобы настроить преобразование собранных плагином данных в формат событий аудита, добавьте в директорию `/etc/vkcloudaudit-fluent-bit-plugin/filters` файл скрипта на языке [Lua](https://www.lua.org/). Например, `kubernetes.lua`.
 
-      {cut(kubernetes.lua)}
+      <details>
+      <summary>kubernetes.lua</summary>
+
       ```lua
       json = require("examples/filters/pkg/json")
 
@@ -252,7 +276,8 @@
          return str
       end
       ```
-      {/cut}
+      
+      </details>
 
 1. Включите агент сбора событий `vkcloudaudit-fluent-bit.service`, выполнив команду:
 
@@ -267,4 +292,4 @@
    ```
 
 1. Подождите некоторое время, чтобы накопились данные.
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)} и проверьте наличие событий в разделе **Мониторинг** → **Журнал событий** на вкладке **Слой данных**.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud и проверьте наличие событий в разделе **Мониторинг** → **Журнал событий** на вкладке **Слой данных**.

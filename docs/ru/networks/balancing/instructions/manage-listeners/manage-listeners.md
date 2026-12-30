@@ -1,17 +1,21 @@
-# {heading(Управление прослушивателями)[id=balancing-manage-listeners]}
+# Управление прослушивателями {params[number=1;position=prefix;anchor=balancing-manage-listeners]}
 
-Вы можете управлять {linkto(../../concepts/about#balancing-load-balancer-objects)[text=прослушивателями]} балансировщика: просматривать, добавлять, редактировать, отключать и удалять.
+Вы можете управлять [прослушивателями](../../concepts/about#balancing-load-balancer-objects) балансировщика: просматривать, добавлять, редактировать, отключать и удалять.
 
-## {heading(Просмотр информации о прослушивателе)[id=balancing-manage-listeners-list]}
+## Просмотр информации о прослушивателе {params[number=1.1;position=prefix;anchor=balancing-manage-listeners-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Выведите список прослушивателей:
 
@@ -31,25 +35,29 @@
 
    - `protocol` и `protocol_port` — протокол и порт, на которых прослушиватель принимает соединения.
    - `default_pool_id` — идентификатор пула по умолчанию.
-   - `operating_status` — {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=статус состояния]} прослушивателя.
+   - `operating_status` — [статус состояния](../../concepts/lb-statuses#balancing-lb-statuses-operating) прослушивателя.
    - `timeout_client_data` — тайм-аут бездействия клиента в миллисекундах.
    - `timeout_member_connect` — тайм-аут установки соединения балансировщика с бэкендом в миллисекундах.
    - `timeout_member_data` — тайм-аут бездействия бэкенда в миллисекундах.
    - `timeout_tcp_inspect` — время ожидания дополнительных TCP-пакетов для проверки содержимого в миллисекундах.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Создание прослушивателя)[id=balancing-manage-listeners-add]}
+## Создание прослушивателя {params[number=1.2;position=prefix;anchor=balancing-manage-listeners-add]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Определите идентификатор балансировщика, для которого создается прослушиватель:
 
@@ -65,8 +73,14 @@
 
 1. Создайте прослушиватель:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer listener create \
@@ -83,8 +97,12 @@
        <ID_БАЛАНСИРОВЩИКА>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer listener create `
@@ -101,19 +119,25 @@
        <ID_БАЛАНСИРОВЩИКА>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {note:info}
+   <info>
+
+   
    Для протоколов `HTTP` и `TERMINATED_HTTPS` можно включить передачу на бэкенд заголовка `X-Forwarded-For`. Для этого добавьте аргумент `--insert-headers X-Forwarded-For=true`.
-   {/note}
+   
+
+   </info>
 
    Здесь:
 
    - `<ИМЯ_ПРОСЛУШИВАТЕЛЯ>` — название прослушивателя.
-   - `<ПРОТОКОЛ>` — протокол балансировки. Возможные значения: `TCP`, `HTTP`, `HTTPS`, `TERMINATED_HTTPS`, `UDP`, `PROMETHEUS`. Прослушиватель с протоколом `PROMETHEUS` используется для {linkto(../../how-to-guides/lb-prometheus#balancing-lb-prometheus-listener)[text=мониторинга балансировщика]}, пул ему не назначается.
+   - `<ПРОТОКОЛ>` — протокол балансировки. Возможные значения: `TCP`, `HTTP`, `HTTPS`, `TERMINATED_HTTPS`, `UDP`, `PROMETHEUS`. Прослушиватель с протоколом `PROMETHEUS` используется для [мониторинга балансировщика](../../how-to-guides/lb-prometheus#balancing-lb-prometheus-listener), пул ему не назначается.
    - `<НОМЕР_ПОРТА>` — порт, на котором прослушиватель принимает соединения.
-   - `<ID_ПУЛА>` — идентификатор пула по умолчанию. Аргумент можно не указывать и {linkto(#balancing-manage-listeners-edit)[text=назначить пул позже]}.
+   - `<ID_ПУЛА>` — идентификатор пула по умолчанию. Аргумент можно не указывать и [назначить пул позже](#balancing-manage-listeners-edit).
    - `<СЕРТИФИКАТ>` — ссылка на сертификат, который балансировщик использует для терминирования SSL-соединения. Аргумент указывается только для протокола `TERMINATED_HTTPS`, для остальных протоколов уберите его из команды.
    - `<CIDR>` — адреса подсетей, с которых разрешены подключения. Чтобы указать несколько значений, повторите аргумент `--allowed-cidr`. Если аргумент не указан, подключения разрешены с любых адресов.
    - `<ТАЙМ-АУТ_1>` — тайм-аут бездействия сервера. По умолчанию — `50000`.
@@ -124,19 +148,23 @@
 
    Значения тайм-аутов задаются в миллисекундах.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Редактирование прослушивателя)[id=balancing-manage-listeners-edit]}
+## Редактирование прослушивателя {params[number=1.3;position=prefix;anchor=balancing-manage-listeners-edit]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Определите идентификатор прослушивателя:
 
@@ -146,8 +174,14 @@
 
 1. Измените параметры прослушивателя. Укажите только те аргументы, которые нужно изменить:
 
-   {tabs}
-   {tab(Linux/macOS (bash, zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer listener set \
@@ -162,8 +196,12 @@
        <ID_ПРОСЛУШИВАТЕЛЯ>
    ```
 
-   {/tab}
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer listener set `
@@ -178,8 +216,10 @@
        <ID_ПРОСЛУШИВАТЕЛЯ>
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Здесь:
 
@@ -207,23 +247,30 @@
    openstack loadbalancer listener unset --allowed-cidrs <ID_ПРОСЛУШИВАТЕЛЯ>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Отключение и включение прослушивателя)[id=balancing-manage-listeners-state]}
+## Отключение и включение прослушивателя {params[number=1.4;position=prefix;anchor=balancing-manage-listeners-state]}
 
-{note:warn}
+<warn>
+
+
 После отключения прослушивателя балансировщик перестает принимать соединения на его порту. Убедитесь, что это не приведет к недоступности вашего сервиса.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Определите идентификатор прослушивателя:
 
@@ -245,23 +292,30 @@
    openstack loadbalancer listener set --enable <ID_ПРОСЛУШИВАТЕЛЯ>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Удаление прослушивателя)[id=balancing-manage-listeners-delete]}
+## Удаление прослушивателя {params[number=1.5;position=prefix;anchor=balancing-manage-listeners-delete]}
 
-{note:warn}
+<warn>
+
+
 После удаления прослушивателя балансировщик перестает принимать соединения на его порту. Пул, который использовался прослушивателем по умолчанию, не удаляется.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(OpenStack CLI)}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Определите идентификатор прослушивателя:
 
@@ -275,5 +329,5 @@
    openstack loadbalancer listener delete <ID_ПРОСЛУШИВАТЕЛЯ>
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

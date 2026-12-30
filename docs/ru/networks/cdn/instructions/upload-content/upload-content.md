@@ -1,38 +1,50 @@
-# {heading(Загрузка контента в CDN)[id=cdn-upload-content]}
+# Загрузка контента в CDN {params[number=1;position=prefix;anchor=cdn-upload-content]}
 
 В кеш CDN-ресурса можно загрузить контент заранее, до момента запроса со стороны потребителей, чтобы [снизить нагрузку](../../concepts/about) на серверы-источники.
 
 Чтобы загрузить контент в CDN:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **CDN** → **CDN-ресурсы**.
 1. Загрузите контент одним из способов:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Контекстное меню CDN-ресурса</tab>
+   <tab>Страница CDN-ресурса</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Контекстное меню CDN-ресурса)}
+   
       
      1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного CDN-ресурса и выберите пункт **Загрузка в CDN**.
      1. В открывшемся окне укажите путь к файлам, которые нужно загрузить в CDN. Путь не должен содержать информацию о сервере-источнике: IP-адрес или доменное имя. Каждый путь — с новой строки.
      1. Нажмите кнопку **Наполнить кеш**.
 
-   {/tab}
    
-   {tab(Страница CDN-ресурса)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
      1. Нажмите на имя CDN-ресурса и перейдите на вкладку **Контент**.
      1. В блоке **Наполнение кеша** укажите значения параметра **Путь к файлам без указания домена**: путь к файлам, которые нужно загрузить в CDN. Путь не должен содержать информацию о сервере-источнике: IP-адрес или доменное имя. Каждый путь — с новой строки.
      1. Нажмите кнопку **Наполнить кеш**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

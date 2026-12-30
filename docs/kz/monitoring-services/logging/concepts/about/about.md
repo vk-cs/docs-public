@@ -1,8 +1,15 @@
-# {heading(Сервис туралы)[id=logging-about]}
+# Сервис туралы {params[number=1;position=prefix;anchor=logging-about]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-### {heading(Артықшылықтары)[id=logging-advantage]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+### Артықшылықтары {params[anchor=logging-advantage]}
 
 **Жедел деректер**. Нақты уақыт режимінде барлық қолданбаларыңыздың немесе сервистеріңіздің логтарына қол жеткізу.
 

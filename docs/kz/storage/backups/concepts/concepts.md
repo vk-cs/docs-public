@@ -1,7 +1,12 @@
-# {heading(Тұжырымдамалар)[id=backup-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=backup-concepts]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Cloud Backup сервисінің жұмыс істеу қағидаттарының сипаттамасы.
-{/ifdef}

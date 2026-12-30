@@ -1,17 +1,24 @@
-# {heading(diskimage-builder көмегімен бейнесін жасау)[id=iaas-diskimage-builder]}
+# diskimage-builder көмегімен бейнесін жасау {params[number=1;position=prefix;anchor=iaas-diskimage-builder]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Қолдау көрсетілетін бейнелердің тізімі `diskimage-builder` утилитасының [ресми құжаттамасында](https://docs.openstack.org/diskimage-builder/latest/user_guide/supported_distros.html) қолжетімді.
 
 Мысал ретінде openSUSE Leap 15.6 ОС бар ВМ бейнелерін жасау және баптау қарастырылады. Барлық әрекеттер Ubuntu ОС бар жергілікті компьютерде орындалады.
 
-## {heading(Дайындық қадамдары)[id=iaas-diskimage-builder-preparatory-steps]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=iaas-diskimage-builder-preparatory-steps]}
 
 1. Компьютеріңізде кемінде 3 ГБ дискілік орынды босатыңыз.
 1. Компьютерді интернетке қолжетімді желіге қосыңыз.
 
-## {heading(1. Қажетті бағдарламалық жасақтаманы орнатыңыз)[id=iaas-diskimage-builder-install-software]}
+## 1. Қажетті бағдарламалық жасақтаманы орнатыңыз {params[number=1.2;position=prefix;anchor=iaas-diskimage-builder-install-software]}
 
 1. Python-жинақтарына қолдау көрсетуді баптаңыз:
 
@@ -46,7 +53,7 @@
    pip install git+https://opendev.org/openstack/diskimage-builder.git
    ```
 
-## {heading(2. openSUSE Leap ОЖ бар ВМ бейнесін жинаңыз)[id=iaas-diskimage-builder-image-build]}
+## 2. openSUSE Leap ОЖ бар ВМ бейнесін жинаңыз {params[number=1.3;position=prefix;anchor=iaas-diskimage-builder-image-build]}
 
 Команданы орындаңыз:
 
@@ -56,14 +63,17 @@ DIB_RELEASE=15.6 disk-image-create -t raw -o opensuse-15.6.raw vm opensuse
 
 RAW пішіміндегі ВМ бейнесі бар `opensuse-15.6.raw` файлы жасалады.
 
-{note:info}
+<info>
+
+
 Қалаған қасиеттері бар ВМ бейнесін жинау үшін `disk-image-create` командасының қосымша аргументтерін пайдаланыңыз. Толығырақ [ресми құжаттамада](https://docs.openstack.org/diskimage-builder/latest/user_guide/building_an_image.html).
-{/note}
 
-## {heading(3. Бейнесін {var(cloud)} жүктеңіз)[id=iaas-diskimage-builder-image-upload]}
+</info>
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанын]} тексеріңіз және {var(cloud)} жобасында {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
-1. `opensuse-15.6.raw` бейнесін `Opensuse` атауымен {var(cloud)} жүктеңіз:
+## 3. Бейнесін VK Cloud жүктеңіз {params[number=1.4;position=prefix;anchor=iaas-diskimage-builder-image-upload]}
+
+1. OpenStack клиенті [орнатылғанын](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) тексеріңіз және VK Cloud жобасында [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+1. `opensuse-15.6.raw` бейнесін `Opensuse` атауымен VK Cloud жүктеңіз:
 
    ```console
    openstack image create \
@@ -79,14 +89,14 @@ RAW пішіміндегі ВМ бейнесі бар `opensuse-15.6.raw` фай
        Opensuse
    ```
 
-   Мұнда `--property <КЛЮЧ>=<МӘН>` түріндегі аргументтер бейнесіне {{ifdef(public)}{linkto(../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata)[text=метатегтер]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}метатегтер{/ifdef} тағайындау үшін пайдаланылады.
+   Мұнда `--property <КЛЮЧ>=<МӘН>` түріндегі аргументтер бейнесіне {[метатегтер](../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata) тағайындау үшін пайдаланылады.
 
-## {heading(4. Образдың сәтті жүктелгенін тексеріңіз)[id=iaas-diskimage-builder-download-success]}
+## 4. Образдың сәтті жүктелгенін тексеріңіз {params[number=1.5;position=prefix;anchor=iaas-diskimage-builder-download-success]}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) в личный кабинет VK Cloud.
 1. **Бұлтты есептеулер** → **Образдар** бөліміне өтіңіз.
 1. Тізімде `Opensuse` атауы бар образдың бар екеніне көз жеткізіңіз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=iaas-diskimage-builder-image-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.6;position=prefix;anchor=iaas-diskimage-builder-image-delete]}
 
-Жүктелген бейне сізге енді қажет болмаса, оны {linkto(../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete)[text=жойыңыз]}.
+Жүктелген бейне сізге енді қажет болмаса, оны [жойыңыз](../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete).

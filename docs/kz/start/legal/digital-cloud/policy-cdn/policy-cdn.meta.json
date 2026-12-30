@@ -1,25 +1,10 @@
 {
-  "title": "CDN сервисіне арналған пайдаланушылық келісім",
-  "shortDescription": "",
-  "metaDescription": "Осы құжат РФ АК-нің 435-бабына сәйкес «Цифровое облако» ЖШҚ мен оның арасында шарт жасасу туралы оферта болып табылады",
-  "sectionTitle": "CDN сервисіне арналған пайдаланушылық келісім",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 9,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "4ba1b098-d900-4fd3-972b-19faa16244d1"
+    "title": "CDN сервисіне арналған пайдаланушылық келісім",
+    "shortDescription": "",
+    "metaDescription": "Осы құжат РФ АК-нің 435-бабына сәйкес «Цифровое облако» ЖШҚ мен оның арасында шарт жасасу туралы оферта болып табылады",
+    "sectionTitle": "CDN сервисіне арналған пайдаланушылық келісім",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 9
 }

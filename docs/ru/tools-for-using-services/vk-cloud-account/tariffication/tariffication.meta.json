@@ -1,14 +1,8 @@
 {
-  "title": "Тарификация",
-  "shortDescription": "Особенности тарификации аккаунта {var(cloud)}",
-  "metaDescription": "Особенности тарификации аккаунта VK Cloud.",
-  "sectionTitle": "Тарификация",
-  "icon": "",
-  "weight": 4,
-  "uuid": "daaf3acf-792e-4904-a5bb-323cd7798d4d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Тарификация",
+    "shortDescription": "Особенности тарификации аккаунта VK Cloud",
+    "metaDescription": "Особенности тарификации аккаунта VK Cloud.",
+    "sectionTitle": "Тарификация",
+    "icon": "",
+    "weight": 4
 }

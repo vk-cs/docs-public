@@ -1,27 +1,33 @@
-# {heading(Настройка разрешенных репозиториев)[id=mk8s-repositories]}
+# Настройка разрешенных репозиториев {params[number=1;position=prefix;anchor=mk8s-repositories]}
 
-С помощью {linkto(../../../reference/gatekeeper#mk8s-gatekeeper)[text=Gatekeeper]} можно задать ограничение, которое будет требовать использования только разрешенных репозиториев для загрузки образов. Например, это ограничение может быть полезно, если политики компании требуют загружать образы только из доверенных репозиториев, чтобы операторы кластера случайно не запустили недоверенное приложение из непроверенного источника.
+С помощью [Gatekeeper](../../../reference/gatekeeper#mk8s-gatekeeper) можно задать ограничение, которое будет требовать использования только разрешенных репозиториев для загрузки образов. Например, это ограничение может быть полезно, если политики компании требуют загружать образы только из доверенных репозиториев, чтобы операторы кластера случайно не запустили недоверенное приложение из непроверенного источника.
 
 Для демонстрации работы Gatekeeper будут созданы:
 
 * Шаблон ограничений и соответствующее ему ограничение. Оно будет разрешать загрузку образов только из репозитория Docker Hub.
 * Несколько ресурсов Kubernetes для проверки работы ограничения.
 
-{note:info}
-В кластерах Kubernetes {var(cloud)} версий 1.23 и выше можно {linkto(../../../instructions/manage-security#mk8s-manage-security-add-policy)[text=создать]} нужную {linkto(../../../concepts/security-policies#mk8s-security-policies-allowed-repos)[text=политику безопасности]} через личный кабинет.
+<info>
+
+
+В кластерах Kubernetes VK Cloud версий 1.23 и выше можно [создать](../../../instructions/manage-security#mk8s-manage-security-add-policy) нужную [политику безопасности](../../../concepts/security-policies#mk8s-security-policies-allowed-repos) через личный кабинет.
 
 В этом случае работать с ресурсами Gatekeeper напрямую не обязательно.
-{/note}
 
-## {heading(Подготовительные шаги)[id=mk8s-repositories-prepare]}
+</info>
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=managed]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-repositories-prepare]}
+
+
+
+
+1. [Создайте](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер актуальной версии, если это еще не сделано.
 
    Параметры кластера выберите на свое усмотрение.
 
-1. {linkto(../../../connect/kubectl#mk8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
+1. [Убедитесь](../../../connect/kubectl#mk8s-kubectl), что вы можете подключиться к кластеру с помощью `kubectl`.
 
-## {heading(Создайте ограничение, проверяющее репозитории)[id=mk8s-repositories-create-constraint]}
+## Создайте ограничение, проверяющее репозитории {params[number=1.2;position=prefix;anchor=mk8s-repositories-create-constraint]}
 
 1. Создайте шаблон ограничения:
 
@@ -39,7 +45,9 @@
 
    1. Создайте манифест ограничения на основе шаблона, созданного ранее:
 
-      {cut(constraint.yaml)}
+      <details>
+      <summary>constraint.yaml</summary>
+
 
       ```yaml
       apiVersion: constraints.gatekeeper.sh/v1beta1
@@ -58,7 +66,8 @@
             - "docker.io/"
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Создайте ограничение на основе манифеста ограничения:
 
@@ -84,13 +93,20 @@
 
 1. Проверьте работу ограничения, попробовав создать несколько подов:
 
-   {tabs}
-
-   {tab(Под, удовлетворяющий ограничению)}
+   <tabs>
+   <tablist>
+   <tab>Под, удовлетворяющий ограничению</tab>
+   <tab>Под, не удовлетворяющий ограничению</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Создайте манифест для пода:
 
-      {cut(example-allowed.yaml)}
+      <details>
+      <summary>example-allowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -103,7 +119,8 @@
             image: docker.io/jitesoft/nginx:latest
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Попытайтесь создать под на основе манифеста:
 
@@ -126,13 +143,18 @@
       allowed-pod   1/1     Running   ...        ...
       ```
 
-   {/tab}
-
-   {tab(Под, не удовлетворяющий ограничению)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Создайте манифест для пода:
 
-      {cut(example-disallowed.yaml)}
+      <details>
+      <summary>example-disallowed.yaml</summary>
+
 
       ```yaml
       apiVersion: v1
@@ -145,7 +167,8 @@
             image: quay.io/jitesoft/nginx:latest
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Попытайтесь создать под на основе манифеста:
 
@@ -171,19 +194,25 @@
       Error from server (NotFound): pods "disallowed-pod" not found
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-repositories-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.3;position=prefix;anchor=mk8s-repositories-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы ограничения, вам больше не нужны, удалите их:
 
 1. Удалите созданный под `allowed-pod`, шаблон ограничения и само ограничение:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete pod allowed-pod
@@ -192,9 +221,12 @@
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete pod allowed-pod; `
@@ -202,8 +234,10 @@
    kubectl delete constrainttemplate.templates.gatekeeper.sh/k8sallowedrepos
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/ru/_includes/_delete-test-cluster-short.md)}
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

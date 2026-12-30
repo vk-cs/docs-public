@@ -1,6 +1,13 @@
-# {heading(Procedure)[id=saas_add_steps]}
+# Procedure {params[number=1;position=prefix;anchor=saas_add_steps]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To add a SaaS application to the store:
 

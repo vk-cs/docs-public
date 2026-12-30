@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The `schemas` section in the [service configuration JSON file](../../../instructions/manage-saas-apps/saas-add#service_config) describes the [tariff options](/en/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types) of a specific plan. The section has the following structure:
 
@@ -53,14 +60,16 @@ Here:
 
 * The `service_binding` section describes the creation of service bindings.
 
-{note:warn}
+<warn>
+
+
 
 Within a single tariff plan, you can describe:
 
 * either only the `service_instance.create` and `service_instance.update` sections (both or just one);
 * or only the `service_instance.resource_usages` section.
 
-{/note}
+</warn>
 
 All sections inside `schemas` are mandatory to declare in the JSON file. The sections can be empty.
 
@@ -75,7 +84,9 @@ Requirements for option names:
 
 ### Examples of describing different option types in JSON format
 
-{cut(Example of the schemas section for free and prepaid tariff options)}
+<details>
+<summary>Example of the schemas section for free and prepaid tariff options</summary>
+
 
 ```json
 "schemas": {
@@ -170,10 +181,11 @@ Requirements for option names:
             }
 }
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Example of the schemas section for postpaid tariff options</summary>
 
-{cut(Example of the schemas section for postpaid tariff options)}
 
 ```json
 "schemas": {
@@ -218,5 +230,4 @@ Requirements for option names:
             }
           }
 ```
-
-{/cut}
+</details>

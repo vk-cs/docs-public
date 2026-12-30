@@ -1,16 +1,16 @@
-# {heading(Подключение к реестру Docker)[id=mk8s-docker-registry]}
+# Подключение к реестру Docker {params[number=1;position=prefix;anchor=mk8s-docker-registry]}
 
-Вы можете подключиться к реестру Docker, если в кластере установлен соответствующий {linkto(../../concepts/addons-and-settings/addons#mk8s-addons)[text=аддон]}.
+Вы можете подключиться к реестру Docker, если в кластере установлен соответствующий [аддон](../../concepts/addons-and-settings/addons#mk8s-addons).
 
-При {linkto(../../instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry)[text=установке]} аддона для него создается стандартный балансировщик нагрузки с Floating IP-адресом. Поэтому к реестру Docker можно подключиться с любого хоста, имеющего доступ в интернет.
+При [установке](../../instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry) аддона для него создается стандартный балансировщик нагрузки с Floating IP-адресом. Поэтому к реестру Docker можно подключиться с любого хоста, имеющего доступ в интернет.
 
-## {heading(Подготовительные шаги)[id=mk8s-docker-registry-before-work]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-docker-registry-before-work]}
 
-1. {linkto(../../instructions/addons/manage-addons#mk8s-manage-addons-view)[text=Убедитесь]}, что аддон реестра Docker (`docker-registry`) установлен в кластере.
-1. {linkto(../kubectl#mk8s-kubectl-check-connection)[text=Убедитесь]}, что вы можете подключаться к кластеру с помощью `kubectl`.
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry-connect)[text=Получите данные]} для доступа к реестру Docker.
+1. [Убедитесь](../../instructions/addons/manage-addons#mk8s-manage-addons-view), что аддон реестра Docker (`docker-registry`) установлен в кластере.
+1. [Убедитесь](../kubectl#mk8s-kubectl-check-connection), что вы можете подключаться к кластеру с помощью `kubectl`.
+1. [Получите данные](../../instructions/addons/advanced-installation/install-advanced-registry#mk8s-install-advanced-registry-connect) для доступа к реестру Docker.
 
-## {heading(Подключение к реестру Docker)[id=mk8s-docker-registry-connect]}
+## Подключение к реестру Docker {params[number=1.2;position=prefix;anchor=mk8s-docker-registry-connect]}
 
 На хосте, с которого планируется подключаться к реестру:
 
@@ -40,9 +40,15 @@
 
    1. Перезапустите Docker Engine.
 
-      {tabs}
-
-      {tab(Linux)}
+      <tabs>
+      <tablist>
+      <tab>Linux</tab>
+      <tab>Windows</tab>
+      <tab>macOS</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       * Для серверного варианта Docker Engine выполните одну из команд для перезапуска:
 
@@ -56,21 +62,28 @@
 
       * Для Docker Desktop воспользуйтесь [графическим интерфейсом](https://docs.docker.com/desktop/settings/linux/#docker-engine).
 
-      {/tab}
-
-      {tab(Windows)}
-
-      Воспользуйтесь [графическим интерфейсом](https://docs.docker.com/desktop/settings/mac/#docker-engine) Docker Desktop.
-
-      {/tab}
-
-      {tab(macOS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Воспользуйтесь [графическим интерфейсом](https://docs.docker.com/desktop/settings/mac/#docker-engine) Docker Desktop.
 
-      {/tab}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
-      {/tabs}
+      Воспользуйтесь [графическим интерфейсом](https://docs.docker.com/desktop/settings/mac/#docker-engine) Docker Desktop.
+
+      
+      
+      </tabpanel>
+      </tabs>
 
 1. Войдите в реестр:
 
@@ -84,7 +97,7 @@
 
 Подробнее о работе с реестром в [официальной документации Docker](https://docs.docker.com/desktop/).
 
-## {heading(Использование реестра Docker в кластере Kubernetes)[id=mk8s-docker-registry-using]}
+## Использование реестра Docker в кластере Kubernetes {params[number=1.3;position=prefix;anchor=mk8s-docker-registry-using]}
 
 Чтобы разворачивать рабочие нагрузки (workloads) в кластере, используя образы из реестра Docker:
 
@@ -92,13 +105,22 @@
 
    Если не указывать параметр `--namespace`, то секрет будет создан в пространстве имен (namespace) по умолчанию (`default`).
 
-   {note:warn}
+   <warn>
+
+   
    Секрет должен располагаться в том же пространстве имен, в котором планируется развернуть рабочую нагрузку.
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Linux (bash) / macOS (zsh))}
+   <tabs>
+   <tablist>
+   <tab>Linux (bash) / macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl create secret docker-registry k8s-registry-creds \ 
@@ -108,9 +130,12 @@
      --namespace=<ПРОСТРАНСТВО_ИМЕН>
    ```
 
-   {/tab}
-
-   {tab(Windows (PowerShell))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl create secret docker-registry k8s-registry-creds ` 
@@ -120,9 +145,10 @@
      --namespace=<ПРОСТРАНСТВО_ИМЕН>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Укажите в манифесте для рабочей нагрузки:
 
@@ -134,9 +160,19 @@
 
    Примеры манифестов:
 
-   {tabs}
-
-   {tab(Pod)}
+   <tabs>
+   <tablist>
+   <tab>Pod</tab>
+   <tab>Deployment</tab>
+   <tab>ReplicaSet</tab>
+   <tab>StatefulSet</tab>
+   <tab>DaemonSet</tab>
+   <tab>Job</tab>
+   <tab>CronJob</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: v1
@@ -151,9 +187,12 @@
        image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(Deployment)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -171,9 +210,12 @@
    
    ```
 
-   {/tab}
-
-   {tab(ReplicaSet)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -190,9 +232,12 @@
            image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(StatefulSet)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -209,9 +254,12 @@
            image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(DaemonSet)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: apps/v1
@@ -228,9 +276,12 @@
            image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(Job)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: batch/v1
@@ -247,9 +298,12 @@
            image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {tab(CronJob)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```yaml
    apiVersion: batch/v1
@@ -268,6 +322,7 @@
                image: <IP_АДРЕС_РЕЕСТРА_DOCKER>:5000/<ДИРЕКТОРИЯ_С_ОБРАЗОМ>/<ИМЯ_ОБРАЗА>:<ТЕГ>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

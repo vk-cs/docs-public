@@ -1,14 +1,8 @@
 {
-  "title": "Network infrastructure migration",
-  "shortDescription": "How to migrate networks, routers, security groups, IPsec tunnels, and VMs to SDN Sprut",
-  "metaDescription": "How to migrate networks, routers, security groups, IPsec tunnels, and VMs to SDN Sprut",
-  "sectionTitle": "Network infrastructure migration",
-  "icon": "",
-  "weight": 3,
-  "uuid": "b4c3fe4f-6a90-4615-a147-5b9cf9e9db95",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Network infrastructure migration",
+    "shortDescription": "How to migrate networks, routers, security groups, IPsec tunnels, and VMs to SDN Sprut",
+    "metaDescription": "How to migrate networks, routers, security groups, IPsec tunnels, and VMs to SDN Sprut",
+    "sectionTitle": "Network infrastructure migration",
+    "icon": "",
+    "weight": 3
 }

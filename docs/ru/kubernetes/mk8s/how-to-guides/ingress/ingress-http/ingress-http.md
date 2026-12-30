@@ -1,32 +1,36 @@
-# {heading(Развертывание Ingress-контроллера с HTTP-балансировщиком)[id=mk8s-ingress-http]}
+# Развертывание Ingress-контроллера с HTTP-балансировщиком {params[number=1;position=prefix;anchor=mk8s-ingress-http]}
 
-{note:warn}
-При развертывании Ingress-контроллера для него будет создан {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартный балансировщик нагрузки]}.
+<warn>
 
-Использование балансировщика {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифицируется]}.
-{/note}
 
-Ingress-контроллер можно развернуть  {linkto(../../../concepts/network#mk8s-network)[text=в связке с HTTP-балансировщиком нагрузки]} платформы {var(cloud)}. Далее для примера будут созданы простые демоприложения и ресурс Ingress для проверки работоспособности контроллера.
+При развертывании Ingress-контроллера для него будет создан [стандартный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types).
+
+Использование балансировщика [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
+
+Ingress-контроллер можно развернуть  [в связке с HTTP-балансировщиком нагрузки](../../../concepts/network#mk8s-network) платформы VK Cloud. Далее для примера будут созданы простые демоприложения и ресурс Ingress для проверки работоспособности контроллера.
 
 Далее предполагается, что будет развернут NGINX Ingress Controller. Однако предложенные подходы можно адаптировать и под другие Ingress-контроллеры, например, Traefik. При таком развертывании Ingress нужно вручную добавлять worker-узлы в правила балансировщика нагрузки. Это верно как при ручном изменении размера worker-группы, так и при включении автомасштабирования.
 
-## {heading(1. Подготовительные шаги)[id=mk8s-ingress-http-prepare]}
+## 1. Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-ingress-http-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=managed]}
+
+
+
+1. [Создайте](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер актуальной версии, если это еще не сделано.
 
    При создании кластера выберите опцию **Назначить внешний IP**.
 
    Прочие параметры кластера выберите на свое усмотрение.
 
-1. {linkto(../../../instructions/addons/manage-addons#mk8s-manage-addons-view)[text=Убедитесь]}, что аддон NGINX Ingress (`ingress-nginx`) **не установлен** в кластере. В демонстрационных целях Ingress-контроллер будет установлен вручную.
+1. [Убедитесь](../../../connect/kubectl#mk8s-kubectl), что вы можете подключиться к кластеру с помощью `kubectl`.
 
-1. {linkto(../../../connect/kubectl#mk8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
-
-1. {linkto(../../../install-tools/helm#mk8s-helm)[text=Установите]} Helm, если утилита еще не установлена.
+1. [Установите](../../../install-tools/helm#mk8s-helm) Helm, если утилита еще не установлена.
 
 1. Установите [curl](https://curl.se/docs/), если утилита еще не установлена.
 
-## {heading(2. Разверните демоприложения)[id=mk8s-ingress-http-deploy-demo]}
+## 2. Разверните демоприложения {params[number=1.2;position=prefix;anchor=mk8s-ingress-http-deploy-demo]}
 
 К этим приложениям будет организован доступ через Ingress-контроллер с помощью ресурса Ingress.
 
@@ -64,13 +68,18 @@ deployment.apps/coffee   2/2     2            2           ...
 deployment.apps/tea      3/3     3            3           ...
 ```
 
-## {heading(3. Установите Ingress-контроллер)[id=mk8s-ingress-http-install-ingress]}
+## 3. Установите Ingress-контроллер {params[number=1.3;position=prefix;anchor=mk8s-ingress-http-install-ingress]}
 
 1. Добавьте Helm-репозиторий NGINX:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable
@@ -78,24 +87,33 @@ deployment.apps/tea      3/3     3            3           ...
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable; `
    helm repo update
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Установите Ingress-контроллер с сервисом `NodePort`, выполнив команду:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm install nginx-ingress-http nginx-stable/nginx-ingress \
@@ -106,9 +124,12 @@ deployment.apps/tea      3/3     3            3           ...
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm install nginx-ingress-http nginx-stable/nginx-ingress `
@@ -118,9 +139,10 @@ deployment.apps/tea      3/3     3            3           ...
     --set controller.service.externalTrafficPolicy=Local
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Дождитесь завершения установки Ingress-контроллера и назначения контроллеру порта.
 
@@ -137,7 +159,7 @@ deployment.apps/tea      3/3     3            3           ...
    nginx-ingress-http-nginx-ingress   NodePort   ...            <none>        80:<назначенный порт>/TCP   ...
    ```
 
-## {heading(4. Создайте HTTP-балансировщик нагрузки)[id=mk8s-ingress-http-create-http-balancer]}
+## 4. Создайте HTTP-балансировщик нагрузки {params[number=1.4;position=prefix;anchor=mk8s-ingress-http-create-http-balancer]}
 
 HTTP-балансировщик нагрузки будет терминировать SSL/TLS-соединения и перенаправлять на Ingress-контроллер только HTTP-трафик.
 
@@ -151,8 +173,8 @@ HTTP-балансировщик нагрузки будет терминиров
 
 1. Создайте балансировщик:
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
    1. Перейдите в раздел **Виртуальные сети → Балансировщики нагрузки**.
    1. Нажмите кнопку **Добавить**.
    1. В появившемся окне:
@@ -162,9 +184,14 @@ HTTP-балансировщик нагрузки будет терминиров
       1. Убедитесь, что опция **Назначить внешний IP** включена.
       1. Задайте параметры обработки для каждого типа трафика:
 
-         {tabs}
-
-         {tab(Для HTTP-трафика)}
+         <tabs>
+         <tablist>
+         <tab>Для HTTP-трафика</tab>
+         <tab>Для HTTPS-трафика</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          1. В блоке **Правила балансировки** нажмите ссылку **+ Добавить правило**.
          1. Выберите **Протокол назначения** `HTTP`, задайте для него **порт**, который был назначен Ingress-контроллеру.
@@ -177,9 +204,12 @@ HTTP-балансировщик нагрузки будет терминиров
          1. Нажмите кнопку **Следующий шаг**.
          1. Нажмите кнопку **Добавить**.
 
-         {/tab}
-
-         {tab(Для HTTPS-трафика)}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          1. В блоке **Правила балансировки** нажмите ссылку **+ Добавить правило**.
          1. Выберите **Протокол балансировки** `HTTPS`.
@@ -197,7 +227,9 @@ HTTP-балансировщик нагрузки будет терминиров
 
             1. Вставьте содержимое под спойлером в поле **Сертификат или цепочка сертификатов**.
 
-               {cut(Публичная часть самоподписанного сертификата NGINX certificate.pub)}
+               <details>
+               <summary>Публичная часть самоподписанного сертификата NGINX certificate.pub</summary>
+
 
                ```text
                -----BEGIN CERTIFICATE-----
@@ -222,11 +254,14 @@ HTTP-балансировщик нагрузки будет терминиров
                -----END CERTIFICATE-----
                ```
 
-               {/cut}
+               
+               </details>
 
             1. Вставьте содержимое под спойлером в поле **Приватный ключ**.
 
-               {cut(Приватная часть самоподписанного сертификата NGINX private.key)}
+               <details>
+               <summary>Приватная часть самоподписанного сертификата NGINX private.key</summary>
+
 
                ```text
                -----BEGIN RSA PRIVATE KEY-----
@@ -234,24 +269,30 @@ HTTP-балансировщик нагрузки будет терминиров
                -----END RSA PRIVATE KEY-----
                ```
 
-               {/cut}
+               
+               </details>
 
-            {note:info}
+            <info>
+
+            
             Самоподписанный сертификат NGINX используется для доступа к опубликованным приложениям на домене `cafe.example.com`.
-            {/note}
+            
+
+            </info>
 
          1. Нажмите кнопку **Следующий шаг**.
          1. Нажмите кнопку **Добавить**.
 
-         {/tab}
-
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
    Начнется операция создания балансировщика, которая займет некоторое время.
 
 1. После создания балансировщика скопируйте его публичный IP-адрес, он понадобится для доступа к опубликованным через Ingress ресурсам.
 
-## {heading(5. Создайте ресурс Ingress)[id=mk8s-ingress-http-create-ingress]}
+## 5. Создайте ресурс Ingress {params[number=1.5;position=prefix;anchor=mk8s-ingress-http-create-ingress]}
 
 Ресурс Ingress опубликует сервисы `coffee-svc` и `tea-svc` на домене `cafe.example.com` через Ingress-контроллер, таким образом предоставив доступ к приложениям.
 
@@ -259,7 +300,9 @@ HTTP-балансировщик нагрузки будет терминиров
 
 1. Создайте файл манифеста `cafe-ingress.yaml` со следующим содержимым:
 
-   {cut(cafe-ingress.yaml)}
+   <details>
+   <summary>cafe-ingress.yaml</summary>
+
 
    ```text
    apiVersion: networking.k8s.io/v1
@@ -288,7 +331,8 @@ HTTP-балансировщик нагрузки будет терминиров
                  number: 80
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Примените этот манифест в кластере:
 
@@ -321,7 +365,7 @@ HTTP-балансировщик нагрузки будет терминиров
                        /coffee   coffee-svc:80 (10.100.54.13:8080,10.100.54.14:8080)
    ```
 
-## {heading(6. Проверьте доступность приложений)[id=mk8s-ingress-http-check-apps]}
+## 6. Проверьте доступность приложений {params[number=1.6;position=prefix;anchor=mk8s-ingress-http-check-apps]}
 
 1. Проверьте, что поды с именами `tea` и `coffee` существуют, получив список всех подов в пространстве имен `default`:
 
@@ -331,9 +375,14 @@ HTTP-балансировщик нагрузки будет терминиров
 
 1. Выполните команду:
 
-   {tabs}
-
-   {tab(Coffee)}
+   <tabs>
+   <tablist>
+   <tab>Coffee</tab>
+   <tab>Tea</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<публичный IP-адрес HTTP-балансировщика> https://cafe.example.com/coffee
@@ -351,12 +400,15 @@ HTTP-балансировщик нагрузки будет терминиров
 
    Получение подобных ответов означает, что Ingress-контроллер корректно настроен:
 
-   - взаимодействует с HTTP-балансировщиком нагрузки {var(cloud)} (который терминирует SSL/TLS-сессии);
+   - взаимодействует с HTTP-балансировщиком нагрузки VK Cloud (который терминирует SSL/TLS-сессии);
    - обеспечивает доступ к сервисам, соответствующим развернутым приложениям.
 
-   {/tab}
-
-   {tab(Tea)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<публичный IP-адрес HTTP-балансировщика> https://cafe.example.com/tea
@@ -374,26 +426,36 @@ HTTP-балансировщик нагрузки будет терминиров
 
    Получение подобных ответов означает, что Ingress-контроллер корректно настроен:
 
-   - взаимодействует с HTTP-балансировщиком нагрузки {var(cloud)} (который терминирует SSL/TLS-сессии);
+   - взаимодействует с HTTP-балансировщиком нагрузки VK Cloud (который терминирует SSL/TLS-сессии);
    - обеспечивает доступ к сервисам, соответствующим развернутым приложениям.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Удалите неиспользуемые ресурсы)[id=mk8s-ingress-http-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.7;position=prefix;anchor=mk8s-ingress-http-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы Ingress-контроллера, вам больше не нужны, удалите их:
 
 1. Удалите ресурсы, описанные в файлах манифестов, приложение `example-nginx-ingress-http`, а также пространство имен `example-nginx-ingress-http` и связанные с ним ресурсы:
 
-   {note:info}
-   HTTP-балансировщик нагрузки, созданный для Ingress-контроллера, не будет удален. При необходимости удалите его вручную из интерфейса личного кабинета {var(cloud)}.
-   {/note}
+   <info>
 
-   {tabs}
+   
+   HTTP-балансировщик нагрузки, созданный для Ingress-контроллера, не будет удален. При необходимости удалите его вручную из интерфейса личного кабинета VK Cloud.
+   
 
-   {tab(Linux/macOS)}
+   </info>
+
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml
@@ -402,9 +464,12 @@ HTTP-балансировщик нагрузки будет терминиров
    kubectl delete namespace example-nginx-ingress-http
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml; `
@@ -413,8 +478,10 @@ HTTP-балансировщик нагрузки будет терминиров
    kubectl delete namespace example-nginx-ingress-http
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/ru/_includes/_delete-test-cluster-short.md)}
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

@@ -1,14 +1,8 @@
 {
-  "title": "Cloud ML Platform",
-  "shortDescription": "How to use Terraform for managing Cloud ML Platform service",
-  "metaDescription": "Working with Cloud ML Platform using Terraform",
-  "sectionTitle": "Cloud ML Platform",
-  "icon": "",
-  "weight": 70,
-  "uuid": "89340d10-bfea-4c2c-a96a-eebaa42abb5c",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Cloud ML Platform",
+    "shortDescription": "How to use Terraform for managing Cloud ML Platform service",
+    "metaDescription": "Working with Cloud ML Platform using Terraform",
+    "sectionTitle": "Cloud ML Platform",
+    "icon": "",
+    "weight": 70
 }

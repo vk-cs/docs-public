@@ -1,5 +1,12 @@
-# {heading(Чат-боттар)[id=support-chatbots]}
+# Чат-боттар {params[number=1;position=prefix;anchor=support-chatbots]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервистердің техникалық қолдауының чат-боттары туралы ақпарат

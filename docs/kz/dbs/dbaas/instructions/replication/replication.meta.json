@@ -1,19 +1,8 @@
 {
-  "title": "Репликациялар",
-  "shortDescription": "Master-Replica конфигурациясындағы жайылған ДҚ инстансы үшін репликаны қалай қосуға болады",
-  "metaDescription": "ДҚ репликасын қосу",
-  "sectionTitle": "Репликациялар",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "0718307a-6d37-4b9c-ae8f-cb2625826a50"
+    "title": "Репликациялар",
+    "shortDescription": "Master-Replica конфигурациясындағы жайылған ДҚ инстансы үшін репликаны қалай қосуға болады",
+    "metaDescription": "ДҚ репликасын қосу",
+    "sectionTitle": "Репликациялар",
+    "icon": "",
+    "weight": 3
 }

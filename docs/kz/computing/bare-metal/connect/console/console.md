@@ -1,6 +1,13 @@
-# {heading(Bare Metal серверіне VNC-консоль арқылы қосылу)[id=bare-metal-console]}
+# Bare Metal серверіне VNC-консоль арқылы қосылу {params[number=1;position=prefix;anchor=bare-metal-console]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VNC-консоль — серверге тікелей браузерден қосылу тәсілі. VNC-консольді келесі жағдайларда пайдаланыңыз:
 
@@ -14,17 +21,20 @@ VNC-консольмен жұмыс істеу ерекшеліктері:
 - мәтін енгізу үшін тек латын әліпбиін пайдалануға болады;
 - VNC-консольде алмасу буфері қолжетімсіз, мәтінді көшіру және кірістіру мүмкін емес.
 
-## {heading(Консольге қосылу)[id=bare-metal-connect-console]}
+## Консольге қосылу {params[number=1.1;position=prefix;anchor=bare-metal-connect-console]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. **Бұлттық есептеулер → Bare Metal** бөліміне өтіңіз.
 1. Виртуалды машиналар тізімінде қажетті сервердің атауын басыңыз.
 1. Сервер бетінде **Консоль** қойындысына өтіңіз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

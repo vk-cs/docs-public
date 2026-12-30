@@ -1,23 +1,38 @@
-# {heading(ВМ құру)[id=iaas-vm-create]}
+# ВМ құру {params[number=1;position=prefix;anchor=iaas-vm-create]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Cloud Servers қызметінде виртуалды машиналарды жеке кабинет арқылы, OpenStack CLI немесе Terraform арқылы құруға болады. Виртуалды машинаны Terraform көмегімен құру үшін {ifdef(public)}{linkto(../../../../../tools-for-using-services/terraform/how-to-guides/iaas/create#terraform-iaas-create)[text=Terraform бөліміндегі нұсқаулықты]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/terraform/how-to-guides/iaas/create-private#terraform-iaas-create-private)[text=Terraform бөліміндегі нұсқаулықты]}{/ifdef} пайдаланыңыз.
 
-{var(cloud)} командасы кейбір ОС-ның бейнелерін дайындаған. Дайын бейнелер тізімі жеке кабинетте {ifdef(public)}[жаңа виртуалды машинаны құру терезесінде](https://kz.cloud.vk.kz/app/services/infra/servers/add){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}жаңа виртуалды машинаны құру терезесінде{/ifdef} қолжетімді. Сонымен қатар, ОС бейнесін өз бетінше {linkto(../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import)[text=импорттауға]} болады.
+<info>
 
-{note:info}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Cloud Servers қызметінде виртуалды машиналарды жеке кабинет арқылы, OpenStack CLI немесе Terraform арқылы құруға болады. Виртуалды машинаны Terraform көмегімен құру үшін [Terraform бөліміндегі нұсқаулықты](../../../../../tools-for-using-services/terraform/how-to-guides/iaas/create#terraform-iaas-create) пайдаланыңыз.
+
+VK Cloud командасы кейбір ОС-ның бейнелерін дайындаған. Дайын бейнелер тізімі жеке кабинетте [жаңа виртуалды машинаны құру терезесінде](https://kz.cloud.vk.kz/app/services/infra/servers/add) қолжетімді. Сонымен қатар, ОС бейнесін өз бетінше [импорттауға](../../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-import) болады.
+
+<info>
+
+
 ВМ параметрлерін баптау мүмкіндігі әр түрлі операциялық жүйелер үшін өзгеше болуы мүмкін.
-{/note}
+
+</info>
 
 ВМ құру үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
-1. Шоттың балансы оң екенін және қалаған конфигурациядағы виртуалды машинаны құруға {ifdef(public)}{linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоталар]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-view-quotas)[text=квоталар]}{/ifdef} жеткілікті екенін тексеріңіз.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+1. Шоттың балансы оң екенін және қалаған конфигурациядағы виртуалды машинаны құруға [квоталар](../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) жеткілікті екенін тексеріңіз.
 1. **Облачные вычисления** → **Виртуальные машины** бөліміне өтіңіз.
 1. **Создать инстанс** немесе **Добавить** түймесін басыңыз.
 
@@ -25,37 +40,18 @@ Cloud Servers қызметінде виртуалды машиналарды ж�
     - **Виртуалды машина санаты**: ВМ-нің алдын ала орнатылған конфигурацияларының [санатын](../../../concepts/vm/flavor#iaas-flavor-vm-categories) таңдаңыз.
     - **Виртуалды машина түрі**: ВМ-нің алдын ала орнатылған конфигурациясын таңдаңыз.
 
-{ifdef(private-cert)}
-ВМ дұрыс құрылуы үшін жеке кабинеттен шықпау ұсынылады.
-{/ifdef}
+</tabpanel>
+<tabpanel>
 
-{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-ВМ құру кезінде беттің оң жақ төменгі бұрышында құру үдерісінің прогресс белгішесі көрсетіледі. Пайызды және орындалу кезеңін (дайындау, құру, баптау) көру үшін белгішені және үдеріс атауын басыңыз.
 
-Үдеріс аяқталғаннан кейін белгіше келесі статустардың бірінде көрсетіледі:
 
-- `Барлық үдерістер аяқталды` (жасыл белгіше) — инстанс құрылды және жұмысқа дайын.
-- `Барлық үдерістер аяқталды` (сары белгіше) — инстанс құрылды, бірақ кезеңдердің бірінде қате орын алды. Қате сипаттамасы және оның пайда болу себебін анықтау үшін {var(cloud)} әкімшісіне жүгіне алатын коды көрсетілген.
-- `Қате орын алды` (қызыл белгіше) — инстанс құрылмады, қате орын алды. Қате сипаттамасы және оның пайда болу себебін анықтау үшін {var(cloud)} әкімшісіне жүгіне алатын коды көрсетілген.
-
-Инстансты құру үдерісі {var(cloud)} ішіндегі параллель әрекеттерді блоктамайды.
-{/ifdef}
-
-{/tab}
-
-{tab(OpenStack CLI)}
-
-   {ifdef(public)}
 1. OpenStack CLI жұмысына дайындалыңыз:
 
     1. Ағымдағы пайдаланушы үшін API арқылы қолжетімділікті [белсендіріңіз](/kz/tools-for-using-services/api/rest-api/enable-api).
     1. OpenStack клиентінің [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#tools-cli-openstack) көз жеткізіп, жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-   {/ifdef}
+   
 
-   {ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}
-1. OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанын]} тексеріңіз және жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
-   {/ifdef}
 1. Деректерді жинаңыз:
 
    1. Қолжетімді ВМ түрлерінің тізімін алыңыз және қажетті идентификаторды сақтаңыз:
@@ -91,7 +87,7 @@ Cloud Servers қызметінде виртуалды машиналарды ж�
       - Linux ВМ құрып, оған SSH арқылы қосылу үшін `ssh` немесе `ssh+www` тобының идентификаторын сақтаңыз.
       - Windows ВМ құрып, оған RDP арқылы қосылу үшін `rdp` немесе `rdp+www` тобының идентификаторын сақтаңыз.
 
-      Желілік қолжетімділік ережелерін баптау туралы толығырақ {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups)[text=Қауіпсіздік топтары]} бөлімінде.
+      Желілік қолжетімділік ережелерін баптау туралы толығырақ [Қауіпсіздік топтары](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups) бөлімінде.
 
    1. Қолжетімді желілердің тізімін алыңыз және қажетті идентификаторды сақтаңыз:
 
@@ -100,7 +96,7 @@ Cloud Servers қызметінде виртуалды машиналарды ж�
       ```
 
       - Егер `ext-net` желісі таңдалса, виртуалды машинаға сыртқы IP-мекенжай автоматты түрде тағайындалады.
-      - Егер жеке желі таңдалса, виртуалды машина құрылғаннан кейін оған {linkto(../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip)[text=Floating IP-мекенжайын тағайындауға]} болады.
+      - Егер жеке желі таңдалса, виртуалды машина құрылғаннан кейін оған [Floating IP-мекенжайын тағайындауға](../../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip) болады.
 
    1. Қолжетімді кілттік жұптардың тізімін алыңыз және қажетті кілттік жұптың атын сақтаңыз:
 
@@ -132,9 +128,8 @@ Cloud Servers қызметінде виртуалды машиналарды ж�
 
    - `<ДИСК_КӨЛЕМІ>` — дискінің ГБ шамасындағы өлшемі.
 
-     {ifdef(public)}
-     Максимальді өлшем шектелген. Толығырақ — {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-images-volumes-no-quotas-limits)[text=Квоталар және лимиттер]} бөлімінде.
-     {/ifdef}
+     Максимальді өлшем шектелген. Толығырақ — [Квоталар және лимиттер](../../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-images-volumes-no-quotas-limits) бөлімінде.
+     
 
    - `<БЕЙНЕ_ID>` — бұрын алынған бейненің идентификаторы.
 
@@ -150,9 +145,13 @@ Cloud Servers қызметінде виртуалды машиналарды ж�
                            --availability-zone <ҚОЛЖЕТІМДІЛІК_ЗОНАСЫ>
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Егер `--network` опциясында сыртқы желі (`ext-net`) көрсетілсе, ВМ құру командасына `--use-config-drive` опциясын қосыңыз.
-   {/note}
+   
+
+   </warn>
 
    Виртуалды машина құрылғаннан кейін ол туралы ақпарат көрсетіледі. `adminPass` өрісін тауып, оның мәнін сақтаңыз. Ол VNC консолі арқылы серверге кіру үшін қажет болады.
 
@@ -164,13 +163,15 @@ Cloud Servers қызметінде виртуалды машиналарды ж�
 
    Құрылған машина қолжетімді ВМ тізімінде пайда болуы және `ACTIVE` статусқа ие болуы тиіс.
 
-{note:info}
+<info>
+
+
 CLI арқылы ВМ құрудың кейбір ерекшеліктері:
 
 - Қолжетімділік зонасы көрсетілмесе, кездейсоқ бірі таңдалады.
 - Диск көрсетілмесе, «эфемерді диск» (шектеулері бар) құрылады.
-{/note}
 
-{/tab}
+</info>
 
-{/tabs}
+</tabpanel>
+</tabs>

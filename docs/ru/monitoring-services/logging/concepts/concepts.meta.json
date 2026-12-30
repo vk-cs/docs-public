@@ -1,18 +1,8 @@
 {
-  "title": "Концепции",
-  "shortDescription": "Основные понятия сервиса Cloud Logging",
-  "metaDescription": "Cloud Logging — сервис для работы с логами пользовательских приложений на ВМ и в облаке VK Cloud. Параметры настройки плагина логирования. Поиск и фильтрация записей в логах",
-  "sectionTitle": "Концепции",
-  "icon": "",
-  "weight": 2,
-  "uuid": "c350af96-f711-44b4-b8f1-7e88e835df1f",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Концепции",
+    "shortDescription": "Основные понятия сервиса Cloud Logging",
+    "metaDescription": "Cloud Logging — сервис для работы с логами пользовательских приложений на ВМ и в облаке VK Cloud. Параметры настройки плагина логирования. Поиск и фильтрация записей в логах",
+    "sectionTitle": "Концепции",
+    "icon": "",
+    "weight": 2
 }

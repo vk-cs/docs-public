@@ -3,7 +3,9 @@ You can protect your infrastructure from potential web threats with the Check Po
 - Security Gateway BYOL — a virtual gateway (NGFW).
 - Security Management BYOL — a service management server.
 
-{cut(How the service works)}
+<details>
+<summary>How the service works</summary>
+
 
 1. Two VMs are created in the same or different networks: a virtual gateway and a management server — with GAiA OS preinstalled on them.
 1. The First Time Configuration Wizard is launched on each of these VMs at the first connection, which allows you to configure startup parameters for further work with these VMs via the web interface.
@@ -13,8 +15,7 @@ You can protect your infrastructure from potential web threats with the Check Po
    - Configure communication between the virtual gateway and the management server.
    - Configure the security policy by adding required licenses.
    - Configure backup.
-
-{/cut}
+</details>
 
 By going through the steps of this instruction, you will:
 
@@ -27,28 +28,35 @@ By going through the steps of this instruction, you will:
 
 By using the Check Point CloudGuard Network service, you agree to license agreements of [Marketplace](/ru/start/legal/offer/private-special-conditions/policy-marketplace "change-lang") and [Check Point](https://www.checkpoint.com/support-services/software-license-agreement-limited-hardware-warranty).
 
-{note:warn}
+<warn>
+
+
 
 Check Point CloudGuard Network is provided under the BYOL (Bring Your Own License) model. Email the Check Point partner at [cpcloud@proway.tech](mailto:cpcloud@proway.tech) to purchase a license to use the service.
 
-{/note}
+</warn>
 
-## {heading(Preparatory steps)[id=preparatory_steps]}
+## Preparatory steps {params[anchor=preparatory_steps]}
 
 1. [Sign up](/en/intro/start/account-registration) for VK Cloud.
 1. Plan the network topology and addressing: consider whether the virtual gateway and the management server will be on the same network or on different ones. By default, the gateway and the management server are deployed on the same network.
 1. (Optional) Estimate the required disk size of the VM on which the Check Point CloudGuard Network management server will be deployed, depending on the Check Point licenses purchased.
 
-   {cut(Virtual gateway infrastructure requirements)}
+   <details>
+   <summary>Virtual gateway infrastructure requirements</summary>
+
 
    | System requirements | Number of CPUs, pcs | RAM, GB | Hard disk capacity, at least GB |
    |----------------------|--------------------|---------------|-------------------|
    | Minimal          | 1                  | 8             | 100        |
    | Optimal          | 2                  | 12            | 150        |
 
-   {/cut}
+   
+   </details>
 
-   {cut(Management server infrastructure requirements)}
+   <details>
+   <summary>Management server infrastructure requirements</summary>
+
 
    | License | Number of CPUs, pcs | RAM capacity, GB | Hard disk capacity, at least GB |
    |----------------------|--------------------|---------------|-----------------|
@@ -56,11 +64,12 @@ Check Point CloudGuard Network is provided under the BYOL (Bring Your Own Licens
    | Network Policy Management blade \+ SmartLog | 2 | 10      | 200        |
    | Network Policy Management blade \+ SmartLog \+ SmartEvent/SmartReporter | 4 | 12 | 200   |
 
-   {/cut}
+   
+   </details>
 
 1. (Optional) [Create](/en/networks/vnet/instructions/net#vnet-net-add) a network with Internet access if it has not been created before.
 
-## {heading(1. Deploy Check Point CloudGuard Network service)[id=marketplace-checkpoint-start-install-service]}
+## 1. Deploy Check Point CloudGuard Network service {params[anchor=marketplace-checkpoint-start-install-service]}
 
 1. Deploy the **Security Gateway BYOL**:
 
@@ -94,7 +103,7 @@ Check Point CloudGuard Network is provided under the BYOL (Bring Your Own Licens
 
    After the deployment is complete, a one-time link to the configuration instructions for the management server will be sent to your email. Save these instructions.
 
-## {heading(2. Configure virtual gateway)[id=setup_gateway]}
+## 2. Configure virtual gateway {params[anchor=setup_gateway]}
 
 1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
 1. Go to **Cloud Servers → Virtual machines**.
@@ -122,7 +131,7 @@ Check Point CloudGuard Network is provided under the BYOL (Bring Your Own Licens
    - `<SUBNET_MASK>` — the subnet mask specified in the gateway configuration instructions.
    - `<GATEWAY_DEFAULT_IP>` — default static route to the gateway specified in the gateway configuration instructions.
 
-## {heading(3. Configure management server)[id=setup_management]}
+## 3. Configure management server {params[anchor=setup_management]}
 
 1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
 1. Go to **Cloud Servers → Virtual machines**.
@@ -150,7 +159,7 @@ Check Point CloudGuard Network is provided under the BYOL (Bring Your Own Licens
    - `<SUBNET_MASK>` — the subnet mask specified in the management server configuration instructions.
    - `<GATEWAY_DEFAULT_IP>` — default static route to the management server specified in the management server configuration instructions.
 
-## {heading(4. Increase logical volume sizes of gateway and management server VMs)[id=marketplace-checkpoint-start-resize-volumes]}
+## 4. Increase logical volume sizes of gateway and management server VMs {params[anchor=marketplace-checkpoint-start-resize-volumes]}
 
 If you deploy the gateway and the management server on virtual machines with a disk larger than 100 GB, increase the size of the `lv_current` or the `lv_log` logical volumes for these VMs:
 
@@ -198,7 +207,7 @@ If you deploy the gateway and the management server on virtual machines with a d
 
 More information can be found in the [sk95566 article](https://support.checkpoint.com/results/sk/sk95566) (access to the article is available after purchasing the Check Point CloudGuard Network product).
 
-## {heading(5. Configure network access to gateway)[id=configure_network_access_to_gateway]}
+## 5. Configure network access to gateway {params[anchor=configure_network_access_to_gateway]}
 
 1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
 1. Go to **Cloud Networks** → **Firewall Settings**.
@@ -207,30 +216,43 @@ More information can be found in the [sk95566 article](https://support.checkpoin
    1. In the **Inbound Traffic** block, click **+ Add Rule**.
    1. Select the traffic type and specify ports:
 
-      {tabs}
-
-      {tab(All protocols and all ports)}
+      <tabs>
+      <tablist>
+      <tab>All protocols and all ports</tab>
+      <tab>HTTPS</tab>
+      <tab>SSH</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       To allow any incoming traffic from IP addresses on your network:
 
       1. In the **Type** field, select **All protocols and all ports**.
       1. Under **Remote Address**, select **IP-address range** and click **Use my IP** to automatically substitute the IP address range of your network.
 
-      {/tab}
-
-      {tab(HTTPS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Select **HTTPS** and specify the `443` port to allow incoming traffic from any IP addresses to the `443` TCP port.
 
-      {/tab}
-
-      {tab(SSH)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Select **SSH** and specify the `22` port to allow incoming traffic from any IP addresses to the `22` TCP port.
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Click **Save rule**.
 
@@ -242,7 +264,7 @@ More information can be found in the [sk95566 article](https://support.checkpoin
 
 Now, you can connect to the gateway VM using the GAiA Portal web interface at `https://<EXTERNAL_IP_ADDRESS>` (or by SSH `<EXTERNAL_IP_ADDRESS>:22`).
 
-## {heading(6. Configure network access to management server)[id=configure_network_access_to_management]}
+## 6. Configure network access to management server {params[anchor=configure_network_access_to_management]}
 
 1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
 1. Go to **Cloud Networks** → **Firewall Settings**.
@@ -251,39 +273,56 @@ Now, you can connect to the gateway VM using the GAiA Portal web interface at `h
    1. In the **Inbound Traffic** block, click **+ Add Rule**.
    1. Select the traffic type and specify ports:
 
-      {tabs}
-
-      {tab(All protocols and all ports)}
+      <tabs>
+      <tablist>
+      <tab>All protocols and all ports</tab>
+      <tab>HTTPS</tab>
+      <tab>SSH</tab>
+      <tab>Other</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       To allow any incoming traffic from IP addresses on your network:
 
       1. In the **Type** field, select **All protocols and all ports**.
       1. Under **Remote Address**, select **IP-address range** and click **Use my IP** to automatically substitute the IP address range of your network.
 
-      {/tab}
-
-      {tab(HTTPS)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Select **HTTPS** and specify the `443` port to allow incoming traffic from any IP addresses to the `443` TCP port.
 
-      {/tab}
-
-      {tab(SSH)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       Select **SSH** and specify the `22` port to allow incoming traffic from any IP addresses to the `22` TCP port.
 
-      {/tab}
-
-      {tab(Other)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       You can set other ports to connect to the management server through the SmartConsole application:
 
       1. In the **Type** field, select **Other**.
       1. Specify `19009`, `18210`, `18190`, and `443` TCP ports to allow incoming traffic from any IP addresses to these ports.
 
-      {/tab}
-
-      {/tabs}
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Click **Save rule**.
 
@@ -304,7 +343,7 @@ Now, you can connect to the gateway VM using the GAiA Portal web interface at `h
 
 Now, you can connect to the management server VM using the GAiA Portal web interface at `https://<EXTERNAL_IP_ADDRESS>` (or via SSH `<EXTERNAL_IP_ADDRESS>:22`), where `<EXTERNAL_IP_ADDRESS>` is the external IP address of the management server specified in the management server configuration instructions.
 
-## {heading(7. Add network interfaces)[id=marketplace-checkpoint-start-add-interface]}
+## 7. Add network interfaces {params[anchor=marketplace-checkpoint-start-add-interface]}
 
 By default, one network interface is created for a VM. To add a network interface to the gateway:
 
@@ -314,15 +353,19 @@ By default, one network interface is created for a VM. To add a network interfac
 1. Go to the **Networks** tab.
 1. [Connect](/en/computing/iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect) the required network to the gateway VM and [add](/en/networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) rules to the security group for that network.
 
-   {note:info}
+   <info>
+
+   
 
    The network interface is added and removed in the GAiA operating system without the need to reboot.
 
-   {/note}
+   
+
+   </info>
 
 1. [Configure](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_Gaia_AdminGuide/Content/Topics-GAG/Physical-Interfaces.htm?tocpath=Network%20Management%7CNetwork%20Interfaces%7C_____1) the network interface in the GAiA OS using the GAiA Portal web interface or SSH.
 
-## {heading(8. Customize security policy)[id=marketplace-checkpoint-start-settings-policy]}
+## 8. Customize security policy {params[anchor=marketplace-checkpoint-start-settings-policy]}
 
 1. Install the SmartConsole application for managing the Check Point CloudGuard Network service by the [link](https://sc1.checkpoint.com/documents/Jumbo_HFA/R81.20_SC/R81.20/R81.20_Downloads.htm) or through the GAiA Portal web interface of the gateway or the management server:
 
@@ -350,13 +393,15 @@ By default, one network interface is created for a VM. To add a network interfac
 1. [Install](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SecurityManagement_AdminGuide/Content/Topics-SECMG/Managing-Server-and-Gateway-Licenses.htm?tocpath=Managing%20Gateways%7CManaging%20%20Licenses%7C_____1) licenses for the gateway and the management server.
 1.  Set the [Access Control Policy](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SecurityManagement_AdminGuide/Content/Topics-SECMG/Installing-the-Access-Control-Policy.htm?tocpath=Creating%20an%20Access%20Control%20Policy%7C_____10) and the [Threat Prevention Policy](https://sc1.checkpoint.com/documents/R81.20/WebAdminGuides/EN/CP_R81.20_SecurityManagement_AdminGuide/Content/Topics-SECMG/Installing-Threat-Prevention-Policy.htm) on the gateway.
 
-## {heading(9. Consider backup)[id=marketplace-checkpoint-start-backup]}
+## 9. Consider backup {params[anchor=marketplace-checkpoint-start-backup]}
 
-{note:warn}
+<warn>
+
+
 
 Backup and instance recovery of the Check Point CloudGuard Network service are not supported by VK Cloud.
 
-{/note}
+</warn>
 
 Backup options are described in the [sk108902 article](https://support.checkpoint.com/results/sk/sk108902) and include the following built-in GAiA backup procedures:
 
@@ -374,7 +419,7 @@ Backup options are described in the [sk108902 article](https://support.checkpoin
 
   The snapshot size is several gigabytes. Used mainly before upgrading the GAiA operating system to a new version or before installing the Jumbo Hotfix software package.
 
-## {heading(Delete unused resources)[id=marketplace-checkpoint-start-delete]}
+## Delete unused resources {params[anchor=marketplace-checkpoint-start-delete]}
 
 Running service infrastructure consumes computing resources. If you no longer need it:
 

@@ -1,14 +1,8 @@
 {
-  "title": "Available computing resources",
-  "shortDescription": "Available configuration templates and recommendations for selecting a cluster template.",
-  "metaDescription": "",
-  "sectionTitle": "Available computing resources",
-  "icon": "",
-  "weight": 8,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "e70cb3b2-9d28-460a-8466-d9900d0690ce"
+    "title": "Available computing resources",
+    "shortDescription": "Available configuration templates and recommendations for selecting a cluster template.",
+    "metaDescription": "",
+    "sectionTitle": "Available computing resources",
+    "icon": "",
+    "weight": 8
 }

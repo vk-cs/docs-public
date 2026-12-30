@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Осы құжат (бұдан әрі — «Келісім») Арнайы серверлер / VK Bare Metal Сервисінің (бұдан әрі — «Сервис») Қызмет көрсету деңгейін анықтайды және Шарттың бір бөлінбес бөлігі болып табылады, сондай-ақ интернет желісінде орналасқан Қызметтер деңгейі туралы Жалпы келісімнің бір бөлінбес бөлігі болып табылады: [https://cloud.vk.ru/docs/ru/start/legal/offer/service-level-agreement/common-agreement](/kz/start/legal/offer/service-level-agreement/common-agreement).
 

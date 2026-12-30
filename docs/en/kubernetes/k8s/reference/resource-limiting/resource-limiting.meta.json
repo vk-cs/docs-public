@@ -1,14 +1,8 @@
 {
-  "title": "Resource limiting",
-  "shortDescription": "How to control the use of computing resources by containers.",
-  "metaDescription": "",
-  "sectionTitle": "Resource limiting",
-  "icon": "",
-  "weight": 2,
-  "uuid": "479cf863-74f7-4abf-bd1a-b91bab0b111d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Resource limiting",
+    "shortDescription": "How to control the use of computing resources by containers.",
+    "metaDescription": "",
+    "sectionTitle": "Resource limiting",
+    "icon": "",
+    "weight": 2
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Сервис туралы",
-  "shortDescription": "Cloud Alerting сервисінің мүмкіндіктері",
-  "metaDescription": "Cloud Alerting — VK Cloud ресурстарынан жиналатын метрикалардағы өзгерістер туралы хабарландыру сервисі. VK Cloud-та хабарландыру жүйесін қалай баптау керектігін біліңіз",
-  "sectionTitle": "Сервис туралы",
-  "icon": "",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "f27eb7b9-fac7-4f76-8024-aaf8ce401322"
+    "title": "Сервис туралы",
+    "shortDescription": "Cloud Alerting сервисінің мүмкіндіктері",
+    "metaDescription": "Cloud Alerting — VK Cloud ресурстарынан жиналатын метрикалардағы өзгерістер туралы хабарландыру сервисі. VK Cloud-та хабарландыру жүйесін қалай баптау керектігін біліңіз",
+    "sectionTitle": "Сервис туралы",
+    "icon": "",
+    "weight": 0
 }

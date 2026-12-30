@@ -1,19 +1,8 @@
 {
-  "title": "Tarantool",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud үшін Tarantool in-memory есептеу платформасының сипаттамасы.",
-  "sectionTitle": "Tarantool",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "5a100eac-7839-453d-bf27-bd599ee3b946"
+    "title": "Tarantool",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud үшін Tarantool in-memory есептеу платформасының сипаттамасы.",
+    "sectionTitle": "Tarantool",
+    "icon": "",
+    "weight": 6
 }

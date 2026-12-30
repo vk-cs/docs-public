@@ -1,26 +1,31 @@
-# {heading(Object lifecycle in a bucket)[id=s3-instructions-manage-lifecycle]}
+# Object lifecycle in a bucket {params[number=1;position=prefix;anchor=s3-instructions-manage-lifecycle]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{var(s3)} allows you to configure the {linkto(../../concepts/lifecycle#s3-concepts-lifecycle)[text=lifecycle]} of objects in a bucket. A lifecycle is the automated deletion of objects from a bucket according to specified rules.
 
-## {heading(Viewing the lifecycle rules configuration)[id=s3-instructions-manage-lifecycle-view]}
+<info>
 
-{tabs}
 
-{tab(Management console{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+This article was translated with the help of artificial intelligence.
 
-{ifdef(public)}
+</info>
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+VK Object Storage allows you to configure the [lifecycle](../../concepts/lifecycle#s3-concepts-lifecycle) of objects in a bucket. A lifecycle is the automated deletion of objects from a bucket according to specified rules.
 
-{/ifdef}
+## Viewing the lifecycle rules configuration {params[number=1.1;position=prefix;anchor=s3-instructions-manage-lifecycle-view]}
 
-{ifdef(s3,s3-pdf)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-1. {linkto(../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
 
-{/ifdef}
+
+
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
+
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
@@ -30,11 +35,13 @@
    - Click the name of the desired bucket, then on the bucket page click the **Bucket settings** button.
 
 1. Go to the **Lifecycle** tab.
-{/tab}
 
-{tab(AWS CLI)}
+</tabpanel>
+<tabpanel>
 
-1. Install and configure {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, if it is not installed yet.
+
+
+1. Install and configure [AWS CLI](../../connect/s3-cli#s3-connect-cli), if it is not installed yet.
 1. Run the command in the console:
 
    ```console
@@ -44,43 +51,35 @@
    Where:
 
    - `<BUCKET_NAME>` — the name of the bucket whose rules configuration you want to get.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of VK Object Storage. Must match the account [region](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
-     {/ifdef}
+     
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Use the `GET /lifecycle` method of the {linkto(../../api/lifecycle#api-spec-s3-get-bucket-lifecycle-configuration)[text=service REST API]}.
 
-{/tab}
+Use the `GET /lifecycle` method of the [service REST API](../../api/lifecycle#api-spec-s3-get-bucket-lifecycle-configuration).
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Adding lifecycle rules)[id=s3-instructions-manage-lifecycle-add-rule]}
+## Adding lifecycle rules {params[number=1.2;position=prefix;anchor=s3-instructions-manage-lifecycle-add-rule]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
 
-{/ifdef}
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
@@ -100,27 +99,22 @@ Use the `GET /lifecycle` method of the {linkto(../../api/lifecycle#api-spec-s3-g
 
 1. Click the **Add rule** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Editing lifecycle rules {params[number=1.3;position=prefix;anchor=s3-instructions-manage-lifecycle-edit-rule]}
 
-## {heading(Editing lifecycle rules)[id=s3-instructions-manage-lifecycle-edit-rule]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
@@ -131,32 +125,27 @@ Use the `GET /lifecycle` method of the {linkto(../../api/lifecycle#api-spec-s3-g
 
 1. Go to the **Lifecycle** tab.
 1. Click the ![pencil-icon](../../assets/pencil-icon.svg "inline") icon for the rule you want to edit.
-1. Edit the rule {linkto(#s3-instructions-manage-lifecycle-add-rule)[text=parameters]}.
+1. Edit the rule [parameters](#s3-instructions-manage-lifecycle-add-rule).
 1. Click the **Save** button.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Disabling lifecycle rules)[id=s3-instructions-manage-lifecycle-disable-rule]}
+## Disabling lifecycle rules {params[number=1.4;position=prefix;anchor=s3-instructions-manage-lifecycle-disable-rule]}
 
 To prevent objects from being deleted according to a specified rule, disable it:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
 
-{/ifdef}
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
@@ -168,27 +157,22 @@ To prevent objects from being deleted according to a specified rule, disable it:
 1. Go to the **Lifecycle** tab.
 1. Disable the desired rule on the right.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting lifecycle rules {params[number=1.5;position=prefix;anchor=s3-instructions-manage-lifecycle-delete-rule]}
 
-## {heading(Deleting lifecycle rules)[id=s3-instructions-manage-lifecycle-delete-rule]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
@@ -201,22 +185,29 @@ To prevent objects from being deleted according to a specified rule, disable it:
 1. Click the ![trash-icon](../../assets/trash-icon.svg "inline") icon for the rule you want to delete.
 1. Confirm the deletion.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Setting the lifecycle rules configuration {params[number=1.6;position=prefix;anchor=s3-instructions-manage-lifecycle-add-configuration]}
 
-## {heading(Setting the lifecycle rules configuration)[id=s3-instructions-manage-lifecycle-add-configuration]}
+<warn>
 
-{note:warn}
+
 Adding a new rules configuration deletes the current configuration, including the rules set in the management console.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(AWS CLI)}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-1. Install and configure {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, if it is not installed yet.
-1. Prepare a file in JSON format with the {linkto(../../concepts/lifecycle#s3-concepts-lifecycle-config)[text=lifecycle rules configuration]}.
+
+
+1. Install and configure [AWS CLI](../../connect/s3-cli#s3-connect-cli), if it is not installed yet.
+1. Prepare a file in JSON format with the [lifecycle rules configuration](../../concepts/lifecycle#s3-concepts-lifecycle-config).
 1. Open the console and run the command:
 
    ```console
@@ -227,33 +218,34 @@ Adding a new rules configuration deletes the current configuration, including th
 
    - `<BUCKET_NAME>` — the name of the bucket to which you want to add the rules configuration.
    - `<FILE_NAME>` — the name of the file with the lifecycle rules configuration.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of VK Object Storage. Must match the account [region](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
-     {/ifdef}
+     
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Use the `PUT /lifecycle` method of the {linkto(../../api/lifecycle#api-spec-s3-put-bucket-lifecycle)[text=service REST API]}.
 
-{/tab}
+Use the `PUT /lifecycle` method of the [service REST API](../../api/lifecycle#api-spec-s3-put-bucket-lifecycle).
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Deleting the lifecycle rules configuration)[id=s3-instructions-manage-lifecycle-delete-configuration]}
+## Deleting the lifecycle rules configuration {params[number=1.7;position=prefix;anchor=s3-instructions-manage-lifecycle-delete-configuration]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(AWS CLI)}
 
-1. Install and configure {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, if it is not installed yet.
+
+1. Install and configure [AWS CLI](../../connect/s3-cli#s3-connect-cli), if it is not installed yet.
 1. Run the command in the console:
 
    ```console
@@ -263,22 +255,18 @@ Use the `PUT /lifecycle` method of the {linkto(../../api/lifecycle#api-spec-s3-p
    Where:
 
    - `<BUCKET_NAME>` — the name of the bucket whose rules configuration you want to delete.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of VK Object Storage. Must match the account [region](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
-     {/ifdef}
+     
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Use the `DELETE /lifecycle` method of the {linkto(../../api/lifecycle#api-spec-s3-delete-bucket-lifecycle)[text=service REST API]}.
 
-{/tab}
+Use the `DELETE /lifecycle` method of the [service REST API](../../api/lifecycle#api-spec-s3-delete-bucket-lifecycle).
 
-{/tabs}
+</tabpanel>
+</tabs>

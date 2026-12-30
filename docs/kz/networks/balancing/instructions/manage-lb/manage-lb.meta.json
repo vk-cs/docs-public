@@ -1,18 +1,8 @@
 {
-  "title": "Жүктеме теңгергіштерін басқару",
-  "shortDescription": "Жүктеме теңгергішімен жұмыс",
-  "metaDescription": "VK Cloud Load Balancing сервисінде негізгі операцияларды қалай орындау керек. Жүктеме теңгергіштерін қосу және жою, жария IP-мекенжайларын басқару",
-  "sectionTitle": "Жүктеме теңгергіштерін басқару",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private_pg",
-      "private_pdf",
-      "private_pg_pdf"
-    ]
-  },
-  "uuid": "1dc2ac6a-2af4-4285-b10e-f7aa3adf2c40"
+    "title": "Жүктеме теңгергіштерін басқару",
+    "shortDescription": "Жүктеме теңгергішімен жұмыс",
+    "metaDescription": "VK Cloud Load Balancing сервисінде негізгі операцияларды қалай орындау керек. Жүктеме теңгергіштерін қосу және жою, жария IP-мекенжайларын басқару",
+    "sectionTitle": "Жүктеме теңгергіштерін басқару",
+    "icon": "",
+    "weight": 4
 }

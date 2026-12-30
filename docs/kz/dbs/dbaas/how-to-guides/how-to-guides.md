@@ -1,5 +1,12 @@
-# {heading(Практикалық нұсқаулықтар)[id=dbaas-how-to-guides]}
+# Практикалық нұсқаулықтар {params[number=1;position=prefix;anchor=dbaas-how-to-guides]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Cloud Databases сервисі әртүрлі міндеттерді шешу үшін ДБ инстанстарымен жұмысты ұйымдастыруға мүмкіндік береді. Мұнда пайдаланудың ең танымал сценарийлері келтірілген.

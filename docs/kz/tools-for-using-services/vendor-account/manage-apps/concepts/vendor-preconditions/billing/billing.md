@@ -1,6 +1,13 @@
-# {heading(Тарификация)[id=billing]}
+# Тарификация {params[number=1;position=prefix;anchor=billing]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Marketplace мынада тарификация түрлерін қолдайды:
 
@@ -9,7 +16,7 @@ Marketplace мынада тарификация түрлерін қолдайд�
 * Кейін төлемді (Usage Based).
 * BYOL (Bring Your Own License).
 
-Тарификация туралы толығырақ ақпарат {linkto(/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing)[text=%text]} бөлімінде берілген.
+Тарификация туралы толығырақ ақпарат [Тарификация](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_billing) бөлімінде берілген.
 
 Сервисті тарификациялау талаптары:
 

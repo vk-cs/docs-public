@@ -7,6 +7,9 @@ To configure single sign-on:
 1. Copy the value of the **Federation ID** parameter.
 1. Send a request to [technical support](mailto:support@mcs.mail.ru). In your request, provide the previously obtained federation ID and the list of trusted domains for your organization.
 
-{note:info}
+<info>
+
+
 If you have recreated the identity federation, you need to send a request to create single sign-on for the technical support portal again, specifying the new federation ID.
-{/note}
+
+</info>

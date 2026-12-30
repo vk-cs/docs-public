@@ -1,5 +1,3 @@
-# {heading(Пошаговые инструкции)[id=event-log-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=event-log-instructions]}
 
-{ifdef(public)}
-Инструкции по работе с журналом событий и подключению вашей SIEM-системы к платформе {var(cloud)}.
-{/ifdef}
+Инструкции по работе с журналом событий и подключению вашей SIEM-системы к платформе VK Cloud.

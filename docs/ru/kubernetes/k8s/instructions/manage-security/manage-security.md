@@ -1,32 +1,32 @@
-# {heading(Управление политиками безопасности)[id=k8s-manage-security]}
+# Управление политиками безопасности {params[number=1;position=prefix;anchor=k8s-manage-security]}
 
-В сервисе Managed Containers вы можете управлять {linkto(../../concepts/security-policies#k8s-security-policies)[text=политиками безопасности]} кластеров Kubernetes через личный кабинет {var(cloud)}. Это служит альтернативой работе с соответствующими политикам ресурсами {linkto(../../reference/gatekeeper#k8s-gatekeeper)[text=Gatekeeper]} напрямую, например, с помощью `kubectl`.
+В сервисе Managed Containers вы можете управлять [политиками безопасности](../../concepts/security-policies#k8s-security-policies) кластеров Kubernetes через личный кабинет VK Cloud. Это служит альтернативой работе с соответствующими политикам ресурсами [Gatekeeper](../../reference/gatekeeper#k8s-gatekeeper) напрямую, например, с помощью `kubectl`.
 
-## {heading(Просмотр политик безопасности)[id=k8s-manage-security-view-policies]}
+## Просмотр политик безопасности {params[number=1.1;position=prefix;anchor=k8s-manage-security-view-policies]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Безопасность кластера**.
 
 Для политик, перечисленных на этой вкладке, приводится следующая информация:
 
-- Статус политики ({linkto(#k8s-manage-security-turn-on-off)[text=включена или выключена]}) рядом с ее названием.
+- Статус политики ([включена или выключена](#k8s-manage-security-turn-on-off)) рядом с ее названием.
 - Пространство имен, в рамках которого действует политика (либо все пространства имен, либо конкретное пространство имен).
-- Значения {linkto(../../concepts/security-policies#k8s-security-policies-available-policies)[text=настроек политики]}.
+- Значения [настроек политики](../../concepts/security-policies#k8s-security-policies-available-policies).
 
 В кластере могут существовать несколько одинаковых политик с разными настройками для разных пространств имен.
 
-## {heading(Добавление политики безопасности)[id=k8s-manage-security-add-policy]}
+## Добавление политики безопасности {params[number=1.2;position=prefix;anchor=k8s-manage-security-add-policy]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Безопасность кластера**.
 1. Нажмите кнопку **Добавить политику безопасности**.
-1. Выберите из выпадающего списка {linkto(../../concepts/security-policies#k8s-security-policies-available-policies)[text=политику безопасности]}.
+1. Выберите из выпадающего списка [политику безопасности](../../concepts/security-policies#k8s-security-policies-available-policies).
 1. Выберите из выпадающего списка пространство имен, в рамках которого будет применена выбранная политика.
 
    Конфигурация политик в кластере влияет на то, какие пространства имен можно выбрать при изменении политики:
@@ -39,16 +39,16 @@
 
    Начнется реконфигурация кластера. Процесс может занять некоторое время.
 
-   Добавленная политика автоматически включится и начнет действовать. Политику можно {linkto(#k8s-manage-security-turn-on-off)[text=выключить]} после ее создания, если это необходимо.
+   Добавленная политика автоматически включится и начнет действовать. Политику можно [выключить](#k8s-manage-security-turn-on-off) после ее создания, если это необходимо.
 
-## {heading(Включение и выключение политики безопасности)[id=k8s-manage-security-turn-on-off]}
+## Включение и выключение политики безопасности {params[number=1.3;position=prefix;anchor=k8s-manage-security-turn-on-off]}
 
 Это групповая операция: при необходимости можно включить или выключить сразу несколько политик, выбрав их с помощью флажков.
 
 Вы можете управлять работой отдельных политик в кластере, включая и выключая их:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Безопасность кластера**.
@@ -59,10 +59,10 @@
 
    Начнется реконфигурация кластера. Процесс может занять некоторое время.
 
-## {heading(Редактирование политики безопасности)[id=k8s-manage-security-edit-policy]}
+## Редактирование политики безопасности {params[number=1.4;position=prefix;anchor=k8s-manage-security-edit-policy]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Безопасность кластера**.
@@ -74,19 +74,19 @@
    - Если политика — единственная в кластере и нет других аналогичных политик, то можно выбрать все пространства имен вместо конкретного пространства имен и наоборот.
    - Если в кластер уже добавлена хотя бы одна аналогичная политика для конкретных пространств имен, то выбрать все пространства имен невозможно.
 
-1. При необходимости измените {linkto(../../concepts/security-policies#k8s-security-policies-available-policies)[text=настройки политики]}.
+1. При необходимости измените [настройки политики](../../concepts/security-policies#k8s-security-policies-available-policies).
 1. Нажмите кнопку **Сохранить**.
 
    Начнется реконфигурация кластера. Процесс может занять некоторое время.
 
-## {heading(Удаление политики безопасности)[id=k8s-manage-security-delete-policy]}
+## Удаление политики безопасности {params[number=1.5;position=prefix;anchor=k8s-manage-security-delete-policy]}
 
 Это групповая операция: при необходимости можно удалить сразу несколько политик, выбрав их с помощью флажков.
 
 Чтобы удалить политику:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
 1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
 1. Нажмите на имя нужного кластера.
 1. Перейдите на вкладку **Безопасность кластера**.

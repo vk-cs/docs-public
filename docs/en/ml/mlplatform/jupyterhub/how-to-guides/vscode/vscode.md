@@ -1,6 +1,13 @@
-# {heading(Connecting to JupyterHub using Visual Studio Code)[id=mlplatform-jupyterhub-htg-vscode]}
+# Connecting to JupyterHub using Visual Studio Code {params[number=1;position=prefix;anchor=mlplatform-jupyterhub-htg-vscode]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This guide will help you connect to a JupyterHub server in the cloud using VS Code installed on your local workstation. This way, you can use powerful cloud servers that outperform your local laptop to run resource-intensive computations.
 
@@ -10,11 +17,15 @@ To get started with JupyterHub via Visual Studio Code on your local computer, fo
 
 1. Obtain a JupyterHub access token.
 
-    {note:info}
+    <info>
+
+    
 
     JupyterHub allows you to create your own tokens for use by third-party applications. These tokens can be used anywhere a Jupyter Notebook access token is required. Visual Studio Code requires this token.
 
-    {/note}
+    
+
+    </info>
 
     1. Log in to JupyterHub by entering your username and password.
 
@@ -38,7 +49,9 @@ To get started with JupyterHub via Visual Studio Code on your local computer, fo
         https://ml-platform-3c000000000000.ml.msk.vkcs.cloud/jh/user/admin/?token=000f00bdf7d00fbd0000000c0006ebfd
         ```
 
-        {note:warn}
+        <warn>
+
+        
 
         Note that your JupyterHub username may be escaped if it contains special characters. You can see the correct username for composing the server URL in the browser address bar after the `/user/` part.
 
@@ -48,7 +61,9 @@ To get started with JupyterHub via Visual Studio Code on your local computer, fo
         https://ml-platform-3c000000000000.ml.msk.vkcs.cloud/jh/user/admin/lab
         ```
 
-        {/note}
+        
+
+        </warn>
 
 1. (Optional) Install the [Jupyter Extension](https://devblogs.microsoft.com/python/introducing-the-jupyter-extension-for-vs-code/) extension for VS Code.
 1. Verify the created connection.
@@ -59,28 +74,42 @@ To get started with JupyterHub via Visual Studio Code on your local computer, fo
 
     You can also try importing libraries that are located on the remote JupyterHub server but not in your local environment.
 
-    {note:info}
+    <info>
+
+    
 
     The remote JupyterHub server for the user must already be running when you try to open a Notebook — Visual Studio Code will not start it automatically. If it is stopped, you need to log in to your JupyterHub and start it again. In this case, you do not need a new token.
 
-    {/note}
+    
 
-    {note:warn}
+    </info>
+
+    <warn>
+
+    
 
     Keep track of file system access. When you call `open()` (or a helper function that ultimately accesses a file for reading), the file will be read from the home directory of your remote JupyterHub server, not from the current directory of your local system.
 
     If you add a new file next to the Jupyter notebook locally, it will not automatically become readable in the Jupyter notebook in VS Code.
 
-    {/note}
+    
 
-    {note:warn}
+    </warn>
+
+    <warn>
+
+    
 
     Installing `pip` or `conda` packages locally will have no effect, since your Python kernel runs on your remote JupyterHub server in the cloud. The required packages can be installed in the environment in JupyterHub in the cloud using `pip` or `conda`.
 
-    {/note}
+    
 
-{note:info}
+    </warn>
+
+<info>
+
+
 
 For more information on connecting to a JupyterHub server, see the [official VS Code documentation](https://code.visualstudio.com/docs/datascience/jupyter-notebooks#_connect-to-a-remote-jupyter-server).
 
-{/note}
+</info>

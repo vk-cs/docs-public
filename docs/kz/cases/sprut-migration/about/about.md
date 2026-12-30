@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ## Миграция не берілген
 
@@ -17,9 +24,12 @@ SDN Sprut Openstack Neutron API-мен толық үйлесімді және SD
 
 Қазіргі уақытта Sprut — барлық жаңа жобалар үшін негізгі SDN, ал ескі жобалар SDN Neutron-ды пайдаланады. Өз жобаларыңызды SDN Sprut-қа өз бетінше көшіре аласыз. Жеке кабинетте [жобаңыз қай SDN-ға қосылғанын](/kz/tools-for-using-services/account/instructions/project-settings/manage#project-sdn-view) білуге болады.
 
-{note:warn}
+<warn>
+
+
 SDN Neutron қолдауы 2025 жылдың соңында тоқтатылады. Осыдан кейін SDN Neutron пайдаланушылары қауіпсіздік мәселелеріне және жаңартулардың болмауына тап болуы мүмкін.
-{/note}
+
+</warn>
 
 Өз жобаларыңызды SDN Sprut-қа өз бетінше көшіре аласыз.
 
@@ -41,11 +51,11 @@ SDN Neutron қолдауы 2025 жылдың соңында тоқтатылад
 - Жүйенің нақты уақыт режиміндегі оқиғаларға реакциясы есебінен ақауға төзімділіктің жақсаруы.
 - Желілік инфрақұрылымды автоматты конфигурациялау және мониторингтеу мүмкіндігі.
 
-## {heading(Миграция реттілігі)[id=migration_sequence]}
+## Миграция реттілігі {params[anchor=migration_sequence]}
 
 Схемада SDN Sprut-қа көшу кезіндегі әрекеттер реттілігі көрсетілген:
 
-![Миграция реттілігі SDN Sprut-қа](../../sprut-migration/assets/migration_algorithm.png){params[noBorder=true]}
+<img src="../../sprut-migration/assets/migration_algorithm.png" alt="Миграция реттілігі SDN Sprut-қа" class="pp-img--align-left pp-img-noBorder" />
 
 Барлық әрекеттер төрт кезеңге бөлінген:
 
@@ -54,48 +64,68 @@ SDN Neutron қолдауы 2025 жылдың соңында тоқтатылад
 3. [Платформалық сервистерді көшіру](../paas) (PaaS).
 4. Көшіруден кейінгі тестілеу және оңтайландыру.
 
-## {heading(Қандай сервистерді көшіруге болады)[id=services_to_migrate]}
+## Қандай сервистерді көшіруге болады {params[anchor=services_to_migrate]}
 
-[cols="1,2,1", options="header"]
-|===
-|Сервис
-|Көшіру мүмкіндігі
-|Сипаттама
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 50%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Сервис</th>
+<th class="tableblock halign-left valign-top">Көшіру мүмкіндігі</th>
+<th class="tableblock halign-left valign-top">Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Желі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top" rowspan="6"><p class="tableblock">[Желілік инфрақұрылымды көшіру](../iaas)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Маршрутизатор</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Floating IP-мекенжай</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Floating IP-мекенжайды көшіру мүмкін емес, SDN Sprut-та жаңасын жасап, оны ВМ-ге байланыстыру қажет</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Виртуалды машина</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қауіпсіздік тобы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VPN (IPsec)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктеме теңгергіші</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top" rowspan="4"><p class="tableblock">Платформалық сервистерді көшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Файлдық қойма (NFS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Әзірленуде</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Дерекқор</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Әзірленуде</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Kubernetes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Әзірленуде</p></td>
+</tr>
+</tbody>
+</table>
 
-|Желі
-| ![](/kz/assets/check.svg "inline")
-.6+|[Желілік инфрақұрылымды көшіру](../iaas)
-
-|Маршрутизатор
-| ![](/kz/assets/check.svg "inline")
-
-|Floating IP-мекенжай
-|Floating IP-мекенжайды көшіру мүмкін емес, SDN Sprut-та жаңасын жасап, оны ВМ-ге байланыстыру қажет
-
-|Виртуалды машина
-| ![](/kz/assets/check.svg "inline")
-
-|Қауіпсіздік тобы
-| ![](/kz/assets/check.svg "inline")
-
-|VPN (IPsec)
-| ![](/kz/assets/check.svg "inline")
-
-|Жүктеме теңгергіші
-| ![](/kz/assets/check.svg "inline")
-.4+|Платформалық сервистерді көшіру
-
-|Файлдық қойма (NFS)
-|Әзірленуде
-
-|Дерекқор
-|Әзірленуде
-
-|Kubernetes
-|Әзірленуде
-|===
-
-## {heading(Көшіру құралдары)[id=migration_instruments]}
+## Көшіру құралдары {params[anchor=migration_instruments]}
 
 Жобаңызды SDN Sprut-қа мына құралдардың көмегімен өз бетіңізше көшіре аласыз:
 
@@ -104,33 +134,50 @@ SDN Neutron қолдауы 2025 жылдың соңында тоқтатылад
 
 Жобаларды көшіру кезінде мына скрипттер пайдаланылады:
 
-[cols="1,3", options="header"]
-|===
-|Скрипт
-|Сипаттама
-
-|[copy-router-and-networks.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-router-and-networks.sh)
-|Скрипт SDN Neutron-дағы маршрутизаторлар мен оларға қосылған желілер мен ішкі желілердің конфигурацияларын көшіріп, SDN Sprut-та соған ұқсас конфигурациялар жасайды
-
-|[copy-ipsec.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-ipsec.sh)
-|Скрипт SDN Neutron-дағы IPsec-туннельдер конфигурацияларын көшіріп, SDN Sprut-та соған ұқсас конфигурациялар жасайды
-
-|[copy-loadbalancer.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-loadbalancer.sh)
-|Скрипт SDN Neutron-дағы теңгергіштер конфигурацияларын көшіріп, SDN Sprut-та соған ұқсас конфигурациялар жасайды
-
-|[copy-security-group.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-security-group.sh)
-|Скрипт SDN Neutron-дағы қауіпсіздік топтарын көшіріп, SDN Sprut-та соған ұқсас топтар жасайды, олардың атауына `-sprut` қосады
-
-|[check-if-all-sprut-sg-present.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/check-if-all-sprut-sg-present.sh)
-|Скрипт SDN Neutron-да көшірілетін әрбір ВМ-ге қандай қауіпсіздік топтары тағайындалғанын тексереді, содан кейін сол атаумен және `-sprut` жұрнағымен топтардың бар-жоғын тексереді. `default`, `all`, `ssh+www` топтары екі SDN үшін де базалық болғандықтан еленбейді
-
-|[migrator.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/migrator.sh)
-|Скрипт ВМ желілік интерфейсін SDN Neutron-нан SDN Sprut-қа ауыстырады. Порттың MAC немесе IP-мекенжайын сақтап немесе сақтамай ауыстыру мүмкін. Скрипт іске қосылғанға дейін ВМ белсенді болуы тиіс
-
-|[migrator-multiple.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/migrator-multiple.sh)
-|Скрипт бірнеше ВМ-нің желілік интерфейстерін SDN Neutron-нан SDN Sprut-қа ауыстырады. ВМ-дер белсенді болуы және тек бір желілік интерфейсі болуы тиіс
-
-|[modify-terraform-state.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/modify-terraform-state.sh)
-|Скрипт Terraform арқылы көшіру кезінде `terraform.tfstate` файлындағы әрбір ВМ-нің күйін өзгертеді
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Скрипт</th>
+<th class="tableblock halign-left valign-top">Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[copy-router-and-networks.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-router-and-networks.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт SDN Neutron-дағы маршрутизаторлар мен оларға қосылған желілер мен ішкі желілердің конфигурацияларын көшіріп, SDN Sprut-та соған ұқсас конфигурациялар жасайды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[copy-ipsec.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-ipsec.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт SDN Neutron-дағы IPsec-туннельдер конфигурацияларын көшіріп, SDN Sprut-та соған ұқсас конфигурациялар жасайды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[copy-loadbalancer.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-loadbalancer.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт SDN Neutron-дағы теңгергіштер конфигурацияларын көшіріп, SDN Sprut-та соған ұқсас конфигурациялар жасайды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[copy-security-group.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/copy-security-group.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт SDN Neutron-дағы қауіпсіздік топтарын көшіріп, SDN Sprut-та соған ұқсас топтар жасайды, олардың атауына `-sprut` қосады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[check-if-all-sprut-sg-present.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/check-if-all-sprut-sg-present.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт SDN Neutron-да көшірілетін әрбір ВМ-ге қандай қауіпсіздік топтары тағайындалғанын тексереді, содан кейін сол атаумен және `-sprut` жұрнағымен топтардың бар-жоғын тексереді. `default`, `all`, `ssh+www` топтары екі SDN үшін де базалық болғандықтан еленбейді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[migrator.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/migrator.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт ВМ желілік интерфейсін SDN Neutron-нан SDN Sprut-қа ауыстырады. Порттың MAC немесе IP-мекенжайын сақтап немесе сақтамай ауыстыру мүмкін. Скрипт іске қосылғанға дейін ВМ белсенді болуы тиіс</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[migrator-multiple.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/migrator-multiple.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт бірнеше ВМ-нің желілік интерфейстерін SDN Neutron-нан SDN Sprut-қа ауыстырады. ВМ-дер белсенді болуы және тек бір желілік интерфейсі болуы тиіс</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[modify-terraform-state.sh](https://github.com/vk-cs/neutron-2-sprut/blob/guide_v3/modify-terraform-state.sh)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Скрипт Terraform арқылы көшіру кезінде `terraform.tfstate` файлындағы әрбір ВМ-нің күйін өзгертеді</p></td>
+</tr>
+</tbody>
+</table>
 

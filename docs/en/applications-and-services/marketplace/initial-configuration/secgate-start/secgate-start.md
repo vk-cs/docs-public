@@ -1,6 +1,13 @@
-# {heading(Deployment of VK Security Gate)[id=secgate-start]}
+# Deployment of VK Security Gate {params[number=1;position=prefix;anchor=secgate-start]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 VK Security Gate is a security analysis platform that is deployed on a dedicated virtual machine in your VK Cloud project and provides capabilities for automated code quality control:
 
@@ -11,39 +18,51 @@ VK Security Gate is a security analysis platform that is deployed on a dedicated
 
 The service capabilities can be extended through integration with LLM models or your internal tools such as CodeQL or Jira. For more information, see the [official VK Security Gate documentation](https://cloud.vk.com/docs/on-premises/security-gate).
 
-{cut(Minimum VM specifications for the service)}
+<details>
+<summary>Minimum VM specifications for the service</summary>
 
-   [cols="1,1", options="header"]
-   |===
 
-   |Parameter
-   |Minimum value
-
-   |vCPU
-   |8 cores
-
-   |RAM
-   |32 GB
-
-   |System disk
-   |At least 65 GB
-
-   |Data disk
-   |At least 100 GB
-
-   |===
-
-{/cut}
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 50%;">
+   <col style="width: 50%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Parameter</th>
+   <th class="tableblock halign-left valign-top">Minimum value</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">vCPU</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">8 cores</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">RAM</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">32 GB</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">System disk</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">At least 65 GB</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Data disk</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">At least 100 GB</p></td>
+   </tr>
+   </tbody>
+   </table>
+</details>
 
 By using the service, you agree to the license agreement of [Marketplace](../../../../start/legal/offer/private-special-conditions/policy-marketplace) and the license agreement of [VK Security Gate](https://vkcloud-cms-prod.s3.prodcloud.vk.team/EULA_Security_Gate_fin_1_2bec12401b.pdf).
 
 To deploy the VK Security Gate service in a VK Cloud project:
 
-1. {linkto(../../../../intro/onboarding/account/create-account#onboarding-create-account)[text=Register]} and [go to](https://msk.cloud.vk.ru/app) your {var(cloud)} account.
+1. [Register](../../../../intro/onboarding/account/create-account#onboarding-create-account) and [go to](https://msk.cloud.vk.ru/app) your VK Cloud account.
 1. Configure the network so that the service is accessible from the Internet:
 
-   1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Create]} a network with Internet access if it has not been created earlier.
-   1. In the {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=subnet settings]} where the VM with the deployed service will be located, disable the **Private DNS** option.
+   1. [Create](../../../../networks/vnet/instructions/net#vnet-net-add) a network with Internet access if it has not been created earlier.
+   1. In the [subnet settings](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit) where the VM with the deployed service will be located, disable the **Private DNS** option.
 
 1. Go to the **Application Store** section and click **All solutions**.
 1. On the **VK Security Gate** service card, click **Learn more**.
@@ -60,24 +79,24 @@ To deploy the VK Security Gate service in a VK Cloud project:
 
    1. Specify the parameters of the virtual machine on which the service will be deployed:
 
-      - **Availability zone**: select the {linkto(../../../../start/concepts/architecture#architecture-az)[text=availability zone]} where the VM will run.
-      - **Type of virtual machine**: select a {linkto(../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=preconfigured VM flavor]}. For **VK Security Gate 200** and **VK Security Gate 500** plans, keep `STD3-16-64`: these plans require at least 16 CPU cores and 64 GB of RAM.
+      - **Availability zone**: select the [availability zone](../../../../start/concepts/architecture#architecture-az) where the VM will run.
+      - **Type of virtual machine**: select a [preconfigured VM flavor](../../../../computing/iaas/concepts/vm/flavor#iaas-flavor). For **VK Security Gate 200** and **VK Security Gate 500** plans, keep `STD3-16-64`: these plans require at least 16 CPU cores and 64 GB of RAM.
       - **Network**: select the previously created network with Internet access and a subnet with **Private DNS** disabled.
 
    1. Specify the system disk and data disk parameters.
 
       - **Disk size**: specify the required VM disk size in gigabytes. The disk stores the vulnerability database, Kafka, MinIO, and scan working directories, so the size must not be less than 100 GB.
-      - **Disk type**: select {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=one of the disk types]}: `HDD`, `SSD`, or `High-IOPS SSD`. For intensive workloads, choose `High-IOPS SSD`.
+      - **Disk type**: select [one of the disk types](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list): `HDD`, `SSD`, or `High-IOPS SSD`. For intensive workloads, choose `High-IOPS SSD`.
 
 1. Click **Next step**.
 1. At the **Product parameters** step, specify the following:
 
    - **Administrator email**: enter a work email address. It becomes the administrator login.
    - **Domain, certificate, and public address**: keep this option enabled if the product will be accessed from the Internet. If you disable the option, the service will be available only on the internal network by the VM IP address with a self-signed certificate.
-   - **Monitoring network**: enter `subnet` to open the service only from the selected subnet, or specify a network range such as `10.20.0.0/16` where your applications run. You can {linkto(../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list)[text=view]} the subnet address in your account. Metrics are exposed without a password, so it is better to narrow this range.
+   - **Monitoring network**: enter `subnet` to open the service only from the selected subnet, or specify a network range such as `10.20.0.0/16` where your applications run. You can [view](../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-list) the subnet address in your account. Metrics are exposed without a password, so it is better to narrow this range.
    - **Daily scanning of new repositories**: enable this option to track the security of all new repositories that appear in the connected GitLab. The option does not affect existing repositories. New repositories count against the tariff limit.
 
-      Enabling this option increases the load on the compute resources of the VM with the deployed service in proportion to the number of new repositories. If necessary, you can {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit)[text=change]} the VM flavor later to increase performance.
+      Enabling this option increases the load on the compute resources of the VM with the deployed service in proportion to the number of new repositories. If necessary, you can [change](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit) the VM flavor later to increase performance.
 
 1. Optionally, at the **Integrations** step, enable the integrations you need:
 
@@ -97,7 +116,7 @@ To deploy the VK Security Gate service in a VK Cloud project:
 
       - **Model address**: enter the full address of the model, for example `https://llm.example.com/chat/completions`.
       - **Model name**: enter the name exactly as the API accepts it, for example `gpt-4o-mini`.
-      - **LLM project ID**: for models from the {linkto(../../../../ai-products/ai-space#ai-space)[text=VK AI Space]} service, enter the project identifier in which access keys for the language model were created. For other models (for example, DeepSeek), keep the value `none`.
+      - **LLM project ID**: for models from the [VK AI Space](../../../../ai-products/ai-space#ai-space) service, enter the project identifier in which access keys for the language model were created. For other models (for example, DeepSeek), keep the value `none`.
       - **Model API key**: enter the access key for the model. If the model does not require a key, keep the default value.
       - **Automatically analyze all SAST findings**: keep this option disabled. Enable it if you want the model to analyze every new SAST finding automatically: model request usage grows with the number of findings.
 
@@ -111,9 +130,9 @@ To deploy the VK Security Gate service in a VK Cloud project:
 
    Cloud infrastructure deployment will start, and the service properties page will open. The process status is also displayed in **Application Store** → **My services**.
 
-   After successful deployment, messages will be sent to the email address associated with your {var(cloud)} account:
+   After successful deployment, messages will be sent to the email address associated with your VK Cloud account:
 
-   - a notification with a link to the service instance in your {var(cloud)} account;
+   - a notification with a link to the service instance in your VK Cloud account;
    - an email with a one-time link to the access data.
 
 1. Follow the one-time link from the email and save the service access data:
@@ -122,9 +141,13 @@ To deploy the VK Security Gate service in a VK Cloud project:
    - `adminEmail` and `adminPassword`: administrator login and password.
    - `statusURL`: integrations status page address.
 
-   {note:info}
-   If the access data is lost, {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=generate]} new credentials.
-   {/note}
+   <info>
+
+   
+   If the access data is lost, [generate](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) new credentials.
+   
+
+   </info>
 
 1. Open the VK Security Gate web interface at `productURL` and sign in using `adminEmail` and `adminPassword` from the email.
 1. Optionally, check the status of the connected integrations:
@@ -135,7 +158,7 @@ To deploy the VK Security Gate service in a VK Cloud project:
       - `ok`: the integration is connected.
       - `disabled`: the integration is disabled.
       - `downloading`: the server is downloading the CodeQL archive.
-      - `error`: there is an error in the connection or in the specified parameters. {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit)[text=Fix]} the connection parameter values in the service settings.
+      - `error`: there is an error in the connection or in the specified parameters. [Fix](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-edit) the connection parameter values in the service settings.
 
    Connected integrations are visible in the product:
 

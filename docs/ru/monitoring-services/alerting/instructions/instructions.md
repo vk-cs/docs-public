@@ -1,5 +1,3 @@
-# {heading(Пошаговые инструкции)[id=alerting-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=alerting-instructions]}
 
-{ifdef(public)}
-Инструкции по работе с сервисом уведомлений Cloud Alerting на платформе {var(cloud)}.
-{/ifdef}
+Инструкции по работе с сервисом уведомлений Cloud Alerting на платформе VK Cloud.

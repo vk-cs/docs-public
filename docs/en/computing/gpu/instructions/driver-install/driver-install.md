@@ -1,1 +1,1 @@
-# {heading(Installing the GPU/vGPU driver)[id=gpu-instructions-driver-install]}
+# Installing the GPU/vGPU driver {params[number=1;position=prefix;anchor=gpu-instructions-driver-install]}

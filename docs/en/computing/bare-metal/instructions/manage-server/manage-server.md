@@ -1,10 +1,17 @@
-# {heading(Server management)[id=bare-metal-manage-server]}
+# Server management {params[number=1;position=prefix;anchor=bare-metal-manage-server]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Getting server information)[id=bare-metal-server-get-info]}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Getting server information {params[number=1.1;position=prefix;anchor=bare-metal-server-get-info]}
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Cloud Computing** → **Bare Metal** section.
 1. In the list of Bare Metal servers, click the name of the desired server.
 1. Select the tab with the information you need:

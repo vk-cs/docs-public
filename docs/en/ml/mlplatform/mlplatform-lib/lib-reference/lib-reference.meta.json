@@ -1,23 +1,8 @@
 {
-  "title": "Methods for working with Cloud ML Platform components",
-  "shortDescription": "The catalog of methods that allow you to work with JupyterHub, MLflow, MLflow Deploy",
-  "metaDescription": "The catalog of methods that allow you to work with JupyterHub, MLflow, MLflow Deploy.",
-  "sectionTitle": "Methods for working with Cloud ML Platform components",
-  "icon": "",
-  "weight": 3,
-  "uuid": "1966e483-ac64-429d-8028-b04d1719e0fe",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  }
+    "title": "Methods for working with Cloud ML Platform components",
+    "shortDescription": "The catalog of methods that allow you to work with JupyterHub, MLflow, MLflow Deploy",
+    "metaDescription": "The catalog of methods that allow you to work with JupyterHub, MLflow, MLflow Deploy.",
+    "sectionTitle": "Methods for working with Cloud ML Platform components",
+    "icon": "",
+    "weight": 3
 }

@@ -1,19 +1,8 @@
 {
-  "title": "ДҚ инстансын құру",
-  "shortDescription": "Single, Master-Replica, Кластер конфигурацияларында ДҚ инстансын қалай құруға болады",
-  "metaDescription": "Cloud Databases VK Cloud: қолжетімді кез келген конфигурацияда — Single, Master-Replica, Кластер — ДҚ инстансын құру",
-  "sectionTitle": "ДҚ инстансын құру",
-  "icon": "",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "58086f54-2d51-44fa-b256-15231c071a26"
+    "title": "ДҚ инстансын құру",
+    "shortDescription": "Single, Master-Replica, Кластер конфигурацияларында ДҚ инстансын қалай құруға болады",
+    "metaDescription": "Cloud Databases VK Cloud: қолжетімді кез келген конфигурацияда — Single, Master-Replica, Кластер — ДҚ инстансын құру",
+    "sectionTitle": "ДҚ инстансын құру",
+    "icon": "",
+    "weight": 0
 }

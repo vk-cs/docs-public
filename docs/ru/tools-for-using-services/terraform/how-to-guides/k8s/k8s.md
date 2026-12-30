@@ -1,3 +1,3 @@
-# {heading(Managed Containers)[id=terraform-k8s]}
+# Managed Containers {params[number=1;position=prefix;anchor=terraform-k8s]}
 
-Работа с {linkto(../../../../kubernetes#kubernetes)[text=сервисом Managed Containers]} с использованием Terraform.
+Работа с [сервисом Managed Containers](../../../../kubernetes#kubernetes) с использованием Terraform.

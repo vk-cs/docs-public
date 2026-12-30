@@ -24,11 +24,17 @@ A browser must be installed on the host to connect.
       - for Linux and macOS: in `/usr/local/bin`;
       - for Windows: in `C:\`.
 
-## {heading(Connecting to the add-on web interface)[id=web-ui]}
+## Connecting to the add-on web interface {params[anchor=web-ui]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Jaeger</tab>
+<tab>Kiali</tab>
+<tab>Kube Prometheus Stack (Grafana)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Jaeger)}
+
 
 1. [Make sure](/en/kubernetes/k8s/instructions/addons/manage-addons#viewing_addons) that `jaeger` add-on [is installed](/en/kubernetes/k8s/instructions/addons/advanced-installation/install-advanced-jaeger) to the cluster.
 1. On the host, in a separate terminal session, run the command:
@@ -41,15 +47,20 @@ A browser must be installed on the host to connect.
 
    A browser will open and you will be directed to the Query UI web interface. The web interface is available only via HTTP.
 
-   {note:warn}
+   <warn>
+
+   
 
    Do not close this terminal session, otherwise access to the web interface will be lost.
 
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{tab(Kiali)}
+</tabpanel>
+<tabpanel>
+
+
 
 Kiali is a web interface for working with Istio. To connect to it:
 
@@ -64,15 +75,20 @@ Kiali is a web interface for working with Istio. To connect to it:
 
    A browser will open and you will be directed to the Kiali web interface. Learn more about working with Kiali in the [official documentation](https://kiali.io/docs/features/).
 
-   {note:warn}
+   <warn>
+
+   
 
    Do not close this terminal session, otherwise access to the Kiali web interface will be lost.
 
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{tab(Kube Prometheus Stack (Grafana))}
+</tabpanel>
+<tabpanel>
+
+
 
 The Kube Prometheus Stack addon includes [Grafana](https://grafana.com/) — a tool for visualizing metrics and the status of clusters. To connect to it:
 
@@ -85,6 +101,5 @@ The Kube Prometheus Stack addon includes [Grafana](https://grafana.com/) — a t
    where `<NAMESPACE>` is the namespace where the addon is installed.
 1. In a browser, open the address: http://127.0.0.1:8001.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

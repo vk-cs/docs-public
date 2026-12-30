@@ -1,125 +1,201 @@
-# {heading(Создание резервной копии вручную)[id=backup-copy-create]}
+# Создание резервной копии вручную {params[number=1;position=prefix;anchor=backup-copy-create]}
 
-Помимо {linkto(../create-backup-plan#backup-plan-create)[text=автоматического резервного копирования]} в личном кабинете {var(cloud)} можно создавать резервные копии вручную:
+Помимо [автоматического резервного копирования](../create-backup-plan#backup-plan-create) в личном кабинете VK Cloud можно создавать резервные копии вручную:
 
 - на странице сервиса Cloud Backup;
-  {ifdef(public)}
 - на странице инстанса: виртуальной машины, базы данных или аналитической базы данных;
 - в каталоге сервисов (только для виртуальных машин).
-  {/ifdef}
-  {ifdef(private,private-pg,private-pdf,private-pg-pdf)}
-- на странице инстанса: виртуальной машины или базы данных.
-  {/ifdef}
-  {ifdef(private-cert)}
-- на странице виртуальной машины.
-  {/ifdef}
+  
 
 Используйте ручной режим для создания резервных копий перед операциями, связанными с риском утраты данных.
 
-{note:info}
-Резервные копии хранятся в объектном хранилище {ifdef(public)}{var(s3)} в автоматически создаваемых бакетах с {linkto(../../../s3/concepts/about#s3-concepts-about)[text=классом хранения]} `BackupBucket`{/ifdef}{ifndef(public)}(или ином, в зависимости от настроек){/ifndef}.
-{/note}
+<info>
 
-## {heading(Создание резервной копии через сервис Cloud Backup)[id=backup-copy-create-via-service]}
 
-{tabs}
+Резервные копии хранятся в объектном хранилище VK Object Storage в автоматически создаваемых бакетах с [классом хранения](../../../s3/concepts/about#s3-concepts-about) `BackupBucket`.
 
-{tab(Личный кабинет)}
+</info>
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+## Создание резервной копии через сервис Cloud Backup {params[number=1.1;position=prefix;anchor=backup-copy-create-via-service]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Cloud Backup → Резервное копирование**.
 1. Перейдите на вкладку **Ручное**.
 1. Нажмите кнопку **Создать бэкап** или **Добавить**.
 1. В открывшемся окне укажите параметры резервной копии:
 
-   1. Выберите тип копируемого ресурса: `Виртуальная машина`{ifndef(private-cert)}, `База данных`{/ifndef}{ifdef(public)}, `Аналитическая база данных`{/ifdef}.
+   1. Выберите тип копируемого ресурса: `Виртуальная машина`, `База данных`, `Аналитическая база данных`.
    1. Выберите инстанс из списка доступных инстансов.
    1. (Опционально) Для виртуальной машины выберите диски, которые нужно сохранить в ее резервной копии. По умолчанию будут сохранены все диски, подключенные к ВМ.
 
-      {include(../../../../_includes/_backup_plan_create_change.md)[tags=restore]}
+      
+      
+      
+      
+      
+      <warn>
+
+      
+      
+      Если в резервной копии не сохранен загрузочный диск, восстановление ВМ из такой копии будет невозможно.
+      
+      
+
+      </warn>
+      
+      
+      
+      
 
    1. (Опционально) Добавьте комментарий.
-      {ifdef(public)}
    1. (Опционально) Для виртуальной машины установите блокировку резервной копии от удаления:
 
-      {include(../../../../_includes/_backup_plan_create_change.md)[tags=lock_manual_backup]}
-      {/ifdef}
+      
+      
+      
+      
+      1. Включите опцию **Включить неудаляемые бэкапы**.
+      1. Выберите [тип блокировки](/ru/storage/backups/concepts/blocked-backup#backup-blocked): `Временная защита` или `Бессрочная защита`.
+      
+         Если выбрана временная защита:
+      
+         1. Выберите срок хранения резервных копий в днях.
+         1. Выберите режим защиты: `Compliance` ([строгая блокировка](/ru/storage/backups/concepts/blocked-backup#backup-blocked-compliance-lock)) или `Governance` ([блокировка с возможностью снятия](/ru/storage/backups/concepts/blocked-backup#backup-blocked-governance-lock)).
+      
+      
+      
+      
+      
+      
 1. Нажмите кнопку **Создать бэкап**.
-1. (Опционально) Дождитесь создания копии и {linkto(../consistency-check#backup-consistency)[text=убедитесь]}, что она не повреждена и ее можно будет безопасно восстановить.
+1. (Опционально) Дождитесь создания копии и [запустите проверку целостности](../consistency-check#backup-consistency) резервной копии.
+
+</tabpanel>
+</tabs>
+
+## Создание резервной копии через страницу инстанса {params[number=1.2;position=prefix;anchor=backup-copy-create-via-instance]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
 
-{/tab}
 
-{/tabs}
-
-## {heading(Создание резервной копии через страницу инстанса)[id=backup-copy-create-via-instance]}
-
-{tabs}
-
-{tab(Личный кабинет)}
-
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Создайте резервную копию нужного объекта через страницу инстанса:
 
-   {ifndef(private-cert)}
-   {tabs}
-
-   {tab(Виртуальная машина)}
-   {/ifndef}
+   <tabs>
+   <tablist>
+   <tab>Виртуальная машина</tab>
+   <tab>База данных</tab>
+   <tab>Аналитическая база данных</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
 
    1. Перейдите в раздел **Облачные вычисления → Виртуальные машины**.
    1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужной ВМ и выберите **Создать бэкап**.
    1. (Опционально) Добавьте комментарий.
    1. (Опционально) Выберите подключенные к ВМ диски, которые нужно сохранить в ее резервной копии. По умолчанию будут сохранены все диски.
 
-      {include(../../../../_includes/_backup_plan_create_change.md)[tags=restore]}
-      {ifdef(public)}
+      
+      
+      
+      
+      
+      <warn>
+
+      
+      
+      Если в резервной копии не сохранен загрузочный диск, восстановление ВМ из такой копии будет невозможно.
+      
+      
+
+      </warn>
+      
+      
+      
+      
    1. (Опционально) Для виртуальной машины установите блокировку резервной копии от удаления:
 
-      {include(../../../../_includes/_backup_plan_create_change.md)[tags=lock_manual_backup]}
-      {/ifdef}
+      
+      
+      
+      
+      1. Включите опцию **Включить неудаляемые бэкапы**.
+      1. Выберите [тип блокировки](/ru/storage/backups/concepts/blocked-backup#backup-blocked): `Временная защита` или `Бессрочная защита`.
+      
+         Если выбрана временная защита:
+      
+         1. Выберите срок хранения резервных копий в днях.
+         1. Выберите режим защиты: `Compliance` ([строгая блокировка](/ru/storage/backups/concepts/blocked-backup#backup-blocked-compliance-lock)) или `Governance` ([блокировка с возможностью снятия](/ru/storage/backups/concepts/blocked-backup#backup-blocked-governance-lock)).
+      
+      
+      
+      
+      
+      
    1. Нажмите кнопку **Создать бэкап**.
-   1. (Опционально) Дождитесь создания копии и {linkto(../consistency-check#backup-consistency)[text=убедитесь]}, что она не повреждена и ее можно будет безопасно восстановить.
+   1. (Опционально) Дождитесь создания копии и [запустите проверку целостности](../consistency-check#backup-consistency) резервной копии.
 
-   {ifndef(private-cert)}
-   {/tab}
-   {tab(База данных)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Перейдите в раздел **Базы данных → Инстансы баз данных**.
    1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного инстанса БД и выберите **Создать бэкап**.
    1. (Опционально) Добавьте комментарий.
    1. Нажмите кнопку **Создать бэкап**.
-   1. (Опционально) Дождитесь создания копии и {linkto(../consistency-check#backup-consistency)[text=убедитесь]}, что она не повреждена и ее можно будет безопасно восстановить.
+   1. (Опционально) Дождитесь создания копии и [запустите проверку целостности](../consistency-check#backup-consistency) резервной копии.
 
-   {/tab}
-   {/ifndef}
-   {ifdef(public)}
-   {tab(Аналитическая база данных)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Перейдите в раздел **Аналитические базы данных → Инстансы АБД**.
    1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного инстанса АБД и выберите **Создать бэкап**.
    1. (Опционально) Добавьте комментарий.
    1. Нажмите кнопку **Создать бэкап**.
-   1. (Опционально) Дождитесь создания копии и {linkto(../consistency-check#backup-consistency)[text=убедитесь]}, что она не повреждена и ее можно будет безопасно восстановить.
+   1. (Опционально) Дождитесь создания копии и [запустите проверку целостности](../consistency-check#backup-consistency) резервной копии.
 
-   {/tab}
-   {/ifdef}
-   {ifndef(private-cert)}
-   {/tabs}
-   {/ifndef}
+   
+   
+   </tabpanel>
+   </tabs>
+   
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Создание резервной копии виртуальной машины через каталог сервисов {params[number=1.3;position=prefix;anchor=backup-copy-create-via-catalog]}
 
-{ifdef(public)}
-## {heading(Создание резервной копии виртуальной машины через каталог сервисов)[id=backup-copy-create-via-catalog]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. На главной странице нажмите кнопку **Все возможности**.
 1. В разделе **Все решения → Облачные вычисления** нажмите соответствующую кнопку на карточке нужного сервиса.
 1. В открывшемся окне укажите параметры резервной копии:
@@ -128,9 +204,7 @@
    1. (Опционально) Добавьте комментарий.
 
 1. Нажмите кнопку **Создать бэкап**.
-1. (Опционально) Дождитесь создания копии и {linkto(../consistency-check#backup-consistency)[text=убедитесь]}, что она не повреждена и ее можно будет безопасно восстановить.
+1. (Опционально) Дождитесь создания копии и [запустите проверку целостности](../consistency-check#backup-consistency) резервной копии.
 
-{/tab}
-
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>

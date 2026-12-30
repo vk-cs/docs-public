@@ -1,14 +1,8 @@
 {
-  "title": "Вопросы и ответы",
-  "shortDescription": "Ответы на часто задаваемые вопросы о сервисе IAM",
-  "metaDescription": "Ответы на часто задаваемые вопросы о сервисе IAM",
-  "sectionTitle": "Вопросы и ответы",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "b59b74ae-7edd-41cc-8d57-fb4d6e25e5de"
+    "title": "Вопросы и ответы",
+    "shortDescription": "Ответы на часто задаваемые вопросы о сервисе IAM",
+    "metaDescription": "Ответы на часто задаваемые вопросы о сервисе IAM",
+    "sectionTitle": "Вопросы и ответы",
+    "icon": "",
+    "weight": 5
 }

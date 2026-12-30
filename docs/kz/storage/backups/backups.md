@@ -1,4 +1,11 @@
-# {heading(Cloud Backup)[id=cloud-backup]}
+# Cloud Backup {params[number=1;position=prefix;anchor=cloud-backup]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

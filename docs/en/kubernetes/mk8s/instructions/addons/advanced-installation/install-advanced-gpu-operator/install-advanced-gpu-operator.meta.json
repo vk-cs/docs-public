@@ -1,14 +1,8 @@
 {
-  "title": "GPU Operator",
-  "shortDescription": "",
-  "metaDescription": "The configuration and installation of the GPU Operator add-on is described here.",
-  "sectionTitle": "GPU Operator",
-  "icon": "",
-  "weight": 100,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "4e5fde10-a8a0-4969-8af9-fa178d812350"
+    "title": "GPU Operator",
+    "shortDescription": "",
+    "metaDescription": "The configuration and installation of the GPU Operator add-on is described here.",
+    "sectionTitle": "GPU Operator",
+    "icon": "",
+    "weight": 100
 }

@@ -2,7 +2,7 @@ Tariffication is based on the “pay as you go” principle: you are charged onl
 
 The cost of platform services is given in [price list](https://cloud.vk.com/pricelist). You can use [calculator](https://cloud.vk.com/pricing) to calculate the total cost of services. See [Billing](/en/intro/billing) for how the tools related to paying for services work.
 
-## {heading(What is charged)[id=iaas-tariffication-list]}
+## What is charged {params[anchor=iaas-tariffication-list]}
 
 - CPU (vCPU) — for each core. 1 vCPU corresponds to 1 physical core of the virtualization server.
 - Random access memory (RAM) — for each 1 GB of RAM.
@@ -23,13 +23,19 @@ CPU (vCPU) and RAM are charged only when the virtual machine is running. When th
 - For storing backups.
 - For public IP addresses.
 
-## {heading(What is not charged)[id=iaas-tariffication-not-list]}
+## What is not charged {params[anchor=iaas-tariffication-not-list]}
 
 - Incoming and outgoing traffic.
 - Monitoring.
 - Public disk images pre-configured in VK Cloud.
 
-## {heading(Example of price calculation)[id=iaas-tariffication-prices]}
+## Charging for preemptible VMs {params[anchor=iaas-tariffication-preemptible]}
+
+Charging for [preemptible VMs](../../../computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) differs from charging for regular VMs: CPU (vCPU) and RAM are charged at separate, reduced prices. Current prices are listed in the [price list](https://cloud.vk.ru/pricelist/).
+
+While a preemptible VM is stopped, CPU and RAM are not charged. Disks, public IP addresses, and licenses are charged the same as for a regular VM.
+
+## Example of price calculation {params[anchor=iaas-tariffication-prices]}
 
 For example, the price of a virtual machine with Ubuntu Linux OS, 4 CPU, 16 GB RAM, 100 GB SSD disk and public IP address will be calculated as follows:
 

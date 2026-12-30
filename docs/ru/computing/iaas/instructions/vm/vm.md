@@ -1,5 +1,3 @@
-# {heading(Виртуальные машины)[id=iaas-vm]}
+# Виртуальные машины {params[number=1;position=prefix;anchor=iaas-vm]}
 
-{ifdef(public)}
 Создание виртуальных машин Linux и Windows. Подключение к ВМ, управление их ресурсами и состоянием. Диагностика ВМ.
-{/ifdef}

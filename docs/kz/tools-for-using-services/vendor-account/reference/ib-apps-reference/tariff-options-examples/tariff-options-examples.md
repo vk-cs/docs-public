@@ -1,12 +1,19 @@
-# {heading(Тарифтік опциялар мысалдары)[id=tariff-examples]}
+# Тарифтік опциялар мысалдары {params[number=1;position=prefix;anchor=tariff-examples]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-## {heading(Тегін)[id=free-options]}
 
-### {heading(Өзгертілмейтін integer типті опция)[id=integer_const]}
+<info>
 
-![pic1](../assets/Option_int_const_example.png){params[width=40%]}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Тегін {params[number=1.1;position=prefix;anchor=free-options]}
+
+### Өзгертілмейтін integer типті опция {params[number=1.1.1;position=prefix;anchor=integer_const]}
+
+<img src="../assets/Option_int_const_example.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
 ```yaml
 actions:
@@ -30,9 +37,9 @@ schema:
     - `type` — тарифтік опцияның түрі. `integer` деп көрсетіңіз.
     - `const` — тарифтік опцияның мәні.
 
-### {heading(Тізімнен мән таңдау мүмкіндігі бар integer типті опция)[id=integer_list]}
+### Тізімнен мән таңдау мүмкіндігі бар integer типті опция {params[number=1.1.2;position=prefix;anchor=integer_list]}
 
-![pic1](../assets/Option_int_enum_example.png){params[width=60%]}
+<img src="../assets/Option_int_enum_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
 
 ```yaml
 actions:
@@ -57,7 +64,7 @@ schema:
     - `enum` — тарифтік опцияның мүмкін мәндері.
     - `default` — әдепкі мән.
 
-### {heading(Өзгеру қадамы 1 болатын integer типті опция)[id=integer_step_1]}
+### Өзгеру қадамы 1 болатын integer типті опция {params[number=1.1.3;position=prefix;anchor=integer_step_1]}
 
 Мәнді өзгертпей тұрып:
 
@@ -93,7 +100,7 @@ schema:
     Параметр орнатылмаса, әдепкі мән `0`-ге тең болады.
     - `minimum` және `maximum` — тарифтік опцияның ең үлкен және ең кіші мәндері (міндетті емес).
 
-### {heading(Пайдаланушы қадамымен өзгерту мүмкіндігі бар integer типті опция)[id=integer_users_step]}
+### Пайдаланушы қадамымен өзгерту мүмкіндігі бар integer типті опция {params[number=1.1.4;position=prefix;anchor=integer_users_step]}
 
 ```yaml
 actions:
@@ -153,9 +160,9 @@ schema:
 
 ![pic1](../assets/Option_int_with_user_step_free2.png)
 
-### {heading(string типті тегін тарифтік опция-константа)[id=string_const]}
+### string типті тегін тарифтік опция-константа {params[number=1.1.5;position=prefix;anchor=string_const]}
 
-![pic1](../assets/Option_string_const_example.png){params[width=60%]}
+<img src="../assets/Option_string_const_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
 
 ```yaml
 actions:
@@ -178,9 +185,9 @@ schema:
     - `type` — тарифтік опцияның түрі. `string` деп көрсетіңіз.
     - `const` — тарифтік опцияның мәні.
 
-### {heading(Мәнді енгізу мүмкіндігі бар string типті тегін тарифтік опция)[id=string_input]}
+### Мәнді енгізу мүмкіндігі бар string типті тегін тарифтік опция {params[number=1.1.6;position=prefix;anchor=string_input]}
 
-![pic1](../assets/Option_string_input.png){params[width=40%]}
+<img src="../assets/Option_string_input.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
 ```yaml
 actions:
@@ -204,9 +211,9 @@ schema:
     - `default` — әдепкі мән.
     - [Анықтамалықта](../../../manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_string) келтірілген қосымша параметрлер (міндетті емес).
 
-### {heading(Тізімнен мән таңдау мүмкіндігі бар string типті тегін тарифтік опция)[id=string_list]}
+### Тізімнен мән таңдау мүмкіндігі бар string типті тегін тарифтік опция {params[number=1.1.7;position=prefix;anchor=string_list]}
 
-![pic1](../assets/Option_string_enum_example.png){params[width=55%]}
+<img src="../assets/Option_string_enum_example.png" alt="pic1" class="pp-img--align-left" width="55%" />
 
 ```yaml
 actions:
@@ -234,9 +241,9 @@ schema:
 
 Төменде осы мысалдағы опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні көрсетілген.
 
-### {heading(boolean типті тегін тарифтік опция-константа)[id=boolean_const]}
+### boolean типті тегін тарифтік опция-константа {params[number=1.1.8;position=prefix;anchor=boolean_const]}
 
-![pic1](../assets/Option_bool_const.png){params[width=40%]}
+<img src="../assets/Option_bool_const.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
 ```yaml
 actions:
@@ -260,9 +267,9 @@ schema:
     - `type` — тарифтік опцияның түрі. `boolean` деп көрсетіңіз.
     - `const` — тарифтік опцияның мәні.
 
-### {heading(boolean типті тегін тарифтік опция-ажыратқыш)[id=boolean_switch]}
+### boolean типті тегін тарифтік опция-ажыратқыш {params[number=1.1.9;position=prefix;anchor=boolean_switch]}
 
-![pic1](../assets/Option_bool.png){params[width=50%]}
+<img src="../assets/Option_bool.png" alt="pic1" class="pp-img--align-left" width="50%" />
 
 ```yaml
 actions:
@@ -290,9 +297,9 @@ schema:
 
 Төменде осы мысалдағы опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні көрсетілген.
 
-## {heading(Алдын ала төлемді тарифтік опциялар)[id=prepaid]}
+## Алдын ала төлемді тарифтік опциялар {params[number=1.2;position=prefix;anchor=prepaid]}
 
-### {heading(Өзгеру қадамы бар алдын ала төлемді integer тарифтік опциясы)[id=prepaid-int]}
+### Өзгеру қадамы бар алдын ала төлемді integer тарифтік опциясы {params[number=1.2.1;position=prefix;anchor=prepaid-int]}
 
 Мұнда:
 
@@ -336,9 +343,9 @@ schema:
 
     ![pic1](../assets/Option_int_with_user_step_prepayed3.png)
 
-### {heading(Алдын ала төлемді boolean тарифтік опция-ажыратқыш)[id=prepaid_boolean]}
+### Алдын ала төлемді boolean тарифтік опция-ажыратқыш {params[number=1.2.2;position=prefix;anchor=prepaid_boolean]}
 
-![pic1](../assets/option_bool_paid.png){params[width=90%]}
+<img src="../assets/option_bool_paid.png" alt="pic1" class="pp-img--align-left" width="90%" />
 
 ```yaml
 actions:
@@ -369,15 +376,17 @@ billing:
 
 - `billing` — integer типті бір `cost` мәнінен тұратын тізбек — ажыратқыш белсенді күйде тұрғандағы опцияның құны.
 
-## {heading(integer немесе number типті кейінгі төлемді тарифтік опциясы)[id=postpaid_integer_or_number]}
+## integer немесе number типті кейінгі төлемді тарифтік опциясы {params[number=1.3;position=prefix;anchor=postpaid_integer_or_number]}
 
-{note:warn}
+<warn>
+
+
 
 [Кейінгі төлемді тарифтік опциясына](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push) арналған YAML-файлының атауы қызметіңіз Marketplace-ке жібереді (есептеу арқылы пайдаланылған ресурстар бойынша) метрикаларды жеткізетін API-сұраныстағы `param` мәніне сәйкес болуы тиіс.
 
-{/note}
+</warn>
 
-![pic1](../assets/option_postpayed_ib.png){params[width=75%]}
+<img src="../assets/option_postpayed_ib.png" alt="pic1" class="pp-img--align-left" width="75%" />
 
 ```yaml
 actions:
@@ -409,11 +418,11 @@ schema:
     - `hint` — тарифтік опцияның сипаттамасы (міндетті емес).
     - `type` — тарифтік опцияның түрі. `integer` немесе `number` деп көрсетіңіз.
 
-## {heading(datasource типті тарифтік опциялар)[id=datasource]}
+## datasource типті тарифтік опциялар {params[number=1.4;position=prefix;anchor=datasource]}
 
-### {heading(ВМ түрі)[id=datasource_vm]}
+### ВМ түрі {params[number=1.4.1;position=prefix;anchor=datasource_vm]}
 
-![pic1](../assets/Option_datasource_flavor.png){params[width=45%]}
+<img src="../assets/Option_datasource_flavor.png" alt="pic1" class="pp-img--align-left" width="45%" />
 
 ```yaml
 actions:
@@ -440,9 +449,9 @@ schema:
 
 Төменде осы мысалдағы опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні көрсетілген.
 
-### {heading(Қолжетімділік аймағы)[id=datasource_az]}
+### Қолжетімділік аймағы {params[number=1.4.2;position=prefix;anchor=datasource_az]}
 
-![pic1](../assets/Option_datasource_az.png){params[width=45%]}
+<img src="../assets/Option_datasource_az.png" alt="pic1" class="pp-img--align-left" width="45%" />
 
 ```yaml
 actions:
@@ -470,7 +479,7 @@ schema:
 
 Төменде осы мысалдағы опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні көрсетілген.
 
-### {heading(Субжелі)[id=datasource_subnet]}
+### Субжелі {params[number=1.4.3;position=prefix;anchor=datasource_subnet]}
 
 ```yaml
 actions:
@@ -496,11 +505,11 @@ schema:
 
 Төменде осы мысалдағы опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні көрсетілген.
 
-![pic1](../assets/Option_datasource_subnet.png){params[width=40%]}
+<img src="../assets/Option_datasource_subnet.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
-### {heading(Желі)[id=datasource_net]}
+### Желі {params[number=1.4.4;position=prefix;anchor=datasource_net]}
 
-![pic1](../assets/Option_datasource_net.png){params[width=55%]}
+<img src="../assets/Option_datasource_net.png" alt="pic1" class="pp-img--align-left" width="55%" />
 
 ```yaml
 actions:
@@ -535,9 +544,9 @@ schema:
 
 Төменде осы мысалдағы опцияның тарифтік жоспарды конфигурациялау шеберінде қалай көрсетілетіні көрсетілген.
 
-### {heading(Диск)[id=disk]}
+### Диск {params[number=1.4.5;position=prefix;anchor=disk]}
 
-![pic1](../assets/Option_datasource_volume.png){params[width=40%]}
+<img src="../assets/Option_datasource_volume.png" alt="pic1" class="pp-img--align-left" width="40%" />
 
 Диск екі тарифтік опциямен (екі бөлек YAML-файлмен) сипатталады:
 
@@ -592,11 +601,15 @@ schema:
     - `maximum` және `minimum` — ең үлкен және ең кіші мәндер (міндетті емес).
     - `tag` — тег. Мән диск түрін сипаттайтын файлдағыдай болуы тиіс.
 
-    {note:info}
+    <info>
+
+    
 
     Диск өлшемі ГБ-пен өлшенеді.
 
-    {/note}
+    
+
+    </info>
 
     Өзгеру қадамы 1 болатын `integer` түріндегі тарифтік опция арқылы диск өлшемін сипаттау мысалы, `YAML` форматы:
 
@@ -613,8 +626,10 @@ schema:
       tag: disk1
     ```
 
-{note:warn}
+<warn>
+
+
 
 Диск құны бұлттық платформаның тарифтерімен анықталады, сондықтан оны тарифтік опцияның сипаттамасында орнатуға болмайды.
 
-{/note}
+</warn>

@@ -1,6 +1,13 @@
-# {heading(ВМ-ге желіні қосу)[id=iaas-vm-add-net]}
+# ВМ-ге желіні қосу {params[number=1;position=prefix;anchor=iaas-vm-add-net]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Виртуалды машинаны желіге порт арқылы қосуға болады. Порт — ВМ-нің виртуалды желілік картасы, ол үшін келесі мәндер бапталады:
 
@@ -10,13 +17,18 @@
 
 Желілер мен порттар туралы толығырақ [Желілер мен ішкі желілерді басқару](/kz/networks/vnet/instructions/net) және [Порттарды басқару](/kz/networks/vnet/instructions/ports) бөлімдерінен қараңыз.
 
-## {heading(ВМ-ге желіні қосу)[id=iaas-vm-add-net-connect]}
+## ВМ-ге желіні қосу {params[number=1.1;position=prefix;anchor=iaas-vm-add-net-connect]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер → Виртуалды машиналар** бөліміне өтіңіз.
 1. Қажетті ВМ-ні таңдап, **Желілер** қойындысына өтіңіз.
 1. **Қосылым қосу** түймесін басыңыз.
@@ -39,13 +51,14 @@
 
 1. **Сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобаға [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
-### {heading(Бар портқа қосу)[id=iaas-vm-add-net-connect-port]}
+### Бар портқа қосу {params[number=1.1.1;position=prefix;anchor=iaas-vm-add-net-connect-port]}
 
 1. Желіге қосылуда жоспарланған ВМ идентификаторын алыңыз:
 
@@ -77,7 +90,7 @@ OpenStack клиенті [орнатылғанына](/kz/tools-for-using-servic
    openstack port list --server <ВМ_ID>
    ```
 
-### {heading(Жаңа порт құру)[id=iaas-vm-net-create-port]}
+### Жаңа порт құру {params[number=1.1.2;position=prefix;anchor=iaas-vm-net-create-port]}
 
 1. Желілердің және олардың құрамындағы ішкі желілердің тізімін алыңыз:
 
@@ -145,17 +158,21 @@ OpenStack клиенті [орнатылғанына](/kz/tools-for-using-servic
    openstack port list --server <ID_ВМ>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## ВМ желісін жою {params[number=1.2;position=prefix;anchor=iaas-vm-net-delete]}
 
-## {heading(ВМ желісін жою)[id=iaas-vm-net-delete]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлттық есептеулер → Виртуалды машиналар** бөліміне өтіңіз.
 1. Қажетті ВМ-ні таңдап, **Желілер** қойындысына өтіңіз.
 1. Қажетті желі үшін төмендегілердің бірін орындаңыз:
@@ -167,9 +184,10 @@ OpenStack клиенті [орнатылғанына](/kz/tools-for-using-servic
 
 ВМ-ге желі қосылымы жойылады, бірақ бұрын жасалған порт **Қосылмаған** күйінде қалады. Порттарды жою туралы толығырақ [Порттарды басқару](/kz/networks/vnet/instructions/ports) бөлімінен қараңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобаға [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Виртуалды машинаның ID мәнін алыңыз:
@@ -190,6 +208,5 @@ OpenStack клиенті [орнатылғанына](/kz/tools-for-using-servic
    openstack port delete <ИМЯ_ИЛИ_ID_ПОРТА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

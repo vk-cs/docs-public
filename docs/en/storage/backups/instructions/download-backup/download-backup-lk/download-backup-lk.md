@@ -1,17 +1,26 @@
 You can download VM disk backups not only via the management console but also with [OpenStack CLI and API](/en/storage/backups/instructions/download-backup/download-backup-cli-api).
 
-{note:err}
-Do not delete the copy from Cloud Backup after you download it.
-{/note}
+<err>
 
-## {heading({counter(download_backup_lk)}. Download the copy files)[id=download_lk_download]}
+
+Do not delete the copy from Cloud Backup after you download it.
+
+</err>
+
+## 1. Download the copy files {params[anchor=download_lk_download]}
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
 1. Open the required list of backup copies and select the copies to download.
 
-   {tabs}
-   {tab(Created automatically)}
+   <tabs>
+   <tablist>
+   <tab>Created automatically</tab>
+   <tab>Created manually</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Go to the **Automatic** tab.
    1. Click the name of the required plan, or click ![ ](/en/assets/more-icon.svg "inline") for the plan and select **View backups**.
@@ -23,15 +32,21 @@ Do not delete the copy from Cloud Backup after you download it.
       - For full copies (the `_full` suffix), download only this copy.
       - For incremental copies (the `_incremental` suffix), download the entire chain. It includes the base full copy and all incremental copies after it, up to the one you need.
 
-   {/tab}
-   {tab(Created manually)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Go to the **Manual** tab.
    1. Find the required instance in the list.
    1. Click the link in the **Restore points** column for the instance.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required copy and select **Download archive**.
 
@@ -51,11 +66,14 @@ Do not delete the copy from Cloud Backup after you download it.
 
 1. If the VM has several disks, repeat these steps for the copies of each disk.
 
-{note:warn}
-If the download button is unavailable, or the download stops and trying again does not help, [download the copy via OpenStack CLI and API](/en/storage/backups/instructions/download-backup/download-backup-cli-api). You can also contact [technical support](mailto:support@mcs.mail.ru).
-{/note}
+<warn>
 
-## {heading({counter(download_backup_lk)}. Prepare the files for verification)[id=download_lk_prepare_files]}
+
+If the download button is unavailable, or the download stops and trying again does not help, [download the copy via OpenStack CLI and API](/en/storage/backups/instructions/download-backup/download-backup-cli-api). You can also contact [technical support](mailto:support@mcs.mail.ru).
+
+</warn>
+
+## 2. Prepare the files for verification {params[anchor=download_lk_prepare_files]}
 
 1. Move the files of each copy to a separate folder.
 
@@ -73,6 +91,48 @@ If the download button is unavailable, or the download stops and trying again do
 
    The **Volume** column in the list of backups shows the size of the copy, not the disk. Do not use it for the assembly.
 
-## {heading({counter(download_backup_lk)}. Verify the downloaded files)[id=download_lk_check]}
+## 3. Verify the downloaded files {params[anchor=download_lk_check]}
 
-{include(/en/_includes/_backup-download-check.md)[tags=check]}
+
+
+1. Make sure that the folder of each copy contains all five files (`content`, `object_segments`, `volume_segments`, `sha_list`, and `volume_metadata`). To do this, run the command:
+
+   ```console
+   ls -l ./<COPY_FOLDER>/
+   ```
+
+   Here `<COPY_FOLDER>` is the folder that contains the backup copy files.
+
+1. If the `content` file was downloaded in parts (`content1`, `content2`, and so on), join them via natural sorting:
+
+   ```console
+   cat $(ls ./<COPY_FOLDER>/content[0-9]* | sort -V) > ./<COPY_FOLDER>/content
+   ```
+
+   Here `<COPY_FOLDER>` is the folder that contains the backup copy files.
+
+   <warn>
+
+   
+   Do not use the regular `sort` command without the `-V` option. It shuffles the parts of the file and corrupts the disk data.
+   
+
+   </warn>
+
+1. Make sure that the `content` file was downloaded completely. To do this, take the last element in the `object_segments` file. Compare the sum of `object_offset` and `object_length` with the size of the `content` file:
+
+   ```console
+   python3 -I - <<'EOF'
+   import json, os
+   d = "./<COPY_FOLDER>"
+   seg = json.load(open(os.path.join(d, "object_segments")))
+   last = seg[-1]
+   print("by map:", last["object_offset"] + last["object_length"],
+         "file:", os.path.getsize(os.path.join(d, "content")))
+   EOF
+   ```
+
+   Here `<COPY_FOLDER>` is the folder that contains the backup copy files.
+
+   If the numbers do not match, the file was not downloaded completely. Download the copy again.
+

@@ -1,14 +1,8 @@
 {
-  "title": "Gatekeeper",
-  "shortDescription": "Шектеулерді жасау және оларды бақылау үшін кластерде Gatekeeper-ді қалай пайдалану керек",
-  "metaDescription": "Managed Containers сервисінің негізгі ұғымдары мен объектілері. Kubernetes кластерінде шектеулерді жасау және оларды бақылау үшін Gatekeeper-ді қалай пайдалану керегін біліңіз",
-  "sectionTitle": "Gatekeeper",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "0ba39db1-41fd-4b85-ac74-8377de9e4e35"
+    "title": "Gatekeeper",
+    "shortDescription": "Шектеулерді жасау және оларды бақылау үшін кластерде Gatekeeper-ді қалай пайдалану керек",
+    "metaDescription": "Managed Containers сервисінің негізгі ұғымдары мен объектілері. Kubernetes кластерінде шектеулерді жасау және оларды бақылау үшін Gatekeeper-ді қалай пайдалану керегін біліңіз",
+    "sectionTitle": "Gatekeeper",
+    "icon": "",
+    "weight": 4
 }

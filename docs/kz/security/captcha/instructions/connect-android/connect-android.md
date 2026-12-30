@@ -1,19 +1,30 @@
-# {heading(Android мобильді қосымшасына қосылу)[id=captcha-connect-android]}
+# Android мобильді қосымшасына қосылу {params[number=1;position=prefix;anchor=captcha-connect-android]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 1. VK Капча SDK жүктеп алыңыз:
 
-   {tabs}
-
-   {tab(Maven)}
+   <tabs>
+   <tablist>
+   <tab>Maven</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. `dependencyResolutionManagement` немесе `settings.gradle.kts` ішіне Maven репозиторийін қосыңыз:
 
       ```kotlin
       dependencyResolutionManagement {
           repositories {
-              maven(url = "https://artifactory-external.vkpartner.ru/artifactory/vkid-sdk-android/")
+              maven(url = "https://nexus-external.vkteam.ru/repository/maven/")
           }
       }
       ```
@@ -39,26 +50,31 @@
       </application>
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. [бэкендтен](../connect-backend#captcha-connect-backend) капча виджетін іске қосуға арналған сілтемені алыңыз.
 
-1. {linkto(../connect-backend#captcha-connect-backend)[text=бэкендтен]} капча виджетін іске қосуға арналған сілтемені алыңыз.
-
-1. (Қалауыңыз бойынша) Капча локализациясының тілін баптаңыз. Бұл үшін SDK-ның {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-lang)[text=VKCaptcha.setLocale()]} әдісін пайдаланыңыз.
+1. (Қалауыңыз бойынша) Капча локализациясының тілін баптаңыз. Бұл үшін SDK-ның [VKCaptcha.setLocale()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-lang) әдісін пайдаланыңыз.
 
 1. Пайдаланушыны тексеруді SDK әдістерінің бірімен іске қосыңыз:
 
-   - Көрінетін капча үшін {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show)[text=VKCaptcha.openCaptcha()]} әдісін шақырыңыз.
-   - Көрінбейтін капча үшін {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-invisible)[text=VKCaptcha.openInvisibleCaptcha()]} әдісін шақырыңыз. VK Капча SDK тексеруді фондық режимде іске қосады. Егер сервис пайдаланушыны күдікті деп бағаласа, VK Капча SDK автоматты түрде көрінетін капчаны көрсетеді.
+   - Көрінетін капча үшін [VKCaptcha.openCaptcha()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show) әдісін шақырыңыз.
+   - Көрінбейтін капча үшін [VKCaptcha.openInvisibleCaptcha()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-invisible) әдісін шақырыңыз. VK Капча SDK тексеруді фондық режимде іске қосады. Егер сервис пайдаланушыны күдікті деп бағаласа, VK Капча SDK автоматты түрде көрінетін капчаны көрсетеді.
 
-1. Капчадан өту {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result)[text=нәтижесін өңдеңіз]}:
+1. Капчадан өту [нәтижесін өңдеңіз](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result):
 
    - Егер капчадан сәтті өту токені қайтарылса, оны валидациялау үшін бэкендке жіберіңіз.
 
-     {note:info}
-     Егер капчадан сәтті өту токенін қайта алу қажет болса, SDK-ның {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-token)[text=VKCaptcha.getToken()]} әдісін пайдаланыңыз.
-     {/note}
+     <info>
+
+     
+     Егер капчадан сәтті өту токенін қайта алу қажет болса, SDK-ның [VKCaptcha.getToken()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-token) әдісін пайдаланыңыз.
+     
+
+     </info>
 
    - Егер пайдаланушы капчаны жапса, токен бэкендке жіберілмейді. Басқа қателер үшін өңдеуді қосымшада анықтаңыз.
 

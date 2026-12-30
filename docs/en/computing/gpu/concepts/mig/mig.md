@@ -1,17 +1,24 @@
-# {heading(Hardware GPU partitioning with MIG)[id=gpu-concepts-mig]}
+# Hardware GPU partitioning with MIG {params[number=1;position=prefix;anchor=gpu-concepts-mig]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-_MIG (Multi-Instance GPU)_ allows you to partition the memory and compute resources of a single GPU into _MIG devices_ — logical GPUs with a dedicated share of compute resources and memory, isolated at the hardware level according to the {linkto(#gpu-concepts-mig-profiles)[text=MIG profile]} used.
 
-{var(cloud)} supports working with MIG in the {linkto(../../../../kubernetes/k8s/concepts/about#k8s-about)[text=Managed Containers]} service. MIG devices are created through the {linkto(../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-gpu-operator)[text=GPU Operator addon]}, after which they can be assigned to individual pods. For more information about configuring the addon, see the {linkto(../../how-to-guides/gpu-operator#gpu-operator)[text=%text]} guide.
+<info>
 
-### {heading(Limitations)[id=gpu-concepts-mig-limitations]}
 
-- Supported only on certain GPU models. For each supported model, there is a fixed set of {linkto(#gpu-concepts-mig-profiles)[text=MIG profiles]} from which you can create a configuration with its own set of MIG devices.
-- You can change the MIG configuration only when none of the MIG devices are in use. To do this, delete the pods that use them in the {linkto(../../../../kubernetes/k8s/concepts/about#k8s-about)[text=Managed Containers]} cluster. After the configuration is changed, recreate the pods according to the new configuration.
+This article was translated with the help of artificial intelligence.
 
-## {heading(MIG profiles)[id=gpu-concepts-mig-profiles]}
+</info>
+
+_MIG (Multi-Instance GPU)_ allows you to partition the memory and compute resources of a single GPU into _MIG devices_ — logical GPUs with a dedicated share of compute resources and memory, isolated at the hardware level according to the [MIG profile](#gpu-concepts-mig-profiles) used.
+
+VK Cloud supports working with MIG in the [Managed Containers](../../../../kubernetes/k8s/concepts/about#k8s-about) service. MIG devices are created through the [GPU Operator addon](../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-gpu-operator), after which they can be assigned to individual pods. For more information about configuring the addon, see the [ссылка](../../how-to-guides/gpu-operator#gpu-operator) guide.
+
+### Limitations {params[anchor=gpu-concepts-mig-limitations]}
+
+- Supported only on certain GPU models. For each supported model, there is a fixed set of [MIG profiles](#gpu-concepts-mig-profiles) from which you can create a configuration with its own set of MIG devices.
+- You can change the MIG configuration only when none of the MIG devices are in use. To do this, delete the pods that use them in the [Managed Containers](../../../../kubernetes/k8s/concepts/about#k8s-about) cluster. After the configuration is changed, recreate the pods according to the new configuration.
+
+## MIG profiles {params[number=1.1;position=prefix;anchor=gpu-concepts-mig-profiles]}
 
 The resources available to a MIG profile are specified in its name in the `Xg.Ygb` format:
 
@@ -20,7 +27,7 @@ The resources available to a MIG profile are specified in its name in the `Xg.Yg
 
 Some MIG profiles have the `+me` (media extensions) suffix with extended quotas for using media processing technologies: NVDEC, hardware acceleration for JPEG processing, OFA (Optical Flow Accelerator).
 
-## {heading(H200 profiles)[id=gpu-concepts-mig-h200]}
+## H200 profiles {params[number=1.2;position=prefix;anchor=gpu-concepts-mig-h200]}
 
 - `1g.18gb` — Jupyter environments for developers, inference of small neural networks (up to 10–14 billion parameters in INT8), computer vision tasks (object recognition), audio processing.
 - `1g.18gb+me` — H200 profile with an additional quota for media processing using OFA. Similar quotas are available in the `7g.141gb` configuration.
@@ -36,11 +43,16 @@ INT8 and INT4 are model weight quantization formats that save memory:
 
 Detailed specifications are available in the vendor's [official documentation](https://docs.nvidia.com/datacenter/tesla/mig-user-guide/supported-mig-profiles.html#h200-mig-profiles).
 
-{cut(Available combinations with full H200 utilization)}
+<details>
+<summary>Available combinations with full H200 utilization</summary>
 
-{note:info}
+
+<info>
+
+
 In combinations with `1g.18gb`, one such MIG profile can be replaced with `1g.18gb+me`.
-{/note}
+
+</info>
 
 - `7g.141gb`
 
@@ -80,5 +92,4 @@ In combinations with `1g.18gb`, one such MIG profile can be replaced with `1g.18
 - `2 × 1g.35gb` + `5 × 1g.18gb`
 - `3 × 1g.35gb` + `4 × 1g.18gb`
 - `4 × 1g.35gb` + `3 × 1g.18gb`
-
-{/cut}
+</details>

@@ -1,97 +1,141 @@
-# {heading(Istio)[id=mk8s-install-advanced-istio-mk8s]}
+# Istio {params[number=1;position=prefix;anchor=mk8s-install-advanced-istio-mk8s]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дайындық қадамдар)[id=mk8s-install-advanced-istio-mk8s-prepare]}
 
-{include(/kz/_includes/_addon-prep.md)}
+<info>
 
-## {heading(Аддонды орнату)[id=mk8s-install-advanced-istio-mk8s-install]}
 
-{linkto(/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-istio)[text=Istio]} аддоны үшін {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=бірнеше орнату нұсқасы]} қолжетімді.
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tabs}
+</info>
 
-{tab(Стандартты орнату)}
+## Дайындық қадамдар {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-istio-mk8s-prepare]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-istio-mk8s-install]}
+
+[Istio](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-istio) аддоны үшін [бірнеше орнату нұсқасы](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features) қолжетімді.
+
+<tabs>
+<tablist>
+<tab>Стандартты орнату</tab>
+<tab>Бөлінген worker-түйіндерге орнату</tab>
+<tab>Жылдам орнату</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер бар жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атын басыңыз.
     1. **Аддондар** қойындысына өтіңіз.
     1. `istio` аддонының карточкасындағы **Орнату** батырмасын, содан кейін **Аддонды орнату** батырмасын басыңыз.
-    1. Қажет болса, {linkto(#mk8s-install-advanced-istio-mk8s-edit)[text=аддонды баптау кодын]} өңдеңіз (мысалы, аддонның жұмыс режимін өзгерту үшін).
+    1. Қажет болса, [аддонды баптау кодын](#mk8s-install-advanced-istio-mk8s-edit) өңдеңіз (мысалы, аддонның жұмыс режимін өзгерту үшін).
 
-       {note:warn}
+       <warn>
+
+       
        Дұрыс көрсетілмеген баптау коды орнату кезінде қателіктерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-       {/note}
+       
+
+       </warn>
 
     1. **Аддонды орнату** батырмасын басыңыз.
 
        Кластерге аддон орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Қосымша) [Аддонмен жұмыс істеу бойынша Istio ресми құжаттамасымен танысыңыз](https://istio.io/latest/docs/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Бөлінген worker-түйіндерге орнату)}
+
 
 1. Егер бұл әлі жасалмаған болса, аддонды орнату үшін worker-түйіндердің бөлінген тобын дайындаңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер бар жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Тізімнен қажетті кластерді тауып алыңыз.
 
     1. Кластерде аддондар орналастырылатын worker-түйіндердің бөлінген тобы бар екеніне көз жеткізіңіз.
 
-       Егер мұндай топ болмаса — {linkto(../../../manage-node-group#mk8s-manage-node-group-add-group)[text=оны қосыңыз]}.
+       Егер мұндай топ болмаса — [оны қосыңыз](../../../manage-node-group#mk8s-manage-node-group-add-group).
 
-    1. Егер бұл әлі жасалмаған болса, осы түйіндер тобы үшін {linkto(../../../manage-node-group#mk8s-manage-node-group-labels-taints)[text=келесілерді көрсетіңіз]}:
+    1. Егер бұл әлі жасалмаған болса, осы түйіндер тобы үшін [келесілерді көрсетіңіз](../../../manage-node-group#mk8s-manage-node-group-labels-taints):
 
         - Белгіні (label): `addonNodes` кілті, `dedicated` мәні.
         - Шектеуді (taint): `NoSchedule` эффектісі, `addonNodes` кілті, `dedicated` мәні.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер бар жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атын басыңыз.
     1. **Аддондар** қойындысына өтіңіз.
     1. `istio` аддонының карточкасындағы **Орнату** батырмасын, содан кейін **Аддонды орнату** батырмасын басыңыз.
-    1. Қажет болса, {linkto(#mk8s-install-advanced-istio-mk8s-edit)[text=аддонды баптау кодын]} өңдеңіз (мысалы, аддонның жұмыс режимін өзгерту үшін).
+    1. Қажет болса, [аддонды баптау кодын](#mk8s-install-advanced-istio-mk8s-edit) өңдеңіз (мысалы, аддонның жұмыс режимін өзгерту үшін).
 
-       {note:warn}
+       <warn>
+
+       
        Дұрыс көрсетілмеген баптау коды орнату кезінде қателіктерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-       {/note}
+       
+
+       </warn>
 
     1. Қажетті компоненттер үшін аддонды баптау кодында қажетті төзімділіктерді (tolerations) және түйін селекторларын (nodeSelector) көрсетіңіз:
 
-       {tabs}
-
-       {tab(Төзімділіктер)}
+       <tabs>
+       <tablist>
+       <tab>Төзімділіктер</tab>
+       <tab>Түйін селекторлары</tab>
+       </tablist>
+       <tabpanel>
+       
+       
        `pilot` компоненті үшін `tolerations` блогінің мысалы:
        ```yaml
        pilot:
@@ -111,9 +155,12 @@
                memory: 512Mi
        ```
 
-       {/tab}
-
-       {tab(Түйін селекторлары)}
+       
+       
+       </tabpanel>
+       <tabpanel>
+       
+       
        `pilot` компоненті үшін `nodeSelector` блогінің мысалы:
 
        ```yaml
@@ -135,35 +182,45 @@
                memory: 512Mi
        ```
 
-       {/tab}
-
-       {/tabs}
+       
+       
+       </tabpanel>
+       </tabs>
 
     1. **Аддонды орнату** батырмасын басыңыз.
 
        Кластерге аддон орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Қосымша) [Аддонмен жұмыс істеу бойынша Istio ресми құжаттамасымен танысыңыз](https://istio.io/latest/docs/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Жылдам орнату)}
 
-{note:info}
+
+<info>
+
+
 Жылдам орнату кезінде аддонды баптау коды өңделмейді.
-{/note}
+
+</info>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(Жеке кабинет)}
-
-    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
     1. Қажетті кластер бар жобаны таңдаңыз.
     1. **Kubernetes кластерлері → Kubernetes кластерлері** бөліміне өтіңіз.
     1. Қажетті кластердің атын басыңыз.
@@ -173,17 +230,17 @@
 
        Кластерге аддон орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Қосымша) [Аддонмен жұмыс істеу бойынша Istio ресми құжаттамасымен танысыңыз](https://istio.io/latest/docs/).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=mk8s-install-advanced-istio-mk8s-edit]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-istio-mk8s-edit]}
 
 Аддонды баптаудың толық коды өрістер сипаттамасымен бірге [Istio ресми құжаттамасында](https://istio.io/latest/docs/reference/config/istio.operator.v1alpha1/) қолжетімді.
 

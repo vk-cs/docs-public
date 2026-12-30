@@ -1,30 +1,36 @@
-# {heading(Вебхуктерді басқару)[id=s3-instructions-manage-webhook]}
+# Вебхуктерді басқару {params[number=1;position=prefix;anchor=s3-instructions-manage-webhook]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} бакеттен объект қосу немесе жою туралы хабарландыруларды конфигурациялауға мүмкіндік береді.
 
-{note:info}
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Object Storage бакеттен объект қосу немесе жою туралы хабарландыруларды конфигурациялауға мүмкіндік береді.
+
+<info>
+
+
 Әдетте хабарландырулар бірнеше секунд ішінде жеткізіледі, бірақ кейде бұл бір минут немесе одан да көп уақыт алуы мүмкін.
-{/note}
 
-## {heading(Вебхукті қосу)[id=s3-instructions-manage-webhook-add]}
+</info>
 
-{tabs}
+## Вебхукті қосу {params[number=1.1;position=prefix;anchor=s3-instructions-manage-webhook-add]}
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -52,29 +58,24 @@
 
 1. **Добавить hook** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+VK Object Storage қызметіндегі вебхуктер алмасу механизмін [event-driven қосымшасын жасау мысалында](https://habr.com/ru/companies/vk/articles/510110) толығырақ зерттей аласыз.
 
-{var(s3)} қызметіндегі вебхуктер алмасу механизмін [event-driven қосымшасын жасау мысалында](https://habr.com/ru/companies/vk/articles/510110) толығырақ зерттей аласыз.
+## Вебхукті өңдеу {params[number=1.2;position=prefix;anchor=s3-instructions-manage-webhook-edit]}
 
-## {heading(Вебхукті өңдеу)[id=s3-instructions-manage-webhook-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -85,32 +86,27 @@
 
 1. **Webhooks** қойындысына өтіңіз.
 1. Қажетті вебхук үшін ![ ](../../../assets/more-icon.svg "inline") түймесін басып, ![pencil-icon](../../../assets/pencil-icon.svg "inline") **Редактировать hook** тармағын таңдаңыз.
-1. Вебхуктің {linkto(#s3-instructions-manage-webhook-add)[text=параметрлерін]} өңдеңіз.
+1. Вебхуктің [параметрлерін](#s3-instructions-manage-webhook-add) өңдеңіз.
 1. **Өзгерістерді сақтау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Вебхукті жою {params[number=1.3;position=prefix;anchor=s3-instructions-manage-webhook-delete]}
 
-## {heading(Вебхукті жою)[id=s3-instructions-manage-webhook-delete]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
 Бұл топтық операция: қажет болған жағдайда бірнеше вебхукті жалаушалар арқылы таңдап, жоюға болады.
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -127,6 +123,5 @@
 
 1. Жоюды растаңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

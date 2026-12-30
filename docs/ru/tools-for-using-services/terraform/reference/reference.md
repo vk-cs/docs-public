@@ -1,5 +1,3 @@
-# {heading(Справочник Terraform)[id=tools-terraform-reference]}
+# Справочник Terraform {params[number=1;position=prefix;anchor=tools-terraform-reference]}
 
-{ifdef(public)}
 Основные команды Terraform и примеры манифестов.
-{/ifdef}

@@ -1,7 +1,12 @@
-# {heading(Сақтауышқа қосу)[id=s3-connect]}
+# Сақтауышқа қосу {params[number=1;position=prefix;anchor=s3-connect]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
-AWS CLI, файлдық менеджерлер, SDK арқылы {var(s3)}-ке қосу.
-{/ifdef}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+AWS CLI, файлдық менеджерлер, SDK арқылы VK Object Storage-ке қосу.

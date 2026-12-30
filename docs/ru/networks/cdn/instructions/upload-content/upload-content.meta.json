@@ -1,14 +1,8 @@
 {
     "title": "Загрузка контента в CDN",
-      "shortDescription": "Как через личный кабинет загрузить контент в CDN",
-      "metaDescription": "CDN VK Cloud: загрузка контента в CDN через личный кабинет.",
+    "shortDescription": "Как через личный кабинет загрузить контент в CDN",
+    "metaDescription": "CDN VK Cloud: загрузка контента в CDN через личный кабинет.",
     "sectionTitle": "Загрузка контента в CDN",
     "icon": "",
-    "weight": 3,
-    "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2a95e84d-88b0-4166-8c46-b1ff2528edbb"
+    "weight": 3
 }

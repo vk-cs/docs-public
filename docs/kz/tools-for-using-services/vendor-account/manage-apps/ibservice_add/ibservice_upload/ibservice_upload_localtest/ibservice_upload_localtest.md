@@ -1,22 +1,31 @@
-# {heading(Terraform манифесін жергілікті тестілеу)[id=ibservice_upload_localtest]}
+# Terraform манифесін жергілікті тестілеу {params[number=1;position=prefix;anchor=ibservice_upload_localtest]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Жергілікті тестілеуден бұрын OpenStack PID жеткізушілер тізіміне енгізілгеніне көз жеткізіңіз (көбірақ білу үшін — {linkto(../ibservice_upload_prepare#ibservice_upload_prepare)[text=%text]} бөлімін қараңыз).
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Жергілікті тестілеуден бұрын OpenStack PID жеткізушілер тізіміне енгізілгеніне көз жеткізіңіз (көбірақ білу үшін — [Дайындық операциялар](../ibservice_upload_prepare#ibservice_upload_prepare) бөлімін қараңыз).
 
 Жергілікті тестілеу кезінде бар желілердің ішкі желілерін (подсетей) пайдаланыңыз немесе жаңа желі жасап, оның ішкі желісін пайдаланыңыз (көбірақ білу үшін — [Желілер және ішкі желілер](/kz/networks/vnet/instructions/net) бөлімін қараңыз).
 
-{note:err}
+<err>
+
+
 
 Сыртқы желілерді (мысалы, `ext-net` немесе `internet`) және олардың ішкі желілерін пайдалануға тыйым салынады.
 
-{/note}
+</err>
 
 Terraform манифесін `plans/<PLAN_NAME>/deployment/deploy.tf` жергілікті тестілеу үшін:
 
 1. Terraform-ды жергілікті орнатыңыз:
 
-   1. Terraform-ды [{var(cloud)} ресми айнасынан](https://hashicorp-releases.mcs.mail.ru/terraform) жүктеп алыңыз.
+   1. Terraform-ды [VK Cloud ресми айнасынан](https://hashicorp-releases.mcs.mail.ru/terraform) жүктеп алыңыз.
    1. Мұрағатты тағып, `Path` орта айнымалысында тағылған файлға жолды көрсетіңіз.
    1. Terraform сәтті орнатылғанын тексеру үшін `terraform -help` командасын орындаңыз.
 
@@ -51,11 +60,15 @@ Terraform манифесін `plans/<PLAN_NAME>/deployment/deploy.tf` жергі
 1. iVK CS жеткізушісінің плагинін алу үшін [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) мекенжайына хат жіберіңіз. Хатта манифесті жергілікті тестілейтін компьютердің ОС-ын және оның архитектурасын көрсетіңіз (мысалы, amd64 архитектурасындағы Linux).
 1. Terraform үшін CLI конфигурациясының файлы жергілікті компьютерде болмаса немесе ол тазаланған болса, null жеткізушісінің плагинін [Terraform ресми сайтынан](https://hashicorp-releases.mcs.mail.ru/terraform-provider-null/) жүктеп алыңыз.
 
-   {note:info}
+   <info>
+
+   
 
    Terraform үшін CLI конфигурация файлында айналармен және жергілікті жеткізушілермен бір мезгілде жұмыс істеу теңшелген болса, Terraform null жеткізушісінің плагинін автоматты түрде жүктеп алады.
 
-   {/note}
+   
+
+   </info>
 1. `terraform.d` каталогында `plugins` каталогын жасаңыз. `terraform.d` каталогы Terraform орнатылғаннан кейін компьютерде автоматты түрде жасалады, оның жолы ОС-ға байланысты (көбірақ — [Terraform ресми құжаттамасында](https://developer.hashicorp.com/terraform/cli/config/config-file#implied-local-mirror-directories)).
 1. `plugins` каталогында келесі каталогтар құрылымын жасаңыз:
 
@@ -94,18 +107,26 @@ Terraform манифесін `plans/<PLAN_NAME>/deployment/deploy.tf` жергі
    * `<PROVIDER_VERSION>` — жеткізуші плагиннің нұсқасы. Мән плагин файлының атынан анықталады. Мысалы, `terraform-provider-vkcs_0.4.2` плагині үшін нұсқа `0.4.2` тең, `terraform-provider-null_v3.2.1_x5` плагині үшін — `3.2.1`.
    * `<OPERATING_SYSTEM>` — компьютердің ОС-ы. Мәнді анықтау үшін `terraform --version` командасын орындаңыз. Команда шығысында Terraform-дың ағымдағы нұсқасы және архитектурасы бар ОС көрсетіледі.
 
-      {caption(Жауап мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Жауап мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```console
       Terraform v1.5.4
       on linux_amd64
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       Жоғарыда келтірілген мысалда `<OPERATING_SYSTEM>` мәні `linux_amd64` тең.
 
 1. Жүктелген жеткізушілердің плагиндерін сәйкес `<OPERATING_SYSTEM>` каталогтарына орналастырыңыз.
 
-   {caption(`/home/user_name/.terraform.d/plugins` каталогының құрылымының мысалы, amd64 архитектурасындағы Linux ОС үшін)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">`/home/user_name/.terraform.d/plugins` каталогының құрылымының мысалы, amd64 архитектурасындағы Linux ОС үшін</div>
+   <div class="pp-caption-block__content">
+
    ```txt
    /home/user_name/.terraform.d
    │
@@ -129,7 +150,9 @@ Terraform манифесін `plans/<PLAN_NAME>/deployment/deploy.tf` жергі
                        └── linux_amd64
                            └── terraform-provider-vkcs_0.4.2
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Манифестті тестілеу үшін жұмыс каталогын жасаңыз.
 1. Жұмыс каталогында `auth.tf` файлын жасаңыз.
 1. `auth.tf` файлында пайдаланылатын жеткізушілерді сипаттаңыз.

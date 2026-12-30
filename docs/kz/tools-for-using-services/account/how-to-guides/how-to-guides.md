@@ -1,5 +1,12 @@
-# {heading(Практикалық нұсқаулықтар)[id=tools-account-how-to-guides]}
+# Практикалық нұсқаулықтар {params[number=1;position=prefix;anchor=tools-account-how-to-guides]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} жеке кабинет қызметін пайдалану сценарийлері.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud жеке кабинет қызметін пайдалану сценарийлері.

@@ -36,14 +36,16 @@ To create a bucket in the VK Cloud panel:
 2.  Press the **Add** button.
 3.  Select the type of bucket to create and enter a DNS-compatible name.
 
-## {heading(Removing a bucket)[id=removing_a_bucket]}
+## Removing a bucket {params[anchor=removing_a_bucket]}
 
 Deleting a bucket after cleaning it is possible in the general list of buckets of the VK Object Storage service. To delete one bucket, you can use the delete button against the bucket, and to delete several elements, you can select using the checkbox to the left of the buckets.
 
-{note:warn}
+<warn>
+
+
 
 The bucket with the Backup storage class cannot be deleted. You can delete the objects it contains through the backup service. Deletion of backups can be delayed, therefore, if there are backup objects in it, you should wait until the delete backup operation is completed.
 
-{/note}
+</warn>
 
 After deleting backups, the **Backup** bucket may be empty. It is required by VK Object Storage for further work with backup plans in the project.

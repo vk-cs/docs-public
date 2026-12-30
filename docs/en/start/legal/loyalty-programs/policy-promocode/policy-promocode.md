@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is an agreement between Digital Cloud LLC (hereinafter — the "Company", the "Contractor") and You (hereinafter — the "Customer") in connection with the provision of special conditions for using the VK Cloud Platform when using Promo Codes.
 

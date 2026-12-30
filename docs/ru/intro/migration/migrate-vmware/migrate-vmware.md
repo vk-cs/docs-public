@@ -1,6 +1,6 @@
-# {heading(Миграция ВМ VMware в {var(cloud)})[id=migration-migrate-vmware]}
+# Миграция ВМ VMware в VK Cloud {params[number=1;position=prefix;anchor=migration-migrate-vmware]}
 
-## {heading(1. Проверьте возможность миграции)[id=migration-migrate-vmware-check]}
+## 1. Проверьте возможность миграции {params[number=1.1;position=prefix;anchor=migration-migrate-vmware-check]}
 
 Виртуальная машина VMware должна соответствовать следующим требованиям:
 
@@ -9,15 +9,23 @@
 - к ВМ подключен хотя бы один диск;
 - ВМ использует эмуляцию BIOS.
 
-{note:info}
+<info>
+
+
 Для миграции ВМ с эмуляцией UEFI используйте [Хайстекс](../migrate-hstx-mr) или перенесите данные на новую виртуальную машину VMware с эмуляцией BIOS.
-{/note}
 
-## {heading(2. Подготовьте ВМ к миграции)[id=migration-migrate-vmware-vm-prepare]}
+</info>
 
-{tabs}
+## 2. Подготовьте ВМ к миграции {params[number=1.2;position=prefix;anchor=migration-migrate-vmware-vm-prepare]}
 
-{tab(Linux)}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [Проверьте](../check-virtio) наличие драйверов VirtIO в системе.
 1. Проверьте наличие гостевого агента QEMU:
@@ -48,9 +56,10 @@
 
 1. [Удалите](https://docs.vmware.com/en/VMware-Tools/12.0.0/com.vmware.vsphere.vmwaretools.doc/GUID-6F7BE33A-3B8A-4C57-9C35-656CE05BE22D.html) VMware Tools, если это ПО установлено.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 1. Проверьте, что обновления операционной системы установлены, и перезагрузите ВМ.
 1. [Установите](https://github.com/virtio-win/virtio-win-pkg-scripts/blob/master/README.md) драйверы VirtIO.
@@ -62,46 +71,57 @@
 
 1. [Удалите](https://docs.vmware.com/en/VMware-Tools/12.0.0/com.vmware.vsphere.vmwaretools.doc/GUID-6F7BE33A-3B8A-4C57-9C35-656CE05BE22D.html) VMware Tools, если это ПО установлено.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(3. Экспортируйте виртуальную машину)[id=migration-migrate-vmware-export]}
+## 3. Экспортируйте виртуальную машину {params[number=1.3;position=prefix;anchor=migration-migrate-vmware-export]}
 
 1. Остановите виртуальную машину.
 
-   {note:info}
+   <info>
+
+   
    Если после удаления VMware Tools подключение к ВМ по SSH или RDP не работает, используйте консоль VMware.
-   {/note}
+   
+
+   </info>
 
 1. Выберите нужную ВМ и выполните экспорт в OVF.
 
    Будут созданы файлы с расширением `.ovf` и `.vmdk` — для дальнейшей работы понадобится файл `.vmdk`.
 
-## {heading(4. Импортируйте образ ВМ в {var(cloud)})[id=migration-migrate-vmware-image-import]}
+## 4. Импортируйте образ ВМ в VK Cloud {params[number=1.4;position=prefix;anchor=migration-migrate-vmware-image-import]}
 
 Для загрузки образа виртуальной машины используйте OpenStack CLI, чтобы избежать возможных ошибок при обработке веб-интерфейсом файлов большого размера.
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в проекте.
+1. Убедитесь, что клиент OpenStack [установлен](../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в проекте.
 1. Конвертируйте файл диска из формата VMDK в RAW:
 
    ```console
    qemu-img convert -f vmdk -O raw <путь_к_файлу.vmdk> <путь_к_файлу.raw>
    ```
 
-1. Загрузите полученный файл образа `.raw` в существующий проект {var(cloud)}.
+1. Загрузите полученный файл образа `.raw` в существующий проект VK Cloud.
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    openstack image create --private --container-format bare --disk-format raw --property store=s3 --file <путь_к_файлу.raw> <название образа>
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    При импорте образа Windows укажите тип шины диска — IDE (параметр `hw_disk_bus`):
 
@@ -109,9 +129,10 @@
    openstack image create --progress --private --container-format bare --disk-format raw <путь_к_файлу.raw> --property store=s3 --property os_type=windows --property hw_disk_bus=ide --min-disk 40 <название образа>
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Если виртуальная машина должна поддерживать резервное копирование, добавьте в команду параметры:
 
@@ -125,41 +146,46 @@
    openstack image list
    ```
 
-   В [личном кабинете](https://msk.cloud.vk.ru/app/) {var(cloud)} список образов находится в разделе **Облачные вычисления → Образы**.
+   В [личном кабинете](https://msk.cloud.vk.ru/app/) VK Cloud список образов находится в разделе **Облачные вычисления → Образы**.
 
-## {heading(5. Создайте виртуальную машину)[id=migration-migrate-vmware-create-vm]}
+## 5. Создайте виртуальную машину {params[number=1.5;position=prefix;anchor=migration-migrate-vmware-create-vm]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>Windows</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux)}
 
-Используйте импортированный образ для {linkto(../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создания ВМ Linux]}:
+
+Используйте импортированный образ для [создания ВМ Linux](../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create):
 
 - при создании ВМ в личном кабинете выберите образ из списка;
 - при создании через OpenStack CLI укажите ID образа в соответствующей команде.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
 
-1. Используйте импортированный образ для {linkto(../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создания промежуточной ВМ Windows]}.
+
+1. Используйте импортированный образ для [создания промежуточной ВМ Windows](../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create).
 1. Добавьте драйвер VirtIO HBA в загрузку Windows.
 
-   1. {linkto(../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create)[text=Создайте диск]} минимального размера и {linkto(../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk)[text=подключите]} его к ВМ.
-   1. {linkto(../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Запустите]} виртуальную машину.
+   1. [Создайте диск](../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create) минимального размера и [подключите](../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk) его к ВМ.
+   1. [Запустите](../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) виртуальную машину.
    1. Запустите установщик VirtIO в режиме `repair`.
-   1. {linkto(../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Остановите]} виртуальную машину.
+   1. [Остановите](../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) виртуальную машину.
 
-1. {linkto(../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create)[text=Создайте образ]} из загрузочного диска ВМ.
+1. [Создайте образ](../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-create) из загрузочного диска ВМ.
 1. Измените тип шины диска нового образа:
 
    ```console
    openstack image set --property hw_disk_bus=virtio <ID нового образа>
    ```
 
-1. {linkto(../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Создайте целевую ВМ Windows]} из нового образа.
+1. [Создайте целевую ВМ Windows](../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) из нового образа.
 1. Удалите промежуточную виртуальную машину, созданную на шаге 1, а также импортированный образ.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

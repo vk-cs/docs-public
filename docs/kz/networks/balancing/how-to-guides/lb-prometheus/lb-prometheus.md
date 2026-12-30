@@ -1,20 +1,30 @@
-# {heading(Балансировщиктерді Prometheus көмегімен мониторингтеу)[id=balancing-lb-prometheus]}
+# Балансировщиктерді Prometheus көмегімен мониторингтеу {params[number=1;position=prefix;anchor=balancing-lb-prometheus]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} балансировщиктері үшін мониторингті баптауға болады — [OpenStack Octavia](https://docs.openstack.org/octavia/latest/) метрикаларын Prometheus көмегімен жинау және экспорттау, сондай-ақ осы метрикаларды Grafana дашбордтарында визуализациялау.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud балансировщиктері үшін мониторингті баптауға болады — [OpenStack Octavia](https://docs.openstack.org/octavia/latest/) метрикаларын Prometheus көмегімен жинау және экспорттау, сондай-ақ осы метрикаларды Grafana дашбордтарында визуализациялау.
 
 Әрі қарай Linux ОС бар ВМ-де орналастырылған Grafana және Prometheus сервистерінің көмегімен балансировщикті мониторингтеуді қалай баптау көрсетіледі. Егер сіздің инфраструктураңызда Grafana және Prometheus ортасы бұрыннан бапталған болса, оны орналастыру мен баптауға қатысты әрекеттерді өткізіп жіберіңіз.
 
-{note:info}
+<info>
+
+
 Prometheus көмегімен мониторинг 2026 жылдың 20 маусымынан кейін жасалған балансировщиктер үшін қолжетімді.
-{/note}
 
-## {heading(Дайындық қадамдар)[id=balancing-lb-prometheus-prep]}
+</info>
 
-1. `octavia` және `neutron` пакеттері бар OpenStack клиентін {linkto(../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack)[text=орнатыңыз]} және жобада аутентификациядан өтіңіз.
-1. Қосымшалар дүкенінен [Grafana](https://kz.cloud.vk.kz/app/services/marketplace/v2/apps/service/e9ec618a-ca38-483b-916c-0c1fce9620be/latest/info) сервисін {linkto(../../../../applications-and-services/marketplace/initial-configuration/grafana-start#marketplace-grafana-start)[text=орналастырыңыз]}. Егер сіз жеке желідегі балансировщик үшін мониторинг баптасаңыз, сервис орналастырылатын ВМ осы балансировщикпен бір подсетьте болуы тиіс. Қосымшалар дүкенінен алынған сервистерде VK Cloud-та жұмыс істеуге арналған базалық баптаулар бұрыннан бар. Қолжетімді баптаулар туралы толығырақ — [Grafana ресми құжаттамасында](https://archive.grafana.com/docs/grafana/v10.0/setup-grafana/configure-grafana/).
-1. Grafana сервисі орнатылған ВМ-ге {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=қосылыңыз]} және оған [Prometheus](https://prometheus.io/) орнатыңыз:
+## Дайындық қадамдар {params[number=1.1;position=prefix;anchor=balancing-lb-prometheus-prep]}
+
+1. `octavia` және `neutron` пакеттері бар OpenStack клиентін [орнатыңыз](../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) және жобада аутентификациядан өтіңіз.
+1. Қосымшалар дүкенінен [Grafana](https://kz.cloud.vk.kz/app/services/marketplace/v2/apps/service/e9ec618a-ca38-483b-916c-0c1fce9620be/latest/info) сервисін [орналастырыңыз](../../../../applications-and-services/marketplace/initial-configuration/grafana-start#marketplace-grafana-start). Егер сіз жеке желідегі балансировщик үшін мониторинг баптасаңыз, сервис орналастырылатын ВМ осы балансировщикпен бір подсетьте болуы тиіс. Қосымшалар дүкенінен алынған сервистерде VK Cloud-та жұмыс істеуге арналған базалық баптаулар бұрыннан бар. Қолжетімді баптаулар туралы толығырақ — [Grafana ресми құжаттамасында](https://archive.grafana.com/docs/grafana/v10.0/setup-grafana/configure-grafana/).
+1. Grafana сервисі орнатылған ВМ-ге [қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix) және оған [Prometheus](https://prometheus.io/) орнатыңыз:
 
    ```console
    sudo apt update
@@ -23,9 +33,9 @@ Prometheus көмегімен мониторинг 2026 жылдың 20 маус
    cd prometheus-2.45.1.linux-amd64
    ```
 
-## {heading(1. Балансировщик туралы мәліметтерді алыңыз)[id=balancing-lb-prometheus-info]}
+## 1. Балансировщик туралы мәліметтерді алыңыз {params[number=1.2;position=prefix;anchor=balancing-lb-prometheus-info]}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Жобаны таңдаңыз.
 1. **Виртуальные сети** → **Балансировщики нагрузки** бөліміне өтіңіз.
 
@@ -35,7 +45,7 @@ Prometheus көмегімен мониторинг 2026 жылдың 20 маус
 1. **IP-адреса** блогында балансировщиктің IP-адрестерін тауып, жазыңыз.
 1. **Информация о балансировщике** блогында балансировщиктің ID-сын тауып, жазыңыз.
 
-## {heading(2. Prometheus Listener жасаңыз)[id=balancing-lb-prometheus-listener]}
+## 2. Prometheus Listener жасаңыз {params[number=1.3;position=prefix;anchor=balancing-lb-prometheus-listener]}
 
 Команданы орындаңыз:
 
@@ -47,9 +57,9 @@ openstack loadbalancer listener create \
     <ID_БАЛАНСИРОВЩИКА>
 ```
 
-## {heading(3. Prometheus-пен интеграцияны орындаңыз)[id=balancing-lb-prometheus-integration]}
+## 3. Prometheus-пен интеграцияны орындаңыз {params[number=1.4;position=prefix;anchor=balancing-lb-prometheus-integration]}
 
-1. Prometheus орнатылған ВМ-ге {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=қосылыңыз]}.
+1. Prometheus орнатылған ВМ-ге [қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix).
 1. Prometheus баптаулар файлын ашыңыз:
 
    ```console
@@ -77,11 +87,14 @@ openstack loadbalancer listener create \
    systemctl restart prometheus
    ```
 
-## {heading(4. Grafana-ға Octavia дашбордын қосыңыз)[id=balancing-lb-dashboard]}
+## 4. Grafana-ға Octavia дашбордын қосыңыз {params[number=1.5;position=prefix;anchor=balancing-lb-dashboard]}
 
-{note:info}
+<info>
+
+
 Бапталған Octavia дашбордының мысалы [Grafana ресми сайтында](https://grafana.com/grafana/dashboards/15828-openstack-octavia-amphora-load-balancer/) қолжетімді.
-{/note}
+
+</info>
 
 1. Grafana-ға авторизациялануыңыз.
 1. Егер бұрын жасалмаса, Grafana-ға Prometheus деректер көзін қосыңыз:
@@ -101,6 +114,6 @@ openstack loadbalancer listener create \
    1. **Dashboards → Browse** бөліміне өтіңіз.
    1. **OpenStack Octavia Amphora Load Balancer** дашбордының бетін ашыңыз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=balancing-lb-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.6;position=prefix;anchor=balancing-lb-delete]}
 
-Grafana және Prometheus орнатылған жұмыс істеп тұрған ВМ есептеу ресурстарын тұтынады. Егер ол сізге қажет болмаса, оны {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=жойыңыз]}.
+Grafana және Prometheus орнатылған жұмыс істеп тұрған ВМ есептеу ресурстарын тұтынады. Егер ол сізге қажет болмаса, оны [жойыңыз](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).

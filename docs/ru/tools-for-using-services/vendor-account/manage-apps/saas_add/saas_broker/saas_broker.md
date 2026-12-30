@@ -1,20 +1,28 @@
-# {heading(Брокер для SaaS-приложения)[id=saas_broker]}
+# Брокер для SaaS-приложения {params[number=1;position=prefix;anchor=saas_broker]}
 
 Магазин взаимодействует с сервисом с помощью брокера.
 
-Разработайте брокер для SaaS-приложения по протоколу VK OSB. Чтобы получить протокол VK OSB, отправьте письмо на [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com). Брокер должен реализовывать методы, описывающие жизненный цикл инстансов сервиса ({linkto(#pic_saas_broker)[text=рисунок %number]}).
+Разработайте брокер для SaaS-приложения по протоколу VK OSB. Чтобы получить протокол VK OSB, отправьте письмо на [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com). Брокер должен реализовывать методы, описывающие жизненный цикл инстансов сервиса ([рисунок 1](#pic_saas_broker)).
 
-{caption(Рисунок {counter(pic)[id=numb_pic_saas_broker]} — Взаимодействие брокера с магазином и SaaS-приложением)[align=center;position=under;id=pic_saas_broker;number={const(numb_pic_saas_broker)} ]}
-![pic1](../../assets/SaaS_broker.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_saas_broker" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../assets/SaaS_broker.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 1 — Взаимодействие брокера с магазином и SaaS-приложением</div>
+</div>
 
 В брокере должна быть настроена basic-аутентификация по безопасному протоколу HTTPS c сертификатом, выданным доверенным центром сертификации.
 
-{note:err}
+<err>
+
+
 
 Использование самоподписанных сертификатов запрещено.
 
-{/note}
+</err>
 
 Брокер можно разработать на основе шаблона, в котором уже реализовано взаимодействие между магазином и брокером. Шаблон необходимо доработать описанием взаимодействия брокера с конкретным SaaS-приложением.
 
@@ -52,11 +60,14 @@
 1. Интегрируйте клиент в сервисный менеджер.
 1. Настройте аутентификацию в брокере.
 
-Если в SaaS-приложении есть постоплатные тарифные опции и метрики по ним собираются по pull-модели (подробнее — в разделе {linkto(../../concepts/about#xaas_billing)[text=%text]}), выполните дополнительные действия:
+Если в SaaS-приложении есть постоплатные тарифные опции и метрики по ним собираются по pull-модели (подробнее — в разделе [Тарификация](../../concepts/about#xaas_billing)), выполните дополнительные действия:
 
 1. В сервисном менеджере реализуйте метод для получения отчета по фактически использованным ресурсам SaaS-приложения. В ответе на запрос брокер должен передать магазину отчет.
 
-   {caption(Пример отчета о фактически использованных ресурсах SaaS-приложения)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример отчета о фактически использованных ресурсах SaaS-приложения</div>
+   <div class="pp-caption-block__content">
+
    ```json
    {
      "batch_id": 35,
@@ -109,7 +120,9 @@
      ]
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Здесь:
 

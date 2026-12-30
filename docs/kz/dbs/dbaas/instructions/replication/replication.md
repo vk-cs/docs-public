@@ -1,6 +1,13 @@
-# {heading(Репликациялар)[id=dbaas-replication]}
+# Репликациялар {params[number=1;position=prefix;anchor=dbaas-replication]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Cloud Databases сервисі `master-replica` конфигурациясында жасалған бұрыннан бар ДҚ-ларға репликаларды қосуға мүмкіндік береді.
 

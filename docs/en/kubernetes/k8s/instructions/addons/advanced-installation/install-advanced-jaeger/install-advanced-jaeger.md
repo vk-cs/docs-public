@@ -1,6 +1,6 @@
 As part of the [add-on](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-jaeger) there is [Jaeger collector](https://www.jaegertracing.io/docs/latest/architecture/#collector), which requires storage to work. As a [storage backend](https://www.jaegertracing.io/docs/latest/deployment/#span-storage-backends) the Jaeger add-on from VK Cloud uses Elasticsearch, which is deployed in the form of several replicas.
 
-## {heading(Before you begin)[id=k8s-install-advanced-jaeger-prep]}
+## Before you begin {params[anchor=k8s-install-advanced-jaeger-prep]}
 
 1. Review the [system requirements](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-available) of the add-on to make sure you have enough resources to install it.
 
@@ -8,19 +8,29 @@ As part of the [add-on](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k
 
 1. (Optional) Perform [manual scaling](/en/kubernetes/k8s/instructions/scale#scale_worker_nodes) of worker node groups or set up [automatic scaling](/en/kubernetes/k8s/instructions/scale#autoscale_worker_nodes).
 
-## {heading(Installing add-on)[id=installing_addon]}
+## Installing add-on {params[anchor=installing_addon]}
 
 [Several installation options](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-install-features) are available for the add-on.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Standard installation</tab>
+<tab>Installation on dedicated worker nodes</tab>
+<tab>Quick installation</tab>
+</tablist>
+<tabpanel>
 
-{tab(Standard installation)}
+
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -38,31 +48,46 @@ As part of the [add-on](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k
       - you need a non-standard number of Elasticsearch replicas;
       - the master nodes and worker nodes are located in different availability zones.
 
-      {note:warn}
+      <warn>
+
+      
 
       Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-      {/note}
+      
+
+      </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{include(/en/_includes/_jaeger_install_optional.md)}
 
-{/tab}
+1. (Optional) [Connect to the Query UI](/en/kubernetes/mk8s/connect/addons-ui).
+1. (Optional) [Review](/en/kubernetes/mk8s/how-to-guides/jaeger) a how-to guide on using Jaeger with the HotROD microservice demo application. The guide demonstrates:
 
-{tab(Installation on dedicated worker nodes)}
+   - How to integrate OpenTelemetry into a microservice application so that it sends the data required for query tracing to Jaeger.
+   - How to visualize and interpret the data collected by Jaeger using Query UI.
+
+</tabpanel>
+<tabpanel>
+
+
 
 1. Prepare a dedicated group of worker nodes to install the add-on, if it has not already been done:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -78,15 +103,20 @@ As part of the [add-on](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k
       - **Kubernetes labels**: key `addonNodes`, value `dedicated`.
       - **Node taints**: effect `NoSchedule`, key `addonNodes`, value `dedicated`.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -106,9 +136,14 @@ As part of the [add-on](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k
 
    1. Set the necessary tolerations and nodeSelector in the add-on settings code:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Tolerations</tab>
+      <tab>nodeSelector</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Tolerations)}
+      
             
       ```yaml
       tolerations:
@@ -125,9 +160,12 @@ As part of the [add-on](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k
       - `collector.tolerations`;
       - `query.tolerations`.
 
-      {/tab}
       
-      {tab(nodeSelector)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```yaml
       nodeSelector:
@@ -141,31 +179,45 @@ As part of the [add-on](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k
       - `collector.nodeSelector`;
       - `query.nodeSelector`.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
 
       Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-      {/note}
+      
+
+      </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{include(/en/_includes/_jaeger_install_optional.md)}
 
-{/tab}
+1. (Optional) [Connect to the Query UI](/en/kubernetes/mk8s/connect/addons-ui).
+1. (Optional) [Review](/en/kubernetes/mk8s/how-to-guides/jaeger) a how-to guide on using Jaeger with the HotROD microservice demo application. The guide demonstrates:
 
-{tab(Quick installation)}
+   - How to integrate OpenTelemetry into a microservice application so that it sends the data required for query tracing to Jaeger.
+   - How to visualize and interpret the data collected by Jaeger using Query UI.
 
-{note:info}
+</tabpanel>
+<tabpanel>
+
+
+
+<info>
+
+
 
 To install the add-on in this way, it is necessary that the master nodes and the worker nodes are in the same availability zone.
 
@@ -173,13 +225,17 @@ During quick installation, the add-on settings code is not edited. Three Elastic
 
 If this does not suit you, perform a **standard installation** or **installation on dedicated worker nodes**.
 
-{/note}
+</info>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -196,27 +252,34 @@ If this does not suit you, perform a **standard installation** or **installation
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{include(/en/_includes/_jaeger_install_optional.md)}
 
-{/tab}
+1. (Optional) [Connect to the Query UI](/en/kubernetes/mk8s/connect/addons-ui).
+1. (Optional) [Review](/en/kubernetes/mk8s/how-to-guides/jaeger) a how-to guide on using Jaeger with the HotROD microservice demo application. The guide demonstrates:
 
-{/tabs}
+   - How to integrate OpenTelemetry into a microservice application so that it sends the data required for query tracing to Jaeger.
+   - How to visualize and interpret the data collected by Jaeger using Query UI.
 
-## {heading(Editing add-on settings code during installation)[id=editing_addon_settings_code_during_installation]}
+</tabpanel>
+</tabs>
+
+## Editing add-on settings code during installation {params[anchor=editing_addon_settings_code_during_installation]}
 
 Editing the add-on code is applicable for standard installation and installation on dedicated worker nodes.
 
 You can find the full add-on settings code along with the description of the fields on [GitHub](https://github.com/jaegertracing/helm-charts/blob/main/charts/jaeger/values.yaml).
 
-{note:err}
+<err>
+
+
 
 Do not delete the `podAnnotations.timestamp` fields or the values set in them. These fields are required for correct installation and operation of the add-on.
 
-{/note}
+</err>
 
 ### Changing the number of Elasticsearch replicas
 
@@ -227,13 +290,15 @@ elasticsearch:
   replicas: <NUMBER_OF_REPLICAS>
 ```
 
-{note:warn}
+<warn>
+
+
 
 Make sure that the number of worker nodes in the cluster is not less than the selected number of replicas.
 
-{/note}
+</warn>
 
-### {heading(Changing Elasticsearch storage settings)[id=k8s-install-advanced-jaeger-edit-elasticsearch]}
+### Changing Elasticsearch storage settings {params[anchor=k8s-install-advanced-jaeger-edit-elasticsearch]}
 
 Elasticsearch replicas are hosted on the worker nodes of the cluster and use [persistent volumes](/en/kubernetes/k8s/reference/pvs-and-pvcs) as a storage. By default, these persistent volumes are located in the same [availability zone](/en/intro/start/concepts/architecture#architecture-az) in which the cluster's worker nodes are located. If the cluster worker nodes and persistent volumes are located in different availability zones, then replicas on these nodes cannot work with volumes.
 

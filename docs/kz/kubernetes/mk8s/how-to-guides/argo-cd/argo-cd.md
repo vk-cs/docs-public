@@ -1,24 +1,31 @@
-# {heading(Argo CD пайдалану)[id=mk8s-argo-cd]}
+# Argo CD пайдалану {params[number=1;position=prefix;anchor=mk8s-argo-cd]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../../concepts/addons-and-settings/addons#mk8s-addons-argo-cd)[text=Argo CD]} аддонын қолданбаларды Git-репозиторийден кластерге GitOps тәсілімен орналастыру үшін пайдаланыңыз: Argo CD репозиторийді бақылайды және кластерді манифестерде сипатталған күйге автоматты түрде келтіреді.
 
-Төменде {var(cloud)} [Қосымшалар дүкенінен](/kz/applications-and-services/marketplace/concepts/about) GitLab CE қалай орналастыру, репозиторийді Argo CD-ге қалай қосу, демо-қолданба қалай жасау және Git-тегі өзгерістердің кластерде автоматты түрде қолданылатынын қалай тексеру көрсетілген. Қосымша, Kgateway көмегімен қолданбаны жалпыға қолжетімді мекенжай бойынша ашуға болады.
+<info>
 
-## {heading(Дайындық қадамдары)[id=mk8s-argo-cd-prepare]}
 
-1. Егер әлі жасалмаған болса, `kubectl` утилитасын {linkto(../../connect/kubectl#mk8s-kubectl)[text=орнатып, баптаңыз]}.
-1. Жобада кластердің бір түйіні мен GitLab CE бар ВМ үшін {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоталар]} жеткілікті екеніне көз жеткізіңіз.
-1. Интернетке қолжетімділігі бар желіні {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=жасаңыз]}. Онда кластер мен GitLab CE орналастырылады. Мысал ретінде `argocd-net` желісі пайдаланылады.
-1. Осы желі үшін жасалған қосалқы желіні қажетті параметрлерді көрсете отырып, {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=өңдеңіз]}. Осы мысалда:
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Argo CD](../../concepts/addons-and-settings/addons#mk8s-addons-argo-cd) аддонын қолданбаларды Git-репозиторийден кластерге GitOps тәсілімен орналастыру үшін пайдаланыңыз: Argo CD репозиторийді бақылайды және кластерді манифестерде сипатталған күйге автоматты түрде келтіреді.
+
+Төменде VK Cloud [Қосымшалар дүкенінен](/kz/applications-and-services/marketplace/concepts/about) GitLab CE қалай орналастыру, репозиторийді Argo CD-ге қалай қосу, демо-қолданба қалай жасау және Git-тегі өзгерістердің кластерде автоматты түрде қолданылатынын қалай тексеру көрсетілген. Қосымша, Kgateway көмегімен қолданбаны жалпыға қолжетімді мекенжай бойынша ашуға болады.
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-argo-cd-prepare]}
+
+1. Егер әлі жасалмаған болса, `kubectl` утилитасын [орнатып, баптаңыз](../../connect/kubectl#mk8s-kubectl).
+1. Жобада кластердің бір түйіні мен GitLab CE бар ВМ үшін [квоталар](../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) жеткілікті екеніне көз жеткізіңіз.
+1. Интернетке қолжетімділігі бар желіні [жасаңыз](../../../../networks/vnet/instructions/net#vnet-net-add). Онда кластер мен GitLab CE орналастырылады. Мысал ретінде `argocd-net` желісі пайдаланылады.
+1. Осы желі үшін жасалған қосалқы желіні қажетті параметрлерді көрсете отырып, [өңдеңіз](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit). Осы мысалда:
 
    - қосалқы желі атауы: `argocd-subnet`;
    - жеке DNS: өшірілген.
 
-## {heading({counter(argo-cd)}. Кластер жасаңыз және Argo CD аддонын орнатыңыз)[id=mk8s-argo-cd-cluster]}
+## 1. Кластер жасаңыз және Argo CD аддонын орнатыңыз {params[number=1.2;position=prefix;anchor=mk8s-argo-cd-cluster]}
 
-1. Келесі параметрлермен кластерді {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=жасаңыз]}:
+1. Келесі параметрлермен кластерді [жасаңыз](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2):
 
    - **Kubernetes нұсқасы**: тізімдегі өзекті нұсқа.
    - **Желі**: бұрын жасалған `argocd-net` желісі және `argocd-subnet` қосалқы желісі.
@@ -30,16 +37,16 @@
      - Қалған параметрлерді әдепкі күйінде қалдырыңыз.
 
 1. Кластер жасалып болғанша күтіңіз.
-1. Әдепкі параметрлермен {linkto(../../instructions/addons/advanced-installation/install-advanced-argo-cd#mk8s-install-advanced-argo-cd)[text=Argo CD аддонын орнатыңыз]}:
+1. Әдепкі параметрлермен [Argo CD аддонын орнатыңыз](../../instructions/addons/advanced-installation/install-advanced-argo-cd#mk8s-install-advanced-argo-cd):
 
    - атаулар кеңістігі: `argocd`;
    - веб-интерфейс сервисінің атауы: `argocd-server`.
 
-1. `kubectl` көмегімен кластерге {linkto(../../connect/kubectl#mk8s-kubectl-check-connection)[text=қосылыңыз]}.
+1. `kubectl` көмегімен кластерге [қосылыңыз](../../connect/kubectl#mk8s-kubectl-check-connection).
 
-## {heading({counter(argo-cd)}. GitLab CE орналастырыңыз)[id=mk8s-argo-cd-gitlab]}
+## 2. GitLab CE орналастырыңыз {params[number=1.3;position=prefix;anchor=mk8s-argo-cd-gitlab]}
 
-1. Қосымшалар дүкенінен келесі сервер және қолжетімділік параметрлерімен {linkto(../../../../applications-and-services/marketplace/initial-configuration/gitlab-start#gitlab-start)[text=GitLab CE сервисін орналастырыңыз]}:
+1. Қосымшалар дүкенінен келесі сервер және қолжетімділік параметрлерімен [GitLab CE сервисін орналастырыңыз](../../../../applications-and-services/marketplace/initial-configuration/gitlab-start#gitlab-start):
 
    1. **Сервер параметрлері** қадамында көрсетіңіз:
 
@@ -55,20 +62,24 @@
 
 1. Сервис статусы **Қосымшалар дүкені → Менің қызметтерім** бөлімінде **Активный** болып өзгергенше күтіңіз. Осыдан кейін поштаға қолжетімділік деректеріне арналған бір реттік сілтемесі бар хат келеді.
 
-   {note:info}
+   <info>
+
+   
    GitLab CE ВМ-ге қарағанда ұзағырақ іске қосылады: сервис белсендірілгеннен кейінгі алғашқы бірнеше минутта веб-интерфейс `502` қатесімен жауап беруі мүмкін.
-   {/note}
+   
+
+   </info>
 
 1. Хаттағы сілтеме бойынша өтіңіз. Ашылған бетте қолжетімділік деректері көрсетіледі:
 
    - `productURL` — GitLab CE веб-интерфейсінің мекенжайы;
    - `gitlabUser` және `gitlabPassword` — GitLab CE әкімшісінің логині мен құпиясөзі.
 
-   Бұл деректерді сақтаңыз: олар GitLab CE-ге кіру және репозиторийді Argo CD-ге қосу үшін қажет болады. Қолжетімділік деректері жоғалған жағдайда жаңаларын {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=генерациялаңыз]}.
+   Бұл деректерді сақтаңыз: олар GitLab CE-ге кіру және репозиторийді Argo CD-ге қосу үшін қажет болады. Қолжетімділік деректері жоғалған жағдайда жаңаларын [генерациялаңыз](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access).
 
 1. Браузерде `productURL` ашыңыз және `gitlabUser` логинімен және `gitlabPassword` құпиясөзімен GitLab CE-ге кіріңіз.
 
-## {heading({counter(argo-cd)}. Манифестері бар репозиторий жасаңыз)[id=mk8s-argo-cd-repo]}
+## 3. Манифестері бар репозиторий жасаңыз {params[number=1.4;position=prefix;anchor=mk8s-argo-cd-repo]}
 
 1. GitLab CE-де `infra` жеке жобасын жасаңыз.
 1. `main` тармағына жобаға келесі құрылымы бар демо-қолданбаны қосыңыз:
@@ -170,7 +181,7 @@
 
 Нәтижесінде репозиторийде демо-қолданба сипатталады: екі репликасы бар `Deployment`, оған қолжетімділік үшін сервис және қолданба беретін беті бар `ConfigMap`.
 
-## {heading({counter(argo-cd)}. Deploy-токен жасаңыз)[id=mk8s-argo-cd-token]}
+## 4. Deploy-токен жасаңыз {params[number=1.5;position=prefix;anchor=mk8s-argo-cd-token]}
 
 Argo CD жеке репозиторийді оқи алуы үшін, ол үшін тек оқуға арналған токен жасаңыз:
 
@@ -184,11 +195,15 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
 
 1. **Create deploy token** түймесін басып, токенді көшіріп алыңыз.
 
-   {note:warn}
-   Токен тек бір рет көрсетіледі. Оны келесі қадамдарда пайдалану үшін сақтаңыз.
-   {/note}
+   <warn>
 
-## {heading({counter(argo-cd)}. Argo CD веб-интерфейсін ашыңыз)[id=mk8s-argo-cd-ui]}
+   
+   Токен тек бір рет көрсетіледі. Оны келесі қадамдарда пайдалану үшін сақтаңыз.
+   
+
+   </warn>
+
+## 5. Argo CD веб-интерфейсін ашыңыз {params[number=1.6;position=prefix;anchor=mk8s-argo-cd-ui]}
 
 Төмендегі пәрмендер `argocd` атаулар кеңістігін және `argocd-server` сервисін пайдаланады. Егер аддонды орнату кезінде бұл мәндер өзгертілген болса, пәрмендерді түзетіңіз.
 
@@ -200,9 +215,13 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
    kubectl -n argocd port-forward svc/argocd-server 8080:443
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Бұл сессияны жаппаңыз, әйтпесе Argo CD веб-интерфейсіне қолжетімділік жоғалады.
-   {/note}
+   
+
+   </warn>
 
 1. Терминалдың бөлек сессиясында әкімші құпиясөзін алыңыз:
 
@@ -219,12 +238,18 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
 
 1. Әкімші құпиясөзін өзгертіңіз. Ол үшін Argo CD веб-интерфейсінде **User Info** бөліміне өтіп, **Update Password** түймесін басыңыз.
 
-## {heading({counter(argo-cd)}. Репозиторийді Argo CD-ге қосыңыз)[id=mk8s-argo-cd-connect-repo]}
+## 6. Репозиторийді Argo CD-ге қосыңыз {params[number=1.7;position=prefix;anchor=mk8s-argo-cd-connect-repo]}
 
 1. Репозиторийді келесі тәсілдердің бірімен қосыңыз:
 
-   {tabs}
-   {tab(Argo CD веб-интерфейсі)}
+   <tabs>
+   <tablist>
+   <tab>Argo CD веб-интерфейсі</tab>
+   <tab>kubectl</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Argo CD веб-интерфейсінде **Settings → Repositories** бөліміне өтіп, **Connect Repo** түймесін басыңыз.
    1. **Choose your connection method** өрісінде `VIA HTTPS` таңдаңыз.
@@ -234,12 +259,16 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
       - **Project**: `default`.
       - **Repository URL**: `<GITLAB_МЕКЕНЖАЙЫ>/<GITLAB_ЛОГИНІ>/infra.git`, мұнда `<GITLAB_МЕКЕНЖАЙЫ>` және `<GITLAB_ЛОГИНІ>` — бұрын сақталған `productURL` және `gitlabUser` мәндері.
       - **Username**: `argocd`.
-      - **Password**: {linkto(#mk8s-argo-cd-token)[text=бұрын жасалған deploy-токен]}.
+      - **Password**: [бұрын жасалған deploy-токен](#mk8s-argo-cd-token).
 
    1. **Connect** түймесін басыңыз.
 
-   {/tab}
-   {tab(kubectl)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Репозиторийге қосылу параметрлері бар құпия жасаңыз:
 
@@ -254,7 +283,7 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
       Мұнда:
 
       - `<GITLAB_МЕКЕНЖАЙЫ>` және `<GITLAB_ЛОГИНІ>` — бұрын сақталған `productURL` және `gitlabUser` мәндері;
-      - `<DEPLOY-ТОКЕН>` — {linkto(#mk8s-argo-cd-token)[text=бұрын жасалған deploy-токен]}.
+      - `<DEPLOY-ТОКЕН>` — [бұрын жасалған deploy-токен](#mk8s-argo-cd-token).
 
    1. Құпияға Argo CD құпияда репозиторий деректері бар екенін анықтайтын белгі қосыңыз:
 
@@ -263,12 +292,14 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
         argocd.argoproj.io/secret-type=repository
       ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Argo CD веб-интерфейсінде **Settings → Repositories** бөлімінде репозиторий үшін `Successful` статусы көрсетілгеніне көз жеткізіңіз.
 
-## {heading({counter(argo-cd)}. Argo CD-де қолданба жасаңыз)[id=mk8s-argo-cd-app]}
+## 7. Argo CD-де қолданба жасаңыз {params[number=1.8;position=prefix;anchor=mk8s-argo-cd-app]}
 
 1. Репозиторий мен кластерді байланыстыратын `Application` нысаны үшін `application.yaml` манифест файлын жасаңыз:
 
@@ -311,7 +342,7 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
 
 Нәтижесінде Argo CD репозиторийдің `apps/demo` каталогын бақылай бастайды және бірнеше минут ішінде кластерде онда сипатталған нысандарды жасайды.
 
-## {heading({counter(argo-cd)}. Қолданбаның жұмысын тексеріңіз)[id=mk8s-argo-cd-check]}
+## 8. Қолданбаның жұмысын тексеріңіз {params[number=1.9;position=prefix;anchor=mk8s-argo-cd-check]}
 
 1. Қолданба күйін тексеріңіз:
 
@@ -341,13 +372,17 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
    kubectl -n demo port-forward deploy/demo 8081:8080
    ```
 
-   {note:info}
+   <info>
+
+   
    `prune` функциясын әрі қарай тексеру кезінде `demo` сервисі кластерден жойылады. Сондықтан байланыс сервиспен бірге үзілмеуі үшін `port-forward` сервисте емес, `Deployment` үшін орындалады.
-   {/note}
+   
+
+   </info>
 
 1. Браузерде `http://localhost:8081` ашыңыз. `demo v1` беті көрсетілуі керек.
 
-## {heading({counter(argo-cd)}. Git-пен автоматты синхрондауды тексеріңіз)[id=mk8s-argo-cd-gitops]}
+## 9. Git-пен автоматты синхрондауды тексеріңіз {params[number=1.10;position=prefix;anchor=mk8s-argo-cd-gitops]}
 
 1. GitLab CE-де `apps/demo/configmap.yaml` файлын өңдеңіз:
 
@@ -365,9 +400,13 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
 
    Пәрмен жаңа коммиттің толық идентификаторын шығарады. Ол GitLab CE-дегі коммиттің қысқа идентификаторынан басталуы керек. Егер бұрынғы ревизия шығарылса, пәрменді кейінірек қайталаңыз.
 
-   {note:info}
+   <info>
+
+   
    Әдепкі бойынша Argo CD репозиторийді үш минут сайын сұрайды. Синхрондау коммиттен кейін бірден іске қосылуы үшін GitLab CE-ден Argo CD-ге вебхукты баптаңыз. Толығырақ [Argo CD ресми құжаттамасында](https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/).
-   {/note}
+   
+
+   </info>
 
 1. Бұрын іске қосылған `port-forward` ашық қалдырып, қолданба бетін сұратыңыз:
 
@@ -391,15 +430,18 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
       Бірнеше минут ішінде Argo CD `demo` сервисін кластерден жояды.
    1. Файл мен жолды репозиторийге қайтарып, өзгерістерге коммит жасаңыз. Бірнеше минут ішінде Argo CD `demo` сервисін қайтадан өзі жасайды.
 
-## {heading({counter(argo-cd)}. (Опционалды) Kgateway көмегімен қолданбаны жалпыға қолжетімді мекенжай бойынша ашыңыз)[id=mk8s-argo-cd-kgateway]}
+## 10. (Опционалды) Kgateway көмегімен қолданбаны жалпыға қолжетімді мекенжай бойынша ашыңыз {params[number=1.11;position=prefix;anchor=mk8s-argo-cd-kgateway]}
 
-Қолданбаны тұрақты мекенжай бойынша ашу үшін {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-kgateway)[text=Kgateway]} аддонын орнатыңыз. Бағыттауды `Gateway` және `HTTPRoute` нысандары сипаттайды. Оларды демо-қолданбасы бар репозиторийге қосасыз, ал Argo CD оларды қалған манифестер сияқты қолданады.
+Қолданбаны тұрақты мекенжай бойынша ашу үшін [Kgateway](../../concepts/addons-and-settings/addons#mk8s-addons-kgateway) аддонын орнатыңыз. Бағыттауды `Gateway` және `HTTPRoute` нысандары сипаттайды. Оларды демо-қолданбасы бар репозиторийге қосасыз, ал Argo CD оларды қалған манифестер сияқты қолданады.
 
-{note:warn}
-`Gateway` нысаны үшін {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=стандартты жүктеме теңгергіші]} және {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip)[text=Floating IP-мекенжайы]} жасалады. Оларды пайдалану {linkto(../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифтеледі]}.
-{/note}
+<warn>
 
-1. Егер әлі жасалмаған болса, {linkto(../../instructions/addons/advanced-installation/install-advanced-kgateway#mk8s-install-advanced-kgateway)[text=Kgateway аддонын орнатыңыз]}.
+
+`Gateway` нысаны үшін [стандартты жүктеме теңгергіші](../../../../networks/balancing/concepts/about#balancing-load-balancer-types) және [Floating IP-мекенжайы](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip) жасалады. Оларды пайдалану [тарифтеледі](../../../../networks/vnet/tariffication#vnet-tariffication).
+
+</warn>
+
+1. Егер әлі жасалмаған болса, [Kgateway аддонын орнатыңыз](../../instructions/addons/advanced-installation/install-advanced-kgateway#mk8s-install-advanced-kgateway).
 1. Репозиторийде `apps/demo/gateway.yaml` файлын жасаңыз. Ол трафиктің кіру нүктесін сипаттайды: `Gateway` нысаны `80` портына HTTP-сұрауларды қабылдайды және өзіне тек сол атаулар кеңістігінен келетін маршруттарға рұқсат береді:
 
    ```yaml
@@ -473,7 +515,7 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
 
    Сәтті жауап қолданбаның жалпыға қолжетімді мекенжай бойынша қолжетімді екенін және `Gateway` мен `HTTPRoute` қоса алғанда, барлық нысандар кластерге Git-тен жеткізілгенін білдіреді.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=mk8s-argo-cd-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.12;position=prefix;anchor=mk8s-argo-cd-delete]}
 
 Жұмыс істеп тұрған кластер тарифтеледі және есептеу ресурстарын тұтынады. Егер Argo CD аддонының жұмысын тексеру үшін жасалған ресурстар сізге енді қажет болмаса, оларды жойыңыз:
 
@@ -489,7 +531,9 @@ Argo CD жеке репозиторийді оқи алуы үшін, ол үш�
    kubectl delete namespace demo
    ```
 
-1. Егер GitLab CE сервисі енді қажет болмаса, оны {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete)[text=жойыңыз]}.
+1. Егер GitLab CE сервисі енді қажет болмаса, оны [жойыңыз](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete).
 
-{include(/kz/_includes/_delete-test-cluster-short.md)}
-1. Егер `argocd-net` желісі енді қажет болмаса, оны {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=жойыңыз]}.
+
+1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+
+1. Егер `argocd-net` желісі енді қажет болмаса, оны [жойыңыз](../../../../networks/vnet/instructions/net#vnet-net-delete).

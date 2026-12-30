@@ -1,24 +1,30 @@
-# {heading(Bucket management)[id=s3-instructions-manage-bucket]}
+# Bucket management {params[number=1;position=prefix;anchor=s3-instructions-manage-bucket]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Viewing the list of buckets)[id=s3-instructions-manage-bucket-view]}
 
-{tabs}
+<info>
 
-{tab(Personal account{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
+This article was translated with the help of artificial intelligence.
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+</info>
 
-{/ifdef}
+## Viewing the list of buckets {params[number=1.1;position=prefix;anchor=s3-instructions-manage-bucket-view]}
 
-{ifdef(s3,s3-pdf)}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>AWS CLI</tab>
+<tab>Golang SDK</tab>
+<tab>Python SDK</tab>
+</tablist>
+<tabpanel>
 
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
 
-{/ifdef}
+
+
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
+
 
 1. Select a project.
 1. Go to the **Object Storage** → **Buckets** section. The list of buckets in the project will open.
@@ -27,34 +33,20 @@
    - Ascending sort order: `a`–`z` / `-` / `.` / `0`–`9`.
    - Descending sort order: `9`–`0` / `.` / `-` / `z`–`a`.
 
-   {note:warn}
+   <warn>
+
+   
    The sorting applies not to the entire list, but only to the part of it displayed on the screen.
-   {/note}
+   
 
-{/tab}
+   </warn>
 
-{ifdef(s3,s3-pdf)}
+</tabpanel>
+<tabpanel>
 
-{tab(File manager)}
 
-{note:warn}
-Here and below we use the file manager "CloudBerry Explorer for Amazon S3". If you use a different file manager, its interface and element names may differ from those used in this instruction.
-{/note}
 
-You can view and configure the properties of {var(s3)} buckets, including versioning settings, tags, default encryption, logging, notifications, and much more.
-
-To view the properties of a bucket using the file manager, follow these steps:
-
-1. On the file manager panel where your project is open, select the desired bucket and open the context menu with the right mouse button. In the context menu, select **Properties**.
-1. In the window that opens, the bucket properties are available for viewing.
-
-{/tab}
-
-{/ifdef}
-
-{tab(AWS CLI)}
-
-1. Install and configure {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} if it is not already installed.
+1. Install and configure [AWS CLI](../../../connect/s3-cli#s3-connect-cli) if it is not already installed.
 1. Run the command in the console:
 
    ```console
@@ -63,17 +55,15 @@ To view the properties of a bucket using the file manager, follow these steps:
 
    Here:
 
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of VK Object Storage. Must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
-     {/ifdef}
+     
 
-   {cut(Example of a command to view the list of buckets)}
+   <details>
+   <summary>Example of a command to view the list of buckets</summary>
+
 
    Example command:
 
@@ -90,16 +80,18 @@ To view the properties of a bucket using the file manager, follow these steps:
    2024-03-18 16:00:57 bucket-4
    ```
 
-   {/cut}
+   
+   </details>
 
 A description of all parameters for the bucket list output command is available in the [official AWS CLI documentation](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/ls.html).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Golang SDK)}
 
-1. Install and configure the {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} for Go if it is not already installed.
-1. Add the {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=connection credentials]} for {var(s3)} to environment variables or a configuration file if this has not been done previously.
+
+1. Install and configure the [SDK](../../../connect/s3-sdk#s3-connect-sdk) for Go if it is not already installed.
+1. Add the [connection credentials](../../../connect/s3-sdk#s3-connect-sdk) for VK Object Storage to environment variables or a configuration file if this has not been done previously.
 1. Add the code to your project:
 
    ```go
@@ -132,8 +124,7 @@ A description of all parameters for the bucket list output command is available 
 		   }
 	   }
    }
-   ```
-   {ifdef(public)} 
+   ``` 
    The values of the `vkCloudHotboxEndpoint` and `defaultRegion` variables must match the account [region](../../../../../tools-for-using-services/account/concepts/regions):
 
    - `vkCloudHotboxEndpoint`:
@@ -145,16 +136,17 @@ A description of all parameters for the bucket list output command is available 
 
       - `ru-msk` — for the Moscow region;
       - `kz-ast` — for the Kazakhstan region.
-   {/ifdef}
+   
 
 The `ListBuckets` command is described in detail in the [official aws-sdk-go library documentation](https://docs.aws.amazon.com/sdk-for-go/api/service/s3/#S3.ListBuckets).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Python SDK)}
 
-1. Install and configure the {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=SDK]} for Python if it is not already installed.
-1. Add the {linkto(../../../connect/s3-sdk#s3-connect-sdk)[text=connection credentials]} for {var(s3)} to environment variables or a configuration file if this has not been done previously.
+
+1. Install and configure the [SDK](../../../connect/s3-sdk#s3-connect-sdk) for Python if it is not already installed.
+1. Add the [connection credentials](../../../connect/s3-sdk#s3-connect-sdk) for VK Object Storage to environment variables or a configuration file if this has not been done previously.
 1. Add the code to your project:
 
    ```python
@@ -168,40 +160,34 @@ The `ListBuckets` command is described in detail in the [official aws-sdk-go lib
    for key in response['Buckets']:
      print(key['Name'])
    ```
-   {ifdef(public)}
-   The value of the `endpoint_url` variable must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   The value of the `endpoint_url` variable must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
    - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
    - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
-   {/ifdef}
+   
 
 The `list_buckets` command is described in detail in the [official boto3 library documentation](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/s3/client/list_buckets.html).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Domain binding)[id=s3-instructions-manage-bucket-domain]}
+## Domain binding {params[number=1.2;position=prefix;anchor=s3-instructions-manage-bucket-domain]}
 
 Binding a domain to a bucket will allow you to access the bucket objects through your domain, as well as use the bucket as a repository for your website.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{tab(Personal account{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+
 
 1. Register a domain with any domain name registrar if this has not been done previously. Only a third-level or higher domain can be bound, for example: `mysite.mycompany.ru`, `my.site.mycompany.ru`.
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
@@ -214,45 +200,127 @@ Binding a domain to a bucket will allow you to access the bucket objects through
 1. In the window that opens, copy the value for the CNAME record of the form `<ИМЯ_БАКЕТА>.<ENDPOINT_ДОМЕН>`. Example record: `mybucket.hb.ru-msk.vkcloud-storage.ru`.
 1. Go to the management console of your domain provider. Add any CNAME record for your domain, and as the record value, add the copied text.
 1. Wait for the changes to take effect. This usually takes 15–20 minutes.
-1. Return to the {ifdef(public)}{var(cloud)}{/ifdef}{ifdef(s3,s3-pdf)}IAM Only{/ifdef} management console. In the **Домен** (Domain) field, enter the name of your domain.
+1. Return to the VK Cloud management console. In the **Домен** (Domain) field, enter the name of your domain.
 
 After binding, the bucket will be available via a link of the form `http://<ИМЯ_БАКЕТА>.<ИМЯ_ДОМЕНА>`, for example `http://mybucket.mysite.mycompany.ru`.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<warn>
 
-{note:warn}
+
 If the bucket name contains a dot, it will only be accessible using the HTTP protocol. To use the HTTPS protocol, install an SSL certificate.
-{/note}
 
-{ifdef(public)}
+</warn>
 
-## {heading(Using CDN)[id=s3-instructions-manage-bucket-cdn]}
 
-{include(../../../_includes/_s3-create-cdn.md)[tags=s3_create_cdn_all,s3_create_cdn_s3]}
+## Using CDN {params[number=1.3;position=prefix;anchor=s3-instructions-manage-bucket-cdn]}
 
-{/ifdef}
 
-## {heading(Synchronizing a local directory with a bucket)[id=s3-instructions-manage-bucket-sync]}
 
-{var(s3)} allows you to synchronize bucket objects and files of a local directory. During synchronization, {var(s3)} checks the presence of the file or object, their size, and the date of the last modification. The comparison occurs at the moment the command or request is executed. Depending on the command or request, the contents of either the bucket or the local directory are updated.
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-### {heading(Updating the local directory to match the bucket)[id=s3-instructions-manage-bucket-sync-local]}
 
-{tabs}
 
-{tab(AWS CLI)}
+1. [Go](https://msk.cloud.vk.ru/app) to the VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the bucket you need. If you don't have a bucket yet, [create one](../../../../../storage/s3/instructions/buckets/create-bucket#s3-instructions-create-bucket).
+1. Go to the **Object Storage** → **Buckets** section.
+1. Go to the bucket settings using one of the following methods:
 
-1. Install and configure {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} if it is not already installed.
+   - Click ![ ](../../../../../assets/more-icon.svg "inline") for the bucket you need and select **Settings**.
+   - Click the name of the bucket you need, then on the bucket page click the **Bucket settings** button.
+
+
+1. Go to the **CDN** tab.
+1. Select the **Use CDN for this bucket** option.
+
+   For the bucket to be able to act as a source for a CDN resource, select the `public-read` ACL when [adding objects to this bucket](../../../../../storage/s3/instructions/objects/upload-object#s3-instructions-upload-object).
+
+
+1. Set up one or more custom domains.
+
+   1. Specify the domains to be used for the CDN. When these domains are accessed for content, the content will be delivered via the CDN.
+
+      You can specify one domain in the **Custom domain** field. Use the fully qualified domain name (FQDN). Don't add the root domain name to it: `cdn.example.com` is valid, but `cdn.example.com.` is not.
+
+      To specify multiple domains, click ![plus-icon](../../../../../assets/plus-icon.svg "inline") **Add domain**. You can remove domains you don't need by clicking the ![trash-icon](../../../../../assets/trash-icon.svg "inline") icon next to them.
+
+
+
+      <warn>
+
+      
+      Once a CDN resource is created, these custom domains cannot be changed.
+      
+
+      </warn>
+
+   1. Save the service domain name that you need to specify in the CNAME record for the domains you specified.
+
+      A hint with this information is provided below.
+
+   1. Add a CNAME record for each custom domain in your DNS zone settings. Use the service domain name as the alias.
+
+      If you use the DNS service from VK Cloud, follow [the instructions](../../../../../networks/dns/instructions/publicdns/records#dns-records-add).
+
+
+      You can also add CNAME records after the CDN resource is created.
+
+1. Select the cache TTL you need from the drop-down list.
+
+   This parameter allows you to cache responses with the following HTTP statuses for the specified time: [200](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/200), [201](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/201), [204](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/204), [206](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/206), [301](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/301), [302](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/302), [303](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/303), [304](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/304), [307](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/307), [308](https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/308).
+
+   Responses with other statuses are not cached.
+
+   (Optional) You can disable caching completely by selecting **Don't cache**.
+
+1. Click **Save changes**.
+1. Wait for the origin group and the CDN resource for the bucket to be created. The created objects will be available in the **CDN** section of the management console.
+1. [Set](../../../../../networks/cdn/instructions/manage-cdn/origin-settings#cdn-origin-settings-host-header) the Host header in the format `<BUCKET_NAME>.<SERVICE_DOMAIN>`.
+
+   Where:
+
+   - `<BUCKET_NAME>` is the name of the VK Object Storage bucket containing the content you need.
+   - `<SERVICE_DOMAIN>` is the VK Object Storage service domain, which must match the [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) of your account:
+     - `hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` for the Moscow region;
+     - `hb.kz-ast.vkcloud-storage.ru` for the Kazakhstan region.
+
+</tabpanel>
+</tabs>
+
+## Synchronizing a local directory with a bucket {params[number=1.4;position=prefix;anchor=s3-instructions-manage-bucket-sync]}
+
+VK Object Storage allows you to synchronize bucket objects and files of a local directory. During synchronization, VK Object Storage checks the presence of the file or object, their size, and the date of the last modification. The comparison occurs at the moment the command or request is executed. Depending on the command or request, the contents of either the bucket or the local directory are updated.
+
+### Updating the local directory to match the bucket {params[number=1.4.1;position=prefix;anchor=s3-instructions-manage-bucket-sync-local]}
+
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. Install and configure [AWS CLI](../../../connect/s3-cli#s3-connect-cli) if it is not already installed.
 1. In the console, go to the local directory that needs to be synchronized with the bucket.
-1. Run the command in the console depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
+1. Run the command in the console depending on the [encryption mode](../../../concepts/encryption#s3-concepts-encryption):
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>No encryption or SSE-S3</tab>
+   <tab>SSE-C</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(No encryption or SSE-S3)}
-
-   Use the command if the objects in the bucket are not encrypted or are encrypted in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode. You do not need to specify a key in the request.
+   Use the command if the objects in the bucket are not encrypted or are encrypted in [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) mode. You do not need to specify a key in the request.
 
    ```console
    aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL>
@@ -261,16 +329,19 @@ If the bucket name contains a dot, it will only be accessible using the HTTP pro
    Here:
 
    - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
-   - `<ENDPOINT_URL>` — endpoint address of {var(s3)}. Must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — endpoint address of VK Object Storage. Must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-C)}
-
-   Use the command if the objects in the bucket are encrypted in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode. You must specify in the request the key that was used to encrypt them.
+   Use the command if the objects in the bucket are encrypted in [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) mode. You must specify in the request the key that was used to encrypt them.
 
    ```console
    aws s3 sync s3://<ИМЯ_БАКЕТА> . --endpoint-url <ENDPOINT_URL> --sse-c AES256 --sse-c-key fileb://<ФАЙЛ_КЛЮЧА>
@@ -279,23 +350,30 @@ If the bucket name contains a dot, it will only be accessible using the HTTP pro
    Here:
 
    - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
-   - `--sse-c AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode for the downloaded objects. Must be specified together with `--sse-c-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+   - `--sse-c AES256` — specifies the [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) encryption mode for the downloaded objects. Must be specified together with `--sse-c-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
 
-     {note:warn}
-     The encryption key is not stored in the {var(s3)} service. If you lose the key, the data cannot be recovered.
-     {/note}
+     <warn>
+
+     
+     The encryption key is not stored in the VK Object Storage service. If you lose the key, the data cannot be recovered.
+     
+
+     </warn>
 
    - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — the encryption key that was used to encrypt the objects. `<ФАЙЛ_КЛЮЧА>` is the path to the file with a 256-bit key.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   <details>
+   <summary>Example of a command to update the local directory to match the bucket</summary>
 
-   {cut(Example of a command to update the local directory to match the bucket)}
 
    Example command:
 
@@ -309,27 +387,37 @@ If the bucket name contains a dot, it will only be accessible using the HTTP pro
    download: s3://example-bucket/my-object.pdf to .\my-object.pdf
    ```
 
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Updating the bucket to match the local directory {params[number=1.4.2;position=prefix;anchor=s3-instructions-manage-bucket-sync-bucket]}
 
-### {heading(Updating the bucket to match the local directory)[id=s3-instructions-manage-bucket-sync-bucket]}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(AWS CLI)}
 
-1. Install and configure {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} if it is not already installed.
+1. Install and configure [AWS CLI](../../../connect/s3-cli#s3-connect-cli) if it is not already installed.
 1. In the console, go to the local directory that needs to be synchronized with the bucket.
-1. Run the command in the console depending on the {linkto(../../../concepts/encryption#s3-concepts-encryption)[text=encryption mode]}:
+1. Run the command in the console depending on the [encryption mode](../../../concepts/encryption#s3-concepts-encryption):
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>No encryption</tab>
+   <tab>SSE-S3</tab>
+   <tab>SSE-C</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-   {tab(No encryption)}
-
-   Use the command if the uploaded objects do not need to be encrypted. The objects will be encrypted only if default SSE-S3 encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the bucket.
+   Use the command if the uploaded objects do not need to be encrypted. The objects will be encrypted only if default SSE-S3 encryption is [enabled](../../buckets/manage-encryption#s3-instructions-manage-encryption) for the bucket.
 
    ```console
    aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL>
@@ -338,16 +426,19 @@ If the bucket name contains a dot, it will only be accessible using the HTTP pro
    Here:
 
    - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-S3)}
-
-   Use the command to encrypt the uploaded objects in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} mode. The encryption keys are managed by {var(s3)}, so you do not need to specify a key.
+   Use the command to encrypt the uploaded objects in [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) mode. The encryption keys are managed by VK Object Storage, so you do not need to specify a key.
 
    ```console
    aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL> --sse AES256
@@ -356,17 +447,20 @@ If the bucket name contains a dot, it will only be accessible using the HTTP pro
    Here:
 
    - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
-   - `--sse AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-s3)[text=SSE-S3]} encryption mode for the uploaded objects: the objects are encrypted with keys managed by {var(s3)}. The parameter is not needed if default encryption is {linkto(../../buckets/manage-encryption#s3-instructions-manage-encryption)[text=enabled]} for the bucket.
+   - `--sse AES256` — specifies the [SSE-S3](../../../concepts/encryption#s3-concepts-encryption-process-sse-s3) encryption mode for the uploaded objects: the objects are encrypted with keys managed by VK Object Storage. The parameter is not needed if default encryption is [enabled](../../buckets/manage-encryption#s3-instructions-manage-encryption) for the bucket.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(SSE-C)}
-
-   Use the command to encrypt the uploaded objects in {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} mode. You must create the encryption key and store it yourself.
+   Use the command to encrypt the uploaded objects in [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) mode. You must create the encryption key and store it yourself.
 
    ```console
    aws s3 sync . s3://<ИМЯ_БАКЕТА> --endpoint-url <ENDPOINT_URL> --sse-c AES256 --sse-c-key fileb://<ФАЙЛ_КЛЮЧА>
@@ -375,23 +469,30 @@ If the bucket name contains a dot, it will only be accessible using the HTTP pro
    Here:
 
    - `<ИМЯ_БАКЕТА>` — bucket name to synchronize the local directory with.
-   - `<ENDPOINT_URL>` — must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — for the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — for the Kazakhstan region.
-   - `--sse-c AES256` — specifies the {linkto(../../../concepts/encryption#s3-concepts-encryption-process-sse-c)[text=SSE-C]} encryption mode for the uploaded objects: the objects are encrypted with the key that you pass in the request. Must be specified together with `--sse-c-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
+   - `--sse-c AES256` — specifies the [SSE-C](../../../concepts/encryption#s3-concepts-encryption-process-sse-c) encryption mode for the uploaded objects: the objects are encrypted with the key that you pass in the request. Must be specified together with `--sse-c-key`. SSE-C requests are only executed over HTTPS, so use an endpoint with the `https://` protocol.
 
-     {note:warn}
-     The encryption key is not stored in the {var(s3)} service. If you lose the key, the data cannot be recovered.
-     {/note}
+     <warn>
+
+     
+     The encryption key is not stored in the VK Object Storage service. If you lose the key, the data cannot be recovered.
+     
+
+     </warn>
 
    - `--sse-c-key fileb://<ФАЙЛ_КЛЮЧА>` — the SSE-C encryption key. `<ФАЙЛ_КЛЮЧА>` is the path to the file with a 256-bit key. AWS CLI will encode the key in Base64 on its own and pass its MD5 hash.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   <details>
+   <summary>Example of a command to update the bucket to match the local directory</summary>
 
-   {cut(Example of a command to update the bucket to match the local directory)}
 
    Example command:
 
@@ -405,43 +506,40 @@ If the bucket name contains a dot, it will only be accessible using the HTTP pro
    upload: .\my-file.svg to s3://example-bucket/my-file.svg
    ```
 
-   {/cut}
+   
+   </details>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a bucket {params[number=1.5;position=prefix;anchor=s3-instructions-manage-bucket-delete]}
 
-## {heading(Deleting a bucket)[id=s3-instructions-manage-bucket-delete]}
 
-{ifdef(public)}
+<warn>
 
-{note:warn}
+
 A bucket with the Backup storage class cannot be deleted. The objects contained in it can be deleted via the backup service.
-{/note}
 
-{/ifdef}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Personal account{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+
 
 This is a group operation: if necessary, you can delete several buckets at once by selecting them using checkboxes.
 
-{ifdef(public)}
 
-1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Log in]} to the IAM Only management console.
-
-{/ifdef}
 
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the desired bucket.
 1. Go to the **Object Storage** → **Buckets** section.
-1. {linkto(../../objects/manage-object#s3-instructions-manage-object-delete)[text=Delete the objects]} from the bucket you want to delete if this has not been done previously.
+1. [Delete the objects](../../objects/manage-object#s3-instructions-manage-object-delete) from the bucket you want to delete if this has not been done previously.
 1. Delete the bucket in one of the following ways:
 
    - Click ![ ](../../../assets/more-icon.svg "inline") for the desired bucket and select **Удалить** (Delete).
@@ -449,26 +547,12 @@ This is a group operation: if necessary, you can delete several buckets at once 
 
 1. Confirm the deletion.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{ifdef(s3,s3-pdf)}
 
-{tab(File manager)}
 
-{note:warn}
-Here and below we use the file manager "CloudBerry Explorer for Amazon S3". If you use a different file manager, its interface and element names may differ from those used in this instruction.
-{/note}
-
-1. On the file manager panel where your project is open, select the desired bucket and open the context menu with the right mouse button. In the context menu, select **Delete**.
-1. Then confirm the deletion in the dialog box by clicking the **Yes** button.
-
-{/tab}
-
-{/ifdef}
-
-{tab(AWS CLI)}
-
-1. Install and configure {linkto(../../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} if it is not already installed.
+1. Install and configure [AWS CLI](../../../connect/s3-cli#s3-connect-cli) if it is not already installed.
 1. Run the command in the console:
 
    ```console
@@ -478,18 +562,16 @@ Here and below we use the file manager "CloudBerry Explorer for Amazon S3". If y
    Here:
 
    - (Optional) `force` — deletes the bucket and all objects in it. Without this parameter, the bucket will only be deleted if it contains no objects.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — the {var(s3)} service domain, must match the account {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=region]}:
+   - `<ENDPOINT_URL>` — the VK Object Storage service domain, must match the account [region](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions):
 
      - `https://hb.vkcloud-storage.ru` or `https://hb.ru-msk.vkcloud-storage.ru` — the domain of the Moscow region;
      - `https://hb.kz-ast.vkcloud-storage.ru` — the domain of the Kazakhstan region.
 
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — endpoint address with the domain name used in your {var(s3)} installation. The name format may differ. To find out the exact link format, contact your administrator.
-     {/ifdef}
+     
 
-   {cut(Example of a command to delete a bucket and all objects in it)}
+   <details>
+   <summary>Example of a command to delete a bucket and all objects in it</summary>
+
 
    Example command:
 
@@ -506,10 +588,10 @@ Here and below we use the file manager "CloudBerry Explorer for Amazon S3". If y
    remove_bucket: example-bucket
    ```
 
-   {/cut}
+   
+   </details>
 
 A description of all parameters of the bucket deletion command is available in the [official AWS CLI documentation](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3/rb.html).
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

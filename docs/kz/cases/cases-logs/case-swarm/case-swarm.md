@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 ## Жабдық конфигурациясы
 
@@ -7,15 +14,17 @@
 - Ubuntu 18.04 LTS x86_64 ОС жүйесіндегі Docker.
 - Ubuntu 18.04 LTS x86_64 ОС жүйесіндегі Elasticsearch және Kibana.
 
-{note:warn}
+<warn>
+
+
 
 Басқа серверлер мен жабдықты пайдаланған кезде сценарийдің кейбір қадамдары төменде сипатталғаннан өзгеше болуы мүмкін.
 
-{/note}
+</warn>
 
 ## Жұмыс сызбасы
 
-![Scheme of work](assets/1575015458286-1575015458286.png){params[width=74%; height=74%; noBorder=true]}
+<img src="assets/1575015458286-1575015458286.png" alt="Scheme of work" class="pp-img--align-left pp-img-noBorder" width="74%" height="74%" />
 
 **Docker Swarm** - бұл кластер режиміндегі Docker. Кластер бір нодтан немесе бірнеше нодтан тұруы мүмкін. Осы сценарий үшін бір нод жеткілікті.
 
@@ -132,11 +141,13 @@ services:
 
 ```
 
-{note:warn}
+<warn>
+
+
 
 `wordpressPASS` параметрін кездейсоқ құпиясөзге ауыстырыңыз.
 
-{/note}
+</warn>
 
 Әр контейнер үшін Fluentd лог-драйвері сипатталған, Fluentd коллекторына фондық қосылу көрсетілген және кейінгі өңдеу үшін (қажет болған жағдайда) қосымша тегтер қойылған.
 
@@ -195,11 +206,13 @@ oejvg6xgzcwj        blog_wordpress      replicated          1/1   �
 
 ## Fluentd орнату
 
-{note:info}
+<info>
+
+
 
 Қолданылатын Fluentd нұсқасы — td-agent 3.5.1-0.
 
-{/note}
+</info>
 
 1. fluentd орнатыңыз:
 

@@ -1,6 +1,13 @@
-# {heading(Создание через веб-интерфейс облачной платформы)[id=ib_image_create_cloud]}
+# Создание через веб-интерфейс облачной платформы {params[number=1;position=prefix;anchor=ib_image_create_cloud]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Чтобы создать образ сервиса через веб-интерфейс облачной платформы:
 
@@ -11,11 +18,15 @@
    1. Нажмите кнопку **Добавить**.
    1. В форме создания ВМ укажите параметры ВМ.
 
-      {note:warn}
+      <warn>
+
+      
 
       ОС должна соответствовать [требованиям к образу сервиса](/en/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/image_based#image_based_req_image).
 
-      {/note}
+      
+
+      </warn>
    1. Подтвердите создание ВМ.
 
 1. Установите программное обеспечение на ВМ:
@@ -36,11 +47,16 @@
 
    1. Если программные пакеты, указанные в [требованиях к образу сервиса](/en/tools-for-using-services/vendor-account/manage-apps/concepts/vendor-preconditions/image_based#image_based_req_image), не установлены на ВМ, установите их.
 
-      {caption(Пример команды для установки `curl` на Ubuntu ОС)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Пример команды для установки `curl` на Ubuntu ОС</div>
+      <div class="pp-caption-block__content">
+
       ```console
       $ sudo apt install curl
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
    1. Установите ПО image-based приложения на ВМ.
    1. Если требуется отправлять метрики в сервис Cloud Monitoring, установите агент мониторинга (подробнее — в разделе [Системные метрики ВМ](../../../ib_cloud_monitoring/ib_cloud_monitoring_vm)).
@@ -116,11 +132,15 @@
       $ sudo sync
       ```
 
-   {note:err}
+   <err>
 
-   Перед публикацией сервиса в магазине образ будет опубликован в облачной платформе (подробнее — в разделе {linkto(../../../ibservice_add/ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image)[text=%text]}). Экземпляры сервиса будут развернуты для пользователей облачной платформы на основе публичного образа. Данные образа будут общедоступными.
+   
 
-   {/note}
+   Перед публикацией сервиса в магазине образ будет опубликован в облачной платформе (подробнее — в разделе [Publishing a service image](../../../ibservice_add/ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image)). Экземпляры сервиса будут развернуты для пользователей облачной платформы на основе публичного образа. Данные образа будут общедоступными.
+
+   
+
+   </err>
 1. Остановите ВМ:
 
    ```console

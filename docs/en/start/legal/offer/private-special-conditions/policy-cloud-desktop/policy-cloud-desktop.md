@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document (hereinafter referred to as the "Agreement") is a license agreement for the use of the computer program "Cloud Desktop" (hereinafter referred to as the "Software") within the "VK Cloud" Platform.
 

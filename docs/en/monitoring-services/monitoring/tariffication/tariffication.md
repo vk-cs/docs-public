@@ -1,5 +1,12 @@
-# {heading(Tariffication)[id=monitoring-tariffication]}
+# Tariffication {params[number=1;position=prefix;anchor=monitoring-tariffication]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The Cloud Monitoring service usage is not charged.

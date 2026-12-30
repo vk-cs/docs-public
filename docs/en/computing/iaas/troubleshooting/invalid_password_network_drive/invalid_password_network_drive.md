@@ -1,10 +1,17 @@
-# {heading(Password issue when connecting a network drive)[id=invalid_password_network_drive]}
+# Password issue when connecting a network drive {params[number=1;position=prefix;anchor=invalid_password_network_drive]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The `Invalid password` error when connecting a network drive may indicate incorrect credentials or access settings.
 
-### {heading(Solution)[id=invalid_password_network_drive-decision]}
+### Solution {params[anchor=invalid_password_network_drive-decision]}
 
 Check the access rules for the file storage:
 
@@ -14,4 +21,4 @@ Check the access rules for the file storage:
 
 For CIFS and SMB protocols, access must be allowed for the user or IP address, and a correct password must be set.
 
-If the problem persists, contact {ifdef(public)}[technical support](/en/contacts){/ifdef}{ifdef(private,private-pg)}the {var(cloud)} administrator{/ifdef}.
+If the problem persists, contact [technical support](/en/contacts).

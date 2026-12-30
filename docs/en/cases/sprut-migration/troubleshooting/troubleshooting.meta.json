@@ -1,14 +1,8 @@
 {
-  "title": "Troubleshooting",
-  "shortDescription": "Description of issues encountered during migration and their solutions",
-  "metaDescription": "Description of issues encountered during migration and their solutions",
-  "sectionTitle": "Troubleshooting",
-  "icon": "",
-  "weight": 11,
-  "uuid": "ea801dd6-72cd-4ca5-9aae-46309b9c6ab5",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Troubleshooting",
+    "shortDescription": "Description of issues encountered during migration and their solutions",
+    "metaDescription": "Description of issues encountered during migration and their solutions",
+    "sectionTitle": "Troubleshooting",
+    "icon": "",
+    "weight": 11
 }

@@ -1,25 +1,32 @@
-# {heading(VPN қосылымын жасау)[id=terraform-vpn]}
+# VPN қосылымын жасау {params[number=1;position=prefix;anchor=terraform-vpn]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мақалада Terraform көмегімен VPN-қосылымын жасау және баптау мысалы келтірілген.
 
 Нұсқаулықтың қадамдарын орындау арқылы сіз:
 
-1. {linkto(#terraform-vpn-create-file)[text=Жасайсыз]} конфигурация файлын.
-1. {linkto(#terraform-vpn-add-net)[text=Қосасыз]} виртуалды желі үшін ресурстар мен деректер көздерін.
-1. {linkto(#terraform-vpn-add-vpn)[text=Қосасыз]} VPN-қосылымы үшін ресурсты.
-1. {linkto(#terraform-vpn-create-connection)[text=Жасайсыз]} қосылған ресурстарды.
+1. [Жасайсыз](#terraform-vpn-create-file) конфигурация файлын.
+1. [Қосасыз](#terraform-vpn-add-net) виртуалды желі үшін ресурстар мен деректер көздерін.
+1. [Қосасыз](#terraform-vpn-add-vpn) VPN-қосылымы үшін ресурсты.
+1. [Жасайсыз](#terraform-vpn-create-connection) қосылған ресурстарды.
 
 Параметрлердің толық сипаттамасы — [Terraform провайдерінің құжаттамасында](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
 ## Дайындық қадамдары
 
-1. {linkto(/kz/tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=Квоталарды]} тексеріңіз. Таңдалған {linkto(/kz/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймақта]} желілерді жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі аймақтарда әр түрлі квоталар қолданылуы мүмкін.
+1. [Квоталарды](/kz/tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) тексеріңіз. Таңдалған [аймақта](/kz/tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) желілерді жасауға жеткілікті ресурс бар екеніне көз жеткізіңіз. Әр түрлі аймақтарда әр түрлі квоталар қолданылуы мүмкін.
 
-   Қажет болған жағдайда квоталарды {linkto(/kz/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=арттырыңыз]}.
+   Қажет болған жағдайда квоталарды [арттырыңыз](/kz/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota).
 
-1. Егер бұрын жасалмаса, {linkto(../../../quick-start#terraform-quick-start)[text=Terraform орнатыңыз және провайдерді баптаңыз]}.
+1. Егер бұрын жасалмаса, [Terraform орнатыңыз және провайдерді баптаңыз](../../../quick-start#terraform-quick-start).
 1. Провайдер баптаулары бар файлды жобамен жұмыс жасайтын каталогқа орналастырыңыз және осы каталогтан команда орындаңыз:
 
     ```console
@@ -27,17 +34,22 @@
     ```
     Terraform инициализациясының аяқталуын күтіңіз.
 
-## {heading({counter(terraform-vpn)}. Конфигурация файлын жасаңыз)[id=terraform-vpn-create-file]}
+## 1. Конфигурация файлын жасаңыз {params[number=1.1;position=prefix;anchor=terraform-vpn-create-file]}
 
 Жобамен жұмыс жасайтын каталогта `vpn.tf` файлын жасаңыз. Бұл файлда жасалатын қосылымның конфигурациясы сипатталады.
 
-## {heading({counter(terraform-vpn)}. Виртуалды желіні қосыңыз)[id=terraform-vpn-add-net]}
+## 2. Виртуалды желіні қосыңыз {params[number=1.2;position=prefix;anchor=terraform-vpn-add-net]}
 
-1. Қолданылатын {linkto(/kz/networks/vnet/concepts/sdn#vnet-sdn)[text=SDN-ге]} байланысты `vpn.tf` файлына төмендегі қойындылардың бірінің мазмұнын көшіріңіз.
+1. Қолданылатын [SDN-ге](/kz/networks/vnet/concepts/sdn#vnet-sdn) байланысты `vpn.tf` файлына төмендегі қойындылардың бірінің мазмұнын көшіріңіз.
 
-    {tabs}
-
-    {tab(Neutron)}
+    <tabs>
+    <tablist>
+    <tab>Neutron</tab>
+    <tab>Sprut</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```hcl
     data "vkcs_networking_network" "extnet" {
@@ -78,9 +90,12 @@
 
     - Деректер көзі (data source): [vkcs_networking_network](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_network.md) — маршрутизатордың публичный IP-мекенжайын алуы және жеке желінің нысандарына Floating IP-мекенжайын бөлу үшін сыртқы желі.
 
-    {/tab}
-
-    {tab(Sprut)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```hcl
     data "vkcs_networking_network" "extnet" {
@@ -129,15 +144,16 @@
 
     - Деректер көзі (data source): [vkcs_networking_network](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_network.md) — публичный IP-мекенжай алу үшін сыртқы желі.
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
 1. Қосылымыңыз үшін баптау мәндерін өңдеңіз.
 
-Terraform көмегімен виртуалды желілерді жасау туралы толығырақ — {linkto(/kz/tools-for-using-services/terraform/how-to-guides/vnet/network#terraform-network)[text=Желілерді жасау]} тәжірибелік нұсқаулығында.
+Terraform көмегімен виртуалды желілерді жасау туралы толығырақ — [Желілерді жасау](/kz/tools-for-using-services/terraform/how-to-guides/vnet/network#terraform-network) тәжірибелік нұсқаулығында.
 
-## {heading({counter(terraform-vpn)}. VPN-қосылымын қосыңыз)[id=terraform-vpn-add-vpn]}
+## 3. VPN-қосылымын қосыңыз {params[number=1.3;position=prefix;anchor=terraform-vpn-add-vpn]}
 
 1. `vpn.tf` файлына VPN-қосылымының баптауларын көшіріңіз:
 
@@ -186,14 +202,17 @@ Terraform көмегімен виртуалды желілерді жасау т
 
     - [vkcs_vpnaas_service](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/vpnaas_service.md) — VK Cloud ішіндегі VPN сервисін басқарады. `router_id` — маршрутизатордың ID-сы параметрін қамтиды. Осы параметрдің мәнін өзгертсеңіз, жаңа сервис жасалады. Бар маршрутизаторды қолдану қажет болса, деректер көзін қолданып, оның ID-сын (`data.vkcs_networking_router.router.id` немесе `data.vkcs_dc_router.router.id`) көрсетіңіз.
 
-      {cut(Мысал)}
+      <details>
+      <summary>Мысал</summary>
+
 
       ```hcl
       data "vkcs_networking_router" "router" {
         name = "router_1"
       }
       ```
-      {/cut}
+      
+      </details>
 
     - [vkcs_vpnaas_ipsec_policy](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/vpnaas_ipsec_policy.md) — VK Cloud ішіндегі ресурс IPSec-саясатын басқарады. `name` — жасалатын саясаттың атауы параметрін қамтиды. Осы параметрдің мәнін өзгертсеңіз, бар саясаттың атауы өзгереді.
 
@@ -225,7 +244,7 @@ Terraform көмегімен виртуалды желілерді жасау т
 
 1. Қосылымыңыз үшін баптау мәндерін өңдеңіз.
 
-## {heading({counter(terraform-vpn)}. VPN-қосылымын жасаңыз)[id=terraform-vpn-create-connection]}
+## 4. VPN-қосылымын жасаңыз {params[number=1.4;position=prefix;anchor=terraform-vpn-create-connection]}
 
 1. `vpn.tf` файлы орналасқан каталогқа өтіңіз.
 1. Конфигурация файлдары дұрыс екеніне және қажетті өзгерістерді қамтитынына көз жеткізіңіз:
@@ -244,7 +263,7 @@ Terraform көмегімен виртуалды желілерді жасау т
 
 1. Операцияның аяқталуын күтіңіз.
 
-## {heading({counter(terraform-vpn)}. Конфигурацияның қолданылуын тексеріңіз)[id=terraform-vpn-check]}
+## 5. Конфигурацияның қолданылуын тексеріңіз {params[number=1.5;position=prefix;anchor=terraform-vpn-check]}
 
 Желі мен инфрақұрылымның сәтті жасалғанына көз жеткізіңіз:
 

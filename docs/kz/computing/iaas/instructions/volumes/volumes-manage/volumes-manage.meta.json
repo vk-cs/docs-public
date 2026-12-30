@@ -1,19 +1,8 @@
 {
-  "title": "Дискілерді басқару",
-  "shortDescription": "Дискілерді қалай басқаруға, диск өлшемін ұлғайтуға, оның түрін өзгертуге немесе дискіні жүктелетін етуге болады",
-  "metaDescription": "",
-  "sectionTitle": "Дискілерді басқару",
-  "icon": "",
-  "weight": 3,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "029a1190-3f10-4810-bbd1-c97881311c99"
+    "title": "Дискілерді басқару",
+    "shortDescription": "Дискілерді қалай басқаруға, диск өлшемін ұлғайтуға, оның түрін өзгертуге немесе дискіні жүктелетін етуге болады",
+    "metaDescription": "",
+    "sectionTitle": "Дискілерді басқару",
+    "icon": "",
+    "weight": 3
 }

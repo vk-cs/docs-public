@@ -1,78 +1,112 @@
-# {heading(PostgreSQL дерекқорлары метрикаларындағы өзгерістер туралы хабарландыруларды баптау)[id=alerting-alerting-db]}
+# PostgreSQL дерекқорлары метрикаларындағы өзгерістер туралы хабарландыруларды баптау {params[number=1;position=prefix;anchor=alerting-alerting-db]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұлттық қосымшалардың тұрақты жұмысын қолдау үшін PostgreSQL дерекқорлары метрикаларының мониторингін және олардағы өзгерістер туралы хабарландыруларды баптаңыз.
 
-## {heading(Дайындық қадамдары)[id=alerting-db-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=alerting-db-prepare]}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. [Жобаны таңдаңыз](/kz/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
-1. {linkto(../../../../dbs/dbaas/instructions/create/create-single-replica#dbaas-create-single-replica)[text=Құрыңыз]} PostgreSQL БД инстансын, егер бұл әлі жасалмаған болса.
+1. [Құрыңыз](../../../../dbs/dbaas/instructions/create/create-single-replica#dbaas-create-single-replica) PostgreSQL БД инстансын, егер бұл әлі жасалмаған болса.
 
-## {heading({counter(alerting-db)}. БД бетіндегі мониторинг деректерін қараңыз)[id=alerting-db-view]}
+## 1. БД бетіндегі мониторинг деректерін қараңыз {params[number=1.2;position=prefix;anchor=alerting-db-view]}
 
-1. {linkto(../../../../dbs/dbaas/monitoring/postgresql#dbaas-monitoring-postgresql-monitoring-data)[text=Қараңыз]} БД инстансы бетіндегі мониторинг деректерін. Келесі метрикаларға назар аударыңыз:
+1. [Қараңыз](../../../../dbs/dbaas/monitoring/postgresql#dbaas-monitoring-postgresql-monitoring-data) БД инстансы бетіндегі мониторинг деректерін. Келесі метрикаларға назар аударыңыз:
 
-   [cols="1,3"]
-   |===
-   |**RAM Used**
-   |Түйіндегі жадтың жалпы көлемінен пайдаланылған жадтың пайызы
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+   </colgroup>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**RAM Used**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Түйіндегі жадтың жалпы көлемінен пайдаланылған жадтың пайызы</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**Current CPU**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Түйін процессоры БД инстансы мен онымен байланысты инфрақұрылымның жұмысын қамтамасыз ететін уақыттың пайызы</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**Current IOWait**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Енгізу-шығару операцияларының аяқталуын күтуге жұмсалған түйін процессоры ресурстарының жалпы көлемінің пайызы</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**Free connections**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Жалпы саннан қолжетімді қосылымдардың пайызы</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">**Disk used**</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Түйіндегі жалпы көлемнен пайдаланылған диск кеңістігінің пайызы</p></td>
+   </tr>
+   </tbody>
+   </table>
 
-   |**Current CPU**
-   |Түйін процессоры БД инстансы мен онымен байланысты инфрақұрылымның жұмысын қамтамасыз ететін уақыттың пайызы
+1. [Қосыңыз](../../../../dbs/dbaas/monitoring/postgresql#dbaas-monitoring-postgresql-add-monitoring-data) оларға жылдам қол жеткізу үшін мониторинг деректерін өз графиктеріңізге.
 
-   |**Current IOWait**
-   |Енгізу-шығару операцияларының аяқталуын күтуге жұмсалған түйін процессоры ресурстарының жалпы көлемінің пайызы
+## 2. Хабарландыруларды баптаңыз {params[number=1.3;position=prefix;anchor=alerting-db-notifications]}
 
-   |**Free connections**
-   |Жалпы саннан қолжетімді қосылымдардың пайызы
+1. [Құрыңыз](../../instructions/notification#alerting-notification-add) бір немесе бірнеше хабарландыру арнасын.
+1. [Құрыңыз](../../instructions/triggers#alerting-triggers-add) келесі параметрлері бар триггерлерді:
 
-   |**Disk used**
-   |Түйіндегі жалпы көлемнен пайдаланылған диск кеңістігінің пайызы
-   |===
-
-1. {linkto(../../../../dbs/dbaas/monitoring/postgresql#dbaas-monitoring-postgresql-add-monitoring-data)[text=Қосыңыз]} оларға жылдам қол жеткізу үшін мониторинг деректерін өз графиктеріңізге.
-
-## {heading({counter(alerting-db)}. Хабарландыруларды баптаңыз)[id=alerting-db-notifications]}
-
-1. {linkto(../../instructions/notification#alerting-notification-add)[text=Құрыңыз]} бір немесе бірнеше хабарландыру арнасын.
-1. {linkto(../../instructions/triggers#alerting-triggers-add)[text=Құрыңыз]} келесі параметрлері бар триггерлерді:
-
-   [cols="1,1,1", options="header"]
-   |===
-   |Метрика атауы
-   |Шекті мән
-   |Сипаттама
-
-   |`mem_used_percent`
-   |`> 85-90%`
-   |Жад жүктемесі жоғары
-
-   |`cpu_usage_user`
-   |`> 90%`
-   |Қосымша шамадан тыс жүктелген
-
-   |`cpu_usage_system`
-   |`> 30%`
-   |Жүйелік шақыруларда мәселелер болуы мүмкін
-
-   |`cpu_usage_iowait`
-   |`> 80%`
-   |Диск операцияларын күту пайызы жоғары
-
-   |`postgresql_free_connections_percent`
-   |`< 10-20%`
-   |БД-ға бос қосылымдар аз қалды
-
-   |`disk_used_percent`
-   |`> 85-90%`
-   |Дискте бос орын аз қалды
-   |===
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 33.3333%;">
+   <col style="width: 33.3333%;">
+   <col style="width: 33.3334%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Метрика атауы</th>
+   <th class="tableblock halign-left valign-top">Шекті мән</th>
+   <th class="tableblock halign-left valign-top">Сипаттама</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`mem_used_percent`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 85-90%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Жад жүктемесі жоғары</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`cpu_usage_user`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 90%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Қосымша шамадан тыс жүктелген</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`cpu_usage_system`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 30%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Жүйелік шақыруларда мәселелер болуы мүмкін</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`cpu_usage_iowait`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 80%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Диск операцияларын күту пайызы жоғары</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`postgresql_free_connections_percent`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`< 10-20%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">БД-ға бос қосылымдар аз қалды</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`disk_used_percent`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">`> 85-90%`</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Дискте бос орын аз қалды</p></td>
+   </tr>
+   </tbody>
+   </table>
 
 Шекті мәнге жеткен кезде инцидент жасалып, көрсетілген хабарландыру арнасына хабарлама жіберіледі.
 
-## {heading({counter(alerting-db)}. Мониторинг деректерін пайдаланыңыз)[id=alerting-db-use]}
+## 3. Мониторинг деректерін пайдаланыңыз {params[number=1.4;position=prefix;anchor=alerting-db-use]}
 
 CPU (**Current CPU**) және жедел жад (**RAM Used**) утилизациясының жоғары көрсеткіштері, диск ішкі жүйесіне түсетін жүктеме (**Disk used**), сондай-ақ дерекқорға түсетін қарқынды немесе біркелкі емес жүктеме (**Current IOWait**) түйіндерге жоғары жүктеме түскенін немесе индекстер мен сұраулардың оңтайландырылмағанын көрсетеді.
 
@@ -90,10 +124,10 @@ CPU (**Current CPU**) және жедел жад (**RAM Used**) утилизац
 
 Ресурстарды пайдалануды оңтайландырыңыз:
 
-- {linkto(../../../../dbs/dbaas/instructions/db-config#dbaas-db-config)[text=Параметр мәнін арттырыңыз]} `max_connections`.
+- [Параметр мәнін арттырыңыз](../../../../dbs/dbaas/instructions/db-config#dbaas-db-config) `max_connections`.
 - Ұзақ транзакциялар болмауы үшін сұрауларды оңтайландырыңыз.
 - Серверге түсетін жүктемені азайту және ресурстарды пайдалануды оңтайландыру үшін [PgBouncer](https://www.pgbouncer.org/) пайдаланыңыз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=alerting-db-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=alerting-db-delete]}
 
-Жайылған БД инстансы {ifdef(public)}{linkto(../../../../dbs/dbaas/tariffication#dbaas-tariffication)[text=тарификацияланады]} және {/ifdef}есептеу ресурстарын тұтынады. Егер ол енді қажет болмаса, {linkto(../../../../dbs/dbaas/instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete)[text=жойыңыз]} оны.
+Жайылған БД инстансы [тарификацияланады](../../../../dbs/dbaas/tariffication#dbaas-tariffication) және есептеу ресурстарын тұтынады. Егер ол енді қажет болмаса, [жойыңыз](../../../../dbs/dbaas/instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete) оны.

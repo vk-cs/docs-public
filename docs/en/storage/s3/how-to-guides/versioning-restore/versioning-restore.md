@@ -1,8 +1,15 @@
-# {heading(Restoring deleted objects using versioning)[id=versioning-restore]}
+# Restoring deleted objects using versioning {params[number=1;position=prefix;anchor=versioning-restore]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-With the {var(s3)} service, you can protect the data in a bucket from accidental deletion and unauthorized modification. To do this, {linkto(../../concepts/versioning#s3-concepts-versioning)[text=versioning]} is used — a mechanism that preserves all versions of an object when it is overwritten or deleted. If an object is deleted by mistake, it can be restored from a previous version.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+With the VK Object Storage service, you can protect the data in a bucket from accidental deletion and unauthorized modification. To do this, [versioning](../../concepts/versioning#s3-concepts-versioning) is used — a mechanism that preserves all versions of an object when it is overwritten or deleted. If an object is deleted by mistake, it can be restored from a previous version.
 
 Versioning also helps protect against ransomware attacks: even if an attacker encrypts or deletes the data, the original versions will remain available in the bucket.
 
@@ -12,10 +19,10 @@ The following data is used as an example below:
 - Object key — `report.txt`.
 - Host name for connection — `https://hb.ru-msk.vkcloud-storage.ru` (for the Moscow region).
 
-## {heading(Preparation steps)[id=versioning-restore-prepare]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=versioning-restore-prepare]}
 
-1. Create an account for the {var(s3)} service, if this has not been done yet:
-   1. [Go to](https://msk.cloud.vk.ru/app) the {var(cloud)} management console.
+1. Create an account for the VK Object Storage service, if this has not been done yet:
+   1. [Go to](https://msk.cloud.vk.ru/app) the VK Cloud management console.
    1. Select a project.
    1. Go to the **Object Storage** → **Аккаунты** section.
    1. Click the **Добавить аккаунт** or **Добавить** button.
@@ -23,14 +30,18 @@ The following data is used as an example below:
    1. Click the **Создать** button.
    1. In the window that opens, copy and save the access key identifier (**Access Key ID**) and the secret key (**Secret Key**).
 
-      {note:warn}
+      <warn>
+
+      
       After closing the window, it will be impossible to restore the secret key. If the key is lost, create a new one.
-      {/note}
+      
 
-1. Make sure that [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) is installed and configured to work with the created {var(s3)} account.
-1. {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Create]} a bucket named `versioning-test-bucket`.
+      </warn>
 
-## {heading(1. Enable bucket versioning)[id=versioning-restore-step1]}
+1. Make sure that [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) is installed and configured to work with the created VK Object Storage account.
+1. [Create](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) a bucket named `versioning-test-bucket`.
+
+## 1. Enable bucket versioning {params[number=1.2;position=prefix;anchor=versioning-restore-step1]}
 
 Enable versioning for the `versioning-test-bucket` bucket by running the command:
 
@@ -43,11 +54,14 @@ aws s3api put-bucket-versioning \
 
 After versioning is enabled, all upload, overwrite, and delete operations on objects in the bucket will preserve previous versions. Each version is assigned a unique identifier (`VersionId`).
 
-{note:info}
-Versioning applies to all objects in the bucket. All object versions are billed and take up storage space. To control the amount of stored data, configure lifecycle rules.
-{/note}
+<info>
 
-## {heading(2. Upload a test object to the bucket)[id=versioning-restore-step2]}
+
+Versioning applies to all objects in the bucket. All object versions are billed and take up storage space. To control the amount of stored data, configure lifecycle rules.
+
+</info>
+
+## 2. Upload a test object to the bucket {params[number=1.3;position=prefix;anchor=versioning-restore-step2]}
 
 1. Create a text file `report.txt` and upload it to the bucket:
 
@@ -72,7 +86,9 @@ Versioning applies to all objects in the bucket. All object versions are billed 
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-    {cut(Example command output)}
+    <details>
+    <summary>Example command output</summary>
+
 
     ```json
     {
@@ -95,11 +111,12 @@ Versioning applies to all objects in the bucket. All object versions are billed 
     }
     ```
 
-    {/cut}
+    
+    </details>
 
 Save the version identifier (`VersionId`) of the desired object version — it will be needed for restoration.
 
-## {heading(3. Delete the object and check the creation of a delete marker)[id=versioning-restore-step3]}
+## 3. Delete the object and check the creation of a delete marker {params[number=1.4;position=prefix;anchor=versioning-restore-step3]}
 
 1. Delete the object from the bucket:
 
@@ -107,7 +124,7 @@ Save the version identifier (`VersionId`) of the desired object version — it w
     aws s3 rm s3://versioning-test-bucket/report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-    With versioning enabled, a regular object deletion does not physically remove it. Instead, a {linkto(../../concepts/versioning#s3-concepts-versioning-delete-marker)[text=delete marker]} is created, which marks the object as deleted.
+    With versioning enabled, a regular object deletion does not physically remove it. Instead, a [delete marker](../../concepts/versioning#s3-concepts-versioning-delete-marker) is created, which marks the object as deleted.
 
 1. Verify that the delete marker has been created:
 
@@ -118,7 +135,9 @@ Save the version identifier (`VersionId`) of the desired object version — it w
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-    {cut(Example command output)}
+    <details>
+    <summary>Example command output</summary>
+
 
     ```json
     {
@@ -149,7 +168,8 @@ Save the version identifier (`VersionId`) of the desired object version — it w
     }
     ```
 
-    {/cut}
+    
+    </details>
 
 1. Make sure that the object is unavailable with a regular request:
 
@@ -157,7 +177,7 @@ Save the version identifier (`VersionId`) of the desired object version — it w
     aws s3 ls s3://versioning-test-bucket/report.txt --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-## {heading(4. Restore the deleted object)[id=versioning-restore-step4]}
+## 4. Restore the deleted object {params[number=1.5;position=prefix;anchor=versioning-restore-step4]}
 
 1. To restore the object, copy the desired version from the bucket, specifying its identifier using the `--version-id` parameter:
 
@@ -183,9 +203,9 @@ Save the version identifier (`VersionId`) of the desired object version — it w
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-## {heading(5. Configure automatic cleanup of old versions)[id=versioning-restore-step5]}
+## 5. Configure automatic cleanup of old versions {params[number=1.6;position=prefix;anchor=versioning-restore-step5]}
 
-With prolonged use of versioning, the number of object versions grows, which increases storage costs. To automatically delete outdated objects, configure {linkto(../../concepts/lifecycleg#s3-concepts-lifecycle-config)[text=lifecycle rules]} for the bucket.
+With prolonged use of versioning, the number of object versions grows, which increases storage costs. To automatically delete outdated objects, configure [lifecycle rules](../../concepts/lifecycleg#s3-concepts-lifecycle-config) for the bucket.
 
 1. Create a `lifecycle.json` file with the lifecycle configuration:
 
@@ -229,7 +249,7 @@ With prolonged use of versioning, the number of object versions grows, which inc
     --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
     ```
 
-## {heading(6. Check that everything works)[id=versioning-restore-check]}
+## 6. Check that everything works {params[number=1.7;position=prefix;anchor=versioning-restore-check]}
 
 1. Make sure that the restored object is available in the bucket:
 
@@ -254,9 +274,9 @@ With prolonged use of versioning, the number of object versions grows, which inc
      --endpoint-url https://hb.ru-msk.vkcloud-storage.ru
    ```
 
-## {heading(Delete unused resources)[id=versioning-restore-delete]}
+## Delete unused resources {params[number=1.8;position=prefix;anchor=versioning-restore-delete]}
 
-The created resources are {linkto(../../tariffication#s3-tariffication)[text=billed]}. If you no longer need them:
+The created resources are [billed](../../tariffication#s3-tariffication). If you no longer need them:
 
-1. {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=Delete the objects]} from the bucket, including all object versions and Delete Markers.
-1. {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Delete the bucket]}.
+1. [Delete the objects](../../instructions/objects/manage-object#s3-instructions-manage-object-delete) from the bucket, including all object versions and Delete Markers.
+1. [Delete the bucket](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).

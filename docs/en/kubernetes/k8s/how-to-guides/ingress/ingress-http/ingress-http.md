@@ -1,22 +1,23 @@
 The Ingress controller can be deployed [in conjunction with the HTTP load balancer](/en/kubernetes/k8s/concepts/network) of the VK Cloud platform. As an example, a simple demo application and an Ingress resource will be deployed to test the operation of the controller.
 
-{note:info}
+<info>
+
+
 
 - It is assumed throughout the document that the NGINX Ingress Controller will be deployed. However, the proposed approaches can be adapted to other Ingress controllers such as Traefik.
 
 - In this Ingress deployment, you need to manually add worker nodes to the load balancer rules. This is true both when manually resizing the worker group and when enabling autoscaling.
 
-{/note}
+</info>
 
 ## Before you begin
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
    When creating the cluster select the **Assign external IP** option.
 
    Select other cluster settings at your discretion.
-
-1. [Make sure](/en/kubernetes/k8s/instructions/addons/manage-addons#viewing_addons) that the NGINX Ingress add-on (`ingress-nginx`) **is not installed** in the cluster. For demonstration purposes, the Ingress controller will be installed manually.
 
 1. [Make sure](/en/kubernetes/k8s/connect/kubectl) that you can connect to the cluster using `kubectl`.
 
@@ -24,7 +25,7 @@ The Ingress controller can be deployed [in conjunction with the HTTP load balanc
 
 1. Install [curl](https://curl.se/docs/) if the utility is not already installed.
 
-## {counter(http)}. Deploy demo applications.
+## 1. Deploy demo applications.
 
 These applications will be accessed through the Ingress controller using the Ingress resource.
 
@@ -62,13 +63,18 @@ deployment.apps/coffee   2/2     2            2           ...
 deployment.apps/tea      3/3     3            3           ...
 ```
 
-## {counter(http)}. Install the Ingress Controller
+## 2. Install the Ingress Controller
 
 1. Add the NGINX Helm repository:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable
@@ -76,24 +82,33 @@ deployment.apps/tea      3/3     3            3           ...
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add nginx-stable https://helm.nginx.com/stable; `
    helm repo update
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the Ingress controller with the `NodePort` service by running the command:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm install nginx-ingress-http nginx-stable/nginx-ingress \
@@ -104,9 +119,12 @@ deployment.apps/tea      3/3     3            3           ...
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm install nginx-ingress-http nginx-stable/nginx-ingress `
@@ -116,9 +134,10 @@ deployment.apps/tea      3/3     3            3           ...
     --set controller.service.externalTrafficPolicy=Local
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Wait until the installation of the Ingress-Controller is completed and the port is assigned to the controller.
 
@@ -135,7 +154,7 @@ deployment.apps/tea      3/3     3            3           ...
    nginx-ingress-http-nginx-ingress   NodePort   ...            <none>        80:<assigned port>/TCP   ...
    ```
 
-## {counter(http)}. Create HTTP load balancer
+## 3. Create HTTP load balancer
 
 The HTTP load balancer will terminate SSL/TLS connections and redirect HTTP traffic to the Ingress controller.
 
@@ -160,9 +179,14 @@ To configure the load balancer:
       1. Make sure the **Assign external IP** option is enabled.
       1. Set the processing parameters for each type of traffic:
 
-         {tabs}
-
-         {tab(For HTTP traffic)}
+         <tabs>
+         <tablist>
+         <tab>For HTTP traffic</tab>
+         <tab>For HTTPS traffic</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          1. In the **Balancer rules** block, click the **+ Add rule** link.
          1. Select **Assignment protocol** `HTTP`, set for it the **port** that was assigned to the Ingress controller.
@@ -175,9 +199,12 @@ To configure the load balancer:
          1. Click the **Next step** button.
          1. Click the **Add** button.
 
-         {/tab}
-
-         {tab(For HTTPS traffic)}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          1. In the **Balancer rules** block, click the **+ Add rule** link.
          1. Select **Balancing protocol** `HTTPS`.
@@ -195,7 +222,9 @@ To configure the load balancer:
 
             1. Insert the contents below the spoiler in the **Certificate and chain of certificates** field.
 
-               {cut(Public part (certificate.pub) of the NGINX self-signed certificate)}
+               <details>
+               <summary>Public part (certificate.pub) of the NGINX self-signed certificate</summary>
+
 
                ```text
                -----BEGIN CERTIFICATE-----
@@ -220,11 +249,14 @@ To configure the load balancer:
                -----END CERTIFICATE-----
                ```
 
-               {/cut}
+               
+               </details>
 
             1. Insert the contents below the spoiler in the **Private key** field.
 
-               {cut(Private part (private.key) of the NGINX self-signed certificate)}
+               <details>
+               <summary>Private part (private.key) of the NGINX self-signed certificate</summary>
+
 
                ```text
                -----BEGIN RSA PRIVATE KEY-----
@@ -232,26 +264,32 @@ To configure the load balancer:
                -----END RSA PRIVATE KEY-----
                ```
 
-               {/cut}
+               
+               </details>
 
-            {note:info}
+            <info>
+
+            
 
             The NGINX self-signed certificate is used to access the published applications on the `cafe.example.com` domain.
 
-            {/note}
+            
+
+            </info>
 
          1. Click the **Next step** button.
          1. Click the **Add** button.
 
-         {/tab}
-
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
    The load balancer creation operation will start, which will take some time.
 
 1. Once the balancer is created, copy its public IP address, you will need it to access the resources published through Ingress.
 
-## {counter(http)}. Create an Ingress resource
+## 4. Create an Ingress resource
 
 The Ingress resource will publish the `coffee-svc` and `tea-svc` services on the `cafe.example.com` domain through the Ingress controller, thus providing access to the applications.
 
@@ -259,7 +297,9 @@ The following will demonstrate how to create an Ingress resource that works excl
 
 1. Create a `cafe-ingress.yaml` manifest file with the following contents:
 
-   {cut(cafe-ingress.yaml)}
+   <details>
+   <summary>cafe-ingress.yaml</summary>
+
 
    ```text
    apiVersion: networking.k8s.io/v1
@@ -288,7 +328,8 @@ The following will demonstrate how to create an Ingress resource that works excl
                  number: 80
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Apply this manifest to the cluster:
 
@@ -321,7 +362,7 @@ The following will demonstrate how to create an Ingress resource that works excl
                        /coffee   coffee-svc:80 (10.100.54.13:8080,10.100.54.14:8080)
    ```
 
-## {counter(http)}. Check application availability
+## 5. Check application availability
 
 1. Check that pods named `tea` and `coffee` exist by getting a list of all pods in the `default` namespace:
 
@@ -331,9 +372,14 @@ The following will demonstrate how to create an Ingress resource that works excl
 
 1. Run the command:
 
-   {tabs}
-
-   {tab(Coffee)}
+   <tabs>
+   <tablist>
+   <tab>Coffee</tab>
+   <tab>Tea</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<public IP address of the HTTP load balancer> https://cafe.example.com/coffee
@@ -354,9 +400,12 @@ The following will demonstrate how to create an Ingress resource that works excl
    - interacts with VK Cloud HTTP load balancer (which terminates SSL/TLS sessions);
    - provides access to services corresponding to the deployed applications.
 
-   {/tab}
-
-   {tab(Tea)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    curl -k --resolve cafe.example.com:443:<public IP address of the HTTP load balancer> https://cafe.example.com/tea
@@ -377,25 +426,36 @@ The following will demonstrate how to create an Ingress resource that works excl
    - interacts with VK Cloud HTTP load balancer (which terminates SSL/TLS sessions);
    - provides access to services corresponding to the deployed applications.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 ## Delete unused resources
 
-{include(/en/_includes/_remove-k8s-resources.md)} the Ingress controller, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test the Ingress controller, delete them:
 
 1. Delete the resources described in the manifests, the `example-nginx-ingress-http` app, as well as the `example-nginx-ingress-http` namespace and the resources associated with it:
 
-   {note:info}
+   <info>
+
+   
 
    The HTTP load balancer created for the Ingress controller will not be removed. If necessary, remove it manually from the VK Cloud management console interface.
 
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml
@@ -405,9 +465,12 @@ The following will demonstrate how to create an Ingress resource that works excl
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f ./cafe-ingress.yaml; `
@@ -416,8 +479,10 @@ The following will demonstrate how to create an Ingress resource that works excl
    kubectl delete namespace example-nginx-ingress-http
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

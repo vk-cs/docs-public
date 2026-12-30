@@ -5,21 +5,38 @@ Use the **Access to content by end users** option to manage availability of the 
 
 To enable or disable a CDN resource:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-{include(/en/_includes/_open-cdn.md)}
+
+
+
+1. [Go to](https://cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) with the CDN resource you need.
+1. Go to the **CDN → CDN resources** section.
+
+
+1. Click the name of the personal domain you need.
+
 
 1. Go to the **General settings** tab.
 1. In the **Setting up access and protocol** box enable or disable the **Access to content by end users** option.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(/en/_includes/_api_cdn_create_change.md)}
+
+
+To create a new CDN resource, use the `POST /projects/{project_id}/resources/` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
+
+To edit an existing one, use the `PUT /projects/{project_id}/resources/{resources_id}` [method](/en/tools-for-using-services/api/api-spec/api-cdn).
 
 Specify the `active` parameter in the request body:
 
@@ -37,6 +54,5 @@ curl --location --request PUT 'https://msk.cloud.vk.com/api/cdn/api/v1/projects/
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

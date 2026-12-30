@@ -1,9 +1,16 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To be able to add applications to the [Marketplace](https://cloud.vk.ru/docs/ru/applications-and-services/marketplace):
 
-1. [Register](/ru/intro/onboarding/account) in {var(cloud)} a user who will upload your application to the Marketplace, if this has not been done yet.
+1. [Register](/ru/intro/onboarding/account) in VK Cloud a user who will upload your application to the Marketplace, if this has not been done yet.
 
    Upon registration, a project is automatically created for all new users. You can use this project for testing service packages and uploading them to the Marketplace.
 

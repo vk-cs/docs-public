@@ -1,24 +1,28 @@
-# {heading(Бакеттегі нысандардың өмірлік циклі)[id=s3-instructions-manage-lifecycle]}
+# Бакеттегі нысандардың өмірлік циклі {params[number=1;position=prefix;anchor=s3-instructions-manage-lifecycle]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(../../concepts/lifecycle#s3-concepts-lifecycle)[text=Өмірлік цикл]} (lifecycle) ережелерін баптау үшін:
 
-{tabs}
+<info>
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
+Жасанды интеллект көмегімен аударылған мақала.
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+</info>
 
-{/ifdef}
+[Өмірлік цикл](../../concepts/lifecycle#s3-concepts-lifecycle) (lifecycle) ережелерін баптау үшін:
 
-{ifdef(s3,s3-pdf)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
 
-1. IAM Only жеке кабинетіне {linkto(../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
 
-{/ifdef}
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -29,9 +33,16 @@
 
 1. **Өмірлік цикл** қойындысына өтіңіз. Ережелермен қажетті операцияны орындаңыз.
 
-   {tabs}
-
-   {tab(Қосу)}
+   <tabs>
+   <tablist>
+   <tab>Қосу</tab>
+   <tab>Өңдеу</tab>
+   <tab>Қосу немесе өшіру</tab>
+   <tab>Жою</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Ережелерді қосу формасын келесі тәсілдердің бірімен ашыңыз.
 
@@ -64,9 +75,12 @@
    1. Формаға тағы бір ереже қосу үшін ![plus-icon](../../assets/plus-icon.svg "inline") **Ереже қосу** түймесін басып, оның параметрлерін жоғарыда сипатталғандай орнатыңыз.
    1. **Сақтау** түймесін басыңыз.
 
-   {/tab}
-
-   {tab(Өңдеу)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Ережені өңдеу формасын келесі тәсілдердің бірімен ашыңыз:
 
@@ -99,37 +113,55 @@
    1. Формаға тағы бір ереже қосу үшін ![plus-icon](../../assets/plus-icon.svg "inline") **Ереже қосу** түймесін басып, оның параметрлерін жоғарыда сипатталғандай орнатыңыз.
    1. **Сақтау** түймесін басыңыз.
 
-   {/tab}
-
-   {tab(Қосу немесе өшіру)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Қажетті ережелерді құсбелгі арқылы таңдап, **Өшіру** немесе **Қосу** түймесін басып, әрекетті растаңыз.
 
-   {/tab}
-
-   {tab(Жою)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    - Топтап жою үшін қажетті ережелерді құсбелгі арқылы таңдап, **Жою** түймесін басып, әрекетті растаңыз.
    - Бір ережені жою үшін жою қажетті ереженің жанындағы ![more-icon](../../assets/more-icon.svg "inline") басып, ![trash-icon](../../assets/trash-icon.svg "inline") **Жою** тармағын таңдап, әрекетті растаңыз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(AWS CLI)}
 
-{note:warn}
+<warn>
+
+
 `put-bucket-lifecycle-configuration` арқылы ережелер конфигурациясын жүктеу ағымдағы конфигурацияны, соның ішінде жеке кабинетте орнатылған ережелерді жояды.
-{/note}
 
-1. Әлі орнатылмаған болса, {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
+</warn>
+
+1. Әлі орнатылмаған болса, [AWS CLI](../../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз.
 1. Өмірлік цикл ережелерінің конфигурациясымен қажетті операцияны орындаңыз.
 
-   {tabs}
-
-   {tab(Сұрау)}
+   <tabs>
+   <tablist>
+   <tab>Сұрау</tab>
+   <tab>Жасау</tab>
+   <tab>Өңдеу</tab>
+   <tab>Жою</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Ағымдағы конфигурацияны білу үшін команданы орындаңыз:
 
@@ -140,21 +172,20 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын алу қажетті бакеттің атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [аймағына](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
    - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
    - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізғе хабарласыңыз.
-     {/ifdef}
+     
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Жасау)}
-
-   1. {linkto(../../concepts/lifecycle#s3-concepts-lifecycle-config)[text=Өмірлік цикл ережелерінің конфигурациясы]} бар жаңа JSON-файлды келесі тәсілдердің бірімен дайындаңыз.
+   1. [Өмірлік цикл ережелерінің конфигурациясы](../../concepts/lifecycle#s3-concepts-lifecycle-config) бар жаңа JSON-файлды келесі тәсілдердің бірімен дайындаңыз.
 
    1. Өмірлік цикл конфигурациясын жүктеңіз:
 
@@ -166,19 +197,18 @@
 
       - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын қосу қажетті бакеттің атауы.
       - `<ИМЯ_ФАЙЛА>` — өмірлік цикл ережелерінің конфигурациясы бар файлдың атауы.
-        {ifdef(public)}
-      - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+      - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [аймағына](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
          - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
          - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
-        {/ifdef}
-        {ifdef(s3,s3-pdf)}
-      - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-        {/ifdef}
+        
 
-   {/tab}
-
-   {tab(Өңдеу)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Ағымдағы конфигурацияны файлға сақтаңыз:
 
@@ -189,18 +219,14 @@
       Мұнда:
 
       - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын алу қажетті бакеттің атауы.
-        {ifdef(public)}
-      - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+      - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [аймағына](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
          - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
          - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
-        {/ifdef}
-        {ifdef(s3,s3-pdf)}
-      - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-        {/ifdef}
+        
       - `<ИМЯ_ФАЙЛА>` — өмірлік цикл ережелерінің ағымдағы конфигурациясы жазылатын файлдың атауы.
 
-   1. {linkto(../../concepts/lifecycle#s3-concepts-lifecycle-config)[text=Өмірлік цикл ережелерінің конфигурациясына]} қажетті өзгерістерді енгізіңіз.
+   1. [Өмірлік цикл ережелерінің конфигурациясына](../../concepts/lifecycle#s3-concepts-lifecycle-config) қажетті өзгерістерді енгізіңіз.
    1. Өмірлік цикл конфигурациясын жүктеңіз:
 
       ```console
@@ -211,19 +237,18 @@
 
       - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын қосу қажетті бакеттің атауы.
       - `<ИМЯ_ФАЙЛА>` — өмірлік цикл ережелерінің конфигурациясы бар файлдың атауы.
-        {ifdef(public)}
-      - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+      - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [аймағына](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
          - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
          - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
-        {/ifdef}
-        {ifdef(s3,s3-pdf)}
-      - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-        {/ifdef}
+        
 
-   {/tab}
-
-   {tab(Жою)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Барлық өмірлік цикл ережелерін толығымен жою үшін команданы орындаңыз:
 
@@ -234,20 +259,16 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — ережелер конфигурациясын жою қажетті бакеттің атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймағына]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [аймағына](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
       - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу аймағы үшін;
       - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан аймағы үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — {var(s3)} инсталляцияңызда қолданылатын домендік атауы бар эндпойнт адресі. Атау форматы өзгеше болуы мүмкін. Сілтеменің дәл форматын білу үшін әкімшіңізге хабарласыңыз.
-     {/ifdef}
+     
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -5,11 +5,15 @@ The library supports two types of tokens:
 - Access tokens (refresh tokens). They are used to interact with Spark clusters.
 - Registration tokens (register tokens). They are used to create access tokens using the library (without using your management console).
 
-## {heading(Getting a list of access tokens)[id=getting_a_list_of_access_tokens]}
+## Getting a list of access tokens {params[anchor=getting_a_list_of_access_tokens]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the tokens are located.
@@ -17,21 +21,27 @@ The library supports two types of tokens:
 
 A list of access tokens will be displayed.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 There are no registration tokens in this list.
 
-{/note}
+</info>
 
-## {heading(Creating an access token)[id=creating_an_access_token]}
+## Creating an access token {params[anchor=creating_an_access_token]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>Cloud ML Platform library</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) in which you want to create a token.
@@ -48,52 +58,73 @@ There are no registration tokens in this list.
 1. Click the **Create** button.
 1. In the window that opens, copy the token value and save it on your device.
 
-   {note:err}
+   <err>
+
+   
 
    After closing the window, it will be impossible to restore the token value. If it is lost, create a new token.
 
-   {/note}
+   
+
+   </err>
 
 1. Click the **Ready** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Cloud ML Platform library)}
 
-{note:err}
+
+<err>
+
+
 
 For simplicity, the value of the registration token is contained directly in the Python script example, and the value of the access token is output using `print()`.
 
 When working in a production environment, do not operate tokens in clear text. Use environment variables, secret stores, or other tools to handle sensitive data.
 
-{/note}
+</err>
 
 1. Prepare the environment for working with Python in any convenient way, if you have not done it already:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Using VK Cloud</tab>
+   <tab>By yourself</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Using VK Cloud)}
+   
       
    [Create a JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/create) on the VK Cloud platform. It already contains configured Python 3.x and pip, which you can work with from JupyterHub notebook.
 
-   {/tab}
    
-   {tab(By yourself)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Install Python 3.x and pip.
    1. If necessary, set up a virtual environment for Python.
 
    For example, you can use [conda](https://conda.io/projects/conda/en/latest/index.html) or perform the installation and configuration manually.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the Cloud ML Platform library for Python if you have not done it already.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>JupyterHub</tab>
+   <tab>pip</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(JupyterHub)}
+   
       
    1. [Connect to your JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/connect).
    1. In the JupyterHub notebook, create and execute a cell with the following content:
@@ -102,9 +133,12 @@ When working in a production environment, do not operate tokens in clear text. U
       %pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
       ```
 
-   {/tab}
    
-   {tab(pip)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Run the command:
 
@@ -112,9 +146,10 @@ When working in a production environment, do not operate tokens in clear text. U
    pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The current version of the library is available at the link provided.
 
@@ -138,50 +173,69 @@ When working in a production environment, do not operate tokens in clear text. U
 
 1. Copy the token value and save it on your device.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Creating a registration token {params[anchor=creating_a_registration_token]}
 
-## {heading(Creating a registration token)[id=creating_a_registration_token]}
+<tabs>
+<tablist>
+<tab>Cloud ML Platform library</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Cloud ML Platform library)}
 
-{note:err}
+<err>
+
+
 
 For simplicity, the value of the access token is contained directly in the Python script example, and the value of the registration token is output using `print()`.
 
 When working in a production environment, do not operate tokens in clear text. Use environment variables, secret stores, or other tools to handle sensitive data.
 
-{/note}
+</err>
 
 1. Prepare the environment for working with Python in any convenient way, if you have not done it already:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Using VK Cloud</tab>
+   <tab>By yourself</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Using VK Cloud)}
+   
       
    [Create a JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/create) on the VK Cloud platform. It already contains configured Python 3.x and pip, which you can work with from JupyterHub notebook.
 
-   {/tab}
    
-   {tab(By yourself)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Install Python 3.x and pip.
    1. If necessary, set up a virtual environment for Python.
 
    For example, you can use [conda](https://conda.io/projects/conda/en/latest/index.html) or perform the installation and configuration manually.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the Cloud ML Platform library for Python if you have not done it already.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>JupyterHub</tab>
+   <tab>pip</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(JupyterHub)}
+   
       
    1. [Connect to your JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/connect).
    1. In the JupyterHub notebook, create and execute a cell with the following content:
@@ -190,9 +244,12 @@ When working in a production environment, do not operate tokens in clear text. U
       %pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
       ```
 
-   {/tab}
    
-   {tab(pip)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Run the command:
 
@@ -200,9 +257,10 @@ When working in a production environment, do not operate tokens in clear text. U
    pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The current version of the library is available at the link provided.
 
@@ -240,21 +298,27 @@ When working in a production environment, do not operate tokens in clear text. U
 
 1. Provide this registration token to another user so that he or she can use this token to create an access token with the specified parameters.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 A list of created registration tokens is not maintained. You can only [get a list of access tokens](#getting_a_list_of_access_tokens).
 
-{/note}
+</info>
 
 ## Deleting an access token
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>Cloud ML Platform library</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required token is located.
@@ -262,44 +326,61 @@ A list of created registration tokens is not maintained. You can only [get a lis
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required token and select **Delete**.
 1. Click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Cloud ML Platform library)}
 
-{note:err}
+
+<err>
+
+
 
 For simplicity, the value of the access token is contained directly in the Python script example.
 
 When working in a production environment, do not operate tokens in clear text. Use environment variables, secret stores, or other tools to handle sensitive data.
 
-{/note}
+</err>
 
 1. Prepare the environment for working with Python in any convenient way, if you have not done it already:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Using VK Cloud</tab>
+   <tab>By yourself</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Using VK Cloud)}
+   
       
    [Create a JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/create) on the VK Cloud platform. It already contains configured Python 3.x and pip, which you can work with from JupyterHub notebook.
 
-   {/tab}
    
-   {tab(By yourself)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Install Python 3.x and pip.
    1. If necessary, set up a virtual environment for Python.
 
    For example, you can use [conda](https://conda.io/projects/conda/en/latest/index.html) or perform the installation and configuration manually.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the Cloud ML Platform library for Python if you have not done it already.
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>JupyterHub</tab>
+   <tab>pip</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(JupyterHub)}
+   
       
    1. [Connect to your JupyterHub instance](/en/ml/mlplatform/jupyterhub/instructions/connect).
    1. In the JupyterHub notebook, create and execute a cell with the following content:
@@ -308,9 +389,12 @@ When working in a production environment, do not operate tokens in clear text. U
       %pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
       ```
 
-   {/tab}
    
-   {tab(pip)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Run the command:
 
@@ -318,9 +402,10 @@ When working in a production environment, do not operate tokens in clear text. U
    pip install https://mlplatform.hb.ru-msk.vkcloud-storage.ru/mlplatform_client.tar.gz
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    The current version of the library is available at the link provided.
 
@@ -344,6 +429,5 @@ When working in a production environment, do not operate tokens in clear text. U
 
    After executing this script, a message about deleting the access token will be displayed.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

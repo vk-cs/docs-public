@@ -1,14 +1,26 @@
-# {heading(Қол жеткізу ережелерін басқару)[id=iaas-fs-access-rules]}
+# Қол жеткізу ережелерін басқару {params[number=1;position=prefix;anchor=iaas-fs-access-rules]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Қол жеткізу ережесін қосу)[id=iaas-fs-access-rules-adding]}
 
-{tabs}
+<info>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Қол жеткізу ережесін қосу {params[number=1.1;position=prefix;anchor=iaas-fs-access-rules-adding]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті файлдық қойма орналасқан [жобаны](/kz/tools-for-using-services/account/concepts/projects) таңдаңыз.
 1. **Бұлттық есептеулер** → **Файлдық қойма** бөліміне өтіңіз.
 1. Қажетті файлдық қойманың атауын басыңыз.
@@ -17,9 +29,10 @@
 1. Бастапқы көздің IP-ін немесе ішкі желі мекенжайын және қол жеткізу режимін көрсетіңіз.
 1. **Ереже қосу** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Manila клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#openstack-install-package) көз жеткізіңіз.
@@ -43,17 +56,21 @@
 
    Мұнда `<ХРАНИЛИЩЕ>` — файлдық қойманың атауы немесе идентификаторы.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Қол жеткізу ережесін жою {params[number=1.2;position=prefix;anchor=iaas-fs-access-rules-deleting]}
 
-## {heading(Қол жеткізу ережесін жою)[id=iaas-fs-access-rules-deleting]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті файлдық қойма орналасқан [жобаны](/kz/tools-for-using-services/account/concepts/projects) таңдаңыз.
 1. **Бұлттық есептеулер** → **Файлдық қойма** бөліміне өтіңіз.
 1. Қажетті файлдық қойманың атауын басыңыз.
@@ -61,9 +78,10 @@
 1. Қажетті ереже үшін ![ ](/kz/assets/more-icon.svg "inline") белгішесін басып, **Жою** тармағын таңдаңыз.
 1. **Растау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. OpenStack клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#1_ustanovite_klient_openstack) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](/kz/tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. Manila клиенті [орнатылғанына](/kz/tools-for-using-services/cli/openstack-cli#openstack-install-package) көз жеткізіңіз.
@@ -86,6 +104,5 @@
    - `<ХРАНИЛИЩЕ>` — файлдық қойманың атауы немесе идентификаторы.
    - `<ID_ПРАВИЛА>` — жойылуы керек қол жеткізу ережесінің идентификаторы.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

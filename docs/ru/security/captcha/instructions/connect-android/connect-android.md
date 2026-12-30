@@ -1,17 +1,21 @@
-# {heading(Подключение к мобильному приложению на Android)[id=captcha-connect-android]}
+# Подключение к мобильному приложению на Android {params[number=1;position=prefix;anchor=captcha-connect-android]}
 
 1. Загрузите VK Капча SDK:
 
-   {tabs}
-
-   {tab(Maven)}
+   <tabs>
+   <tablist>
+   <tab>Maven</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Добавьте репозиторий Maven в `dependencyResolutionManagement` или `settings.gradle.kts`:
 
       ```kotlin
       dependencyResolutionManagement {
           repositories {
-              maven(url = "https://artifactory-external.vkpartner.ru/artifactory/vkid-sdk-android/")
+              maven(url = "https://nexus-external.vkteam.ru/repository/maven/")
           }
       }
       ```
@@ -37,26 +41,31 @@
       </application>
       ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+1. Получите от [бэкенда](../connect-backend#captcha-connect-backend) ссылку для запуска виджета капчи.
 
-1. Получите от {linkto(../connect-backend#captcha-connect-backend)[text=бэкенда]} ссылку для запуска виджета капчи.
-
-1. (Опционально) Настройте язык локализации капчи. Воспользуйтесь методом SDK {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-lang)[text=VKCaptcha.setLocale()]}.
+1. (Опционально) Настройте язык локализации капчи. Воспользуйтесь методом SDK [VKCaptcha.setLocale()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-lang).
 
 1. Запустите проверку пользователя одним из методов SDK:
 
-   - Для видимой капчи вызовите {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show)[text=VKCaptcha.openCaptcha()]}.
-   - Для невидимой капчи вызовите {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-invisible)[text=VKCaptcha.openInvisibleCaptcha()]}. VK Капча SDK запускает проверку в фоновом режиме. Если сервис оценит пользователя как подозрительного, VK Капча SDK автоматически покажет видимую капчу.
+   - Для видимой капчи вызовите [VKCaptcha.openCaptcha()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-show).
+   - Для невидимой капчи вызовите [VKCaptcha.openInvisibleCaptcha()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-invisible). VK Капча SDK запускает проверку в фоновом режиме. Если сервис оценит пользователя как подозрительного, VK Капча SDK автоматически покажет видимую капчу.
 
-1. {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result)[text=Обработайте результат]} прохождения капчи:
+1. [Обработайте результат](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-result) прохождения капчи:
 
    - Если вернулся токен успешного прохождения капчи, отправьте его бэкенду для валидации.
 
-     {note:info}
-     Если нужно получить токен успешного прохождения капчи повторно, используйте метод SDK {linkto(../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-token)[text=VKCaptcha.getToken()]}.
-     {/note}
+     <info>
+
+     
+     Если нужно получить токен успешного прохождения капчи повторно, используйте метод SDK [VKCaptcha.getToken()](../../concepts/reference-sdk/reference-sdk-android#reference-sdk-android-token).
+     
+
+     </info>
 
    - Если пользователь закрыл капчу, токен бэкенду не отправляется. Для остальных ошибок определите обработку в приложении.
 

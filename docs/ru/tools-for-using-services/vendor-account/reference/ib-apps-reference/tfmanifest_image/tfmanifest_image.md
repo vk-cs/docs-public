@@ -5,27 +5,32 @@
 - [Назначение фиксированного IP-адреса](#tf_manifest_ip);
 - [Генерирование паролей доступа к инстансу сервиса](#tf_manifest_password).
 
-## {heading(Создание ВМ инстанса)[id=tf_manifest_image]}
+## Создание ВМ инстанса {params[anchor=tf_manifest_image]}
 
 Создание ВМ из загрузочного образа сервиса включает в себя следующие компоненты:
 
 1. Получение данных виртуальной сети ВМ из источника данных `vkcs_networking_subnet`.
 
-   {cut(Пример получения данных виртуальной сети)}
+   <details>
+   <summary>Пример получения данных виртуальной сети</summary>
+
    ```hcl
    data "vkcs_networking_subnet" subnet {
      # Идентификатор подсети
      id = var.ds-subnet
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. (Опционально) Создание группы безопасности с помощью ресурсов:
 
    - `vkcs_networking_secgroup` — группа безопасности.
    - `vkcs_networking_secgroup_rule` — правила доступа для группы безопасности.
 
-   {cut(Пример создания группы безопасности)}
+   <details>
+   <summary>Пример создания группы безопасности</summary>
+
    ```hcl
    resource "vkcs_networking_secgroup" "secgroup" {
      name = "security_group"
@@ -47,7 +52,8 @@
      description = "secgroup_rule"
    }
     ```
-   {/cut}
+   
+   </details>
 
 1. Создание root-диска с помощью ресурса `vkcs_blockstorage_volume`.
 
@@ -60,7 +66,9 @@
       metadata = { "sid" : "xaas", "product" : "<ИМЯ_СЕРВИСА>" }
       ```
 
-   {cut(Пример создания root-диска)}
+   <details>
+   <summary>Пример создания root-диска</summary>
+
    ```hcl
    resource "vkcs_blockstorage_volume" "boot" {
      name              = "root"
@@ -73,17 +81,24 @@
      availability_zone = "ME1"
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. Создание отдельного тома для хранения данных сервиса с помощью ресурса `vkcs_blockstorage_volume`. В ресурсе метаданные диска указываются так же, как для root-диска.
 
-   {note:info}
+   <info>
+
+   
 
    Отдельный том для хранения данных необходим, чтобы не потерять данные сервиса при его переустановке.
 
-   {/note}
+   
 
-   {cut(Пример создания отдельного тома диска)}
+   </info>
+
+   <details>
+   <summary>Пример создания отдельного тома диска</summary>
+
    ```hcl
    resource "vkcs_blockstorage_volume" "data" {
      name = "volume"
@@ -97,22 +112,28 @@
      volume_type = "ceph-ssd"
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. Создание ключевой пары ВМ с помощью ресурса `ivkcs_ssh_keypair`.
 
-   {cut(Пример создания ключевой пары)}
+   <details>
+   <summary>Пример создания ключевой пары</summary>
+
    ```hcl
    resource "ivkcs_ssh_keypair" "keypair" {}
    ```
-   {/cut}
+   
+   </details>
 
 1. Создание ВМ из загрузочного образа сервиса и установка агента с помощью ресурсов:
 
    - `vkcs_compute_instance`. В ресурсе метаданные ВМ указываются так же, как для root-диска. Это нужно, чтобы ВМ инстанса сервиса отображалась на странице **Виртуальные машины** личного кабинета в отдельном блоке для виртуальных машин Marketplace.
    - `ivkcs_user_data`.
 
-    {cut(Пример создания ВМ из загрузочного образа сервиса)}
+    <details>
+    <summary>Пример создания ВМ из загрузочного образа сервиса</summary>
+
     ```hcl
     # Идентификатор развертывания сервиса
     variable "instance_uuid" {
@@ -168,13 +189,16 @@
       }
     }
     ```
-    {/cut}
+    
+    </details>
 
     Перед публикацией сервиса ID образа сервиса в ресурсе `vkcs_compute_instance` должен быть заменен на публичный ID. Подробнее — в разделе о [публикации образа сервиса](../../../instructions/manage-ib-apps/ib-add#publish_service_image).
 
 1. Присоединение отдельного тома данных к ВМ с помощью ресурса `vkcs_compute_volume_attach`.
 
-   {cut(Пример присоединения тома диска к ВМ)}
+   <details>
+   <summary>Пример присоединения тома диска к ВМ</summary>
+
    ```hcl
    resource "vkcs_compute_volume_attach" "attached" {
      # Идентификатор созданной ВМ
@@ -189,17 +213,20 @@
      ]
    }
    ```
-   {/cut}
+   
+   </details>
 
 1. Передача данных ВМ (например, закрытого SSH-ключа) в [выходных параметрах](../tfmanifest_output).
 
-{note:info}
+<info>
+
+
 
 Настройки ВМ могут различаться в зависимости от конкретного сервиса.
 
-{/note}
+</info>
 
-## {heading(Получение типа SDN и его использование в ресурсах Terraform)[id=tf_manifest_image_sdn]}
+## Получение типа SDN и его использование в ресурсах Terraform {params[anchor=tf_manifest_image_sdn]}
 
 Тип SDN задается в параметре `sdn` ресурса `vkcs_networking_subnet`. Параметр может принимать одно из значений:
 
@@ -244,13 +271,15 @@ resource "vkcs_networking_floatingip" "base_fip" {
 }
 ```
 
-{note:err}
+<err>
+
+
 
 Если в параметре `pool` указать конкретное значение вместо использования источника данных `vkcs_networking_subnet`, это приведет к ошибке при развертывании инстанса сервиса в проектах с другим типом SDN.
 
-{/note}
+</err>
 
-## {heading(Назначение фиксированного IP-адреса)[id=tf_manifest_ip]}
+## Назначение фиксированного IP-адреса {params[anchor=tf_manifest_ip]}
 
 Зафиксировать IP-адрес ВМ инстанса необходимо, чтобы он не менялся при переустановке сервиса. Назначение фиксированного IP-адреса включает в себя следующие компоненты:
 
@@ -288,7 +317,7 @@ resource "vkcs_networking_floatingip" "base_fip" {
     }
     ```
 
-## {heading(Генерирование паролей доступа к инстансу сервиса)[id=tf_manifest_password]}
+## Генерирование паролей доступа к инстансу сервиса {params[anchor=tf_manifest_password]}
 
 Пароли доступа к инстансу сервиса генерируются с помощью ресурса `random_password`.
 

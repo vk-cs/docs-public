@@ -1,4 +1,11 @@
-# {heading(ВМ дискінің резервтік көшірмесін жүктеу)[id=backup-download]}
+# ВМ дискінің резервтік көшірмесін жүктеу {params[number=1;position=prefix;anchor=backup-download]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

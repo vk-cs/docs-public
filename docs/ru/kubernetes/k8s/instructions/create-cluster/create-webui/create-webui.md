@@ -1,30 +1,33 @@
-# {heading(Создание кластера в личном кабинете)[id=k8s-create-webui]}
+# Создание кластера в личном кабинете {params[number=1;position=prefix;anchor=k8s-create-webui]}
 
-Кластер Kubernetes можно создать не только через личный кабинет, но и с помощью {linkto(../create-terraform#k8s-create-terraform)[text=Terraform]}.
+Кластер Kubernetes можно создать не только через личный кабинет, но и с помощью [Terraform](../create-terraform#k8s-create-terraform).
 
-При создании кластера для него будет создан {linkto(../../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=сервисный балансировщик нагрузки]}. Использование балансировщика {linkto(../../../../../networks/vnet/tariffication#vnet-tariffication)[text=тарифицируется]}.
+При создании кластера для него будет создан [сервисный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types). Использование балансировщика [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
 
-{note:warn}
-Создание кластеров {linkto(../../../concepts/cluster-generations#k8s-cluster-generations)[text=первого поколения]} из личного кабинета отключено для новых пользователей и доступно только по запросу через [техническую поддержку](/ru/contacts). По умолчанию [доступны](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2) только кластеры второго поколения: они отличаются улучшенной производительностью и стабильностью.
-{/note}
+<warn>
 
-## {heading(Перед созданием кластера)[id=k8s-create-webui-prepare]}
 
-1. Ознакомьтесь с доступными ресурсами и {linkto(../../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-k8s)[text=квотами]} для {linkto(../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региона]}, в котором планируется создать кластер. Для разных регионов могут быть настроены разные квоты.
+Создание кластеров [первого поколения](../../../concepts/cluster-generations#k8s-cluster-generations) из личного кабинета отключено для новых пользователей и доступно только по запросу через [техническую поддержку](/ru/contacts). По умолчанию [доступны](/ru/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2) только кластеры второго поколения: они отличаются улучшенной производительностью и стабильностью.
 
-   При необходимости {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota)[text=увеличьте]} квоты.
+</warn>
+
+## Перед созданием кластера {params[number=1.1;position=prefix;anchor=k8s-create-webui-prepare]}
+
+1. Ознакомьтесь с доступными ресурсами и [квотами](../../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-k8s) для [региона](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions), в котором планируется создать кластер. Для разных регионов могут быть настроены разные квоты.
+
+   При необходимости [увеличьте](../../../../../tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) квоты.
 
 1. Запустите мастер создания кластера:
 
-   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором будет размещен кластер.
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором будет размещен кластер.
    1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
    1. Нажмите кнопку **Добавить** или **Создать кластер**, если в проекте еще не создано ни одного кластера.
    1. Выберите опцию **Предыдущее поколение** и нажмите кнопку **Продолжить**.
 
-## {heading(Настройте кластер)[id=k8s-create-webui-config]}
+## Настройте кластер {params[number=1.2;position=prefix;anchor=k8s-create-webui-config]}
 
-1. В блоке **Конфигурация** задайте {linkto(../../../concepts/versions/version-support#k8s-version-support)[text=версию Kubernetes]} для кластера.
+1. В блоке **Конфигурация** задайте [версию Kubernetes](../../../concepts/versions/version-support#k8s-version-support) для кластера.
 
 1. Нажмите кнопку **Настроить** в блоке **Мастер узлы** и задайте основные настройки кластера:
 
@@ -32,38 +35,46 @@
 
    - **Тип кластера**:
 
-     - **Стандартный**: все master-узлы кластера будут располагаться в одной {linkto(../../../../../start/concepts/architecture#architecture-az)[text=зоне доступности]}. Отказоустойчивость обеспечивается на уровне зоны.
+     - **Стандартный**: все master-узлы кластера будут располагаться в одной [зоне доступности](../../../../../start/concepts/architecture#architecture-az). Отказоустойчивость обеспечивается на уровне зоны.
      - **Отказоустойчивый**: master-узлы кластера будут располагаться в каждой из трех зон доступности, что позволяет сохранить управление при отказе одной из зон. Общее количество master-узлов — 3 или 5.
 
    - **Количество узлов Master**: выберите `1`, `3` или `5` в зависимости от того, насколько отказоустойчивый кластер вы хотите создать. Рекомендуется создавать кластеры с тремя или пятью master-узлами, так как один узел не обеспечивает отказоустойчивость кластера на уровне master-узлов. Для отказоустойчивых кластеров автоматически выбрано значение `3`, но его можно увеличить до `5`.
 
-     Подробнее о топологиях и возможных конфигурациях кластера в разделе {linkto(../../../concepts/architecture#k8s-architecture-topology)[text=Архитектура сервиса]}.
+     Подробнее о топологиях и возможных конфигурациях кластера в разделе [Архитектура сервиса](../../../concepts/architecture#k8s-architecture-topology).
    
-   - **Зона доступности**: выберите {linkto(../../../../../start/concepts/architecture#architecture-az)[text=зону доступности]} для узлов. Для отказоустойчивых кластеров автоматически выбраны все три зоны доступности, изменить выбор нельзя.
+   - **Зона доступности**: выберите [зону доступности](../../../../../start/concepts/architecture#architecture-az) для узлов. Для отказоустойчивых кластеров автоматически выбраны все три зоны доступности, изменить выбор нельзя.
 
-     {note:info}
-     Зону доступности `PA2` можно выбрать только для проектов, использующих {linkto(../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut)[text=SDN Sprut]}.
-     {/note}
+     <info>
 
-   - **Категория виртуальной машины**: выберите {linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=категорию]} предустановленных конфигураций ВМ.
+     
+     Зону доступности `PA2` можно выбрать только для проектов, использующих [SDN Sprut](../../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut).
+     
 
-   - **Тип виртуальной машины Master**: {linkto(../../../concepts/flavors#k8s-flavors-vm-flavor)[text=шаблон виртуальной машины]} для master-узлов.
+     </info>
 
-     Шаблоны с высокопроизводительными CPU доступны по запросу в службу поддержки. Подробнее в разделе {linkto(../../../concepts/flavors#k8s-flavors-vm-flavor)[text=Доступные вычислительные ресурсы]}.
+   - **Категория виртуальной машины**: выберите [категорию](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) предустановленных конфигураций ВМ.
 
-   - **Тип Master-диска**: {linkto(../../../concepts/storage#k8s-storage-supported-storage-types)[text=тип хранилища]}, который будет использоваться узлами. Выбранный тип диска влияет на производительность кластера.
+   - **Тип виртуальной машины Master**: [шаблон виртуальной машины](../../../concepts/flavors#k8s-flavors-vm-flavor) для master-узлов.
+
+     Шаблоны с высокопроизводительными CPU доступны по запросу в службу поддержки. Подробнее в разделе [Доступные вычислительные ресурсы](../../../concepts/flavors#k8s-flavors-vm-flavor).
+
+   - **Тип Master-диска**: [тип хранилища](../../../concepts/storage#k8s-storage-supported-storage-types), который будет использоваться узлами. Выбранный тип диска влияет на производительность кластера.
 
    - **Размер диска на Master‑узле**: чем больше размер диска, тем выше его производительность в некоторых дисковых операциях.
 
 1. Нажмите кнопку **Настроить** в блоке **Сеть и настройки** и задайте настройки сети:
 
-   - **Сеть**: выберите сеть и подсеть кластера, в которой будут размещаться master- и worker-узлы кластера. Если нужных сети и подсети нет в списке, {linkto(../../../../../networks/vnet/instructions/net#vnet-net-add)[text=создайте]} их.
+   - **Сеть**: выберите сеть и подсеть кластера, в которой будут размещаться master- и worker-узлы кластера. Если нужных сети и подсети нет в списке, [создайте](../../../../../networks/vnet/instructions/net#vnet-net-add) их.
        
-     {note:info}
-     Чтобы создать кластер без доступа в интернет, выберите в списке сеть с подключенным {linkto(../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-shadow-port)[text=Shadow port]}.
-     {/note}
+     <info>
+
+     
+     Чтобы создать кластер без доступа в интернет, выберите в списке сеть с подключенным [Shadow port](../../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-shadow-port).
+     
+
+     </info>
        
-   - **Использовать сеть Load Balancer**: включите эту опцию, чтобы для создаваемых кластером балансировщиков нагрузки использовалась отдельная подсеть в выбранной сети. Если нужной подсети нет в списке, {linkto(../../../../../networks/vnet/instructions/net#vnet-net-subnet-add)[text=создайте]} ее.
+   - **Использовать сеть Load Balancer**: включите эту опцию, чтобы для создаваемых кластером балансировщиков нагрузки использовалась отдельная подсеть в выбранной сети. Если нужной подсети нет в списке, [создайте](../../../../../networks/vnet/instructions/net#vnet-net-subnet-add) ее.
      
       По умолчанию опция отключена, и балансировщики нагрузки используют ту же подсеть, что и узлы кластера.
 
@@ -85,17 +96,21 @@
 
      Указанный адрес будет распространяться на все узлы кластера, в том числе те, которые вы добавите уже после его создания. Подробнее об отключении проверки подлинности в [официальной документации Docker](http://docs.docker.com/reference/cli/dockerd/#insecure-registries).
 
-     {note:warn}
+     <warn>
+
+     
      Не добавляйте адреса реестров, в надежности которых вы не уверены, это снизит безопасность подключения.
-     {/note}
+     
+
+     </warn>
    
    - **Включить мониторинг**: включите эту опцию, чтобы установить в кластер агент сбора метрик.
 
-     По умолчанию опция включена и позволяет отслеживать состояние кластера, {linkto(../../../../../monitoring-services/monitoring/instructions/mon-setup-new#monitoring-mon-setup-new)[text=используя сервис Мониторинг {var(cloud)}]}.
+     По умолчанию опция включена и позволяет отслеживать состояние кластера, [используя сервис Мониторинг VK Cloud](../../../../../monitoring-services/monitoring/instructions/mon-setup-new#monitoring-mon-setup-new).
 
-1. Нажмите кнопку **Настроить** в блоке **Группы узлов** и задайте {linkto(../../helpers/node-group-settings#k8s-node-group-settings)[text=настройки]} для группы worker-узлов.
+1. Нажмите кнопку **Настроить** в блоке **Группы узлов** и задайте [настройки](../../helpers/node-group-settings#k8s-node-group-settings) для группы worker-узлов.
 
-   1. (Опционально) Добавьте еще одну или несколько групп worker-узлов, нажав кнопку **Добавить группу узлов**, и {linkto(../../helpers/node-group-settings#k8s-node-group-settings)[text=настройте]} их.
+   1. (Опционально) Добавьте еще одну или несколько групп worker-узлов, нажав кнопку **Добавить группу узлов**, и [настройте](../../helpers/node-group-settings#k8s-node-group-settings) их.
 
    1. (Опционально) Удалите ненужные группы узлов, нажав кнопку **Удалить группу узлов** в соответствующей группе.
 
@@ -103,10 +118,10 @@
 
    Начнется создание кластера Kubernetes. Этот процесс может занять длительное время, в зависимости от размеров кластера.
 
-   После создания кластера будет автоматически скачан его [конфигурационный файл](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) (kubeconfig) с именем в формате `<ИМЯ_КЛАСТЕРА>_kubeconfig.yaml`. Этот файл понадобится для {linkto(../../../connect#k8s-connect)[text=подключения]} к кластеру.
+   После создания кластера будет автоматически скачан его [конфигурационный файл](https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/) (kubeconfig) с именем в формате `<ИМЯ_КЛАСТЕРА>_kubeconfig.yaml`. Этот файл понадобится для [подключения](../../../connect#k8s-connect) к кластеру.
 
-## {heading(Что дальше?)[id=k8s-create-webui-what-next]}
+## Что дальше? {params[number=1.3;position=prefix;anchor=k8s-create-webui-what-next]}
 
-- {linkto(../../../connect#k8s-connect)[text=Настройте окружение]} на хосте, с которого планируется подключаться к кластеру.
-- {linkto(../../../how-to-guides#k8s-how-to-guides)[text=Познакомьтесь со сценариями использования]} кластера.
-- {linkto(../../../concepts#k8s-concepts)[text=Познакомьтесь с концепциями]} сервиса Managed Containers.
+- [Настройте окружение](../../../connect#k8s-connect) на хосте, с которого планируется подключаться к кластеру.
+- [Познакомьтесь со сценариями использования](../../../how-to-guides#k8s-how-to-guides) кластера.
+- [Познакомьтесь с концепциями](../../../concepts#k8s-concepts) сервиса Managed Containers.

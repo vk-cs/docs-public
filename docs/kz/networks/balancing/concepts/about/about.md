@@ -1,14 +1,24 @@
-# {heading(Жүктеме балансировщигі)[id=balancing-load-balancer]}
+# Жүктеме балансировщигі {params[number=1;position=prefix;anchor=balancing-load-balancer]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Load Balancing сервисінің жүктеме балансировщигі кіретін трафикті бірнеше виртуалды бэкенд-серверлер арасында бөлуге мүмкіндік береді және осылайша осы серверлер ұсынатын қызметтердің жоғары қолжетімділігін қамтамасыз етеді. Бір немесе бірнеше сервер істен шыққан жағдайда трафик қалған серверлерге қайта бағытталады. Сондай-ақ {linkto(#balancing-load-balancer-types)[text=жеке түрі]} балансировщик {var(cloud)} қызметтерінің жұмысын қамтамасыз ету үшін қолданылады.
 
-{note:warn}
-Жобаларда {var(cloud)} ұсынатын жүктеме балансировщиктерін пайдалану ұсынылады. Бөтен шешімдердің жұмыс істеуі кепілдендірілмейді. Атап айтқанда, Windows Server Network Load Balancer (NLB) және Software Load Balancer (SLB) жұмысына қолдау көрсетілмейді.
-{/note}
+<info>
 
-{var(cloud)} жүктеме балансировщигі [OpenStack Octavia](https://docs.openstack.org/octavia/latest/) негізінде салынған, оның негізінде [HAProxy](http://www.haproxy.org/) жатыр. OpenStack Octavia балансировщиге мына мүмкіндіктерді береді:
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Load Balancing сервисінің жүктеме балансировщигі кіретін трафикті бірнеше виртуалды бэкенд-серверлер арасында бөлуге мүмкіндік береді және осылайша осы серверлер ұсынатын қызметтердің жоғары қолжетімділігін қамтамасыз етеді. Бір немесе бірнеше сервер істен шыққан жағдайда трафик қалған серверлерге қайта бағытталады. Сондай-ақ [жеке түрі](#balancing-load-balancer-types) балансировщик VK Cloud қызметтерінің жұмысын қамтамасыз ету үшін қолданылады.
+
+<warn>
+
+
+Жобаларда VK Cloud ұсынатын жүктеме балансировщиктерін пайдалану ұсынылады. Бөтен шешімдердің жұмыс істеуі кепілдендірілмейді. Атап айтқанда, Windows Server Network Load Balancer (NLB) және Software Load Balancer (SLB) жұмысына қолдау көрсетілмейді.
+
+</warn>
+
+VK Cloud жүктеме балансировщигі [OpenStack Octavia](https://docs.openstack.org/octavia/latest/) негізінде салынған, оның негізінде [HAProxy](http://www.haproxy.org/) жатыр. OpenStack Octavia балансировщиге мына мүмкіндіктерді береді:
 
 - HTTP-, HTTPS-, UDP- және TCP-қосылымдарды проксирование және балансировка (соңғылары — proxy-протоколды қолдаумен).
 
@@ -29,24 +39,30 @@ Load Balancing сервисінің жүктеме балансировщигі 
 
 Осы шарттар орындалғанда балансировщик секундіне 1-ден 1,5 гигабитке дейін трафик пен секундіне шамамен 10000 сұраныс өңдеп, шыңдық өнімділік көрсете алады.
 
-## {heading(Жүктеме балансировщиктерінің түрлері)[id=balancing-load-balancer-types]}
+## Жүктеме балансировщиктерінің түрлері {params[number=1.1;position=prefix;anchor=balancing-load-balancer-types]}
 
-{var(cloud)} жүйесінде балансировщиктердің екі түрі бар. Балансировщиктің түрін жеке кабинетте {linkto(../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb-list)[text=көруге]} болады.
+VK Cloud жүйесінде балансировщиктердің екі түрі бар. Балансировщиктің түрін жеке кабинетте [көруге](../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb-list) болады.
 
 Балансировщиктердің әртүрлі түрлері әртүрлі тарифицирленеді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Стандартты балансировщик</tab>
+<tab>Сервистік балансировщик</tab>
+</tablist>
+<tabpanel>
 
-{tab(Стандартты балансировщик)}
+
 
 Мұндай балансировщикті пайдаланушы жасайды және оны қолданбалардың ақауға төзімділігін және икемді масштабталуын қамтамасыз ету үшін пайдалануға болады:
 
 - [Cloud Servers қызметімен](/kz/computing/iaas) жұмыс істегенде виртуалды серверлер арасында кіретін трафикті бөлу үшін.
-- [Managed Containers қызметімен](/kz/kubernetes) жұмыс істегенде, мысалы, [Ingress-контроллерлерін](/kz/kubernetes/k8s/how-to-guides/ingress) пайдаланғанда (оның ішінде {linkto(../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-ingress-controller-nginx)[text=алдын ала орнатылған]}) немесе [Load Balancer](/kz/kubernetes/k8s/how-to-guides/load-balancer) текті қызметтерде.
+- [Managed Containers қызметімен](/kz/kubernetes) жұмыс істегенде, мысалы, [Ingress-контроллерлерін](/kz/kubernetes/k8s/how-to-guides/ingress) пайдаланғанда немесе [Load Balancer](/kz/kubernetes/k8s/how-to-guides/load-balancer) текті қызметтерде.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Сервистік балансировщик)}
+
 
 Мұндай балансировщик қызметтердің жұмысын қамтамасыз ету үшін автоматты түрде жасалады және мына жерлерде қолданылады:
 
@@ -56,15 +72,22 @@ Load Balancing сервисінің жүктеме балансировщигі 
   - MySQL;
   - PostgreSQL.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Балансировкалау әдістері {params[number=1.2;position=prefix;anchor=balancing-load-balancer-methods]}
 
-## {heading(Балансировкалау әдістері)[id=balancing-load-balancer-methods]}
 
-{include(../../../../_includes/_load_balancer.md)[tags=concepts]}
+VK Cloud ішінде жүктемені теңгерудің үш әдісі қолданылады:
 
-## {heading(Балансировщик объектілері)[id=balancing-load-balancer-objects]}
+* `LEAST_CONNECTIONS` — ең аз қосылым орнатылған бэкенд пайдаланылады.
+* `ROUND_ROBIN` — барлық бэкендтер ретімен кезектесіп таңдалады.
+* `SOURCE_IP` — бэкенд ерікті түрде таңдалып, клиенттің нақты IP-мекенжайы үшін сессияға бекітіледі.
+
+Жүктемені теңгеру әдісі жеке кабинетте [теңгеру ережесін қосу](/kz/networks/balancing/instructions/manage-rules#balancing-manage-rules) кезінде таңдалады.
+
+
+## Балансировщик объектілері {params[number=1.3;position=prefix;anchor=balancing-load-balancer-objects]}
 
 Жүктеме балансировщигі трафикті қабылдап, оны серверлер арасында бөле алуы үшін балансировщикте объектілердің төрт түрін баптайсыз:
 
@@ -73,6 +96,6 @@ Load Balancing сервисінің жүктеме балансировщигі 
 - Пул қатысушысы (бэкенд, member) — балансировщиктің артында орналасқан және сұрауларды қабылдайтын сервер, мысалы, виртуалды машина. Бэкенд IP-мекенжаймен және портпен анықталады. Бір пулдың барлық бэкендтері бірдей портты пайдалануы керек. Әр бэкендтің салмағы бар: ол неғұрлым үлкен болса, трафиктің соғұрлым үлкен үлесі осы бэкендке бағытталады.
 - Қолжетімділікті тексеру (healthmonitor) — пул бэкендтерінің жауап беретін-бермейтінін мерзімді түрде тексереді. Тексеруден өтпеген бэкенд трафик алмайды, ал қалпына келгеннен кейін автоматты түрде жұмысқа қайтарылады.
 
-Пулдар мен бэкендтердің күйі {linkto(../lb-statuses#balancing-lb-statuses)[text=статустарда]} көрсетіледі.
+Пулдар мен бэкендтердің күйі [статустарда](../lb-statuses#balancing-lb-statuses) көрсетіледі.
 
-OpenStack CLI көмегімен тыңдаушыларды {linkto(../../../../networks/balancing/instructions/manage-listeners#balancing-manage-listeners)[text=басқаруға]}, сондай-ақ {linkto(../../../../networks/balancing/instructions/manage-pools#balancing-manage-pools)[text=пулдарды, бэкендтерді және қолжетімділікті тексерулерді]} басқаруға болады.
+OpenStack CLI көмегімен тыңдаушыларды [басқаруға](../../../../networks/balancing/instructions/manage-listeners#balancing-manage-listeners), сондай-ақ [пулдарды, бэкендтерді және қолжетімділікті тексерулерді](../../../../networks/balancing/instructions/manage-pools#balancing-manage-pools) басқаруға болады.

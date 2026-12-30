@@ -1,6 +1,13 @@
-# {heading(Жергілікті PostgreSQL-ден миграция)[id=dbaas-db-migration]}
+# Жергілікті PostgreSQL-ден миграция {params[number=1;position=prefix;anchor=dbaas-db-migration]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Cloud сыртқы ДББЖ-ден Cloud Databases сервисіне [pg_dump](https://www.postgresql.org/docs/current/app-pgdump.html) және [pg_restore](https://www.postgresql.org/docs/current/app-pgrestore.html) дамп құралдарының көмегімен миграцияны қолдайды.
 
@@ -19,22 +26,24 @@ VK Cloud сыртқы ДББЖ-ден Cloud Databases сервисіне [pg_dum
     3 | c    |  3
   ```
 
-Қабылдаушы ретінде VK Cloud жобасында жайылған, {linkto(../../concepts/work-configs#dbaas-work-configs)[text=конфигурация түрі]} Single болатын ДБ инстансы пайдаланылады.
+Қабылдаушы ретінде VK Cloud жобасында жайылған, [конфигурация түрі](../../concepts/work-configs#dbaas-work-configs) Single болатын ДБ инстансы пайдаланылады.
 
 Нұсқаулықтағы барлық әрекеттерді жергілікті машинадан орындау қажет.
 
-{note:warn}
+<warn>
+
+
 
 Миграция кезінде дереккөз кластері мен қабылдаушы кластерде мыналар сәйкес келуі тиіс:
 
 - PostgreSQL нұсқасы;
-- орнатылған {linkto(../../extensions#dbaas-extensions)[text=кеңейтімдер]}.
+- орнатылған [кеңейтімдер](../../extensions#dbaas-extensions).
 
-{/note}
+</warn>
 
-## {heading(Дайындық қадамдары)[id=dbaas-db-migration-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=dbaas-db-migration-prepare]}
 
-1. VK Cloud-та PostgreSQL ДБ инстансын {linkto(../../instructions/create/create-single-replica#dbaas-create-single-replica)[text=жайыңыз]}:
+1. VK Cloud-та PostgreSQL ДБ инстансын [жайыңыз](../../instructions/create/create-single-replica#dbaas-create-single-replica):
 
    - ДББЖ нұсқасы: 13;
    - ДБ инстансының атауы: `PostgreSQL-7313`;
@@ -43,10 +52,10 @@ VK Cloud сыртқы ДББЖ-ден Cloud Databases сервисіне [pg_dum
    - пайдаланушы аты: `user`;
    - пайдаланушы құпиясөзі: `AN0r25e0ae4d626p!`.
 
-1. Жергілікті ДБ-да {linkto(../../extensions#dbaas-extensions)[text=кеңейтімдердің]} орнатылғанын тексеріңіз. Жайылған инстанста дәл сондай кеңейтімдер жиынын орнатыңыз.
+1. Жергілікті ДБ-да [кеңейтімдердің](../../extensions#dbaas-extensions) орнатылғанын тексеріңіз. Жайылған инстанста дәл сондай кеңейтімдер жиынын орнатыңыз.
 1. Дереккөз ДБ-дағы `pg_restore` нұсқасы қабылдаушы ДБ-дағы `pg_dump` нұсқасына сәйкес келетініне көз жеткізіңіз.
 
-## {heading(1. Дереккөз ДБ дампын жасаңыз)[id=dbaas-db-migration-create-dump]}
+## 1. Дереккөз ДБ дампын жасаңыз {params[number=1.2;position=prefix;anchor=dbaas-db-migration-create-dump]}
 
 1. Дереккөз ДБ-ға `postgres` пайдаланушысы атынан қосылыңыз:
 
@@ -77,7 +86,7 @@ VK Cloud сыртқы ДББЖ-ден Cloud Databases сервисіне [pg_dum
    alter database "PostgreSQL-7313" set default_transaction_read_only=off;
    ```
 
-## {heading(2. Дамптан деректерді қабылдаушы ДБ-ға қалпына келтіріңіз)[id=dbaas-db-migration-restore]}
+## 2. Дамптан деректерді қабылдаушы ДБ-ға қалпына келтіріңіз {params[number=1.3;position=prefix;anchor=dbaas-db-migration-restore]}
 
 1. (Қосымша) Қабылдаушы ДББЖ-де `PostgreSQL-7313` ДБ-сы жасалғанына көз жеткізіңіз:
 
@@ -104,7 +113,9 @@ VK Cloud сыртқы ДББЖ-ден Cloud Databases сервисіне [pg_dum
 
 1. Пайда болған жолда `user` пайдаланушысы үшін `AN0r25e0ae4d626p!` құпиясөзін енгізіңіз.
 
-   {cut(Команданың күтілетін шығысы)}
+   <details>
+   <summary>Команданың күтілетін шығысы</summary>
+
 
       ```console
        pg_restore: creating TABLE "public.test-db"
@@ -119,9 +130,10 @@ VK Cloud сыртқы ДББЖ-ден Cloud Databases сервисіне [pg_dum
        pg_restore: creating CONSTRAINT "public.test-db test-db_pkey"
        ```
 
-   {/cut}
+   
+   </details>
 
-## {heading(3. VK Cloud-та жүктелген деректерді тексеріңіз)[id=dbaas-db-migration-check-data]}
+## 3. VK Cloud-та жүктелген деректерді тексеріңіз {params[number=1.4;position=prefix;anchor=dbaas-db-migration-check-data]}
 
 1. Қабылдаушы инстанстағы `PostgreSQL-7313` ДБ-сына `user` пайдаланушысы атынан қосылыңыз:
 
@@ -162,9 +174,9 @@ VK Cloud сыртқы ДББЖ-ден Cloud Databases сервисіне [pg_dum
    (3 rows)
    ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=dbaas-db-migration-delete-resources]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=dbaas-db-migration-delete-resources]}
 
-Жайылған ДБ инстансы {linkto(../../tariffication#dbaas-tariffication)[text=тарифтеледі]} және есептеу ресурстарын тұтынады. Егер ол енді қажет болмаса:
+Жайылған ДБ инстансы [тарифтеледі](../../tariffication#dbaas-tariffication) және есептеу ресурстарын тұтынады. Егер ол енді қажет болмаса:
 
-- ДБ инстансын {linkto(../../instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete)[text=жойыңыз]}.
+- ДБ инстансын [жойыңыз](../../instructions/manage-instance/postgresql#dbaas-postgresql-disk-delete).
 - Қажет болса, ДБ инстансына тағайындалған Floating IP мекенжайын [жойыңыз](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete).

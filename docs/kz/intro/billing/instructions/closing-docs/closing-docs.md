@@ -1,12 +1,24 @@
-# {heading(Жабу құжаттарын жүктеп алу)[id=billing-closing-docs]}
+# Жабу құжаттарын жүктеп алу {params[number=1;position=prefix;anchor=billing-closing-docs]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Егер сіз {linkto(/kz/intro/billing/concepts/physical-corporate#billing-physical-corporate-postpay)[text=кейін төлеу]} шартымен жұмыс істесеңіз, жабу құжаттарын — төлем шоттарын және әмбебап беру құжаттарын (ӘБҚ) — {var(cloud)} жеке кабинетінен жүктеп ала аласыз.
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+<info>
 
-{include(/kz/_includes/_balance_page.md)}
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Егер сіз [кейін төлеу](/kz/intro/billing/concepts/physical-corporate#billing-physical-corporate-postpay) шартымен жұмыс істесеңіз, жабу құжаттарын — төлем шоттарын және әмбебап беру құжаттарын (ӘБҚ) — VK Cloud жеке кабинетінен жүктеп ала аласыз.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+
+
+
+1. Жоба балансы бетiн келесі тәсілдердің бірімен ашыңыз:
+
+    - Бет тақырыбындағы пайдаланушы атына басып, ашылмалы тізімнен **Баланс және төлемдер** тармағын таңдаңыз.
+    - Бет тақырыбындағы ![balance](/kz/intro/billing/assets/balance.svg "inline") белгішесін басып, **Баланс** бөліміне өтіңіз.
 
 1. **Жабу құжаттары** қойындысына өтіңіз.
 1. (Қалауыңыз бойынша) Көрсетілетін жазбаларға сүзгілер орнатыңыз.

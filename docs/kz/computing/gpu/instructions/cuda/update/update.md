@@ -1,9 +1,16 @@
-# {heading(CUDA компоненттерін жаңарту)[id=gpu-instructions-cuda-update]}
+# CUDA компоненттерін жаңарту {params[number=1;position=prefix;anchor=gpu-instructions-cuda-update]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-1. GPU бар ВМ-ге {linkto(../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]}.
-1. Жаңартудан кейін [CUDA-мен үйлесімділік](https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html) үшін қажет болса, GPU драйверін {linkto(../../driver-update-linux#gpu-instructions-driver-update-linux)[text=жаңартыңыз]}.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+1. GPU бар ВМ-ге [қосылыңыз](../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect).
+1. Жаңартудан кейін [CUDA-мен үйлесімділік](https://docs.nvidia.com/deeplearning/cudnn/backend/latest/reference/support-matrix.html) үшін қажет болса, GPU драйверін [жаңартыңыз](../../driver-update-linux#gpu-instructions-driver-update-linux).
 1. CUDA компоненттерінің нұсқасын тексеріңіз.
 
    1. CUDA Toolkit нұсқасын анықтаңыз:
@@ -22,47 +29,61 @@
 
       - `libcudart.so` — CUDA Runtime.
       - `libcublas.so` — CUDA Libraries.
-      - `libcuda.so` — драйвер кітапханасы. Драйвер дұрыс орнатылған болса, көрсетілуі тиіс. Қажет болса, драйвердің бар-жоғын {linkto(../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux)[text=%text]} бөлімінде тексеруге немесе қайта орнатуға болады.
+      - `libcuda.so` — драйвер кітапханасы. Драйвер дұрыс орнатылған болса, көрсетілуі тиіс. Қажет болса, драйвердің бар-жоғын [Linux-жүйесіне арналған GPU драйверін орнату](../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux) бөлімінде тексеруге немесе қайта орнатуға болады.
       - `libcudnn.so` — cuDNN.
 
       Кітапхананың болмауы, әдетте, компоненттің жүйеде орнатылмағанын білдіреді.
 
    Егер компоненттердің бірі болмаса, сценарийлердің бірін таңдаңыз.
 
-   - Қажетті нұсқадағы жетіспейтін компоненттерді {linkto(../install#gpu-instructions-cuda-install)[text=орнатыңыз]}, содан кейін жаңартуға қайта оралыңыз. Бұл тәсілді таза орнатудың қажеті болмаса пайдаланыңыз.
-   - Барлық компоненттерді толығымен қайта орнатыңыз. Бұл үшін алдымен барлық компоненттерді толығымен {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=жойыңыз]}, содан кейін {linkto(../install#gpu-instructions-cuda-install)[text=орнатуға]} қайта оралыңыз. Бұл тәсілді нұсқаны төмендету немесе таза орнату қажет болғанда пайдаланыңыз.
+   - Қажетті нұсқадағы жетіспейтін компоненттерді [орнатыңыз](../install#gpu-instructions-cuda-install), содан кейін жаңартуға қайта оралыңыз. Бұл тәсілді таза орнатудың қажеті болмаса пайдаланыңыз.
+   - Барлық компоненттерді толығымен қайта орнатыңыз. Бұл үшін алдымен барлық компоненттерді толығымен [жойыңыз](../uninstall#gpu-instructions-cuda-uninstall), содан кейін [орнатуға](../install#gpu-instructions-cuda-install) қайта оралыңыз. Бұл тәсілді нұсқаны төмендету немесе таза орнату қажет болғанда пайдаланыңыз.
 
 1. CUDA компоненттерін орнату тәсілін анықтаңыз:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    dpkg -l | grep -E 'cuda-|nvidia-cuda-toolkit'
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    rpm -qa | grep -E 'cuda-toolkit|cuda-runtime|cuda-libraries|cudnn9-cuda'
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Орнатылған, бірақ тізімде жоқ CUDA компоненттері осы компоненттің пакеттік менеджеріңізбен байланысы жоқтығын білдіреді. Әдетте бұл CUDA компоненті пакеттік менеджерсіз, өндіруші сайтындағы дайын `*.run` орнату пакетінің көмегімен орнатылғанын білдіреді.
 
-   Мұндай компоненттердің нұсқасын жаңарту үшін оларды қайта орнату қажет. Ол үшін алдымен CUDA компоненттерін {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=жойыңыз]}, содан кейін {linkto(../install#gpu-instructions-cuda-install)[text=орнатыңыз]}.
+   Мұндай компоненттердің нұсқасын жаңарту үшін оларды қайта орнату қажет. Ол үшін алдымен CUDA компоненттерін [жойыңыз](../uninstall#gpu-instructions-cuda-uninstall), содан кейін [орнатыңыз](../install#gpu-instructions-cuda-install).
 
 1. Жаңарту көзі мен жаңартуға қолжетімді нұсқаларды анықтаңыз:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    apt-cache policy cuda-toolkit-<МАЖОР_НҰСҚА>-<МИНОР_НҰСҚА> \
@@ -74,11 +95,14 @@
 
    Мұнда `<МАЖОР_НҰСҚА>` және `<МИНОР_НҰСҚА>` — CUDA компоненттерінің мажорлық және минорлық нұсқаларының нөмірлері. Мысалы, CUDA Toolkit 12.4 үшін пакеттің атауы `cuda-toolkit-12-4` болады.
 
-   Егер жауапта `Unable to locate package` қатесі шықса немесе `Candidate` немесе `Installed` өрісінде Ubuntu (`archive.ubuntu.com`) немесе Debian (`deb.debian.org` және `security.debian.org`) репозиторийлерінің нұсқасы көрсетілсе, жаңартудың орнына NVIDIA CUDA репозиторийіне (`developer.download.nvidia.com`) көшіп, CUDA компоненттерін қайта орнатқан жөн. Ол үшін алдымен CUDA Toolkit-ті {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=жойыңыз]}, содан кейін {linkto(../install#gpu-instructions-cuda-install)[text=орнатыңыз]}.
+   Егер жауапта `Unable to locate package` қатесі шықса немесе `Candidate` немесе `Installed` өрісінде Ubuntu (`archive.ubuntu.com`) немесе Debian (`deb.debian.org` және `security.debian.org`) репозиторийлерінің нұсқасы көрсетілсе, жаңартудың орнына NVIDIA CUDA репозиторийіне (`developer.download.nvidia.com`) көшіп, CUDA компоненттерін қайта орнатқан жөн. Ол үшін алдымен CUDA Toolkit-ті [жойыңыз](../uninstall#gpu-instructions-cuda-uninstall), содан кейін [орнатыңыз](../install#gpu-instructions-cuda-install).
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Қазір қандай пакеттер орнатылғанын анықтаңыз:
 
@@ -102,17 +126,23 @@
          cudnn9-cuda-<МАЖОР_НҰСҚА>-<МИНОР_НҰСҚА>
       ```
 
-      `Repository` бағанында компоненттеріңіз үшін `cuda-rhel<НҰСҚА>-x86_64` репозиторийі көрсетілгеніне көз жеткізіңіз. Егер басқа репозиторий көрсетілсе, жаңартудың орнына NVIDIA CUDA репозиторийіне көшіп, CUDA компоненттерін қайта орнатқан жөн. Ол үшін алдымен CUDA компоненттерін {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=жойыңыз]}, содан кейін {linkto(../install#gpu-instructions-cuda-install)[text=орнатыңыз]}.
+      `Repository` бағанында компоненттеріңіз үшін `cuda-rhel<НҰСҚА>-x86_64` репозиторийі көрсетілгеніне көз жеткізіңіз. Егер басқа репозиторий көрсетілсе, жаңартудың орнына NVIDIA CUDA репозиторийіне көшіп, CUDA компоненттерін қайта орнатқан жөн. Ол үшін алдымен CUDA компоненттерін [жойыңыз](../uninstall#gpu-instructions-cuda-uninstall), содан кейін [орнатыңыз](../install#gpu-instructions-cuda-install).
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. CUDA компоненттерін жаңартыңыз:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt install --only-upgrade -y \
@@ -124,9 +154,12 @@
 
    Мұнда `<МАЖОР_НҰСҚА>` және `<МИНОР_НҰСҚА>` — CUDA компоненттерінің мажорлық және минорлық нұсқаларының нөмірлері. Мысалы, CUDA Toolkit 12.4 үшін пакеттің атауы `cuda-toolkit-12-4` болады.
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf upgrade -y \
@@ -138,6 +171,7 @@
 
    Мұнда `<МАЖОР_НҰСҚА>` және `<МИНОР_НҰСҚА>` — CUDA компоненттерінің мажорлық және минорлық нұсқаларының нөмірлері. Мысалы, CUDA Toolkit 12.4 үшін пакеттің атауы `cuda-toolkit-12-4` болады.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

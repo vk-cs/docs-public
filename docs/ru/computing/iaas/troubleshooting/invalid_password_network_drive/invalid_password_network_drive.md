@@ -1,8 +1,8 @@
-# {heading(Проблема с паролем при подключении сетевого диска)[id=invalid_password_network_drive]}
+# Проблема с паролем при подключении сетевого диска {params[number=1;position=prefix;anchor=invalid_password_network_drive]}
 
 Ошибка `Недействительный пароль` при подключении сетевого диска может означать неверные учетные данные или настройки доступа.
 
-### {heading(Решение)[id=invalid_password_network_drive-decision]}
+### Решение {params[anchor=invalid_password_network_drive-decision]}
 
 Проверьте правила доступа для файлового хранилища:
 
@@ -12,4 +12,4 @@
 
 Для протоколов CIFS и SMB должен быть разрешен доступ для пользователя или IP-адреса и задан корректный пароль.
 
-Если проблема сохраняется, обратитесь {ifdef(public)}в [техническую поддержку](/ru/contacts){/ifdef}{ifdef(private,private-pg)}к администратору {var(cloud)}{/ifdef}.
+Если проблема сохраняется, обратитесь в [техническую поддержку](/ru/contacts).

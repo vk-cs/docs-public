@@ -1,19 +1,8 @@
 {
-  "title": "ВМ-нің root-дискін ауыстыру",
-  "shortDescription": "Виртуалды машинаның root-дискін қалай ауыстыруға болады",
-  "metaDescription": "VK Cloud-та виртуалды машинаның root-дискін ауыстыру. ВМ-ні дайындау, жаңа дискіні қосу және жүктеуді соған ауыстыру.",
-  "sectionTitle": "ВМ-нің root-дискін ауыстыру",
-  "icon": "",
-  "weight": 7,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "93afd96f-bae5-4ba2-8d4e-40eedbe04622"
+    "title": "ВМ-нің root-дискін ауыстыру",
+    "shortDescription": "Виртуалды машинаның root-дискін қалай ауыстыруға болады",
+    "metaDescription": "VK Cloud-та виртуалды машинаның root-дискін ауыстыру. ВМ-ні дайындау, жаңа дискіні қосу және жүктеуді соған ауыстыру.",
+    "sectionTitle": "ВМ-нің root-дискін ауыстыру",
+    "icon": "",
+    "weight": 7
 }

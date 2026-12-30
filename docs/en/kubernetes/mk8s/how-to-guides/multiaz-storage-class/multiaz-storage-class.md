@@ -1,12 +1,12 @@
 Use multi-zone [storage classes](/en/kubernetes/mk8s/concepts/storage#mk8s-storage-storage-classes) so that Kubernetes, when scheduling a pod, could [dynamically provide](/en/kubernetes/mk8s/reference/pvs-and-pvcs#dynamic-provisioning) a [persistent volume (PV)](/en/kubernetes/mk8s/reference/pvs-and-pvcs) located in the same availability zone as the pod. In Kubernetes, this scheduling is controlled by the [Topology Spread Constraints](https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/) policy. This policy helps to increase fault tolerance and ensure high availability of the cluster by distributing the [workload](https://kubernetes.io/docs/concepts/workloads/) between different availability zones.
 
-## {heading(Before you begin)[id=mk8s-multiaz-storage-class-prepare]}
+## Before you begin {params[anchor=mk8s-multiaz-storage-class-prepare]}
 
 1. [Create](/en/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2) a Kubernetes cluster of the latest version, if not done so already.
 1. [Install and configure](/en/kubernetes/mk8s/connect/kubectl) `kubectl`, if not done so already.
 1. [Connect](/en/kubernetes/mk8s/connect/kubectl#connect) to the cluster via `kubectl`.
 
-## {heading({counter(storageclass)}. Add a multi-zone StorageClass for PV)[id=maz-storageclass]}
+## 1. Add a multi-zone StorageClass for PV {params[anchor=maz-storageclass]}
 
 1. Create a manifest file for `StorageClass`, for example `csi-ceph-ssd.yaml`, and add the following content to the file:
 
@@ -41,11 +41,13 @@ Use multi-zone [storage classes](/en/kubernetes/mk8s/concepts/storage#mk8s-stora
    kubectl apply -f csi-ceph-ssd.yaml
    ```
 
-## {heading({counter(storageclass)}. Create an application)[id=mk8s-multiaz-storage-class-app]}
+## 2. Create an application {params[anchor=mk8s-multiaz-storage-class-app]}
 
 1. Create a manifest for the workload controller of the `StatefulSet` type for the `test-statefulset` namespace:
 
-   {cut(test-statefulset.yaml)}
+   <details>
+   <summary>test-statefulset.yaml</summary>
+
    ```yaml
    apiVersion: v1
    kind: Namespace
@@ -94,7 +96,8 @@ Use multi-zone [storage classes](/en/kubernetes/mk8s/concepts/storage#mk8s-stora
                storage: 1Gi
            storageClassName: csi-ceph-ssd
    ```
-   {/cut}
+   
+   </details>
 
    Here:
 
@@ -146,26 +149,39 @@ Use multi-zone [storage classes](/en/kubernetes/mk8s/concepts/storage#mk8s-stora
       pvc-f32f486e-75e9-4ba5-b553-ffbbad180b91   ...   Bound     csi-ceph-ssd   ...   test-multiaz-node-group-ud1-1
       ```
 
-## {heading(Delete unused resources)[id=mk8s-multiaz-storage-class-delete-resources]}
+## Delete unused resources {params[anchor=mk8s-multiaz-storage-class-delete-resources]}
 
-{include(/en/_includes/_remove-k8s-resources.md)} multi-zone storage classes, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test multi-zone storage classes, delete them:
 
 1. Delete the created `test-statefulset` namespace and the resources associated with it:
 
-   {tabs}
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns test-statefulset
    ```
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns test-statefulset; `
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. [Delete](/en/kubernetes/mk8s/concepts/storage#mk8s-storage-storage-classes) the created PVs.
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

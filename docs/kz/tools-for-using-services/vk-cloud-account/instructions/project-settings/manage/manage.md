@@ -1,53 +1,122 @@
-# {heading(Жоба параметрлері)[id=vk-cloud-account-project-manage]}
+# Жоба параметрлері {params[number=1;position=prefix;anchor=vk-cloud-account-project-manage]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:info}
 
-Жобаның қосымша параметрлері {linkto(../../../../account/instructions/project-settings/manage#tools-account-project-manage)[text={var(cloud)} жеке кабинетінде]} қолжетімді.
+<info>
 
-{/note}
 
-## {heading(Жоба идентификаторын алу)[id=vk-cloud-account-project-pid]}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{include(../../../../../_includes/_project_pid_common.md)}
+</info>
+
+<info>
+
+
+
+Жобаның қосымша параметрлері [VK Cloud жеке кабинетінде](../../../../account/instructions/project-settings/manage#tools-account-project-manage) қолжетімді.
+
+</info>
+
+## Жоба идентификаторын алу {params[number=1.1;position=prefix;anchor=vk-cloud-account-project-pid]}
+
+
+Әр жобада `mcsNNNNNNNNNN` түріндегі бірегей PID идентификаторы болады, мысалы, **mcs0123456789**. Ол автоматты түрде тағайындалады және техникалық қолдауға жүгінген кезде пайдаланылады.
+
 
 Жоба идентификаторын алу үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Аккаунт</tab>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab({var(cloud)} Аккаунт)}
 
-{include(../../../../../_includes/_project_pid_tab_account.md)}
 
-{/tab}
 
-{tab(Жеке кабинет)}
+1. [Өтіңіз](https://cloud.vk.kz/account) VK Cloud аккаунтына.
+1. Қажетті жобаның PID идентификаторын көшіріп алыңыз.
 
-{include(../../../../../_includes/_project_pid_tab_lk.md)}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{/tabs}
 
-## {heading(Жоба атауын өзгерту)[id=vk-cloud-account-project-name]}
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+
+1. Жеке кабинет тақырыбында жоба атауын басыңыз.
+
+    Сіз қатысушы болып табылатын жобалардың тізімі ашылады.
+
+1. Қажетті жобаның PID идентификаторын көшіру үшін тінтуір меңзерін жоба атауына апарып, оң жақта пайда болатын ![Көшіру](assets/copy-icon.svg "inline") белгішесін басыңыз.
+
+</tabpanel>
+</tabs>
+
+## Жоба атауын өзгерту {params[number=1.2;position=prefix;anchor=vk-cloud-account-project-name]}
 
 Жоба атауын жобаның өмірлік циклінің кез келген кезеңінде өзгертуге болады.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>VK Cloud Аккаунт</tab>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab({var(cloud)} Аккаунт)}
 
-{include(../../../../../_includes/_project_rename_tab_account.md)}
 
-{/tab}
 
-{tab(Жеке кабинет)}
+1. [Өтіңіз](https://cloud.vk.kz/account) VK Cloud аккаунтына.
+1. Қажетті жоба үшін ![](/kz/assets/more-icon.svg "inline") батырмасын басып, **Қайта атау** тармағын таңдаңыз.
+1. Жаңа атауды орнатыңыз.
 
-{include(../../../../../_includes/_project_rename_tab_lk.md)}
+    Атауға қойылатын талаптар:
 
-{/tab}
+   - ұзындығы 4-тен 63 таңбаға дейін;
+   - тек кіші латын әріптері, цифрлар және арнайы таңбалар рұқсат етіледі:
+      - `_`, `-` – соңғы таңбадан басқа;
+      - `.`, `+`, `@`, `#` — бірінші және соңғы таңбадан басқа.
 
-{/tabs}
+1. **Сақтау** батырмасын басыңыз.
 
-{include(../../../../../_includes/_project_rename_common.md)}
+</tabpanel>
+<tabpanel>
+
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
+
+1. Жеке кабинет тақырыбында жоба атауын басыңыз.
+
+    Сіз қатысушы болып табылатын жобалардың тізімі ашылады.
+
+1. Қажетті жоба үшін ![](/kz/assets/more-icon.svg "inline") батырмасын басып, **Атауын өзгерту** тармағын таңдаңыз.
+
+1. Жаңа атауды орнатыңыз.
+
+    Атауға қойылатын талаптар:
+
+   - ұзындығы 4-тен 63 таңбаға дейін;
+   - тек кіші латын әріптері, цифрлар және арнайы таңбалар рұқсат етіледі:
+      - `_`, `-` – соңғы таңбадан басқа;
+      - `.`, `+`, `@`, `#` — бірінші және соңғы таңбадан басқа.
+
+1. **Сақтау** батырмасын басыңыз.
+
+</tabpanel>
+</tabs>
+
+
+Автоматты түрде жасалған жобаларда — мысалы, аккаунтты тіркеген кезде — әдепкі бойынша жоба атауы оның идентификаторымен сәйкес келеді.
+
+<info>
+
+
+
+Жоба атауын тек жоба иесінің [рөлі](/kz/access/iam/concepts/rolesandpermissions) бар пайдаланушылар немесе суперадминистратор өзгерте алады.
+
+</info>

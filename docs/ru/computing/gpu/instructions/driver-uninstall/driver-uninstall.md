@@ -1,30 +1,39 @@
-# {heading(Удаление драйвера GPU/vGPU)[id=gpu-instructions-driver-uninstall]}
+# Удаление драйвера GPU/vGPU {params[number=1;position=prefix;anchor=gpu-instructions-driver-uninstall]}
 
-## {heading(Удаление Linux-драйвера GPU)[id=gpu-instructions-driver-uninstall-gpu-linux]}
+## Удаление Linux-драйвера GPU {params[number=1.1;position=prefix;anchor=gpu-instructions-driver-uninstall-gpu-linux]}
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Подключитесь]} к ВМ с GPU.
+1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) к ВМ с GPU.
 1. Удалите драйвер и его зависимости из пакетного менеджера:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt purge cuda-drivers 'nvidia-driver-*' 'libnvidia-*' 'nvidia-utils-*' 'nvidia-dkms-*' 'nvidia-kernel-*'  'xserver-xorg-video-nvidia*' 'nvidia-settings'
    sudo apt autoremove --purge
    ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf remove 'nvidia-driver*' 'nvidia-kmod*' 'cuda-drivers*' 'akmod-nvidia*' 'kmod-nvidia*' 'xorg-x11-drv-nvidia*' 'nvidia-settings' 'nvidia-persistenced' 'nvidia-modprobe' 'nvidia-xconfig'
    sudo dnf autoremove
    ```
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Запустите `nvidia-uninstall` или `nvidia-installer --uninstall`. 
 
@@ -36,9 +45,9 @@
 
 1. Перезагрузите ВМ.
 
-## {heading(Удаление Linux-драйвера vGPU)[id=gpu-instructions-driver-uninstall-vgpu-linux]}
+## Удаление Linux-драйвера vGPU {params[number=1.2;position=prefix;anchor=gpu-instructions-driver-uninstall-vgpu-linux]}
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Подключитесь]} к ВМ с vGPU.
+1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) к ВМ с vGPU.
 1. Удалите драйвер:
 
    ```console
@@ -47,9 +56,9 @@
 
 1. Перезагрузите ВМ.
 
-## {heading(Удаление Windows-драйвера GPU/vGPU)[id=gpu-instructions-driver-uninstall-vgpu-windows]}
+## Удаление Windows-драйвера GPU/vGPU {params[number=1.3;position=prefix;anchor=gpu-instructions-driver-uninstall-vgpu-windows]}
 
-1. {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Подключитесь]} к ВМ с vGPU.
+1. [Подключитесь](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) к ВМ с vGPU.
 1. Нажмите сочетание клавиш WIN + X.
 1. Введите `appwiz.cpl` и нажмите ENTER.
 1. Удалите все компоненты от издателя `NVIDIA Corporation`.

@@ -1,6 +1,13 @@
-# {heading(JSON file structure)[id=saas_json]}
+# JSON file structure {params[number=1;position=prefix;anchor=saas_json]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Describe the SaaS application configuration for the broker. If the SaaS broker was created from a template, perform the following steps:
 
@@ -25,11 +32,11 @@ Describe the SaaS application configuration for the broker. If the SaaS broker w
 
 Where:
 
-* `<SERVICE_PARAMETERS>` — service parameters (for more details, see the section {linkto(../saas_param#saas_param)[text=%text]}).
-* The `preview` section — describes the tariff options for the tariff plan matrix (for more details, see the section {linkto(../saas_preview#saas_preview)[text=%text]}).
+* `<SERVICE_PARAMETERS>` — service parameters (for more details, see the section [Service parameters](../saas_param#saas_param)).
+* The `preview` section — describes the tariff options for the tariff plan matrix (for more details, see the section [Preview section](../saas_preview#saas_preview)).
 * The `plans` section — describes the tariff plans and their options (for more details, see the section [The plans section](../saas_plan)).
 
-## {heading(Example JSON file for a SaaS application)[id=saas_example]}
+## Example JSON file for a SaaS application {params[number=1.1;position=prefix;anchor=saas_example]}
 
 ```json
 {

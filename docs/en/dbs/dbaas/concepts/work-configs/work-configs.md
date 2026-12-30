@@ -6,23 +6,25 @@ The replica can be converted to a master. In this case, replication will stop, a
 
 By default, replicas and the master are placed in the same data center. To transfer one of the instances to another data center, contact [technical support](mailto:support@mcs.mail.ru).
 
-## {heading(Single)[id=single]}
+## Single {params[anchor=single]}
 
 One virtual machine with a DBMS server of the selected type installed. An instance of such a configuration can be stopped, started, and restarted.
 
-## {heading(Master-Replica)[id=master-replica]}
+## Master-Replica {params[anchor=master-replica]}
 
 Two virtual machines with installed DBMS servers of the selected type. Instances support synchronous replication in the `master-replica` (active-passive) mode and scale separately.
 
 An instance of such a configuration can be stopped, started, and restarted.
 
-## {heading(Cluster)[id=cluster]}
+## Cluster {params[anchor=cluster]}
 
-{note:info}
+<info>
+
+
 
 The principle of operation of the PostgreSQL cluster is described.
 
-{/note}
+</info>
 
 A group of virtual machines with installed DBMS servers of the selected type that support synchronous and asynchronous data replication, with a load balancer. If the master instance is unavailable, automatic switching will work: one of the replicas will be converted to the master, and another replica will be created instead.
 
@@ -32,13 +34,15 @@ When increasing the disk size or scaling vertically, the changes are applied to 
 
 An instance of this configuration cannot be started, restarted, or stopped.
 
-## {heading(Multizone cluster)[id=dbaas-work-configs-multi-az]}
+## Multizone cluster {params[anchor=dbaas-work-configs-multi-az]}
 
-{note:info}
+<info>
+
+
 
 The multizone cluster configuration is only available for PostgreSQL versions 16 and 18 instances.
 
-{/note}
+</info>
 
 A fault-tolerant solution similar to the [Cluster](#cluster) configuration, but a group of virtual machines with installed DBMS servers are deployed between [availability zones](/en/intro/start/concepts/architecture#architecture-az).
 
@@ -51,47 +55,65 @@ For high fault tolerance, a cluster must contain an odd number of nodes, includi
 
 An odd number of nodes helps to minimize the possibility of a situation where a majority cannot be formed.
 
-## {heading(Available configurations for DBMS types)[id=available-configs]}
+## Available configurations for DBMS types {params[anchor=available-configs]}
 
-[cols="1,1,1,1", options="header"]
-|===
-| DBMS type 
-| Single 
-| Master-Replica 
-| Cluster
-
-| MySQL
-| ![](/en/assets/check.svg "inline") 
-| ![](/en/assets/check.svg "inline") 
-| ![](/en/assets/check.svg "inline") 
-
-| Tarantool
-| ![](/en/assets/check.svg "inline") 
-| ![](/en/assets/no.svg "inline") 
-| ![](/en/assets/check.svg "inline")
-
-| PostgreSQL
-| ![](/en/assets/check.svg "inline") 
-| ![](/en/assets/check.svg "inline")
-| ![](/en/assets/check.svg "inline")
-
-| ClickHouse
-| ![](/en/assets/check.svg "inline") 
-| ![](/en/assets/no.svg "inline") 
-| ![](/en/assets/check.svg "inline")
-
-| Redis
-| ![](/en/assets/check.svg "inline") 
-| ![](/en/assets/no.svg "inline") 
-| ![](/en/assets/check.svg "inline") 
-
-| MongoDB
-| ![](/en/assets/check.svg "inline") 
-| ![](/en/assets/no.svg "inline")
-| ![](/en/assets/check.svg "inline")
-
-| OpenSearch
-| ![](/en/assets/no.svg "inline") 
-| ![](/en/assets/no.svg "inline") 
-| ![](/en/assets/check.svg "inline")
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> DBMS type</th>
+<th class="tableblock halign-left valign-top"> Single</th>
+<th class="tableblock halign-left valign-top"> Master-Replica</th>
+<th class="tableblock halign-left valign-top"> Cluster</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MySQL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Tarantool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PostgreSQL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ClickHouse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Redis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MongoDB</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> OpenSearch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/en/assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>

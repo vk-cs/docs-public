@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 These Rules of the "Cloud Upgrade" Promotion (hereinafter — the "Promotion Rules") constitute an agreement between You (hereinafter — the "Participant") and the Promotion Organizer, the subject of which is participation in the Promotion, establishment of the rights and obligations of the Promotion Participants, as well as the procedure for organizing and conducting the Promotion. By participating in the Promotion, You unconditionally and fully accept the Promotion Rules.
 
@@ -101,14 +108,24 @@ For the avoidance of doubt, bonus points cannot be used to pay for services and 
 
 6.2. The Promotion Organizer processes information about Participants' data in accordance with the conditions provided below:
 
-[cols="1,2", options="header"]
-|===
-| Information collected
-| Purpose of processing
-
-| About Participants: a) company name; b) full name of the Participant's representative; c) phone number (if available); d) email address
-| Conclusion, execution, modification, maintenance, and termination of the Promotion Rules with Participants, taking into account the requirements of the current legislation
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Information collected</th>
+<th class="tableblock halign-left valign-top"> Purpose of processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> About Participants: a) company name; b) full name of the Participant's representative; c) phone number (if available); d) email address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Conclusion, execution, modification, maintenance, and termination of the Promotion Rules with Participants, taking into account the requirements of the current legislation</p></td>
+</tr>
+</tbody>
+</table>
 
 6.3. The Organizer processes Participants' data by collecting, receiving, recording, systematizing, accumulating, storing, clarifying (updating, changing), matching, using, blocking, deleting, and destroying the Participant's data.
 

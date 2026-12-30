@@ -1,4 +1,4 @@
-# {heading(Подключение к JupyterHub с помощью Visual Studio Code)[id=mlplatform-jupyterhub-htg-vscode]}
+# Подключение к JupyterHub с помощью Visual Studio Code {params[number=1;position=prefix;anchor=mlplatform-jupyterhub-htg-vscode]}
 
 Данная инструкция поможет вам подключиться к серверу JupyterHub в облаке, используя VS Code, установленный на вашем локальном рабочем месте. Таким образом, вы можете использовать мощные сервера в облаке, которые превосходят ваш локальный ноутбук, для запуска ресурсоемких вычислений.
 
@@ -8,11 +8,15 @@
 
 1. Получите JupyterHub access token.
 
-    {note:info}
+    <info>
+
+    
 
     JupyterHub позволяет создавать собственные токены для использования сторонними приложениями. Эти токены можно использовать везде, где требуется токен доступа Jupyter Notebook. Данный токен необходим Visual Studio Code.
 
-    {/note}
+    
+
+    </info>
 
     1. Авторизуйтесь в JupyterHub, введя свой логин и пароль.
 
@@ -36,7 +40,9 @@
         https://ml-platform-3c000000000000.ml.msk.vkcs.cloud/jh/user/admin/?token=000f00bdf7d00fbd0000000c0006ebfd
         ```
 
-        {note:warn}
+        <warn>
+
+        
 
         Обратите внимание, что ваше имя пользователя JupyterHub может быть экранировано, если оно содержит специальные символы. Правильное имя пользователя для составления URL сервера можно увидеть в строке браузера после части `/user/`.
 
@@ -46,7 +52,9 @@
         https://ml-platform-3c000000000000.ml.msk.vkcs.cloud/jh/user/admin/lab
         ```
 
-        {/note}
+        
+
+        </warn>
 
 1. (Опционально) Установите расширение [Jupyter Extension](https://devblogs.microsoft.com/python/introducing-the-jupyter-extension-for-vs-code/) для VS Code.
 1. Проверьте созданное подключение.
@@ -57,28 +65,42 @@
 
     Вы также можете попробовать импортировать библиотеки, которые находятся на удаленном сервере JupyterHub, но не в вашем локальном окружении.
 
-    {note:info}
+    <info>
+
+    
 
     Удаленный сервер JupyterHub для пользователя уже должен быть запущен, когда вы пытаетесь открыть Notebook — Visual Studio Code не запустит его автоматически. Если он остановлен, вам нужно войти в свой JupyterHub и запустить его снова. При этом вам не нужен новый токен.
 
-    {/note}
+    
 
-    {note:warn}
+    </info>
+
+    <warn>
+
+    
 
     Следите за доступом к файловой системе. Когда вы вызываете `open()` (или вспомогательную функцию, которая в конечном итоге обращается к файлу для чтения), он будет прочитан из домашней директории вашего удаленного сервера JupyterHub, а не из текущей директории вашей локальной системы.
 
     Если вы добавите новый файл рядом с Jupyter notebook локально, он не будет автоматически доступен для чтения в Jupyter notebook в VS Code.
 
-    {/note}
+    
 
-    {note:warn}
+    </warn>
+
+    <warn>
+
+    
 
     Локальная установка пакетов `pip` или `conda` не даст никакого эффекта, так как ваш ​​​​Python kernel работает на вашем удаленном сервере JupyterHub в облаке. Нужные пакеты можно установить в окружении в JupyteHub в облаке, используя `pip` или `conda`.
 
-    {/note}
+    
 
-{note:info}
+    </warn>
+
+<info>
+
+
 
 Дополнительная информация по подключению к серверу JupyterHub в [официальной документации VS Code](https://code.visualstudio.com/docs/datascience/jupyter-notebooks#_connect-to-a-remote-jupyter-server).
 
-{/note}
+</info>

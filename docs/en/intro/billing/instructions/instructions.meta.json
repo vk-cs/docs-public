@@ -1,14 +1,8 @@
 {
-  "title": "Step-by-step instructions",
-  "shortDescription": "Operations on balance sheet management, formation of accounting documents, refund of funds",
-  "metaDescription": "VK Cloud: basic billing management operations available to individuals and legal entities",
-  "sectionTitle": "Step-by-step instructions",
-  "icon": "",
-  "weight": 3,
-  "uuid": "b2e3fcfb-3c74-422f-a394-d9f743d74d04",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Step-by-step instructions",
+    "shortDescription": "Operations on balance sheet management, formation of accounting documents, refund of funds",
+    "metaDescription": "VK Cloud: basic billing management operations available to individuals and legal entities",
+    "sectionTitle": "Step-by-step instructions",
+    "icon": "",
+    "weight": 3
 }

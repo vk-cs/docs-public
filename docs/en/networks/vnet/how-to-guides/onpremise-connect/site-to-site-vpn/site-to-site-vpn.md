@@ -1,15 +1,22 @@
-# {heading(Setting up a VPN tunnel using SDN Sprut)[id=vnet-site-to-site-vpn]}
+# Setting up a VPN tunnel using SDN Sprut {params[number=1;position=prefix;anchor=vnet-site-to-site-vpn]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Using the {linkto(../../../../../networks/directconnect/how-to-guides/dc-advanced-router#directconnect-dc-advanced-router)[text=advanced router]}, you can set up a VPN tunnel between your on-premises infrastructure network and the virtual networks of {var(cloud)}.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Using the [advanced router](../../../../../networks/directconnect/how-to-guides/dc-advanced-router#directconnect-dc-advanced-router), you can set up a VPN tunnel between your on-premises infrastructure network and the virtual networks of VK Cloud.
 
 To demonstrate the advanced router configuration, two independent networks will be connected:
 
 - Client network — the customer's internal network.
-- Virtual network — located in {var(cloud)} and connected to the platform router.
+- Virtual network — located in VK Cloud and connected to the platform router.
 
-To demonstrate the connection setup, the following will be created in the {var(cloud)} management console:
+To demonstrate the connection setup, the following will be created in the VK Cloud management console:
 
 - the `vRouter01` advanced router;
 - a router interface for internet access with the address `212.233.88.21`;
@@ -27,14 +34,14 @@ The client network will use:
 
 The network topology is as follows:
 
-![Network topology](./assets/net-topologie.png){params[noBorder=true]}
+<img src="./assets/net-topologie.png" alt="Network topology" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(Preparatory steps)[id=vnet-site-to-site-vpn-prep]}
+## Preparatory steps {params[number=1.1;position=prefix;anchor=vnet-site-to-site-vpn-prep]}
 
-1. Make sure the OpenStack CLI {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=is installed]}, and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. [Go to](https://cloud.vk.ru/app/) the {var(cloud)} management console.
+1. Make sure the OpenStack CLI [is installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install), and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. [Go to](https://cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
-1. {linkto(../../../../../networks/vnet/instructions/net#vnet-net-add)[text=Create]} a network with the following parameters:
+1. [Create](../../../../../networks/vnet/instructions/net#vnet-net-add) a network with the following parameters:
 
    - **Network name**: `priv_net_demo`.
    - **SDN**: `Sprut`.
@@ -49,14 +56,14 @@ The network topology is as follows:
      - **DHCP IP address pool**: `10.10.2.100 - 10.10.2.200`.
      - **Private DNS**: make sure this option is selected.
 
-1. {linkto(../../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add)[text=Create]} an advanced router with the following parameters:
+1. [Create](../../../../../networks/vnet/instructions/advanced-router/manage-advanced-routers#vnet-manage-advanced-routers-add) an advanced router with the following parameters:
 
    - **Router type**: `Advanced`.
    - **Name**: `vRouter01`.
    - **Availability zone**: `Москва ME1`.
    - **SNAT**: enable the option.
 
-1. {linkto(../../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add)[text=Add]} two interfaces to the created router:
+1. [Add](../../../../../networks/vnet/instructions/advanced-router/manage-interfaces#vnet-manage-interfaces-add) two interfaces to the created router:
 
    - for connecting to the private subnet;
    - for connecting to the subnet with internet access.
@@ -68,23 +75,23 @@ The network topology is as follows:
    - **Specify interface IP address**: enable the option.
    - **Interface IP address**: `10.10.2.1`.
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=Create]} a virtual machine with the following parameters:
+1. [Create](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) a virtual machine with the following parameters:
 
    - **VM name**: `test-vm`.
    - **Network**: `priv_net_demo`.
    
    Note the internal IP address of the virtual machine. The example will use `10.10.2.213`.
 
-1. {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add)[text=Create]} the `permit-remote-cidr-in` security group.
+1. [Create](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add) the `permit-remote-cidr-in` security group.
 
-1. In the `permit-remote-cidr-in` security group, {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule)[text=add]} a rule for incoming traffic with the following parameters:
+1. In the `permit-remote-cidr-in` security group, [add](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) a rule for incoming traffic with the following parameters:
 
    - **Type**: `All protocols and all ports`.
    - In the **Remote address** block, go to the **IP address range** tab and specify the CIDR of the private subnet: `192.168.5.0/24`.
 
-1. {linkto(../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg)[text=Apply]} the `permit-remote-cidr-in` security group to the `test-vm` VM.
+1. [Apply](../../../../../networks/vnet/instructions/secgroups#vnet-secgroups-instance-add-sg) the `permit-remote-cidr-in` security group to the `test-vm` VM.
 
-## {heading(1. Configure the VPN tunnel on the cloud network side)[id=vnet-site-to-site-vpn-cloud-network-tunnel]}
+## 1. Configure the VPN tunnel on the cloud network side {params[number=1.2;position=prefix;anchor=vnet-site-to-site-vpn-cloud-network-tunnel]}
 
 1. Go to **Virtual networks** → **VPN**.
 1. Click the **Add VPN** or **Add** button.
@@ -142,15 +149,20 @@ The network topology is as follows:
 
 1. Click the **Create VPN tunnel** button.
 
-## {heading(2. Configure the VPN tunnel on the client network side)[id=vnet-site-to-site-vpn-client-network-tunnel]}
+## 2. Configure the VPN tunnel on the client network side {params[number=1.3;position=prefix;anchor=vnet-site-to-site-vpn-client-network-tunnel]}
 
 Configure the MikroTik equipment using WinBox 4 or the CLI.
 
 1. Prepare the IPSec Profile:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Go to **IP** → **IPsec**.
    1. Go to the **Profile** tab.
@@ -170,9 +182,12 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
 
    1. Click the **OK** button.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Run the command:
 
@@ -181,17 +196,27 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
    add dh-group=modp2048 enc-algorithm=aes-256 hash-algorithm=sha256 lifetime=8h name=vk-dc-prof
    ```
 
-   {note:info}Some parameters use default values. They are not specified in the command line.{/note}
+   <info>
 
-   {/tab}
+   Some parameters use default values. They are not specified in the command line.
 
-   {/tabs}
+   </info>
+
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Prepare the IPSec Proposal:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Go to **IP** → **IPsec**.
    1. Go to the **Proposal** tab.
@@ -206,9 +231,12 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
 
    1. Click the **OK** button.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Run the command:
 
@@ -217,17 +245,27 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
    add auth-algorithms=sha256 enc-algorithms=aes-256-cbc lifetime=2h name=vk-dc-prop pfs-group=modp2048
    ```
 
-   {note:info}Some parameters use default values. They are not specified in the command line.{/note}
+   <info>
 
-   {/tab}
+   Some parameters use default values. They are not specified in the command line.
 
-   {/tabs}
+   </info>
+
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Configure the IPsec Peer:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Go to **IP** → **IPsec**.
    1. Go to the **Peer** tab.
@@ -244,9 +282,12 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
 
    1. Click the **OK** button.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Run the command:
 
@@ -255,15 +296,21 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
    add address=212.233.88.21/32 exchange-mode=ike2 local-address=62.176.10.113 name=vk-dc-peer profile=vk-dc-prof
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Configure the IPsec Identity:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Go to **IP** → **IPsec**.
    1. Go to the **Identities** tab.
@@ -277,9 +324,12 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
 
    1. Click the **OK** button.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Run the command:
 
@@ -290,15 +340,21 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
    
    Here `<PSK>` is the value of the **Pre-shared key (PSK)** parameter set when configuring the VPN tunnel on the cloud network side.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Prepare the IPSec Policy:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Go to **IP** → **IPsec**.
    1. Go to the **Policy** tab.
@@ -319,9 +375,12 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
 
    1. Click the **OK** button.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Run the command:
 
@@ -330,9 +389,10 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
    add dst-address=10.10.2.0/24 peer=vk-dc-peer proposal=vk-dc-prop src-address=192.168.5.0/24 tunnel=yes
    ```
    
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Configure the exceptions:
 
@@ -347,7 +407,7 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
       add action=accept chain=srcnat comment=srcnat_fix_for_vk_dc_router dst-address=10.10.2.0/24 src-address=192.168.5.0/24
       ```
 
-   1. Configure the Firewall allow rule in the Forward chain to allow traffic to pass from the {var(cloud)} network to the local network through the IPsec VPN tunnel.
+   1. Configure the Firewall allow rule in the Forward chain to allow traffic to pass from the VK Cloud network to the local network through the IPsec VPN tunnel.
 
       The allow rule must be placed above the rule that blocks unknown traffic arriving at the interface.
 
@@ -368,7 +428,7 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
       add action=change-mss chain=forward dst-address=10.10.2.0/24 new-mss=1360 protocol=tcp src-address=192.168.5.0/24 tcp-flags=syn tcp-mss=!0-1360
       ```
 
-## {heading(3. Check the VPN tunnel status)[id=vnet-site-to-site-vpn-check]}
+## 3. Check the VPN tunnel status {params[number=1.4;position=prefix;anchor=vnet-site-to-site-vpn-check]}
 
 1. Check the status on the cloud network side:
 
@@ -378,7 +438,9 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
       openstack vpn service list
       ```
 
-      {cut(Example of command output)}
+      <details>
+      <summary>Example of command output</summary>
+
       ```console
       +--------------------------------------+------+--------------------------------------+--------+--------+-------+--------+
       | ID                                   | Name | Router                               | Subnet | Flavor | State | Status |
@@ -386,7 +448,8 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
       | 7a60f4c3-5684-43d8-b5d7-a0********** |      | 9556d397-97e7-4daf-8ee4-f9********** | None   |        | True  | ACTIVE |
       +--------------------------------------+------+--------------------------------------+--------+--------+-------+--------+
       ```
-      {/cut}
+      
+      </details>
 
    1. Display detailed information about the service:
 
@@ -394,7 +457,9 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
       openstack vpn service show 7a60f4c3-5684-43d8-b5d7-a0**********
       ```
 
-      {cut(Example of command output)}
+      <details>
+      <summary>Example of command output</summary>
+
       ```console
       +--------------+--------------------------------------+
       | Field        | Value                                |
@@ -416,23 +481,32 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
       | updated_at   | 2024-12-27T18:36:27                  |
       +--------------+--------------------------------------+
       ```
-      {/cut}
+      
+      </details>
 
       The `Active` status means that the service is active and traffic can be transmitted between the remote sites.
 
 1. Check the status on the client network side:
 
-   {tabs}
-
-   {tab(WinBox)}
+   <tabs>
+   <tablist>
+   <tab>WinBox</tab>
+   <tab>CLI</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Go to **IP** → **IPsec**.
    1. Go to the **Policy** tab.
    1. Check the status of the configured policy: the **PH2 State** column should display `established`.
 
-   {/tab}
-
-   {tab(CLI)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Run the command:
 
@@ -440,17 +514,21 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
    ip ipsec policy print detail where peer=vk-dc-peer
    ```
 
-   {cut(Example of command output)}
+   <details>
+   <summary>Example of command output</summary>
+
    ```console
    Flags: T - template; B - backup; X - disabled, D - dynamic, I - invalid, A - active; * - default
    0   A  peer=vk-dc-peer tunnel=yes src-address=192.168.5.0/24 src-port=any dst-address=10.10.2.0/24 dst-port=any protocol=all action=encrypt level=require ipsec-protocols=esp
    sa-src-address=62.176.10.113 sa-dst-address=212.233.88.21 proposal=vk-dc-prop ph2-count=1 ph2-state=established
    ```
-   {/cut}
+   
+   </details>
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Check connectivity between the `192.168.5.0/24` and `10.10.2.0/24` subnets using ICMP Ping:
 
@@ -461,7 +539,9 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
       ping 10.10.2.213 -c 3
       ```
 
-      {cut(Example of command output)}
+      <details>
+      <summary>Example of command output</summary>
+
       ```console
       PING 10.10.2.213 (10.10.2.213) 56(84) bytes of data.
       64 bytes from 10.10.2.213: icmp_seq=1 ttl=64 time=4.715 ms
@@ -472,21 +552,25 @@ Configure the MikroTik equipment using WinBox 4 or the CLI.
       3 packets transmitted, 3 received, 0% packet loss, time 2026ms
       rtt min/avg/max/mdev = 4.249/4.415/4.715/0.212 ms
       ```
-      {/cut}
+      
+      </details>
 
       The IP address should respond to the ping.
 
-{note:info}
+<info>
+
+
 If the connection is established and its status is `established`, but no traffic is transmitted between the nodes in the subnets:
 
-- in the {var(cloud)} management console, check the NAT and security group settings;
+- in the VK Cloud management console, check the NAT and security group settings;
 - in the client network, check the settings of the physical or virtual equipment used to set up the IPsec VPN.
-{/note}
 
-## {heading(Delete unused resources)[id=vnet-site-to-site-vpn-delete]}
+</info>
+
+## Delete unused resources {params[number=1.5;position=prefix;anchor=vnet-site-to-site-vpn-delete]}
 
 If you no longer need the created resources, delete them:
 
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=Delete]} the virtual machine.
-1. {linkto(../../../../../networks/vnet/instructions/router#vnet-router-delete)[text=Delete]} the router.
-1. Delete the {linkto(../../../../../networks/vnet/instructions/net#vnet-net-subnet-delete)[text=subnet]} and the {linkto(../../../../../networks/vnet/instructions/net#vnet-net-delete)[text=network]} in which the VM was located.
+1. [Delete](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) the virtual machine.
+1. [Delete](../../../../../networks/vnet/instructions/router#vnet-router-delete) the router.
+1. Delete the [subnet](../../../../../networks/vnet/instructions/net#vnet-net-subnet-delete) and the [network](../../../../../networks/vnet/instructions/net#vnet-net-delete) in which the VM was located.

@@ -1,14 +1,8 @@
 {
-  "title": "Updating Kube Prometheus Stack",
-  "shortDescription": "How to manually update an add-on with a large difference between its versions",
-  "metaDescription": "How to manually update an add-on with a large difference between its versions.",
-  "sectionTitle": "Updating Kube Prometheus Stack",
-  "icon": "",
-  "weight": 15,
-  "uuid": "e04cf47f-a0ca-4951-b5d5-411854e6d11d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Updating Kube Prometheus Stack",
+    "shortDescription": "How to manually update an add-on with a large difference between its versions",
+    "metaDescription": "How to manually update an add-on with a large difference between its versions.",
+    "sectionTitle": "Updating Kube Prometheus Stack",
+    "icon": "",
+    "weight": 15
 }

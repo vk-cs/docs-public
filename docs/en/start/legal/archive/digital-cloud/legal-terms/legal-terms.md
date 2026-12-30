@@ -1,6 +1,13 @@
-# {heading(Terms of Use)[id=legal-legal-terms]}
+# Terms of Use {params[number=1;position=prefix;anchor=legal-legal-terms]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 ## Terms of Use of the «VK Cloud» Platform
 
@@ -203,7 +210,7 @@ Authorization and login to the Platform are carried out through the Website. A p
 
 7.5. The Company undertakes, on the terms set forth in the Agreement, to provide the Customer with services of providing access to the Platform.
 
-## {heading(8. Payment for the Company's Services)[id=legal-terms-payment]}
+## 8. Payment for the Company's Services {params[number=1.1;position=prefix;anchor=legal-terms-payment]}
 
 8.1. In cases provided for by the agreements on the use of individual Services, the services of the Company or Partners for providing access to the Services are paid and provided on a prepayment basis.
 

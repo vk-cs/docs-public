@@ -1,51 +1,58 @@
-# {heading(Миграция данных из AWS S3 в объектное хранилище VK Cloud)[id=aws-s3-migration]}
+# Миграция данных из AWS S3 в объектное хранилище VK Cloud {params[number=1;position=prefix;anchor=aws-s3-migration]}
 
-С помощью сервиса {var(s3)} можно перенести данные из AWS S3, снизив затраты на хранение и уйдя привязки к поставщику (Vendor Lock-in). Миграция выполняется инструментами AWS CLI или rclone с последующей валидацией целостности данных и переключением приложений на новый эндпоинт.
+С помощью сервиса VK Object Storage можно перенести данные из AWS S3, снизив затраты на хранение и уйдя привязки к поставщику (Vendor Lock-in). Миграция выполняется инструментами AWS CLI или rclone с последующей валидацией целостности данных и переключением приложений на новый эндпоинт.
 
 Для примера далее используются следующие данные:
 
 - **Источник:** бакет `my-aws-bucket` в AWS S3, регион `us-east-1`.
-- **Назначение:** бакет `my-vk-bucket` в {var(s3)}, регион `ru-msk`.
+- **Назначение:** бакет `my-vk-bucket` в VK Object Storage, регион `ru-msk`.
 - **Профиль AWS CLI для источника:** `aws-source`.
 - **Профиль AWS CLI для назначения:** `vk-dest`.
-- **Эндпоинт {var(s3)}:** `https://hb.ru-msk.vkcloud-storage.ru`.
+- **Эндпоинт VK Object Storage:** `https://hb.ru-msk.vkcloud-storage.ru`.
 
 Замените тестовые значения на ваши реальные данные.
 
-## {heading(Подготовительные шаги)[id=aws-s3-migration-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=aws-s3-migration-prepare]}
 
-1. Создайте аккаунт для сервиса {var(s3)}, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
+   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
    1. Задайте имя аккаунта.
    1. Нажмите кнопку **Создать**.
    1. В открывшемся окне скопируйте и сохраните идентификатор ключа доступа (**Access Key ID**) и секретный ключ (**Secret Key**).
 
-      {note:warn}
-      После закрытия окна восстановить секретный ключ будет невозможно. Если ключ утерян, создайте новый.
-      {/note}
+      <warn>
 
-1. Убедитесь, что [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) установлен и настроен для работы с созданным аккаунтом {var(s3)}.
+      
+      После закрытия окна восстановить секретный ключ будет невозможно. Если ключ утерян, создайте новый.
+      
+
+      </warn>
+
+1. Убедитесь, что [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) установлен и настроен для работы с созданным аккаунтом VK Object Storage.
 1. (Опционально) Установите [rclone](https://rclone.org/install/), если планируется использовать его для миграции вместо AWS CLI.
 
-## {heading(1. Выберите стратегию миграции)[id=aws-s3-migration-strategy]}
+## 1. Выберите стратегию миграции {params[number=1.2;position=prefix;anchor=aws-s3-migration-strategy]}
 
 Доступны две стратегии миграции:
 
 - **Big Bang** — полный перенос данных за один проход с последующим переключением всех приложений на новый эндпоинт. Подходит для небольших объемов данных или систем с допустимым окном простоя. Все изменения в исходном бакете после начала миграции нужно переносить повторно.
-- **Поэтапная миграция (Dual write)** — приложения параллельно пишут данные в оба хранилища, а фоновый процесс переносит исторические данные. После завершения переноса приложения переключаются на {var(s3)}. Подходит для систем без допустимого простоя и больших объемов данных.
+- **Поэтапная миграция (Dual write)** — приложения параллельно пишут данные в оба хранилища, а фоновый процесс переносит исторические данные. После завершения переноса приложения переключаются на VK Object Storage. Подходит для систем без допустимого простоя и больших объемов данных.
 
-{note:info}
+<info>
+
+
 При поэтапной миграции приложения должны поддерживать запись в два хранилища одновременно. Если это невозможно — используйте стратегию Big Bang.
-{/note}
+
+</info>
 
 Далее рассматривается миграция по стратегии Big Bang с помощью `aws s3 sync`. Для поэтапной миграции используйте тот же инструмент, но запускайте синхронизацию повторно до полного переключения приложений.
 
-## {heading(2. Настройте профили AWS CLI для источника и назначения)[id=aws-s3-migration-profiles]}
+## 2. Настройте профили AWS CLI для источника и назначения {params[number=1.3;position=prefix;anchor=aws-s3-migration-profiles]}
 
-Для миграции с помощью `aws s3 sync` потребуются два профиля AWS CLI: один для чтения из AWS S3, другой для записи в {var(s3)}.
+Для миграции с помощью `aws s3 sync` потребуются два профиля AWS CLI: один для чтения из AWS S3, другой для записи в VK Object Storage.
 
 1. Настройте профиль `aws-source` для доступа к AWS S3, если он еще не настроен:
 
@@ -60,7 +67,7 @@
    - `Default region name` — регион AWS S3, например `us-east-1`.
    - `Default output format` — `json`.
 
-1. Настройте профиль `vk-dest` для доступа к {var(s3)}:
+1. Настройте профиль `vk-dest` для доступа к VK Object Storage:
 
    ```console
    aws configure --profile vk-dest
@@ -68,8 +75,8 @@
 
    Задайте значения:
 
-   - `AWS Access Key ID` — сохраненный ранее идентификатор ключа (**Access Key ID**) аккаунта {var(s3)}.
-   - `AWS Secret Access Key` — сохраненный ранее секретный ключ (**Secret Key**) аккаунта {var(s3)}.
+   - `AWS Access Key ID` — сохраненный ранее идентификатор ключа (**Access Key ID**) аккаунта VK Object Storage.
+   - `AWS Secret Access Key` — сохраненный ранее секретный ключ (**Secret Key**) аккаунта VK Object Storage.
    - `Default region name` — `ru-msk`.
    - `Default output format` — `json`.
 
@@ -80,11 +87,11 @@
    aws s3 ls --endpoint-url https://hb.ru-msk.vkcloud-storage.ru --profile vk-dest
    ```
 
-   Первая команда должна вывести список бакетов AWS S3, вторая — список бакетов {var(s3)}.
+   Первая команда должна вывести список бакетов AWS S3, вторая — список бакетов VK Object Storage.
 
-## {heading(3. Создайте целевой бакет в VK Cloud)[id=aws-s3-migration-create-bucket]}
+## 3. Создайте целевой бакет в VK Cloud {params[number=1.4;position=prefix;anchor=aws-s3-migration-create-bucket]}
 
-{linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Создайте бакет]} `my-vk-bucket` в {var(s3)} через личный кабинет или с помощью AWS CLI:
+[Создайте бакет](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) `my-vk-bucket` в VK Object Storage через личный кабинет или с помощью AWS CLI:
 
 ```console
 aws s3api create-bucket \
@@ -94,15 +101,23 @@ aws s3api create-bucket \
     --profile vk-dest
 ```
 
-{note:warn}
+<warn>
+
+
 После создания бакета изменить его имя будет невозможно.
-{/note}
 
-## {heading(4. Выполните миграцию данных)[id=aws-s3-migration-sync]}
+</warn>
 
-{tabs}
+## 4. Выполните миграцию данных {params[number=1.5;position=prefix;anchor=aws-s3-migration-sync]}
 
-{tab(AWS CLI)}
+<tabs>
+<tablist>
+<tab>AWS CLI</tab>
+<tab>rclone</tab>
+</tablist>
+<tabpanel>
+
+
 
 Команда `aws s3 sync` копирует объекты из исходного бакета в целевой, пропуская уже скопированные файлы с совпадающими ETag и размером.
 
@@ -119,21 +134,26 @@ aws s3api create-bucket \
    Здесь:
 
    - `s3://my-aws-bucket` — исходный бакет AWS S3.
-   - `s3://my-vk-bucket` — целевой бакет {var(s3)}.
+   - `s3://my-vk-bucket` — целевой бакет VK Object Storage.
    - `--source-region us-east-1` — регион источника.
    - `--region ru-msk` — регион назначения.
-   - `--endpoint-url` — endpoint {var(s3)}.
-   - `--profile vk-dest` — профиль с ключами доступа к {var(s3)}.
+   - `--endpoint-url` — endpoint VK Object Storage.
+   - `--profile vk-dest` — профиль с ключами доступа к VK Object Storage.
 
-   {note:info}
+   <info>
+
+   
    Команда `aws s3 sync` использует профиль `vk-dest` для доступа к обоим бакетам. Для чтения из AWS S3 будет использован профиль по умолчанию, если не указан `--profile`. Если для AWS S3 нужен отдельный профиль, сначала скопируйте данные локально или используйте rclone.
-   {/note}
+   
+
+   </info>
 
 1. Дождитесь завершения синхронизации. Для больших объемов данных процесс может занять значительное время.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(rclone)}
+
 
 1. Настройте rclone, создав или отредактировав файл конфигурации:
 
@@ -141,7 +161,7 @@ aws s3api create-bucket \
    rclone config
    ```
 
-1. Добавьте два remote: `aws-source` для AWS S3 и `vk-dest` для {var(s3)}. Пример конфигурации:
+1. Добавьте два remote: `aws-source` для AWS S3 и `vk-dest` для VK Object Storage. Пример конфигурации:
 
    ```ini
    [aws-source]
@@ -160,7 +180,7 @@ aws s3api create-bucket \
    region = ru-msk
    ```
 
-   Здесь `<AWS_ACCESS_KEY>`, `<AWS_SECRET_KEY>` — ключи доступа к AWS S3, `<VK_ACCESS_KEY>`, `<VK_SECRET_KEY>` — ключи доступа к {var(s3)}.
+   Здесь `<AWS_ACCESS_KEY>`, `<AWS_SECRET_KEY>` — ключи доступа к AWS S3, `<VK_ACCESS_KEY>`, `<VK_SECRET_KEY>` — ключи доступа к VK Object Storage.
 
 1. Выполните копирование:
 
@@ -170,11 +190,10 @@ aws s3api create-bucket \
 
 1. Дождитесь завершения копирования.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(5. Проверьте целостность перенесенных данных)[id=aws-s3-migration-validate]}
+## 5. Проверьте целостность перенесенных данных {params[number=1.6;position=prefix;anchor=aws-s3-migration-validate]}
 
 После завершения миграции убедитесь, что все объекты перенесены корректно.
 
@@ -210,22 +229,26 @@ aws s3api create-bucket \
        --profile vk-dest
    ```
 
-   {note:warn}
-   ETag объектов, загруженных составной загрузкой (multipart upload), может отличаться между AWS S3 и {var(s3)}. Для таких объектов сравнивайте размер и ключ объекта, а для полной проверки целостности используйте скачивание и подсчет контрольной суммы локально.
-   {/note}
+   <warn>
 
-## {heading(6. Переключите приложения на новый эндпоинт)[id=aws-s3-migration-switch]}
+   
+   ETag объектов, загруженных составной загрузкой (multipart upload), может отличаться между AWS S3 и VK Object Storage. Для таких объектов сравнивайте размер и ключ объекта, а для полной проверки целостности используйте скачивание и подсчет контрольной суммы локально.
+   
 
-1. Обновите конфигурацию приложений для использования эндпоинта {var(s3)}:
+   </warn>
+
+## 6. Переключите приложения на новый эндпоинт {params[number=1.7;position=prefix;anchor=aws-s3-migration-switch]}
+
+1. Обновите конфигурацию приложений для использования эндпоинта VK Object Storage:
 
    - **Endpoint URL:** `https://hb.ru-msk.vkcloud-storage.ru`
    - **Region:** `ru-msk`
-   - **Access Key ID** и **Secret Key** — ключи аккаунта {var(s3)}.
+   - **Access Key ID** и **Secret Key** — ключи аккаунта VK Object Storage.
    - **Bucket name:** `my-vk-bucket`
 
 1. Если приложения обращаются к бакету по доменному имени, обновите DNS-записи. Для публичных объектов используйте формат URL `https://<ИМЯ_БАКЕТА>.hb.ru-msk.vkcloud-storage.ru/<КЛЮЧ_ОБЪЕКТА>`.
 
-1. Если используется стратегия Dual write, остановите запись в AWS S3 после подтверждения корректной работы приложений с {var(s3)}.
+1. Если используется стратегия Dual write, остановите запись в AWS S3 после подтверждения корректной работы приложений с VK Object Storage.
 
 1. Выполните финальную синхронизацию для переноса объектов, измененных после основной миграции:
 
@@ -237,15 +260,18 @@ aws s3api create-bucket \
        --profile vk-dest
    ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=aws-s3-migration-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.8;position=prefix;anchor=aws-s3-migration-delete]}
 
-После завершения миграции и подтверждения корректной работы приложений с {var(s3)} удалите данные и бакет в AWS S3 согласно документации AWS.
+После завершения миграции и подтверждения корректной работы приложений с VK Object Storage удалите данные и бакет в AWS S3 согласно документации AWS.
 
-Бакет и загруженные в него объекты в {var(s3)} {linkto(../../tariffication#s3-tariffication)[text=тарифицируются]}. Если они вам больше не нужны:
+Бакет и загруженные в него объекты в VK Object Storage [тарифицируются](../../tariffication#s3-tariffication). Если они вам больше не нужны:
 
-1. {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=Удалите объекты]}.
-1. {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Удалите бакет]}.
+1. [Удалите объекты](../../instructions/objects/manage-object#s3-instructions-manage-object-delete).
+1. [Удалите бакет](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).
 
-{note:warn}
-Не удаляйте данные в AWS S3 до полного переключения приложений и подтверждения их работоспособности с {var(s3)}.
-{/note}
+<warn>
+
+
+Не удаляйте данные в AWS S3 до полного переключения приложений и подтверждения их работоспособности с VK Object Storage.
+
+</warn>

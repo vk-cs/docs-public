@@ -1,6 +1,6 @@
 VK Cloud provides special features for [legal entities and sole proprietors](../../concepts/physical-corporate). Contractors-legal entities can receive accounting [accounting documents](../../concepts/report) from the platform. They have the opportunity to conclude an individual contract with VK Cloud.
 
-## {heading(Setting up the workflow)[id=billing-corporate-setup]}
+## Setting up the workflow {params[anchor=billing-corporate-setup]}
 
 A contractor who works with VK Cloud as a legal entity receives a package of [accounting documents](../../concepts/report) on their projects from the platform on a monthly basis. The document flow is carried out in electronic form (according to [EDM](../../concepts/report)) or, if work on EDM is impossible, in paper form.
 
@@ -14,7 +14,7 @@ To set up workflow with VK Cloud:
    - Document management format (EDM or paper).
    - Full name and phone number of the contact person.
 
-## {heading(Conclusion of an individual contract)[id=individual_contract]}
+## Conclusion of an individual contract {params[anchor=individual_contract]}
 
 Legal entities and sole proprietors by default work with VK Cloud on the basis of contracts [public offer](/en/intro/start/legal/legal-terms). It is possible to conclude an individual contract with VK Cloud, for more information, see the article [Billing of individuals and legal entities](../../concepts/physical-corporate).
 
@@ -30,15 +30,17 @@ The manager will contact you to clarify the required terms of the contract.
 
 If you conclude an individual contract, your company details provided during the contract registration will be displayed in your VK Cloud management console. These details are entered by a VK Cloud manager and cannot be [modified](#edit_company) via management console.
 
-## {heading(Additional registration of legal entities and sole proprietors)[id=additional_registration_of_legal_entities]}
+## Additional registration of legal entities and sole proprietors {params[anchor=additional_registration_of_legal_entities]}
 
 After [registration](/en/intro/start/account-registration) in VK Cloud, you can go to the project settings and complete the additional registration of the legal entity or the sole proprietor, specifying your details. If you have completed the additional registration for one of your projects, the other projects linked to your account will inherit the registration.
 
-{note:info}
+<info>
+
+
 
 Filling in the details in the management console is only available in [region](/en/tools-for-using-services/account/concepts/regions) Moscow and only Russian legal entities and sole proprietors.
 
-{/note}
+</info>
 
 If the organization works with VK Cloud on [prepayment](../../concepts/physical-corporate#billing-physical-corporate-agreement-type), after additional registration, you will be able to [generate and download](../bill-generation) advance invoices from your management console.
 
@@ -60,19 +62,26 @@ To complete additional registration:
 
    If the TIN is found in the contractor database, the address is filled in automatically. If necessary, the pre-filled field values can be edited.
 
-   {note:info}
+   <info>
+
+   
 
    If there is a [paper document flow](../../concepts/report) with the organization, VK Cloud always specifies which address to send them to before sending documents.
 
-   {/note}
+   
+
+   </info>
 
 1. Click the **Save** button.
 
-## {heading(Edit company details)[id=edit_company]}
+## Edit company details {params[anchor=edit_company]}
 
-{note:info}
+<info>
+
+
 You will not be able to edit company data if it was entered when [concluding an individual contract](#individual_contract). If you need to modify this data, please contact your VK Cloud manager or email [sales-team@mcs.mail.ru](mailto:sales-team@mcs.mail.ru).
-{/note}
+
+</info>
 
 1. [Go to](https://cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to project settings in one of the ways:
@@ -83,9 +92,13 @@ You will not be able to edit company data if it was entered when [concluding an 
 1. Click the **Edit** button.
 1. Edit general information, then click **Next step**.
 
-    {note:info}
+    <info>
+
+    
     When editing your TIN, enter new data in the field without deleting the old one.
-    {/note}
+    
+
+    </info>
 
 1. Edit legal address.
 1. Click the **Save** button.

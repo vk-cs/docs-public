@@ -1,25 +1,10 @@
 {
-  "title": "Жарнама алуға келісім",
-  "shortDescription": "",
-  "metaDescription": "Жарнама алуға келісім",
-  "sectionTitle": "Жарнама алуға келісім",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 20,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "40b107bf-769d-4986-a768-be5361bafc20"
+    "title": "Жарнама алуға келісім",
+    "shortDescription": "",
+    "metaDescription": "Жарнама алуға келісім",
+    "sectionTitle": "Жарнама алуға келісім",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 20
 }

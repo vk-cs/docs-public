@@ -1,5 +1,12 @@
-# {heading(Виртуалды желілер)[id=terraform-vnet]}
+# Виртуалды желілер {params[number=1;position=prefix;anchor=terraform-vnet]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Terraform көмегімен {linkto(../../../../networks/vnet#vnet)[text=виртуалды желілер қызметі]}мен жұмыс істеу.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Terraform көмегімен [виртуалды желілер қызметі](../../../../networks/vnet#vnet)мен жұмыс істеу.

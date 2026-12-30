@@ -1,62 +1,84 @@
-# {heading(telegraf және оның плагиндерін басқару)[id=monitoring-telegraf-manage]}
+# telegraf және оның плагиндерін басқару {params[number=1;position=prefix;anchor=monitoring-telegraf-manage]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Агент күйін қарау)[id=monitoring-telegraf-status]}
 
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=telegraf мониторинг агенті орнатылғанына көз жеткізіңіз]}.
-1. {ifndef(private-pdf,private-pg-pdf)}[Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Қосылыңыз]}{/ifdef} виртуалды машинаға.
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Агент күйін қарау {params[number=1.1;position=prefix;anchor=monitoring-telegraf-status]}
+
+1. [telegraf мониторинг агенті орнатылғанына көз жеткізіңіз](../mon-setup-current#monitoring-mon-setup-current).
+1. [Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect) виртуалды машинаға.
 1. Команданы орындаңыз:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    systemctl -l status telegraf
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Агентті қосу немесе өшіру {params[number=1.2;position=prefix;anchor=monitoring-telegraf-on-off]}
 
-## {heading(Агентті қосу немесе өшіру)[id=monitoring-telegraf-on-off]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=telegraf мониторинг агенті орнатылғанына көз жеткізіңіз]}.
-1. {ifndef(private-pdf,private-pg-pdf)}[Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Қосылыңыз]}{/ifdef} виртуалды машинаға.
+1. [telegraf мониторинг агенті орнатылғанына көз жеткізіңіз](../mon-setup-current#monitoring-mon-setup-current).
+1. [Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect) виртуалды машинаға.
 
 - Агентті қосу үшін команданы орындаңыз:
 
-  {tabs}
-
-  {tab(Linux)}
+  <tabs>
+  <tablist>
+  <tab>Linux</tab>
+  </tablist>
+  <tabpanel>
+  
+  
 
   ```console
   sudo systemctl start telegraf
   ```
 
-  {/tab}
-
-  {/tabs}
+  
+  
+  </tabpanel>
+  </tabs>
 
 - Агентті өшіру үшін команданы орындаңыз:
 
-  {tabs}
-
-  {tab(Linux)}
+  <tabs>
+  <tablist>
+  <tab>Linux</tab>
+  </tablist>
+  <tabpanel>
+  
+  
 
   ```console
   sudo systemctl stop telegraf
   ```
 
-  {/tab}
+  
+  
+  </tabpanel>
+  </tabs>
 
-  {/tabs}
+## Метрикаларды қосу немесе өшіру {params[number=1.3;position=prefix;anchor=monitoring-telegraf-metrics]}
 
-## {heading(Метрикаларды қосу немесе өшіру)[id=monitoring-telegraf-metrics]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=telegraf мониторинг агенті орнатылғанына көз жеткізіңіз]}.
-1. {ifndef(private-pdf,private-pg-pdf)}[Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Қосылыңыз]}{/ifdef} виртуалды машинаға.
+1. [telegraf мониторинг агенті орнатылғанына көз жеткізіңіз](../mon-setup-current#monitoring-mon-setup-current).
+1. [Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect) виртуалды машинаға.
 1. `/etc/telegraf/telegraf.conf` файлын тауып, оған өзгерістер енгізіңіз: мониторинг параметрлерін қосыңыз немесе жойыңыз.
 
    Linux-та CPU мониторингіне арналған мысал:
@@ -72,22 +94,27 @@
 
 1. Жаңа конфигурацияны мына команда арқылы қолданыңыз:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo systemctl reload telegraf.service
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Қосымша метрикаларды баптау үшін плагинді қосу немесе өшіру {params[number=1.4;position=prefix;anchor=monitoring-telegraf-plugin]}
 
-## {heading(Қосымша метрикаларды баптау үшін плагинді қосу немесе өшіру)[id=monitoring-telegraf-plugin]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=telegraf мониторинг агенті орнатылғанына көз жеткізіңіз]}.
-1. {ifndef(private-pdf,private-pg-pdf)}[Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Қосылыңыз]}{/ifdef} виртуалды машинаға.
+1. [telegraf мониторинг агенті орнатылғанына көз жеткізіңіз](../mon-setup-current#monitoring-mon-setup-current).
+1. [Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect) виртуалды машинаға.
 1. `/etc/telegraf/telegraf.conf` файлын тауып, оған өзгерістер енгізіңіз: [қажетті плагинді](https://github.com/influxdata/telegraf/blob/master/docs/CONFIGURATION.md#input-plugins) қосыңыз немесе жойыңыз.
 
    Linux-та `mysql` плагинін қосудың мысалы:
@@ -100,74 +127,101 @@
 
 1. Жаңа конфигурацияны мына команда арқылы қолданыңыз:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo systemctl reload telegraf.service
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Агент логтарын қарау {params[number=1.5;position=prefix;anchor=monitoring-telegraf-logs]}
 
-## {heading(Агент логтарын қарау)[id=monitoring-telegraf-logs]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=telegraf мониторинг агенті орнатылғанына көз жеткізіңіз]}.
-1. {ifndef(private-pdf,private-pg-pdf)}[Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Қосылыңыз]}{/ifdef} виртуалды машинаға.
+1. [telegraf мониторинг агенті орнатылғанына көз жеткізіңіз](../mon-setup-current#monitoring-mon-setup-current).
+1. [Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect) виртуалды машинаға.
 1. Команданы орындаңыз:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    journalctl -u telegraf
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+## Агентті жою {params[number=1.6;position=prefix;anchor=monitoring-telegraf-delete]}
 
-## {heading(Агентті жою)[id=monitoring-telegraf-delete]}
-
-1. {linkto(../mon-setup-current#monitoring-mon-setup-current)[text=telegraf мониторинг агенті орнатылғанына көз жеткізіңіз]}.
-1. {ifndef(private-pdf,private-pg-pdf)}[Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect){/ifndef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=Қосылыңыз]}{/ifdef} виртуалды машинаға.
+1. [telegraf мониторинг агенті орнатылғанына көз жеткізіңіз](../mon-setup-current#monitoring-mon-setup-current).
+1. [Қосылыңыз](/kz/computing/iaas/instructions/vm/vm-connect) виртуалды машинаға.
 1. Команданы орындаңыз:
 
-   {tabs}
-
-   {tab(CentOS 7.X)}
+   <tabs>
+   <tablist>
+   <tab>CentOS 7.X</tab>
+   <tab>CentOS 8.X, RedOS 7, AlmaLinux 9</tab>
+   <tab>Ubuntu 22.X, AltLinux Server</tab>
+   <tab>Astra Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo yum erase telegraf
    ```
 
-   {/tab}
-
-   {tab(CentOS 8.X, RedOS 7, AlmaLinux 9)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo dnf remove telegraf
    ```
 
-   {/tab}
-
-   {tab(Ubuntu 22.X, AltLinux Server)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt-get remove telegraf
    ```
 
-   {/tab}
-
-   {tab(Astra Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo apt remove telegraf
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

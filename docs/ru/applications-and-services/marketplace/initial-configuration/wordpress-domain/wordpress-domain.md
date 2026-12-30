@@ -1,11 +1,11 @@
-# {heading(Изменение домена для сервиса WordPress)[id=marketplace-wordpress-domain]}
+# Изменение домена для сервиса WordPress {params[number=1;position=prefix;anchor=marketplace-wordpress-domain]}
 
 Это руководство поможет вам сменить домен и настроить SSL-сертификаты для вашего WordPress-сайта. Рассмотрен следующий пример:
 
 - Сервис WordPress развернут на сервере под управлением AlmaLinux с использованием процесса HTTPD (Apache) и системы принудительного контроля доступа SELinux.
 - Этот сервер находится в домене `old-domain.com` и будет перенесен в новый домен `new-domain.com`, зарегистрированный вами самостоятельно.
 
-## {heading(1. Измените доменное имя на сервере)[id=marketplace-wordpress-domain-edit-name-on-server]}
+## 1. Измените доменное имя на сервере {params[number=1.1;position=prefix;anchor=marketplace-wordpress-domain-edit-name-on-server]}
 
 1. Отредактируйте конфигурацию виртуального хоста Apache:
 
@@ -75,11 +75,15 @@
       sudo systemctl restart httpd
       ```
 
-      {note:info}
-      С этого момента для перехода на дашборд WordPress используйте адрес `http://new-domain.com/wp-admin`.
-      {/note}
+      <info>
 
-## {heading(2. Измените доменное имя в настройках WordPress)[id=marketplace-wordpress-domain-edit-name-in-settings]}
+      
+      С этого момента для перехода на дашборд WordPress используйте адрес `http://new-domain.com/wp-admin`.
+      
+
+      </info>
+
+## 2. Измените доменное имя в настройках WordPress {params[number=1.2;position=prefix;anchor=marketplace-wordpress-domain-edit-name-in-settings]}
 
 1. Измените URL-адреса в настройках WordPress:
 
@@ -104,11 +108,15 @@
 1. Если вы используете кеширующий плагин, например, **WP Super Cache** или **W3 Total Cache**, очистите весь кеш через настройки плагина.
 1. Сгенерируйте заново структуру постоянных URL-адресов на сайте. Для этого перейдите в раздел **Settings** → **Permalinks** и нажмите кнопку **Save Changes**.
 
-   {note:info}
-   С этого момента для перехода на ваш WordPress-сайт используйте адрес `http://new-domain.com`.
-   {/note}
+   <info>
 
-## {heading(3. Проверьте корректность работы сайта)[id=marketplace-wordpress-domain-check-correct]}
+   
+   С этого момента для перехода на ваш WordPress-сайт используйте адрес `http://new-domain.com`.
+   
+
+   </info>
+
+## 3. Проверьте корректность работы сайта {params[number=1.3;position=prefix;anchor=marketplace-wordpress-domain-check-correct]}
 
 1. Проверьте SSL-сертификат:
 
@@ -121,7 +129,7 @@
    1. Пройдитесь по страницам сайта и убедитесь, что ссылки работают корректно.
    1. Убедитесь, что по новым URL-ссылкам загружаются все медиафайлы.
 
-## {heading(4. Усильте безопасность сайта)[id=marketplace-wordpress-domain-increase-security]}
+## 4. Усильте безопасность сайта {params[number=1.4;position=prefix;anchor=marketplace-wordpress-domain-increase-security]}
 
 Для улучшения безопасности настройте HSTS — механизм, принудительно активирующий защищенное соединение через протокол HTTPS. Для этого добавьте в конфигурацию Apache следующие строки:
 
@@ -131,7 +139,7 @@
 </VirtualHost>
 ```
 
-## {heading(5. Обновите ссылки на ваш сайт)[id=marketplace-wordpress-domain-update-links]}
+## 5. Обновите ссылки на ваш сайт {params[number=1.5;position=prefix;anchor=marketplace-wordpress-domain-update-links]}
 
 1. Если ваш сайт уже был проиндексирован поисковыми системами, отправьте в Google Search Console и Яндекс Вебмастер новую XML-карту сайта, указав в ней новое доменное имя.
 1. Если вы активно ведете социальные сети или другие внешние ресурсы, обновите в них ссылки на ваш домен.

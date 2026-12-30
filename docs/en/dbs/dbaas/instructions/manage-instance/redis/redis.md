@@ -1,74 +1,96 @@
-# {heading(Redis)[id=dbaas-redis]}
+# Redis {params[number=1;position=prefix;anchor=dbaas-redis]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Starting, restarting and stopping a DB instance)[id=dbaas-redis-start-restart]}
 
-{ifdef(public)}
-{note:info}
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Starting, restarting and stopping a DB instance {params[number=1.1;position=prefix;anchor=dbaas-redis-start-restart]}
+
+<info>
+
+
 A DB instance in the **Cluster** configuration cannot be started, restarted or stopped.
-{/note}
-{/ifdef}
 
-{ifdef(public)}
-{tabs}
+</info>
 
-{tab(Management console)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Start an instance</tab>
+   <tab>Restart an instance</tab>
+   <tab>Stop an instance</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Start an instance)}
+   
       
    Perform one of the following actions:
 
    - Select one or more DB instances using the checkboxes, then click **Start**.
    - Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host and select **Start**.
 
-   {/tab}
    
-   {tab(Restart an instance)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Perform one of the following actions:
 
    - Select one or more DB instances using the checkboxes, then click **Restart**.
    - Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host and select **Restart**.
 
-   {/tab}
    
-   {tab(Stop an instance)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    Perform one of the following actions:
 
    - Select one or more DB instances using the checkboxes, then click **Stop**.
    - Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host and select **Stop**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Getting information about a DB instance and its hosts)[id=dbaas-redis-get-info]}
+## Getting information about a DB instance and its hosts {params[number=1.2;position=prefix;anchor=dbaas-redis-get-info]}
 
 Different information is available for an active and a stopped DB instance.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
@@ -79,61 +101,66 @@ Different information is available for an active and a stopped DB instance.
 
    A page with the information will open.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Creating a backup {params[number=1.3;position=prefix;anchor=dbaas-redis-create-backup]}
 
-## {heading(Creating a backup)[id=dbaas-redis-create-backup]}
+The operation is described in detail in the section [Manually creating a backup](../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create).
 
-The operation is described in detail in the section {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Manually creating a backup]}.
-
-## {heading(Vertical scaling)[id=dbaas-redis-vertical-scaling]}
+## Vertical scaling {params[number=1.4;position=prefix;anchor=dbaas-redis-vertical-scaling]}
 
 In the **Single** configuration, you can change the virtual machine type used by the DB instance host.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host and select **Vertical scaling**.
 1. Select the desired virtual machine category and type.
 1. Click **Save size**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Increasing the disk size {params[number=1.5;position=prefix;anchor=dbaas-redis-increase-disk]}
 
-## {heading(Increasing the disk size)[id=dbaas-redis-increase-disk]}
+<info>
 
-{note:info}
+
 The disk size cannot be reduced.
-{/note}
 
-{ifdef(public)}
-{tabs}
+</info>
 
-{tab(Management console)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Increase the size of the disk where the data is stored:
    
-   {ifdef(public)}
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
-   {/ifdef}
+   
+   
       
    1. Perform one of the following actions:
 
@@ -143,46 +170,56 @@ The disk size cannot be reduced.
    1. Specify the new disk size.
    1. Click **Save**.
 
-{ifdef(public)}
-   {/tab}
    
-   {tab(Cluster configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, the disk size is changed for all hosts in the shard.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired shard of the DB instance and select **Change disk size**.
    1. Specify the new disk size.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Setting up disk size autoscaling {params[number=1.6;position=prefix;anchor=dbaas-redis-disk-autoscaling]}
 
-## {heading(Setting up disk size autoscaling)[id=dbaas-redis-disk-autoscaling]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Management console)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Configure autoscaling for the disk where the data is stored:
 
-   {ifdef(public)}
-   {tabs}
-
-   {tab(Single configuration)}
-   {/ifdef}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
 
    1. Perform one of the following actions:
 
@@ -193,53 +230,57 @@ The disk size cannot be reduced.
    1. If the autoscaling option is enabled, set the maximum disk size.
    1. Click **Confirm**.
 
-   {ifdef(public)}
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
+   
 
-   {/tabs}
-   {/ifdef}
+</tabpanel>
+</tabs>
 
-{ifdef(public)}
-{/tab}
+## Deleting a DB instance {params[number=1.7;position=prefix;anchor=dbaas-redis-delete-instance]}
 
-{/tabs}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-## {heading(Deleting a DB instance)[id=dbaas-redis-delete-instance]}
 
-{ifdef(public)}
-{tabs}
 
-{tab(Management console)}
-{/ifdef}
-
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. To delete a DB instance:
 
-   {ifdef(public)}
-   {tabs}
-
-   {tab(Single configuration)}
-   {/ifdef}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete**.
    1. Click **Confirm**.
 
-{ifdef(public)}
-   {/tab}
-
-   {tab(Cluster configuration)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete cluster**.
    1. Click **Confirm**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>

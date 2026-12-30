@@ -1,5 +1,12 @@
-# {heading(Практикалық нұсқаулықтар)[id=mlspark-htg]}
+# Практикалық нұсқаулықтар {params[number=1;position=prefix;anchor=mlspark-htg]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мұнда Kubernetes жүйесіндегі Spark қолданудың ең танымал сценарийлері келтірілген.

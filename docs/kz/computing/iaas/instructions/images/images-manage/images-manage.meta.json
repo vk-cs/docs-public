@@ -1,19 +1,8 @@
 {
-  "title": "Образдарды басқару",
-  "sectionTitle": "Образдарды басқару",
-  "shortDescription": "Образдарды жасау, импорттау және экспорттау",
-  "metaDescription": "Образдарды басқару",
-  "icon": "",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "2a9945b8-ce4e-4086-abf6-b3bc5bcc7a05"
+    "title": "Образдарды басқару",
+    "sectionTitle": "Образдарды басқару",
+    "shortDescription": "Образдарды жасау, импорттау және экспорттау",
+    "metaDescription": "Образдарды басқару",
+    "icon": "",
+    "weight": 0
 }

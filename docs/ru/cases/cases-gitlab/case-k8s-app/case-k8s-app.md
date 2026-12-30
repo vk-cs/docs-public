@@ -11,11 +11,13 @@
 
 ## 1. Настройте GitLab-runner
 
-{note:info}
+<info>
+
+
 
 В примере будет настроен общий runner (shared runner).
 
-{/note}
+</info>
 
 1. Авторизуйтесь в веб-интерфейсе GitLab c правами администратора:
 
@@ -45,7 +47,9 @@
 
 1. Перейдите в директорию со скачанным репозиторием и создайте файл `.gitlab-ci.yml` с содержимым:
 
-   {cut(.gitlab-ci.yml)}
+   <details>
+   <summary>.gitlab-ci.yml</summary>
+
 
    ```yaml
    image: docker:latest
@@ -91,13 +95,18 @@
    - `build` — сборка образа. Стандартная сборка Docker-образа c использованием Dockerfile в репозитории.
    - `release` — секция формирования окончательного образа. В примере берем образ, собранный на предыдущей стадии, добавляем ему тег `latest` и загружаем в репозиторий.
 
-   {note:warn}
+   <warn>
+
+   
 
    `tags: shared_runner` — тег, который был указан при регистрации runner. Указание этого тега в файле `.gitlab-ci.yml` разрешает GitLab-runner выполнять этот скрипт. После сборки вносится собранный образ в регистри с тегом `CI_COMMIT_REF_NAME`. Подробно о переменных, которые можно использовать при сборке [читайте в статье](https://docs.gitlab.com/ee/ci/variables). В примере, поскольку происходит коммит в ветку `master`, имя образа будет `k8s/k8s-conf-demo:master`.
 
-   {/note}
+   
 
-   {/cut}
+   </warn>
+
+   
+   </details>
 
 1. Загрузите созданный файл в репозиторий:
 
@@ -121,7 +130,9 @@
 
 1. Дождитесь завершения сборки.
 
-   {cut(Где отслеживать процесс сборки?)}
+   <details>
+   <summary>Где отслеживать процесс сборки?</summary>
+
 
    1. В интерфейсе GitLab перейдите в раздел **CI/CD** → **Pipelines**.
    1. Нажмите на статус сборки. Откроется текущий пайплайн:
@@ -138,7 +149,8 @@
 
       ![](assets/1583700851963-1583700851963.png)
 
-   {/cut}
+   
+   </details>
 
 1. (Опционально) Проверьте наличие собранного образа в Harbor:
 
@@ -164,7 +176,9 @@
 
 1. Создайте файл приложения `deployment.yml`:
 
-   {cut(deployment.yml)}
+   <details>
+   <summary>deployment.yml</summary>
+
 
    ```yaml
    apiVersion: apps/v1
@@ -193,7 +207,8 @@
          - name: myprivateregistry
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Запустите приложение:
 
@@ -216,7 +231,9 @@
 
 1. Создайте файл `service.yml`:
 
-   {cut(service.yml)}
+   <details>
+   <summary>service.yml</summary>
+
 
    ```yaml
    apiVersion: v1
@@ -234,7 +251,8 @@
        run: myapp
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Создайте сервис:
 
@@ -244,7 +262,9 @@
 
 1. Чтобы обеспечить доступ к приложению из внешней сети, настройте ingress-контроллер. Для этого создайте файл `ingress.yaml`:
 
-   {cut(ingress.yaml)}
+   <details>
+   <summary>ingress.yaml</summary>
+
 
    ```yaml
    apiVersion: extensions/v1beta1 
@@ -264,7 +284,8 @@
 
    В этом файле укажите домен, при обращении к которому будет выполнен переход в приложение. Можно указать любой домен, в примере указан локально для тестов.
 
-   {/cut}
+   
+   </details>
 
 1. Примените ingress-контроллер:
 
@@ -304,11 +325,15 @@
    ash-work:~ curl --resolve echo.com:80:<INGRESS_EXTERNAL_IP> http://echo.com/handler
    ```
 
-   {note:info}
+   <info>
+
+   
 
    Опция `--resolve` отвечает за локальный резолв при запросе curl, так как домен локальный и настоящего резолва нет.
 
-   {/note}
+   
+
+   </info>
 
 1. (Опционально) Удалите созданные в кластере сервисы:
 
@@ -352,7 +377,9 @@ GitLab по умолчанию поддерживает интеграцию с 
 
 1. Создайте файл `gitlab-admin-service-account.yaml`, который описывает права доступа GitLab к кластеру.
 
-   {cut(gitlab-admin-service-account.yaml)}
+   <details>
+   <summary>gitlab-admin-service-account.yaml</summary>
+
 
    ```yaml
    apiVersion: v1
@@ -375,7 +402,8 @@ GitLab по умолчанию поддерживает интеграцию с 
      namespace: kube-system
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Примените права и получите токен доступа к кластеру:
 
@@ -395,7 +423,9 @@ GitLab по умолчанию поддерживает интеграцию с 
 1. Переместите файлы `deployment.yaml`, `service.yaml`, `ingress.yaml` в директорию `deployments` проекта.
 1. В файл `.gitlab-ci.yml` добавьте секцию `deploy`:
 
-   {cut(.gitlab-ci.yml)}
+   <details>
+   <summary>.gitlab-ci.yml</summary>
+
 
    ```yaml
    image: docker:latest
@@ -453,7 +483,8 @@ GitLab по умолчанию поддерживает интеграцию с 
        - ./kubectl rollout restart deployment
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Проверьте namespace кластера:
 

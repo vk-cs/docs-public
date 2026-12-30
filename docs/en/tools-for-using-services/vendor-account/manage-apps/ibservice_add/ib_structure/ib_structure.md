@@ -1,10 +1,17 @@
-# {heading(Service package structure)[id=ib_structure]}
+# Service package structure {params[number=1;position=prefix;anchor=ib_structure]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The file structure of a service package is determined by the version of the JSON file generator. The generator converts the files from the service package into a JSON file, which the broker needs to integrate an image-based application with the marketplace. The generator version is specified in the `version.yaml` file.
 
-## {heading(JSON file generator 0.0.1)[id=ib_structure_file]}
+## JSON file generator 0.0.1 {params[number=1.1;position=prefix;anchor=ib_structure_file]}
 
 To create a file structure for the JSON file generator 0.0.1:
 
@@ -21,7 +28,7 @@ To create a file structure for the JSON file generator 0.0.1:
    * The `service.yaml` file — describes the service parameters and its tariff plans.
    * The `images` directory — contains the file with the image of the service icon in the marketplace.
 
-      * A file with the `png` or `svg` extension, used as the service icon (for more details, see the section {linkto(../../service_description#service_description_icon)[text=%text]}). The file name is used in the `icon` parameter when filling in the `service.yaml` file.
+      * A file with the `png` or `svg` extension, used as the service icon (for more details, see the section [Icon](../../service_description#service_description_icon)). The file name is used in the `icon` parameter when filling in the `service.yaml` file.
 
          The file size must not exceed 1 MB. The image size must be at least 62×62 pixels.
 
@@ -40,13 +47,17 @@ To create a file structure for the JSON file generator 0.0.1:
             * The `deploy.tf` file — a manifest describing the infrastructure and the deployment process of a specific tariff plan of the service in the cloud platform.
             * The `settings.yaml` file (optional) — settings for executing the manifest.
 
-{note:warn}
+<warn>
+
+
 
 For file and directory names, use Latin letters and underscores as separators. It is not recommended to use spaces in names.
 
-{/note}
+</warn>
 
-{cut(Service package file structure for the JSON file generator 0.0.1)}
+<details>
+<summary>Service package file structure for the JSON file generator 0.0.1</summary>
+
 
 ```text
 image_based_service
@@ -72,16 +83,20 @@ image_based_service
 ├── service.yaml
 └── version.yaml
 ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 
 The Terraform settings placed in the `deployment` directory can be described in multiple `.tf` manifests instead of a single `deploy.tf` file.
 
-{/note}
+</info>
 
-{caption(Example of the contents of the `deployment` directory with multiple `.tf` manifests)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of the contents of the `deployment` directory with multiple `.tf` manifests</div>
+<div class="pp-caption-block__content">
+
 ```text
 image_based_service/plans/free/deployment
 │
@@ -92,4 +107,6 @@ image_based_service/plans/free/deployment
 ├── secgroup.tf
 └── variables.tf
 ```
-{/caption}
+
+</div>
+</div>

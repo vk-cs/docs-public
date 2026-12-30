@@ -1,14 +1,8 @@
 {
-  "title": "Configuring mandatory labels",
-  "shortDescription": "How to create a Gatekeeper constraint that checks mandatory labels",
-  "metaDescription": "",
-  "sectionTitle": "Configuring mandatory labels",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "d70e6ac6-6eb8-4c95-b457-55110ab8a2d7"
+    "title": "Configuring mandatory labels",
+    "shortDescription": "How to create a Gatekeeper constraint that checks mandatory labels",
+    "metaDescription": "",
+    "sectionTitle": "Configuring mandatory labels",
+    "icon": "",
+    "weight": 1
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Troubleshooting",
-  "shortDescription": "Methods for diagnosing and solving typical problems with CDN",
-  "metaDescription": "Methods for diagnosing and solving typical problems with VK Cloud content distributing networks: how to solve typical problems with CDN",
-  "sectionTitle": "Troubleshooting",
-  "icon": "",
-  "weight": 10,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "72d53979-e485-45b3-80a7-b50288ba22cc"
+    "title": "Troubleshooting",
+    "shortDescription": "Methods for diagnosing and solving typical problems with CDN",
+    "metaDescription": "Methods for diagnosing and solving typical problems with VK Cloud content distributing networks: how to solve typical problems with CDN",
+    "sectionTitle": "Troubleshooting",
+    "icon": "",
+    "weight": 10
 }

@@ -1,13 +1,13 @@
-# {heading(Creating a VPN connection)[id=terraform-vpn]}
+# Creating a VPN connection {params[number=1;position=prefix;anchor=terraform-vpn]}
 
 This article provides an example of creating and configuring a VPN connection using Terraform.
 
 By following the steps in the guide, you will:
 
-1. {linkto(#terraform-vpn-create-file)[text=Create]} a configuration file.
-1. {linkto(#terraform-vpn-add-net)[text=Add]} resources and data sources for a virtual network.
-1. {linkto(#terraform-vpn-add-vpn)[text=Add]} a resource for the VPN connection.
-1. {linkto(#terraform-vpn-create-connection)[text=Create]} the added resources.
+1. [Create](#terraform-vpn-create-file) a configuration file.
+1. [Add](#terraform-vpn-add-net) resources and data sources for a virtual network.
+1. [Add](#terraform-vpn-add-vpn) a resource for the VPN connection.
+1. [Create](#terraform-vpn-create-connection) the added resources.
 
 For a complete description of the parameters, see the [Terraform provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
@@ -17,7 +17,7 @@ For a complete description of the parameters, see the [Terraform provider docume
 
    If necessary, [increase](/ru/tools-for-using-services/account/instructions/project-settings/quotas#project-increase-quota) the quotas.
 
-1. {linkto(../../../quick-start#terraform-quick-start)[text=Install Terraform and configure the provider]}, if you have not already done so.
+1. [Install Terraform and configure the provider](../../../quick-start#terraform-quick-start), if you have not already done so.
 1. Place the provider settings file in the directory from which you will work with the project, and from that directory run the command:
 
     ```console
@@ -25,17 +25,22 @@ For a complete description of the parameters, see the [Terraform provider docume
     ```
     Wait for Terraform initialization to complete.
 
-## {heading({counter(terraform-vpn)}. Create a configuration file)[id=terraform-vpn-create-file]}
+## 1. Create a configuration file {params[number=1.1;position=prefix;anchor=terraform-vpn-create-file]}
 
 In the directory from which you will work with the project, create the `vpn.tf` file. This file will describe the configuration of the connection being created.
 
-## {heading({counter(terraform-vpn)}. Add a virtual network)[id=terraform-vpn-add-net]}
+## 2. Add a virtual network {params[number=1.2;position=prefix;anchor=terraform-vpn-add-net]}
 
-1. Depending on the {linkto(/ru/networks/vnet/concepts/sdn#vnet-sdn)[text=SDN]} you use, copy the contents of one of the tabs below into the `vpn.tf` file.
+1. Depending on the [SDN](/ru/networks/vnet/concepts/sdn#vnet-sdn) you use, copy the contents of one of the tabs below into the `vpn.tf` file.
 
-    {tabs}
-
-    {tab(Neutron)}
+    <tabs>
+    <tablist>
+    <tab>Neutron</tab>
+    <tab>Sprut</tab>
+    </tablist>
+    <tabpanel>
+    
+    
 
     ```hcl
     data "vkcs_networking_network" "extnet" {
@@ -76,9 +81,12 @@ In the directory from which you will work with the project, create the `vpn.tf` 
 
     - Data source (data source): [vkcs_networking_network](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_network.md) — an external network for the router to obtain a public IP address, as well as to allocate a Floating IP address to entities in the private network.
 
-    {/tab}
-
-    {tab(Sprut)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
 
     ```hcl
     data "vkcs_networking_network" "extnet" {
@@ -127,15 +135,16 @@ In the directory from which you will work with the project, create the `vpn.tf` 
 
     - Data source (data source): [vkcs_networking_network](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/networking_network.md) — an external network for obtaining a public IP address.
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
 1. Edit the settings values for your connection.
 
-For more details on creating virtual networks using Terraform, see the hands-on guide {linkto(/ru/tools-for-using-services/terraform/how-to-guides/vnet/network#terraform-network)[text=Creating networks]}.
+For more details on creating virtual networks using Terraform, see the hands-on guide [Creating networks](/ru/tools-for-using-services/terraform/how-to-guides/vnet/network#terraform-network).
 
-## {heading({counter(terraform-vpn)}. Add a VPN connection)[id=terraform-vpn-add-vpn]}
+## 3. Add a VPN connection {params[number=1.3;position=prefix;anchor=terraform-vpn-add-vpn]}
 
 1. Copy the VPN connection settings into the `vpn.tf` file:
 
@@ -184,14 +193,17 @@ For more details on creating virtual networks using Terraform, see the hands-on 
 
     - [vkcs_vpnaas_service](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/vpnaas_service.md) — manages the VPN service within VK Cloud. Includes the `router_id` parameter — the router ID. By changing the value of this parameter, you will create a new service. If you need to use an existing router, specify its ID (`data.vkcs_networking_router.router.id` or `data.vkcs_dc_router.router.id`) using a data source.
 
-      {cut(Example)}
+      <details>
+      <summary>Example</summary>
+
 
       ```hcl
       data "vkcs_networking_router" "router" {
         name = "router_1"
       }
       ```
-      {/cut}
+      
+      </details>
 
     - [vkcs_vpnaas_ipsec_policy](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/vpnaas_ipsec_policy.md) — manages the IPSec policy of the resource within VK Cloud. Includes the `name` parameter — the name of the policy being created. By changing the value of this parameter, you will change the name of an existing policy.
 
@@ -223,7 +235,7 @@ For more details on creating virtual networks using Terraform, see the hands-on 
 
 1. Edit the settings values for your connection.
 
-## {heading({counter(terraform-vpn)}. Create a VPN connection)[id=terraform-vpn-create-connection]}
+## 4. Create a VPN connection {params[number=1.4;position=prefix;anchor=terraform-vpn-create-connection]}
 
 1. Go to the directory containing the `vpn.tf` file.
 1. Make sure the configuration files are correct and contain the required changes:
@@ -242,7 +254,7 @@ For more details on creating virtual networks using Terraform, see the hands-on 
 
 1. Wait for the operation to complete.  
 
-## {heading({counter(terraform-vpn)}. Verify that the configuration was applied)[id=terraform-vpn-check]}
+## 5. Verify that the configuration was applied {params[number=1.5;position=prefix;anchor=terraform-vpn-check]}
 
 Make sure that the network and infrastructure were created successfully:
 

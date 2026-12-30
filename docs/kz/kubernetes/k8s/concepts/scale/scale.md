@@ -1,37 +1,51 @@
-# {heading(Кластер түйіндерін масштабтау)[id=k8s-scale]}
+# Кластер түйіндерін масштабтау {params[number=1;position=prefix;anchor=k8s-scale]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Масштабтау кластерді жұмыс жүктемелерінің ([workloads](https://kubernetes.io/docs/concepts/workloads/)) өзгеретін қажеттіліктеріне бейімдеуге мүмкіндік береді.
 
-## {heading(Масштабтау түрлері)[id=k8s-scale-types]}
+## Масштабтау түрлері {params[number=1.1;position=prefix;anchor=k8s-scale-types]}
 
 Масштабтаудың екі түрі қолданылады:
 
-- _Тік масштабтау_: кластердің master- және worker-түйіндері пайдаланатын {linkto(../flavors#k8s-flavors)[text=виртуалды машина қалыптары]} өзгереді. Осылайша түйіндер санына әсер етпей, кластердің есептеу ресурстарын басқаруға болады.
+- _Тік масштабтау_: кластердің master- және worker-түйіндері пайдаланатын [виртуалды машина қалыптары](../flavors#k8s-flavors) өзгереді. Осылайша түйіндер санына әсер етпей, кластердің есептеу ресурстарын басқаруға болады.
 
-  Worker-түйіндерді масштабтау {linkto(../architecture#k8s-architecture-topology)[text=worker-түйіндер тобы]} аясында {linkto(../cluster-autoscaler#k8s-cluster-autoscaler)[text=Cluster Autoscaler]} көмегімен орындалады.
+  Worker-түйіндерді масштабтау [worker-түйіндер тобы](../architecture#k8s-architecture-topology) аясында [Cluster Autoscaler](../cluster-autoscaler#k8s-cluster-autoscaler) көмегімен орындалады.
 
 - _Көлденең масштабтау_: жекелеген түйіндер тобы аясындағы worker-түйіндер саны өзгереді. Осылайша түйіндер пайдаланатын виртуалды машина қалыптарына әсер етпей, кластердің есептеу ресурстарын басқаруға болады.
 
-Екі түрдегі масштабтауды да қолмен орындауға болады, сондай-ақ {linkto(#k8s-scale-autoscaling)[text=автоматты масштабтау]} жұмыс істейді.
+Екі түрдегі масштабтауды да қолмен орындауға болады, сондай-ақ [автоматты масштабтау](#k8s-scale-autoscaling) жұмыс істейді.
 
-## {heading(Автоматты масштабтау)[id=k8s-scale-autoscaling]}
+## Автоматты масштабтау {params[number=1.2;position=prefix;anchor=k8s-scale-autoscaling]}
 
-### {heading(Тік масштабтау)[id=k8s-scale-vertical-autoscaling]}
+### Тік масштабтау {params[number=1.2.1;position=prefix;anchor=k8s-scale-vertical-autoscaling]}
 
 Master-түйіндердің _тік автоматты масштабталуы_ барлық кластерлер үшін қолданылады, оны өшіруге болмайды.
 
 Автоматты масштабтау агенті CPU және RAM бойынша master-түйін жүктемесін бағалап, келесі шектік мәндерді қадағалайды:
 
-[cols="1,2", options="header"]
-|===
-
-|Шектік мән
-|Автомасштабтаудың әрекеті
-
-|CPU жүктемесі 60 секунд бойы 80%-дан асады
-.2+|Егер шектердің кемінде бірі асса, Managed Containers сервисіне master-түйіннің ВМ қалыбын өзгерту туралы сұрау жіберіледі:
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 66.6667%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Шектік мән</th>
+<th class="tableblock halign-left valign-top">Автомасштабтаудың әрекеті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CPU жүктемесі 60 секунд бойы 80%-дан асады</p></td>
+<td class="tableblock halign-left valign-top" rowspan="2"><p class="tableblock">Егер шектердің кемінде бірі асса, Managed Containers сервисіне master-түйіннің ВМ қалыбын өзгерту туралы сұрау жіберіледі:
 
 - CPU буыны өзгермейді.
 - CPU ядроларының саны екіге артады.
@@ -41,12 +55,14 @@ Master-түйіндердің _тік автоматты масштабталу�
 
 - `STD2-2-6` → `STD2-4-6`.
 - `STD2-6-6` → `STD2-8-8`.
-- `STD3-2-6` → `STD3-4-6`.
-
-|CPU жүктемесі 5 минут бойы 60%-дан асады
-
-|RAM жүктемесі 60 секунд бойы 90%-дан асады
-|Managed Containers сервисіне master-түйіннің ВМ қалыбын өзгерту туралы сұрау жіберіледі:
+- `STD3-2-6` → `STD3-4-6`.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">CPU жүктемесі 5 минут бойы 60%-дан асады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">RAM жүктемесі 60 секунд бойы 90%-дан асады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed Containers сервисіне master-түйіннің ВМ қалыбын өзгерту туралы сұрау жіберіледі:
 
 - CPU буыны өзгермейді.
 - CPU ядроларының саны тек RAM көлемін арттыру үшін қажет болған жағдайда ғана өзгереді.
@@ -56,12 +72,16 @@ Master-түйіндердің _тік автоматты масштабталу�
 
 - `STD2-2-6` → `STD2-2-8`.
 - `STD2-2-8` → `STD2-4-12`.
-- `STD3-2-6` → `STD3-2-8`.
-|===
+- `STD3-2-6` → `STD3-2-8`.</p></td>
+</tr>
+</tbody>
+</table>
 
-Master-түйіннің ВМ қалыбын CPU мен RAM мөлшері аз қалыпқа тек {linkto(../../instructions/scale#k8s-instructions-scale-vertical-master-nodes)[text=қолмен]}.
+Master-түйіннің ВМ қалыбын CPU мен RAM мөлшері аз қалыпқа тек [қолмен](../../instructions/scale#k8s-instructions-scale-vertical-master-nodes).
 
-{cut(06.12.2024 дейін жасалған кластерлер үшін тік масштабтау сұлбасы)}
+<details>
+<summary>06.12.2024 дейін жасалған кластерлер үшін тік масштабтау сұлбасы</summary>
+
 
 Автоматты масштабтау агенті CPU және RAM бойынша master-түйін жүктемесін бағалап, келесі шектік мәндерді қадағалайды:
 
@@ -70,16 +90,15 @@ Master-түйіннің ВМ қалыбын CPU мен RAM мөлшері аз �
 - RAM жүктемесі 60 секунд бойы 90%-дан асады.
 
 Егер шектердің кемінде бірі асса, Managed Containers сервисіне master-түйіннің ВМ қалыбын өзгерту туралы сұрау жіберіледі. Бұл ретте CPU және RAM мәндері екі есе артады. Мысалы, `STD2-2-6` қалыбы `STD2-4-12` болып өзгереді.
+</details>
 
-{/cut}
+### Көлденең масштабтау {params[number=1.2.2;position=prefix;anchor=k8s-scale-horizontal-autoscaling]}
 
-### {heading(Көлденең масштабтау)[id=k8s-scale-horizontal-autoscaling]}
+Түйіндер тобы ([autoscaling](../cluster-autoscaler#k8s-cluster-autoscaler)) үшін _көлденең автоматты масштабтау_ пайдаланушы арқылы [бапталады](../../instructions/scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes). Топтағы worker-түйіндер саны жұмыс жүктемесінің қажеттіліктеріне қарай автоматты түрде реттеледі. Бұл механизм есептеу қуаттарына кететін шығынды 60%-ға дейін үнемдеуге мүмкіндік береді.
 
-Түйіндер тобы ({linkto(../cluster-autoscaler#k8s-cluster-autoscaler)[text=autoscaling]}) үшін _көлденең автоматты масштабтау_ пайдаланушы арқылы {linkto(../../instructions/scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes)[text=бапталады]}. Топтағы worker-түйіндер саны жұмыс жүктемесінің қажеттіліктеріне қарай автоматты түрде реттеледі. Бұл механизм есептеу қуаттарына кететін шығынды 60%-ға дейін үнемдеуге мүмкіндік береді.
+## Kubernetes кластерін масштабтау туралы хабарландыру {params[number=1.3;position=prefix;anchor=k8s-scale-alerting]}
 
-## {heading(Kubernetes кластерін масштабтау туралы хабарландыру)[id=k8s-scale-alerting]}
-
-Cloud Alerting сервисі кластер түйіндерін масштабтауға байланысты келесі оқиғалар бойынша {linkto(../../../../monitoring-services/alerting/instructions/triggers#alerting-triggers-add)[text=хабарландыруды баптауға]} мүмкіндік береді:
+Cloud Alerting сервисі кластер түйіндерін масштабтауға байланысты келесі оқиғалар бойынша [хабарландыруды баптауға](../../../../monitoring-services/alerting/instructions/triggers#alerting-triggers-add) мүмкіндік береді:
 
 - `kubernetes_master_vscale` — кластердің master-түйінін тік масштабтау;
 - `kubernetes_worker_vscale` — түйіндер тобын тік масштабтау;
@@ -87,17 +106,17 @@ Cloud Alerting сервисі кластер түйіндерін масштаб
 
 Хабарландырулар уақтылы келуі үшін іске қосылу шарты `больше 0`, ал салыстыру аралығы `1 минута` болуы керек.
 
-## {heading(Қолданыстағы шектеулер)[id=k8s-scale-limitations]}
+## Қолданыстағы шектеулер {params[number=1.4;position=prefix;anchor=k8s-scale-limitations]}
 
-- Тік масштабтау мүмкіндіктері {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#account-quotasandlimits-quotas)[text=қолданыстағы квоталармен]} және қолжетімді {linkto(../flavors#k8s-flavors-vm-flavor)[text=виртуалды машина қалыптарымен]} шектеледі.
+- Тік масштабтау мүмкіндіктері [қолданыстағы квоталармен](../../../../tools-for-using-services/account/concepts/quotasandlimits#account-quotasandlimits-quotas) және қолжетімді [виртуалды машина қалыптарымен](../flavors#k8s-flavors-vm-flavor) шектеледі.
 - Көлденең масштабтау мүмкіндіктері қолданыстағы квоталармен және жекелеген түйіндер тобындағы worker-түйіндер санының шегімен шектеледі: 1-ден 500 түйінге дейін.
-- Егер автоматты масштабтау бапталған болса, көлденең масштабтауды қолмен орындау мүмкін емес. Масштабтауды қолмен орындау үшін {linkto(../../instructions/scale#k8s-instructions-scale-horizontal-worker-nodes)[text=автоматты масштабтауды өшіріңіз]}.
+- Егер автоматты масштабтау бапталған болса, көлденең масштабтауды қолмен орындау мүмкін емес. Масштабтауды қолмен орындау үшін [автоматты масштабтауды өшіріңіз](../../instructions/scale#k8s-instructions-scale-horizontal-worker-nodes).
 
-## {heading(Тік масштабтау кезінде қолжетімділікті қамтамасыз ету)[id=k8s-scale-availability-with-scaling]}
+## Тік масштабтау кезінде қолжетімділікті қамтамасыз ету {params[number=1.5;position=prefix;anchor=k8s-scale-availability-with-scaling]}
 
 Кластердің кез келген түйінін тік масштабтау кезінде түйіндер пайдаланатын виртуалды машиналар бірізді түрде қайта іске қосылады. Бұл виртуалды машинаның жаңа қалыбын қолдану үшін қажет. Сондықтан масштабтау процесі кластер API-інің де, кластерде орналастырылған жұмыс жүктемелерінің де қолжетімділігіне әсер етеді:
 
-- Егер кластер {linkto(../architecture#k8s-architecture-topology)[text=істен шығуға төзімді]} болмаса және бір ғана master-түйіннен тұрса, онда Kubernetes API масштабтау аяқталғанға дейін қолжетімсіз болады.
+- Егер кластер [істен шығуға төзімді](../architecture#k8s-architecture-topology) болмаса және бір ғана master-түйіннен тұрса, онда Kubernetes API масштабтау аяқталғанға дейін қолжетімсіз болады.
 - Егер түйіндер тобында бір ғана worker-түйін болса, онда онда орналастырылған жұмыс жүктемесі масштабтау аяқталғанға дейін қолжетімсіз болады.
 - Егер түйіндер тобында бірнеше worker-түйін болса, онда оларда орналастырылған жұмыс жүктемесі жүктеме үшін репликация бапталмаған немесе дұрыс бапталмаған жағдайда масштабтау аяқталғанға дейін қолжетімсіз болады.
 
@@ -109,8 +128,22 @@ Cloud Alerting сервисі кластер түйіндерін масштаб
 
   Масштабты азайту кезінде түйіндер тобындағы қорытынды ресурстар көлемі жеткілікті болуын қадағалаңыз.
 
-## {heading(Ресурстарды алдын ала резервтеу)[id=k8s-scale-prepare]}
+## Ресурстарды алдын ала резервтеу {params[number=1.6;position=prefix;anchor=k8s-scale-prepare]}
 
-{include(/kz/_includes/_placeholder.md)}
 
-Ресурстарды бөлуді баптау нұсқаулығы {linkto(../../how-to-guides/autoscaling-placeholder#k8s-autoscaling-placeholder)[text=Топтағы түйіндерді резервтеу]} бөлімінде келтірілген.
+Кластерде ресурстар таусылған кезде [автоматты масштабтау агенті (Cluster Autoscaler)](/kz/kubernetes/mk8s/concepts/cluster-autoscaler) жаңа торап жасап, оны кластерге қосады. Бұл 4–7 минутты алады, осы уақыт ішінде қолданбаңыз трафикке шамадан тыс жүктелуі мүмкін.
+
+Масштабтау уақытын қысқарту үшін ресурстарды алдын ала бөлуді (overprovisioning) баптаңыз. Бұл жоғары басымдықтағы тапсырмаларды күту кезінде тораптарда ресурстарды резервтеуге мүмкіндік береді.
+
+<details>
+<summary>Ресурстарды алдын ала бөлу механизмі</summary>
+
+
+1. Төмен басымдыққа ие [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) объектісі жасалады.
+1. Тораптардағы ресурстарды пайдалана отырып, резервтік подтар автоматты түрде іске қосылады.
+1. Жоғары басымдықтағы подтар пайда болған кезде, олар тораптардан төмен басымдықтағы подтарды ығыстырады.
+1. Автоматты масштабтау агенті ығыстырылған төмен басымдықтағы подтарды өңдеу үшін қосымша тораптарды сұратады.
+</details>
+
+
+Ресурстарды бөлуді баптау нұсқаулығы [Топтағы түйіндерді резервтеу](../../how-to-guides/autoscaling-placeholder#k8s-autoscaling-placeholder) бөлімінде келтірілген.

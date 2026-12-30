@@ -6,17 +6,19 @@ To conduct penetration tests, review the [test conditions](#conditions) and [sub
 
 For additional advice, contact the VK Cloud security team at [CloudSecurity@vkteam.ru](mailto:CloudSecurity@vkteam.ru).
 
-{note:info}
+<info>
+
+
 
 This policy may be updated. Check for policy updates before you conduct testing.
 
-{/note}
+</info>
 
-## {heading(Scope)[id=it-security-penetration-testing-policy-application-scope]}
+## Scope {params[anchor=it-security-penetration-testing-policy-application-scope]}
 
 This policy applies to all public VK Cloud services and infrastructure. It is intended for customers (consumers of cloud services) who wish to conduct security testing of their applications and resources hosted in VK Cloud.
 
-## {heading(Penetration testing conditions)[id=conditions]}
+## Penetration testing conditions {params[anchor=conditions]}
 
 1. **Prior notification and approval:**
 
@@ -45,7 +47,7 @@ This policy applies to all public VK Cloud services and infrastructure. It is in
     * All information obtained during testing shall be treated as confidential.
     * Customers agree not to disclose information concerning VK Cloud's infrastructure and security to third parties.
 
-## {heading(Submitting a testing request)[id=request_procedure]}
+## Submitting a testing request {params[anchor=request_procedure]}
 
 1. Write to [CloudSecurity@vkteam.ru](mailto:CloudSecurity@vkteam.ru) and specify:
     * goals and scope of the testing

@@ -1,14 +1,21 @@
-{note:warn}
+<warn>
+
+
 
 Before performing any operation on a cluster from Terraform, read the information in [Using Terraform](/en/kubernetes/k8s/instructions/helpers/terraform-howto#features_of_using_terraform_to_manage_the_container_service).
 
-{/note}
+</warn>
 
-## {heading(Add worker node group)[id=add_group]}
+## Add worker node group {params[anchor=add_group]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the required cluster.
@@ -17,9 +24,10 @@ Before performing any operation on a cluster from Terraform, read the informatio
 1. Set [settings](/en/kubernetes/k8s/instructions/helpers/node-group-settings) for the node group.
 1. Click the **Add node group** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Determine what types of virtual machines to use for the cluster node group:
 
@@ -78,32 +86,38 @@ Before performing any operation on a cluster from Terraform, read the informatio
    terraform apply
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Customize scaling options)[id=scaling_options]}
+## Customize scaling options {params[anchor=scaling_options]}
 
 You can change the size of a group of worker nodes manually or configure automatic scaling. You can also change the configuration template of VMs for an already existing group of worker nodes.
 
 These operations are described in detail in [Scaling cluster nodes](/en/kubernetes/k8s/instructions/scale) section.
 
-## {heading(Customise labels and taints)[id=labels_taints]}
+## Customise labels and taints {params[anchor=labels_taints]}
 
 
-{note:warn}
+<warn>
+
+
 
 Configure taints with caution if the node already hosts a workload.
 
 Re-configuring taints can cause pods to be evicted to other nodes. If they do not have enough resources to host the pods, it can lead to partial or complete inaccessibility of applications that use the pods.
 
-{/note}
+</warn>
 
 Labels and taints can be set both with the interfaces supported by the VK Cloud platform (management console and Terraform) and with `kubectl`. When assigning labels and taints, keep in mind that labels and taints set via the platform interfaces are periodically synchronized with the Kubernetes cluster (in one direction only). During synchronization, labels and taints set with the platform overwrite labels and taints that were set with `kubectl` if their keys match. Other labels and taints that were set with `kubectl` and were not overwritten by values from the platform are valid in the cluster, but are not displayed, e.g. in the Terraform state or management console.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the required cluster.
@@ -122,9 +136,10 @@ Labels and taints can be set both with the interfaces supported by the VK Cloud 
      - Modify existing taint.
      - Delete existing taint.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Change the necessary [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) resource in the Terraform configuration file:
 
@@ -195,19 +210,23 @@ Labels and taints can be set both with the interfaces supported by the VK Cloud 
    terraform apply
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 See [Labels and taints](/en/kubernetes/k8s/reference/labels-and-taints) for details.
 
-## {heading(Configure update settings)[id=configure_node_update]}
+## Configure update settings {params[anchor=configure_node_update]}
 
 To increase update speed, the container service updates multiple nodes in a group at once. To keep your applications and services available during the update process, specify the maximum percentage of unavailable nodes for the node group before [updating the cluster](/en/kubernetes/k8s/instructions/update).
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -217,9 +236,10 @@ To increase update speed, the container service updates multiple nodes in a grou
 1. Change the percentage of unavailable nodes as necessary.
 1. Click the **Save settings** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Add or change the `max_node_unavailable` parameter for the necessary [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) resource in the Terraform configuration file:
 
@@ -257,21 +277,25 @@ To increase update speed, the container service updates multiple nodes in a grou
    terraform apply
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 For more details on the update process, refer to [Cluster version update](/en/kubernetes/k8s/concepts/update).
 
-## {heading(Delete node group)[id=delete_node_group]}
+## Delete node group {params[anchor=delete_node_group]}
 
 This operation can only be performed when the cluster is running.
 
 The single cluster node group cannot be deleted from the management console. However, you can do it with Terraform.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the required cluster.
@@ -280,9 +304,10 @@ The single cluster node group cannot be deleted from the management console. How
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required node group and select **Delete**.
 1. Click the **Confirm** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Delete the necessary [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) resource from the Terraform configuration file.
 
@@ -304,6 +329,5 @@ The single cluster node group cannot be deleted from the management console. How
    terraform apply
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

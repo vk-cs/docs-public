@@ -1,14 +1,8 @@
 {
-  "title": "Жылдам бастау",
-  "shortDescription": "Сервисті қалай пайдалана бастау",
-  "metaDescription": "VK Object Storage: сервисті қалай пайдалана бастау.",
-  "sectionTitle": "Жылдам бастау",
-  "icon": "",
-  "weight": 1,
-  "uuid": "cbd9851b-2dca-4ce7-8e70-206329780b0e",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Жылдам бастау",
+    "shortDescription": "Сервисті қалай пайдалана бастау",
+    "metaDescription": "VK Object Storage: сервисті қалай пайдалана бастау.",
+    "sectionTitle": "Жылдам бастау",
+    "icon": "",
+    "weight": 1
 }

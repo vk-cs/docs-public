@@ -1,41 +1,50 @@
 
-{cut(How to register in VK Cloud?)}
+<details>
+<summary>How to register in VK Cloud?</summary>
+
 
 Go to [VK Cloud page](https://cloud.vk.com/en/) and click **Create a VK Cloud Account**. Fill in all the required fields to start using the account. Read more in the article [Registration in VK Cloud](/en/intro/start/account-registration).
+</details>
 
-{/cut}
+<details>
+<summary>How do I register with a phone number from another country?</summary>
 
-{cut(How do I register with a phone number from another country?)}
 
 Contact technical support by email [support@mcs.mail.ru](mailto:support@mcs.mail.ru) with a request to enter the phone number manually.
 
-{note:warn}
+<warn>
+
+
 
 Through the VK Cloud Account, you can register only phone numbers that start with `+7`.
 
-{/note}
+</warn>
+</details>
 
-{/cut}
+<details>
+<summary>I have registered, but the services in my management console are still unavailable</summary>
 
-{cut(I have registered, but the services in my management console are still unavailable)}
 
 The services become available after you have completed the [registration](/en/intro/start/account-registration) procedure: linked your phone, email, and card for payment.
+</details>
 
-{/cut}
+<details>
+<summary>What rights do the project participants have?</summary>
 
-{cut(What rights do the project participants have?)}
 
 The role model of the project participants is described in the article [Roles and permissions of Management console users](/en/access/iam/concepts/rolesandpermissions).
+</details>
 
-{/cut}
+<details>
+<summary>How do I add an additional participant to the project?</summary>
 
-{cut(How do I add an additional participant to the project?)}
 
 The procedure is described in the article [Access management](/en/access/iam/instructions/access-manage#iam-access-manage-invite-user). When adding, specify the role, focusing on the [role matrix](/en/access/iam/concepts/rolesandpermissions).
+</details>
 
-{/cut}
+<details>
+<summary>How do I recover my account password?</summary>
 
-{cut(How do I recover my account password?)}
 
 1. Click **Forgot password?** on the authorization page to your management console.
 1. Enter your email in the field **Email which was used during registration**.
@@ -43,10 +52,11 @@ The procedure is described in the article [Access management](/en/access/iam/ins
 1. Follow the link in the email about password recovery from the VK Cloud Management Console.
 1. Enter a new password in the field of the same name.
 1. Click the **Save** button.
+</details>
 
-{/cut}
+<details>
+<summary>How do I change the phone number for an account?</summary>
 
-{cut(How do I change the phone number for an account?)}
 
 Contact [technical support](mailto:support@mcs.mail.ru), enter the data:
 
@@ -54,28 +64,32 @@ Contact [technical support](mailto:support@mcs.mail.ru), enter the data:
 - new phone number
 
 The number will be changed after successful confirmation of the user's identity.
+</details>
 
-{/cut}
+<details>
+<summary>How do I change the owner of the VK Cloud account?</summary>
 
-{cut(How do I change the owner of the VK Cloud account?)}
 
 Use the instructions from the article [Project management](../instructions/project-settings/manage#project-owner-edit).
+</details>
 
-{/cut}
+<details>
+<summary>Can a GeekBrains program participants request an increase in quotas on VK Cloud?</summary>
 
-{cut(Can a GeekBrains program participants request an increase in quotas on VK Cloud?)}
 
 Yes, they can. To do this, contact the designated GeekBrains curator.
+</details>
 
-{/cut}
+<details>
+<summary>How do I delete an account?</summary>
 
-{cut(How do I delete an account?)}
 
 Contact technical support, read more in the article [Deleting an account](/en/tools-for-using-services/vk-cloud-account/instructions/account-manage/account-delete).
+</details>
 
-{/cut}
+<details>
+<summary>Why is the account blocked?</summary>
 
-{cut(Why is the account blocked?)}
 
 The account may be blocked for one of the following reasons:
 
@@ -85,5 +99,4 @@ The account may be blocked for one of the following reasons:
 - An owner change request for accounts registered since September 2025 that have previously shown suspicious network activity.
 
 If the account is blocked, contact [technical support](mailto:support@mcs.mail.ru). You will need documents confirming your identity, legal entity details, and a description of the project.
-
-{/cut}
+</details>

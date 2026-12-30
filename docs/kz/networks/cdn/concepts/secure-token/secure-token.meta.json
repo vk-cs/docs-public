@@ -1,14 +1,8 @@
 {
-  "title": "Secure token",
-  "shortDescription": "CDN-ресурс файлдарын қалаусыз жүктеп алудан қорғауға арналған Secure token технологиясы ерекшеліктеріне шолу",
-  "metaDescription": "CDN VK Cloud: CDN-ресурс контентіне шектеулі, уақытша, ақылы қолжетімділікті ұйымдастыруға арналған Secure token технологиясы ерекшеліктеріне шолу.",
-  "sectionTitle": "Secure token",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "fb8618a0-e465-481e-b5eb-921cd24f4cad"
+    "title": "Secure token",
+    "shortDescription": "CDN-ресурс файлдарын қалаусыз жүктеп алудан қорғауға арналған Secure token технологиясы ерекшеліктеріне шолу",
+    "metaDescription": "CDN VK Cloud: CDN-ресурс контентіне шектеулі, уақытша, ақылы қолжетімділікті ұйымдастыруға арналған Secure token технологиясы ерекшеліктеріне шолу.",
+    "sectionTitle": "Secure token",
+    "icon": "",
+    "weight": 4
 }

@@ -1,19 +1,8 @@
 {
-  "title": "Қолжетімді кеңейтімдер мен плагиндер",
-  "shortDescription": "Жайылған БД инстансындағы қосымша мүмкіндіктер",
-  "metaDescription": "VK Cloud-тағы дерекқор инстанстары үшін кеңейтімдер мен плагиндер.",
-  "sectionTitle": "Қолжетімді кеңейтімдер мен плагиндер",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "d123cb82-b78c-4928-b7e4-fe7ea28ba665"
+    "title": "Қолжетімді кеңейтімдер мен плагиндер",
+    "shortDescription": "Жайылған БД инстансындағы қосымша мүмкіндіктер",
+    "metaDescription": "VK Cloud-тағы дерекқор инстанстары үшін кеңейтімдер мен плагиндер.",
+    "sectionTitle": "Қолжетімді кеңейтімдер мен плагиндер",
+    "icon": "",
+    "weight": 4
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Қадамдық нұсқаулықтар",
-  "shortDescription": "MLflow Deploy инстансын жасау және оны басқару",
-  "metaDescription": "MLflow Deploy инстансын жасау және оны басқару",
-  "sectionTitle": "Қадамдық нұсқаулықтар",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "b6487b19-e6ee-4d77-96f0-e92023b85d3d"
+    "title": "Қадамдық нұсқаулықтар",
+    "shortDescription": "MLflow Deploy инстансын жасау және оны басқару",
+    "metaDescription": "MLflow Deploy инстансын жасау және оны басқару",
+    "sectionTitle": "Қадамдық нұсқаулықтар",
+    "icon": "",
+    "weight": 2
 }

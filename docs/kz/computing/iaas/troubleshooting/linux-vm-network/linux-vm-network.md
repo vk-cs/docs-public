@@ -1,6 +1,13 @@
-# {heading(Виртуалды машинаға қосылу мүмкін емес)[id=iaas-linux-vm-network]}
+# Виртуалды машинаға қосылу мүмкін емес {params[number=1;position=prefix;anchor=iaas-linux-vm-network]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұл нұсқаулықта виртуалды машиналардағы желі конфигурациясы мәселелерін диагностикалау және жою бойынша ұсынымдар берілген.
 
@@ -11,27 +18,27 @@
 
 Сипатталған қадамдарды басқа қолданбаға, мысалы NGINX веб-серверіне қолжетімділік жоғалғанда немесе виртуалды машинада бірнеше желілік интерфейс болғанда да пайдалануға болады.
 
-## {heading(Жұмысты бастамас бұрын)[id=iaas-linux-vm-network-prepare]}
+## Жұмысты бастамас бұрын {params[number=1.1;position=prefix;anchor=iaas-linux-vm-network-prepare]}
 
 1. Мәжбүрлі қайта жүктеуді орындаңыз.
 
    Бұл операция виртуалды машина жауап бермегенде немесе оның желілік интерфейсі дұрыс емес инициализацияланғанда көмектесе алады:
 
-   1. Виртуалды машинені {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=тоқтатыңыз]}.
-   1. Тоқтатылған виртуалды машина үшін мәжбүрлі қайта іске қосуды {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-restart)[text=орындаңыз]}.
+   1. Виртуалды машинені [тоқтатыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart).
+   1. Тоқтатылған виртуалды машина үшін мәжбүрлі қайта іске қосуды [орындаңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-restart).
 
    Егер бұл мәселені шешпесе, қалған қадамдарды орындаңыз және диагностикаға өтіңіз.
 
-1. Виртуалды машина іске қосылғанына {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=көз жеткізіңіз]}.
-1. Виртуалды машинаның VNC-консольіне қолжетімділік ала алатыныңызға және онда авторизацияланатыныңызға {linkto(../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc)[text=көз жеткізіңіз]}.
+1. Виртуалды машина іске қосылғанына [көз жеткізіңіз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart).
+1. Виртуалды машинаның VNC-консольіне қолжетімділік ала алатыныңызға және онда авторизацияланатыныңызға [көз жеткізіңіз](../../../../computing/iaas/instructions/vm/vm-console#iaas-vm-console-vnc).
 
-   Қажет болса, логин үшін құпиясөзді {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password)[text=өзгертіңіз]}.
+   Қажет болса, логин үшін құпиясөзді [өзгертіңіз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-password).
 
-## {heading(1. Желілік интерфейс баптауларын тексеріңіз)[id=iaas-linux-vm-network-settings-check]}
+## 1. Желілік интерфейс баптауларын тексеріңіз {params[number=1.2;position=prefix;anchor=iaas-linux-vm-network-settings-check]}
 
 Кейде қосылуға виртуалды машинаның желілік интерфейсінің қате инициализациясы немесе оның дұрыс емес баптаулары кедергі келтіреді. [Желілік интерфейс баптауларын](/kz/computing/iaas/how-to-guides/interface-settings-check) тексеріңіз.
 
-## {heading(2. Қажетті қолданбалардың виртуалды машинада іске қосылғанын тексеріңіз)[id=iaas-linux-vm-network-app-check]}
+## 2. Қажетті қолданбалардың виртуалды машинада іске қосылғанын тексеріңіз {params[number=1.3;position=prefix;anchor=iaas-linux-vm-network-app-check]}
 
 Егер желілік интерфейс дұрыс бапталған болса, бірақ қолжетімділік болмаса, виртуалды машинада қажетті қолданбалар мен сервистердің, мысалы SSH-тың, іске қосылғанын тексеріңіз. Олар іске қосылмаған болуы немесе стандартты емес портта жұмыс істеуі мүмкін. 
 
@@ -51,9 +58,14 @@ SSH жұмысын тексеріңіз:
 
 1. SSH сервисінің күйіне байланысты келесі әрекеттерді орындаңыз:
 
-   {tabs}
-
-   {tab(Егер SSH сервисі іске қосылған болса)}
+   <tabs>
+   <tablist>
+   <tab>Егер SSH сервисі іске қосылған болса</tab>
+   <tab>Егер SSH сервисі іске қосылмаған болса</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. SSH сервисі қай портта жұмыс істейтінін анықтаңыз:
 
@@ -72,9 +84,12 @@ SSH жұмысын тексеріңіз:
       ```
    1. Виртуалды машинаға SSH арқылы қолжетімділіктің бар-жоғын тексеріңіз. Қолжетімділік болмаса, [ВМ файерволы баптауларын тексеруге өтіңіз]().
 
-   {/tab}
-
-   {tab(Егер SSH сервисі іске қосылмаған болса)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. SSH сервисі қай портта жұмыс істейтінін анықтаңыз:
 
@@ -100,22 +115,34 @@ SSH жұмысын тексеріңіз:
 
       1. `netstat` утилитасын орнатыңыз:
 
-         {tabs}
-         {tab(Debian, Ubuntu)}
+         <tabs>
+         <tablist>
+         <tab>Debian, Ubuntu</tab>
+         <tab>AlmaLinux, CentOS</tab>
+         </tablist>
+         <tabpanel>
+         
+         
 
          ```console
          sudo apt install net-tools -y
          ```
 
-         {/tab}
-         {tab(AlmaLinux, CentOS)}
+         
+         
+         </tabpanel>
+         <tabpanel>
+         
+         
 
          ```console
          sudo yum install net-tools -y
          ```
 
-         {/tab}
-         {/tabs}
+         
+         
+         </tabpanel>
+         </tabs>
 
       1. Команданы орындаңыз:
 
@@ -163,11 +190,16 @@ SSH жұмысын тексеріңіз:
       sudo systemctl status sshd
       ```
 
-      {caption(Шығыс фрагментінің мысалы)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Шығыс фрагментінің мысалы</div>
+      <div class="pp-caption-block__content">
+
       ```text
       Active: active (running)
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       Егер SSH сервисі іске қосылмаса, `/etc/ssh/sshd_config` конфигурациялық файлындағы сервис баптауларын тексеріңіз.
 
@@ -179,41 +211,60 @@ SSH жұмысын тексеріңіз:
 
    1. Виртуалды машинаға SSH арқылы қолжетімділіктің бар-жоғын тексеріңіз. Қолжетімділік болмаса, [ВМ файерволы баптауларын тексеруге өтіңіз]().
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(3. Виртуалды машинаның файервол баптауларын тексеріңіз)[id=iaas-linux-vm-network-flavor-check]}
+## 3. Виртуалды машинаның файервол баптауларын тексеріңіз {params[number=1.4;position=prefix;anchor=iaas-linux-vm-network-flavor-check]}
 
 Егер виртуалды машинада файервол (`iptables`, `ufw`, `firewalld` сияқты) бапталған болса, ол қосылуға кедергі келтіруі мүмкін.
 
 Төменде барлық трафикке рұқсат бере отырып, файерволдың барлық ережелерін уақытша өшіру жолы сипатталған. Бұл мәселенің дәл файерволда екенін анықтауға көмектеседі.
 
-{note:warn}
+<warn>
+
+
 Қосылу мәселесі локализацияланғаннан кейін, файервол баптауларын (қажетті түзетулермен) қайтарыңыз. Егер бүкіл трафикке рұқсат етілсе, виртуалды машинаның қауіпсіздігі төмендейді.
-{/note}
+
+</warn>
 
 Файервол баптауларын тексеру үшін:
 
 1. Виртуалды машинаның консоліне қосылып, авторизацияланыңыз.
 1. Файерволды өшіріңіз:
 
-   {tabs}
-   {tab(ufw)}
+   <tabs>
+   <tablist>
+   <tab>ufw</tab>
+   <tab>firewalld</tab>
+   <tab>iptables</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo ufw disable
    ```
 
-   {/tab}
-   {tab(firewalld)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo systemctl stop firewalld
    ```
 
-   {/tab}
-   {tab(iptables)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Қолданыстағы `iptables` ережелерін сақтаңыз:
 
@@ -233,8 +284,10 @@ SSH жұмысын тексеріңіз:
       sudo iptables -X
       ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Виртуалды машинаға SSH арқылы қолжетімділіктің бар-жоғын тексеріңіз.
 
@@ -247,43 +300,63 @@ SSH жұмысын тексеріңіз:
 1. Виртуалды машинаның консоліне қосылып, авторизацияланыңыз.
 1. Команданы орындаңыз:
 
-   {tabs}
-   {tab(ufw)}
+   <tabs>
+   <tablist>
+   <tab>ufw</tab>
+   <tab>firewalld</tab>
+   <tab>iptables</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo ufw enable
    ```
 
-   {/tab}
-   {tab(firewalld)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo systemctl start firewalld
    ```
 
-   {/tab}
-   {tab(iptables)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo iptables-restore < ~/iptables.rules
    ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
-## {heading(4. Қауіпсіздік топтарының баптауларын тексеріңіз)[id=iaas-linux-vm-network-sg-check]}
+## 4. Қауіпсіздік топтарының баптауларын тексеріңіз {params[number=1.5;position=prefix;anchor=iaas-linux-vm-network-sg-check]}
 
 Қате бапталған қауіпсіздік топтары, тіпті виртуалды машина деңгейінде кедергілер болмаса да, SSH арқылы қосылуға кедергі келтіруі мүмкін.
 
 Төменде барлық трафикке рұқсат берілетіндей етіп, қауіпсіздік топтарының ережелерін уақытша баптау жолы сипатталған. Бұл мәселенің дәл қауіпсіздік топтарында екенін анықтауға көмектеседі.
 
-{note:warn}
+<warn>
+
+
 SSH арқылы қосылу мәселесі локализацияланғаннан кейін, қауіпсіздік топтарының ережелерін (қажетті түзетулермен) қайта баптаңыз. Егер бүкіл трафикке рұқсат етілсе, виртуалды машинаның қауіпсіздігі төмендейді.
-{/note}
+
+</warn>
 
 Қауіпсіздік топтарының баптауларын тексеру үшін:
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті виртуалды машина орналасқан жобаны таңдаңыз.
 1. **Бұлтты есептеулер → Виртуалды машиналар** бөліміне өтіңіз.
 1. Қажетті виртуалды машинаның атауын басыңыз.
@@ -305,7 +378,7 @@ SSH арқылы қосылу мәселесі локализацияланға�
 
 Қауіпсіздік топтарын қайта қосу үшін:
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cer)}{linkto(../../../../intro/authorization/lk_entry#prerequisites_vkc_ui)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті виртуалды машина орналасқан жобаны таңдаңыз.
 1. **Бұлтты есептеулер → Виртуалды машиналар** бөліміне өтіңіз.
 1. Қажетті виртуалды машинаның атауын басыңыз.
@@ -318,10 +391,14 @@ SSH арқылы қосылу мәселесі локализацияланға�
 
       Егер таңдалған қауіпсіздік топтарында шығыс трафикке рұқсат беретін ереже болмаса, `default` қауіпсіздік тобын да таңдаңыз. Бұл топ шығыс трафикке рұқсат береді. Әйтпесе виртуалды машинаның желіге қолжетімділігі болмайды.
 
-   {note:info}
-   Стандартты `22` портында жұмыс істейтін SSH сервисінің трафигін өткізуі үшін `default` және `ssh` («тек ssh рұқсат етілген») топтарын таңдау жеткілікті.
-   {/note}
+   <info>
 
-## {heading(5. Техникалық қолдауға жүгініңіз)[id=iaas-linux-vm-network-support]}
+   
+   Стандартты `22` портында жұмыс істейтін SSH сервисінің трафигін өткізуі үшін `default` және `ssh` («тек ssh рұқсат етілген») топтарын таңдау жеткілікті.
+   
+
+   </info>
+
+## 5. Техникалық қолдауға жүгініңіз {params[number=1.6;position=prefix;anchor=iaas-linux-vm-network-support]}
 
 Егер диагностика мәселені шешуге көмектеспесе, диагностика кезінде алынған ақпаратты ұсына отырып, [техникалық қолдауға жүгініңіз](/kz/contacts).

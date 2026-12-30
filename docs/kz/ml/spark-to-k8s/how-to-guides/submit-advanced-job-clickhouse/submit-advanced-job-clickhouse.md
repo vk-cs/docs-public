@@ -1,28 +1,39 @@
-# {heading(Кеңейтілген Spark тапсырмаларымен жұмыс істеу)[id=mlspark-htg-advanced]}
+# Кеңейтілген Spark тапсырмаларымен жұмыс істеу {params[number=1;position=prefix;anchor=mlspark-htg-advanced]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Spark тапсырмаларын кластерге әртүрлі тәсілдермен жіберуге болады:
 
-- Тәуелділіктері жоқ Spark қолданбалары үшін қолданба кодын тапсырма манифесіне беру жеткілікті. Бұл тәсіл {linkto(../submit-basic-job-pi#mlspark-htg-basic)[text=π санын есептеу мысалында]} көрсетілген.
+- Тәуелділіктері жоқ Spark қолданбалары үшін қолданба кодын тапсырма манифесіне беру жеткілікті. Бұл тәсіл [π санын есептеу мысалында](../submit-basic-job-pi#mlspark-htg-basic) көрсетілген.
 - Өз жұмысы үшін қосымша артефактілерді қажет ететін Spark қолданбалары үшін қажетті артефактілерді [VK Object Storage](/kz/storage/s3) бакетіне қолмен қосып, тапсырма манифесін өңдеу қажет. Бұл тәсіл төменде көрсетіледі.
 
 Мысал ретінде [Cloud Databases](/kz/dbs/dbaas) инстансы түрінде жайылған ClickHouse-қа SQL сұрауын орындайтын қолданба пайдаланылады.
 
-## {heading(Дайындық қадамдары)[id=mlspark-htg-advanced-prerequirements]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mlspark-htg-advanced-prerequirements]}
 
-1. {linkto(../../ml-platform-library/install#mlspark-library-install)[text=Кітапхананы орнатыңыз]}, егер бұл әлі жасалмаған болса.
-1. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Қолжетімділік токенін жасаңыз]} `Администратор` рөлімен, егер бұл әлі жасалмаған болса. Бұл токен кітапханамен жұмыс істеу үшін қажет.
+1. [Кітапхананы орнатыңыз](../../ml-platform-library/install#mlspark-library-install), егер бұл әлі жасалмаған болса.
+1. [Қолжетімділік токенін жасаңыз](../../ml-platform-library/authz#mlspark-library-authz) `Администратор` рөлімен, егер бұл әлі жасалмаған болса. Бұл токен кітапханамен жұмыс істеу үшін қажет.
 
-   {note:err}
+   <err>
+
+   
 
    Қарапайым болу үшін токен мәні Python скрипттерінің мысалдарында көрсетілген.
 
    Production-ортада жұмыс істегенде токенді скрипттерде ашық түрде орналастырмаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиялар қоймаларын немесе басқа құралдарды пайдаланыңыз.
 
-   {/note}
+   
 
-1. {linkto(../../instructions/create#mlspark-instructions-create)[text=Managed Spark кластерін жасаңыз]}.
+   </err>
+
+1. [Managed Spark кластерін жасаңыз](../../instructions/create#mlspark-instructions-create).
 
    Кластер параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
@@ -53,13 +64,13 @@ Spark тапсырмаларын кластерге әртүрлі тәсілд�
 
 1. Жасалған ClickHouse инстансына тағайындалған IP-мекенжайды біліңіз:
 
-   1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
+   1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
    1. ДҚ инстансы орналасқан жобаны таңдаңыз.
    1. **Базы данных** → **Инстансы баз данных** бөліміне өтіңіз.
    1. Инстанс атауын басып, **Информация** қойындысына өтіңіз.
    1. Инстанстың сыртқы IP-мекенжайын жазып алыңыз.
 
-## {heading(1. Spark қолданбасының коды бар файлды жасаңыз)[id=mlspark-htg-advanced-create-spark-file]}
+## 1. Spark қолданбасының коды бар файлды жасаңыз {params[number=1.2;position=prefix;anchor=mlspark-htg-advanced-create-spark-file]}
 
 Келесі мазмұндағы `query-clickhouse.py` файлын жасаңыз:
 
@@ -105,9 +116,9 @@ spark.stop()
 
 Аталған орта айнымалыларының барлығы Spark тапсырмасын кластерге жіберу кезінде [кейінірек орнатылады](#mlspark-htg-advanced-send-to-cluster).
 
-## {heading(2. Қажетті файлдарды бакетке жүктеңіз)[id=mlspark-htg-advanced-upload-to-bucket]}
+## 2. Қажетті файлдарды бакетке жүктеңіз {params[number=1.3;position=prefix;anchor=mlspark-htg-advanced-upload-to-bucket]}
 
-1. Кластер пайдаланатын {var(s3)} бакетінің атын анықтаңыз:
+1. Кластер пайдаланатын VK Object Storage бакетінің атын анықтаңыз:
 
    1. Скриптті орындап, жобадағы Spark кластерлері туралы ақпаратты алыңыз:
 
@@ -125,7 +136,7 @@ spark.stop()
    1. Қажетті ақпаратты табыңыз:
 
       - кластер идентификаторы (`id` өрісінде болады);
-      - {var(s3)} бакетінің атауы (`s3_bucket_name` өрісінде болады).
+      - VK Object Storage бакетінің атауы (`s3_bucket_name` өрісінде болады).
 
 1. Файлдарды осы бакеттің `spark-files` директориясына [жүктеңіз](/kz/storage/s3/instructions/objects/upload-object#s3-instructions-upload-object-standard):
 
@@ -136,15 +147,19 @@ spark.stop()
 
      Қажет болса, драйвердің басқа нұсқасын [Maven репозиторийінен](https://repo1.maven.org/maven2/com/clickhouse/clickhouse-jdbc/) жүктеңіз. Бұл жағдайда төменде келтірілген скриптте драйвер нұсқасын қажеттісіне ауыстырыңыз.
 
-   {note:warn}
+   <warn>
+
+   
 
    Файлдарды жүктеген кезде әдепкі бойынша таңдалған ACL (`private`) мәнін өзгертпеңіз.
 
-   {/note}
+   
+
+   </warn>
 
 Spark тапсырмасын жіберу кезінде бакетке жүктелген файлдарға жолдар көрсетіледі. Managed Spark кластерінде бұл бакеттегі объектілерге қолжетімділік бұрыннан бар, қосымша баптаулар қажет емес.
 
-## {heading(3. Spark тапсырмасын кластерге жіберіңіз)[id=mlspark-htg-advanced-send-to-cluster]}
+## 3. Spark тапсырмасын кластерге жіберіңіз {params[number=1.4;position=prefix;anchor=mlspark-htg-advanced-send-to-cluster]}
 
 1. Келесі мазмұндағы `clickhouse-secret.yaml` файлын жасаңыз:
 
@@ -213,7 +228,7 @@ Spark тапсырмасын жіберу кезінде бакетке жүкт
 
    Сондай-ақ манифестке [қажетті орта айнымалыларының](#mlspark-htg-advanced-create-spark-file) мәндері қосылды. `CH_USER` және `CH_PASSWORD` айнымалылары ClickHouse-та аутентификация үшін пайдаланылады, сондықтан олардың мәндері `clickhouse-secret` Kubernetes құпиясынан алынады. Бұл құпия `clickhouse-secret.yaml` файлынан алдын ала жасалған.
 
-## {heading(4. Spark тапсырмасының күйін қадағалаңыз)[id=mlspark-htg-advanced-check-jobs]}
+## 4. Spark тапсырмасының күйін қадағалаңыз {params[number=1.5;position=prefix;anchor=mlspark-htg-advanced-check-jobs]}
 
 1. Тапсырма логтарында ClickHouse-қа SQL сұрауын орындау нәтижесі пайда болғанына көз жеткізіңіз. Егер нәтиже шықпаса, логтарды алу үшін скриптті тағы бір рет іске қосыңыз: тапсырма әлі аяқталмаған сәттегі аралық жұмыс логтары шығарылуы мүмкін.
 
@@ -230,7 +245,9 @@ Spark тапсырмасын жіберу кезінде бакетке жүкт
    print(logs)
    ```
 
-   {cut(Тапсырма сәтті орындалған кездегі шығару бөлігінің мысалы)}
+   <details>
+   <summary>Тапсырма сәтті орындалған кездегі шығару бөлігінің мысалы</summary>
+
 
    ```text
    ...
@@ -267,7 +284,8 @@ Spark тапсырмасын жіберу кезінде бакетке жүкт
    ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. (Опционалды) Кластердегі оқиғалар туралы ақпарат алыңыз. Ол, мысалы, ақауларды іздеу кезінде кластер мен тапсырмалардың ағымдағы күйін білуге мүмкіндік береді.
 
@@ -283,7 +301,7 @@ Spark тапсырмасын жіберу кезінде бакетке жүкт
    print(events)
    ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=mlspark-htg-advanced-delete-unused-resources]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.6;position=prefix;anchor=mlspark-htg-advanced-delete-unused-resources]}
 
 Егер жасалған ресурстар енді қажет болмаса, оларды жойыңыз:
 

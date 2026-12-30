@@ -1,12 +1,22 @@
-# {heading(Infrastructure description)[id=tf_manifest_image]}
+# Infrastructure description {params[number=1;position=prefix;anchor=tf_manifest_image]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To create a VM from the service boot image:
 
 1. Get the VM virtual network data. Use the `vkcs_networking_subnet` data source.
 
-   {caption(Example of getting virtual network data)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example of getting virtual network data</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    data "vkcs_networking_subnet" subnet {
 
@@ -14,13 +24,18 @@ To create a VM from the service boot image:
      id = var.ds-subnet
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. If necessary, create a security group. Use the resources:
 
    * `vkcs_networking_secgroup` — the security group that will include the access rules.
    * `vkcs_networking_secgroup_rule` — access rules for the security group.
 
-      {caption(Example of creating a security group)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Example of creating a security group</div>
+      <div class="pp-caption-block__content">
+
       ```hcl
       resource "vkcs_networking_secgroup" "secgroup" {
         name = "security_group"
@@ -47,9 +62,11 @@ To create a VM from the service boot image:
         description = "secgroup_rule"
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-   For more information about SDN, see {linkto(#tf_manifest_image_sdn)[text=%text]}.
+   For more information about SDN, see [Using the SDN type in Terraform resources](#tf_manifest_image_sdn).
 1. Create the root disk. Use the `vkcs_blockstorage_volume` resource.
 
    For the service image ID, specify the ID of the previously created image (for more details, see [Creating a service image](../../ib_image_create)) displayed in the cloud platform management console.
@@ -62,7 +79,10 @@ To create a VM from the service boot image:
 
    Here `<SERVICE_NAME>` is the service name.
 
-   {caption(Example of creating a root disk)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example of creating a root disk</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "vkcs_blockstorage_volume" "boot" {
      name              = "root"
@@ -77,16 +97,25 @@ To create a VM from the service boot image:
      availability_zone = "ME1"
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Create a separate volume for storing service data. Use the `vkcs_blockstorage_volume` resource. In it, specify the disk metadata the same way as for the root disk.
 
-   {note:info}
+   <info>
+
+   
 
    Create a separate volume for storing data so that it is not lost when the service is reinstalled.
 
-   {/note}
+   
 
-   {caption(Example of creating a separate disk volume)[align=left;position=above]}
+   </info>
+
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example of creating a separate disk volume</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "vkcs_blockstorage_volume" "data" {
      name = "volume"
@@ -104,20 +133,30 @@ To create a VM from the service boot image:
      volume_type = "ceph-ssd"
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Create a VM key pair. Use the `ivkcs_ssh_keypair` resource.
 
-   {caption(Example of creating a key pair)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example of creating a key pair</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "ivkcs_ssh_keypair" "keypair" {}
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. Create a VM from the service boot image and install the agent. Use the resources:
 
    * `vkcs_compute_instance`. Specify the VM metadata the same way as for the root disk. This will allow the service instance VM to be displayed in the cloud platform management console on the **Virtual machines** page in a separate block for marketplace VMs.
    * `ivkcs_user_data`.
 
-      {caption(Example of creating a VM from the service boot image)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Example of creating a VM from the service boot image</div>
+      <div class="pp-caption-block__content">
+
       ```hcl
 
       # Service deployment ID
@@ -191,17 +230,26 @@ To create a VM from the service boot image:
         }
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
-      {note:info}
+      <info>
 
-      Before publishing the service, the service image ID will be replaced with a public ID (for more details, see {linkto(../../ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image)[text=%text]}).
+      
 
-      {/note}
+      Before publishing the service, the service image ID will be replaced with a public ID (for more details, see [Publishing a service image](../../ibservice_upload/ibservice_upload_publish_image#ibservice_upload_publish_image)).
+
+      
+
+      </info>
 
 1. Attach the separate data volume to the VM. Use the `vkcs_compute_volume_attach` resource.
 
-   {caption(Example of attaching a disk volume to a VM)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example of attaching a disk volume to a VM</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "vkcs_compute_volume_attach" "attached" {
 
@@ -219,16 +267,20 @@ To create a VM from the service boot image:
      ]
    }
    ```
-   {/caption}
-1. Pass the VM data (for example, the private SSH key) in the output parameters (for more details, see {linkto(../tf_manifest_output/#tf_manifest_output)[text=%text]}).
+   
+   </div>
+   </div>
+1. Pass the VM data (for example, the private SSH key) in the output parameters (for more details, see [Description of output parameters](../tf_manifest_output/#tf_manifest_output)).
 
-{note:info}
+<info>
+
+
 
 VM settings may vary depending on the specific service.
 
-{/note}
+</info>
 
-## {heading(Using the SDN type in Terraform resources)[id=tf_manifest_image_sdn]}
+## Using the SDN type in Terraform resources {params[number=1.1;position=prefix;anchor=tf_manifest_image_sdn]}
 
 The SDN type is defined in the `vkcs_networking_subnet` resource in the `sdn` parameter, which can take one of the following values:
 
@@ -239,7 +291,10 @@ The default value of the `sdn` parameter equals the SDN type set by default in t
 
 To use the subnet data, including the SDN type, in other manifest resources, retrieve them using the `vkcs_networking_subnet` data source of the VK CS provider.
 
-{caption(Example of getting subnet data)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of getting subnet data</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 data "vkcs_networking_subnet" "subnet" {
 
@@ -247,9 +302,14 @@ data "vkcs_networking_subnet" "subnet" {
   id = var.ds-subnet
 }
 ```
-{/caption}
 
-{caption(Example of using the SDN type in the `vkcs_networking_secgroup` resource)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of using the SDN type in the `vkcs_networking_secgroup` resource</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "vkcs_networking_secgroup" "secgroup" {
   name = "security_group"
@@ -257,40 +317,54 @@ resource "vkcs_networking_secgroup" "secgroup" {
   sdn = data.vkcs_networking_subnet.subnet.sdn
 }
 ```
-{/caption}
 
-{note:warn}
+</div>
+</div>
+
+<warn>
+
+
 
 Use the SDN type from the `vkcs_networking_subnet` data source to correctly specify the network name when getting a pool of external IP addresses.
 
-{/note}
+</warn>
 
 To get a pool of external IP addresses, use the `vkcs_networking_floatingip` resource of the VK CS provider. In the `pool` parameter, set the external network name in such a way that it is determined automatically depending on the SDN type:
 
 * If the SDN is based on OpenStack Neutron — `ext-net`.
 * If the SDN is based on Sprut — `internet`.
 
-{caption(Example of using the SDN type in the `vkcs_networking_floatingip` resource)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of using the SDN type in the `vkcs_networking_floatingip` resource</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "vkcs_networking_floatingip" "base_fip" {
   pool  = data.vkcs_networking_subnet.subnet.sdn == "neutron" ? "ext-net" : "internet"
 }
 ```
-{/caption}
 
-{note:err}
+</div>
+</div>
+
+<err>
+
+
 
 If you specify a specific value in the `pool` parameter, this will lead to an error when deploying the service instance in projects with a different SDN type.
 
-{/note}
+</err>
 
-## {heading(Assigning a fixed IP address)[id=tf_manifest_ip]}
+## Assigning a fixed IP address {params[number=1.2;position=prefix;anchor=tf_manifest_ip]}
 
 To keep the VM IP address unchanged when the service is reinstalled, assign a fixed IP address to the VM:
 
 1. Attach the IP address to the VM subnet port. Use the `vkcs_networking_port` resource.
 
-   {caption(Example of binding an IP address to a port)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example of binding an IP address to a port</div>
+   <div class="pp-caption-block__content">
+
    ```hcl
    resource "vkcs_networking_port" "port" {
      name               = "port name"
@@ -311,9 +385,11 @@ To keep the VM IP address unchanged when the service is reinstalled, assign a fi
      }
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
-   For more information about SDN, see {linkto(#tf_manifest_image_sdn)[text=%text]}.
+   For more information about SDN, see [Using the SDN type in Terraform resources](#tf_manifest_image_sdn).
 1. In the `vkcs_compute_instance` resource, specify the port ID:
 
     ```hcl
@@ -325,11 +401,14 @@ To keep the VM IP address unchanged when the service is reinstalled, assign a fi
     }
     ```
 
-## {heading(Password generation)[id=tf_manifest_password]}
+## Password generation {params[number=1.3;position=prefix;anchor=tf_manifest_password]}
 
 To generate a password for accessing the service instance, use the `random_password` resource.
 
-{caption(Example of using the `random_password` resource)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Example of using the `random_password` resource</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "random_password" "user" {
 
@@ -340,6 +419,8 @@ special = false
 length  = 50
 }
 ```
-{/caption}
 
-To pass the generated password to the user, use an output parameter (for more details, see {linkto(../tf_manifest_output/#tf_manifest_output)[text=%text]}).
+</div>
+</div>
+
+To pass the generated password to the user, use an output parameter (for more details, see [Description of output parameters](../tf_manifest_output/#tf_manifest_output)).

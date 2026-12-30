@@ -1,19 +1,13 @@
 {
-  "title": "DNS",
-  "shortDescription": "{var(cloud)} платформасының сервистері үшін атауларды шешуді қамтамасыз ететін публичный және приватный DNS",
-  "metaDescription": "VK Cloud платформасының сервистері үшін атауларды шешуді қамтамасыз ететін публичный және приватный DNS. DNS-ті қалай баптау және пайдалану керек",
-  "sectionTitle": "DNS",
-  "icon": "",
-  "relativeSections": [
-    {
-      "partialPath": "/kz/tools-for-using-services/api/api-spec/network-api/api-dns"
-    }
-  ],
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2f6f8c06-51ce-46f5-972f-5fa74af4a0e8"
+    "title": "DNS",
+    "shortDescription": "VK Cloud платформасының сервистері үшін атауларды шешуді қамтамасыз ететін публичный және приватный DNS",
+    "metaDescription": "VK Cloud платформасының сервистері үшін атауларды шешуді қамтамасыз ететін публичный және приватный DNS. DNS-ті қалай баптау және пайдалану керек",
+    "sectionTitle": "DNS",
+    "icon": "",
+    "relativeSections": [
+        {
+            "partialPath": "/kz/tools-for-using-services/api/api-spec/network-api/api-dns"
+        }
+    ],
+    "weight": 4
 }

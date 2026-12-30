@@ -1,5 +1,3 @@
-# {heading(Cloud Servers)[id=terraform-iaas]}
+# Cloud Servers {params[number=1;position=prefix;anchor=terraform-iaas]}
 
-{ifdef(public)}
-Работа с {linkto(../../../../computing/iaas#iaas)[text=сервисом Cloud Servers]} с использованием Terraform.
-{/ifdef}
+Работа с [сервисом Cloud Servers](../../../../computing/iaas#iaas) с использованием Terraform.

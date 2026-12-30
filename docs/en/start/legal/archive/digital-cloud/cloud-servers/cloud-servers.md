@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document is an official offer of Digital Cloud LLC (hereinafter — the "Company") to conclude a user agreement (hereinafter — the "Agreement") with you (hereinafter — the "Customer") on the provision of services granting access to the Cloud Servers virtual infrastructure Service as part of the "VK Cloud" Platform (hereinafter — the "Platform"), on the terms set forth in this Agreement, which is available on the Internet at: [https://cloud.vk.ru/docs/ru/start/legal/archive/digital-cloud/cloud-servers](/en/start/legal/archive/digital-cloud/cloud-servers).
 

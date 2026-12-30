@@ -1,31 +1,37 @@
-# {heading(Управление балансировщиками нагрузки)[id=balancing-manage-lb]}
+# Управление балансировщиками нагрузки {params[number=1;position=prefix;anchor=balancing-manage-lb]}
 
 Вы можете управлять балансировщиками нагрузки: просматривать, редактировать и удалять их, манипулировать публичными IP-адресами.
 
-## {heading(Просмотр списка балансировщиков нагрузки и информации о них)[id=balancing-manage-lb-list]}
+## Просмотр списка балансировщиков нагрузки и информации о них {params[number=1.1;position=prefix;anchor=balancing-manage-lb-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 
    Будет отображен список балансировщиков.
 
 1. Нажмите на имя нужного балансировщика.
 
-   Откроется страница с подробной информацией о нем. На этой странице можно также {linkto(#balancing-manage-lb-edit)[text=редактировать]} параметры балансировщика.
+   Откроется страница с подробной информацией о нем. На этой странице можно также [редактировать](#balancing-manage-lb-edit) параметры балансировщика.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
 1. Чтобы посмотреть список балансировщиков нагрузки и их идентификаторы, выполните команду:
 
@@ -65,28 +71,34 @@
 
    Для участника будет выведена информация, в том числе порт назначения трафика.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Просмотр статусов балансировщиков нагрузки {params[number=1.2;position=prefix;anchor=balancing-manage-lb-statuses]}
 
-## {heading(Просмотр статусов балансировщиков нагрузки)[id=balancing-manage-lb-statuses]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 
-   Отобразится список балансировщиков со {linkto(../../concepts/lb-statuses#balancing-lb-statuses-provisioning)[text=статусами развертывания]} и {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating-common)[text=основными статусами состояния]}.
+   Отобразится список балансировщиков со [статусами развертывания](../../concepts/lb-statuses#balancing-lb-statuses-provisioning) и [основными статусами состояния](../../concepts/lb-statuses#balancing-lb-statuses-operating-common).
 
-{/tab}
-{tab(OpenStack CLI)}
+</tabpanel>
+<tabpanel>
+
+
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   2. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   2. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 1. Получите список пулов балансировки с их идентификаторами:
 
    ```console
@@ -99,25 +111,25 @@
    ```console
    openstack loadbalancer member list <ID_ПУЛА>
    ```
-   {linkto(../../concepts/lb-statuses#balancing-lb-statuses-provisioning)[text=Cтатус развертывания]} находится в столбце `provisioning_status`, а {linkto(../../concepts/lb-statuses#balancing-lb-statuses-operating)[text=статус состояния]} — в столбце `operating_status`.
+   [Cтатус развертывания](../../concepts/lb-statuses#balancing-lb-statuses-provisioning) находится в столбце `provisioning_status`, а [статус состояния](../../concepts/lb-statuses#balancing-lb-statuses-operating) — в столбце `operating_status`.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Добавление балансировщика нагрузки)[id=balancing-manage-lb-add]}
+## Добавление балансировщика нагрузки {params[number=1.3;position=prefix;anchor=balancing-manage-lb-add]}
 
-{ifndef(public)}
-{note:info}
-К ВМ балансировщика нагрузки после создания применяется политика `soft-anti-affinity`: ВМ по возможности размещаются на разных вычислительных узлах.
-{/note}
-{/ifndef}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 1. Нажмите кнопку **Добавить балансировщик** или **Добавить**.
 1. Задайте параметры балансировщика:
@@ -127,13 +139,17 @@
 
      Балансировщик будет распределять входящий трафик на выбранные сервисы, которые размещены в этой подсети.
 
-     {note:warn}
-     Изменить этот параметр позднее невозможно.
-     {/note}
+     <warn>
 
-   - **Зона доступности**: выберите {ifdef(public)}{linkto(../../../../start/concepts/architecture#architecture-az)[text=зону доступности]}{/ifdef}{ifndef(public)}зону доступности{/ifndef} в списке. {ifndef(private-cert)}Для оптимизации и ускорения подключения ВМ к балансировщику размещайте их в одной зоне.{/ifndef}
+     
+     Изменить этот параметр позднее невозможно.
+     
+
+     </warn>
+
+   - **Зона доступности**: выберите [зону доступности](../../../../start/concepts/architecture#architecture-az) в списке. Для оптимизации и ускорения подключения ВМ к балансировщику размещайте их в одной зоне.
    - **DNS-имя**: (опционально) DNS-имя для балансировщика.
-   - **Назначить внешний IP**: если эта опция выбрана, то балансировщику будет назначен публичный IP-адрес, через который он будет доступен из интернета. В противном случае балансировщик будет выступать в качестве внутреннего балансировщика нагрузки. Такой IP-адрес можно {linkto(#balancing-manage-lb-assign-ip)[text=назначить позднее]}.
+   - **Назначить внешний IP**: если эта опция выбрана, то балансировщику будет назначен публичный IP-адрес, через который он будет доступен из интернета. В противном случае балансировщик будет выступать в качестве внутреннего балансировщика нагрузки. Такой IP-адрес можно [назначить позднее](#balancing-manage-lb-assign-ip).
 
      Выберите эту опцию, если планируется размещать за балансировщиком сервисы, которые должны быть доступны из интернета.
      Опцию можно выбрать только при условии, что сеть, выбранная ранее, находится за маршрутизатором, который имеет доступ в интернет.
@@ -141,17 +157,18 @@
 1. Задайте правила балансировки.
 1. Нажмите кнопку **Добавить балансировщик**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. Выберите сеть и подсеть, в которых будет размещен балансировщик. {linkto(../../../../networks/vnet/instructions/net#vnet-net-view)[text=Получите идентификатор]} подсети.
-1. Выберите {ifdef(public)}{linkto(../../../../start/concepts/architecture#architecture-az)[text=зону доступности]}{/ifdef}{ifndef(public)}зону доступности{/ifndef}, в которой будет размещен балансировщик. Чтобы получить список зон доступности, используйте команду:
+1. Выберите сеть и подсеть, в которых будет размещен балансировщик. [Получите идентификатор](../../../../networks/vnet/instructions/net#vnet-net-view) подсети.
+1. Выберите [зону доступности](../../../../start/concepts/architecture#architecture-az), в которой будет размещен балансировщик. Чтобы получить список зон доступности, используйте команду:
 
    ```console
    openstack availability zone list
@@ -165,22 +182,26 @@
    openstack loadbalancer create --name <ИМЯ_БАЛАНСИРОВЩИКА> --vip-subnet-id <ID_ПОДСЕТИ> --availability-zone <ЗОНА_ДОСТУПНОСТИ>
    ```
 
-1. (Опционально) {linkto(#balancing-manage-lb-assign-ip)[text=Назначьте балансировщику внешний IP-адрес]}. Через этот адрес он будет доступен из интернета. В противном случае балансировщик будет выступать в качестве внутреннего балансировщика нагрузки.
+1. (Опционально) [Назначьте балансировщику внешний IP-адрес](#balancing-manage-lb-assign-ip). Через этот адрес он будет доступен из интернета. В противном случае балансировщик будет выступать в качестве внутреннего балансировщика нагрузки.
 
    Адрес требуется назначить, если планируется размещать за балансировщиком сервисы, которые должны быть доступны из интернета. Назначить адрес можно только при условии, что сеть для подсети, выбранной ранее, находится за маршрутизатором, который имеет доступ в интернет.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование имени балансировщика нагрузки {params[number=1.4;position=prefix;anchor=balancing-manage-lb-edit]}
 
-## {heading(Редактирование имени балансировщика нагрузки)[id=balancing-manage-lb-edit]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 1. Выполните одно из действий для балансировщика, который нужно отредактировать:
 
@@ -195,56 +216,70 @@
    1. Задайте новое имя.
    1. Нажмите кнопку **Переименовать**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#balancing-manage-lb-list)[text=Получите идентификатор]} нужного балансировщика нагрузки.
+1. [Получите идентификатор](#balancing-manage-lb-list) нужного балансировщика нагрузки.
 1. Измените имя балансировщика:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS (bash, zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Linux/macOS (bash, zsh))}
+   
 
    ```console
    openstack loadbalancer <ID_БАЛАНСИРОВЩИКА> \
      --name <НОВОЕ_ИМЯ>
    ```
 
-   {/tab}
    
-   {tab(Windows (PowerShell))}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    openstack loadbalancer <ID_БАЛАНСИРОВЩИКА> `
      --name <НОВОЕ_ИМЯ>
    ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Управление публичными IP-адресами {params[number=1.5;position=prefix;anchor=balancing-manage-lb-ip]}
 
-## {heading(Управление публичными IP-адресами)[id=balancing-manage-lb-ip]}
-
-### {heading(Назначить публичный IP-адрес)[id=balancing-manage-lb-assign-ip]}
+### Назначить публичный IP-адрес {params[number=1.5.1;position=prefix;anchor=balancing-manage-lb-assign-ip]}
 
 Если сеть балансировщика подключена к маршрутизатору с доступом в интернет, то можно назначить балансировщику публичный (внешний) IP-адрес.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 1. Выполните одно из действий:
 
@@ -257,32 +292,37 @@
 1. Выберите нужный публичный IP-адрес из списка либо создайте новый.
 1. Нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(../../../../networks/vnet/instructions/ports#vnet-ports-view)[text=Получите идентификатор порта]} с Virtual IP для нужного балансировщика нагрузки.
-1. {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate)[text=Отвяжите Floating IP-адрес]} от порта с этим идентификатором.
+1. [Получите идентификатор порта](../../../../networks/vnet/instructions/ports#vnet-ports-view) с Virtual IP для нужного балансировщика нагрузки.
+1. [Отвяжите Floating IP-адрес](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate) от порта с этим идентификатором.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-### {heading(Отвязать публичный IP-адрес)[id=balancing-manage-lb-unlink-ip]}
+### Отвязать публичный IP-адрес {params[number=1.5.2;position=prefix;anchor=balancing-manage-lb-unlink-ip]}
 
 Если сеть балансировщика подключена к маршрутизатору с доступом в интернет, и балансировщику назначен публичный (внешний) IP-адрес, то этот адрес можно отвязать.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 1. Выполните одно из действий:
 
@@ -294,34 +334,39 @@
 
 1. Нажмите кнопку **Подтвердить**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(../../../../networks/vnet/instructions/ports#vnet-ports-view)[text=Получите идентификатор порта]} с Virtual IP для нужного балансировщика нагрузки.
-1. {linkto(../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate)[text=Отвяжите Floating IP-адрес]} от порта с этим идентификатором.
+1. [Получите идентификатор порта](../../../../networks/vnet/instructions/ports#vnet-ports-view) с Virtual IP для нужного балансировщика нагрузки.
+1. [Отвяжите Floating IP-адрес](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-disassociate) от порта с этим идентификатором.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление балансировщика нагрузки {params[number=1.6;position=prefix;anchor=balancing-manage-lb-delete]}
 
-## {heading(Удаление балансировщика нагрузки)[id=balancing-manage-lb-delete]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
 Это групповая операция: при необходимости можно удалить сразу несколько балансировщиков нагрузки, выбрав их с помощью флажков.
 
 Для удаления балансировщика:
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный балансировщик.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный балансировщик.
 1. Перейдите в раздел **Виртуальные сети** → **Балансировщики нагрузки**.
 1. Выполните одно из действий для нужного балансировщика:
 
@@ -330,22 +375,22 @@
 
 1. Подтвердите удаление балансировщика.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Убедитесь, что:
 
-   1. OpenStack CLI {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]} вместе с {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=дополнительным пакетом]} `python-octaviaclient`.
-   1. Вы можете {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=авторизоваться]} в OpenStack CLI.
+   1. OpenStack CLI [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) вместе с [дополнительным пакетом](../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package) `python-octaviaclient`.
+   1. Вы можете [авторизоваться](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в OpenStack CLI.
 
-1. {linkto(#balancing-manage-lb-list)[text=Получите идентификатор]} балансировщика нагрузки.
+1. [Получите идентификатор](#balancing-manage-lb-list) балансировщика нагрузки.
 1. Удалите балансировщик:
 
    ```console
    openstack loadbalancer delete <ID_БАЛАНСИРОВЩИКА>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

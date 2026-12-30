@@ -1,13 +1,13 @@
-# {heading(Настройка сетевого интерфейса ВМ)[id=iaas-interface-settings-check]}
+# Настройка сетевого интерфейса ВМ {params[number=1;position=prefix;anchor=iaas-interface-settings-check]}
 
 После добавления сетевого интерфейса к ВМ проверьте и при необходимости откорректируйте его настройки в операционной системе ВМ.
 
-## {heading(Подготовительные шаги)[id=iaas-interface-settings-check-preparatory-steps]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=iaas-interface-settings-check-preparatory-steps]}
 
 Получите информацию о конфигурации сетевого интерфейса виртуальной машины:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится виртуальная машина.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится виртуальная машина.
 1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
 1. Нажмите на имя нужной виртуальной машины.
 1. Перейдите на вкладку **Сети**.
@@ -35,7 +35,7 @@
    | Настройки Firewall                                  | `default`             |
    <!-- prettier-ignore-end -->
 
-## {heading(1. Проверьте корректность настройки сетевого интерфейса)[id=iaas-interface-settings-check-correction]}
+## 1. Проверьте корректность настройки сетевого интерфейса {params[number=1.2;position=prefix;anchor=iaas-interface-settings-check-correction]}
 
 1. Подключитесь к консоли виртуальной машины и авторизуйтесь.
 1. Выполните команду:
@@ -44,7 +44,10 @@
     ip link show
    ```
 
-   {caption(Пример вывода)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример вывода</div>
+   <div class="pp-caption-block__content">
+
     ```text
     1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT                   group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -52,13 +55,19 @@
     link/ether fa:16:3e:aa:bb:cc brd ff:ff:ff:ff:ff:ff
     altname enp0s3
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Найдите в выводе команды имя интерфейса, для которого параметр `link/ether` совпадает с MAC-адресом, полученным ранее. В этом примере — `ens3`.
 
-   {note:info}
+   <info>
+
+   
    Для разных дистрибутивов Linux имя интерфейса различается.
-   {/note}
+   
+
+   </info>
 
 1. Выполните команду, подставив в нее полученное на предыдущем шаге имя интерфейса:
 
@@ -66,7 +75,10 @@
    ip address show ens3
    ```
 
-   {caption(Пример вывода)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример вывода</div>
+   <div class="pp-caption-block__content">
+
    ```text
    2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
         link/ether fa:16:3e:aa:bb:cc brd ff:ff:ff:ff:ff:ff
@@ -76,7 +88,9 @@
         inet6 fe80::f816:3eff:feb4:d70f/64 scope link
            valid_lft forever preferred_lft forever
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Вывод должен содержать:
 
@@ -89,11 +103,16 @@
    ip route show default
    ```
 
-   {caption(Пример вывода)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример вывода</div>
+   <div class="pp-caption-block__content">
+
    ```text
    default via 10.0.0.1 dev ens3 proto dhcp src 10.0.0.5 metric 100
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Убедитесь, что вывод содержит:
 
@@ -105,7 +124,7 @@
 
    Если вывод команд `ip address show` и `ip route show` не содержит в себе приведенных сведений, то настройки сетевого интерфейса некорректны. Настройте сетевой интерфейс.
 
-## {heading(2. Настройте сетевой интерфейс ВМ)[id=iaas-interface-settings-check-vm]}
+## 2. Настройте сетевой интерфейс ВМ {params[number=1.3;position=prefix;anchor=iaas-interface-settings-check-vm]}
 
 Настройте сеть с помощью конфигуратора сети вашей ОС. В зависимости от дистрибутива ОС, используются разные конфигураторы сети:
 
@@ -114,8 +133,16 @@
 - `network-scripts` — используется в дистрибутивах, основанных на RHEL: CentOS, AlmaLinux и других.
 - `wicked` — конфигуратор сети, используемый в дистрибутиве OpenSUSE.
 
-{tabs}
-{tab(netplan)}
+<tabs>
+<tablist>
+<tab>netplan</tab>
+<tab>ifupdown</tab>
+<tab>network-scripts</tab>
+<tab>wicked</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Приведите файл `/etc/netplan/50-cloud-init.yaml` к следующему виду:
 
@@ -153,8 +180,10 @@
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{tab(ifupdown)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Приведите файл `/etc/network/interfaces.d/50-cloud-init` к следующему виду:
 
@@ -188,8 +217,10 @@
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{tab(network-scripts)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Приведите файл `/etc/sysconfig/network-scripts/ifcfg-<ИМЯ_ИНТЕРФЕЙСА>` к следующему виду:
 
@@ -231,8 +262,10 @@
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{tab(wicked)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Приведите файл `/etc/sysconfig/network/ifcfg-<ИМЯ_ИНТЕРФЕЙСА>` к следующему виду:
 
@@ -274,11 +307,11 @@
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(3. Проверьте наличие доступа к ВМ)[id=iaas-interface-settings-check-access]}
+## 3. Проверьте наличие доступа к ВМ {params[number=1.4;position=prefix;anchor=iaas-interface-settings-check-access]}
 
-Попытайтесь {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=подключиться]} к виртуальной машине. 
+Попытайтесь [подключиться](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) к виртуальной машине. 
 
-Если подключиться не удалось, на ВМ {linkto(../../../../computing/iaas/troubleshooting/linux-vm-network#iaas-linux-vm-network-app-check)[text=выполните диагностику]} проблем с сетью, начиная с шага 2.
+Если подключиться не удалось, на ВМ [выполните диагностику](../../../../computing/iaas/troubleshooting/linux-vm-network#iaas-linux-vm-network-app-check) проблем с сетью, начиная с шага 2.

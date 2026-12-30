@@ -1,4 +1,4 @@
-# {heading(Подключение к кластеру с помощью Headlamp)[id=mk8s-headlamp]}
+# Подключение к кластеру с помощью Headlamp {params[number=1;position=prefix;anchor=mk8s-headlamp]}
 
 [Headlamp](https://headlamp.dev/) — это графический интерфейс (GUI) для управления кластерами Kubernetes в сервисе Managed Containers. Headlamp является более современным и гибким аналогом Lens, который позволяет просматривать и редактировать ресурсы кластера в браузере или локальном приложении без ручных команд `kubectl`.
 
@@ -10,13 +10,19 @@
 
 Подробнее в [официальной документации Headlamp](https://headlamp.dev/docs/latest/).
 
-## {heading(Подготовительные шаги)[id=mk8s-headlamp-in-cluster-prep]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-headlamp-in-cluster-prep]}
 
-{tabs}
-{tab(Установка в кластер)}
+<tabs>
+<tablist>
+<tab>Установка в кластер</tab>
+<tab>Локальная установка</tab>
+</tablist>
+<tabpanel>
 
-1. {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=Создайте]} кластер, если это еще не сделано.
-1. {linkto(../kubectl#mk8s-kubectl-check-connection)[text=Убедитесь]}, что вы можете подключаться к кластеру с помощью `kubectl`.
+
+
+1. [Создайте](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер, если это еще не сделано.
+1. [Убедитесь](../kubectl#mk8s-kubectl-check-connection), что вы можете подключаться к кластеру с помощью `kubectl`.
 1. На хосте, с которого планируется подключаться к кластеру, установите `kauthproxy`, если утилита еще не установлена:
 
     1. Загрузите архив нужной версии со [страницы релизов](https://github.com/int128/kauthproxy/releases):
@@ -32,25 +38,115 @@
         * для Linux и macOS: в `/usr/local/bin` ;
         * для Windows: в `C:\`.
 
-1. На хосте, с которого планируется подключаться к кластеру, {linkto(../../install-tools/helm#mk8s-helm)[text=установите клиент Helm]}, если это еще не сделано.
+1. На хосте, с которого планируется подключаться к кластеру, [установите клиент Helm](../../install-tools/helm#mk8s-helm), если это еще не сделано.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Локальная установка)}
 
-1. {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=Создайте]} кластер, если это еще не сделано.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=Убедитесь]}, что активирован доступ по API.
-1. Установите плагин `client-keystone-auth` для подключения к кластеру с использованием {linkto(../../concepts/access-management#mk8s-access-management)[text=Single Sign-On (SSO)]}:
 
-   {include(/ru/_includes/_client-keystone-auth.md)}
+1. [Создайте](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) кластер, если это еще не сделано.
+1. [Убедитесь](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate), что активирован доступ по API.
+1. Установите плагин `client-keystone-auth` для подключения к кластеру с использованием [Single Sign-On (SSO)](../../concepts/access-management#mk8s-access-management):
 
-{/tab}
-{/tabs}
+   
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)</tab>
+   <tab>macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. Установите пакеты `zip` и `unzip`, если они не установлены:
+   
+      ```console
+      sudo apt install zip unzip
+      ```
+   
+   1. В терминале выполните команду:
+   
+      ```console
+      curl -sSL \
+        https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+      | bash
+      ```
+   
+      Начнется установка утилиты `keystone-auth`.
+   
+   1. Если вы используете командную оболочку, отличную от `bash`, добавьте путь до утилиты в переменную окружения `PATH`.
+   
+   1. Перезапустите командную оболочку или выполните команду `source`.
+   
+      Подсказка с нужными командами будет выведена после окончания установки.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. В терминале выполните команду:
+   
+      ```console
+      curl -sSL \
+        https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+      | bash
+      ```
+   
+      Начнется установка утилиты `keystone-auth`.
+   
+   1. Если вы используете командную оболочку, отличную от `zsh`, добавьте путь до утилиты в переменную окружения `PATH`.
+   
+   1. Перезапустите командную оболочку или выполните команду `source`.
+   
+      Подсказка с нужными командами будет выведена после окончания установки.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. В PowerShell выполните команду:
+   
+      ```console
+      iex (New-Object System.Net.WebClient).DownloadString( `
+      'https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/windows/client-install.ps1' `
+      )
+   
+      ```
+   
+      Начнется установка утилиты `keystone-auth`.
+   
+   1. Подтвердите добавление директории с утилитой в переменную окружения `PATH`, введя `Y` в ответ на запрос:
+   
+      ```text
+      Add client-keystone-auth installation dir to your PATH? [Y/n]
+      ```
+   
+   
+   
+   </tabpanel>
+   </tabs>
 
-## {heading(Установка Headlamp)[id=mk8s-headlamp-install]}
+</tabpanel>
+</tabs>
 
-{tabs}
-{tab(Установка в кластер)}
+## Установка Headlamp {params[number=1.2;position=prefix;anchor=mk8s-headlamp-install]}
+
+<tabs>
+<tablist>
+<tab>Установка в кластер</tab>
+<tab>Локальная установка</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Добавьте репозиторий Headlamp:
 
@@ -75,19 +171,26 @@
 
 Другие способы установки Headlamp в кластер доступны в [официальной документации](https://headlamp.dev/docs/latest/installation/in-cluster/).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Локальная установка)}
+
 
 Установите Headlamp на свое устройство одним из способов, описанных в [официальной документации](https://headlamp.dev/docs/latest/installation/desktop/).
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Подключение к кластеру)[id=mk8s-headlamp-in-cluster-connect]}
+## Подключение к кластеру {params[number=1.3;position=prefix;anchor=mk8s-headlamp-in-cluster-connect]}
 
-{tabs}
-{tab(Установка в кластер)}
+<tabs>
+<tablist>
+<tab>Установка в кластер</tab>
+<tab>Локальная установка</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. На хосте в отдельной сессии терминала выполните команду:
 
@@ -97,21 +200,81 @@
 
    Не закрывайте эту сессию терминала, иначе доступ к веб-интерфейсу Headlamp пропадет.
 
-1. Введите пароль от личного кабинета {var(cloud)}, если он не вписан в файл конфигурации `kubeconfig`. `kauthproxy` будет периодически повторно запрашивать этот пароль.
+1. Введите пароль от личного кабинета VK Cloud, если он не вписан в файл конфигурации `kubeconfig`. `kauthproxy` будет периодически повторно запрашивать этот пароль.
 
 После подключения откроется веб-интерфейс Headlamp.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Локальная установка)}
 
-{include(/ru/_includes/_kubeconfig.md)[tags=headlamp]}
+
+   
+
+Выполните действия на хосте, с которого планируется подключаться к кластеру:
+
+1. Загрузите файл конфигурации кластера:
+
+   1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud под аккаунтом пользователя, который будет подключаться к кластеру.
+   1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
+   1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
+   1. Нажмите ![ ](/ru/assets/more-icon.svg "inline") для нужного кластера и выберите пункт **Получить Kubeconfig для доступа к кластеру**.
+
+      Файл конфигурации автоматически создается для каждого нового кластера. 
+
+   1. Переименуйте скачанный файл в `config.yaml` и расположите его в директории:
+   
+      - для Windows: `C:\Users\user\.kube`;
+      - для Linux и macOS: `/home/user/.kube`. 
+   
+      Если вы хотите использовать другую директорию или указать конфигурационные файлы для нескольких кластеров, воспользуйтесь [инструкцией от Headlamp](https://headlamp.dev/docs/latest/installation/desktop/#use-a-non-default-kube-config-file).
+
+1. Файл конфигурации содержит чувствительную информацию, которая не должна быть доступна другим пользователям. Ограничьте права доступа к этому файлу:
+
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   sudo chmod 0600 /home/user/.kube/config.yaml
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   icacls.exe 'C:\Users\user\.kube\config.yaml' `
+     /c /t `
+     /Inheritance:d `
+     /Remove:g BUILTIN\Administrators Everyone Users `
+     /Grant:r ${env:UserName}:RW
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Укажите пароль для доступа к кластеру одним из способов:
 
-   {tabs}
-
-   {tab(kubeconfig)}
+   <tabs>
+   <tablist>
+   <tab>kubeconfig</tab>
+   <tab>Временная переменная окружения</tab>
+   <tab>Постоянная переменная окружения</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Этот способ позволяет указать пароль для подключения к конкретному кластеру.
 
@@ -124,60 +287,84 @@
        # - name: "OS_PASSWORD"
        #  value: "put your password here"
        ```
-    1. Укажите тот пароль, который используете для авторизации в личном кабинете {var(cloud)}.
+    1. Укажите тот пароль, который используете для авторизации в личном кабинете VK Cloud.
 
-   {/tab}
-
-   {tab(Временная переменная окружения)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Этот способ позволяет указать пароль в сессии терминала. Пароль может использоваться для подключения к нескольким кластерам, но только на время работы сессии.
 
    Откройте сессию терминала и укажите пароль в консоли:
 
-   {tabs}
-
-   {tab(Windows)}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
       ```console
       $env:OS_PASSWORD = "<ПАРОЛЬ>"
       ```
 
-   Здесь `<ПАРОЛЬ>` — ваш пароль для авторизации в личном кабинете {var(cloud)}.
+   Здесь `<ПАРОЛЬ>` — ваш пароль для авторизации в личном кабинете VK Cloud.
 
-   {/tab}
-
-   {tab(Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
       ```console
       export OS_PASSWORD=<ПАРОЛЬ>
       ```
 
-   Здесь `<ПАРОЛЬ>` — ваш пароль для авторизации в личном кабинете {var(cloud)}.
+   Здесь `<ПАРОЛЬ>` — ваш пароль для авторизации в личном кабинете VK Cloud.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-   {/tab}
-
-   {tab(Постоянная переменная окружения)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Этот способ позволяет указать пароль в постоянных переменных пользователя. Пароль может использоваться для подключения к нескольким кластерам, независимо от сессии терминала.
 
-   {tabs}
-
-   {tab(Windows)}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   <tab>macOS</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. На хосте, с которого планируется подключение к кластеру, откройте **Пуск** → **Параметры**.
     1. Выберите в строке поиска **Изменение переменных среды текущего пользователя**.
     1. В окне **Переменные среды пользователя** добавьте новую переменную:
 
         * **Имя**: `OS_PASSWORD`;
-        * **Значение**: ваш пароль для авторизации в личном кабинете {var(cloud)}.
+        * **Значение**: ваш пароль для авторизации в личном кабинете VK Cloud.
 
-   {/tab}
-
-   {tab(Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Откройте файл `~/.bashrc`.
     1. Добавьте в файл строку:
@@ -186,13 +373,16 @@
        export OS_PASSWORD=<ПАРОЛЬ> 
        ```
 
-       Здесь `<ПАРОЛЬ>` — ваш пароль для авторизации в личном кабинете {var(cloud)}.
+       Здесь `<ПАРОЛЬ>` — ваш пароль для авторизации в личном кабинете VK Cloud.
 
     1. Сохраните изменения.
 
-   {/tab}
-
-   {tab(macOS)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Откройте файл `.bashrc` или `.zshrc`.
     1. Добавьте в файл строку:
@@ -201,19 +391,21 @@
        export OS_PASSWORD=<ПАРОЛЬ> 
        ```
 
-       Здесь `<ПАРОЛЬ>` — ваш пароль для авторизации в личном кабинете {var(cloud)}.
+       Здесь `<ПАРОЛЬ>` — ваш пароль для авторизации в личном кабинете VK Cloud.
    
     1. Сохраните изменения.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Запустите приложение Headlamp. В нем автоматически откроется страница кластера, файл конфигурации которого вы скачали ранее. Если вы указали больше одного кластера, выберите нужный вручную.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

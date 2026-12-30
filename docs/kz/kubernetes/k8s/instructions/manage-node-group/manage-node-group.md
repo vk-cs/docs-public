@@ -1,29 +1,44 @@
-# {heading(worker-түйіндер тобын басқару)[id=k8s-manage-node-group]}
+# worker-түйіндер тобын басқару {params[number=1;position=prefix;anchor=k8s-manage-node-group]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{note:warn}
 
-Terraform арқылы кластермен кез келген операцияны орындамас бұрын {linkto(../helpers/terraform-howto#k8s-terraform-howto-features)[text=Terraform пайдалану]} бөліміндегі ақпаратпен танысыңыз.
+<info>
 
-{/note}
 
-## {heading(worker-түйіндер тобын қосу)[id=k8s-manage-node-group-add-group]}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tabs}
+</info>
 
-{tab(Жеке кабинет)}
+<warn>
+
+
+
+Terraform арқылы кластермен кез келген операцияны орындамас бұрын [Terraform пайдалану](../helpers/terraform-howto#k8s-terraform-howto-features) бөліміндегі ақпаратпен танысыңыз.
+
+</warn>
+
+## worker-түйіндер тобын қосу {params[number=1.1;position=prefix;anchor=k8s-manage-node-group-add-group]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. [VK Cloud жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
 1. **Кластеры Kubernetes → Кластеры Kubernetes** бөліміне өтіңіз.
 1. Қажетті кластер үшін ![](../../../../assets/more-icon.svg "inline") белгішесін басып, **Добавить группу узлов** тармағын таңдаңыз.
-1. Түйіндер тобы үшін {linkto(../helpers/node-group-settings#k8s-node-group-settings)[text=баптауларды]} орнатыңыз.
+1. Түйіндер тобы үшін [баптауларды](../helpers/node-group-settings#k8s-node-group-settings) орнатыңыз.
 1. **Добавить группу узлов** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Кластердің worker-түйіндер тобы үшін қандай виртуалды машина түрлері пайдаланылатынын анықтаңыз:
 
@@ -82,34 +97,40 @@ Terraform арқылы кластермен кез келген операция
    terraform apply
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 {/ifdef}
 
 {ifdef(public)}
 
-## {heading(Масштабтау параметрлерін баптау)[id=k8s-manage-node-group-scaling-options]}
+## Масштабтау параметрлерін баптау {params[number=1.2;position=prefix;anchor=k8s-manage-node-group-scaling-options]}
 
 Сіз worker-түйіндер тобының өлшемін қолмен өзгерте аласыз немесе автомасштабтауды баптай аласыз. Сондай-ақ бұрыннан бар worker-түйіндер тобы үшін ВМ шаблонын өзгерте аласыз. 
 
-Бұл операциялар {linkto(../scale#k8s-instructions-scale)[text=Кластер түйіндерін масштабтау]} бөлімінде толық сипатталған.
+Бұл операциялар [Кластер түйіндерін масштабтау](../scale#k8s-instructions-scale) бөлімінде толық сипатталған.
 
-## {heading(Белгілер мен шектеулерді баптау)[id=k8s-manage-node-group-labels-taints]}
+## Белгілер мен шектеулерді баптау {params[number=1.3;position=prefix;anchor=k8s-manage-node-group-labels-taints]}
 
-{note:warn}
+<warn>
+
+
 
 Егер түйінде жұмыс жүктемесі әлдеқашан орналастырылған болса, шектеулерді (taints) абайлап баптаңыз.
 
 Шектеулерді қайта баптау подтардың басқа түйіндерге көшірілуіне (eviction) әкелуі мүмкін. Егер ол түйіндерде осы подтарды орналастыруға ресурстар жетпесе, бұл осы подтарды пайдаланатын қолданбалардың ішінара немесе толық қолжетімсіздігіне әкеледі.
 
-{/note}
+</warn>
 
 Белгілер мен шектеулерді VK Cloud платформасы қолдайтын интерфейстер арқылы да (жеке кабинет және Terraform), `kubectl` арқылы да орнатуға болады. Белгілер мен шектеулерді тағайындау кезінде платформа интерфейстері арқылы берілген белгілер мен шектеулердің Kubernetes кластерімен мерзімді түрде синхрондалатынын ескеріңіз (тек бір бағытта). Синхрондау кезінде платформа арқылы берілген белгілер, кілттері сәйкес келсе, `kubectl` арқылы берілген белгілер мен шектеулердің үстінен жазылады. `kubectl` арқылы берілген және платформа мәндерімен үстінен жазылмаған басқа белгілер мен шектеулер кластерде әрекет етеді, бірақ, мысалы, жеке кабинетте немесе Terraform күйінде (state) көрсетілмейді.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. [VK Cloud жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -127,9 +148,10 @@ Terraform арқылы кластермен кез келген операция
      - қолданыстағы шектеуді өзгерту.
      - қолданыстағы шектеуді жою.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Terraform конфигурация файлында қажетті [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) ресурсын өзгертіңіз:
 
@@ -200,19 +222,23 @@ Terraform арқылы кластермен кез келген операция
    terraform apply
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+Толығырақ [Белгілер мен шектеулер](../../reference/labels-and-taints#k8s-labels-and-taints) бөлімінде.
 
-Толығырақ {linkto(../../reference/labels-and-taints#k8s-labels-and-taints)[text=Белгілер мен шектеулер]} бөлімінде.
+## Жаңарту параметрлерін баптау {params[number=1.4;position=prefix;anchor=k8s-manage-node-group-configure-node-update]}
 
-## {heading(Жаңарту параметрлерін баптау)[id=k8s-manage-node-group-configure-node-update]}
+Жылдамдықты арттыру үшін Managed Containers сервисі топтағы бірден бірнеше worker-түйінді жаңартады. Қолданбаларыңыз бен сервистеріңіздің жаңарту кезінде барынша қолжетімділігін сақтау үшін [кластерді жаңарту](../update#k8s-update) алдында түйіндер тобы үшін қолжетімсіз түйіндердің ең жоғары пайызын көрсетіңіз.
 
-Жылдамдықты арттыру үшін Managed Containers сервисі топтағы бірден бірнеше worker-түйінді жаңартады. Қолданбаларыңыз бен сервистеріңіздің жаңарту кезінде барынша қолжетімділігін сақтау үшін {linkto(../update#k8s-update)[text=кластерді жаңарту]} алдында түйіндер тобы үшін қолжетімсіз түйіндердің ең жоғары пайызын көрсетіңіз.
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
 1. [VK Cloud жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -222,9 +248,10 @@ Terraform арқылы кластермен кез келген операция
 1. Пайда болған терезеде қажетті пайызды орнатыңыз.
 1. **Сохранить настройки** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Terraform конфигурация файлында қажетті [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) ресурсы үшін `max_node_unavailable` параметрін қосыңыз немесе өзгертіңіз:
 
@@ -262,21 +289,25 @@ Terraform арқылы кластермен кез келген операция
    terraform apply
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+Жаңарту процедурасының құрылысы туралы толығырақ [Кластер нұсқасын жаңарту](../../concepts/update#k8s-update) бөлімінде.
 
-Жаңарту процедурасының құрылысы туралы толығырақ {linkto(../../concepts/update#k8s-update)[text=Кластер нұсқасын жаңарту]} бөлімінде.
-
-## {heading(Түйіндер тобын жою)[id=k8s-manage-node-group-delete-node-group]}
+## Түйіндер тобын жою {params[number=1.5;position=prefix;anchor=k8s-manage-node-group-delete-node-group]}
 
 Бұл операцияны тек кластер іске қосылған кезде орындауға болады.
 
 Кластердің жалғыз түйіндер тобын жеке кабинет арқылы жою мүмкін емес. Алайда мұны Terraform көмегімен жасауға болады.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>Terraform</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. [VK Cloud жеке кабинетіне өтіңіз](https://kz.cloud.vk.kz/app/).
 1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -285,9 +316,10 @@ Terraform арқылы кластермен кез келген операция
 1. Қажетті түйіндер тобы үшін ![](../../../../assets/more-icon.svg "inline") белгішесін басып, **Удалить** тармағын таңдаңыз.
 1. **Подтвердить** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Terraform)}
+
 
 1. Terraform конфигурация файлынан қажетті [vkcs_kubernetes_node_group](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/kubernetes_node_group.md) ресурсын жойыңыз.
 
@@ -309,6 +341,5 @@ Terraform арқылы кластермен кез келген операция
    terraform apply
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

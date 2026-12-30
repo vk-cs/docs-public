@@ -1,1 +1,0 @@
-1. {linkto(/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop)[text=Остановите]} созданный кластер, чтобы воспользоваться им позже, или {linkto(/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete)[text=удалите]} его навсегда.

@@ -1,6 +1,6 @@
-# {heading(Диагностическая утилита hw-bundle-util)[id=bare-metal-concepts-hw-bundle-util]}
+# Диагностическая утилита hw-bundle-util {params[number=1;position=prefix;anchor=bare-metal-concepts-hw-bundle-util]}
 
-`hw-bundle-util` — Linux-утилита от {var(cloud)} для сбора диагностических данных сервера Bare Metal. Утилита собирает сведения об оборудовании и ОС в один архив, например для обращения в [техническую поддержку](/ru/contacts).
+`hw-bundle-util` — Linux-утилита от VK Cloud для сбора диагностических данных сервера Bare Metal. Утилита собирает сведения об оборудовании и ОС в один архив, например для обращения в [техническую поддержку](/ru/contacts).
 
 Утилита запускается пользователем вручную в ОС. Поддерживаются следующие Linux-дистрибутивы (`amd64` и `arm64`):
 - Ubuntu 18.04/20.04/22.04/24.04,
@@ -10,11 +10,11 @@
 - Rocky Linux 8/9,
 - РЕД ОС 7/8.
 
-Часть диагностической информации доступна только с правами суперпользователя, поэтому `hw-bundle-util` рекомендуется {linkto(../../instructions/hw-bundle-util#bare-metal-instructions-hw-bundle-util)[text=запускать]} с помощью `sudo` или напрямую из учетной записи `root`.
+Часть диагностической информации доступна только с правами суперпользователя, поэтому `hw-bundle-util` рекомендуется [запускать](../../instructions/hw-bundle-util#bare-metal-instructions-hw-bundle-util) с помощью `sudo` или напрямую из учетной записи `root`.
 
-Утилита не изменяет данные пользователя и настройки ОС. После запуска рядом с исполняемым файлом создается директория для сбора диагностической {linkto(#bare-metal-concepts-hw-bundle-util-collect)[text=информации]}. По умолчанию после успешного выполнения `hw-bundle-util` и формирования {linkto(#bare-metal-concepts-hw-bundle-util-report)[text=отчета]}, все временные файлы удаляются. При необходимости можно задать собственные {linkto(#bare-metal-concepts-hw-bundle-util-launch)[text=параметры]} запуска.
+Утилита не изменяет данные пользователя и настройки ОС. После запуска рядом с исполняемым файлом создается директория для сбора диагностической [информации](#bare-metal-concepts-hw-bundle-util-collect). По умолчанию после успешного выполнения `hw-bundle-util` и формирования [отчета](#bare-metal-concepts-hw-bundle-util-report), все временные файлы удаляются. При необходимости можно задать собственные [параметры](#bare-metal-concepts-hw-bundle-util-launch) запуска.
 
-## {heading(Собираемая информация)[id=bare-metal-concepts-hw-bundle-util-collect]}
+## Собираемая информация {params[number=1.1;position=prefix;anchor=bare-metal-concepts-hw-bundle-util-collect]}
 
 Для сбора информации о разных компонентах системы используются вспомогательные утилиты, доступные в большинстве Linux-дистрибутивов, а также считывается системная информация из виртуальной файловой системы `procfs`.
 
@@ -33,7 +33,7 @@
 
 Проверка скорости сети не выполняется.
 
-## {heading(Содержание отчета)[id=bare-metal-concepts-hw-bundle-util-report]}
+## Содержание отчета {params[number=1.2;position=prefix;anchor=bare-metal-concepts-hw-bundle-util-report]}
 
 По окончании работы утилиты рядом с исполняемым файлом создается архив `bmaas-bundle.tar.gz` со следующей структурой:
 
@@ -73,12 +73,15 @@ bmaas-bundle.tar.gz
 
 Очистка применяется к файлу `collect/cmdline`, а также к выводу `exec/kernel/dmesg.stdout` и `journalctl.stdout`. Остальное содержимое включается в архив без изменений: вывод вспомогательных утилит, копии файлов из `/proc`, `/sys` и `/etc`, журнал работы самой утилиты. Из `/var/log/syslog` или `/var/log/messages` и `/var/log/kern.log` в архив попадают только последние записи, а не файл целиком.
 
-{note:warn}
+<warn>
+
+
 Метод поиска секретов в `hw-bundle-util` не покрывает все возможные форматы хранения чувствительной информации. Перед передачей полученного отчета за пределы сервера Bare Metal, рекомендуется проверить полученный результат.
-{/note}
+
+</warn>
 
 
-## {heading(Команды и параметры запуска)[id=bare-metal-concepts-hw-bundle-util-launch]}
+## Команды и параметры запуска {params[number=1.3;position=prefix;anchor=bare-metal-concepts-hw-bundle-util-launch]}
 
 Формат запуска:
 
@@ -86,121 +89,178 @@ bmaas-bundle.tar.gz
 ./hw-bundle-util [КОМАНДА] [ПАРАМЕТРЫ]
 ```
 
-### {heading(Команды)[id=bare-metal-concepts-hw-bundle-util-launch-command]}
+### Команды {params[number=1.3.1;position=prefix;anchor=bare-metal-concepts-hw-bundle-util-launch-command]}
 
-[cols="1,4",options="header"]
-|===
-|Команда
-|Назначение
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Команда</th>
+<th class="tableblock halign-left valign-top">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`collect`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Сбор диагностических данных. Используется по умолчанию, если команда не указана</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`version`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Вывод версии утилиты</p></td>
+</tr>
+</tbody>
+</table>
 
-|`collect`
-|Сбор диагностических данных. Используется по умолчанию, если команда не указана
+### Параметры {params[number=1.3.2;position=prefix;anchor=bare-metal-concepts-hw-bundle-util-launch-options]}
 
-|`version`
-|Вывод версии утилиты
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 14.2857%;">
+<col style="width: 57.1429%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение по умолчанию</th>
+<th class="tableblock halign-left valign-top">Назначение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Справка**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--help`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Вывод справки. `./hw-bundle-util --help` — справка по утилите, `./hw-bundle-util collect --help` — справка по параметрам сбора</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Параметры рабочей директории и журналирования команды `collect`**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--working-dir`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`./bmaas-bundle`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Рабочая директория. Архив создается рядом с ней и называется так же, но с расширением `.tar.gz`. Если директория уже существует, то при запуске утилиты ее содержание будет перезаписано</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--console-log-level`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`info`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Подробность вывода в терминал. Допустимые значения: `debug`, `info`, `warn`, `error`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--file-log-level`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`debug`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Подробность записи в файл `log.log` внутри архива. Допустимые значения: `debug`, `info`, `warn`, `error`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--no-cleanup`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не используется</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не удалять собранное дерево каталогов после создания архива. По умолчанию оно удаляется, так как архив уже содержит те же данные</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Параметры отправки архива команды `collect`**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--upload-url`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">URL-адрес, по которому нужно отправить архив. Если параметр не указан, архив сохраняется только на диске рядом с исполняемым файлом или в директории, заданной параметром `--working-dir`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--upload-method`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`S3`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Способ отправки. Допустимые значения: `S3`, `PUT`, `POST`. При другом значении утилита завершается с кодом возврата `3`. Используется вместе с `--upload-url`. При отсутствии `--upload-url` параметр `--upload-method` игнорируется</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--upload-timeout`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`10m`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ограничение времени на отправку</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--additional-headers`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">—</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Дополнительный HTTP-заголовок в формате `'ключ: значение'`. Параметр можно указать несколько раз</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`--skip-ssl`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не используется</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не проверять сертификат сервера. Используется в окружениях с самоподписанным сертификатом</p></td>
+</tr>
+</tbody>
+</table>
 
-### {heading(Параметры)[id=bare-metal-concepts-hw-bundle-util-launch-options]}
+## Коды возврата {params[number=1.4;position=prefix;anchor=bare-metal-concepts-hw-bundle-util-exit-codes]}
 
-[cols="2,1,4",options="header"]
-|===
-|Параметр
-|Значение по умолчанию
-|Назначение
-
-3+|**Справка**
-
-|`--help`
-|—
-|Вывод справки. `./hw-bundle-util --help` — справка по утилите, `./hw-bundle-util collect --help` — справка по параметрам сбора
-
-3+|**Параметры рабочей директории и журналирования команды `collect`**
-
-|`--working-dir`
-|`./bmaas-bundle`
-|Рабочая директория. Архив создается рядом с ней и называется так же, но с расширением `.tar.gz`. Если директория уже существует, то при запуске утилиты ее содержание будет перезаписано
-
-|`--console-log-level`
-|`info`
-|Подробность вывода в терминал. Допустимые значения: `debug`, `info`, `warn`, `error`
-
-|`--file-log-level`
-|`debug`
-|Подробность записи в файл `log.log` внутри архива. Допустимые значения: `debug`, `info`, `warn`, `error`
-
-|`--no-cleanup`
-|Не используется
-|Не удалять собранное дерево каталогов после создания архива. По умолчанию оно удаляется, так как архив уже содержит те же данные
-
-3+|**Параметры отправки архива команды `collect`**
-
-|`--upload-url`
-|—
-|URL-адрес, по которому нужно отправить архив. Если параметр не указан, архив сохраняется только на диске рядом с исполняемым файлом или в директории, заданной параметром `--working-dir`
-
-|`--upload-method`
-|`S3`
-|Способ отправки. Допустимые значения: `S3`, `PUT`, `POST`. При другом значении утилита завершается с кодом возврата `3`. Используется вместе с `--upload-url`. При отсутствии `--upload-url` параметр `--upload-method` игнорируется
-
-|`--upload-timeout`
-|`10m`
-|Ограничение времени на отправку
-
-|`--additional-headers`
-|—
-|Дополнительный HTTP-заголовок в формате `'ключ: значение'`. Параметр можно указать несколько раз
-
-|`--skip-ssl`
-|Не используется
-|Не проверять сертификат сервера. Используется в окружениях с самоподписанным сертификатом
-|===
-
-## {heading(Коды возврата)[id=bare-metal-concepts-hw-bundle-util-exit-codes]}
-
-[cols="1,4",options="header"]
-|===
-|Код
-|Значение
-
-|`0`
-|Успех: отчет собран полностью
-
-|`1`
-|Непредвиденная ошибка
-
-|`3`
-|Ошибка в аргументах командной строки
-
-|`4`
-|Передана неизвестная команда
-
-|`6`
-|Не удалось создать архив
-
-|`7`, `14`
-|Не удалось создать директорию
-
-|`8`
-|Не удалось создать файл
-
-|`9`
-|Не удалось записать файл
-
-|`10`
-|Не удалось отправить архив
-
-|`11`, `12`
-|Не удалось определить рабочую директорию
-
-|`13`
-|Не удалось удалить директорию
-
-|`100`
-|Отчет собран и доставлен, но часть проверок не дала данных. Подробнее в файле `collection.incomplete`
-
-|`130`
-|Прервано по `SIGINT` (`CTRL+C`)
-
-|`143`
-|Прервано по `SIGTERM`
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 80%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`0`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Успех: отчет собран полностью</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`1`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Непредвиденная ошибка</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`3`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка в аргументах командной строки</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`4`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Передана неизвестная команда</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`6`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не удалось создать архив</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`7`, `14`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не удалось создать директорию</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`8`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не удалось создать файл</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`9`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не удалось записать файл</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`10`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не удалось отправить архив</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`11`, `12`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не удалось определить рабочую директорию</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`13`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Не удалось удалить директорию</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`100`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Отчет собран и доставлен, но часть проверок не дала данных. Подробнее в файле `collection.incomplete`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`130`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Прервано по `SIGINT` (`CTRL+C`)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`143`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Прервано по `SIGTERM`</p></td>
+</tr>
+</tbody>
+</table>

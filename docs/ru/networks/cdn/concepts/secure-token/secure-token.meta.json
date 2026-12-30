@@ -1,14 +1,8 @@
 {
-  "title": "Secure token",
-  "shortDescription": "Обзор особенностей технологии Secure token для защиты файлов CDN-ресурса от нежелательного скачивания",
-  "metaDescription": "CDN VK Cloud: обзор особенностей технологии Secure token для организации ограниченного, временного, платного доступа к контенту CDN-ресурса.",
-  "sectionTitle": "Secure token",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "a1d0dc8d-2d5f-43e7-8e7f-4c2111e402f3"
+    "title": "Secure token",
+    "shortDescription": "Обзор особенностей технологии Secure token для защиты файлов CDN-ресурса от нежелательного скачивания",
+    "metaDescription": "CDN VK Cloud: обзор особенностей технологии Secure token для организации ограниченного, временного, платного доступа к контенту CDN-ресурса.",
+    "sectionTitle": "Secure token",
+    "icon": "",
+    "weight": 5
 }

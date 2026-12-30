@@ -1,10 +1,10 @@
-# {heading(Настройка локального DNS-кеша)[id=k8s-local-dns-cache]}
+# Настройка локального DNS-кеша {params[number=1;position=prefix;anchor=k8s-local-dns-cache]}
 
 На каждом узле кластера можно настроить локальный кеширующий DNS-сервер на базе CoreDNS. Такая схема также известна как NodeLocal DNS. Это позволит повысить стабильность и производительность сервиса DNS в кластере, не меняя уже существующих приложений.
 
-## {heading(Обзор архитектуры DNS в кластере)[id=k8s-local-dns-cache-architecture]}
+## Обзор архитектуры DNS в кластере {params[number=1.1;position=prefix;anchor=k8s-local-dns-cache-architecture]}
 
-Пусть некоторый {linkto(../../../reference/pods#k8s-pods)[text=под]} инициирует DNS-запрос.
+Пусть некоторый [под](../../../reference/pods#k8s-pods) инициирует DNS-запрос.
 
 - Без использования кеширующих DNS-серверов произойдет следующее:
 
@@ -29,15 +29,18 @@
 
 Подробнее в [официальной документации Kubernetes](https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/).
 
-## {heading(Подготовительные шаги)[id=k8s-local-dns-cache-prepare]}
+## Подготовительные шаги {params[number=1.2;position=prefix;anchor=k8s-local-dns-cache-prepare]}
 
-{include(/ru/_includes/_create-test-cluster.md)[tags=magnum]}
+
+
+1. [Создайте](/ru/kubernetes/k8s/instructions/create-cluster/create-webui#k8s-create-webui) кластер Kubernetes актуальной версии, если это еще не сделано.
+
 
    Параметры кластера выберите на свое усмотрение.
 
-1. {linkto(../../../connect/kubectl#k8s-kubectl)[text=Убедитесь]}, что вы можете подключиться к кластеру с помощью `kubectl`.
+1. [Убедитесь](../../../connect/kubectl#k8s-kubectl), что вы можете подключиться к кластеру с помощью `kubectl`.
 
-## {heading(1. Разверните кеширующий DNS-сервер на каждом узле)[id=k8s-local-dns-cache-deploy]}
+## 1. Разверните кеширующий DNS-сервер на каждом узле {params[number=1.3;position=prefix;anchor=k8s-local-dns-cache-deploy]}
 
 DNS-сервер будет развернут в следующей конфигурации:
 
@@ -46,7 +49,7 @@ DNS-сервер будет развернут в следующей конфи�
   - Локальный IP-адрес `169.254.0.10` на каждом узле. Такой link-local-адрес выбран специально, чтобы не было пересечений с адресами из других подсетей, используемых кластером.
   - IP-адрес сервиса `kube-dns`. В кластерах Kubernetes в сервисе Managed Containers это всегда `10.254.0.10`.
 
-  Такая конфигурация используется, потому что `kube-proxy` в кластерах Kubernetes в сервисе Managed Containers {linkto(../../../concepts/addons-and-settings/settings#k8s-settings-kube-proxy-mode)[text=работает]} в режиме `iptables`.
+  Такая конфигурация используется, потому что `kube-proxy` в кластерах Kubernetes в сервисе Managed Containers [работает](../../../concepts/addons-and-settings/settings#k8s-settings-kube-proxy-mode) в режиме `iptables`.
 
 - Порт, к которому будет обращаться Prometheus для сбора метрик: `9153`.
 - Метка для выбора сервиса: `kube-dns`: `coredns`.
@@ -58,7 +61,9 @@ DNS-сервер будет развернут в следующей конфи�
 
 1. Создайте файл манифеста для NodeLocal DNS:
 
-   {cut(nodelocaldns.yaml)}
+   <details>
+   <summary>nodelocaldns.yaml</summary>
+
 
    ```yaml
    # Copyright 2018 The Kubernetes Authors.
@@ -274,7 +279,8 @@ DNS-сервер будет развернут в следующей конфи�
        k8s-app: node-local-dns
    ```
 
-   {/cut}
+   
+   </details>
 
    Этот файл создан на основе [манифеста из официального репозитория Kubernetes](https://raw.githubusercontent.com/kubernetes/kubernetes/master/cluster/addons/dns/nodelocaldns/nodelocaldns.yaml) с учетом конфигурации, приведенной выше.
 
@@ -294,7 +300,7 @@ DNS-сервер будет развернут в следующей конфи�
    service/node-local-dns created
    ```
 
-## {heading(2. Проверьте работу кеширующего DNS-сервера)[id=k8s-local-dns-cache-check]}
+## 2. Проверьте работу кеширующего DNS-сервера {params[number=1.4;position=prefix;anchor=k8s-local-dns-cache-check]}
 
 1. Создайте [под, включающий в себя утилиты для работы с DNS](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/):
 
@@ -323,9 +329,14 @@ DNS-сервер будет развернут в следующей конфи�
 
 1. Проверьте, что DNS-запросы успешно выполняются:
 
-   {tabs}
-
-   {tab(Без указания DNS-сервера)}
+   <tabs>
+   <tablist>
+   <tab>Без указания DNS-сервера</tab>
+   <tab>С явным указанием DNS-сервера</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    nslookup cloud.vk.ru && \
@@ -353,9 +364,12 @@ DNS-сервер будет развернут в следующей конфи�
    Address: 10.254.0.1
    ```
 
-   {/tab}
-
-   {tab(С явным указанием DNS-сервера)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    nslookup cloud.vk.ru 169.254.0.10 && \
@@ -383,9 +397,10 @@ DNS-сервер будет развернут в следующей конфи�
    Address: 10.254.0.1
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Завершите bash-сессию в поде `dnsutils`:
 
@@ -393,34 +408,42 @@ DNS-сервер будет развернут в следующей конфи�
    exit
    ```
 
-## {heading(Удалите неиспользуемые ресурсы)[id=k8s-local-dns-cache-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.5;position=prefix;anchor=k8s-local-dns-cache-delete]}
 
 Работающий кластер тарифицируется и потребляет вычислительные ресурсы. Если ресурсы Kubernetes, созданные для проверки работы локального DNS-кеша, вам больше не нужны, удалите их:
 
 1. Удалите созданный под и ресурсы, описанные в манифесте `nodelocaldns.yaml`:
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f https://k8s.io/examples/admin/dns/dnsutils.yaml
    kubectl  -f nodelocaldns.yaml
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f https://k8s.io/examples/admin/dns/dnsutils.yaml; `
    kubectl  -f nodelocaldns.yaml
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{ifdef(public)}
-{include(/ru/_includes/_delete-test-cluster-short.md)}
-{/ifdef}
+1. [Остановите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) созданный кластер, чтобы воспользоваться им позже, или [удалите](/ru/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) его навсегда.

@@ -23,7 +23,7 @@ VM image tags are divided into:
 | `hw_video_model` | The model of the video adapter emulated for the guest OS. For Windows images on VMs with vGPU, the value `none` is required because the emulated video adapter conflicts with vGPU | Depends on the hypervisor |
 | `mcs_name` | The name of the image that is displayed to the user of the management console | |
 
-### {heading(Filling os_distro and os_version tags)[id=find_os_distro_and_os_version]}
+### Filling os_distro and os_version tags {params[anchor=find_os_distro_and_os_version]}
 
 To find the values ​​of the `os_distro` and `os_version` meta tags, use, for example, the [libosinfo](https://libosinfo.org) free software:
 
@@ -49,17 +49,23 @@ To find the values ​​of the `os_distro` and `os_version` meta tags, use, for
 
    1. Use the `Short ID` value to define the `os_distro` meta tag and `Version` for the `os_version` meta tag.
 
-{note:info}
+<info>
+
+
 
 If your local copy of the libosinfo database does not contain information about the required OS version, the copy may be out of date. Try to update the package for working with libosinfo.
 
-{/note}
+</info>
 
 ## Installing a meta tag
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Get the image `ID`:
 
@@ -75,11 +81,12 @@ If your local copy of the libosinfo database does not contain information about 
    openstack image set --property <tag name and value> <image ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<details>
+<summary>Example of installing meta tags for a Windows VM image with drivers `virtio`</summary>
 
-{cut(Example of installing meta tags for a Windows VM image with drivers `virtio`)}
 
   1. Determine the Windows OS version:
 
@@ -112,14 +119,17 @@ If your local copy of the libosinfo database does not contain information about 
      ```shell
      | properties | hw_vif_model=virtio, os_distro=win2k16, os_require_quiesce=yes, os_type=windows |
      ```
-
-{/cut}
+</details>
 
 ## Deleting a meta tag
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Get the image `ID`:
 
@@ -135,6 +145,5 @@ If your local copy of the libosinfo database does not contain information about 
    openstack image unset --property <tag name and value> <image ID>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

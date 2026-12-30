@@ -1,20 +1,29 @@
-# {heading(Linux-жүйесіне арналған GPU драйверін орнату)[id=gpu-instructions-driver-install-gpu-linux]}
+# Linux-жүйесіне арналған GPU драйверін орнату {params[number=1;position=prefix;anchor=gpu-instructions-driver-install-gpu-linux]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:info}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<info>
+
+
 
 Windows ОЖ-і бар ВМ-ге GPU драйверін орнату [өндіруші сайтындағы](https://www.nvidia.com/en-us/drivers/) орнату файлының көмегімен интерактивті режимде орындалады.
 
-{/note}
+</info>
 
 1. ВМ-ыңыздың конфигурация түрін тексеріңіз:
 
-   1. {ifdef(public)}{var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{var(cloud)} жеке кабинетіне {linkto(../../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=өтіңіз]}{/ifdef}.
+   1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
    1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
-   1. Шыққан тізімнен GPU драйверін орнату қажет ВМ-ды табыңыз. **Түрі** бағанында {linkto(../../../concepts/about#gpu-about-flavors-model)[text=бөлінген GPU конфигурациясының шаблоны]} көрсетілгеніне көз жеткізіңіз.
+   1. Шыққан тізімнен GPU драйверін орнату қажет ВМ-ды табыңыз. **Түрі** бағанында [бөлінген GPU конфигурациясының шаблоны](../../../concepts/about#gpu-about-flavors-model) көрсетілгеніне көз жеткізіңіз.
 
-1. GPU бар ВМ-ге {linkto(../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]} немесе бұрын жасалмаған болса, жаңасын {linkto(../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасаңыз]}.
+1. GPU бар ВМ-ге [қосылыңыз](../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) немесе бұрын жасалмаған болса, жаңасын [жасаңыз](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create).
 1. GPU драйвері орнатылған-орнатылмағанын тексеріңіз:
 
    ```console
@@ -24,20 +33,29 @@ Windows ОЖ-і бар ВМ-ге GPU драйверін орнату [өндір
    Келесі нәтижелер мүмкін:
 
    - `No such file or directory` қатесі драйвердің орнатылмағанын білдіреді.
-   - Команда шығысында драйвер нұсқасы көрсетіледі. Бұл драйвердің орнатылғанын және NVIDIA стегінің сәтті іске қосылғанын білдіреді. {linkto(../../driver-update-linux#gpu-instructions-driver-update-linux)[text=%text]} бөліміне өтіңіз.
-   - `nvidia-smi` орындалады, бірақ команда шығысында `... couldn't communicate with the NVIDIA driver` қатесі шығады. Бұл драйвердің зақымдалғанын немесе оның дұрыс емес нұсқасы пайдаланылатынын білдіреді (мысалы, {linkto(../../../concepts/about#gpu-about-vgpu-flavors)[text=vGPU]} үшін). Драйверді қайта орнатыңыз: алдымен GPU драйверін {linkto(../../driver-uninstall#gpu-instructions-driver-uninstall-gpu-linux)[text=жойыңыз]}, содан кейін осы нұсқаулықтың қадамдарын қайтадан орындап, оны қайта орнатыңыз.
+   - Команда шығысында драйвер нұсқасы көрсетіледі. Бұл драйвердің орнатылғанын және NVIDIA стегінің сәтті іске қосылғанын білдіреді. [Linux-жүйесіне арналған GPU драйверін жаңарту](../../driver-update-linux#gpu-instructions-driver-update-linux) бөліміне өтіңіз.
+   - `nvidia-smi` орындалады, бірақ команда шығысында `... couldn't communicate with the NVIDIA driver` қатесі шығады. Бұл драйвердің зақымдалғанын немесе оның дұрыс емес нұсқасы пайдаланылатынын білдіреді (мысалы, [vGPU](../../../concepts/about#gpu-about-vgpu-flavors) үшін). Драйверді қайта орнатыңыз: алдымен GPU драйверін [жойыңыз](../../driver-uninstall#gpu-instructions-driver-uninstall-gpu-linux), содан кейін осы нұсқаулықтың қадамдарын қайтадан орындап, оны қайта орнатыңыз.
 
 1. Драйверді орнатыңыз:
 
-   {note:info}
+   <info>
+
+   
 
    Драйвер [NVIDIA CUDA репозиторийінен](https://developer.download.nvidia.com/compute/cuda/repos/) орнатылады.
 
-   {/note}
+   
 
-   {tabs}
+   </info>
 
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Дистрибутив нұсқасын анықтаңыз:
 
@@ -81,9 +99,12 @@ Windows ОЖ-і бар ВМ-ге GPU драйверін орнату [өндір
 
       Мұнда `<ТАРМАҚ_НҰСҚАСЫ>` — драйверді орнату қажет мажорлық нұсқаның нөмірі. Мысалы, `550`.
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Дистрибутивіңіз негізделген Red Hat Enterprise Linux нұсқасын анықтаңыз:
 
@@ -128,9 +149,10 @@ Windows ОЖ-і бар ВМ-ге GPU драйверін орнату [өндір
 
       Мұнда `<ДРАЙВЕР_ПАКЕТІ>` — алдыңғы қадамда алынған тізімдегі пакет атауы. Мысалы, `cuda-drivers-3:570.211.01-1.el9.x86_64`.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    1. Драйвердің орнатылғанын тексеріңіз:
 

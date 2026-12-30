@@ -1,5 +1,12 @@
-# {heading(Келісімдер және өтініштер)[id=pp-deals-and-applications]}
+# Келісімдер және өтініштер {params[number=1;position=prefix;anchor=pp-deals-and-applications]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Келісімдерді тіркеу, тіркелуге ашық өтініштердің мәртебесін бақылау және тіркелген келісімдерді қарау операциялары.

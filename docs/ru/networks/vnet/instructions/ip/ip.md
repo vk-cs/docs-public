@@ -1,5 +1,3 @@
-# {heading(IP-адреса)[id=vnet-ip]}
+# IP-адреса {params[number=1;position=prefix;anchor=vnet-ip]}
 
-{ifdef(public)}
 Управление Floating и Anycast IP-адресами в сервисе виртуальных сетей.
-{/ifdef}

@@ -1,19 +1,31 @@
-# {heading(ISO-образдармен жұмыс)[id=bare-metal-manage-image]}
+# ISO-образдармен жұмыс {params[number=1;position=prefix;anchor=bare-metal-manage-image]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Bare Metal-ға ISO-образдарды жүктеу мыналарға мүмкіндік береді:
 
 -  қажетті ОС-ты өз бетінше орнатуға;
 -  жүктеу ортасында жұмыс істейтін утилиталарды пайдалануға. 
 
-## {heading(ISO-образды жүктеу)[id=bare-metal-image-upload]}
+## ISO-образды жүктеу {params[number=1.1;position=prefix;anchor=bare-metal-image-upload]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. **Бұлтты есептеулер** → **Образы** бөліміне өтіңіз.
 1. **Создать** батырмасын басыңыз.
 1. **Источник** параметрі үшін **Файл** таңдаңыз.
@@ -25,11 +37,12 @@ Bare Metal-ға ISO-образдарды жүктеу мыналарға мүм�
 
    Қате болдырмау үшін жүктеу аяқталғанша терезені жаппаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 1. ISO-образды жүктеңіз:
 
    ```console
@@ -46,7 +59,9 @@ Bare Metal-ға ISO-образдарды жүктеу мыналарға мүм�
    - `<ОБРАЗ_АТАУЫ>` — образдар тізімінде көрсетілетін образ атауы.
    - `<ФАЙЛҒА_ДЕЙІНГІ_ЖОЛ>` — құрылғыдағы ISO-файлға дейінгі толық жол, файл атауын қоса алғанда. Мысалы, үй директориясындағы файл үшін: `~/ubuntu-24.04-live-server-amd64.iso` немесе `/home/<ПАЙДАЛАНУШЫ_АТЫ>/ubuntu-24.04-live-server-amd64.iso`.
 
-   {cut(ISO-образды жүктеу пәрменінің мысалы)}
+   <details>
+   <summary>ISO-образды жүктеу пәрменінің мысалы</summary>
+
 
    Ағымдағы директориядан `ubuntu-24.04-live-server-amd64.iso` образын жүктеу:
 
@@ -59,7 +74,8 @@ Bare Metal-ға ISO-образдарды жүктеу мыналарға мүм�
      --private
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Образдың жүктелуі аяқталғанша күтіңіз.
 
@@ -75,6 +91,5 @@ Bare Metal-ға ISO-образдарды жүктеу мыналарға мүм�
 
    Жүктелген образды `openstack image create` пәрмені шығысындағы `id` идентификаторы бойынша немесе жүктеу кезінде `<ОБРАЗ_АТАУЫ>` орнына көрсетілген атау бойынша анықтауға болады.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,34 +1,48 @@
-# {heading(Лицензиялау токенін баптаумен бірге Windows-жүйесіне арналған vGPU драйверін орнату)[id=gpu-instructions-driver-install-vgpu-windows]}
+# Лицензиялау токенін баптаумен бірге Windows-жүйесіне арналған vGPU драйверін орнату {params[number=1;position=prefix;anchor=gpu-instructions-driver-install-vgpu-windows]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:info}
-{var(cloud)} компаниясының vGPU-ге арналған арнайы Windows-бейнесінен {linkto(../../../../iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасалған]} ВМ үшін бірінші іске қосу кезінде бір рет ВМ-ге {linkto(../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-win#iaas-vm-connect-win)[text=қосылып]}, оны қайта іске қосу vGPU-дің барлық драйверлері мен қызметтерін толық инициализациялау үшін жеткілікті. vGPU драйверін бөлек орнатудың және лицензиялау токенін баптаудың қажеті жоқ.
-{/note}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<info>
+
+
+VK Cloud компаниясының vGPU-ге арналған арнайы Windows-бейнесінен [жасалған](../../../../iaas/instructions/vm/vm-create#iaas-vm-create) ВМ үшін бірінші іске қосу кезінде бір рет ВМ-ге [қосылып](../../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-win#iaas-vm-connect-win), оны қайта іске қосу vGPU-дің барлық драйверлері мен қызметтерін толық инициализациялау үшін жеткілікті. vGPU драйверін бөлек орнатудың және лицензиялау токенін баптаудың қажеті жоқ.
+
+</info>
 
 Нұсқаулықты орындағаннан кейін vGPU драйвері орнатылады, ал лицензиялау токені бапталады.
 
-vGPU драйвері жаңартуды қолдамайды. Оның нұсқасын өзгерту үшін алдымен оны {linkto(../../driver-uninstall#gpu-instructions-driver-uninstall-vgpu-windows)[text=жойыңыз]}, содан кейін осы нұсқаулықтың қадамдарын қайтадан орындап, оны қайта орнатыңыз.
+vGPU драйвері жаңартуды қолдамайды. Оның нұсқасын өзгерту үшін алдымен оны [жойыңыз](../../driver-uninstall#gpu-instructions-driver-uninstall-vgpu-windows), содан кейін осы нұсқаулықтың қадамдарын қайтадан орындап, оны қайта орнатыңыз.
 
-## {heading(Дайындық қадамдары)[id=gpu-instructions-driver-install-vgpu-windows-preparation]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=gpu-instructions-driver-install-vgpu-windows-preparation]}
 
 1. ВМ-ыңыздың конфигурация түрін тексеріңіз:
 
-   1. {ifdef(public)}{var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{var(cloud)} жеке кабинетіне {linkto(../../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=өтіңіз]}{/ifdef}.
+   1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
    1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
-   1. Шыққан тізімнен vGPU драйверін орнату қажет ВМ-ды табыңыз. **Түрі** бағанында {linkto(../../../concepts/about#gpu-about-vgpu-flavors)[text=vGPU конфигурациясының шаблоны]} көрсетілгеніне көз жеткізіңіз.
+   1. Шыққан тізімнен vGPU драйверін орнату қажет ВМ-ды табыңыз. **Түрі** бағанында [vGPU конфигурациясының шаблоны](../../../concepts/about#gpu-about-vgpu-flavors) көрсетілгеніне көз жеткізіңіз.
 
-1. ВМ-ды бұрын жасалмаған болса, сыртқы желіге {linkto(../../../../iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect)[text=қосыңыз]}.
-1. vGPU бар ВМ-ге {linkto(../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]}.
+1. ВМ-ды бұрын жасалмаған болса, сыртқы желіге [қосыңыз](../../../../iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect).
+1. vGPU бар ВМ-ге [қосылыңыз](../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect).
 
-## {heading({counter(TOC)}. vGPU драйверін орнатыңыз)[id=gpu-instructions-vgpu-windows-install]}
+## 1. vGPU драйверін орнатыңыз {params[number=1.2;position=prefix;anchor=gpu-instructions-vgpu-windows-install]}
 
 1. NVIDIA® GRID драйверін [жүктеп алыңыз](https://hub.mcs.mail.ru/repository/gpu-drivers-raw/bin/nvidia/guest-drivers/latest/vgpu_driver_windows.exe).
 1. Файлды іске қосып, орнатушының нұсқауларын орындаңыз.
 
-   {note:warn}
+   <warn>
+
+   
    Драйверді орнатқаннан кейін ВМ-ды басқару үшін VNC-консоль қолжетімсіз болады. Одан әрі жұмыс істеу үшін RDP-қосылымды пайдаланыңыз немесе қашықтан басқаруға арналған балама бағдарламалық қамтылымды орнатыңыз.
-   {/note}
+   
+
+   </warn>
 
 1. ВМ-ды қайта іске қосыңыз.
 1. (Опционалды) Драйвердің жұмысқа қабілеттілігін тексеріңіз:
@@ -45,7 +59,7 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
 
       Драйвер дұрыс жұмыс істесе, шығыста конфигурацияңыздың vGPU-і болады.
 
-## {heading({counter(TOC)}. Лицензиялау токенін баптаңыз)[id=gpu-instructions-vgpu-windows-token]}
+## 2. Лицензиялау токенін баптаңыз {params[number=1.3;position=prefix;anchor=gpu-instructions-vgpu-windows-token]}
 
 1. Лицензиялау скриптін [жүктеп алып](https://hub.mcs.mail.ru/repository/gpu-drivers-raw/bin/nvidia/nvidia-token-fetcher/latest/nvidia_token_fetcher.exe), іске қосыңыз.
 
@@ -71,9 +85,14 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
 
    Автоматтандыруды [Cloudbase-Init](https://cloudbase.it/cloudbase-init/) арқылы немесе Windows ОЖ-нің кірістірілген автоматты іске қосу тетігі арқылы баптауға болады.
 
-   {tabs}
-
-   {tab(Cloudbase-Init)}
+   <tabs>
+   <tablist>
+   <tab>Cloudbase-Init</tab>
+   <tab>Автоматты іске қосу</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Скрипт файлын арнайы директорияға көшіріңіз:
 
@@ -102,9 +121,12 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
       net start cloudbase-init
       ```
 
-   {/tab}
-
-   {tab(Автоматты іске қосу)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Файлды қолжетімді жерге сақтаңыз. Мысал:
 
@@ -122,6 +144,7 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
       C:\ProgramData\Microsoft\Windows\Start Menu\Programs\Startup
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

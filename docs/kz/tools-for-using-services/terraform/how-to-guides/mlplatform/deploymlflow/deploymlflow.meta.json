@@ -1,14 +1,8 @@
 {
-  "title": "MLflow Deploy инстансын құру",
-  "shortDescription": "",
-  "metaDescription": "Terraform қолдана отырып MLflow Deploy инстансын құру мысалы",
-  "sectionTitle": "MLflow Deploy инстансын құру",
-  "icon": "",
-  "weight": 3,
-  "uuid": "881ae303-17ab-436c-b3f3-0319b85e791f",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "MLflow Deploy инстансын құру",
+    "shortDescription": "",
+    "metaDescription": "Terraform қолдана отырып MLflow Deploy инстансын құру мысалы",
+    "sectionTitle": "MLflow Deploy инстансын құру",
+    "icon": "",
+    "weight": 3
 }

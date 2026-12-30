@@ -1,24 +1,18 @@
 {
-  "title": "MLflow",
-  "shortDescription": "MLflow — один из основных open source инструментов для решения задач MLOps",
-  "metaDescription": "MLflow это сервис по созданию и работе с инстансами MLflow",
-  "sectionTitle": "MLflow",
-  "icon": "",
-  "weight": 4,
-  "relativeSections": [
-    {
-      "partialPath": "/ru/tools-for-using-services/terraform/how-to-guides/mlplatform/mlflow",
-      "title": "Создание инстанса MLflow с помощью Terraform"
-    },
-    {
-      "partialPath": "/ru/ml/mlplatform/mlplatform-lib",
-      "title": "Работа с библиотекой Cloud ML Platform"
-    }
-  ],
-  "uuid": "771f622f-35e9-407e-9379-c9143efe8886",
-  "build": {
-    "for": [
-      "public"
+    "title": "MLflow",
+    "shortDescription": "MLflow — один из основных open source инструментов для решения задач MLOps",
+    "metaDescription": "MLflow это сервис по созданию и работе с инстансами MLflow",
+    "sectionTitle": "MLflow",
+    "icon": "",
+    "weight": 4,
+    "relativeSections": [
+        {
+            "partialPath": "/ru/tools-for-using-services/terraform/how-to-guides/mlplatform/mlflow",
+            "title": "Создание инстанса MLflow с помощью Terraform"
+        },
+        {
+            "partialPath": "/ru/ml/mlplatform/mlplatform-lib",
+            "title": "Работа с библиотекой Cloud ML Platform"
+        }
     ]
-  }
 }

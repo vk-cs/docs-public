@@ -1,55 +1,76 @@
-# {heading(Манифест Terraform)[id=tf_manifest_steps]}
+# Манифест Terraform {params[number=1;position=prefix;anchor=tf_manifest_steps]}
 
 Конфигурация инфраструктуры image-based приложения описывается с помощью манифеста Terraform `plans/<PLAN_NAME>/deployment/deploy.tf` на языке `HashiCorp Configuration Language (HCL)` (синтаксис — на [официальном сайте](https://developer.hashicorp.com/terraform/language/syntax/configuration)).
 
-В манифесте `plans/<PLAN_NAME>/deployment/deploy.tf` опишите инфраструктуру для развертывания инстанса сервиса. Используйте ресурсы и источники данных провайдеров из {linkto(#tab_providers)[text=таблицы %number]}.
+В манифесте `plans/<PLAN_NAME>/deployment/deploy.tf` опишите инфраструктуру для развертывания инстанса сервиса. Используйте ресурсы и источники данных провайдеров из [таблицы 1](#tab_providers).
 
-{caption(Таблица {counter(table)[id=numb_tab_providers]} — Провайдеры Terraform)[align=right;position=above;id=tab_providers;number={const(numb_tab_providers)}]}
-[cols="2,5,2", options="header"]
-|===
-|Имя
-|Описание
-|Обозначение в манифесте
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_providers" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 1 — Провайдеры Terraform</div>
+<div class="pp-caption-block__content">
 
-|VK CS
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 55.5555%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Обозначение в манифесте</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Содержит ресурсы и источники данных для описания инфраструктуры сервиса.
 
 Ресурсы и источники данных приведены в [официальной документации провайдера](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-Примеры содержимого для манифестов, описывающих создание ресурсов, приведены в сценариях в разделе [Практические руководства](/ru/tools-for-using-services/terraform/how-to-guides) по использованию Terraform
-|
-`vkcs`
-
-|VK CS Infra (iVK CS)
-|
+Примеры содержимого для манифестов, описывающих создание ресурсов, приведены в сценариях в разделе [Практические руководства](/ru/tools-for-using-services/terraform/how-to-guides) по использованию Terraform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`vkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK CS Infra (iVK CS)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Содержит ресурсы и источники данных, расширяющие возможности провайдера VK CS. Например, позволяющие отслеживать состояние инстанса сервиса, запускать скрипты и использовать их результаты в процессе развертывания. Для скриптов поддерживаются языки Bash и Python.
 
-Ресурсы и источники данных приведены в разделе [Справочник по провайдеру VK CS Infra (iVK CS)](../../../ivkcs)
-|
-`ivkcs`
+Ресурсы и источники данных приведены в разделе [Справочник по провайдеру VK CS Infra (iVK CS)](../../../ivkcs)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ivkcs`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Null</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ресурсы провайдера используются для запуска внешних процессов или действий, не связанных с ресурсами инфраструктуры напрямую</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`null`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Random</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ресурсы провайдера (подробнее — в [официальной документации провайдера](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)) используются, чтобы генерировать пароли для доступа к инстансу сервиса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`random`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Time</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Ресурсы провайдера используются для настройки взаимодействия между другими ресурсами по времени. Например, создание паузы или временной метки</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`time`</p></td>
+</tr>
+</tbody>
+</table>
 
-|Null
-|
-Ресурсы провайдера используются для запуска внешних процессов или действий, не связанных с ресурсами инфраструктуры напрямую
-|
-`null`
+</div>
+</div>
 
-|Random
-|
-Ресурсы провайдера (подробнее — в [официальной документации провайдера](https://github.com/hashicorp/terraform-provider-random/tree/main/docs)) используются, чтобы генерировать пароли для доступа к инстансу сервиса
-|
-`random`
-
-|Time
-|
-Ресурсы провайдера используются для настройки взаимодействия между другими ресурсами по времени. Например, создание паузы или временной метки
-|
-`time`
-|===
-{/caption}
-
-## {heading(Элементы Terraform)[id=tf_elements]}
+## Элементы Terraform {params[number=1.1;position=prefix;anchor=tf_elements]}
 
 В манифесте используйте основные элементы Terraform:
 
@@ -58,61 +79,75 @@
 * `data-sources` — источники данных, позволяющие получить определенную информацию от провайдера. Например, получить доступные типы ВМ или получить результаты выполнения скриптов.
 * `outputs` — выходные параметры, результаты выполнения манифеста.
 
-## {heading(Шаги для манифеста Terraform)[id=tf_manifest_steps]}
+## Шаги для манифеста Terraform {params[number=1.2;position=prefix;anchor=tf_manifest_steps]}
 
-Основные и опциональные шаги, описываемые в манифесте Terraform, приведены на {linkto(#pic_tf_steps)[text=рисунке %number]}.
+Основные и опциональные шаги, описываемые в манифесте Terraform, приведены на [рисунке 1](#pic_tf_steps).
 
-{caption(Рисунок {counter(pic)[id=numb_pic_tf_steps]} — Шаги для манифеста Terraform)[align=center;position=under;id=pic_tf_steps;number={const(numb_pic_tf_steps)} ]}
-![pic1](../../../assets/steps_tf.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_tf_steps" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{note:err}
+<img src="../../../assets/steps_tf.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 1 — Шаги для манифеста Terraform</div>
+</div>
+
+<err>
+
+
 
 Конкретные шаги для описания развертывания сервиса зависят от требующейся инфраструктуры и ее настроек для конкретного сервиса.
 
-{/note}
+</err>
 
 Основные шаги для развертывания сервиса на ВМ в облачной платформе:
 
-1. {linkto(../tf_manifest_variable#tf_manifest_variable)[text=Описание входных переменных для конфигурации ресурсов]}.
-1. {linkto(../tf_manifest_image#tf_manifest_image)[text=Описание инфраструктуры]}.
-1. {linkto(../tf_manifest_output#tf_manifest_output)[text=Описание выходных параметров]}.
+1. [Описание входных переменных для конфигурации ресурсов](../tf_manifest_variable#tf_manifest_variable).
+1. [Описание инфраструктуры](../tf_manifest_image#tf_manifest_image).
+1. [Описание выходных параметров](../tf_manifest_output#tf_manifest_output).
 
 Дополнительные возможности:
 
-* {linkto(../tf_manifest_script#tf_manifest_script)[text=Использование скриптов]}:
+* [Использование скриптов](../tf_manifest_script#tf_manifest_script):
 
    * Выполнение скриптов в процессе развертывания или переустановки сервиса.
    * Использование результатов выполнения скриптов другими ресурсами манифеста.
    * Получение результатов выполнения скриптов.
 
-* {linkto(../tf_manifest_monitoring#tf_manifest_monitoring)[text=%text]}.
+* [Мониторинг](../tf_manifest_monitoring#tf_manifest_monitoring).
 * Использование DNS облачной платформы (подробнее — в разделе [Справочник по провайдеру VK CS Infra (iVK CS)](../../../ivkcs)).
 
-   {note:warn}
+   <warn>
+
+   
 
    Управление созданными ресурсными DNS-записями (например, удаление) в ЛК облачной платформы будет недоступно.
 
-   {/note}
-* Создание бакетов {var(s3)} (подробнее — в разделе [Справочник по провайдеру VK CS Infra (iVK CS)](../../../ivkcs)). Созданные бакеты будут отображаться в ЛК облачной платформы.
+   
+
+   </warn>
+* Создание бакетов VK Object Storage (подробнее — в разделе [Справочник по провайдеру VK CS Infra (iVK CS)](../../../ivkcs)). Созданные бакеты будут отображаться в ЛК облачной платформы.
 * Перезагрузка ВМ в процессе развертывания сервиса (подробнее — в разделе [Справочник по провайдеру VK CS Infra (iVK CS)](../../../ivkcs)).
 
 Дополнительные возможности обеспечиваются ресурсами провайдера iVK CS.
 
-{note:info}
+<info>
 
-Идентификатор развертывания сервиса для ресурсов провайдера iVK CS получите с помощью специальной переменной `instance_uuid` (подробнее — в разделе {linkto(../tf_manifest_variable#tf_manifest_variable)[text=%text]}).
 
-{/note}
 
-Мониторинг ВМ и использование скриптов обеспечиваются специальными сервисами (подробнее — в разделе {linkto(../../ibservice_upload/ibservice_upload_package#ibservice_upload_package)[text=%text]}), с которыми взаимодействует провайдер iVK CS:
+Идентификатор развертывания сервиса для ресурсов провайдера iVK CS получите с помощью специальной переменной `instance_uuid` (подробнее — в разделе [Входные переменные для конфигурации ресурсов](../tf_manifest_variable#tf_manifest_variable)).
+
+</info>
+
+Мониторинг ВМ и использование скриптов обеспечиваются специальными сервисами (подробнее — в разделе [Загрузка сервисного пакета в магазин](../../ibservice_upload/ibservice_upload_package#ibservice_upload_package)), с которыми взаимодействует провайдер iVK CS:
 
 * Сервис управления конфигурациями.
 * Агент.
 
 Подготовленный манифест загружается в систему развертывания в составе сервисного пакета (подробнее — в разделе [Загрузка image-based приложения в магазин](../../ibservice_upload)).
 
-## {heading(Пример манифеста Terraform)[id=tf_manifest_example]}
+## Пример манифеста Terraform {params[number=1.3;position=prefix;anchor=tf_manifest_example]}
 
 Ниже приведен манифест для развертывания сервиса Grafana на одной ВМ с использованием:
 
@@ -120,7 +155,10 @@
 * DNS облачной платформы.
 * Мониторинга доступности адреса.
 
-{caption(Пример манифеста для сервиса Grafana)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример манифеста для сервиса Grafana</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 # --------------------variables--------------------
 # Специальные переменные
@@ -449,4 +487,6 @@ output "s3_backup" {
   value = try(ivkcs_s3.s3_backup[0].id, "n/a")
 }
 ```
-{/caption}
+
+</div>
+</div>

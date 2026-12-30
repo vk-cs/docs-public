@@ -1,5 +1,3 @@
-# {heading(Образы)[id=iaas-images]}
+# Образы {params[number=1;position=prefix;anchor=iaas-images]}
 
-{ifdef(public)}
 Создание и удаление образов виртуальных машин. Импорт собственных образов и экспорт образов в файл. Задание метатегов для настройки образа.
-{/ifdef}

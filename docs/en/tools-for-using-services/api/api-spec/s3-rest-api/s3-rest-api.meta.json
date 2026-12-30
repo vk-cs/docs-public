@@ -1,14 +1,8 @@
 {
-  "title": "{var(s3)}",
-  "shortDescription": "API operations, request and response structures, error codes",
-  "metaDescription": "API operations, request and response structures, error codes.",
-  "sectionTitle": "{var(s3)}",
-  "icon": "",
-  "weight": 11,
-  "uuid": "f2c78538-f573-4d55-9d3b-ca02056f6f7f",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "VK Object Storage",
+    "shortDescription": "API operations, request and response structures, error codes",
+    "metaDescription": "API operations, request and response structures, error codes.",
+    "sectionTitle": "VK Object Storage",
+    "icon": "",
+    "weight": 11
 }

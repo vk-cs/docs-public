@@ -1,6 +1,13 @@
-# {heading(OpenSearch плагиндері)[id=dbaas-opensearch-plugins]}
+# OpenSearch плагиндері {params[number=1;position=prefix;anchor=dbaas-opensearch-plugins]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Cloud бұрыннан өрістетілген ДҚ инстанстарына OpenSearch плагиндерін орнатуды қолдайды:
 
@@ -84,4 +91,4 @@ VK Cloud бұрыннан өрістетілген ДҚ инстанстарын
 
     Тасымалдау қабатын NIO (асинхронды бұғатталмайтын енгізу-шығару) тәсілін пайдаланып іске асырады, бұл жүйенің өнімділігі мен ауқымдылығын арттырады.
 
-VK Cloud-тағы кеңейтімдер мен плагиндермен жұмыс істеу туралы толығырақ {linkto(../../instructions/managing-extensions#dbaas-managing-extensions)[text=Кеңейтімдерді басқару]} мақаласынан оқыңыз.
+VK Cloud-тағы кеңейтімдер мен плагиндермен жұмыс істеу туралы толығырақ [Кеңейтімдерді басқару](../../instructions/managing-extensions#dbaas-managing-extensions) мақаласынан оқыңыз.

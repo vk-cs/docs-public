@@ -1,4 +1,11 @@
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 docker-runtime және crio-runtime бар нодтардан логтар жинауды біріздендіру үшін Fluent Bit пайдалану керек (fluentd-тің жеңіл әрі өнімдірек баламасы).
 

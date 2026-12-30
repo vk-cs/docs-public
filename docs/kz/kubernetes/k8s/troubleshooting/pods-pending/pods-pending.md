@@ -1,14 +1,32 @@
-# {heading(Кластер подтары Pending күйінде тым ұзақ болады)[id=k8s-pods-pending]}
+# Кластер подтары Pending күйінде тым ұзақ болады {params[number=1;position=prefix;anchor=k8s-pods-pending]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Под `Pending` күйінде болады, егер ол әлдеқашан жасалған болса, бірақ әлі іске қосылмаған болса, яғни әлі `Running` күйіне өтпеген болса. Под торапта жұмысын бастау үшін белгілі бір шарттардың орындалуын күтеді, ал бұл шарттар орындалмаса, `Pending` күйінде тұрып қалады.
 
 Мұндай мінез-құлықтың бірнеше себебі болуы мүмкін. Мәселе жойылғанша, бір шешімнен келесісіне кезекпен өтіп, қадамдарды орындаңыз.
 
-{cut(Торапта подты іске қосу үшін ресурстар жеткіліксіз)}
+<details>
+<summary>Торапта подты іске қосу үшін ресурстар жеткіліксіз</summary>
 
-{include(/kz/_includes/_pod_events_diagnostics.md)}
+
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+
+1. Мәселе байқалатын подтың оқиғаларын келесі команданың көмегімен шығарыңыз:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. `Events` бөлімінде ұқсас жазбалардың бар-жоғын тексеріңіз:
+
 
    ```console
    0/3 nodes are available: 1 Insufficient cpu, 2 Insufficient memory
@@ -31,16 +49,26 @@
 
 1. Мәселені келесі тәсілдердің бірімен шешіңіз:
 
-   - {linkto(../../instructions/scale#k8s-instructions-scale-vertical-worker-nodes)[text=Іске қосыңыз]} торап топтарын автоматты масштабтауды немесе қолмен {linkto(../../instructions/manage-node-group#k8s-manage-node-group)[text=көбейтіңіз]} топтағы тораптар санын, егер бар тораптар подтарды орналастыру үшін жеткіліксіз болса.
+   - [Іске қосыңыз](../../instructions/scale#k8s-instructions-scale-vertical-worker-nodes) торап топтарын автоматты масштабтауды немесе қолмен [көбейтіңіз](../../instructions/manage-node-group#k8s-manage-node-group) топтағы тораптар санын, егер бар тораптар подтарды орналастыру үшін жеткіліксіз болса.
    - Егер торапта қолжетімдіден көбірек ресурс сұралса, под манифесіндегі `resources.requests` блогындағы ресурс сұрауларын түзетіңіз. 
 
-      Ресурстар туралы толығырақ {linkto(../../reference/resource-limiting#k8s-resource-limiting)[text=Ресурстарды пайдалануды шектеу]} бөлімінде және [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
+      Ресурстар туралы толығырақ [Ресурстарды пайдалануды шектеу](../../reference/resource-limiting#k8s-resource-limiting) бөлімінде және [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/).
+</details>
 
-{/cut}
+<details>
+<summary>Торапта подтардың ең көп санына жеткен</summary>
 
-{cut(Торапта подтардың ең көп санына жеткен)}
 
-{include(/kz/_includes/_pod_events_diagnostics.md)}
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+
+1. Мәселе байқалатын подтың оқиғаларын келесі команданың көмегімен шығарыңыз:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. `Events` бөлімінде ұқсас жазбалардың бар-жоғын тексеріңіз:
+
 
    ```console
    0/3 nodes are available: 3 Insufficient pods
@@ -69,12 +97,22 @@
       ``` 
    - Kubelet үшін конфигурациялық файлдағы `maxPods` параметрінде тораптағы подтар лимитін арттырыңыз. Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/tasks/administer-cluster/kubelet-config-file/).
    - Подтарды басқа тораптар арасында қайта таратыңыз. Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/). 
+</details>   
 
-{/cut}   
+<details>
+<summary>ResourceQuota немесе LimitRange объектілері орнатқан ресурс лимитіне атау кеңістігінде жеткен</summary>
 
-{cut(ResourceQuota немесе LimitRange объектілері орнатқан ресурс лимитіне атау кеңістігінде жеткен)}
 
-{include(/kz/_includes/_pod_events_diagnostics.md)}
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+
+1. Мәселе байқалатын подтың оқиғаларын келесі команданың көмегімен шығарыңыз:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. `Events` бөлімінде ұқсас жазбалардың бар-жоғын тексеріңіз:
+
 
    ```console
    Forbidden: exceeded quota
@@ -85,9 +123,14 @@
 
 1. Подтарға арналған квоталар мен ресурстар шектеулері туралы ақпаратты қараңыз:
 
-   {tabs}
-
-   {tab(ResourceQuota объектісі үшін)}
+   <tabs>
+   <tablist>
+   <tab>ResourceQuota объектісі үшін</tab>
+   <tab>LimitRange объектісі үшін</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Пәрменді орындаңыз:
 
@@ -101,9 +144,12 @@
    - әрбір ресурс түрі бойынша жалпы (`hard`) лимит;
    - қазірдің өзінде пайдаланылған және әлі пайдалануға қолжетімді ресурс саны.
 
-   {/tab}
-
-   {tab(LimitRange объектісі үшін)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Пәрменді орындаңыз: 
 
@@ -117,27 +163,38 @@
    - әрбір ресурс түрі үшін ең аз, ең көп және әдепкі мәндер, егер олар берілсе;
    - объектінің өмір сүру уақыты.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Мәселені келесі тәсілдердің бірімен шешіңіз:
 
    - Под манифесіндегі `resources.requests` және `resources.limits` блоктарындағы мәндерді орнатылған квоталар мен шектеулерге сәйкес түзетіңіз. 
 
-      Ресурстар мен шектеулер туралы толығырақ {linkto(../../reference/resource-limiting#k8s-resource-limiting)[text=Ресурстарды пайдалануды шектеу]} бөлімінде және [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). 
+      Ресурстар мен шектеулер туралы толығырақ [Ресурстарды пайдалануды шектеу](../../reference/resource-limiting#k8s-resource-limiting) бөлімінде және [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/). 
    - `ResourceQuota` объектісінің манифесінде `spec.hard` секциясындағы квоталарды арттырыңыз. 
 
       Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/policy/resource-quotas/).
    - Қажет емес `LimitRange` объектілерін жойыңыз немесе `LimitRange` объектісінің манифесінде `spec.limits` секциясындағы мәндерді түзетіңіз. 
 
       Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/policy/limit-range/).
+</details>
 
-{/cut}
+<details>
+<summary>Подта талаптар мен ережелер көрсетілген, бірақ оларға бірде-бір торап сәйкес келмейді</summary>
 
-{cut(Подта талаптар мен ережелер көрсетілген, бірақ оларға бірде-бір торап сәйкес келмейді)}
 
-{include(/kz/_includes/_pod_events_diagnostics.md)}
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+
+1. Мәселе байқалатын подтың оқиғаларын келесі команданың көмегімен шығарыңыз:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. `Events` бөлімінде ұқсас жазбалардың бар-жоғын тексеріңіз:
+
 
    ```console
    0/3 nodes are available: 3 node(s) didn't match node selector.
@@ -149,36 +206,56 @@
 
 1. Мәселені келесі тәсілдердің бірімен шешіңіз: 
 
-   - {linkto(../../instructions/manage-node-group#k8s-manage-node-group-labels-taints)[text=Келістіріңіз]} под ережелерін көрсетілген ережелер мен талаптармен.
-   - {linkto(../../instructions/manage-node-group#k8s-manage-node-group)[text=Қосыңыз]} көрсетілген талаптарға сәйкес келетін жаңа тораптар тобын.
+   - [Келістіріңіз](../../instructions/manage-node-group#k8s-manage-node-group-labels-taints) под ережелерін көрсетілген ережелер мен талаптармен.
+   - [Қосыңыз](../../instructions/manage-node-group#k8s-manage-node-group) көрсетілген талаптарға сәйкес келетін жаңа тораптар тобын.
+</details>
 
-{/cut}
+<details>
+<summary>Подта тұрақты томмен (PV) немесе PVC-пен мәселелер бар</summary>
 
-{cut(Подта тұрақты томмен (PV) немесе PVC-пен мәселелер бар)}
 
-{include(/kz/_includes/_pod_events_diagnostics.md)}
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+
+1. Мәселе байқалатын подтың оқиғаларын келесі команданың көмегімен шығарыңыз:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. `Events` бөлімінде ұқсас жазбалардың бар-жоғын тексеріңіз:
+
 
    ```console
    0/3 nodes are available: 1 pod has unbound immediate PersistentVolumeClaims
    0/3 nodes are available: no persistent volumes available for this claim
    ```
 
-   Егер солай болса, подта {linkto(../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs)[text=PV немесе PVC-пен]} мәселелер бар. Осындай мәселелердің мысалдары:
+   Егер солай болса, подта [PV немесе PVC-пен](../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs) мәселелер бар. Осындай мәселелердің мысалдары:
 
    - PV жоқ болғандықтан немесе ол сәйкес келмегендіктен, PVC PV-ге байланыстырылмаған.
    - Сәйкес PV жоқ немесе `Provisioner` компоненті сәйкес PV жасай алмайды.
-   - {linkto(../../concepts/storage#k8s-storage-storage-classes)[text=сақтау класы]} (StorageClass) бапталмаған немесе ол PVC талаптарына сәйкес келмейді. 
+   - [сақтау класы](../../concepts/storage#k8s-storage-storage-classes) (StorageClass) бапталмаған немесе ол PVC талаптарына сәйкес келмейді. 
 
 1. Мәселені келесі тәсілдердің бірімен шешіңіз:
 
-   - PV-ді қолмен жасаңыз немесе оны {linkto(../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs-prepare)[text=динамикалық дайындау]} үшін параметрлерді түзетіңіз. Тұрақты томдармен жұмыс істеу туралы толығырақ {linkto(../../how-to-guides/storage#k8s-storage)[text=практикалық нұсқаулықта]} және [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/storage/persistent-volumes/). 
+   - PV-ді қолмен жасаңыз немесе оны [динамикалық дайындау](../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs-prepare) үшін параметрлерді түзетіңіз. Тұрақты томдармен жұмыс істеу туралы толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/storage/persistent-volumes/). 
    - PVC үшін сақтау класы бар екеніне және оның көрсетілгеніне, сондай-ақ оның параметрлері PVC талаптарына (диск түрі, қолжетімділік аймағы, өлшемі және тағы басқа) сәйкес келетініне көз жеткізіңіз.
+</details>
 
-{/cut}
+<details>
+<summary>Подтарда hostPort баптауын пайдалану кезінде қайшылықтар туындайды</summary>
 
-{cut(Подтарда hostPort баптауын пайдалану кезінде қайшылықтар туындайды)}
 
-{include(/kz/_includes/_pod_events_diagnostics.md)}
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+
+1. Мәселе байқалатын подтың оқиғаларын келесі команданың көмегімен шығарыңыз:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. `Events` бөлімінде ұқсас жазбалардың бар-жоғын тексеріңіз:
+
 
    ```console
    Failed to create pod sandbox: networkPlugin cni failed
@@ -197,12 +274,22 @@
    - Егер `hostPort` пайдаланудан бас тарту мүмкін болмаса:
       - Репликалар санын 1-ге дейін шектеңіз. Бұл бір торапта тек бір под болуын қамтамасыз етеді, сондықтан порттар бойынша қайшылық болмайды. Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/).  
       - Егер `hostPort` бар бірнеше репликаны іске қосу қажет болса, [орналастыру ережелерінің](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity) (`affinity` немесе `anti-affinity`) көмегімен әрбір репликаны бөлек торапқа орналастырыңыз.
+</details>
 
-{/cut}
+<details>
+<summary>Под жоспарлана алмайды, себебі подтарды топология бойынша тарату саясаты бұзылады</summary>
 
-{cut(Под жоспарлана алмайды, себебі подтарды топология бойынша тарату саясаты бұзылады)}
 
-{include(/kz/_includes/_pod_events_diagnostics.md)}
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+
+1. Мәселе байқалатын подтың оқиғаларын келесі команданың көмегімен шығарыңыз:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. `Events` бөлімінде ұқсас жазбалардың бар-жоғын тексеріңіз:
+
 
    ```console
    0/3 nodes are available: 3 node(s) didn't satisfy existing topology spread constraints
@@ -219,13 +306,23 @@
       Мысалы, егер төрт подты екі қолжетімділік зонасына бөлу қажет болса, `maxSkew: 1` мәні кезінде әр зонаға екі подтан орналастырылады (алғашқы қолжетімділік зонасына үш под, ал қалған біреуі екіншісіне емес).
 
    - Егер подтардың топология бойынша мінсіз емес бөліну кезінде де іске қосылуын қаласаңыз, `whenUnsatisfiable: ScheduleAnyway` параметрін қосыңыз. Сонда под топологиялық шектеулер бұзылса да кез келген қолжетімді торапта жоспарланады (мысалы, қазірдің өзінде тым көп под бар топологияда және `maxSkew` параметрі тағы біреуін қосуға мүмкіндік бермесе).
-   - {linkto(../../instructions/manage-node-group#k8s-manage-node-group)[text=Көбейтіңіз]} тораптар санын (оларды бар топқа қосыңыз немесе жаңасын жасаңыз).
+   - [Көбейтіңіз](../../instructions/manage-node-group#k8s-manage-node-group) тораптар санын (оларды бар топқа қосыңыз немесе жаңасын жасаңыз).
+</details>
 
-{/cut}
+<details>
+<summary>Ресурстарға жоғары қысым кезінде подтың басымдығы төмен</summary>
 
-{cut(Ресурстарға жоғары қысым кезінде подтың басымдығы төмен)}
 
-{include(/kz/_includes/_pod_events_diagnostics.md)}
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+
+1. Мәселе байқалатын подтың оқиғаларын келесі команданың көмегімен шығарыңыз:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. `Events` бөлімінде ұқсас жазбалардың бар-жоғын тексеріңіз:
+
 
    ```console
    Preemption is not possible because the priority of the pod is the lowest
@@ -267,12 +364,22 @@
 
       1. Осы под үшін жоғарырақ басымдық көрсетіңіз.
       1. (Опционалды) Фондық міндеттерді орындайтын подтар үшін төменірек басымдық көрсетіп, ресурс сұрауларын азайтыңыз.  
+</details>
 
-{/cut}
+<details>
+<summary>Подта Docker-образтарға қол жеткізу мәселелері бар</summary>
 
-{cut(Подта Docker-образтарға қол жеткізу мәселелері бар)}
 
-{include(/kz/_includes/_pod_events_diagnostics.md)}
+
+1. `kubectl` көмегімен [кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl).
+
+1. Мәселе байқалатын подтың оқиғаларын келесі команданың көмегімен шығарыңыз:
+
+   ```console
+   kubectl describe pod <ИМЯ_ПОДА> -n <ПРОСТРАНСТВО_ИМЕН> | sed -n '/Events/,$p'
+   ```
+1. `Events` бөлімінде ұқсас жазбалардың бар-жоғын тексеріңіз:
+
 
    ```console
    Failed to pull image "myrepo/myimage:latest": rpc error: code = Unknown desc = Error response from daemon: manifest for myrepo/myimage:latest not found: manifest unknown: manifest unknown
@@ -289,9 +396,14 @@
 
 1. Мәселені келесі тәсілдердің бірімен шешіңіз:
 
-   {tabs}
-
-   {tab(Жалпыға қолжетімді Docker-реестрі)}
+   <tabs>
+   <tablist>
+   <tab>Жалпыға қолжетімді Docker-реестрі</tab>
+   <tab>Жекеменшік Docker-реестрі</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Манифесте тег пен образ атауы дұрыс көрсетілгеніне көз жеткізіңіз. Ол үшін тиісті Docker-реестрде көрсетілген тегтің бар-жоғын тексеріңіз немесе мына пәрменді пайдаланыңыз:
 
@@ -305,20 +417,26 @@
 
    Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/containers/images/). 
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Жекеменшік Docker-реестрі)}
+   [Түзетіңіз немесе көрсетіңіз](../../connect/docker-registry#k8s-docker-registry-using) манифесте реестрге қол жеткізуге арналған құпиясөзді. 
 
-   {linkto(../../connect/docker-registry#k8s-docker-registry-using)[text=Түзетіңіз немесе көрсетіңіз]} манифесте реестрге қол жеткізуге арналған құпиясөзді. 
+   
+   
+   </tabpanel>
+   </tabs>
+</details>
 
-   {/tab}
-   {/tabs}
+<details>
+<summary>Желілік сервистермен (CNI) және деректерді сақтау сервистерімен (CSI) интеграция қателері</summary>
 
-{/cut}
 
-{cut(Желілік сервистермен (CNI) және деректерді сақтау сервистерімен (CSI) интеграция қателері)}
-
-1. {linkto(../../connect/kubectl#k8s-kubectl)[text=Кластерге қосылыңыз]} `kubectl` көмегімен.
+1. [Кластерге қосылыңыз](../../connect/kubectl#k8s-kubectl) `kubectl` көмегімен.
 
 1. Мына пәрмен арқылы `kube-system` атау кеңістігіндегі кластердің жүйелік подтары туралы ақпаратты шығарыңыз:
 
@@ -326,7 +444,7 @@
    kubectl get pods -n kube-system 
    ```
 
-   Егер қандай да бір жүйелік подтар `Pending` күйінде тым ұзақ болса, бұл {linkto(../../concepts/architecture#k8s-architecture-platform-integration)[text=желілік сервистермен (CNI) және деректерді сақтау сервистерімен (CSI) интеграция мәселелеріне]} байланысты болуы мүмкін.
+   Егер қандай да бір жүйелік подтар `Pending` күйінде тым ұзақ болса, бұл [желілік сервистермен (CNI) және деректерді сақтау сервистерімен (CSI) интеграция мәселелеріне](../../concepts/architecture#k8s-architecture-platform-integration) байланысты болуы мүмкін.
 
 1. `Pending` күйіндегі подтар орналасқан тораптар туралы ақпаратты мына пәрмен арқылы шығарыңыз:
 
@@ -336,28 +454,51 @@
 
 1. `Conditions` блогындағы қателерді қарап, оларды түзетіңіз:
 
-   [cols="1,2a,2a", options="header"]
-   |===
-
-   | Қате
-   | Сипаттама
-   | Қалай түзетуге болады
-
-   | `NetworkUnavailable`
-   | Торап желісі қолжетімсіз, себебі {linkto(../../concepts/network#k8s-network-cni)[text=CNI]} жұмысында ақау болған
-   | 
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 20%;">
+   <col style="width: 40%;">
+   <col style="width: 40%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top"> Қате</th>
+   <th class="tableblock halign-left valign-top"> Сипаттама</th>
+   <th class="tableblock halign-left valign-top"> Қалай түзетуге болады</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock"> `NetworkUnavailable`</p></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> Торап желісі қолжетімсіз, себебі [CNI](../../concepts/network#k8s-network-cni) жұмысында ақау болған</p>
+   </div></div></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> 
    1. Calico CNI-плагині дұрыс бапталғанына және іске қосылғанына көз жеткізіңіз. 
-   1. Calico жұмысын қамтамасыз ететін подтарды қалпына келтіріңіз немесе қайта іске қосыңыз
-
-   | `DiskPressure`
-   | Торапта дискілік кеңістік жеткіліксіз, сондықтан Kubernetes онда жаңа подтарды іске қоса алмайды
-   | [Өлшемін көбейтіңіз](/kz/computing/iaas/instructions/volumes/volumes-manage) дискілердің, дискілік кеңістікті тазалаңыз (мысалы, ескі логтарды және пайдаланылмайтын образдарды жойыңыз)
-
-   | `PIDPressure`
-   | Торапта тым көп процесс іске қосылған, сондықтан Kubernetes онда жаңа подтарды іске қоса алмайды
-   | Процестер лимитін арттырыңыз, бір уақытта орындалатын процестер санын азайтыңыз. Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/policy/pid-limiting/)
-   |===
-
-{/cut}
+   1. Calico жұмысын қамтамасыз ететін подтарды қалпына келтіріңіз немесе қайта іске қосыңыз</p>
+   </div></div></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock"> `DiskPressure`</p></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> Торапта дискілік кеңістік жеткіліксіз, сондықтан Kubernetes онда жаңа подтарды іске қоса алмайды</p>
+   </div></div></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> [Өлшемін көбейтіңіз](/kz/computing/iaas/instructions/volumes/volumes-manage) дискілердің, дискілік кеңістікті тазалаңыз (мысалы, ескі логтарды және пайдаланылмайтын образдарды жойыңыз)</p>
+   </div></div></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock"> `PIDPressure`</p></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> Торапта тым көп процесс іске қосылған, сондықтан Kubernetes онда жаңа подтарды іске қоса алмайды</p>
+   </div></div></td>
+   <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+   <p> Процестер лимитін арттырыңыз, бір уақытта орындалатын процестер санын азайтыңыз. Толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/policy/pid-limiting/)</p>
+   </div></div></td>
+   </tr>
+   </tbody>
+   </table>
+</details>
 
 Егер мәселе сақталса, [техникалық қолдауға](/kz/contacts) хабарласыңыз.

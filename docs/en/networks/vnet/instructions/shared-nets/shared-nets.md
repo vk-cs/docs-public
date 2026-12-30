@@ -1,14 +1,18 @@
 [Shared networks](../../concepts/net-types#shared_net) allow you to work with one network in several projects within one [SDN](../../concepts/architecture#sdns_used).
 
-{note:info}
+<info>
+
+
 
 Network sharing is available by default in projects with the Sprut [SDN](../../concepts/architecture#sdns_used). To share a network in a project with the Neutron SDN, contact [technical support](mailto:support@mcs.mail.ru).
 
-{/note}
+</info>
 
-## {heading(Sharing network)[id=share]}
+## Sharing network {params[anchor=share]}
 
-{cut(Who can share a network with other projects?)}
+<details>
+<summary>Who can share a network with other projects?</summary>
+
 
 Users with the following [roles](/ru/access/iam/concepts/rolesandpermissions "change-lang") can share a network with other projects:
 
@@ -20,14 +24,17 @@ Users with the following [roles](/ru/access/iam/concepts/rolesandpermissions "ch
 - network administrator
 - internal network administrator
 - Kubernetes administrator
-
-{/cut}
+</details>
 
 To share a network with other projects:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -44,17 +51,20 @@ To share a network with other projects:
      As you select this type, specify the [Project ID](/en/tools-for-using-services/api/rest-api/endpoints#getting_project_id) in the **Project ID in OpenStack** field. Project ID looks like `exampled4ef0547e5b222f445`, differs from unique identifier (PID). You can specify several projects here.
 1. Click **Send**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Users of the specified projects will receive a notification of an invitation to the shared network and will be able to accept or decline it. The user's decision applies to the entire project: if one user declines the offer to join the network, the network will be unavailable for the entire project.
 
-## {heading(Viewing projects with shared network access)[id=view_shared]}
+## Viewing projects with shared network access {params[anchor=view_shared]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -66,11 +76,10 @@ The **Network owner** parameter specifies the PID of the project that shares its
 
 The **Network users** parameter specifies the PIDs of projects that are allowed access to the network. The parameter is displayed only for the network owner.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Unsharing network)[id=unshare]}
+## Unsharing network {params[anchor=unshare]}
 
 Only the [network owner](../../concepts/net-types#shared_net) can disconnect a project from the shared network.
 
@@ -78,9 +87,13 @@ Before unsharing, make sure that all VMs, [PaaS services](/en/intro/start/concep
 
 To disconnect a project from the shared network:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
@@ -92,29 +105,44 @@ To disconnect a project from the shared network:
 1. A window will open to warn you that the corresponding ports will be disabled. Click **Unshare**.
 1. Click **Save changes**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Deleting shared network)[id=delete_shared]}
+## Deleting shared network {params[anchor=delete_shared]}
 
 Only [network owner](../../concepts/net-types#shared_net) can delete a shared network.
 
 To delete a shared network:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Delete](../ports#vnet-ports-delete) all occupied shared network ports in your project. To remove some ports, you need to remove or disable the services that are connected to them: VMs, [PaaS services](/en/intro/start/concepts/architecture), file storages, balancers, advanced router interfaces directed to the shared network.
 1. Make sure that connected projects also have all services on the shared network removed or disabled.
 
- {note:warn}
+ <warn>
+
+ 
  As long as there are occupied ports on the shared network, it is impossible to delete the network.
- {/note}
+ 
 
-{include(/en/_includes/_delete_net.md)}
+ </warn>
 
-{/tab}
 
-{/tabs}
+1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), where the net is located.
+1. Go to **Cloud Networks → Networks**.
+1. Delete the net with one of the following ways:
+
+   - Click ![more-icon](/en/assets/more-icon.svg "inline") for the net and select ![trash-icon](/en/assets/trash-icon.svg "inline") **Delete network**.
+   - Set the checkbox for the required net, then click ![trash-icon](/en/assets/trash-icon.svg "inline") **Delete** above the table.
+
+1. Confirm the deletion.
+
+</tabpanel>
+</tabs>

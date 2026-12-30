@@ -1,59 +1,288 @@
-# {heading(Управление доступом)[id=k8s-concepts-iam]}
+# Управление доступом {params[number=1;position=prefix;anchor=k8s-concepts-iam]}
 
-Чтобы разграничить права для {linkto(../../../../tools-for-using-services/account/instructions/project-invitation#tools-account-project-invitation)[text=приглашенных]} участников {linkto(../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=проекта]} или {linkto(../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts)[text=сервисных учетных записей]}, в Managed Containers используется единый сервис управления идентификацией и доступом — {linkto(../../../../access/iam#iam)[text=IAM]}. Управлять доступами можно централизованно из личного кабинета {var(cloud)}.
+Чтобы разграничить права для [приглашенных](../../../../tools-for-using-services/account/instructions/project-invitation#tools-account-project-invitation) участников [проекта](../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) или [сервисных учетных записей](../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts), в Managed Containers используется единый сервис управления идентификацией и доступом — [IAM](../../../../access/iam#iam). Управлять доступами можно централизованно из личного кабинета VK Cloud.
 
 Список доступных участнику проекта действий в сервисе Managed Containers определяет:
 
-- {linkto(#k8s-concepts-iam-basic-roles)[text=Базовая роль]} — определяет права пользователя на уровне всех сервисов {var(cloud)}.
-- {linkto(#k8s-concepts-iam-special-roles)[text=Специализированная роль]} — определяет права пользователя на уровне отдельных сервисов {var(cloud)}.
+- [Базовая роль](#k8s-concepts-iam-basic-roles) — определяет права пользователя на уровне всех сервисов VK Cloud.
+- [Специализированная роль](#k8s-concepts-iam-special-roles) — определяет права пользователя на уровне отдельных сервисов VK Cloud.
 
-Настройка отдельных {linkto(../../../../access/iam/concepts/permissions-reference#iam-permissions-reference)[text=разрешений]} для Managed Containers не поддерживается.
+Настройка отдельных [разрешений](../../../../access/iam/concepts/permissions-reference#iam-permissions-reference) для Managed Containers не поддерживается.
 
-Роли могут {linkto(../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit)[text=назначать]} только участники проекта с ролями `Владелец проекта`, `Суперадминистратор` и `Администратор пользователей (IAM)`. Выбирая роли, придерживайтесь принципа минимальных привилегий: пользователь должен иметь только те права, без которых невозможно выполнить его задачи.
+Роли могут [назначать](../../../../access/iam/instructions/access-manage#iam-access-manage-user-role-edit) только участники проекта с ролями `Владелец проекта`, `Суперадминистратор` и `Администратор пользователей (IAM)`. Выбирая роли, придерживайтесь принципа минимальных привилегий: пользователь должен иметь только те права, без которых невозможно выполнить его задачи.
 
-## {heading(Базовые роли)[id=k8s-concepts-iam-basic-roles]}
+## Базовые роли {params[number=1.1;position=prefix;anchor=k8s-concepts-iam-basic-roles]}
 
 Базовые роли `Владелец проекта`, `Суперадминистратор` и `Администратор проекта` получают полный доступ ко всем операциям Managed Containers, настраивать отдельные роли не нужно.
 
-### {heading(mcs_owner)[id=k8s-concepts-iam-basic-roles-mcs_owner]}
+### mcs_owner {params[number=1.1.1;position=prefix;anchor=k8s-concepts-iam-basic-roles-mcs_owner]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_owner]}
 
-### {heading(mcs_co_owner)[id=k8s-concepts-iam-basic-roles-mcs_co_owner]}
+Название в личном кабинете: `Владелец проекта`.
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_co_owner]}
+Роль с максимальным набором прав на проекте. Роль автоматически назначается пользователю, который сам создал проект, либо для которого проект был автоматически создан при регистрации аккаунта.
 
-### {heading(mcs_admin)[id=k8s-concepts-iam-basic-roles-mcs_admin]}
+В проекте может быть только один владелец. Эту роль нельзя назначить вручную или пригласить на нее.
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_admin]}
 
-### {heading(mcs_admin_security)[id=k8s-concepts-iam-basic-roles-mcs_admin_security]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_admin_security]}
 
-### {heading(mcs_viewer)[id=k8s-concepts-iam-basic-roles-mcs_viewer]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=mcs_viewer]}
 
-## {heading(Специализированные роли)[id=k8s-concepts-iam-special-roles]}
 
-Для сервиса Managed Containers доступно несколько {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-special)[text=специализированных ролей]}, которые можно использовать вместе с {linkto(../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic)[text=базовой ролью]} или самостоятельно.
 
-### {heading(mcs_k8s_viewer)[id=k8s-concepts-iam_viewer]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=k8s-viewer-magnum]}
 
-### {heading(mcs_k8s_editor)[id=k8s-concepts-iam_editor]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=k8s-editor-magnum]}
 
-### {heading(mcs_k8s_admin)[id=k8s-concepts-iam_admin]}
 
-{include(/ru/_includes/_iam_roles.md)[tags=k8s-admin-magnum]}
 
-## {heading(Взаимосвязь ролей личного кабинета и Kubernetes)[id=k8s-concepts-iam-k8s-roles]}
 
-Пользователь {linkto(../access-management#k8s-access-management)[text=аутентифицируется]} в кластере Kubernetes с теми же реквизитами, что и при входе в личный кабинет {var(cloud)}, с помощью технологии единого входа (Single Sign-On, SSO). Каждая специализированная роль — администратора, оператора или аудитора Kubernetes — также определяет доступную пользователю внутреннюю [роль Kubernetes](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles). Роль Kubernetes отвечает за то, какие объекты кластера доступны пользователю, и какие действия разрешено выполнять над этими объектами.
+
+
+
+### mcs_co_owner {params[number=1.1.2;position=prefix;anchor=k8s-concepts-iam-basic-roles-mcs_co_owner]}
+
+
+
+Название в личном кабинете: `Суперадминистратор`.
+
+Роль, которая предоставляет разрешения на управление всеми ресурсами проекта. Эта роль может быть назначена пользователю только владельцем проекта.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_admin {params[number=1.1.3;position=prefix;anchor=k8s-concepts-iam-basic-roles-mcs_admin]}
+
+
+
+
+Название в личном кабинете: `Администратор проекта`.
+
+Роль, которая предоставляет разрешения на управление всеми ресурсами проекта, кроме групп пользователей и баланса.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_admin_security {params[number=1.1.4;position=prefix;anchor=k8s-concepts-iam-basic-roles-mcs_admin_security]}
+
+
+
+
+
+Название в личном кабинете: `Администратор пользователей (IAM)`.
+
+Роль, предназначенная для управления участниками проекта на странице управления доступами. Администратор пользователей может приглашать участников в проект и удалять их из него, редактировать назначенные участникам роли. Сервисы и информация о балансе проекта для этой роли недоступны.
+
+В сервисе Cloud Logging роль позволяет просматривать логи.
+
+В сервисе Cloud Monitoring роль позволяет просматривать дашборды.
+
+В сервисе Cloud Audit роль позволяет просматривать события сервиса IAM и собственные действия пользователя.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+### mcs_viewer {params[number=1.1.5;position=prefix;anchor=k8s-concepts-iam-basic-roles-mcs_viewer]}
+
+
+
+
+
+
+Название в личном кабинете: `Наблюдатель`.  
+
+Роль, которая предоставляет разрешения на просмотр большей части информации о проекте и ресурсах, но не имеет разрешений для их создания и изменения.
+
+В сервисе Cloud Logging роль позволяет просматривать логи.
+
+В сервисе Cloud Monitoring роль позволяет просматривать дашборды.
+
+В сервисе Cloud Audit роль позволяет просматривать все события проекта и выгружать эти данные.
+
+В сервисе Managed Containers роль позволяет просматривать информацию о кластере и группах узлов и получать секрет для доступа в Headlamp.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+## Специализированные роли {params[number=1.2;position=prefix;anchor=k8s-concepts-iam-special-roles]}
+
+Для сервиса Managed Containers доступно несколько [специализированных ролей](../../../../access/iam/concepts/roles-reference#iam-roles-reference-special), которые можно использовать вместе с [базовой ролью](../../../../access/iam/concepts/roles-reference#iam-roles-reference-basic) или самостоятельно.
+
+### mcs_k8s_viewer {params[number=1.2.1;position=prefix;anchor=k8s-concepts-iam_viewer]}
+
+
+
+
+
+
+
+
+
+
+
+
+Название в личном кабинете: `Аудитор Kubernetes`.
+
+Роль с разрешениями на просмотр сервиса Managed Containers.
+
+Пользователь с этой ролью может:
+
+- просматривать информацию о кластере и группах узлов;
+- получать файл `kubeconfig`;
+- получать секрет для доступа в Kubernetes Dashboard.
+
+В сервисе Cloud Logging роль позволяет просматривать логи и генерировать учетные данные.
+
+В сервисе Cloud Monitoring роль позволяет просматривать, создавать и редактировать дашборды, а также делать запись в систему мониторинга.
+
+В сервисе Cloud Audit роль позволяет просматривать события сервиса Managed Containers и собственные действия пользователя, а также выгружать эти данные.
+
+
+
+
+
+
+
+
+### mcs_k8s_editor {params[number=1.2.2;position=prefix;anchor=k8s-concepts-iam_editor]}
+
+
+
+
+
+
+
+
+
+
+Название в личном кабинете: `Оператор Kubernetes`.
+
+Роль с разрешениями для работы в сервисе Managed Containers. Некоторые действия доступны только в определенном состоянии кластера. Например, установка и удаление аддонов возможны, только если кластер запущен.
+
+Пользователь с этой ролью может:
+
+- запускать и останавливать кластеры;
+- отображать информацию о кластере и группах узлов;
+- получать файл `kubeconfig`;
+- получать секрет для доступа в Kubernetes Dashboard;
+- обновлять версию кластера;
+- изменять тип виртуальной машины;
+- изменять размер диска Prometheus;
+- добавлять или удалять группу узлов;
+- изменять настройки масштабирования групп узлов;
+- изменять метки (labels) и ограничения (taints);
+- устанавливать или удалять аддоны.
+
+В сервисе Cloud Logging роль позволяет просматривать логи и генерировать учетные данные.
+
+В сервисе Cloud Monitoring роль позволяет просматривать, создавать и редактировать дашборды, а также делать запись в систему мониторинга.
+
+В сервисе Cloud Audit роль позволяет просматривать события сервиса Managed Containers и собственные действия пользователя, а также выгружать эти данные.
+
+
+
+
+
+
+
+
+
+
+### mcs_k8s_admin {params[number=1.2.3;position=prefix;anchor=k8s-concepts-iam_admin]}
+
+
+
+
+
+
+
+
+Название в личном кабинете: `Администратор Kubernetes`.
+
+Роль с максимально широким набором разрешений для работы с сервисом Managed Containers. Некоторые действия доступны только в определенном состоянии кластера. Например, установка и удаление аддонов возможны, только если кластер запущен.
+
+Пользователь с этой ролью может: 
+
+- создавать и удалять кластеры;
+- запускать и останавливать кластеры;
+- отображать информацию о кластере и группах узлов;
+- получать файл `kubeconfig`;
+- получать секрет для доступа в Kubernetes Dashboard;
+- обновлять версию кластера;
+- изменять тип виртуальной машины;
+- изменять размер диска Prometheus;
+- добавлять или удалять группу узлов;
+- изменять настройки масштабирования групп узлов;
+- изменять метки (labels) и ограничения (taints);
+- устанавливать или удалять аддоны.
+
+В сервисе Cloud Logging роль позволяет просматривать логи и генерировать учетные данные.
+
+В сервисе Cloud Monitoring роль позволяет просматривать, создавать и редактировать дашборды, а также делать запись в систему мониторинга.
+
+В сервисе Cloud Audit роль позволяет просматривать события сервиса Managed Containers и собственные действия пользователя, а также выгружать эти данные.
+
+
+
+
+
+
+
+
+
+
+
+
+## Взаимосвязь ролей личного кабинета и Kubernetes {params[number=1.3;position=prefix;anchor=k8s-concepts-iam-k8s-roles]}
+
+Пользователь [аутентифицируется](../access-management#k8s-access-management) в кластере Kubernetes с теми же реквизитами, что и при входе в личный кабинет VK Cloud, с помощью технологии единого входа (Single Sign-On, SSO). Каждая специализированная роль — администратора, оператора или аудитора Kubernetes — также определяет доступную пользователю внутреннюю [роль Kubernetes](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#user-facing-roles). Роль Kubernetes отвечает за то, какие объекты кластера доступны пользователю, и какие действия разрешено выполнять над этими объектами.
 
 Чтобы просмотреть список доступных ресурсов для роли, подключитесь к кластеру и выполните команду:
 
@@ -61,9 +290,15 @@
 kubectl describe clusterrole <РОЛЬ_В_KUBERNETES>
 ```
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Аудитор Kubernetes</tab>
+<tab>Оператор Kubernetes</tab>
+<tab>Администратор Kubernetes</tab>
+</tablist>
+<tabpanel>
 
-{tab(Аудитор Kubernetes)}
+
 
 Роль в Kubernetes: `view`.
 
@@ -76,9 +311,10 @@ kubectl describe clusterrole <РОЛЬ_В_KUBERNETES>
 
   Пользователь с доступом к секретам может получить доступ к учетным данным любого сервисного аккаунта в пространстве имен. Это позволит получить доступ к API от имени любого сервисного аккаунта в пространстве имен. Для роли с правами «только чтение» это будет расцениваться как превышение привилегий (privilege escalation).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Оператор Kubernetes)}
+
 
 Роль в Kubernetes: `edit`.
 
@@ -92,9 +328,10 @@ kubectl describe clusterrole <РОЛЬ_В_KUBERNETES>
 - Доступ на просмотр или изменение ролей и связывания ролей.
 - [Доступ на запись к эндпоинтам](https://kubernetes.io/docs/reference/access-authn-authz/rbac/#write-access-for-endpoints) кластеров Kubernetes версии 1.22 и выше.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Администратор Kubernetes)}
+
 
 Роль в Kubernetes: `admin`.
 
@@ -112,6 +349,5 @@ kubectl describe clusterrole <РОЛЬ_В_KUBERNETES>
 
 Если администратор Kubernetes отключит учетную запись пользователя или отзовет его роль в личном кабинете, права этого пользователя на доступ к кластерам Kubernetes будут также отозваны.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

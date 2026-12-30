@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=dbaas-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=dbaas-concepts]}
 
-{ifdef(public)}
-Подробное описание принципов функционирования и устройства сервиса баз данных {var(cloud)}.
-{/ifdef}
+Подробное описание принципов функционирования и устройства сервиса баз данных VK Cloud.

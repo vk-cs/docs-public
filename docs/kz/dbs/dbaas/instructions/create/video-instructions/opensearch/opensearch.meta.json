@@ -1,14 +1,8 @@
 {
-  "title": "OpenSearch",
-  "shortDescription": "",
-  "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған OpenSearch инстансын жайылту бойынша бейне-нұсқаулық",
-  "sectionTitle": "OpenSearch",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "aab572f3-b046-4e5f-bb49-69973f794d28"
+    "title": "OpenSearch",
+    "shortDescription": "",
+    "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған OpenSearch инстансын жайылту бойынша бейне-нұсқаулық",
+    "sectionTitle": "OpenSearch",
+    "icon": "",
+    "weight": 6
 }

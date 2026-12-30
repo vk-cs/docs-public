@@ -1,4 +1,4 @@
-# {heading(Подключение к серверу Bare Metal через VNC-консоль)[id=bare-metal-console]}
+# Подключение к серверу Bare Metal через VNC-консоль {params[number=1;position=prefix;anchor=bare-metal-console]}
 
 VNC-консоль — способ подключения к серверу напрямую из браузера. Воспользуйтесь VNC-консолью, если:
 
@@ -12,17 +12,20 @@ VNC-консоль — способ подключения к серверу н�
 - для ввода текста можно использовать только латиницу;
 - буфер обмена в VNC-консоли недоступен, скопировать и вставить текст нельзя.
 
-## {heading(Подключение к консоли)[id=bare-metal-connect-console]}
+## Подключение к консоли {params[number=1.1;position=prefix;anchor=bare-metal-connect-console]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Bare Metal** → **Серверы**.
 1. В списке виртуальных машин нажмите на имя нужного сервера.
 1. На странице сервера перейдите на вкладку **Консоль**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

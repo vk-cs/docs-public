@@ -1,20 +1,33 @@
-## {heading(Before you begin)[id=prep]}
+## Before you begin {params[anchor=prep]}
 
-{include(/en/_includes/_addon-prep.md)}
 
-## {heading(Installing add-on)[id=installing_addon]}
+1. Review the [system requirements](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) of the add-on to make sure you have enough resources to install it.
+1. (Optional) Perform [manual scaling](/en/kubernetes/mk8s/instructions/scale#scale_worker_nodes) of worker node groups or set up [automatic scaling](/en/kubernetes/mk8s/instructions/scale#autoscale_worker_nodes).
+
+## Installing add-on {params[anchor=installing_addon]}
 
 [Several installation options](/en/kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-install-features) are available for the add-on.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Standard installation</tab>
+<tab>Installation on dedicated worker nodes</tab>
+<tab>Quick installation</tab>
+</tablist>
+<tabpanel>
 
-{tab(Standard installation)}
+
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
     1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
     1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the needed cluster is located.
@@ -29,19 +42,26 @@
       - the namespace where to install the add-on
       - the [add-on settings code](#editing_addon_settings_code_during_installation)
 
-        {note:warn}
+        <warn>
+
+        
 
         Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-        {/note}
+        
+
+        </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. [Install Terraform and configure the environment](/en/tools-for-using-services/terraform/quick-start) if it is not already done.
    1. Add to your Terraform configuration files that describe the cluster:
@@ -64,21 +84,27 @@
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. (Optional) [Check out the official Capsule documentation on working with the add-on](https://capsule.clastix.io/docs/general/tutorial).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Installation on dedicated worker nodes)}
+
 
 1. Prepare a dedicated group of worker nodes to install the add-on, if it has not already been done:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -93,15 +119,21 @@
       - **Kubernetes labels**: key `addonNodes`, value `dedicated`.
       - **Node taints**: effect `NoSchedule`, key `addonNodes`, value `dedicated`.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -118,9 +150,14 @@
 
    1. Set the necessary tolerations and nodeSelector in the add-on setup code:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Tolerations</tab>
+      <tab>nodeSelector</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Tolerations)}
+      
             
       ```yaml
       tolerations:
@@ -132,9 +169,12 @@
 
       Set this toleration for the `tolerations` field.
 
-      {/tab}
       
-      {tab(nodeSelector)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       ```yaml
       nodeSelector:
@@ -143,23 +183,31 @@
 
       Set this selector for the `nodeSelector` field.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
-      {note:warn}
+      <warn>
+
+      
 
       Incorrect configuration of the add-on code might lead to issues during the installation process or render the add-on inoperable.
 
-      {/note}
+      
+
+      </warn>
 
    1. Click the **Install addon** button.
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. [Install Terraform and configure the environment](/en/tools-for-using-services/terraform/quick-start) if it is not already done.
    1. Add to your Terraform configuration files that describe the cluster:
@@ -182,29 +230,38 @@
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. (Optional) [Check out the official Capsule documentation on working with the add-on](https://capsule.clastix.io/docs/general/tutorial).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Quick installation)}
 
-{note:info}
+
+<info>
+
+
 
 Editing the add-on settings code is not supported during the quick installation.
 
 If this is not suitable for you, perform a **standard installation** or **installation on dedicated worker nodes**.
 
-{/note}
+</info>
 
 1. Install the add-on:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Management console)}
+   
       
    1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required cluster is located.
@@ -222,9 +279,12 @@ If this is not suitable for you, perform a **standard installation** or **instal
 
       The installation of the add-on in the cluster begins. This process can take a long time.
 
-   {/tab}
    
-   {tab(Terraform)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. [Install Terraform and configure the environment](/en/tools-for-using-services/terraform/quick-start) if it is not already done.
    1. Add to your Terraform configuration files that describe the cluster:
@@ -247,26 +307,28 @@ If this is not suitable for you, perform a **standard installation** or **instal
       terraform apply
       ```
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
 1. (Optional) [Check out the official Capsule documentation on working with the add-on](https://capsule.clastix.io/docs/general/tutorial).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Editing add-on settings code during installation)[id=editing_addon_settings_code_during_installation]}
+## Editing add-on settings code during installation {params[anchor=editing_addon_settings_code_during_installation]}
 
 Editing the add-on code is applicable for standard installation and installation on dedicated worker nodes.
 
 You can find the full add-on settings code along with the description of the fields on [GitHub](https://github.com/projectcapsule/capsule/blob/main/charts/capsule/values.yaml).
 
-{note:err}
+<err>
+
+
 
 Do not delete the `podAnnotations.timestamp` fields or the values set in them. These fields are required for correct installation and operation of the add-on.
 
-{/note}
+</err>
 
 Once done with editing the add-on code, continue with the installation process.

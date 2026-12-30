@@ -1,14 +1,8 @@
 {
-  "title": "Использование Terraform",
-  "shortDescription": "Как использовать Terraform при выполнении базовых операций",
-  "metaDescription": "Узнайте, какие есть особенности использования Terraform для работы с сервисом Managed Containers. Как управлять кластерами Kubernetes с помощью Terraform",
-  "sectionTitle": "Использование Terraform",
-  "icon": "",
-  "weight": 1,
-  "uuid": "67dd6366-d306-494b-9efd-2b8cc10ffe7d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Использование Terraform",
+    "shortDescription": "Как использовать Terraform при выполнении базовых операций",
+    "metaDescription": "Узнайте, какие есть особенности использования Terraform для работы с сервисом Managed Containers. Как управлять кластерами Kubernetes с помощью Terraform",
+    "sectionTitle": "Использование Terraform",
+    "icon": "",
+    "weight": 1
 }

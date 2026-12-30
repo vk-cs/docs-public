@@ -1,41 +1,59 @@
 Ниже описаны методы API для тестирования манифеста Terraform с системой развертывания.
 
-## {heading(Загрузка манифеста Terraform в систему развертывания)[id=upload_terraform_manifest]}
+## Загрузка манифеста Terraform в систему развертывания {params[anchor=upload_terraform_manifest]}
 
 Запрос загружает манифест Terraform в систему развертывания.
 
 Параметры запроса на загрузку манифеста `plans/<ИМЯ_ПЛАНА>/deployment/deploy.tf`:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
-
-|Метод запроса
-|`POST`
-
-|Путь запроса
-|`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/config/<ИМЯ_МАНИФЕСТА>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/config/<ИМЯ_МАНИФЕСТА>`
 
 Здесь:
 
 * `<ХОСТ_VK_CLOUD>` — доменное имя платформы VK Cloud (`https://cloud.vk.ru`).
-* `<ИМЯ_МАНИФЕСТА>` — имя манифеста в системе развертывания
+* `<ИМЯ_МАНИФЕСТА>` — имя манифеста в системе развертывания</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тело запроса (`--data-binary`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Содержимое манифеста `plans/<ИМЯ_ПЛАНА>/deployment/deploy.tf`.
 
-|Тело запроса (`--data-binary`)
-|Содержимое манифеста `plans/<ИМЯ_ПЛАНА>/deployment/deploy.tf`.
-
-Если для тестирования требуются дополнительные ресурсы провайдеров, их нужно добавить в тело запроса
-
-|`x-auth-token`
-|`<ТОКЕН_ДОСТУПА>` — токен доступа к API
-|===
+Если для тестирования требуются дополнительные ресурсы провайдеров, их нужно добавить в тело запроса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ТОКЕН_ДОСТУПА>` — токен доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
 Пример запроса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 \
@@ -43,9 +61,10 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 --data-binary "@deploy.tf"
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 ^
@@ -53,140 +72,199 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 --data-binary "@deploy.tf"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 HTTP-коды ответа:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
-
-|201
-|Манифест загружен или обновлен
-
-|400, 500
-|Ошибка выполнения запроса
-
-|401
-|Ошибка авторизации
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Манифест загружен или обновлен</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+</tbody>
+</table>
 
 При отправке запроса с именем манифеста, уже существующим в системе развертывания, конфигурация этого манифеста будет обновлена. Все ранее загруженные конфигурации манифеста будут сохранены в системе развертывания, чтобы обеспечить корректную работу Terraform.
 
-## {heading(Проверка текущей конфигурации манифеста Terraform)[id=check_terraform_configuration]}
+## Проверка текущей конфигурации манифеста Terraform {params[anchor=check_terraform_configuration]}
 
 Запрос возвращает текущую конфигурацию указанного в запросе манифеста Terraform.
 
 Параметры запроса:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
-
-|Метод запроса
-|`GET`
-
-|Путь запроса
-|`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/config/<ИМЯ_МАНИФЕСТА>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GET`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/config/<ИМЯ_МАНИФЕСТА>`
 
 Здесь:
 
 * `<ХОСТ_VK_CLOUD>` — доменное имя платформы VK Cloud (`https://cloud.vk.ru`).
-* `<ИМЯ_МАНИФЕСТА>` — имя манифеста в системе развертывания
-
-|`x-auth-token`
-|`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API
-|===
+* `<ИМЯ_МАНИФЕСТА>` — имя манифеста в системе развертывания</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
 Пример запроса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 \
 -H 'x-auth-token: <ТОКЕН_ДОСТУПА>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/config/test_1.0 ^
 -H "x-auth-token: <ТОКЕН_ДОСТУПА>"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 HTTP-коды ответа:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Запрос выполнен.
 
-|200
-|Запрос выполнен.
+Ответ на запрос содержит текущую конфигурацию указанного манифеста Terraform</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Манифест не найден</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+</tbody>
+</table>
 
-Ответ на запрос содержит текущую конфигурацию указанного манифеста Terraform
-
-|401
-|Ошибка авторизации
-
-|404
-|Манифест не найден
-
-|500
-|Ошибка выполнения запроса
-|===
-
-## {heading(Создание инстанса сервиса)[id=create_service_instance]}
+## Создание инстанса сервиса {params[anchor=create_service_instance]}
 
 Запрос создает ресурсы согласно текущей конфигурации манифеста Terraform.
 
 Параметры запроса на создание инстанса сервиса:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`POST`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/object`
 
-|Метод запроса
-|`POST`
-
-|Путь запроса
-|`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/object`
-
-Здесь `<ХОСТ_VK_CLOUD>` — доменное имя платформы VK Cloud (`https://cloud.vk.ru`)
-
-|`Content-Type`
-|`application/json`
-
-|Тело запроса (`--data`)
-
-|Должны быть указаны следующие параметры:
+Здесь `<ХОСТ_VK_CLOUD>` — доменное имя платформы VK Cloud (`https://cloud.vk.ru`)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`Content-Type`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`application/json`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тело запроса (`--data`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Должны быть указаны следующие параметры:
 
 * `uuid` — идентификатор инстанса сервиса, сформированный с помощью генератора UUID4.
 * `config` — имя манифеста в системе развертывания.
-* `vars` — внешние входные переменные манифеста. Задание значений для таких переменных в теле запроса имитирует действия пользователя в мастере конфигурации тарифного плана
-
-|`x-auth-token`
-|`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API
-|===
+* `vars` — внешние входные переменные манифеста. Задание значений для таких переменных в теле запроса имитирует действия пользователя в мастере конфигурации тарифного плана</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
 Пример запроса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object \
@@ -204,9 +282,10 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
   }'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object ^
@@ -215,9 +294,8 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 --data "{\"uuid\": \"675f6f08-XXXX-f02311f795d7\", \"config\": \"test_1.0\", \"vars\": {\"sub_network\": \"a793470c-XXXX-67af6c178c8e\", \"image_uuid\": \"163ff752-XXXX-b0001e3e65d3\", \"volume_type\": \"ceph-ssd\", \"flavor_uuid\": \"6e61564f-XXXX-08df5fd84514\"}}"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Здесь:
 
@@ -228,165 +306,237 @@ curl -v -X POST https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/
 
 HTTP-коды ответа:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс сервиса создан</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+</tbody>
+</table>
 
-|201
-|Инстанс сервиса создан
-
-|400, 500
-|Ошибка выполнения запроса
-
-|401
-|Ошибка авторизации
-|===
-
-## {heading(Удаление инстанса сервиса)[id=delete_service_instance]}
+## Удаление инстанса сервиса {params[anchor=delete_service_instance]}
 
 Запрос удаляет инстанс сервиса, созданный в результате выполнения манифеста Terraform
 
 Параметры запроса:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
-
-|Метод запроса
-|`DELETE`
-
-|Путь запроса
-|`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/object/<UUID_ОБЪЕКТА>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DELETE`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/object/<UUID_ОБЪЕКТА>`
 
 Здесь:
 
 * `<ХОСТ_VK_CLOUD>` — доменное имя платформы VK Cloud (`https://cloud.vk.ru`).
-* `<UUID_ОБЪЕКТА>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на [создание инстанса сервиса](#create_service_instance)
-
-|`x-auth-token`
-|`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API
-|===
+* `<UUID_ОБЪЕКТА>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на [создание инстанса сервиса](#create_service_instance)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
 Пример запроса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl -v -X DELETE https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 \
 -H 'x-auth-token: <ТОКЕН_ДОСТУПА>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl -v -X DELETE https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 ^
 -H "x-auth-token: <ТОКЕН_ДОСТУПА>"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 HTTP-коды ответа:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">201</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инстанс сервиса удален</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400, 500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Манифест не найден</p></td>
+</tr>
+</tbody>
+</table>
 
-|201
-|Инстанс сервиса удален
-
-|400, 500
-|Ошибка выполнения запроса
-
-|401
-|Ошибка авторизации
-
-|404
-|Манифест не найден
-|===
-
-## {heading(Проверка состояния инстанса сервиса)[id=check_instance_status]}
+## Проверка состояния инстанса сервиса {params[anchor=check_instance_status]}
 
 Запрос возвращает статус инстанса сервиса.
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
-
-|Метод запроса
-|`GET`
-
-|Путь запроса
-|`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/object/<UUID_ОБЪЕКТА>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GET`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/hoe/object/<UUID_ОБЪЕКТА>`
 
 Здесь:
 
 * `<ХОСТ_VK_CLOUD>` — доменное имя платформы VK Cloud (`https://cloud.vk.ru`).
-* `<UUID_ОБЪЕКТА>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на [создание инстанса сервиса](#create_service_instance)
-
-|`x-auth-token`
-|`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API
-|===
+* `<UUID_ОБЪЕКТА>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на [создание инстанса сервиса](#create_service_instance)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
 Пример запроса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 \
 -H 'x-auth-token: <ТОКЕН_ДОСТУПА>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/hoe/object/675f6f08-XXXX-f02311f795d7 ^
 -H "x-auth-token: <ТОКЕН_ДОСТУПА>"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 HTTP-коды ответа:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
-
-|200
-|Запрос выполнен.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Запрос выполнен.
 
 Ответ на запрос содержит статус инстанса сервиса (`status`). Возможные статусы:
 
 * `applying` — манифест выполняется, ресурсы в процессе создания.
 * `running` — манифест выполнен, инстанс сервиса создан.
 * `failed` — манифест завершен с ошибкой, инстанс сервиса не создан.
-* `deleted` — инстанс сервиса удален
-
-|401
-|Ошибка авторизации
-
-|404
-|Идентификатор инстанса сервиса не найден
-
-|500
-|Ошибка выполнения запроса
-|===
+* `deleted` — инстанс сервиса удален</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор инстанса сервиса не найден</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+</tbody>
+</table>
 
 Пример ответа на запрос, выполненный после удаления инстанса сервиса:
 
@@ -424,77 +574,107 @@ HTTP-коды ответа:
 * `attempts` — количество выполненных повторных попыток при развертывании инстанса сервиса.
 * `max_attempts` — максимальное количество повторных попыток.
 
-## {heading(Просмотр логов инстанса сервиса)[id=deploysystemtest_log]}
+## Просмотр логов инстанса сервиса {params[anchor=deploysystemtest_log]}
 
 Запрос возвращает логи инстанса сервиса.
 
 Параметры запроса:
 
-[cols="2,5", options="header"]
-|===
-|Параметр
-|Значение
-
-|Метод запроса
-|`GET`
-
-|Путь запроса
-|`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/logs/instance/<UUID_ОБЪЕКТА>`
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Параметр</th>
+<th class="tableblock halign-left valign-top">Значение</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Метод запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GET`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Путь запроса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`https://<ХОСТ_VK_CLOUD>/marketplace/api/infra-api/api/v1-public/logs/instance/<UUID_ОБЪЕКТА>`
 
 Здесь:
 
 * `<ХОСТ_VK_CLOUD>` — доменное имя платформы VK Cloud (`https://cloud.vk.ru`).
-* `<UUID_ОБЪЕКТА>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на [создание инстанса сервиса](#create_service_instance)
-
-|`x-auth-token`
-|`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API
-|===
+* `<UUID_ОБЪЕКТА>` — идентификатор развертывания инстанса сервиса. Значение соответствует параметру `uuid` в запросе на [создание инстанса сервиса](#create_service_instance)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`x-auth-token`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`<ТОКЕН_ДОСТУПА>` — ключ для доступа к API</p></td>
+</tr>
+</tbody>
+</table>
 
 Пример запроса:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux (bash)</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux (bash))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/logs/instance/675f6f08-XXXX-f02311f795d7 \
 -H 'x-auth-token: <ТОКЕН_ДОСТУПА>'
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows (cmd))}
+
 
 ```console
 curl https://cloud.vk.ru/marketplace/api/infra-api/api/v1-public/logs/instance/675f6f08-XXXX-f02311f795d7 ^
 -H "x-auth-token: <ТОКЕН_ДОСТУПА>"
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 HTTP-коды ответа:
 
-[cols="2,5", options="header"]
-|===
-|Код
-|Описание
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 28.5714%;">
+<col style="width: 71.4286%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Код</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Запрос выполнен.
 
-|200
-|Запрос выполнен.
-
-В ответе на запрос в параметре `message` отображаются логи инстанса сервиса
-
-|401
-|Ошибка авторизации
-
-|404
-|Идентификатор инстанса сервиса не найден
-
-|500
-|Ошибка выполнения запроса
-|===
+В ответе на запрос в параметре `message` отображаются логи инстанса сервиса</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">401</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка авторизации</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">404</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Идентификатор инстанса сервиса не найден</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Ошибка выполнения запроса</p></td>
+</tr>
+</tbody>
+</table>
 
 Пример ответа:
 

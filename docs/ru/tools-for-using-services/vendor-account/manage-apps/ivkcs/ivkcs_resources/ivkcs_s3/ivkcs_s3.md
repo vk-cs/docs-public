@@ -1,57 +1,101 @@
-# {heading(Ресурс ivkcs_s3)[id=ivkcs_s3]}
+# Ресурс ivkcs_s3 {params[number=1;position=prefix;anchor=ivkcs_s3]}
 
-Аргумент ресурса `ivkcs_s3` приведен в {linkto(#tab_arguments)[text=таблице %number]}.
+Аргумент ресурса `ivkcs_s3` приведен в [таблице 1](#tab_arguments).
 
-{caption(Таблица {counter(table)[id=numb_tab_arguments]} — Аргументы ресурса ivkcs_s3)[align=right;position=above;id=tab_arguments;number={const(numb_tab_arguments)}]}
-[cols="2,5,2,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-|Пересоздание ресурса при изменении значения
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_arguments" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 1 — Аргументы ресурса ivkcs_s3</div>
+<div class="pp-caption-block__content">
 
-|
-`name`
-|
-Уникальное имя бакета {var(s3)}.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+<th class="tableblock halign-left valign-top">Пересоздание ресурса при изменении значения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Уникальное имя бакета VK Object Storage.
 
-{note:info}
+<info>
+
+
 
 Чтобы обеспечить уникальность имени, используйте идентификатор развертывания сервиса UUID как часть имени.
 
-{/note}
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-|===
-{/caption}
+</info></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-Ресурс `ivkcs_s3` возвращает атрибуты, приведенные в {linkto(#tab_attributes)[text=таблице %number]}.
+</div>
+</div>
 
-{caption(Таблица {counter(table)[id=numb_tab_attributes]} — Атрибуты ресурса ivkcs_s3)[align=right;position=above;id=tab_attributes;number={const(numb_tab_attributes)}]}
-[cols="2,5,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
+Ресурс `ivkcs_s3` возвращает атрибуты, приведенные в [таблице 2](#tab_attributes).
 
-|
-`access`
-|Открытый ключ для доступа к бакету
-|string
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_attributes" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 2 — Атрибуты ресурса ivkcs_s3</div>
+<div class="pp-caption-block__content">
 
-|
-`secret`
-|Закрытый ключ для доступа к бакету
-|string
-|===
-{/caption}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 22.2222%;">
+<col style="width: 55.5555%;">
+<col style="width: 22.2223%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`access`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Открытый ключ для доступа к бакету</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`secret`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Закрытый ключ для доступа к бакету</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+</tr>
+</tbody>
+</table>
 
-{caption(Пример ресурса `ivkcs_s3`)[align=left;position=above]}
+</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример ресурса `ivkcs_s3`</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "ivkcs_s3" "test" {
   name = "<UUID>_bucket_test"
 }
 ```
-{/caption}
+
+</div>
+</div>

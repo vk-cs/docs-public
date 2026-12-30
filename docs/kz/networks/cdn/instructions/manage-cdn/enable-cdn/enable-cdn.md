@@ -1,29 +1,51 @@
-# {heading(CDN-ресурсын қосу және өшіру)[id=cdn-enable-cdn]}
+# CDN-ресурсын қосу және өшіру {params[number=1;position=prefix;anchor=cdn-enable-cdn]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 **Контентке соңғы пайдаланушылардың қол жеткізуі** опциясы CDN-ресурсының қолжетімділігіне әсер етеді:
 
-- Егер опция өшірілсе, CDN-ресурсы `Приостановлен` күйіне өтеді және контент {linkto(../../../../../networks/dns/concepts#cdn-about)[text=тұтынушыларға]} жеткізілмейді.
+- Егер опция өшірілсе, CDN-ресурсы `Приостановлен` күйіне өтеді және контент [тұтынушыларға](../../../../../networks/dns/concepts#cdn-about) жеткізілмейді.
 - Егер опция қосылса, CDN-ресурсы `Активен` күйіне өтеді және контент тұтынушыларға жеткізіледі.
 
 CDN-ресурсын қосу үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Өтіңіз](https://mcs.mail.ru/app/) в VK Cloud жеке кабинетіне.
+1. Қажетті CDN-ресурс орналасқан жобаны таңдаңыз.
+1. **CDN → CDN-ресурсы** бөліміне өтіңіз.
+1. Тізімнен қажетті дербес доменнің атауын басыңыз.
+
 
 1. **Негізгі баптаулар** қойындысына өтіңіз.
 1. **Контентке соңғы пайдаланушылардың қол жеткізуі** опциясын қосыңыз.
 1. **Өзгерістерді сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- CDN-ресурсын жасау кезінде [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/` пайдаланыңыз.
+
+- Бар CDN-ресурсы үшін [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}` пайдаланыңыз.
+
 
 Сұрау денесінде `active` параметрінде мына мәнді көрсетіңіз:
 
@@ -41,6 +63,5 @@ curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/ex
 }'
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

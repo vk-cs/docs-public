@@ -1,4 +1,4 @@
-# {heading(Ошибка 451 при использовании CDN)[id=cdn-error-451-problem]}
+# Ошибка 451 при использовании CDN {params[number=1;position=prefix;anchor=cdn-error-451-problem]}
 
 CDN-ресурс возвращает ошибку `451 Unavailable For Legal Reasons`.
 
@@ -6,14 +6,14 @@ CDN-ресурс возвращает ошибку `451 Unavailable For Legal Re
 
 - Блокировка по решению регуляторов. Домен или IP-адрес источника (origin) внесен в реестр запрещенных сайтов.
 - Блокировка CDN-ресурса. Домен или IP-адрес CDN-сервера заблокирован.
-- Нарушение правил использования сервиса. Контент на сайте нарушает правила использования сервиса CDN {var(cloud)}.
+- Нарушение правил использования сервиса. Контент на сайте нарушает правила использования сервиса CDN VK Cloud.
 
-### {heading(Решение)[id=cdn-error-451-problem-solution]}
+### Решение {params[anchor=cdn-error-451-problem-solution]}
 
 Проверьте настройки CDN-ресурса:
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **CDN** → **CDN-ресурсы**.
 1. Откройте проблемный CDN-ресурс и убедитесь, что:
    1. Источник (origin) указан корректно.

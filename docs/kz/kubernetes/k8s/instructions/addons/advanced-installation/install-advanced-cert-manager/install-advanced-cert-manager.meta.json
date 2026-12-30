@@ -1,14 +1,8 @@
 {
-  "title": "Cert-manager",
-  "shortDescription": "",
-  "metaDescription": "Мұнда cert-manager аддонын баптау және орнату сипатталған.",
-  "sectionTitle": "Cert-manager",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "6ed0852b-48c5-4ce8-b895-6e1b1ef8e1c0"
+    "title": "Cert-manager",
+    "shortDescription": "",
+    "metaDescription": "Мұнда cert-manager аддонын баптау және орнату сипатталған.",
+    "sectionTitle": "Cert-manager",
+    "icon": "",
+    "weight": 2
 }

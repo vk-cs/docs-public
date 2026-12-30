@@ -1,5 +1,12 @@
-# {heading(Қадамдық нұсқаулықтар)[id=directconnect-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=directconnect-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сервисте негізгі операцияларды орындауға арналған қысқаша қадамдық нұсқаулықтар.

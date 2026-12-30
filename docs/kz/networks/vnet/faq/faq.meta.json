@@ -1,14 +1,8 @@
 {
-  "title": "Сұрақтар мен жауаптар",
-  "shortDescription": "Cloud Networks сервисі туралы жиі қойылатын сұрақтарға жауаптар",
-  "metaDescription": "Cloud Networks сервисі туралы жиі қойылатын сұрақтарға жауаптар",
-  "sectionTitle": "Сұрақтар мен жауаптар",
-  "icon": "",
-  "weight": 7,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "2267ee6c-6c2c-411a-8284-ef9c93193a11"
+    "title": "Сұрақтар мен жауаптар",
+    "shortDescription": "Cloud Networks сервисі туралы жиі қойылатын сұрақтарға жауаптар",
+    "metaDescription": "Cloud Networks сервисі туралы жиі қойылатын сұрақтарға жауаптар",
+    "sectionTitle": "Сұрақтар мен жауаптар",
+    "icon": "",
+    "weight": 7
 }

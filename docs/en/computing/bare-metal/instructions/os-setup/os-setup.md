@@ -1,20 +1,34 @@
-# {heading(OS installation)[id=bare-metal-os-setup]}
+# OS installation {params[number=1;position=prefix;anchor=bare-metal-os-setup]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Bare Metal supports both automatic OS installation via the management console and manual installation using your own ISO image.
 
 If the installation has already been performed, the OS can be reinstalled to any other one.
 
-{note:warn}
+<warn>
+
+
 When the OS is automatically reinstalled via the management console, all user data will be deleted. It is recommended to make a backup before starting the reinstallation.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Management console)}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. [Navigate](https://msk.cloud.vk.ru/app/) to the {var(cloud)} management console.
+
+
+1. [Navigate](https://msk.cloud.vk.ru/app/) to the VK Cloud management console.
 1. Go to the **Cloud Computing** → **Bare Metal** section.
 1. Open the OS installation menu in one of the following ways:
 
@@ -34,7 +48,7 @@ When the OS is automatically reinstalled via the management console, all user da
    - **Server name**: enter the server name.
    - **Operating system**: configure the OS installation parameters:
 
-     - **Select OS**: automatic OS installation from {var(cloud)} images.
+     - **Select OS**: automatic OS installation from VK Cloud images.
      - **ISO image**: manual OS installation from a custom ISO image.
 
 1. Click **Next step**.
@@ -45,10 +59,13 @@ When the OS is automatically reinstalled via the management console, all user da
 
    The public part of the key will be automatically added to the server.
 
-   {note:err}
+   <err>
+
+   
    The private key file `*.pem` cannot be restored. If it is lost, you will not be able to connect to the server using the key pair.
-   {/note}
+   
 
-{/tab}
+   </err>
 
-{/tabs}
+</tabpanel>
+</tabs>

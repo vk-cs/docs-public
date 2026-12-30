@@ -1,15 +1,25 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-The vendor account provides statistical data about the services you have published on the {var(cloud)} platform.
 
-{note:info}
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+The vendor account provides statistical data about the services you have published on the VK Cloud platform.
+
+<info>
+
+
 The statistics section is available only to users with the appropriate [role](../../concepts/about#xaas_vendor_roles).
-{/note}
+
+</info>
 
 ## How to view service statistics
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. In the **Application Marketplace** section, click the **Go to vendor account** button.
 1. Go to the **Dashboard** tab.
 1. (Optional) Set parameters for filtering statistical data:
@@ -19,5 +29,5 @@ The statistics section is available only to users with the appropriate [role](..
 
 ## Available metrics
 
-- **Services** — the number of services you have published on the {var(cloud)} platform.
-- **Instances** — the number of instances (user installations) for all services you have published on the {var(cloud)} platform.
+- **Services** — the number of services you have published on the VK Cloud platform.
+- **Instances** — the number of instances (user installations) for all services you have published on the VK Cloud platform.

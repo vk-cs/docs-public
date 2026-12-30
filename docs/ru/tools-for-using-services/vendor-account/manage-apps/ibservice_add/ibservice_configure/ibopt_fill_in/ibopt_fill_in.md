@@ -1,12 +1,12 @@
-# {heading(Заполнение YAML-файлов тарифных опций)[id=IB_option_fill_in]}
+# Заполнение YAML-файлов тарифных опций {params[number=1;position=prefix;anchor=IB_option_fill_in]}
 
-В файлах `parameters/<OPTION_NAME>.yaml` опишите все тарифные опции (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)[text=%text]}), которые будут использоваться хотя бы в одном тарифном плане.
+В файлах `parameters/<OPTION_NAME>.yaml` опишите все тарифные опции (подробнее — в разделе [Типы тарифных опций](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_option_types)), которые будут использоваться хотя бы в одном тарифном плане.
 
 Каждый отдельный YAML-файл соответствует одной тарифной опции. В нем описываются настройки тарифной опции, а для платных опций — стоимость.
 
 Подробное описание параметров, используемых для описания тарифных опций, приведено в разделе [YAML-файл тарифной опции](../iboption).
 
-## {heading(Бесплатная тарифная опция-константа типа integer)[id=option_int_const]}
+## Бесплатная тарифная опция-константа типа integer {params[number=1.1;position=prefix;anchor=option_int_const]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -18,7 +18,10 @@
    * `type` — тип тарифной опции. Укажите `integer`.
    * `const` — значение тарифной опции.
 
-{caption(Пример описания опции-константы типа `integer`, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции-константы типа `integer`, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -30,15 +33,23 @@ schema:
   type: integer
   const: 20
 ```
-{/caption}
 
-На {linkto(#pic_option_int_const)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_const]} — Тарифная опция-константа типа integer)[align=center;position=under;id=pic_option_int_const;number={const(numb_pic_option_int_const)} ]}
-![pic1](../../../assets/Option_int_const_example.png){params[width=40%]}
-{/caption}
+На [рисунке 1](#pic_option_int_const) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Бесплатная тарифная опция типа integer с выбором значения из списка)[id=option_int_enum]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_const" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_const_example.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 1 — Тарифная опция-константа типа integer</div>
+</div>
+
+## Бесплатная тарифная опция типа integer с выбором значения из списка {params[number=1.2;position=prefix;anchor=option_int_enum]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -51,7 +62,10 @@ schema:
    * `enum` — возможные значения тарифной опции.
    * `default` — значение по умолчанию.
 
-{caption(Пример описания опции типа `integer` с выбором значения из списка, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции типа `integer` с выбором значения из списка, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -63,15 +77,23 @@ schema:
   enum: [3, 5, 7]
   default: 5
 ```
-{/caption}
 
-На {linkto(#pic_option_int_enum)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_enum]} — Тарифная опция типа integer c выбором значения из списка)[align=center;position=under;id=pic_option_int_enum;number={const(numb_pic_option_int_enum)} ]}
-![pic1](../../../assets/Option_int_enum_example.png){params[width=60%]}
-{/caption}
+На [рисунке 2](#pic_option_int_enum) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Бесплатная тарифная опция типа integer с шагом изменения 1)[id=option_int_step]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_enum" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_int_enum_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 2 — Тарифная опция типа integer c выбором значения из списка</div>
+</div>
+
+## Бесплатная тарифная опция типа integer с шагом изменения 1 {params[number=1.3;position=prefix;anchor=option_int_step]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -86,7 +108,10 @@ schema:
       Если параметр не задан, то значение по умолчанию будет равно `0`.
    * `minimum` и `maximum` — максимальное и минимальное значения тарифной опции (опционально).
 
-{caption(Пример описания бесплатной опции типа `integer` с шагом изменения 1, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания бесплатной опции типа `integer` с шагом изменения 1, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -99,19 +124,33 @@ schema:
   default: 20
   minimum: 20
 ```
-{/caption}
+
+</div>
+</div>
 
 На рисунках 3, 4 приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_step]} — Бесплатная тарифная опция типа integer с шагом изменения 1)[align=center;position=under;id=pic_option_int_step;number={const(numb_pic_option_int_step)} ]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/Option_int_with_step_standart.png)
-{/caption}
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_plus]} — Бесплатная тарифная опция типа integer с шагом изменения 1, значение увеличено на 1 шаг)[align=center;position=under;id=pic_option_int_step_plus;number={const(numb_pic_option_int_step_plus)} ]}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 3 — Бесплатная тарифная опция типа integer с шагом изменения 1</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_int_step_plus" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/Option_int_with_step_standart1.png)
-{/caption}
 
-## {heading(Бесплатная тарифная опция типа integer с пользовательским шагом изменения)[id=option_int_with_user_step_free]}
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 4 — Бесплатная тарифная опция типа integer с шагом изменения 1, значение увеличено на 1 шаг</div>
+</div>
+
+## Бесплатная тарифная опция типа integer с пользовательским шагом изменения {params[number=1.4;position=prefix;anchor=option_int_with_user_step_free]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -123,7 +162,10 @@ schema:
    * `unit.size` — размер шага изменения.
    * `unit.measurement` — единицы измерения тарифной опции (опционально).
 
-   {caption(Пример заполнения секции `billing`)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример заполнения секции `billing`</div>
+   <div class="pp-caption-block__content">
+
    ```yaml
    billing:
      base: 25
@@ -131,7 +173,9 @@ schema:
      unit:
         size: 100
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. В секции `schema` задайте следующие параметры:
 
    * `description` — имя тарифной опции.
@@ -139,28 +183,49 @@ schema:
    * `type` — тип тарифной опции. Укажите `integer`.
    * `default` — значение по умолчанию (опционально). Задается относительно стандартного значения опции:
 
-      * Не указывайте параметр `default` или укажите `0`, чтобы значение по умолчанию было равно стандартному значению ({linkto(#pic_option_int_with_user_step_free)[text=рисунок %number]}).
+      * Не указывайте параметр `default` или укажите `0`, чтобы значение по умолчанию было равно стандартному значению ([рисунок 5](#pic_option_int_with_user_step_free)).
 
-         {caption(Рисунок {counter(pic)[id=numb_pic_option_int_with_user_step_free]} — Бесплатная тарифная опция типа integer с пользовательским шагом изменения (billing.base = 25, schema.default = 0, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_with_user_step_free;number={const(numb_pic_option_int_with_user_step_free)} ]}
+         <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+         <div id="pic_option_int_with_user_step_free" class="pp-caption-block__anchor"></div>
+         <div class="pp-caption-block__content">
+
          ![pic1](../../../assets/Option_int_with_user_step_free.png)
-         {/caption}
-      * Укажите `n`, чтобы значение по умолчанию рассчитывалось по формуле на основе стандартного значения и значения `n` ({linkto(#pic_option_int_with_user_step_free1)[text=рисунок %number]}, {linkto(#pic_option_int_with_user_step_free2)[text=рисунок %number]}):
+         
+         </div>
+         <div class="pp-caption pp-caption--center pp-caption--under">Рисунок 5 — Бесплатная тарифная опция типа integer с пользовательским шагом изменения (billing.base = 25, schema.default = 0, billing.unit.size = 100)</div>
+         </div>
+      * Укажите `n`, чтобы значение по умолчанию рассчитывалось по формуле на основе стандартного значения и значения `n` ([рисунок 6](#pic_option_int_with_user_step_free1), [рисунок 7](#pic_option_int_with_user_step_free2)):
 
          ```txt
          billing.base + n * billing.unit.size
          ```
 
-         {caption(Рисунок {counter(pic)[id=numb_pic_option_int_with_user_step_free1]} — Бесплатная тарифная опция типа integer с пользовательским шагом изменения (billing.base = 25, schema.default = 1, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_with_user_step_free1;number={const(numb_pic_option_int_with_user_step_free1)} ]}
-         ![pic1](../../../assets/Option_int_with_user_step_free1.png)
-         {/caption}
+         <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+         <div id="pic_option_int_with_user_step_free1" class="pp-caption-block__anchor"></div>
+         <div class="pp-caption-block__content">
 
-         {caption(Рисунок {counter(pic)[id=numb_pic_option_int_with_user_step_free2]} — Бесплатная тарифная опция типа integer с пользовательским шагом изменения (billing.base = 25, schema.default = 2, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_with_user_step_free2;number={const(numb_pic_option_int_with_user_step_free2)} ]}
+         ![pic1](../../../assets/Option_int_with_user_step_free1.png)
+         
+         </div>
+         <div class="pp-caption pp-caption--center pp-caption--under">Рисунок 6 — Бесплатная тарифная опция типа integer с пользовательским шагом изменения (billing.base = 25, schema.default = 1, billing.unit.size = 100)</div>
+         </div>
+
+         <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+         <div id="pic_option_int_with_user_step_free2" class="pp-caption-block__anchor"></div>
+         <div class="pp-caption-block__content">
+
          ![pic1](../../../assets/Option_int_with_user_step_free2.png)
-         {/caption}
+         
+         </div>
+         <div class="pp-caption pp-caption--center pp-caption--under">Рисунок 7 — Бесплатная тарифная опция типа integer с пользовательским шагом изменения (billing.base = 25, schema.default = 2, billing.unit.size = 100)</div>
+         </div>
 
    * `minimum` и `maximum` — максимальное и минимальное значения тарифной опции (опционально). Задается так же, как это было сделано для значения по умолчанию.
 
-{caption(Пример описания бесплатной опции типа `integer` с пользовательским шагом изменения, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания бесплатной опции типа `integer` с пользовательским шагом изменения, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -178,27 +243,34 @@ schema:
   type: integer
   default: 0
 ```
-{/caption}
 
-{note:info}
+</div>
+</div>
 
-Подробное описание параметров секций `billing` и `schema` приведено в разделах {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]} и {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)[text=%text]} соответственно.
+<info>
 
-{/note}
 
-## {heading(Предоплатная тарифная опция типа integer с шагом изменения)[id=option_int_step_prepayed]}
+
+Подробное описание параметров секций `billing` и `schema` приведено в разделах [Секция billing](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing) и [Секция schema](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema) соответственно.
+
+</info>
+
+## Предоплатная тарифная опция типа integer с шагом изменения {params[number=1.5;position=prefix;anchor=option_int_step_prepayed]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
 1. Укажите параметр `actions`.
-1. В секции `billing` задайте следующие параметры ({linkto(#pic_option_int_step_prepayed)[text=рисунок %number]}, {linkto(#pic_option_int_step_prepayed1)[text=рисунок %number]}, {linkto(#pic_option_int_step_prepayed2)[text=рисунок %number]}):
+1. В секции `billing` задайте следующие параметры ([рисунок 8](#pic_option_int_step_prepayed), [рисунок 9](#pic_option_int_step_prepayed1), [рисунок 10](#pic_option_int_step_prepayed2)):
 
    * `base` — стандартное значение. Стандартное значение входит в стоимость тарифного плана.
    * `cost` — стоимость шага изменения.
    * `unit.size` — размер шага изменения.
    * `unit.measurement` — единицы измерения тарифной опции (опционально).
 
-      {caption(Пример заполнения секции `billing`)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Пример заполнения секции `billing`</div>
+      <div class="pp-caption-block__content">
+
       ```yaml
       billing:
         base: 25
@@ -206,42 +278,72 @@ schema:
         unit:
            size: 100
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
       В примере выше каждые 100 единиц опции, дополнительные к стандартному значению, стоят 150 денежных единиц.
 
-   {caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_prepayed]} — Платная тарифная опция типа integer c шагом изменения (billing.base = 25, billing.cost = 150, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_step_prepayed;number={const(numb_pic_option_int_step_prepayed)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Рисунок 8 — Платная тарифная опция типа integer c шагом изменения (billing.base = 25, billing.cost = 150, billing.unit.size = 100)</div>
+   </div>
 
-   {caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_prepayed1]} — Платная тарифная опция типа integer c шагом изменения, значение увеличено на 1 шаг (billing.base = 25, billing.cost = 150, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_step_prepayed1;number={const(numb_pic_option_int_step_prepayed1)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed1" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed1.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Рисунок 9 — Платная тарифная опция типа integer c шагом изменения, значение увеличено на 1 шаг (billing.base = 25, billing.cost = 150, billing.unit.size = 100)</div>
+   </div>
 
-   {caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_prepayed2]} — Платная тарифная опция типа integer c шагом изменения, значение увеличено на 2 шага (billing.base = 25, billing.cost = 150, billing.unit.size = 100))[align=center;position=under;id=pic_option_int_step_prepayed2;number={const(numb_pic_option_int_step_prepayed2)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed2" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed2.png)
-   {/caption}
-1. Заполните секцию `schema` таким же образом, как для бесплатной тарифной опции с пользовательским шагом изменения (подробнее — в разделе {linkto(../ibopt_fill_in#option_int_with_user_step_free)[text=%text]}).
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Рисунок 10 — Платная тарифная опция типа integer c шагом изменения, значение увеличено на 2 шага (billing.base = 25, billing.cost = 150, billing.unit.size = 100)</div>
+   </div>
+1. Заполните секцию `schema` таким же образом, как для бесплатной тарифной опции с пользовательским шагом изменения (подробнее — в разделе [Бесплатная тарифная опция типа integer с пользовательским шагом изменения](../ibopt_fill_in#option_int_with_user_step_free)).
 
-   Если для тарифной опции значение по умолчанию не равно стандартному значению (`schema.default ≠ 0`), то, когда пользователь переходит в мастер конфигурации тарифного плана, для такой тарифной опции будет отображаться ее стоимость ({linkto(#pic_option_int_step_prepayed3)[text=рисунок %number]}). Пользователь может уменьшить значение опции до стандартного, которое входит в стоимость тарифного плана.
+   Если для тарифной опции значение по умолчанию не равно стандартному значению (`schema.default ≠ 0`), то, когда пользователь переходит в мастер конфигурации тарифного плана, для такой тарифной опции будет отображаться ее стоимость ([рисунок 11](#pic_option_int_step_prepayed3)). Пользователь может уменьшить значение опции до стандартного, которое входит в стоимость тарифного плана.
 
-   {caption(Рисунок {counter(pic)[id=numb_pic_option_int_step_prepayed3]} — Платная тарифная опция типа integer c шагом изменения (billing.base = 25, billing.cost = 150, billing.unit.size = 100, schema.default = 1))[align=center;position=under;id=pic_option_int_step_prepayed3;number={const(numb_pic_option_int_step_prepayed3)} ]}
+   <div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+   <div id="pic_option_int_step_prepayed3" class="pp-caption-block__anchor"></div>
+   <div class="pp-caption-block__content">
+
    ![pic1](../../../assets/Option_int_with_user_step_prepayed3.png)
-   {/caption}
+   
+   </div>
+   <div class="pp-caption pp-caption--center pp-caption--under">Рисунок 11 — Платная тарифная опция типа integer c шагом изменения (billing.base = 25, billing.cost = 150, billing.unit.size = 100, schema.default = 1)</div>
+   </div>
 
-{note:info}
+<info>
 
-Подробное описание параметров секций `billing` и `schema` приведено в разделах {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing)[text=%text]} и {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema)[text=%text]} соответственно.
 
-{/note}
 
-## {heading(Постоплатная тарифная опция типа integer или number)[id=option_postpayed_ib]}
+Подробное описание параметров секций `billing` и `schema` приведено в разделах [Секция billing](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_billing) и [Секция schema](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_schema) соответственно.
 
-{note:warn}
+</info>
 
-Имя YAML-файла постоплатной тарифной опции должно соответствовать значению `param` в API-запросе на передачу метрик (подробнее — в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)[text=%text]}).
+## Постоплатная тарифная опция типа integer или number {params[number=1.6;position=prefix;anchor=option_postpayed_ib]}
 
-{/note}
+<warn>
+
+
+
+Имя YAML-файла постоплатной тарифной опции должно соответствовать значению `param` в API-запросе на передачу метрик (подробнее — в разделе [Push-модель постоплатной тарификации](/ru/tools-for-using-services/vendor-account/manage-apps/concepts/about#billing_push)).
+
+</warn>
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -258,7 +360,10 @@ schema:
    * `hint` — описание тарифной опции (опционально).
    * `type` — тип тарифной опции. Укажите `integer` или `number`.
 
-{caption(Пример описания постоплатной числовой тарифной опции)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания постоплатной числовой тарифной опции</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - resource_usages
@@ -273,15 +378,23 @@ schema:
   description: Хранение в ДЦ Киберпротект для продуктов Бэкап Облачный
   type: number
 ```
-{/caption}
 
-На {linkto(#pic_option_postpayed_ib)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана. Единица тарифной опции стоит 7 денежных единиц.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_postpayed_ib]} — Постоплатная тарифная опция)[align=center;position=under;id=pic_option_postpayed_ib;number={const(numb_pic_option_postpayed_ib)} ]}
-![pic1](../../../assets/option_postpayed_ib.png){params[width=75%]}
-{/caption}
+На [рисунке 12](#pic_option_postpayed_ib) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана. Единица тарифной опции стоит 7 денежных единиц.
 
-## {heading(Бесплатная тарифная опция-константа типа string)[id=option_string]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_postpayed_ib" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/option_postpayed_ib.png" alt="pic1" class="pp-img--align-left" width="75%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 12 — Постоплатная тарифная опция</div>
+</div>
+
+## Бесплатная тарифная опция-константа типа string {params[number=1.7;position=prefix;anchor=option_string]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -293,7 +406,10 @@ schema:
    * `type` — тип тарифной опции. Укажите `string`.
    * `const` — значение тарифной опции.
 
-{caption(Пример описания опции-константы типа `string`, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции-константы типа `string`, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -304,15 +420,23 @@ schema:
   type: string
   const: admin@example.ru
 ```
-{/caption}
 
-На {linkto(#pic_option_string)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_string]} — Тарифная опция-константа типа string)[align=center;position=under;id=pic_option_string;number={const(numb_pic_option_string)} ]}
-![pic1](../../../assets/Option_string_const_example.png){params[width=60%]}
-{/caption}
+На [рисунке 13](#pic_option_string) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Бесплатная тарифная опция типа string с вводом значения)[id=option_string_input]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_string" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_string_const_example.png" alt="pic1" class="pp-img--align-left" width="60%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 13 — Тарифная опция-константа типа string</div>
+</div>
+
+## Бесплатная тарифная опция типа string с вводом значения {params[number=1.8;position=prefix;anchor=option_string_input]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -323,9 +447,12 @@ schema:
    * `hint` — описание тарифной опции (опционально).
    * `type` — тип тарифной опции. Укажите `string`.
    * `default` — значение по умолчанию.
-   * Дополнительные параметры, приведенные в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_string)[text=%text]} (опционально).
+   * Дополнительные параметры, приведенные в разделе [Секция schema для тарифной опции типа string](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_string) (опционально).
 
-{caption(Пример описания опции типа `string` с вводом значения, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции типа `string` с вводом значения, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -336,15 +463,23 @@ schema:
   hint: Email для выпуска SSL-сертификата
   type: string
 ```
-{/caption}
 
-На {linkto(#pic_option_string_input)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_string_input]} — Тарифная опция типа string с вводом значения)[align=center;position=under;id=pic_option_string_input;number={const(numb_pic_option_string_input)} ]}
-![pic1](../../../assets/Option_string_input.png){params[width=40%]}
-{/caption}
+На [рисунке 14](#pic_option_string_input) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Бесплатная тарифная опция типа string с выбором значения из списка)[id=option_string_enum]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_string_input" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_string_input.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 14 — Тарифная опция типа string с вводом значения</div>
+</div>
+
+## Бесплатная тарифная опция типа string с выбором значения из списка {params[number=1.9;position=prefix;anchor=option_string_enum]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -357,7 +492,10 @@ schema:
    * `enum` — возможные значения тарифной опции.
    * `default` — значение по умолчанию.
 
-{caption(Пример описания опции типа `string` с выбором значения из списка, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции типа `string` с выбором значения из списка, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -370,15 +508,23 @@ schema:
   enum: ["Ubuntu 20.4", "Windows 8.1", "Windows 10"]
   default: Windows 8.1
 ```
-{/caption}
 
-На {linkto(#pic_option_string_enum)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_string_enum]} — Тарифная опция типа string c выбором значения из списка)[align=center;position=under;id=pic_option_string_enum;number={const(numb_pic_option_string_enum)} ]}
-![pic1](../../../assets/Option_string_enum_example.png){params[width=55%]}
-{/caption}
+На [рисунке 15](#pic_option_string_enum) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Бесплатная тарифная опция-константа типа boolean)[id=option_bool_const]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_string_enum" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_string_enum_example.png" alt="pic1" class="pp-img--align-left" width="55%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 15 — Тарифная опция типа string c выбором значения из списка</div>
+</div>
+
+## Бесплатная тарифная опция-константа типа boolean {params[number=1.10;position=prefix;anchor=option_bool_const]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -390,7 +536,10 @@ schema:
    * `type` — тип тарифной опции. Укажите `boolean`.
    * `const` — значение тарифной опции.
 
-{caption(Пример описания опции-константы типа `boolean`, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции-константы типа `boolean`, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -402,15 +551,23 @@ schema:
   type: boolean
   const: false
 ```
-{/caption}
 
-На {linkto(#pic_option_bool_const)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_bool_const]} — Тарифная опция-константа типа boolean (const = false))[align=center;position=under;id=pic_option_bool_const;number={const(numb_pic_option_bool_const)} ]}
-![pic1](../../../assets/Option_bool_const.png){params[width=40%]}
-{/caption}
+На [рисунке 16](#pic_option_bool_const) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Бесплатная тарифная опция-переключатель boolean)[id=option_bool]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool_const" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_bool_const.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 16 — Тарифная опция-константа типа boolean (const = false)</div>
+</div>
+
+## Бесплатная тарифная опция-переключатель boolean {params[number=1.11;position=prefix;anchor=option_bool]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -424,7 +581,10 @@ schema:
 
       Если параметр `default` не задан, то значение по умолчанию будет равно `false`.
 
-{caption(Пример описания бесплатной опции-переключателя `boolean`, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания бесплатной опции-переключателя `boolean`, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -436,15 +596,23 @@ schema:
   type: boolean
   default: true
 ```
-{/caption}
 
-На {linkto(#pic_option_bool)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_bool]} — Тарифная опция-переключатель boolean)[align=center;position=under;id=pic_option_bool;number={const(numb_pic_option_bool)} ]}
-![pic1](../../../assets/Option_bool.png){params[width=50%]}
-{/caption}
+На [рисунке 17](#pic_option_bool) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Предоплатная тарифная опция-переключатель boolean)[id=option_bool_paid]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_bool.png" alt="pic1" class="pp-img--align-left" width="50%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 17 — Тарифная опция-переключатель boolean</div>
+</div>
+
+## Предоплатная тарифная опция-переключатель boolean {params[number=1.12;position=prefix;anchor=option_bool_paid]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -460,7 +628,10 @@ schema:
 
 1. В секции `billing` задайте параметр `cost` — стоимость опции, когда переключатель находится в активном положении.
 
-{caption(Пример описания платной опции-переключателя `boolean`, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания платной опции-переключателя `boolean`, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -475,15 +646,23 @@ schema:
 billing:
   cost: 50
 ```
-{/caption}
 
-На {linkto(#pic_option_bool_paid)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_bool_paid]} — Платная тарифная опция-переключатель boolean)[align=center;position=under;id=pic_option_bool_paid;number={const(numb_pic_option_bool_paid)} ]}
-![pic1](../../../assets/option_bool_paid.png){params[width=90%]}
-{/caption}
+На [рисунке 18](#pic_option_bool_paid) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Тарифная опция типа datasource (тип ВМ))[id=option_datasource_flavor]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_bool_paid" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/option_bool_paid.png" alt="pic1" class="pp-img--align-left" width="90%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 18 — Платная тарифная опция-переключатель boolean</div>
+</div>
+
+## Тарифная опция типа datasource (тип ВМ) {params[number=1.13;position=prefix;anchor=option_datasource_flavor]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -494,9 +673,12 @@ billing:
    * `hint` — описание тарифной опции (опционально).
    * `type` — тип тарифной опции. Укажите `string`.
    * `datasource.type` — тип сущности облачной платформы. Укажите `flavor`.
-   * `datasource.filter` — фильтры (опционально). Возможные фильтры приведены в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+   * `datasource.filter` — фильтры (опционально). Возможные фильтры приведены в разделе [Секция schema для тарифной опции типа datasource](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
 
-{caption(Пример описания опции `datasource` для типа ВМ, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции `datasource` для типа ВМ, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -508,15 +690,23 @@ schema:
   datasource:
     type: flavor
 ```
-{/caption}
 
-На {linkto(#pic_option_datasource_flavor)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_datasource_flavor]} — Тарифная опция datasource (тип ВМ))[align=center;position=under;id=pic_option_datasource_flavor;number={const(numb_pic_option_datasource_flavor)} ]}
-![pic1](../../../assets/Option_datasource_flavor.png){params[width=45%]}
-{/caption}
+На [рисунке 19](#pic_option_datasource_flavor) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Тарифная опция типа datasource (зона доступности))[id=option_datasource_az]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_flavor" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_flavor.png" alt="pic1" class="pp-img--align-left" width="45%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 19 — Тарифная опция datasource (тип ВМ)</div>
+</div>
+
+## Тарифная опция типа datasource (зона доступности) {params[number=1.14;position=prefix;anchor=option_datasource_az]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -526,10 +716,13 @@ schema:
    * `description` — имя тарифной опции.
    * `hint` — описание тарифной опции (опционально).
    * `type` — тип тарифной опции. Укажите `string`.
-   * `default` — значение по умолчанию (опционально). Возможные значения приведены в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+   * `default` — значение по умолчанию (опционально). Возможные значения приведены в разделе [Секция schema для тарифной опции типа datasource](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
    * `datasource.type` — тип сущности облачной платформы. Укажите `az`.
 
-{caption(Пример описания опции `datasource` для зоны доступности, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции `datasource` для зоны доступности, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -542,15 +735,23 @@ schema:
   datasource:
     type: az
 ```
-{/caption}
 
-На {linkto(#pic_option_datasource_az)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_datasource_az]} — Тарифная опция datasource (зона доступности))[align=center;position=under;id=pic_option_datasource_az;number={const(numb_pic_option_datasource_az)} ]}
-![pic1](../../../assets/Option_datasource_az.png){params[width=45%]}
-{/caption}
+На [рисунке 20](#pic_option_datasource_az) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Тарифная опция опция типа datasource (подсеть))[id=option_datasource_subnet]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_az" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_az.png" alt="pic1" class="pp-img--align-left" width="45%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 20 — Тарифная опция datasource (зона доступности)</div>
+</div>
+
+## Тарифная опция опция типа datasource (подсеть) {params[number=1.15;position=prefix;anchor=option_datasource_subnet]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -562,7 +763,10 @@ schema:
    * `type` — тип тарифной опции. Укажите `string`.
    * `datasource.type` — тип сущности облачной платформы. Укажите `subnet`.
 
-{caption(Пример описания опции `datasource` для подсети, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции `datasource` для подсети, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -574,15 +778,23 @@ schema:
   datasource:
     type: subnet
 ```
-{/caption}
 
-На {linkto(#pic_option_datasource_subnet)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_datasource_subnet]} — Тарифная опция datasource (подсеть))[align=center;position=under;id=pic_option_datasource_subnet;number={const(numb_pic_option_datasource_subnet)} ]}
-![pic1](../../../assets/Option_datasource_subnet.png){params[width=40%]}
-{/caption}
+На [рисунке 21](#pic_option_datasource_subnet) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Тарифная опция типа datasource (сеть))[id=option_datasource_net]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_subnet" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_subnet.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 21 — Тарифная опция datasource (подсеть)</div>
+</div>
+
+## Тарифная опция типа datasource (сеть) {params[number=1.16;position=prefix;anchor=option_datasource_net]}
 
 Заполните файл `parameters/<OPTION_NAME>.yaml` следующим образом:
 
@@ -596,9 +808,12 @@ schema:
    * `datasource.value_is` — тип вывода информации. Доступны значения:
       * `uuid` — отображать UUID сети.
       * `name` — отображать имя сети.
-   * `datasource.filter` — фильтры (опционально). Возможные фильтры приведены в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+   * `datasource.filter` — фильтры (опционально). Возможные фильтры приведены в разделе [Секция schema для тарифной опции типа datasource](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
 
-{caption(Пример описания опции `datasource` для сети, формат `YAML`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции `datasource` для сети, формат `YAML`</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 actions:
 - create
@@ -615,15 +830,23 @@ schema:
       kind: private
       shared: false
 ```
-{/caption}
 
-На {linkto(#pic_option_datasource_net)[text=рисунке %number]} приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
+</div>
+</div>
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_datasource_net]} — Тарифная опция datasource (сеть))[align=center;position=under;id=pic_option_datasource_net;number={const(numb_pic_option_datasource_net)} ]}
-![pic1](../../../assets/Option_datasource_net.png){params[width=55%]}
-{/caption}
+На [рисунке 22](#pic_option_datasource_net) приведено, как вышеописанная опция будет отображаться в мастере конфигурации тарифного плана.
 
-## {heading(Описание диска с помощью файлов тарифных опций)[id=IBoption_fill_in_volume]}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_datasource_net" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_net.png" alt="pic1" class="pp-img--align-left" width="55%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 22 — Тарифная опция datasource (сеть)</div>
+</div>
+
+## Описание диска с помощью файлов тарифных опций {params[number=1.17;position=prefix;anchor=IBoption_fill_in_volume]}
 
 Диск описывается двумя тарифными опциями (двумя отдельными YAML-файлами):
 
@@ -640,14 +863,17 @@ schema:
       * `description` — имя тарифной опции.
       * `hint` — описание тарифной опции (опционально).
       * `type` — тип тарифной опции. Укажите `string`.
-      * `default` — значение по умолчанию (опционально). Возможные значения приведены в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+      * `default` — значение по умолчанию (опционально). Возможные значения приведены в разделе [Секция schema для тарифной опции типа datasource](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
       * `tag` — тег. Тег связывает опцию, описывающую тип диска, с опцией, описывающей размер диска.
       * `datasource.type` — тип сущности облачной платформы. Укажите `volume_type`.
-      * `datasource.filter` — фильтры (опционально). Возможные фильтры приведены в разделе {linkto(/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource)[text=%text]}.
+      * `datasource.filter` — фильтры (опционально). Возможные фильтры приведены в разделе [Секция schema для тарифной опции типа datasource](/ru/tools-for-using-services/vendor-account/manage-apps/ibservice_add/ibservice_configure/iboption#iboption_option_datasource).
 
          Если фильтры не указаны, то будут отображаться все типы дисков, поддерживаемые облачной платформой.
 
-   {caption(Пример описания опции `datasource` для типа диска, формат `YAML`)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример описания опции `datasource` для типа диска, формат `YAML`</div>
+   <div class="pp-caption-block__content">
+
    ```yaml
    actions:
    - create
@@ -664,7 +890,9 @@ schema:
          disk_class:
            enum: ["ssd", "hdd"]
    ```
-   {/caption}
+   
+   </div>
+   </div>
 1. В отдельном файле `parameters/<OPTION_NAME>.yaml` опишите размер диска с помощью тарифной опции типа `integer` с шагом изменения 1:
 
    1. Укажите параметр `actions`.
@@ -677,13 +905,20 @@ schema:
       * `maximum` и `minimum` — максимальное и минимальное значения (опционально).
       * `tag` — тег. Значение должно быть такое же, как в файле, описывающем тип диска.
 
-      {note:info}
+      <info>
+
+      
 
       Размер диска измеряется в ГБ.
 
-      {/note}
+      
 
-   {caption(Пример описания размера диска через тарифную опцию типа `integer` с шагом изменения 1, формат `YAML`)[align=left;position=above]}
+      </info>
+
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Пример описания размера диска через тарифную опцию типа `integer` с шагом изменения 1, формат `YAML`</div>
+   <div class="pp-caption-block__content">
+
    ```yaml
    actions:
    - create
@@ -696,16 +931,26 @@ schema:
      minimum: 100
      tag: disk1
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
-{note:warn}
+<warn>
+
+
 
 Стоимость диска определяется тарифами облачной платформы, поэтому ее нельзя задать в описании тарифной опции.
 
-{/note}
+</warn>
 
-На {linkto(#pic_option_fill_in_volume)[text=рисунке %number]} приведено, как вышеописанные опции (тип и размер диска) будут отображаться в мастере конфигурации тарифного плана.
+На [рисунке 23](#pic_option_fill_in_volume) приведено, как вышеописанные опции (тип и размер диска) будут отображаться в мастере конфигурации тарифного плана.
 
-{caption(Рисунок {counter(pic)[id=numb_pic_option_fill_in_volume]} — Тарифные опции типа integer и datasource, позволяющие настроить размер и тип диска)[align=center;position=under;id=pic_option_fill_in_volume;number={const(numb_pic_option_fill_in_volume)} ]}
-![pic1](../../../assets/Option_datasource_volume.png){params[width=40%]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_option_fill_in_volume" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../../assets/Option_datasource_volume.png" alt="pic1" class="pp-img--align-left" width="40%" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Рисунок 23 — Тарифные опции типа integer и datasource, позволяющие настроить размер и тип диска</div>
+</div>

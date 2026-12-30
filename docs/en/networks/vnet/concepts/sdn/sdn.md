@@ -1,8 +1,15 @@
-# {heading(Used SDN)[id=vnet-sdn]}
+# Used SDN {params[number=1;position=prefix;anchor=vnet-sdn]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(What is SDN)[id=vnet-sdn-concept]}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## What is SDN {params[number=1.1;position=prefix;anchor=vnet-sdn-concept]}
 
 SDN (Software Defined Network, [software-defined network](https://ru.wikipedia.org/wiki/Программно-определяемая_сеть)) is an approach to network management in which the control plane is separated from the data forwarding plane.
 
@@ -16,7 +23,7 @@ This approach has the following advantages:
 - Simplified inventory of network elements. For example, you can automate the removal of objects upon failure or configure network state rebalancing.
 - Use of vendor-independent solutions for network management.
 
-SDN is a tool for managing overlay networks (a virtual network on top of a physical one) and the foundation of cloud infrastructure. SDN provides routing, traffic restriction rule management, and network connectivity between services. {var(cloud)} uses its own SDN solution — {linkto(#vnet-sdn-sprut)[text=Sprut]}.
+SDN is a tool for managing overlay networks (a virtual network on top of a physical one) and the foundation of cloud infrastructure. SDN provides routing, traffic restriction rule management, and network connectivity between services. VK Cloud uses its own SDN solution — [Sprut](#vnet-sdn-sprut).
 
 Using SDN allows for rapid configuration changes and resource migration within the infrastructure, which is a mandatory requirement for organizing a distributed infrastructure of 1000 or more servers.
 
@@ -28,13 +35,13 @@ SDN use cases:
 - Managing IP addresses in a project.
 - Configuring routing rules.
 
-![SDN in {var(cloud)} architecture](./assets/img_sdn_basis.png){params[noBorder=true]}
+<img src="./assets/img_sdn_basis.png" alt="SDN in VK Cloud architecture" class="pp-img--align-left pp-img-noBorder" />
 
-All services and products in the cloud architecture are connected to SDN, so it is important for {var(cloud)} to have a reliable, flexible, and fault-tolerant SDN solution.
+All services and products in the cloud architecture are connected to SDN, so it is important for VK Cloud to have a reliable, flexible, and fault-tolerant SDN solution.
 
-## {heading(Sprut)[id=vnet-sdn-sprut]}
+## Sprut {params[number=1.2;position=prefix;anchor=vnet-sdn-sprut]}
 
-_Sprut_ is {var(cloud)}'s proprietary development, created to replace {linkto(#vnet-sdn-neutron)[text=SDN Neutron]} and fully compatible with OpenStack Neutron API. All new projects use SDN Sprut; for older projects, [migration](../../../../cases/sprut-migration) is recommended, as SDN Neutron is being deprecated.
+_Sprut_ is VK Cloud's proprietary development, created to replace [SDN Neutron](#vnet-sdn-neutron) and fully compatible with OpenStack Neutron API. All new projects use SDN Sprut; for older projects, [migration](../../../../cases/sprut-migration) is recommended, as SDN Neutron is being deprecated.
 
 SDN Sprut ensures stable operation of networks and network functions on top of these networks at large scales.
 
@@ -48,13 +55,16 @@ Distinctive features of the SDN Sprut architecture:
 
 The diagram shows a comparison of the SDN Neutron and SDN Sprut architectures.
 
-![SDN Neutron and SDN Sprut architecture](./assets/neutron_vs_sprut.png){params[noBorder=true]}
+<img src="./assets/neutron_vs_sprut.png" alt="SDN Neutron and SDN Sprut architecture" class="pp-img--align-left pp-img-noBorder" />
 
-{note:info}
+<info>
+
+
 If you want to connect SDN Sprut to your project, contact [technical support](mailto:support@mcs.mail.ru).
 
 If you want to migrate your cloud resources to SDN Sprut, use the [migration documentation](../../../../cases/sprut-migration).
-{/note}
+
+</info>
 
 Additional materials about SDN Sprut:
   
@@ -64,9 +74,9 @@ Additional materials about SDN Sprut:
   - [How we wrote SDNs at VK Cloud](https://habr.com/ru/companies/vk/articles/763760/);
   - [How cloud networks work and how they differ from On-premise](https://habr.com/ru/company/vk/blog/656797/).
 
-## {heading(Neutron)[id=vnet-sdn-neutron]}
+## Neutron {params[number=1.3;position=prefix;anchor=vnet-sdn-neutron]}
 
-_Neutron_ is an SDN that is part of the OpenStack platform and integrated with its other components (VMs, storage, identity). SDN Neutron in {var(cloud)} is being deprecated and is not connected for new projects. SDN Neutron is also not used in the {linkto(../../../../intro/start/concepts/architecture#architecture-az)[text=availability zone]} `PA2`.
+_Neutron_ is an SDN that is part of the OpenStack platform and integrated with its other components (VMs, storage, identity). SDN Neutron in VK Cloud is being deprecated and is not connected for new projects. SDN Neutron is also not used in the [availability zone](../../../../intro/start/concepts/architecture#architecture-az) `PA2`.
 
 Features of the SDN Neutron architecture:
 
@@ -87,9 +97,9 @@ By default, the following network services are available in SDN Neutron:
 
 The diagram shows the architecture and workflow of SDN Neutron.
 
-![SDN Neutron architecture](./assets/neutron_arch.png){params[noBorder=true]}
+<img src="./assets/neutron_arch.png" alt="SDN Neutron architecture" class="pp-img--align-left pp-img-noBorder" />
 
-For a long time, {var(cloud)} used only SDN Neutron, which created the following problems and limitations:
+For a long time, VK Cloud used only SDN Neutron, which created the following problems and limitations:
 
 - The Neutron architecture is difficult to scale and does not allow efficient expansion of the cloud infrastructure.
 - The number of events grows due to the overly complex data plane (dataplane).
@@ -98,4 +108,4 @@ For a long time, {var(cloud)} used only SDN Neutron, which created the following
 - Many agents do not store their state and are poorly synchronized.
 - SDN Neutron handles large network rebuilds (full-sync) poorly.
 
-The solution to the scalability and reliability problems of SDN Neutron was the development of the proprietary {linkto(#vnet-sdn-sprut)[text=SDN Sprut]}.
+The solution to the scalability and reliability problems of SDN Neutron was the development of the proprietary [SDN Sprut](#vnet-sdn-sprut).

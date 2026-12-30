@@ -1,6 +1,13 @@
-# {heading(Backup configuration best practices)[id=backup-best-practices]}
+# Backup configuration best practices {params[number=1;position=prefix;anchor=backup-best-practices]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 Backup is not just insurance against data loss, but also a key element of business continuity strategy.
 
@@ -10,16 +17,16 @@ Proper backup settings help you:
 - optimize data storage costs through flexible strategies;
 - automate processes, eliminating the human factor.
 
-You can also {linkto(#backup-cost-manage)[text=additionally reduce backup costs]} by optimizing the Cloud Backup service settings.
+You can also [additionally reduce backup costs](#backup-cost-manage) by optimizing the Cloud Backup service settings.
 
 Backup configuration best practices involve a 4-step approach:
 
-1. {linkto(#backup-categorization)[text=Determining data criticality]}.
-2. {linkto(#backup-critical-data)[text=Configuring backups for critical data]}.
-3. {linkto(#backup-noncritical-data)[text=Configuring backups for non-critical data]}.
-4. {linkto(#backup-recovery-test)[text=Testing data recovery]}.
+1. [Determining data criticality](#backup-categorization).
+2. [Configuring backups for critical data](#backup-critical-data).
+3. [Configuring backups for non-critical data](#backup-noncritical-data).
+4. [Testing data recovery](#backup-recovery-test).
 
-## {heading(1. Determining data criticality)[id=backup-categorization]}
+## 1. Determining data criticality {params[number=1.1;position=prefix;anchor=backup-categorization]}
 
 Before configuring backups, divide your data into two categories:
 
@@ -33,11 +40,14 @@ Before configuring backups, divide your data into two categories:
 
 Dividing data into critical and non-critical allows you to save resources by using different backup and retention settings for more valuable and less valuable data.
 
-## {heading(2. Configuring backups for critical data)[id=backup-critical-data]}
+## 2. Configuring backups for critical data {params[number=1.2;position=prefix;anchor=backup-critical-data]}
 
-{note:info}
-Working with backup plans and managing backups is described in detail in the {linkto(../../instructions#backup-instructions)[text=step-by-step instructions]}.
-{/note}
+<info>
+
+
+Working with backup plans and managing backups is described in detail in the [step-by-step instructions](../../instructions#backup-instructions).
+
+</info>
 
 For critical data, maximum safety and the ability to restore such data to a specific point in time are important, so use both full and incremental backups, as well as a long-term data retention strategy.
 
@@ -54,9 +64,8 @@ For maximum protection of critical data, use:
   - Monthly copies — 12 months.
   - Yearly copies — 5 years (for example, for compliance checks).
 
-{ifdef(public)}
 
-### {heading(Database backup specifics)[id=backup-critical-data-db]}
+### Database backup specifics {params[number=1.2.1;position=prefix;anchor=backup-critical-data-db]}
 
 Data in a DB is constantly updated, so it is important to be able to restore it to a specific point in time. For this, recovery is performed not only for DB files, but also for the latest transactions.
 
@@ -66,27 +75,29 @@ For DBMSs (PostgreSQL, MySQL, etc.), the following are important:
 - Storing transaction logs — a mandatory requirement for PITR.
 - Copy frequency — for high-load DBs, create incremental copies every 3 hours.
 
-{linkto(../../instructions/create-backup-plan#backup-plan-create-db)[text=Create]} a plan for a DBMS with incremental copying and retention according to the {linkto(../gfs-backup#backup-gfs)[text=GFS strategy]}. {linkto(../../instructions/point-in-time-recovery-pitr#backup-pitr)[text=Create a PITR plan]} for PostgreSQL to minimize losses and speed up recovery.
-{/ifdef}
+[Create](../../instructions/create-backup-plan#backup-plan-create-db) a plan for a DBMS with incremental copying and retention according to the [GFS strategy](../gfs-backup#backup-gfs). [Create a PITR plan](../../instructions/point-in-time-recovery-pitr#backup-pitr) for PostgreSQL to minimize losses and speed up recovery.
 
-## {heading(3. Configuring backups for non-critical data)[id=backup-noncritical-data]}
+## 3. Configuring backups for non-critical data {params[number=1.3;position=prefix;anchor=backup-noncritical-data]}
 
-{note:info}
-Working with backup plans and managing backups is described in detail in the {linkto(../../instructions#backup-instructions)[text=step-by-step instructions]}.
-{/note}
+<info>
+
+
+Working with backup plans and managing backups is described in detail in the [step-by-step instructions](../../instructions#backup-instructions).
+
+</info>
 
 For non-critical data, you can use more economical backup and retention strategies, slightly reducing the reliability and speed of data recovery from a backup.
 
 To save resources:
 
-- Use the {linkto(../forward-incremental#backup-forward-incremental)[text=backup limit strategy]} — when the limit is exceeded, old copies will be deleted automatically. It is optimal to keep at least 3 full copies at a time.
+- Use the [backup limit strategy](../forward-incremental#backup-forward-incremental) — when the limit is exceeded, old copies will be deleted automatically. It is optimal to keep at least 3 full copies at a time.
 - Use incremental copies — they take up less space, but recovering data from such a copy will take longer.
 
-{linkto(../../instructions/create-backup-plan#backup-plan-create-db)[text=Create]} a plan with incremental copying and, when creating it, limit the number of full copies to reduce costs while retaining as much data as possible.
+[Create](../../instructions/create-backup-plan#backup-plan-create-db) a plan with incremental copying and, when creating it, limit the number of full copies to reduce costs while retaining as much data as possible.
 
-## {heading(4. Testing data recovery)[id=backup-recovery-test]}
+## 4. Testing data recovery {params[number=1.4;position=prefix;anchor=backup-recovery-test]}
 
-Backups are useless if they cannot be restored. Once a quarter, test the {linkto(../../instructions/restore-from-backup#backup-restore)[text=recovery]} of critical data. Check the recovery of non-critical data as needed — in cases where you have doubts about the success of a backup.
+Backups are useless if they cannot be restored. Once a quarter, test the [recovery](../../instructions/restore-from-backup#backup-restore) of critical data. Check the recovery of non-critical data as needed — in cases where you have doubts about the success of a backup.
 
 When restoring, verify:
 
@@ -94,52 +105,55 @@ When restoring, verify:
 - that the recovery time meets your RTO;
 - that services are operational after recovery.
 
-## {heading(Comparison of recommendations for different data categories)[id=backup-comparison]}
+## Comparison of recommendations for different data categories {params[number=1.5;position=prefix;anchor=backup-comparison]}
 
-{ifdef(private-pdf,private-pg-pdf,private-cert)}
-{linkto(#tab_best_practices)[text=Table %number]} provides a comparison of recommendations for critical and non-critical data.
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Parameter</th>
+<th class="tableblock halign-left valign-top"> Critical data</th>
+<th class="tableblock halign-left valign-top"> Non-critical data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Copy type</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Both full and incremental are mandatory</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Full copies are mandatory, incremental — as needed</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Retention strategy</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> GFS (4/12/5)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Limit on full copies: from 3 full copies at a time</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PITR</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Enabled for PostgreSQL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Testing frequency</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Every 3 months</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> As needed</p></td>
+</tr>
+</tbody>
+</table>
 
-{caption(Table {counter(table)[id=numb_tab_best_practices]} — Comparison of recommendations for different data categories)[align=right;position=above;id=tab_best_practices;number={const(numb_tab_best_practices)}]}{/ifdef}
-[cols="1,2,2", options="header"]
-|===
-| Parameter
-| Critical data
-| Non-critical data
+By configuring backups according to these rules, you will get reliable data protection without overpaying. All settings can be [changed](../../instructions/manage-backup-plan#backup-plan-edit) at any time in the VK Cloud dashboard.
 
-| Copy type
-| Both full and incremental are mandatory
-| Full copies are mandatory, incremental — as needed
+## How to reduce service usage costs {params[number=1.6;position=prefix;anchor=backup-cost-manage]}
 
-| Retention strategy
-| GFS (4/12/5)
-| Limit on full copies: from 3 full copies at a time
-
-{ifdef(public)}
-| PITR
-| Enabled for PostgreSQL
-| ![](../../../../assets/no.svg "inline")
-{/ifdef}
-
-| Testing frequency
-| Every 3 months
-| As needed
-
-|===
-{ifdef(private-pdf,private-pg-pdf,private-cert)}
-{/caption}{/ifdef}
-
-By configuring backups according to these rules, you will get reliable data protection{ifdef(public)} without overpaying{/ifdef}. All settings can be {linkto(../../instructions/manage-backup-plan#backup-plan-edit)[text=changed]} at any time in the {var(cloud)} dashboard.
-
-## {heading(How to reduce service usage costs)[id=backup-cost-manage]}
-
-- Keep track of the relevance of {linkto(../../instructions/create-backup-copy#backup-copy-create)[text=manual]} backups and delete unnecessary ones.
-- When {linkto(../../instructions/create-backup-plan#backup-plan-create)[text=configuring]} a backup plan, reduce the number of days on which it runs.
-- Use incremental copies for {linkto(#backup-noncritical-data)[text=non-critical]} data.
+- Keep track of the relevance of [manual](../../instructions/create-backup-copy#backup-copy-create) backups and delete unnecessary ones.
+- When [configuring](../../instructions/create-backup-plan#backup-plan-create) a backup plan, reduce the number of days on which it runs.
+- Use incremental copies for [non-critical](#backup-noncritical-data) data.
 - Choose a more optimal backup retention strategy:
 
-  - Deleting copies after a certain period using the {linkto(../gfs-backup#backup-gfs)[text=GFS strategy]}.
-  - A fixed {linkto(../forward-incremental#backup-forward-incremental)[text=limit]} on the number of backups, upon exceeding which old copies will be deleted automatically.
+  - Deleting copies after a certain period using the [GFS strategy](../gfs-backup#backup-gfs).
+  - A fixed [limit](../forward-incremental#backup-forward-incremental) on the number of backups, upon exceeding which old copies will be deleted automatically.
 
-{ifdef(public)}
-- Use {linkto(/en/storage/backups/concepts/blocked-backup#backup-blocked)[text=deletion protection]} only when necessary. The longer deletion protection is active, the longer the copy retention period and the larger the data volume, which increases storage costs.
-{/ifdef}
+- Use [deletion protection](/en/storage/backups/concepts/blocked-backup#backup-blocked) only when necessary. The longer deletion protection is active, the longer the copy retention period and the larger the data volume, which increases storage costs.

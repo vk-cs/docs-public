@@ -1,5 +1,3 @@
-# {heading(Концепции)[id=vnet-concepts]}
+# Концепции {params[number=1;position=prefix;anchor=vnet-concepts]}
 
-{ifdef(public)}
-Подробное описание принципов функционирования и устройства сетевых сервисов {var(cloud)}.
-{/ifdef}
+Подробное описание принципов функционирования и устройства сетевых сервисов VK Cloud.

@@ -9,7 +9,7 @@ This article shows an example of changing the IP addresses of DNS servers that a
 1. On the **General Information** tab, find out the name of the network and subnet where the cluster is located.
 1. Contact your DNS provider for the IP addresses of the DNS servers that should be used instead of those assigned to the cluster.
 
-## {counter(dns)}. Change DNS server addresses in network settings
+## 1. Change DNS server addresses in network settings
 
 1. Get the ID of the subnet you want to edit:
 
@@ -37,7 +37,7 @@ This article shows an example of changing the IP addresses of DNS servers that a
    openstack subnet set --dns-nameserver <DNS_ADDRESS_1> --dns-nameserver <DNS_ADDRESS_2> --dns-nameserver <DNS_ADDRESS_3> <SUBNET_ID>
    ```
 
-## {counter(dns)}. Reboot the cluster
+## 2. Reboot the cluster
 
 To apply the changes:
 
@@ -45,10 +45,12 @@ To apply the changes:
 
 1. [Start](/en/kubernetes/k8s/instructions/manage-cluster) the cluster again and wait for all nodes to initialize.
 
-{note:warn}
+<warn>
+
+
 
 Rebooting causes temporary unavailability of services on the cluster. Stop and start the cluster during off-peak hours.
 
-{/note}
+</warn>
 
 When the cluster starts, all its nodes will receive updated DNS settings.

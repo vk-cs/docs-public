@@ -2,25 +2,32 @@
 
 For more details on Cluster Autoscaler and how to use it, refer to its [official documentation](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md). 
 
-## {heading(Before you begin)[id=prepare]}
+## Before you begin {params[anchor=prepare]}
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 1. [Install and configure](/en/kubernetes/mk8s/connect/kubectl) `kubectl` if not done so already.
 1. [Connect](/en/kubernetes/mk8s/connect/kubectl#connect) to the cluster via `kubectl`.
 
-## {heading({counter(log)}. Identify Cluster Autoscaler pod)[id=review]}
+## 1. Identify Cluster Autoscaler pod {params[anchor=review]}
 
 To identify which pod is the Cluster Autoscaler pod, use one of the following methods and search for the pod with the name that contains `cluster-autoscaler`:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>kubectl</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 [View](/en/kubernetes/mk8s/instructions/manage-resources#view-resources) the list of pods in your cluster via your VK Cloud management console.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(kubectl)}
+
 
 View the list of pods in the cluster in the `kube-system` namespace using the command:
 
@@ -28,11 +35,10 @@ View the list of pods in the cluster in the `kube-system` namespace using the co
    kubectl get pods -n kube-system | grep cluster-autoscaler
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {counter(log)}. Review Cluster Autoscaler logs
+## 2. Review Cluster Autoscaler logs
 
 Run the command: 
 
@@ -46,7 +52,7 @@ To monitor the logs in real time, add the `-f` option before the pod name:
 kubectl logs -f <POD_NAME> -n kube-system
 ```
 
-## {counter(log)}. Review cluster events
+## 3. Review cluster events
 
 1. Get information about the events happening in the cluster:
    
@@ -62,6 +68,10 @@ kubectl logs -f <POD_NAME> -n kube-system
 
 For more details on working with events, refer to the [official Kubernetes documentation](https://kubernetes.io/docs/reference/kubectl/generated/kubectl_events/).
 
-## {heading(Delete unused resources)[id=delete]}
+## Delete unused resources {params[anchor=delete]}
 
-{include(/en/_includes/_delete-test-cluster.md)}
+
+A running cluster consumes computing resources and is charged accordingly. If you created it for testing purposes and no longer need it:
+
+- [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) it to use it later.
+- [Delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

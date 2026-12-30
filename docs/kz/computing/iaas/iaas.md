@@ -1,4 +1,4 @@
-# {heading(Cloud Servers)[id=iaas]}
+# Cloud Servers {params[number=1;position=prefix;anchor=iaas]}
 
 Cloud Servers — пайдаланушыларға бұлтты серверлер мен деректерді сақтау жүйелерін (СХД) ұсынатын бұлтты есептеулер сервисі.
 

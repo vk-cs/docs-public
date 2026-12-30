@@ -1,47 +1,65 @@
-# {heading(HAMi)[id=mk8s-install-advanced-hami]}
+# HAMi {params[number=1;position=prefix;anchor=mk8s-install-advanced-hami]}
 
-{note:warn}
-Для работы аддона требуется Kubernetes {linkto(../../../../concepts/versions/version-support#mk8s-version-support)[text=версии 1.33]} или новее.
-{/note}
+<warn>
 
-## {heading(Подготовительные шаги)[id=mk8s-install-advanced-hami-prep]}
 
-{include(/ru/_includes/_addon-prep.md)}
+Для работы аддона требуется Kubernetes [версии 1.33](../../../../concepts/versions/version-support#mk8s-version-support) или новее.
 
-## {heading(Установка аддона)[id=mk8s-install-advanced-hami-install]}
+</warn>
 
-Аддон {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-hami)[text=HAMi]} работает на {linkto(../../../../concepts/flavors#mk8s-flavors-gpu)[text=worker-узлах с GPU]} , поэтому для него доступна только {linkto(../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features)[text=установка на выделенные узлы]}. Чтобы добавить worker-узлы с GPU в кластер, сначала подключите сервис {linkto(../../../../../../computing/gpu/concepts/about#gpu-about)[text=Cloud GPU]}.
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mk8s-install-advanced-hami-prep]}
+
+
+1. Ознакомьтесь с [системными требованиями](../../../../concepts/addons-and-settings/addons#k8s-addons-available) аддона, чтобы убедиться, что у вас достаточно ресурсов для его установки.
+
+1. (Опционально) [Выполните ручное масштабирование](../../../scale#k8s-instructions-scale-vertical-worker-nodes) групп worker-узлов или [настройте автоматическое масштабирование](../../../scale#k8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Установка аддона {params[number=1.2;position=prefix;anchor=mk8s-install-advanced-hami-install]}
+
+Аддон [HAMi](../../../../concepts/addons-and-settings/addons#mk8s-addons-hami) работает на [worker-узлах с GPU](../../../../concepts/flavors#mk8s-flavors-gpu) , поэтому для него доступна только [установка на выделенные узлы](../../../../concepts/addons-and-settings/addons#mk8s-addons-install-features). Чтобы добавить worker-узлы с GPU в кластер, сначала подключите сервис [Cloud GPU](../../../../../../computing/gpu/concepts/about#gpu-about).
 
 1. Подготовьте выделенную группу worker-узлов для установки аддона, если это еще не сделано:
 
-   {tabs}
-   {tab(Личный кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-    1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+    1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
     1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
     1. Найдите в списке нужный кластер.
 
     1. Убедитесь, что в кластере есть выделенная группа worker-узлов с GPU, на которых будут размещаться аддоны.
 
-       Если такой группы нет — {linkto(../../../manage-node-group#mk8s-manage-node-group-add-group)[text=добавьте ее]}.
+       Если такой группы нет — [добавьте ее](../../../manage-node-group#mk8s-manage-node-group-add-group).
 
-    1. (Опционально) Если на узлах с GPU должны выполняться только те процессы, которые требуют ресурсов GPU, {linkto(../../../manage-node-group#mk8s-manage-node-group-labels-taints)[text=задайте]} ограничение (taint) для этой группы узлов, указав:
+    1. (Опционально) Если на узлах с GPU должны выполняться только те процессы, которые требуют ресурсов GPU, [задайте](../../../manage-node-group#mk8s-manage-node-group-labels-taints) ограничение (taint) для этой группы узлов, указав:
 
         - эффект `NoSchedule`;
         - ключ `nvidia.com/gpu`;
         - значение `gpu`.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Установите аддон:
 
-   {tabs}
-   {tab(Личный кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Личный кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
-    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-    1. {linkto(../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный кластер.
+    1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+    1. [Выберите проект](../../../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
     1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
     1. Нажмите на имя нужного кластера.
     1. Перейдите на вкладку **Аддоны**.
@@ -51,27 +69,36 @@
         - выбранную версию;
         - название приложения;
         - название пространства имен, куда будет установлен аддон;
-        - {linkto(#mk8s-install-advanced-hami-edit-code)[text=код настройки аддона]}.
+        - [код настройки аддона](#mk8s-install-advanced-hami-edit-code).
        
-          {note:warn}
+          <warn>
+
+          
           Некорректно заданный код настройки может привести к ошибкам при установке или неработоспособности аддона.
-          {/note}
+          
+
+          </warn>
 
     1. Нажмите кнопку **Установить аддон**.
 
        Начнется установка аддона в кластер. Этот процесс может занять длительное время.
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Опционально) [Познакомьтесь с официальной документацией по работе с HAMi](https://project-hami.io/docs/).
 
-## {heading(Редактирование кода настройки аддона при установке)[id=mk8s-install-advanced-hami-edit-code]}
+## Редактирование кода настройки аддона при установке {params[number=1.3;position=prefix;anchor=mk8s-install-advanced-hami-edit-code]}
 
 Полный код настройки аддона вместе с описанием полей доступен на [GitHub](https://github.com/Project-HAMi/HAMi/blob/master/charts/hami/values.yaml). 
 
-{note:err}
+<err>
+
+
 Не удаляйте поле `"mcs.mail.ru/gpu-exists"` и его значение `true`.
-{/note}
+
+</err>
 
 После редактирования кода продолжите установку аддона.

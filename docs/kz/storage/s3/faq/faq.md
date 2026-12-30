@@ -1,8 +1,17 @@
-# {heading(Сұрақ-жауаптар)[id=s3-faq]}
+# Сұрақ-жауаптар {params[number=1;position=prefix;anchor=s3-faq]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{cut({var(s3)} қызметіндегі сұраулар шегі қандай?)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<details>
+<summary>VK Object Storage қызметіндегі сұраулар шегі қандай?</summary>
+
 Бакетке сұраулар санына шектеу:
 
 - Қарапайым сұраулар — секундына 1000 сұраудан аспайды.
@@ -10,13 +19,15 @@
 
 Сұраулар шегі әр бакет үшін бөлек белгіленген. Егер сұраулар саны шектен асса, қызмет `503` HTTP жауап кодын қайтарады.
 
-{linkto(../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3)[text={var(s3)} қызметінің шектері]} туралы толығырақ.
-{/cut}
+[VK Object Storage қызметінің шектері](../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3) туралы толығырақ.
+</details>
 
-{cut({var(s3)} бакетінің жалпы өлшемін қалай көруге болады?)}
+<details>
+<summary>VK Object Storage бакетінің жалпы өлшемін қалай көруге болады?</summary>
+
 Бакеттің жалпы өлшемін AWS CLI көмегімен көруге болады:
 
-1. Егер әлі орнатылмаса, {linkto(../connect/s3-cli#s3-connect-cli)[text=AWS CLI]} орнатыңыз және баптаңыз.
+1. Егер әлі орнатылмаса, [AWS CLI](../connect/s3-cli#s3-connect-cli) орнатыңыз және баптаңыз.
 1. Консольде команданы орындаңыз:
 
    ```console
@@ -25,87 +36,100 @@
    Мұнда:
 
    - `<ИМЯ_БАКЕТА>` — жалпы өлшемін көру қажет бакеттің атауы.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — {var(s3)} эндпойнтінің адресі. Аккаунттың {linkto(../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=өңіріне]} сәйкес болуы тиіс:
+   - `<ENDPOINT_URL>` — VK Object Storage эндпойнтінің адресі. Аккаунттың [өңіріне](../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) сәйкес болуы тиіс:
 
      - `https://hb.vkcloud-storage.ru` немесе `https://hb.ru-msk.vkcloud-storage.ru` — Мәскеу өңірі үшін;
      - `https://hb.kz-ast.vkcloud-storage.ru` — Қазақстан өңірі үшін.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — қызметті орнату кезінде көрсетілген домендік атауы бар сілтеме.
-     {/ifdef}
+     
 
    Бакеттің жалпы өлшемі команданың жауабында `Total Size` өрісінде көрсетіледі.
-{/cut}
+</details>
 
-{cut(Жойылған объектілер мен бакеттерді қалпына келтіруге бола ма?)}
+<details>
+<summary>Жойылған объектілер мен бакеттерді қалпына келтіруге бола ма?</summary>
+
 Объектілер мен бакеттер қайтарылмайтын түрде жойылады. Оларды техникалық қолдау қызметі арқылы да қалпына келтіру мүмкін емес.
 
-Объектілерді жоюдан қорғау үшін {linkto(../concepts/versioning#s3-concepts-versioning)[text=версиялау]} және {linkto(../concepts/objects-lock#s3-concepts-object-lock)[text=объектілерді блоктау]} мүмкіндіктерін пайдаланыңыз. 
-{/cut}
+Объектілерді жоюдан қорғау үшін [версиялау](../concepts/versioning#s3-concepts-versioning) және [объектілерді блоктау](../concepts/objects-lock#s3-concepts-object-lock) мүмкіндіктерін пайдаланыңыз. 
+</details>
 
 {cut(Объектілерді версиялау қолданыла ма?)
-Иә, қолданылады. {linkto(../concepts/versioning#s3-concepts-versioning)[text={var(s3)} бакеттеріндегі объектілерді версиялау туралы толығырақ]}.
+Иә, қолданылады. [VK Object Storage бакеттеріндегі объектілерді версиялау туралы толығырақ](../concepts/versioning#s3-concepts-versioning).
 {/cut}
 
-{cut({var(s3)} қандай AWS S3 API әдістерін қолдайды?)}
+<details>
+<summary>VK Object Storage қандай AWS S3 API әдістерін қолдайды?</summary>
 
-Іске асырылған AWS S3 API әдістерінің тізімі {linkto(../concepts/features#s3-concepts-features-s3-api)[text=%text]} бөлімінде келтірілген.
 
-{var(s3)} қызметінде іске асырылмаған AWS S3 API әдістері XML форматындағы `NotImplemented` S3-үйлесімді қате жауабын қайтарады.
+Іске асырылған AWS S3 API әдістерінің тізімі [API пайдалану](../concepts/features#s3-concepts-features-s3-api) бөлімінде келтірілген.
 
-{/cut}
+VK Object Storage қызметінде іске асырылмаған AWS S3 API әдістері XML форматындағы `NotImplemented` S3-үйлесімді қате жауабын қайтарады.
+</details>
 
-{cut(Бакеттер мен объектілерге қолжетімділікті қалай басқаруға болады?)}
+<details>
+<summary>Бакеттер мен объектілерге қолжетімділікті қалай басқаруға болады?</summary>
 
-Пайдаланушылардың бакеттер мен объектілерге қолжетімділігін басқару үшін қолжетімділік саясаттарын {linkto(../instructions/access-management/bucket-policy#s3-instructions-bucket-policy)[text=баптаңыз]}. Қажет болған жағдайда қосымша ACL {linkto(../instructions/access-management/acl#s3-instructions-acl)[text=баптаңыз]}.
 
-API, CLI немесе Terraform көмегімен бакеттер мен объектілерге қолжетімділік алу үшін {var(s3)} аккаунтын және қолжетімділік кілттерін {linkto(../instructions/access-management/access-keys#s3-instructions-access-keys)[text=жасаңыз]}.
+Пайдаланушылардың бакеттер мен объектілерге қолжетімділігін басқару үшін қолжетімділік саясаттарын [баптаңыз](../instructions/access-management/bucket-policy#s3-instructions-bucket-policy). Қажет болған жағдайда қосымша ACL [баптаңыз](../instructions/access-management/acl#s3-instructions-acl).
 
-{/cut}
+API, CLI немесе Terraform көмегімен бакеттер мен объектілерге қолжетімділік алу үшін VK Object Storage аккаунтын және қолжетімділік кілттерін [жасаңыз](../instructions/access-management/access-keys#s3-instructions-access-keys).
+</details>
 
-{cut(Бакеттегі жеке каталогқа қолжетімділікті шектеуге бола ма?)}
+<details>
+<summary>Бакеттегі жеке каталогқа қолжетімділікті шектеуге бола ма?</summary>
+
 Иә, болады. Мұндай қолжетімділік белгілі бір префиксі бар объектілерге бапталады:
 
-- {linkto(../instructions/access-management/bucket-keys#s3-instructions-bucket-keys)[text=префикстік кілтті қосыңыз]} және оны {var(s3)} аккаунтының орнына пайдаланыңыз;
-- қолжетімділік саясаттарын {linkto(../instructions/access-management/bucket-policy#s3-instructions-bucket-policy)[text=баптаңыз]}.
-{/cut}
+- [префикстік кілтті қосыңыз](../instructions/access-management/bucket-keys#s3-instructions-bucket-keys) және оны VK Object Storage аккаунтының орнына пайдаланыңыз;
+- қолжетімділік саясаттарын [баптаңыз](../instructions/access-management/bucket-policy#s3-instructions-bucket-policy).
+</details>
 
-{cut(Бакет объектілерінің резервтік көшірмесін жасауға бола ма?)}
-Иә, болады. Бакет объектілерінің резервтік көшірмесін жасау үшін тағы бір бакет жасаңыз және бастапқы бакеттің барлық объектілерін оған көшіріңіз, мысалы, {linkto(../instructions/objects/manage-object#s3-instructions-manage-object-copy)[text=AWS CLI]} немесе {linkto(../connect/s3-file-managers#s3-connect-file-managers)[text=файлдық менеджер]} көмегімен.
+<details>
+<summary>Бакет объектілерінің резервтік көшірмесін жасауға бола ма?</summary>
 
-Деректерді резервтік көшірмелеу {var(s3)} функциялары арқылы орындалады және жеке қызмет ретінде ұсынылмайды.
-{/cut}
+Иә, болады. Бакет объектілерінің резервтік көшірмесін жасау үшін тағы бір бакет жасаңыз және бастапқы бакеттің барлық объектілерін оған көшіріңіз, мысалы, [AWS CLI](../instructions/objects/manage-object#s3-instructions-manage-object-copy) немесе [файлдық менеджер](../connect/s3-file-managers#s3-connect-file-managers) көмегімен.
 
-{cut(Бакетке SSL-сертификатын қалай орнатуға болады?)}
+Деректерді резервтік көшірмелеу VK Object Storage функциялары арқылы орындалады және жеке қызмет ретінде ұсынылмайды.
+</details>
+
+<details>
+<summary>Бакетке SSL-сертификатын қалай орнатуға болады?</summary>
+
 SSL-сертификатын орнату үшін [техникалық қолдау қызметіне](/kz/contacts) жүгініңіз:
 
 - [Let’s Encrypt](https://letsencrypt.org/ru) сертификатын орнату үшін сұрауда бакеттің атауын немесе идентификаторын және ол байланысқан доменді көрсетіңіз. 
 - Өз SSL-сертификатыңызды орнату үшін сұрауда бакеттің атауын немесе идентификаторын, ол байланысқан доменді көрсетіңіз және сұрауға сертификат пен жеке кілті бар мұрағатты қосыңыз. Бакет байланысқан доменнің атауы RFC 1123 форматында болуы тиіс.
 
-  {linkto(../instructions/buckets/manage-bucket#s3-instructions-manage-bucket)[text=Бакет туралы ақпаратты қалай көруге болады]}.
+  [Бакет туралы ақпаратты қалай көруге болады](../instructions/buckets/manage-bucket#s3-instructions-manage-bucket).
+</details>
 
-{/cut}
+<details>
+<summary>Бакетке байланысқан бірнеше домендік атауларға SSL-сертификаттарын шығаруға бола ма?</summary>
 
-{cut(Бакетке байланысқан бірнеше домендік атауларға SSL-сертификаттарын шығаруға бола ма?)}
 
 Иә, әр домен үшін жеке сертификат шығарылады.
-{/cut}
+</details>
 
-{cut(Объектілік қоймада қандай деректерді сақтауға болады?)}
+<details>
+<summary>Объектілік қоймада қандай деректерді сақтауға болады?</summary>
+
 Объектілік қоймада деректерді кез келген форматта сақтауға болады, мысалы, медиафайлдар, резервтік көшірмелер, BigData деректер жиындары, логтар.
-{/cut}
+</details>
 
-{cut(Объектілік қойманы басқару үшін қандай файлдық менеджерлерді пайдалануға болады?)}
+<details>
+<summary>Объектілік қойманы басқару үшін қандай файлдық менеджерлерді пайдалануға болады?</summary>
+
 Қолданылатын файлдық менеджерлер:
 
-- {linkto(../connect/s3-file-managers#s3-connect-file-managers-cyberduck)[text=CyberDuck]},
-- {linkto(../connect/s3-file-managers#s3-connect-file-managers-winscp)[text=WinSCP]},
-- {linkto(../connect/s3-file-managers#s3-connect-file-managers-disk-o)[text=Диск-О:]},
-- {linkto(../connect/s3-file-managers#s3-connect-file-managers-s3fs)[text=s3fs]}.
-{/cut}
+- [CyberDuck](../connect/s3-file-managers#s3-connect-file-managers-cyberduck),
+- [WinSCP](../connect/s3-file-managers#s3-connect-file-managers-winscp),
+- [Диск-О:](../connect/s3-file-managers#s3-connect-file-managers-disk-o),
+- [s3fs](../connect/s3-file-managers#s3-connect-file-managers-s3fs).
+</details>
 
-{cut(Объектілік қойманың құны нене байланысты?)}
+<details>
+<summary>Объектілік қойманың құны нене байланысты?</summary>
+
 Объектілік қойманың құнына мыналар әсер етеді:
 
 - шығатын трафик көлемі;
@@ -113,111 +137,135 @@ SSL-сертификатын орнату үшін [техникалық қол�
 
 Кіретін трафик пен бос бакеттер тарифтеленбейді. Төлем секундтық есеппен шығарылады және әр ағымдағы есептік кезең үшін алынады.
 
-Шығындарды оңтайландыру үшін ең қолайлы {linkto(../concepts/about#s3-concepts-about-storage-class)[text=сақтау сыныбын]} таңдаңыз. Егер бакет объектілеріне жиі қолжетімділік қажет болса, `Hotbox` сақтау сыныбын пайдаланыңыз. Егер сирек қолжетімділікті қажет ететін деректердің ауқымды көлемін сақтау қажет болса, `Icebox` сақтау сыныбын пайдаланыңыз. Өзекті бағалар [прайс-листте](https://cloud.vk.ru/pricelist) орналастырылған.
-{/cut}
+Шығындарды оңтайландыру үшін ең қолайлы [сақтау сыныбын](../concepts/about#s3-concepts-about-storage-class) таңдаңыз. Егер бакет объектілеріне жиі қолжетімділік қажет болса, `Hotbox` сақтау сыныбын пайдаланыңыз. Егер сирек қолжетімділікті қажет ететін деректердің ауқымды көлемін сақтау қажет болса, `Icebox` сақтау сыныбын пайдаланыңыз. Өзекті бағалар [прайс-листте](https://cloud.vk.ru/pricelist) орналастырылған.
+</details>
 
-{cut(Бір жобада қанша бакет жасауға болады?)}
+<details>
+<summary>Бір жобада қанша бакет жасауға болады?</summary>
+
 Бір жобада 100 бакеттен аспайтын бакет жасауға болады.
 
-{linkto(../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3)[text={var(s3)} қызметінің шектері]} туралы толығырақ.
-{/cut}
+[VK Object Storage қызметінің шектері](../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3) туралы толығырақ.
+</details>
 
-{cut(Бакет қанша объектіні қамтуы мүмкін?)}
+<details>
+<summary>Бакет қанша объектіні қамтуы мүмкін?</summary>
+
 Бакеттегі объектілер санына шектеулер жоқ.
 
-{linkto(../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3)[text={var(s3)} қызметінің шектері]} туралы толығырақ.
+[VK Object Storage қызметінің шектері](../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3) туралы толығырақ.
+</details>
 
-{/cut}
+<details>
+<summary>Бір сұрауда VK Object Storage қызметінен бакеттен қанша объектіні сұрауға болады?</summary>
 
-{cut(Бір сұрауда {var(s3)} қызметінен бакеттен қанша объектіні сұрауға болады?)}
 
 1000 объект.
 
-{linkto(../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3)[text={var(s3)} қызметінің шектері]} туралы толығырақ.
+[VK Object Storage қызметінің шектері](../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3) туралы толығырақ.
+</details>
 
-{/cut}
+<details>
+<summary>Объектілерді құрамдас жүктеу кезінде ағындар санына шектеулер бар ма?</summary>
 
-{cut(Объектілерді құрамдас жүктеу кезінде ағындар санына шектеулер бар ма?)}
 
-{linkto(../concepts/features#s3-concepts-features-object-uploading)[text=Объектілерді құрамдас жүктеу]} кезінде мұндай шектеулер жоқ, бірақ объектіні максималды өлшемдегі бөліктерге (32 ГБ) бөлу ұсынылмайды. Объектілерді 20–200 МБ өлшемді бөліктерге бөліңіз.
+[Объектілерді құрамдас жүктеу](../concepts/features#s3-concepts-features-object-uploading) кезінде мұндай шектеулер жоқ, бірақ объектіні максималды өлшемдегі бөліктерге (32 ГБ) бөлу ұсынылмайды. Объектілерді 20–200 МБ өлшемді бөліктерге бөліңіз.
+</details>
 
-{/cut}
+<details>
+<summary>VK Object Storage қызметінде қанша аккаунт жасауға болады?</summary>
 
-{cut({var(s3)} қызметінде қанша аккаунт жасауға болады?)}
 Бір жобада 25 аккаунттан аспайтын аккаунт жасауға болады.
 
-{linkto(../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3)[text={var(s3)} қызметінің шектері]} туралы толығырақ.
-{/cut}
+[VK Object Storage қызметінің шектері](../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3) туралы толығырақ.
+</details>
 
-{cut(Қандай сақтау түрлері бар?)}
+<details>
+<summary>Қандай сақтау түрлері бар?</summary>
+
 Үш сақтау сыныбы қолданылады: `Hotbox`, `Icebox` және `BackupBucket`.
 
-{linkto(../concepts/about#s3-concepts-about-storage-class)[text=Бакеттің сақтау сыныптары]} туралы толығырақ.
-{/cut}
+[Бакеттің сақтау сыныптары](../concepts/about#s3-concepts-about-storage-class) туралы толығырақ.
+</details>
 
-{cut(2 ТБ-дан үлкен объектілерді жүктеуге бола ма?)}
-Иә, бірақ тек {linkto(../instructions/objects/upload-object#s3-instructions-upload-object-multipart)[text=құрамдас жүктеу]} арқылы. Өлшемі 32 ГБ-дан үлкен объектілер үшін бакетке жүктеудің басқа тәсілдері қолжетімсіз.
-{/cut}
+<details>
+<summary>2 ТБ-дан үлкен объектілерді жүктеуге бола ма?</summary>
+
+Иә, бірақ тек [құрамдас жүктеу](../instructions/objects/upload-object#s3-instructions-upload-object-multipart) арқылы. Өлшемі 32 ГБ-дан үлкен объектілер үшін бакетке жүктеудің басқа тәсілдері қолжетімсіз.
+</details>
 
 {cut(Бакеттегі объектілер саны мен оған жаңа объектілерді жүктеу жылдамдығы арасында тәуелділік бар ма?)
 Мұндай тәуелділік жоқ. Жүктеу жылдамдығы тек провайдердің өткізу қабілеттілігіне байланысты.
 {/cut}
 
-{cut({var(s3)} қызметінде объектілерді бакетке жүктеу жылдамдығы қандай?)}
+<details>
+<summary>VK Object Storage қызметінде объектілерді бакетке жүктеу жылдамдығы қандай?</summary>
+
 
 Объектілерді бакетке жүктеу жылдамдығы провайдердің өткізу қабілеттілігіне байланысты. Жалпы жағдайда бір ағын шеңберінде мына мәндерге бағдарлануға болады:
 
 - 1 ГБ өлшемдегі объект үшін шамамен 100 Мбит/с;
 - әрқайсысы 3 МБ объектілер жиыны үшін 80–100 Мбит/с.
+</details>
 
-{/cut}
+<details>
+<summary>Әрекеттер журналын алуға бола ма?</summary>
 
-{cut(Әрекеттер журналын алуға бола ма?)}
 Иә, болады. Мәселелерді диагностикалау немесе есептеулерді тексеру үшін әрекеттер журналын алу қажет болса, [техникалық қолдау қызметіне](/kz/contacts) жүгініңіз.
-{/cut}
+</details>
 
-{cut(Объект бакеттен қолжетімділік құқықтарын мұра ала ма?)}
+<details>
+<summary>Объект бакеттен қолжетімділік құқықтарын мұра ала ма?</summary>
 
-Жоқ, {var(s3)} қызметінде бакеттен объектіге қолжетімділік құқықтарын мұра беру жоқ.
 
-{linkto(../concepts/access/s3-acl#s3-concepts-acl)[text=Объектіге қолжетімділік құқықтарын тағайындау]} туралы толығырақ.
+Жоқ, VK Object Storage қызметінде бакеттен объектіге қолжетімділік құқықтарын мұра беру жоқ.
 
-{/cut}
+[Объектіге қолжетімділік құқықтарын тағайындау](../concepts/access/s3-acl#s3-concepts-acl) туралы толығырақ.
+</details>
 
-{cut(Бакеттегі барлық объектілерге қолжетімділік деңгейін қалай өзгертуге болады?)}
-Бакеттегі немесе оның каталогіндегі барлық объектілерге қолжетімділік деңгейін {linkto(../instructions/objects/manage-object#s3-instructions-manage-object-access)[text=өзгерту]} үшін:
+<details>
+<summary>Бакеттегі барлық объектілерге қолжетімділік деңгейін қалай өзгертуге болады?</summary>
 
-- {var(cloud)} жеке кабинетінде: барлық объектілерді немесе каталогтерді құсбелгілер арқылы таңдаңыз.
+Бакеттегі немесе оның каталогіндегі барлық объектілерге қолжетімділік деңгейін [өзгерту](../instructions/objects/manage-object#s3-instructions-manage-object-access) үшін:
+
+- VK Cloud жеке кабинетінде: барлық объектілерді немесе каталогтерді құсбелгілер арқылы таңдаңыз.
 - AWS CLI көмегімен: `--recursive` параметрін пайдаланыңыз.
+</details>
 
-{/cut}
+<details>
+<summary>Резервтік көшірмелеу кезінде бакеттегі деректерді өзгертулерден қалай қорғауға болады?</summary>
 
-{cut(Резервтік көшірмелеу кезінде бакеттегі деректерді өзгертулерден қалай қорғауға болады?)}
 
-{linkto(../instructions/objects/object-lock#s3-instructions-object-lock)[text=Объектілерді жоюды блоктау]} механизмін пайдаланыңыз. Резервтік көшірмелеуге арналған сервислік аккаунтқа деректерді жазу ғана құқығын {linkto(../instructions/access-management/acl#s3-instructions-acl)[text=беріңіз]}.
-{/cut}
+[Объектілерді жоюды блоктау](../instructions/objects/object-lock#s3-instructions-object-lock) механизмін пайдаланыңыз. Резервтік көшірмелеуге арналған сервислік аккаунтқа деректерді жазу ғана құқығын [беріңіз](../instructions/access-management/acl#s3-instructions-acl).
+</details>
 
-{cut({var(s3)} объектілік қоймасына жүктеу жылдамдығы нене байланысты?)}
+<details>
+<summary>VK Object Storage объектілік қоймасына жүктеу жылдамдығы нене байланысты?</summary>
 
-Жылдамдық сіздің арнаның өткізу қабілеттілігіне және жүктеу тәсіліне байланысты. Ірі файлдарды немесе көптеген шағын файлдарды жүктеуді жеделдету үшін {linkto(../instructions/objects/upload-object#s3-instructions-upload-object-multipart)[text=құрамдас жүктеуді]} пайдаланыңыз.
 
-{/cut}
+Жылдамдық сіздің арнаның өткізу қабілеттілігіне және жүктеу тәсіліне байланысты. Ірі файлдарды немесе көптеген шағын файлдарды жүктеуді жеделдету үшін [құрамдас жүктеуді](../instructions/objects/upload-object#s3-instructions-upload-object-multipart) пайдаланыңыз.
+</details>
 
-{cut({var(s3)} объектілерін жеке кабинетке кірмей қалай жүктеп алуға болады?)}
+<details>
+<summary>VK Object Storage объектілерін жеке кабинетке кірмей қалай жүктеп алуға болады?</summary>
+
 
 - S3-клиенттерін пайдаланыңыз. Мысалдар: AWS CLI, Cyberduck, S3 Browser және т.б.
-- Объектке Pre-signed URL {linkto(../instructions/access-management/signed-url#s3-instructions-signed-url)[text=генерациялаңыз]}. Бұл аутентификацияны қажет етпей {var(s3)} қызметіндегі объектіге қолжетімділік алуға мүмкіндік беретін уақытша сілтеме.
-- Статикалық хостингті {linkto(../instructions/manage-static-site#s3-instructions-manage-static-site)[text=баптаңыз]}. Бұл бакеттегі объектілерді веб-сайттың бір бөлігі сияқты HTTP(S) арқылы қолжетімді етеді.
+- Объектке Pre-signed URL [генерациялаңыз](../instructions/access-management/signed-url#s3-instructions-signed-url). Бұл аутентификацияны қажет етпей VK Object Storage қызметіндегі объектіге қолжетімділік алуға мүмкіндік беретін уақытша сілтеме.
+- Статикалық хостингті [баптаңыз](../instructions/manage-static-site#s3-instructions-manage-static-site). Бұл бакеттегі объектілерді веб-сайттың бір бөлігі сияқты HTTP(S) арқылы қолжетімді етеді.
+</details>
 
-{/cut}
+<details>
+<summary>Объектінің метадеректерінің максималды өлшемі қандай?</summary>
 
-{cut(Объектінің метадеректерінің максималды өлшемі қандай?)}
-{linkto(../concepts/about#s3-concepts-about-object-key-rules)[text=Объектінің метадеректерінің]} максималды өлшемі — 2048 байт. Метадеректер және олармен жұмыс туралы толығырақ [Amazon S3 ресми құжаттамасында](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html).
-{/cut}
+[Объектінің метадеректерінің](../concepts/about#s3-concepts-about-object-key-rules) максималды өлшемі — 2048 байт. Метадеректер және олармен жұмыс туралы толығырақ [Amazon S3 ресми құжаттамасында](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingMetadata.html).
+</details>
 
-{cut(Бакетте объектілердің өмірлік циклі ережелерін орнаттым. Тазарту қаншалықты жиі өтетін болады?)}
+<details>
+<summary>Бакетте объектілердің өмірлік циклі ережелерін орнаттым. Тазарту қаншалықты жиі өтетін болады?</summary>
 
-{linkto(../concepts/lifecycle#s3-concepts-lifecycle)[text=Өмірлік цикл]} ережелері күн сайын қолданылады. Объект үшін өмірлік цикл ережесі орнатылады:
+
+[Өмірлік цикл](../concepts/lifecycle#s3-concepts-lifecycle) ережелері күн сайын қолданылады. Объект үшін өмірлік цикл ережесі орнатылады:
 
 - ол өмірлік циклі көрсетілген бакетке қосылған кезде;
 - объект орналасқан бакет үшін өмірлік цикл ережелері қосылған кезде.
@@ -225,17 +273,18 @@ SSL-сертификатын орнату үшін [техникалық қол�
 Объектілер фондық режимде жойылады: олар белгіленген уақыт жеткенде қолжетімсіз болады және кезек ретімен жойылады. 
 
 Егер объект үшін жою уақыты емес, жүктеуден кейінгі күндер саны берілсе, мысалы, 7 күн, онда объект ереже қолданылған сәттен бастап 7 толық күннен (168 сағат) кейін қолжетімсіз болады және келесі тәулік ішінде жойылады. Егер өмірлік цикл операцияларын орындау кезегі үлкен болса, жою көбірек уақыт алуы мүмкін.
+</details>
 
-{/cut}
+<details>
+<summary>VK Object Storage аккаунтының қолжетімділік кілттерінің өмір сүру уақыты қандай?</summary>
 
-{cut({var(s3)} аккаунтының қолжетімділік кілттерінің өмір сүру уақыты қандай?)}
 
-Қолжетімділік кілтінің өмір сүру уақыты шектелмеген. Кілт сіз оны қолмен {linkto(../instructions/access-management/access-keys#s3-instructions-access-keys-deactivate-access-key)[text=деактивациялағанша]} немесе {linkto(../instructions/access-management/access-keys#s3-instructions-access-keys-delete-access-key)[text=жойғанша]} қолданылады. Қауіпсіздік мақсатында кілттерді мерзімді түрде ротациялау ұсынылады.
+Қолжетімділік кілтінің өмір сүру уақыты шектелмеген. Кілт сіз оны қолмен [деактивациялағанша](../instructions/access-management/access-keys#s3-instructions-access-keys-deactivate-access-key) немесе [жойғанша](../instructions/access-management/access-keys#s3-instructions-access-keys-delete-access-key) қолданылады. Қауіпсіздік мақсатында кілттерді мерзімді түрде ротациялау ұсынылады.
+</details>
 
-{/cut}
+<details>
+<summary>Жеке бакеттер бойынша шығындардың детализациясын көруге бола ма?</summary>
 
-{cut(Жеке бакеттер бойынша шығындардың детализациясын көруге бола ма?)}
 
-Жоқ, жеке бакеттер бойынша шығындардың детализациясы қолжетімсіз. **Баланс және төлемдер** бөлімінде {var(s3)} қызметін пайдаланудың жалпы құны көрсетіледі.
-
-{/cut}
+Жоқ, жеке бакеттер бойынша шығындардың детализациясы қолжетімсіз. **Баланс және төлемдер** бөлімінде VK Object Storage қызметін пайдаланудың жалпы құны көрсетіледі.
+</details>

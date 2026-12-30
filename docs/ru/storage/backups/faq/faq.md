@@ -1,72 +1,77 @@
-# {heading(Вопросы и ответы)[id=backup-faq]}
+# Вопросы и ответы {params[number=1;position=prefix;anchor=backup-faq]}
 
-{cut(Как сделать резервную копию ВМ?)}
+<details>
+<summary>Как сделать резервную копию ВМ?</summary>
 
-Создать резервную копию ВМ можно {linkto(../instructions/create-backup-copy#backup-copy-create)[text=вручную]} или {linkto(../instructions/create-backup-plan#backup-plan-create)[text=при помощи плана резервного копирования]}.
 
-{/cut}
+Создать резервную копию ВМ можно [вручную](../instructions/create-backup-copy#backup-copy-create) или [при помощи плана резервного копирования](../instructions/create-backup-plan#backup-plan-create).
+</details>
 
-{ifdef(public)}
-{cut(Сколько резервных копий может храниться?)}
+<details>
+<summary>Сколько резервных копий может храниться?</summary>
+
 
 Максимальное количество хранимых автоматических резервных копий — 200 штук. При достижении установленного лимита хранения старые резервные копии будут автоматически удаляться.
+</details>
 
-{/cut}
+<details>
+<summary>Не потеряются ли резервные копии?</summary>
 
-{cut(Не потеряются ли резервные копии?)}
 
 Резервные копии хранятся в защищенном объектном хранилище, которое автоматически реплицируется для сохранения целостности данных.
 
 Резервные копии не удаляются при сбоях оборудования или сервиса.
+</details>
 
-{/cut}
-{/ifdef}
+<details>
+<summary>Сколько времени занимает создание резервной копии?</summary>
 
-{cut(Сколько времени занимает создание резервной копии?)}
 
 Время создания резервной копии ВМ зависит от следующих факторов:
 
 - объем информации на подключенных к ВМ дисках, для которых выполняется резервное копирование;
-- {ifdef(public)}{linkto(../../../computing/iaas/concepts/data-storage/volume-sla#iaas-volume-sla)[text=производительность]}{/ifdef}{ifndef(public)}производительность{/ifndef} этих дисков.
+- [производительность](../../../computing/iaas/concepts/data-storage/volume-sla#iaas-volume-sla) этих дисков.
 
 Время резервного копирования базы данных зависит от ее размера.
 
-Для резервных копий, {linkto(../instructions/create-backup-plan#backup-plan-create)[text=создаваемых автоматически]} по заранее настроенному плану, время создания можно рассчитать как разницу между временем завершения и запуска резервного копирования. Эти данные можно найти в разделе **Cloud Backup → Резервное копирование** в {linkto(../instructions/manage-backup-plan#backup-plan-view-copies-list)[text=списке резервных копий плана]}.
+Для резервных копий, [создаваемых автоматически](../instructions/create-backup-plan#backup-plan-create) по заранее настроенному плану, время создания можно рассчитать как разницу между временем завершения и запуска резервного копирования. Эти данные можно найти в разделе **Cloud Backup → Резервное копирование** в [списке резервных копий плана](../instructions/manage-backup-plan#backup-plan-view-copies-list).
+</details>
 
-{/cut}
+<details>
+<summary>Как удалить резервную копию?</summary>
 
-{cut(Как удалить резервную копию?)}
 
-Удалить резервную копию можно в разделе **Cloud Backup → Резервное копирование**, подробнее в статье {linkto(../instructions/manage-backup-copy#backup-copy-delete)[text=Управление резервными копиями]}.
+Удалить резервную копию можно в разделе **Cloud Backup → Резервное копирование**, подробнее в статье [Управление резервными копиями](../instructions/manage-backup-copy#backup-copy-delete).
+</details>
 
-{/cut}
+<details>
+<summary>Что происходит, если превышен указанный в плане резервного копирования лимит копий?</summary>
 
-{cut(Что происходит, если превышен указанный в плане резервного копирования лимит копий?)}
 
-Чтобы записывать новые копии, {var(cloud)} удаляет старые согласно {linkto(../concepts/about#backup-about)[text=политике]} плана резервного копирования.
+Чтобы записывать новые копии, VK Cloud удаляет старые согласно [политике](../concepts/about#backup-about) плана резервного копирования.
+</details>
 
-{/cut}
+<details>
+<summary>Невозможно выполнить резервное копирование ВМ</summary>
 
-{cut(Невозможно выполнить резервное копирование ВМ)}
 
 Например, отсутствует пункт меню или виртуальной машины нет в списке. Проблема может возникнуть, если в операционной системе ВМ нет гостевого агента QEMU (`qemu guest-agent`). 
 
 После установки необходимо прописать на ВМ дополнительные метаданные. В некоторых случаях может потребоваться перезагрузка ВМ. 
 
-{ifndef(private-pdf, private-pg-pdf)}
-Подробнее о решении проблемы — в статье {linkto(../troubleshooting/vm-backup-unavailable#backup-vm-backup-unavailable)[text=%text]}.
-{/ifndef}
+Подробнее о решении проблемы — в статье [Не работает резервное копирование ВМ](../troubleshooting/vm-backup-unavailable#backup-vm-backup-unavailable).
+</details>
 
-{/cut}
+<details>
+<summary>Как посмотреть список ВМ без плана резервного копирования?</summary>
 
-{cut(Как посмотреть список ВМ без плана резервного копирования?)}
 
-{linkto(../../../computing/iaas/instructions/vm/vm-filter#iaas-vm-filter)[text=Используйте]} фильтр **Бэкап** для поиска таких виртуальных машин.
+[Используйте](../../../computing/iaas/instructions/vm/vm-filter#iaas-vm-filter) фильтр **Бэкап** для поиска таких виртуальных машин.
+</details>
 
-{/cut}
+<details>
+<summary>Можно ли скачать резервную копию и развернуть ее вне платформы?</summary>
 
-{cut(Можно ли скачать резервную копию и развернуть ее вне платформы?)}
 
-Да, можно скачать и развернуть резервную копию диска ВМ. Подробнее в разделе {linkto(../concepts/download-features#backup-download-features)[text=%text]}.
-
-{/cut}
+Да, можно скачать и развернуть резервную копию диска ВМ. Подробнее в разделе [Перенос резервных копий дисков ВМ вне VK Cloud](../concepts/download-features#backup-download-features).
+</details>

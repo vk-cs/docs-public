@@ -1,5 +1,12 @@
-# {heading(Қадамдық нұсқаулықтар)[id=iam-instructions]}
+# Қадамдық нұсқаулықтар {params[number=1;position=prefix;anchor=iam-instructions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Cloud платформасына қолжетімділікті басқаруға арналған стандартты операциялар.

@@ -7,9 +7,9 @@ To show the virtual IP address setting:
   - VRRP will be configured in the [keepalived](https://keepalived.readthedocs.io/en/latest/introduction.html) implementation to serve this IP address.
 - a third virtual machine with a floating IP address will be created, from which all the necessary settings and health check will be performed.
 
-![Scenario Diagram](./assets/vip-keepalived.png){params[noBorder=true]}
+<img src="./assets/vip-keepalived.png" alt="Scenario Diagram" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(1. Before you start)[id=vnet-vip-keepalived-prep]}
+## 1. Before you start {params[anchor=vnet-vip-keepalived-prep]}
 
 1. Make sure OpenStack CLI is [installed](/en/tools-for-using-services/cli/openstack-cli). Also check that you can sign in the OpenStack CLI.
 
@@ -45,9 +45,15 @@ To show the virtual IP address setting:
     - VRRP traffic between `kld-vm1` and `kld-vm-2`;
     - ICMP traffic to the selected virtual IP address (for health check).
 
-   {tabs}
-
-   {tab(kld-vm-1)}
+   <tabs>
+   <tablist>
+   <tab>kld-vm-1</tab>
+   <tab>kld-vm-2</tab>
+   <tab>kld-jumphost-vm</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Set the following options:
 
@@ -61,9 +67,12 @@ To show the virtual IP address setting:
 
    Select other parameters of the virtual machine at your discretion.
 
-   {/tab}
-
-   {tab(kld-vm-2)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Set the following options:
 
@@ -77,9 +86,12 @@ To show the virtual IP address setting:
 
    Select other parameters of the virtual machine at your discretion.
 
-   {/tab}
-
-   {tab(kld-jumphost-vm)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Set the following options:
 
@@ -93,9 +105,10 @@ To show the virtual IP address setting:
 
     Select other parameters of the virtual machine at your discretion.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Define the OpenStack port through which the `kld-vm-1` and `kld-vm-2` virtual machines will work with the virtual IP address:
 
@@ -160,7 +173,7 @@ Write down all received data. Result for the given example:
 | Virtual IP address                                        | `192.168.0.254/24`                        |
 <!-- prettier-ignore -->
 
-## {heading(2. Install and configure keepalived)[id=vnet-vip-keepalived-install-configure-keepalived]}
+## 2. Install and configure keepalived {params[anchor=vnet-vip-keepalived-install-configure-keepalived]}
 
 1. Install `keepalived`:
 
@@ -180,9 +193,14 @@ Write down all received data. Result for the given example:
 
 1. Configure `keepalived`:
 
-   {tabs}
-
-   {tab(kld-vm-1)}
+   <tabs>
+   <tablist>
+   <tab>kld-vm-1</tab>
+   <tab>kld-vm-2</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Connect to the `kld-jumphost-vm` virtual machine via SSH.
    1. Connect to the virtual machine `kld-vm-1` via SSH.
@@ -215,9 +233,12 @@ Write down all received data. Result for the given example:
       }
       ```
 
-   {/tab}
-
-   {tab(kld-vm-2)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Connect to the `kld-jumphost-vm` virtual machine via SSH.
    1. Connect to the virtual machine `kld-vm-2` via SSH.
@@ -250,9 +271,10 @@ Write down all received data. Result for the given example:
       }
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    In the config file:
 
@@ -301,7 +323,7 @@ Write down all received data. Result for the given example:
 
     1. Follow the same steps on the `kld-vm-2` virtual machine.
 
-## {heading(3. Configure IP Source Guard)[id=vnet-vip-keepalived-configure-ipsourceguard]}
+## 3. Configure IP Source Guard {params[anchor=vnet-vip-keepalived-configure-ipsourceguard]}
 
 The `keepalived` installed on virtual machines should be able to send traffic not only from the IP addresses `192.168.0.11` and `192.168.0.22`, but also from the virtual IP address `192.168.0.254`. Since OpenStack ports in VK Cloud use the [IP Source Guard mechanism](../../concepts/traffic-limiting#source_guard), allow traffic from the virtual IP address for virtual machine ports:
 
@@ -317,7 +339,7 @@ The `keepalived` installed on virtual machines should be able to send traffic no
    openstack port set 74268d00-xxxx-yyyy-zzzz-cf9f93536d5c --allowed-address ip-address=192.168.0.254/24
    ```
 
-## {heading(4. Check if the virtual IP address is working)[id=vnet-vip-keepalived-check]}
+## 4. Check if the virtual IP address is working {params[anchor=vnet-vip-keepalived-check]}
 
 Open two terminal sessions:
 
@@ -370,7 +392,7 @@ Open two terminal sessions:
              valid_lft forever preferred_lft forever
       ```
 
-## {heading(Delete unused resources)[id=vnet-vip-keepalived-delete]}
+## Delete unused resources {params[anchor=vnet-vip-keepalived-delete]}
 
 If you no longer need the created resources, delete them:
 

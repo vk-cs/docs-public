@@ -1,4 +1,4 @@
-# {heading(MLflow)[id=mlplatform-mlflow]}
+# MLflow {params[number=1;position=prefix;anchor=mlplatform-mlflow]}
 
 MLflow — сервис для решения MLOps-задач. Позволяет организовать централизованный трекинг и хранение моделей, параметров экспериментов, артефактов работы дата-специалистов.
 

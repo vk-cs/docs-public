@@ -1,4 +1,4 @@
-## {heading(How CDN works)[id=cdn-about-principle]}
+## How CDN works {params[anchor=cdn-about-principle]}
 
 CDN (Content Delivery Network) is a network of geographically distributed caching servers for content distribution.
 
@@ -14,17 +14,19 @@ The CDN service helps:
 
   Without CDN, all users would send their requests to the origin servers, creating a significant load of these servers. CDN allows to transfer this load to the CDN servers and distribute it among them.
 
-![CDN Operation Diagram](./assets/cdn-scheme.png){params[noBorder=true]}
+<img src="./assets/cdn-scheme.png" alt="CDN Operation Diagram" class="pp-img--align-left pp-img-noBorder" />
 
-## {heading(CDN VK Cloud opportunities)[id=cdn-about-scope]}
+## CDN VK Cloud opportunities {params[anchor=cdn-about-scope]}
 
 - Over 46 points of presence in Europe, CIS, North and South America.
 - More than 200 caching CDN servers.
 - Over 700 peering partners.
 - Network capacity exceeding 12 Tbps.
 
-{note:info}
+<info>
+
+
 
 Confirm your phone number to access the service. If your [role](/en/access/iam/concepts/rolesandpermissions) has access to the CDN service, but it is not displayed in your management console, confirm your phone number via [technical support](mailto:support@mcs.mail.ru).
 
-{/note}
+</info>

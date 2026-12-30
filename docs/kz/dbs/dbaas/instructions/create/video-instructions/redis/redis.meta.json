@@ -1,14 +1,8 @@
 {
-  "title": "Redis",
-  "shortDescription": "",
-  "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған Redis инстансын жайылту бойынша бейне-нұсқаулық",
-  "sectionTitle": "Redis",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "6a974958-8adf-4378-ae37-6e242c6789ef"
+    "title": "Redis",
+    "shortDescription": "",
+    "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған Redis инстансын жайылту бойынша бейне-нұсқаулық",
+    "sectionTitle": "Redis",
+    "icon": "",
+    "weight": 5
 }

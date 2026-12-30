@@ -1,6 +1,13 @@
-# {heading(SaaS application API requirements)[id=saas]}
+# SaaS application API requirements {params[number=1;position=prefix;anchor=saas]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 For a SaaS application to be added to the marketplace, the SaaS application API must support the following operations:
 
@@ -41,8 +48,10 @@ For a SaaS application to be added to the marketplace, the SaaS application API 
    * Suspend the service instance. This helps avoid data deletion in case the service instance is deactivated.
    * Resume the service instance operation.
 
-{note:warn}
+<warn>
+
+
 
 Interaction between the marketplace and the SaaS application must be automated. Manual operations are not allowed.
 
-{/note}
+</warn>

@@ -1,14 +1,8 @@
 {
-  "title": "Сервис туралы",
-  "shortDescription": "Сервистің мүмкіндіктері мен шешілетін міндеттеріне шолу",
-  "metaDescription": "VK Cloud-та іске асырылған Kubernetes ішіндегі Spark сервисінің мүмкіндіктеріне шолу",
-  "sectionTitle": "Сервис туралы",
-  "icon": "",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "e0fa1f17-77ed-4212-aa9c-6ebf6714b252"
+    "title": "Сервис туралы",
+    "shortDescription": "Сервистің мүмкіндіктері мен шешілетін міндеттеріне шолу",
+    "metaDescription": "VK Cloud-та іске асырылған Kubernetes ішіндегі Spark сервисінің мүмкіндіктеріне шолу",
+    "sectionTitle": "Сервис туралы",
+    "icon": "",
+    "weight": 0
 }

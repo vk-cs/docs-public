@@ -1,14 +1,8 @@
 {
-  "title": "Кластерге арналған DNS баптаулары",
-  "shortDescription": "Kubernetes-кластеріңіздің DNS конфигурациясын қалай баптау және басқару керек",
-  "metaDescription": "VK Cloud-тағы Kubernetes кластерінің DNS конфигурациясын қалай баптау және басқару керек. ExternalDNS, CoreDNS құралдарын пайдалану",
-  "sectionTitle": "Кластерге арналған DNS баптаулары",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "8e10f0ce-7d96-400f-87d2-22c52ae73e16"
+    "title": "Кластерге арналған DNS баптаулары",
+    "shortDescription": "Kubernetes-кластеріңіздің DNS конфигурациясын қалай баптау және басқару керек",
+    "metaDescription": "VK Cloud-тағы Kubernetes кластерінің DNS конфигурациясын қалай баптау және басқару керек. ExternalDNS, CoreDNS құралдарын пайдалану",
+    "sectionTitle": "Кластерге арналған DNS баптаулары",
+    "icon": "",
+    "weight": 4
 }

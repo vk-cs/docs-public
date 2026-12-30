@@ -1,5 +1,12 @@
-# {heading(Cloud ML Platform)[id=mlplatform]}
+# Cloud ML Platform {params[number=1;position=prefix;anchor=mlplatform]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бөлімде Cloud ML Platform сервисімен жұмыс істеу қағидаттары, JupyterHub, MLflow және MLflow Deploy инстанстарын жасау және олармен жұмыс істеу сипатталған.

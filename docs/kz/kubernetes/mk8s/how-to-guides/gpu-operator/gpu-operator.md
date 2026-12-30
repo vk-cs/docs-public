@@ -1,21 +1,28 @@
-# {heading(GPU Operator пайдалану)[id=mk8s-gpu-operator]}
+# GPU Operator пайдалану {params[number=1;position=prefix;anchor=mk8s-gpu-operator]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Managed Containers машиналық оқытуды орындау немесе үлкен деректерді өңдеу үшін {linkto(/kz/kubernetes/mk8s/concepts/flavors#mk8s-flavors-gpu)[text=GPU (графикалық процессорлары) бар кластерлерді]} жасауға мүмкіндік береді.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Managed Containers машиналық оқытуды орындау немесе үлкен деректерді өңдеу үшін [GPU (графикалық процессорлары) бар кластерлерді](/kz/kubernetes/mk8s/concepts/flavors#mk8s-flavors-gpu) жасауға мүмкіндік береді.
 
 GPU кластерде келесі тәсілдермен пайдаланылуы мүмкін:
 
 - Бір pod бір немесе бірнеше GPU пайдаланады. Бұл жағдайда әрбір пайдаланылған GPU бір уақытта бір процесті орындайды.
-- GPU ресурстары бірнеше pod арасында {linkto(/kz/kubernetes/mk8s/concepts/flavors#mk8s-flavors-gpu-sharing)[text=MPS]} стратегиясы бойынша бөлінеді. Әрбір процесс GPU ресурстарының бөлінген жиынтығын алады және олар бір-бірімен процестер арасындағы өзара әрекеттесу (IPC) арқылы әрекеттеседі.
-- GPU ресурстары бірнеше pod арасында {linkto(/kz/kubernetes/mk8s/concepts/flavors#mk8s-flavors-gpu-sharing)[text=MIG]} стратегиясы бойынша бөлінеді. Бұл ретте әрбір бөлік өз ресурстарына (жадына, есептеу блоктарына) ие болады және басқаларынан оқшау жұмыс істей алады.
+- GPU ресурстары бірнеше pod арасында [MPS](/kz/kubernetes/mk8s/concepts/flavors#mk8s-flavors-gpu-sharing) стратегиясы бойынша бөлінеді. Әрбір процесс GPU ресурстарының бөлінген жиынтығын алады және олар бір-бірімен процестер арасындағы өзара әрекеттесу (IPC) арқылы әрекеттеседі.
+- GPU ресурстары бірнеше pod арасында [MIG](/kz/kubernetes/mk8s/concepts/flavors#mk8s-flavors-gpu-sharing) стратегиясы бойынша бөлінеді. Бұл ретте әрбір бөлік өз ресурстарына (жадына, есептеу блоктарына) ие болады және басқаларынан оқшау жұмыс істей алады.
 
 Мақалада GPU түйіні бар кластерді қалай жасау және оның жұмысын тексеру, MPS немесе MIG технологиялары бойынша GPU пайдалануды жекелеген pod-тар арасында қалай бөлу және бөлудің бір нұсқасынан екіншісіне қалай ауысу көрсетілген.
 
-## {heading(Дайындық қадамдары)[id=mk8s-gpu-operator-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-gpu-operator-prepare]}
 
-1. {linkto(/kz/computing/gpu/connect#gpu-connect)[text=Cloud GPU сервисін қосыңыз]}, егер ол әлі қосылмаған болса.
-1. {linkto(/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=GPU бар кластер жасаңыз]}, егер ол әлі жасалмаған болса. Келесі параметрлерді көрсетіңіз:
+1. [Cloud GPU сервисін қосыңыз](/kz/computing/gpu/connect#gpu-connect), егер ол әлі қосылмаған болса.
+1. [GPU бар кластер жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2), егер ол әлі жасалмаған болса. Келесі параметрлерді көрсетіңіз:
 
    - Интернетке қолжетімділігі бар желіні таңдаңыз.
    - **Сыртқы IP тағайындау** опциясын қосулы күйде қалдырыңыз.
@@ -23,21 +30,25 @@ GPU кластерде келесі тәсілдермен пайдаланыл�
    - **Node-түйіндерінің саны** параметрінде `1` мәнін қалдырыңыз.
    - Қалған параметрлерді өз таңдауыңыз бойынша көрсетіңіз немесе әдепкі мәндерді қалдырыңыз.
 
-   {note:err}
+   <err>
+
+   
 
    **Node-түйіндерінің саны** және **Түйіндердің ең көп саны** параметрлерінде сізге қосылған GPU санынан үлкен мәнді көрсетпеңіз. Бұл кластердің жұмысқа жарамсыз болуына әкелуі мүмкін.
 
-   {/note}
+   
+
+   </err>
 
    Бұдан әрі мысал ретінде GPU бар шаблондағы `my-kubernetes-cluster-gpu-group-0` түйінімен `my-kubernetes-cluster` кластері жасалады. Басқа атауларды пайдалансаңыз, командаларда тиісті ауыстыруларды жасаңыз.
 
-1. {linkto(/kz/kubernetes/mk8s/connect/kubectl#mk8s-kubectl)[text=Кластерге kubectl арқылы қосылыңыз]}.
+1. [Кластерге kubectl арқылы қосылыңыз](/kz/kubernetes/mk8s/connect/kubectl#mk8s-kubectl).
 
-## {heading(1. GPU-operator аддонын орнатыңыз)[id=mk8s-gpu-operator-install]}
+## 1. GPU-operator аддонын орнатыңыз {params[number=1.2;position=prefix;anchor=mk8s-gpu-operator-install]}
 
-{linkto(/kz/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-gpu-operator#mk8s-install-advanced-gpu-operator)[text=Орнату жөніндегі нұсқаулықты]} пайдаланыңыз.
+[Орнату жөніндегі нұсқаулықты](/kz/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-gpu-operator#mk8s-install-advanced-gpu-operator) пайдаланыңыз.
 
-## {heading(2. Кластердің жұмысын тексеріңіз)[id=mk8s-gpu-operator-check]}
+## 2. Кластердің жұмысын тексеріңіз {params[number=1.3;position=prefix;anchor=mk8s-gpu-operator-check]}
 
 GPU түйінінің жұмысын тексеру үшін екі векторды қосатын CUDA үлгісі іске қосылады.
 
@@ -59,11 +70,15 @@ GPU түйінінің жұмысын тексеру үшін екі векто�
    ```
    Мұнда `nvidia.com/gpu: 1` параметрі тиісті вендордан (бұл жағдайда — `nvidia.com`) сұралатын GPU ресурстарының санын көрсетеді. Ресурстар мен лимиттер туралы толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/tasks/manage-gpus/scheduling-gpus/).
 
-   {note:warn}
+   <warn>
+
+   
 
    Әрбір pod үшін `nvidia.com/gpu: 1` параметрін міндетті түрде көрсетіңіз.
 
-   {/note}
+   
+
+   </warn>
 
 1. Файлды кластерге жүктеп, pod-ты іске қосыңыз:
 
@@ -108,15 +123,19 @@ GPU түйінінің жұмысын тексеру үшін екі векто�
    pod "cuda-vectoradd" deleted
    ```
 
-## {heading(3. GPU-ді MPS технологиясы бойынша бөліңіз)[id=mk8s-gpu-operator-mps]}
+## 3. GPU-ді MPS технологиясы бойынша бөліңіз {params[number=1.4;position=prefix;anchor=mk8s-gpu-operator-mps]}
 
-1. [NVIDIA device plugin](https://github.com/NVIDIA/k8s-device-plugin/tree/v0.17.0?tab=readme-ov-file#with-cuda-mps) конфигурациясын GPU Operator аддонының кодының ішіне {linkto(/kz/kubernetes/mk8s/instructions/addons/manage-addons#mk8s-manage-addons-edit-code)[text=қосыңыз]}:
+1. [NVIDIA device plugin](https://github.com/NVIDIA/k8s-device-plugin/tree/v0.17.0?tab=readme-ov-file#with-cuda-mps) конфигурациясын GPU Operator аддонының кодының ішіне [қосыңыз](/kz/kubernetes/mk8s/instructions/addons/manage-addons#mk8s-manage-addons-edit-code):
 
-   {note:warn}
+   <warn>
+
+   
 
    Кодты өңдеу кезінде шегіністерді сақтаңыз, әйтпесе аддон өңделмейді немесе қате жұмыс істейді.
 
-   {/note}
+   
+
+   </warn>
 
    ```yaml
       config:
@@ -181,11 +200,15 @@ GPU түйінінің жұмысын тексеру үшін екі векто�
    kubectl label node my-kubernetes-cluster-gpu-group-0 nvidia.com/device-plugin.config=mps-on
    ```
 
-   {note:info}
+   <info>
 
-   Топтағы барлық түйіндер үшін метканы жеке кабинет арқылы {linkto(/kz/kubernetes/mk8s/instructions/manage-node-group#mk8s-manage-node-group-labels-taints)[text=қоса аласыз]}.
+   
 
-   {/note}
+   Топтағы барлық түйіндер үшін метканы жеке кабинет арқылы [қоса аласыз](/kz/kubernetes/mk8s/instructions/manage-node-group#mk8s-manage-node-group-labels-taints).
+
+   
+
+   </info>
 
 1. Баптаулар қолданылғанша бірнеше минут күтіңіз, содан кейін оларды тексеріңіз:
 
@@ -208,7 +231,7 @@ GPU түйінінің жұмысын тексеру үшін екі векто�
 
    Мұнда `nvidia.com/gpu: 4` параметрі GPU 4 бөлікке бөлінгенін көрсетеді.
 
-## {heading(4. GPU-ді MIG технологиясы бойынша бөліңіз)[id=mk8s-gpu-operator-mig]}
+## 4. GPU-ді MIG технологиясы бойынша бөліңіз {params[number=1.5;position=prefix;anchor=mk8s-gpu-operator-mig]}
 
 1. GPU-ді MPS технологиясы бойынша бөліктерге бөлуді болдырмайтын GPU бар түйін үшін метканы (label) қосыңыз:
 
@@ -286,6 +309,11 @@ GPU түйінінің жұмысын тексеру үшін екі векто�
    kubectl label nodes my-kubernetes-cluster-gpu-group-0 nvidia.com/mig.config=all-disabled --overwrite
    ```
 
-## {heading(Қолданылмайтын ресурстарды жойыңыз)[id=mk8s-gpu-operator-delete]}
+## Қолданылмайтын ресурстарды жойыңыз {params[number=1.6;position=prefix;anchor=mk8s-gpu-operator-delete]}
 
-{include(/kz/_includes/_delete-test-cluster.md)}
+
+Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер сіз кластерді тестілеу мақсатында жасап, ол енді қажет болмаса:
+
+- [тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) оны кейінірек пайдалану үшін;
+- [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

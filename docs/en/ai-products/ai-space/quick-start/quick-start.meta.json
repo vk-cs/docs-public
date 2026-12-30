@@ -1,14 +1,8 @@
 {
-  "title": "Quick start",
-  "shortDescription": "How to connect to VK AI Space and send your first request to a model",
-  "metaDescription": "Learn how to quickly get started with VK AI Space in VK Cloud: create an organization, top up the billing account, select a model, and send a request.",
-  "sectionTitle": "Quick start",
-  "icon": "",
-  "weight": 1,
-  "uuid": "55891066-7e79-4245-9372-9bbf3efd4da3",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Quick start",
+    "shortDescription": "How to connect to VK AI Space and send your first request to a model",
+    "metaDescription": "Learn how to quickly get started with VK AI Space in VK Cloud: create an organization, top up the billing account, select a model, and send a request.",
+    "sectionTitle": "Quick start",
+    "icon": "",
+    "weight": 1
 }

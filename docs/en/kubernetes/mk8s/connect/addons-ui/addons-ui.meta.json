@@ -1,14 +1,8 @@
 {
-  "title": "Connecting to add-on web interfaces",
-  "shortDescription": "",
-  "metaDescription": "VK Managed Containers: connecting to add-on web interfaces",
-  "sectionTitle": "Connecting to add-on web interfaces",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "c665441b-95c3-496c-bff3-d61f8f519428"
+    "title": "Connecting to add-on web interfaces",
+    "shortDescription": "",
+    "metaDescription": "VK Managed Containers: connecting to add-on web interfaces",
+    "sectionTitle": "Connecting to add-on web interfaces",
+    "icon": "",
+    "weight": 6
 }

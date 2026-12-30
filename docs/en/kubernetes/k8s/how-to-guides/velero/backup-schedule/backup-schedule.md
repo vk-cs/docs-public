@@ -1,12 +1,13 @@
 Use [Velero](https://velero.io/docs/main/) to configure cluster backups based on a schedule you set in the [cron](https://crontab.guru/every-1-minute) format, and then restore the cluster using this schedule.
 
-## {heading(Before you begin)[id=k8s-backup-schedule-prepare]}
+## Before you begin {params[anchor=k8s-backup-schedule-prepare]}
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 1. [Make sure](/en/kubernetes/k8s/connect/kubectl) that you can connect to the cluster via `kubectl`.
 1. [Install and configure](/en/kubernetes/k8s/install-tools/velero) Velero, if not done so already.
 
-## {heading({counter(schedule)}. Create a schedule for backups)[id=k8s-backup-schedule-create-schedule]}
+## 1. Create a schedule for backups {params[anchor=k8s-backup-schedule-create-schedule]}
 
 Create a schedule for backups for the required namespace:
 
@@ -33,7 +34,9 @@ Here:
    For mor details, refer to the [official Velero documentation](https://velero.io/docs/main/resource-filtering/).
 - `--schedule` — the parameter that sets the time when backups must be created in the [cron](https://crontab.guru/every-1-minute) format, for example, `0 7 * * *`. Each symbol corresponds to a specific time value.
     
-   {cut(How to set up the time for creating backups)}
+   <details>
+   <summary>How to set up the time for creating backups</summary>
+
       
    ```txt
    ┌───────────── minutes (0 - 59)
@@ -46,15 +49,19 @@ Here:
    │ │ │ │ │
    * * * * *
    ```
-   {/cut} 
+   
+   </details> 
 
 As a result of this schedule, backups will be created daily at 07:00. The name of each backup will be in the format of `<BACKUP_NAME>-<TIMESTAMP>`, where `<TIMESTAMP>` is the time the backup is created. Following is an example of a backup name: `daily-backup-20260318070000`.
 
-{note:warn}
-The default backup lifetime is 720 hours. After that time, the backup will be deleted.
-{/note}
+<warn>
 
-## {heading({counter(schedule)}. Review the created schedule)[id=k8s-backup-schedule-view-schedule]}
+
+The default backup lifetime is 720 hours. After that time, the backup will be deleted.
+
+</warn>
+
+## 2. Review the created schedule {params[anchor=k8s-backup-schedule-view-schedule]}
 
 1. Make sure that the created schedule appears in the list of backup schedules available for the selected namespace:
 
@@ -93,7 +100,7 @@ The default backup lifetime is 720 hours. After that time, the backup will be de
    Paused:  false
    ```
 
-## {heading({counter(schedule)}. Restore data)[id=k8s-backup-schedule-perform-backup]}
+## 3. Restore data {params[anchor=k8s-backup-schedule-perform-backup]}
 
 Restore data from the backup that was created according to the schedule you configured.
 
@@ -101,7 +108,7 @@ Restore data from the backup that was created according to the schedule you conf
 velero restore create --namespace <NAMESPACE> --from-schedule <SCHEDULE_NAME>
 ```
 
-## {heading(Delete unused resources)[id=k8s-backup-schedule-delete]}
+## Delete unused resources {params[anchor=k8s-backup-schedule-delete]}
 
 A running cluster consumes computing resources and is charged accordingly. If you no longer need the Velero tool and the Kubernetes resources you created to test the backup process, delete them:
 

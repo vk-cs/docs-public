@@ -1,3 +1,3 @@
-# {heading(Cloud ML Platform)[id=terraform-mlplatform]}
+# Cloud ML Platform {params[number=1;position=prefix;anchor=terraform-mlplatform]}
 
-Работа с {linkto(../../../../ml/mlplatform#mlplatform)[text=сервисом Cloud ML Platform]} с использованием Terraform.
+Работа с [сервисом Cloud ML Platform](../../../../ml/mlplatform#mlplatform) с использованием Terraform.

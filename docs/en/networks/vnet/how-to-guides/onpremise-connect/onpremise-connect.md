@@ -1,2 +1,2 @@
-# {heading(Connecting to remote infrastructure)[id=vnet-onpremise-connect]}
+# Connecting to remote infrastructure {params[number=1;position=prefix;anchor=vnet-onpremise-connect]}
 

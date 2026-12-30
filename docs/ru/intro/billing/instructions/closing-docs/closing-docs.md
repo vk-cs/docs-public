@@ -1,10 +1,15 @@
-# {heading(Скачивание закрывающих документов)[id=billing-closing-docs]}
+# Скачивание закрывающих документов {params[number=1;position=prefix;anchor=billing-closing-docs]}
 
-Если вы работаете по {linkto(/ru/intro/billing/concepts/physical-corporate#billing-physical-corporate-postpay)[text=постоплате]}, вы можете скачать закрывающие документы — счета на оплату и универсальные передаточные документы (УПД) — в личном кабинете {var(cloud)}.
+Если вы работаете по [постоплате](/ru/intro/billing/concepts/physical-corporate#billing-physical-corporate-postpay), вы можете скачать закрывающие документы — счета на оплату и универсальные передаточные документы (УПД) — в личном кабинете VK Cloud.
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 
-{include(/ru/_includes/_balance_page.md)}
+
+1. Откройте страницу баланса проекта одним из способов:
+
+   - Нажмите на имя пользователя в шапке страницы, из выпадающего списка выберите **Баланс и платежи**.
+   - Перейдите в раздел **Баланс**, нажав на значок ![balance](/ru/intro/billing/assets/balance.svg "inline") в шапке страницы.
+     
 
 1. Перейдите на вкладку **Закрывающие документы**.
 1. (Опционально) Установите фильтры на отображаемые записи.

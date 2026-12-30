@@ -1,6 +1,13 @@
-# {heading(Requirements for image-based applications)[id=image_based]}
+# Requirements for image-based applications {params[number=1;position=prefix;anchor=image_based]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 An image-based application must meet the following requirements:
 
@@ -14,7 +21,7 @@ An image-based application must meet the following requirements:
    * After a soft VM restart, during which the service and OS processes were shut down correctly. For example, if the user rebooted the OS via SSH after updates.
    * After a hard VM restart, during which the service and OS processes were not shut down correctly. For example, if a failure occurred in the cloud platform infrastructure and the orchestrator initiated a VM reboot.
 
-* Service billing must comply with the requirements specified in the section {linkto(../billing#billing)[text=%text]}.
+* Service billing must comply with the requirements specified in the section [Billing](../billing#billing).
 * The service must be accompanied by documentation:
 
    * Deployment instructions.
@@ -22,15 +29,17 @@ An image-based application must meet the following requirements:
 
 * The service documentation must match the service version.
 * The service documentation must be sufficient for the user to obtain a working service instance using the provided instructions.
-* The service image must meet the requirements specified in the section {linkto(#image_based_req_image)[text=%text]}.
+* The service image must meet the requirements specified in the section [Requirements for the service image](#image_based_req_image).
 
-{note:info}
+<info>
 
-It is recommended to test the service before publishing it in the store and make sure that it works correctly on the cloud platform infrastructure (for more details, see the section — {linkto(../cloud_integration/#cloud_integration)[text=%text]}).
 
-{/note}
 
-## {heading(Requirements for the service image)[id=image_based_req_image]}
+It is recommended to test the service before publishing it in the store and make sure that it works correctly on the cloud platform infrastructure (for more details, see the section — [How the service works in the cloud platform](../cloud_integration/#cloud_integration)).
+
+</info>
+
+## Requirements for the service image {params[number=1.1;position=prefix;anchor=image_based_req_image]}
 
 * The service image must have the following software packages installed:
 

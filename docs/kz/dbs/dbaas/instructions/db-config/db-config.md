@@ -1,15 +1,26 @@
-# {heading(ДҚ инстансы параметрлерін өзгерту)[id=dbaas-db-config]}
+# ДҚ инстансы параметрлерін өзгерту {params[number=1;position=prefix;anchor=dbaas-db-config]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Cloud Databases сервисі ДҚ инстанстарының жұмыс істеуіне әсер етуге мүмкіндік беретін параметрлерін орнатуға мүмкіндік береді. Әрбір
-{linkto(../../concepts/types#dbaas-types)[text=ДҚБЖ түрі]} үшін өз параметрлер жинағы бар.
+[ДҚБЖ түрі](../../concepts/types#dbaas-types) үшін өз параметрлер жинағы бар.
 
 Параметрлерді қосу, өзгерту немесе жою үшін:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
+
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -36,6 +47,5 @@ Cloud Databases сервисі ДҚ инстанстарының жұмыс іс
         1. Параметр жолындағы ![Себет](./assets/trash-icon.svg "inline") белгішесін басыңыз.
         1. **Сақтау** түймесін басыңыз.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

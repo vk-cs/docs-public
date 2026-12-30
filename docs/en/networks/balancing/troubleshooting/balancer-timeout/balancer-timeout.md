@@ -1,16 +1,22 @@
-# {heading(Load balancer returns 504 Gateway Timeout error)[id=balancing-balancer-timeout]}
+# Load balancer returns 504 Gateway Timeout error {params[number=1;position=prefix;anchor=balancing-balancer-timeout]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{ifdef(public)}Issues are observed with a {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer-types)[text=standard-type]} load balancer. {/ifdef}The load balancer returns the `504 Gateway Timeout` error.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+Issues are observed with a [standard-type](../../../../networks/balancing/concepts/about#balancing-load-balancer-types) load balancer. The load balancer returns the `504 Gateway Timeout` error.
 
 The issue occurs with poor connectivity, when timeouts are triggered on the load balancer. The response delay causing the error is approximately 60 seconds.
 
-### {heading(Solution)[id=balancing-balancer-timeout-solving]}
+### Solution {params[anchor=balancing-balancer-timeout-solving]}
 
 Increase the load balancer timeouts:
 
-1. Make sure the OpenStack client is {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
+1. Make sure the OpenStack client is [installed](../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 1. Get the list of the load balancer listeners:
 
    ```console

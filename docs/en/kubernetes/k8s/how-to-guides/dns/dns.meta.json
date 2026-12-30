@@ -1,14 +1,8 @@
 {
-  "title": "DNS settings for cluster",
-  "shortDescription": "How to set up and manage DNS configuration for your Kubernetes cluster",
-  "metaDescription": "",
-  "sectionTitle": "DNS settings for cluster",
-  "icon": "",
-  "weight": 4,
-  "uuid": "d45ac3f7-de12-428c-97d4-45740d065a17",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "DNS settings for cluster",
+    "shortDescription": "How to set up and manage DNS configuration for your Kubernetes cluster",
+    "metaDescription": "",
+    "sectionTitle": "DNS settings for cluster",
+    "icon": "",
+    "weight": 4
 }

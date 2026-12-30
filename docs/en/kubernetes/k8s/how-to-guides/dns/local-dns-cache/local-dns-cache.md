@@ -1,6 +1,6 @@
 A local CoreDNS-based caching DNS server can be configured on each cluster node. This is also known as NodeLocal DNS. This will improve the stability and performance of the DNS service in the cluster, without changing existing applications.
 
-## {heading(Overview of the DNS architecture in a cluster)[id=k8s-local-dns-cache-architecture]}
+## Overview of the DNS architecture in a cluster {params[anchor=k8s-local-dns-cache-architecture]}
 
 Let some [pod](/en/kubernetes/k8s/reference/pods) initiate a DNS query.
 
@@ -27,15 +27,16 @@ Let some [pod](/en/kubernetes/k8s/reference/pods) initiate a DNS query.
 
 See [official Kubernetes documentation](https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/) for more details.
 
-## {heading(Before you start)[id=k8s-local-dns-cache-prepare]}
+## Before you start {params[anchor=k8s-local-dns-cache-prepare]}
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
    Choose the cluster parameters at your own discretion.
 
 1. [Make sure](/en/kubernetes/k8s/connect/kubectl) that you can connect to the cluster using `kubectl`.
 
-## {heading({counter(cache)}. Deploy a caching DNS server on each node)[id=k8s-local-dns-cache-deploy]}
+## 1. Deploy a caching DNS server on each node {params[anchor=k8s-local-dns-cache-deploy]}
 
 The DNS server will be deployed in the following configuration:
 
@@ -56,7 +57,9 @@ To deploy a DNS server:
 
 1. Create a manifest file for NodeLocal DNS:
 
-   {cut(nodelocaldns.yaml)}
+   <details>
+   <summary>nodelocaldns.yaml</summary>
+
 
    ```yaml
    # Copyright 2018 The Kubernetes Authors.
@@ -272,7 +275,8 @@ To deploy a DNS server:
        k8s-app: node-local-dns
    ```
 
-   {/cut}
+   
+   </details>
 
    This file is based on the [manifest from the official Kubernetes repository](https://raw.githubusercontent.com/kubernetes/kubernetes/master/cluster/addons/dns/nodelocaldns/nodelocaldns.yaml), taking into account the configuration above.
 
@@ -292,7 +296,7 @@ To deploy a DNS server:
    service/node-local-dns created
    ```
 
-## {heading({counter(cache)}. Check the operation of the caching DNS server)[id=k8s-local-dns-cache-check]}
+## 2. Check the operation of the caching DNS server {params[anchor=k8s-local-dns-cache-check]}
 
 1. Create [pod that includes utilities to work with DNS](https://kubernetes.io/docs/tasks/administer-cluster/dns-debugging-resolution/):
 
@@ -321,9 +325,14 @@ To deploy a DNS server:
 
 1. Check that the DNS queries are successful:
 
-   {tabs}
-
-   {tab(Without specifying a DNS server)}
+   <tabs>
+   <tablist>
+   <tab>Without specifying a DNS server</tab>
+   <tab>With explicitly specified DNS server</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    nslookup cloud.vk.com && \
@@ -351,9 +360,12 @@ To deploy a DNS server:
    Address: 10.254.0.1
    ```
 
-   {/tab}
-
-   {tab(With explicitly specified DNS server)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    nslookup cloud.vk.com 169.254.0.10 && \
@@ -381,9 +393,10 @@ To deploy a DNS server:
    Address: 10.254.0.1
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. End the bash session in the `dnsutils` pod:
 
@@ -391,15 +404,21 @@ To deploy a DNS server:
    exit
    ```
 
-## {heading(Delete unused resources)[id=k8s-local-dns-cache-delete]}
+## Delete unused resources {params[anchor=k8s-local-dns-cache-delete]}
 
-{include(/en/_includes/_remove-k8s-resources.md)} a local DNS cache configuration, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test a local DNS cache configuration, delete them:
 
 1. Delete the created pod and resources described in the `nodelocaldns.yaml` manifest: 
 
-   {tabs}
-
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f https://k8s.io/examples/admin/dns/dnsutils.yaml
@@ -407,17 +426,22 @@ To deploy a DNS server:
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete -f https://k8s.io/examples/admin/dns/dnsutils.yaml; `
    kubectl  -f nodelocaldns.yaml
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

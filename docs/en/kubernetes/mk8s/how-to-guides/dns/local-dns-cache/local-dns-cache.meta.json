@@ -1,14 +1,8 @@
 {
-  "title": "Local DNS cache configuration",
-  "shortDescription": "How to configure a local DNS cache on each cluster node to improve the speed and stability of DNS queries processing",
-  "metaDescription": "",
-  "sectionTitle": "Local DNS cache configuration",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "4e70d784-3e77-4ecf-a54c-57207bdd227b"
+    "title": "Local DNS cache configuration",
+    "shortDescription": "How to configure a local DNS cache on each cluster node to improve the speed and stability of DNS queries processing",
+    "metaDescription": "",
+    "sectionTitle": "Local DNS cache configuration",
+    "icon": "",
+    "weight": 2
 }

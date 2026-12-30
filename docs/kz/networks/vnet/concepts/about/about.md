@@ -1,12 +1,19 @@
-# {heading(Сервис туралы)[id=vnet-about]}
+# Сервис туралы {params[number=1;position=prefix;anchor=vnet-about]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Cloud Networks сервисі таңдалған {linkto(../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=жоба]} және {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=аймақ]} {var(cloud)} шеңберінде желілік өзара әрекеттесуді қамтамасыз етеді:
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Cloud Networks сервисі таңдалған [жоба](../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) және [аймақ](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) VK Cloud шеңберінде желілік өзара әрекеттесуді қамтамасыз етеді:
 
 - Желілер мен ішкі желілерді құру. Ішкі желілер интернетте бағдарланбайтын жеке IP-адрестерді пайдаланады.
 
-- {var(cloud)} сервистерін желілер мен ішкі желілерге қосу.
+- VK Cloud сервистерін желілер мен ішкі желілерге қосу.
 
   Желіге жеке сервистің бөліктері де (мысалы, дерекқор кластерінің түйіндері), тұтас сервистер де қосылады (мысалы, дерекқор кластеры виртуалды машинамен өзара әрекеттесе алады).
 
@@ -14,15 +21,15 @@ Cloud Networks сервисі таңдалған {linkto(../../../../tools-for-u
 
 - Желілер мен ішкі желілердің үстінде мыналарды баптау мүмкіндігі:
 
-  - {linkto(../../../../networks/vnet/concepts/router#vnet-router)[text=Маршрутизаторлар]} ішкі желілерді бір-бірімен байланыстыру үшін.
+  - [Маршрутизаторлар](../../../../networks/vnet/concepts/router#vnet-router) ішкі желілерді бір-бірімен байланыстыру үшін.
 
-    Олардың көмегімен тек {var(cloud)} ішкі желілерін ғана емес, {var(cloud)} ішкі желілерін қашықтағы алаңдағы ішкі желілермен де байланыстыруға болады.
+    Олардың көмегімен тек VK Cloud ішкі желілерін ғана емес, VK Cloud ішкі желілерін қашықтағы алаңдағы ішкі желілермен де байланыстыруға болады.
 
-  - {linkto(../../../../networks/balancing/concepts/about#balancing-load-balancer)[text=Жүктеме теңгергіштері]} {var(cloud)} сервистерінің бірнеше данасына кіріс трафигін тарату үшін.
-  - {linkto(../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups)[text=Қауіпсіздік топтары]} {var(cloud)} белгілі бір сервистеріне трафикті шектеу ережелерімен.
-  - {linkto(../../../../networks/vnet/concepts/vpn#vnet-vpn)[text=VPN]} {var(cloud)} ішкі желілерін клиенттік ішкі желілермен байланыстыру үшін.
+  - [Жүктеме теңгергіштері](../../../../networks/balancing/concepts/about#balancing-load-balancer) VK Cloud сервистерінің бірнеше данасына кіріс трафигін тарату үшін.
+  - [Қауіпсіздік топтары](../../../../networks/vnet/concepts/traffic-limiting#vnet-traffic-limiting-secgroups) VK Cloud белгілі бір сервистеріне трафикті шектеу ережелерімен.
+  - [VPN](../../../../networks/vnet/concepts/vpn#vnet-vpn) VK Cloud ішкі желілерін клиенттік ішкі желілермен байланыстыру үшін.
 
-## {heading(Әрі қарай не істеу керек)[id=vnet-about-next]}
+## Әрі қарай не істеу керек {params[number=1.1;position=prefix;anchor=vnet-about-next]}
 
-- {linkto(../../../../networks/vnet/concepts/sdn#vnet-sdn)[text=Сервистің SDN-імен танысыңыз]}.
-- {linkto(../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet)[text=Желілік адрестеу және интернетке қол жеткізуді ұйымдастыру қағидаларымен танысыңыз]}.
+- [Сервистің SDN-імен танысыңыз](../../../../networks/vnet/concepts/sdn#vnet-sdn).
+- [Желілік адрестеу және интернетке қол жеткізуді ұйымдастыру қағидаларымен танысыңыз](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet).

@@ -1,5 +1,3 @@
-# {heading(Устранение неполадок)[id=balancing-troubleshooting]}
+# Устранение неполадок {params[number=1;position=prefix;anchor=balancing-troubleshooting]}
 
-{ifdef(public)}
 Способы диагностики и решения типовых проблем с балансировщиками нагрузки.
-{/ifdef}

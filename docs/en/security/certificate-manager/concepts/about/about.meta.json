@@ -1,0 +1,8 @@
+{
+    "title": "About the service",
+    "shortDescription": "What the certificate manager is and how it works",
+    "metaDescription": "How the VK Cloud certificate manager works: which certificates you can store, limitations, access rights, certificate statuses, and errors when adding a certificate.",
+    "sectionTitle": "About the service",
+    "icon": "",
+    "weight": 1
+}

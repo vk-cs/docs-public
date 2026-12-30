@@ -1,25 +1,49 @@
-# {heading(Qauipsiz token қосуды орнату)[id=cdn-secure-token]}
+# Qauipsiz token қосуды орнату {params[number=1;position=prefix;anchor=cdn-secure-token]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{linkto(../../../../../networks/cdn/concepts/secure-token#cdn-secure-token)[text=Secure token]} опциясы CDN-ресурсының файлдарын қалаусыз жүктеп алудан қорғауға мүмкіндік береді.
 
-## {heading(Qauipsiz token қосуды орнату)[id=cdn-secure-token-connect]}
+<info>
 
-{tabs}
-{tab(Жеке кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Secure token](../../../../../networks/cdn/concepts/secure-token#cdn-secure-token) опциясы CDN-ресурсының файлдарын қалаусыз жүктеп алудан қорғауға мүмкіндік береді.
+
+## Qauipsiz token қосуды орнату {params[number=1.1;position=prefix;anchor=cdn-secure-token-connect]}
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
+
+
+
+
+1. [Өтіңіз](https://mcs.mail.ru/app/) в VK Cloud жеке кабинетіне.
+1. Қажетті CDN-ресурс орналасқан жобаны таңдаңыз.
+1. **CDN → CDN-ресурсы** бөліміне өтіңіз.
+1. Тізімнен қажетті дербес доменнің атауын басыңыз.
+
 
 1. **Безопасность** қойындысына өтіңіз.
 1. **Активировать Secure Token** опциясын қосыңыз.
 1. Құпия кілтті енгізіңіз — ұзындығы 6-дан 32 таңбаға дейінгі кездейсоқ таңбалар жиынтығы. Енгізілген құпия кілтті қауіпсіз жерде сақтаңыз.
-1. (Опционалды) Белгілі бір IP-мекенжайдан ғана қол жеткізуге рұқсат беру үшін **Добавить IP-адрес к токену** опциясын қосыңыз. IP-мекенжай CDN-ресурсынан тыс, контент көзі орналасқан сайтта {linkto(../../../../../networks/cdn/concepts/secure-token#cdn-secure-token-ipscripts)[text=скриптті]} орналастыру арқылы беріледі.
+1. (Опционалды) Белгілі бір IP-мекенжайдан ғана қол жеткізуге рұқсат беру үшін **Добавить IP-адрес к токену** опциясын қосыңыз. IP-мекенжай CDN-ресурсынан тыс, контент көзі орналасқан сайтта [скриптті](../../../../../networks/cdn/concepts/secure-token#cdn-secure-token-ipscripts) орналастыру арқылы беріледі.
 1. **Сохранить изменения** батырмасын басыңыз.
 
-{/tab}
-{tab(API)}
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+</tabpanel>
+<tabpanel>
+
+
+
+- CDN-ресурсын жасау кезінде [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/` пайдаланыңыз.
+
+- Бар CDN-ресурсы үшін [әдісті](/kz/tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}` пайдаланыңыз.
+
 Сұрау денесіндегі `options` блогында `secure_key` параметрлерін орнатыңыз:
 
 - Опцияны қосу үшін `"enabled": true`, өшіру үшін — `"enabled": false` мәнін көрсетіңіз.
@@ -45,17 +69,21 @@ curl --location --request PUT 'https://kz.cloud.vk.kz/api/cdn/api/v1/projects/ex
     }
 }'
 ```
-{/tab}
-{/tabs}
 
-{note:info}
+</tabpanel>
+</tabs>
+
+<info>
+
+
 Secure token қосуды орнатқаннан кейін CDN-ресурсының контентіне қол қойылмаған сілтемелер арқылы қол жеткізу мүмкін болмайды.
-Контенттің бір бөлігіне кәдімгі сілтемелер арқылы қол жеткізуді ұйымдастыру үшін, ол үшін бөлек {linkto(../../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups)[text=источнигі]} бар тағы бір ресурс {linkto(../../../../../networks/cdn/instructions/create-resource#cdn-create-resource)[text=жасаңыз]}.
-{/note}
+Контенттің бір бөлігіне кәдімгі сілтемелер арқылы қол жеткізуді ұйымдастыру үшін, ол үшін бөлек [источнигі](../../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups) бар тағы бір ресурс [жасаңыз](../../../../../networks/cdn/instructions/create-resource#cdn-create-resource).
 
-## {heading(Қол қойылған сілтемелер арқылы қол жеткізуді баптау)[id=cdn-secure-token-signed-links-access]}
+</info>
+
+## Қол қойылған сілтемелер арқылы қол жеткізуді баптау {params[number=1.2;position=prefix;anchor=cdn-secure-token-signed-links-access]}
 
 Баптау пайдаланушылар контентке қол жеткізетін ресурста орындалады:
 
-1. Қол қойылған сілтемені генерациялау үшін ресурсыңызға қажетті {linkto(../../../../../networks/cdn/concepts/secure-token#cdn-secure-token-scripts)[text=скриптті]} қосыңыз. Скриптті таңдау **Добавить IP-адрес к токену** опциясын қосқаныңызға байланысты.
-1. Пайдаланушылар қажетті файлдарға тек қол қойылған сілтемелер арқылы қол жеткізетіндей етіп ресурсыңызды ұйымдастырыңыз. Бұл ретте CDN {var(cloud)} сервисі бастапқы серверге жүгінген кезде, құпия кілттің бар-жоғына қарамастан, контентке қол жеткізуі тиіс.
+1. Қол қойылған сілтемені генерациялау үшін ресурсыңызға қажетті [скриптті](../../../../../networks/cdn/concepts/secure-token#cdn-secure-token-scripts) қосыңыз. Скриптті таңдау **Добавить IP-адрес к токену** опциясын қосқаныңызға байланысты.
+1. Пайдаланушылар қажетті файлдарға тек қол қойылған сілтемелер арқылы қол жеткізетіндей етіп ресурсыңызды ұйымдастырыңыз. Бұл ретте CDN VK Cloud сервисі бастапқы серверге жүгінген кезде, құпия кілттің бар-жоғына қарамастан, контентке қол жеткізуі тиіс.

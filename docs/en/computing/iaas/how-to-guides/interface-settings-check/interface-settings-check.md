@@ -1,14 +1,21 @@
-# {heading(VM network interface settings)[id=iaas-interface-settings-check]}
+# VM network interface settings {params[number=1;position=prefix;anchor=iaas-interface-settings-check]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 After adding a network interface to a VM, check and, if necessary, adjust its settings in the VM operating system.
 
-## {heading(Preparatory steps)[id=iaas-interface-settings-check-preparatory-steps]}
+## Preparatory steps {params[number=1.1;position=prefix;anchor=iaas-interface-settings-check-preparatory-steps]}
 
 Get information about the VM network interface configuration:
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the virtual machine is located.
 1. Go to the **Cloud Computing** → **Virtual Machines** section.
 1. Click the name of the desired virtual machine.
@@ -37,7 +44,7 @@ Get information about the VM network interface configuration:
    | Firewall settings                                   | `default`             |
    <!-- prettier-ignore-end -->
 
-## {heading(1. Verify that the network interface is configured correctly)[id=iaas-interface-settings-check-correction]}
+## 1. Verify that the network interface is configured correctly {params[number=1.2;position=prefix;anchor=iaas-interface-settings-check-correction]}
 
 1. Connect to the virtual machine console and log in.
 1. Run the command:
@@ -46,7 +53,10 @@ Get information about the VM network interface configuration:
     ip link show
    ```
 
-   {caption(Output example)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Output example</div>
+   <div class="pp-caption-block__content">
+
     ```text
     1: lo: <LOOPBACK,UP,LOWER_UP> mtu 65536 qdisc noqueue state UNKNOWN mode DEFAULT                   group default qlen 1000
     link/loopback 00:00:00:00:00:00 brd 00:00:00:00:00:00
@@ -54,13 +64,19 @@ Get information about the VM network interface configuration:
     link/ether fa:16:3e:aa:bb:cc brd ff:ff:ff:ff:ff:ff
     altname enp0s3
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    In the command output, find the name of the interface for which the `link\ether` parameter matches the MAC address obtained earlier. In this example, it is `ens3`.
 
-   {note:info}
+   <info>
+
+   
    The interface name differs across Linux distributions.
-   {/note}
+   
+
+   </info>
 
 1. Run the command, substituting the interface name obtained in the previous step:
 
@@ -68,7 +84,10 @@ Get information about the VM network interface configuration:
    ip address show ens3
    ```
 
-   {caption(Output example)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Output example</div>
+   <div class="pp-caption-block__content">
+
    ```text
    2: ens3: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc fq_codel state UP group default qlen 1000
         link/ether fa:16:3e:aa:bb:cc brd ff:ff:ff:ff:ff:ff
@@ -78,7 +97,9 @@ Get information about the VM network interface configuration:
         inet6 fe80::f816:3eff:feb4:d70f/64 scope link
            valid_lft forever preferred_lft forever
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    The output must contain:
 
@@ -91,11 +112,16 @@ Get information about the VM network interface configuration:
    ip route show default
    ```
 
-   {caption(Output example)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Output example</div>
+   <div class="pp-caption-block__content">
+
    ```text
    default via 10.0.0.1 dev ens3 proto dhcp src 10.0.0.5 metric 100
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Make sure the output contains:
 
@@ -107,7 +133,7 @@ Get information about the VM network interface configuration:
 
    If the output of the `ip address show` and `ip route show` commands does not contain the information listed above, the network interface settings are incorrect. Configure the network interface.
 
-## {heading(2. Configure the VM network interface)[id=iaas-interface-settings-check-vm]}
+## 2. Configure the VM network interface {params[number=1.3;position=prefix;anchor=iaas-interface-settings-check-vm]}
 
 Configure the network using the network configurator of your OS. Depending on the OS distribution, different network configurators are used:
 
@@ -116,8 +142,16 @@ Configure the network using the network configurator of your OS. Depending on th
 - `network-scripts` — used in RHEL-based distributions: CentOS, AlmaLinux, and others.
 - `wicked` — a network configurator used in the OpenSUSE distribution.
 
-{tabs}
-{tab(netplan)}
+<tabs>
+<tablist>
+<tab>netplan</tab>
+<tab>ifupdown</tab>
+<tab>network-scripts</tab>
+<tab>wicked</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Make the `/etc/netplan/50-cloud-init.yaml` file look as follows:
 
@@ -155,8 +189,10 @@ Configure the network using the network configurator of your OS. Depending on th
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{tab(ifupdown)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Make the `/etc/network/interfaces.d/50-cloud-init` file look as follows:
 
@@ -195,8 +231,10 @@ Configure the network using the network configurator of your OS. Depending on th
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{tab(network-scripts)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Make the `/etc/sysconfig/network-scripts/ifcfg-<INTERFACE_NAME>` file look as follows:
 
@@ -239,8 +277,10 @@ Configure the network using the network configurator of your OS. Depending on th
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{tab(wicked)}
+</tabpanel>
+<tabpanel>
+
+
 
 1. Make the `/etc/sysconfig/network/ifcfg-<INTERFACE_NAME>` file look as follows:
 
@@ -282,11 +322,11 @@ Configure the network using the network configurator of your OS. Depending on th
    echo 'network: {config: disabled}' | sudo tee /etc/cloud/cloud.cfg.d/99-disable-network-config.cfg
    ```
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(3. Check access to the VM)[id=iaas-interface-settings-check-access]}
+## 3. Check access to the VM {params[number=1.4;position=prefix;anchor=iaas-interface-settings-check-access]}
 
-Try to {linkto(../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=connect]} to the virtual machine.
+Try to [connect](../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) to the virtual machine.
 
-If the connection fails, {linkto(../../../../computing/iaas/troubleshooting/linux-vm-network#iaas-linux-vm-network-app-check)[text=run diagnostics]} for network issues on the VM, starting from step 2.
+If the connection fails, [run diagnostics](../../../../computing/iaas/troubleshooting/linux-vm-network#iaas-linux-vm-network-app-check) for network issues on the VM, starting from step 2.

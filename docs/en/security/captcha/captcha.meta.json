@@ -1,19 +1,13 @@
 {
-  "title": "VK Капча",
-  "shortDescription": "Service for user verification using captcha",
-  "metaDescription": "VK Капча — how to protect your application from bots using captcha. SDK for web, iOS and Android, multi-level verification, 11 languages.",
-  "sectionTitle": "VK Капча",
-  "icon": "",
-  "weight": 4,
-  "relativeSections": [
-    {
-      "partialPath": "/en/tools-for-using-services/api/api-spec/captcha-api"
-    }
-  ],
-  "uuid": "a2059455-90f5-4a72-b6e6-b4ba096cc64d",
-  "build": {
-    "for": [
-      "public"
+    "title": "VK Капча",
+    "shortDescription": "Service for user verification using captcha",
+    "metaDescription": "VK Капча — how to protect your application from bots using captcha. SDK for web, iOS and Android, multi-level verification, 11 languages.",
+    "sectionTitle": "VK Капча",
+    "icon": "",
+    "weight": 4,
+    "relativeSections": [
+        {
+            "partialPath": "/en/tools-for-using-services/api/api-spec/captcha-api"
+        }
     ]
-  }
 }

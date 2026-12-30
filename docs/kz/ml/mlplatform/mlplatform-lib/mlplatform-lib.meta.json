@@ -1,14 +1,8 @@
 {
-  "title": "Cloud ML Platform кітапханасы",
-  "shortDescription": "Кітапханамен жұмыс істеу туралы ақпарат және Cloud ML Platform компоненттеріне қолданылатын әдістер анықтамалығы.",
-  "metaDescription": "Cloud ML Platform Python кітапханасының құжаттамасы (JupyterHub, MLflow, MLflow Deploy үшін).",
-  "sectionTitle": "Cloud ML Platform кітапханасы",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "135df0f8-31ec-4694-8919-69a2f384762e"
+    "title": "Cloud ML Platform кітапханасы",
+    "shortDescription": "Кітапханамен жұмыс істеу туралы ақпарат және Cloud ML Platform компоненттеріне қолданылатын әдістер анықтамалығы.",
+    "metaDescription": "Cloud ML Platform Python кітапханасының құжаттамасы (JupyterHub, MLflow, MLflow Deploy үшін).",
+    "sectionTitle": "Cloud ML Platform кітапханасы",
+    "icon": "",
+    "weight": 6
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Не получается подключиться к Docker",
-  "shortDescription": "Что делать, если при подключении к Docker возникает ошибка «x509: certificate signed by unknown authority»",
-  "metaDescription": "Что делать, если при подключении к Docker возникает ошибка «x509: certificate signed by unknown authority»",
-  "sectionTitle": "Не получается подключиться к Docker",
-  "icon": "",
-  "weight": 2,
-  "uuid": "e32a75e9-8c20-4818-9e7f-f94cbefca632",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Не получается подключиться к Docker",
+    "shortDescription": "Что делать, если при подключении к Docker возникает ошибка «x509: certificate signed by unknown authority»",
+    "metaDescription": "Что делать, если при подключении к Docker возникает ошибка «x509: certificate signed by unknown authority»",
+    "sectionTitle": "Не получается подключиться к Docker",
+    "icon": "",
+    "weight": 2
 }

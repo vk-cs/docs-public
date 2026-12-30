@@ -1,5 +1,12 @@
-# {heading(Практикалық нұсқаулықтар)[id=mlplatform-jupyterhub-htg]}
+# Практикалық нұсқаулықтар {params[number=1;position=prefix;anchor=mlplatform-jupyterhub-htg]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 JupyterHub сервисін пайдалану мысалдары.

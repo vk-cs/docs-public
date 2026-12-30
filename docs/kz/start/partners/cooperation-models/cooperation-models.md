@@ -1,79 +1,86 @@
-# {heading(Серіктестік модельдері)[id=partners-cooperation-models]}
+# Серіктестік модельдері {params[number=1;position=prefix;anchor=partners-cooperation-models]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} серіктестік бағдарламасы екі серіктестік моделін қарастырады:
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud серіктестік бағдарламасы екі серіктестік моделін қарастырады:
 
 - Серіктес,
 - Агент.
 
-## {heading(Серіктес)[id=partners-cooperation-models-partner]}
+## Серіктес {params[number=1.1;position=prefix;anchor=partners-cooperation-models-partner]}
 
-{var(cloud)} бұлттық қызметтерін клиенттерге өз бетінше сатып, серіктестік жеңілдігі есебінен табыс табыңыз.
+VK Cloud бұлттық қызметтерін клиенттерге өз бетінше сатып, серіктестік жеңілдігі есебінен табыс табыңыз.
 
-Серіктес болуға {var(cloud)} шешімдерін ілгерілетуге және қайта сатуға дайын компания (заңды тұлға немесе ЖШС) қабілетті.
+Серіктес болуға VK Cloud шешімдерін ілгерілетуге және қайта сатуға дайын компания (заңды тұлға немесе ЖШС) қабілетті.
 
-### {heading(Модель қалай жұмыс істейді)[id=partners-cooperation-models-partner-how]}
+### Модель қалай жұмыс істейді {params[number=1.1.1;position=prefix;anchor=partners-cooperation-models-partner-how]}
 
 1. Сіз жаңа клиент тартасыз.
-1. Сіз {var(cloud)} шешімдеріне {linkto(#partners-cooperation-models-partner-discount)[text=серіктестік жеңілдігін]} аласыз.
+1. Сіз VK Cloud шешімдеріне [серіктестік жеңілдігін](#partners-cooperation-models-partner-discount) аласыз.
 1. Сіз шешімді сатып, баға айырмашылығы есебінен табыс табасыз.
 
 Клиентпен өзара қарым-қатынастың заңды және қаржылық бөлігін сіз өз бетінше жүргізесіз.
 
-Осы серіктестік моделін таңдаған кезде {var(cloud)} ресурстарын White Label тұжырымдамасы бойынша өз брендіңізбен қайта сату мүмкін. White Label серіктестеріне бірегей функционалдық қолжетімді:
+Осы серіктестік моделін таңдаған кезде VK Cloud ресурстарын White Label тұжырымдамасы бойынша өз брендіңізбен қайта сату мүмкін. White Label серіктестеріне бірегей функционалдық қолжетімді:
 
 - Клиент интерфейсін және құжаттаманы өз брендіңізге бейімдеу.
 - Клиент тарифтерін және оның кабинетінде көретін бағаларын басқару.
-- Клиенттің {linkto(#partners-cooperation-models-payment-methods)[text=төлем моделін]} өзгерту, клиенттің {var(cloud)} қызметтерін пайдалана бастау жолын қысқарту.
+- Клиенттің [төлем моделін](#partners-cooperation-models-payment-methods) өзгерту, клиенттің VK Cloud қызметтерін пайдалана бастау жолын қысқарту.
 
 White Label серiktесі болу үшін серіктестікке өтінішіңізбен жұмыс істейтін менеджермен байланысыңыз немесе [partner@mcs.mail.ru](mailto:partner@mcs.mail.ru) поштасына хат жазыңыз.
 
-### {heading(Серіктестік жеңілдігі не байланысты)[id=partners-cooperation-models-partner-discount]}
+### Серіктестік жеңілдігі не байланысты {params[number=1.1.2;position=prefix;anchor=partners-cooperation-models-partner-discount]}
 
 Серіктестік жеңілдігі екі бөліктен тұрады:
 
 - Жеңілдіктің базалық бөлігі — 10%.
 - Мәмілені тіркеу үшін жеңілдік — 20%-ға дейін.
 
-Жалпы жеңілдік {var(cloud)} [баға тізіміндегі](https://cloud.vk.ru/pricelist) бағаның 30%-на дейін жетуі мүмкін.
+Жалпы жеңілдік VK Cloud [баға тізіміндегі](https://cloud.vk.ru/pricelist) бағаның 30%-на дейін жетуі мүмкін.
 
-### {heading(Төлем модельдері)[id=partners-cooperation-models-payment-methods]}
+### Төлем модельдері {params[number=1.1.3;position=prefix;anchor=partners-cooperation-models-payment-methods]}
 
 Серіктес платформаға шақыратын әрбір клиент үшін төлем модельдерінің бірін таңдауға болады:
 
 - Алдын ала төлем — клиент балансты толықтырады, содан кейін ондағы қаражат есебінен ресурстарды тұтынады. Баланс теріс болса, тұтыну мүмкін емес: жоба ресурстары тоқтатылады, содан кейін үш күннен соң жойылады.
 - Кейін төлем — клиент баланс толықтырылғанын күтпей ресурстарды тұтынады. Баланс теріс болса да, тұтыну шектелмейді, клиент ресурстарды пайдалану қорытындысы бойынша шот төлейді.
 
-Төлем моделін клиентті {linkto(../../../tools-for-using-services/partner-platform/instructions/invite-client#pp-invite-client-invite)[text=шақыру]} кезінде таңдайсыз, кейін серіктес платформасында таңдалған модельді {linkto(../../../tools-for-using-services/partner-platform/instructions/client-management/payment-method#pp-payment-method)[text=өзгерте аласыз]}. Модель клиенттің барлық бар жобалары үшін өзгереді, ал клиент жаңа жобаларды сіз орнатқан модельмен жасайды.
+Төлем моделін клиентті [шақыру](../../../tools-for-using-services/partner-platform/instructions/invite-client#pp-invite-client-invite) кезінде таңдайсыз, кейін серіктес платформасында таңдалған модельді [өзгерте аласыз](../../../tools-for-using-services/partner-platform/instructions/client-management/payment-method#pp-payment-method). Модель клиенттің барлық бар жобалары үшін өзгереді, ал клиент жаңа жобаларды сіз орнатқан модельмен жасайды.
 
-## {heading(Агент)[id=partners-cooperation-models-agent]}
+## Агент {params[number=1.2;position=prefix;anchor=partners-cooperation-models-agent]}
 
-Жаңа клиенттерді {var(cloud)} бұлттық қызметтерімен жұмыс істеуге тартыңыз және клиенттердің тұтынуы үшін {linkto(#partners-cooperation-models-agent-reward)[text=сыйақы алыңыз]}.
+Жаңа клиенттерді VK Cloud бұлттық қызметтерімен жұмыс істеуге тартыңыз және клиенттердің тұтынуы үшін [сыйақы алыңыз](#partners-cooperation-models-agent-reward).
 
 Агент болуға:
 
 - Заңды тұлға.
 - Тіркелгеніне 1 жылдан астам уақыт өткен жеке кәсіпкер болуы мүмкін.
 
-### {heading(Модель қалай жұмыс істейді)[id=partners-cooperation-models-agent-how]}
+### Модель қалай жұмыс істейді {params[number=1.2.1;position=prefix;anchor=partners-cooperation-models-agent-how]}
 
-1. Сіз клиенттерге {var(cloud)} шешімдерін ұсынасыз.
-1. {var(cloud)} шешімді клиентке сатады.
+1. Сіз клиенттерге VK Cloud шешімдерін ұсынасыз.
+1. VK Cloud шешімді клиентке сатады.
 1. Сіз клиенттің платформадағы ресурстарды тұтынуы үшін сыйақы аласыз.
 
-Клиентпен өзара қарым-қатынастың барлық заңды және қаржылық бөлігі {var(cloud)} тарапында жүргізіледі.
+Клиентпен өзара қарым-қатынастың барлық заңды және қаржылық бөлігі VK Cloud тарапында жүргізіледі.
 
-### {heading(Сыйақы не байланысты)[id=partners-cooperation-models-agent-reward]}
+### Сыйақы не байланысты {params[number=1.2.2;position=prefix;anchor=partners-cooperation-models-agent-reward]}
 
 Агенттің сыйақысы екі бөліктен тұрады:
 
-- Сыйақының базалық бөлігі — тартылған клиенттердің {var(cloud)} қызметтеріне төлемінің пайызы.
+- Сыйақының базалық бөлігі — тартылған клиенттердің VK Cloud қызметтеріне төлемінің пайызы.
 - Техникалық пресейл жүргізгені үшін сыйақы.
 
 Сіздің сыйақыңыз бекітілген.
 
-## {heading(Неге сыйақы алу мүмкін емес)[id=partners-cooperation-models-no-reward]}
+## Неге сыйақы алу мүмкін емес {params[number=1.3;position=prefix;anchor=partners-cooperation-models-no-reward]}
 
 Таңдалған серіктестік моделіне қарамастан, клиенттердің келесі сатып алулары үшін сыйақы болмайды:
 

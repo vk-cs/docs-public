@@ -1,23 +1,8 @@
 {
-  "title": "Marketplace",
-  "shortDescription": "VK Cloud ресурстары негізінде бұлтта жұмыс істеуге арналған XaaS-сервистер",
-  "metaDescription": "VK Cloud ресурстары негізінде бұлтта жұмыс істеуге арналған сервистер",
-  "sectionTitle": "Marketplace",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert",
-      "s3",
-      "s3-pdf",
-      "data-p",
-      "data-p-pdf"
-    ]
-  },
-  "uuid": "af2e2146-0901-413c-85b6-48eeced3c488"
+    "title": "Marketplace",
+    "shortDescription": "VK Cloud ресурстары негізінде бұлтта жұмыс істеуге арналған XaaS-сервистер",
+    "metaDescription": "VK Cloud ресурстары негізінде бұлтта жұмыс істеуге арналған сервистер",
+    "sectionTitle": "Marketplace",
+    "icon": "",
+    "weight": 1
 }

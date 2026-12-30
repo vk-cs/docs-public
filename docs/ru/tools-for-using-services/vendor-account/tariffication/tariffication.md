@@ -1,5 +1,5 @@
-# {heading(Тарификация)[id=tools-vendor-account-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=tools-vendor-account-tariffication]}
 
 Использование кабинета поставщика не тарифицируется.
 
-Цены на сервисы приведены в [прайс-листе](https://cloud.vk.ru/pricelist) и в [настройках проекта](https://msk.cloud.vk.ru/app/project/prices). Для расчета стоимости выбранной конфигурации сервисов воспользуйтесь [калькулятором](https://cloud.vk.ru/pricing/). О том, как оплатить сервисы {var(cloud)}, читайте в разделе {ifdef(public,private,private-pg)}[Биллинг](../../../intro/billing){/ifdef}{ifdef(private-pdf,private-pg-pdf)}{linkto(../../../intro/billing#billing)[text=Биллинг]}{/ifdef}.
+Цены на сервисы приведены в [прайс-листе](https://cloud.vk.ru/pricelist) и в [настройках проекта](https://msk.cloud.vk.ru/app/project/prices). Для расчета стоимости выбранной конфигурации сервисов воспользуйтесь [калькулятором](https://cloud.vk.ru/pricing/). О том, как оплатить сервисы VK Cloud, читайте в разделе [Биллинг](../../../intro/billing).

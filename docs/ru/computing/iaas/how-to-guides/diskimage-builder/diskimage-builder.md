@@ -1,15 +1,15 @@
-# {heading(Создание образа с помощью diskimage-builder)[id=iaas-diskimage-builder]}
+# Создание образа с помощью diskimage-builder {params[number=1;position=prefix;anchor=iaas-diskimage-builder]}
 
 Список поддерживаемых образов доступен в [официальной документации](https://docs.openstack.org/diskimage-builder/latest/user_guide/supported_distros.html) утилиты `diskimage-builder`.
 
 В качестве примера рассматривается создание и настройка образа ВМ с ОС openSUSE Leap 15.6. Все действия выполняются на локальном компьютере с ОС Ubuntu.
 
-## {heading(Подготовительные шаги)[id=iaas-diskimage-builder-preparatory-steps]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=iaas-diskimage-builder-preparatory-steps]}
 
 1. Освободите на вашем компьютере не менее 3 ГБ дискового пространства.
 1. Подключите компьютер к сети с доступом в интернет.
 
-## {heading(1. Установите необходимое ПО)[id=iaas-diskimage-builder-install-software]}
+## 1. Установите необходимое ПО {params[number=1.2;position=prefix;anchor=iaas-diskimage-builder-install-software]}
 
 1. Настройте поддержку Python-библиотек:
 
@@ -44,7 +44,7 @@
    pip install git+https://opendev.org/openstack/diskimage-builder.git
    ```
 
-## {heading(2. Соберите образ ВМ с ОС openSUSE Leap)[id=iaas-diskimage-builder-image-build]}
+## 2. Соберите образ ВМ с ОС openSUSE Leap {params[number=1.3;position=prefix;anchor=iaas-diskimage-builder-image-build]}
 
 Выполните команду:
 
@@ -54,14 +54,17 @@ DIB_RELEASE=15.6 disk-image-create -t raw -o opensuse-15.6.raw vm opensuse
 
 Будет создан файл `opensuse-15.6.raw` с образом ВМ в формате RAW.
 
-{note:info}
+<info>
+
+
 Чтобы собрать образ ВМ с желаемыми свойствами, используйте дополнительные аргументы команды `disk-image-create`. Подробнее в [официальной документации](https://docs.openstack.org/diskimage-builder/latest/user_guide/building_an_image.html).
-{/note}
 
-## {heading(3. Загрузите образ в {var(cloud)})[id=iaas-diskimage-builder-image-upload]}
+</info>
 
-1. Убедитесь, что клиент OpenStack {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=установлен]}, и {linkto(../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=пройдите аутентификацию]} в вашем проекте {var(cloud)}.
-1. Загрузите образ `opensuse-15.6.raw` в {var(cloud)} под именем `Opensuse`:
+## 3. Загрузите образ в VK Cloud {params[number=1.4;position=prefix;anchor=iaas-diskimage-builder-image-upload]}
+
+1. Убедитесь, что клиент OpenStack [установлен](../../../../tools-for-using-services/cli/openstack-cli#openstack-install), и [пройдите аутентификацию](../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) в вашем проекте VK Cloud.
+1. Загрузите образ `opensuse-15.6.raw` в VK Cloud под именем `Opensuse`:
 
    ```console
    openstack image create \
@@ -77,14 +80,14 @@ DIB_RELEASE=15.6 disk-image-create -t raw -o opensuse-15.6.raw vm opensuse
        Opensuse
    ```
 
-   Здесь аргументы вида `--property <КЛЮЧ>=<ЗНАЧЕНИЕ>` используются для присвоения образу {{ifdef(public)}{linkto(../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata)[text=метатегов]}{/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}метатегов{/ifdef}.
+   Здесь аргументы вида `--property <КЛЮЧ>=<ЗНАЧЕНИЕ>` используются для присвоения образу {[метатегов](../../../../computing/iaas/instructions/images/image-metadata#iaas-image-metadata).
 
-## {heading(4. Проверьте успешность загрузки образа)[id=iaas-diskimage-builder-download-success]}
+## 4. Проверьте успешность загрузки образа {params[number=1.5;position=prefix;anchor=iaas-diskimage-builder-download-success]}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifdef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Облачные вычисления** → **Образы**.
 1. Убедитесь, что в списке есть образ с именем `Opensuse`.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=iaas-diskimage-builder-image-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.6;position=prefix;anchor=iaas-diskimage-builder-image-delete]}
 
-Если загруженный образ вам больше не нужен, {linkto(../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete)[text=удалите его]}.
+Если загруженный образ вам больше не нужен, [удалите его](../../../../computing/iaas/instructions/images/images-manage#iaas-images-manage-delete).

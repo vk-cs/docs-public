@@ -1,14 +1,8 @@
 {
-  "title": "Managing SIEM connections",
-  "shortDescription": "How to create and configure a connection to your SIEM system",
-  "metaDescription": "How to create and configure a connection to your SIEM system",
-  "sectionTitle": "Managing SIEM connections",
-  "icon": "",
-  "weight": 1,
-  "uuid": "694a6a85-dea4-42a4-9f50-1e91909ba574",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Managing SIEM connections",
+    "shortDescription": "How to create and configure a connection to your SIEM system",
+    "metaDescription": "How to create and configure a connection to your SIEM system",
+    "sectionTitle": "Managing SIEM connections",
+    "icon": "",
+    "weight": 1
 }

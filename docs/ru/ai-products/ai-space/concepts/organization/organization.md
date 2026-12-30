@@ -1,45 +1,48 @@
-# {heading(Организация, проекты и пользователи)[id=ai-space-concepts-organization]}
+# Организация, проекты и пользователи {params[number=1;position=prefix;anchor=ai-space-concepts-organization]}
 
-{note:warn}
-Организации и проекты VK AI Space не связаны с проектами {var(cloud)}: в них свои пользователи, роли и лицевой счет.
-{/note}
+<warn>
+
+
+Организации и проекты VK AI Space не связаны с проектами VK Cloud: в них свои пользователи, роли и лицевой счет.
+
+</warn>
 
 В VK AI Space работа с генеративными моделями идет в рамках *организации* — вашего рабочего пространства в сервисе. Внутри организации создаются *проекты* — отдельные рабочие области для команд и продуктов.
 
 Такая структура позволяет разделить работу пользователей, а также вести учет расходов и статистику отдельно для каждой команды. Права выдаются только на нужный проект, а траты ограничиваются лимитами расходов.
 
-Один пользователь может состоять в нескольких организациях и проектах. В интерфейсе он работает в одном выбранном проекте одной организации и {linkto(../../instructions/organization/projects#ai-space-instructions-projects-switch)[text=переключается]} между ними в шапке страницы. Доступные пользователю действия зависят от его {linkto(../roles#ai-space-concepts-roles)[text=роли в организации и в проекте]}.
+Один пользователь может состоять в нескольких организациях и проектах. В интерфейсе он работает в одном выбранном проекте одной организации и [переключается](../../instructions/organization/projects#ai-space-instructions-projects-switch) между ними в шапке страницы. Доступные пользователю действия зависят от его [роли в организации и в проекте](../roles#ai-space-concepts-roles).
 
-## {heading(Организация)[id=ai-space-concepts-organization-org]}
+## Организация {params[number=1.1;position=prefix;anchor=ai-space-concepts-organization-org]}
 
-{linkto(../../instructions/organization/organization-manage#ai-space-instructions-organization-manage-create)[text=Создать организацию]} можно только при {linkto(../../quick-start#ai-space-quick-start-open)[text=первом входе в VK AI Space]}. Чтобы получить доступ к уже созданной организации, нужно приглашение от ее владельца или администратора.
+[Создать организацию](../../instructions/organization/organization-manage#ai-space-instructions-organization-manage-create) можно только при [первом входе в VK AI Space](../../quick-start#ai-space-quick-start-open). Чтобы получить доступ к уже созданной организации, нужно приглашение от ее владельца или администратора.
 
 Организации изолированы друг от друга. Пользователи одной организации не видят участников, проекты, статистику и данные запросов другой.
 
 В организации можно управлять:
 
-- {linkto(../../instructions/organization/projects#ai-space-instructions-projects)[text=проектами]};
-- {linkto(../../instructions/users/org-users#ai-space-instructions-users-org)[text=пользователями]} и их {linkto(../../instructions/access/org-role#ai-space-instructions-access-org-role)[text=ролями в организации]};
-- {linkto(../billing#ai-space-concepts-billing)[text=лицевым счетом]} и {linkto(../billing#ai-space-concepts-balance-control)[text=лимитами расходов]};
-- {linkto(../../instructions/organization/organization-manage#ai-space-instructions-organization-manage-settings)[text=реквизитами плательщика]}.
+- [проектами](../../instructions/organization/projects#ai-space-instructions-projects);
+- [пользователями](../../instructions/users/org-users#ai-space-instructions-users-org) и их [ролями в организации](../../instructions/access/org-role#ai-space-instructions-access-org-role);
+- [лицевым счетом](../billing#ai-space-concepts-billing) и [лимитами расходов](../billing#ai-space-concepts-balance-control);
+- [реквизитами плательщика](../../instructions/organization/organization-manage#ai-space-instructions-organization-manage-settings).
 
-Лицевой счет один на всю организацию. Он пополняется на уровне организации, и с него оплачиваются запросы из всех проектов. Собственных лицевых счетов у проектов и пользователей нет. {linkto(../../instructions/billing/statistics#ai-space-instructions-billing-statistics)[text=Статистику потребления]} можно посмотреть по проектам, пользователям и виртуальным пользователям.
+Лицевой счет один на всю организацию. Он пополняется на уровне организации, и с него оплачиваются запросы из всех проектов. Собственных лицевых счетов у проектов и пользователей нет. [Статистику потребления](../../instructions/billing/statistics#ai-space-instructions-billing-statistics) можно посмотреть по проектам, пользователям и виртуальным пользователям.
 
-Набор {linkto(../models#ai-space-concepts-models)[text=моделей]} один для всей организации. Во всех проектах доступны одни и те же модели по одинаковой цене.
+Набор [моделей](../models#ai-space-concepts-models) один для всей организации. Во всех проектах доступны одни и те же модели по одинаковой цене.
 
-## {heading(Проект)[id=ai-space-concepts-organization-project]}
+## Проект {params[number=1.2;position=prefix;anchor=ai-space-concepts-organization-project]}
 
 *Проект* — рабочая область команды или продукта внутри организации. Проекты одной организации изолированы друг от друга. Пользователи одного проекта не видят состав, статистику и данные запросов другого.
 
 В проекте можно управлять:
 
-- {linkto(../../instructions/users/project-users#ai-space-instructions-users-project)[text=пользователями проекта]} и их ролями в проекте;
-- {linkto(#ai-space-concepts-organization-users)[text=виртуальными пользователями]} и их {linkto(../api-keys#ai-space-concepts-api-keys)[text=API-ключами]};
-- {linkto(../billing#ai-space-concepts-balance-control)[text=лимитом расходов]} проекта.
+- [пользователями проекта](../../instructions/users/project-users#ai-space-instructions-users-project) и их ролями в проекте;
+- [виртуальными пользователями](#ai-space-concepts-organization-users) и их [API-ключами](../api-keys#ai-space-concepts-api-keys);
+- [лимитом расходов](../billing#ai-space-concepts-balance-control) проекта.
 
 При создании организации первый проект создается автоматически. Новые проекты могут создавать все пользователи организации, создатель проекта становится его владельцем. Отключить проект могут только владелец и администраторы организации.
 
-## {heading(Пользователи и виртуальные пользователи)[id=ai-space-concepts-organization-users]}
+## Пользователи и виртуальные пользователи {params[number=1.3;position=prefix;anchor=ai-space-concepts-organization-users]}
 
 К моделям обращаются *пользователи* (люди) и *виртуальные пользователи* (служебные учетные записи для интеграций внешних сервисов). И те, и другие отправляют запросы через API-ключи, пользователи также работают в интерфейсе сервиса.
 

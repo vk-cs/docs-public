@@ -1,14 +1,8 @@
 {
-  "title": "Tagging",
-  "shortDescription": "Установка, просмотр и удаление тегов объектов",
-  "metaDescription": "Все доступные методы для работы с маркировкой объектов тегами в VK Object Storage: добавить или изменить тег объекта (PutObjectTagging), получить тег объекта (GetObjectTagging), удалить все теги объекта (DeleteObjectTagging)",
-  "sectionTitle": "Tagging",
-  "icon": "",
-  "weight": 10,
-  "uuid": "423e409c-4852-4c41-95b1-205802507aab",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Tagging",
+    "shortDescription": "Установка, просмотр и удаление тегов объектов",
+    "metaDescription": "Все доступные методы для работы с маркировкой объектов тегами в VK Object Storage: добавить или изменить тег объекта (PutObjectTagging), получить тег объекта (GetObjectTagging), удалить все теги объекта (DeleteObjectTagging)",
+    "sectionTitle": "Tagging",
+    "icon": "",
+    "weight": 10
 }

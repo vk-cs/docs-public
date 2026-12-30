@@ -1,22 +1,37 @@
-# {heading(SaaS-қосымшасына арналған брокер)[id=saas_broker]}
+# SaaS-қосымшасына арналған брокер {params[number=1;position=prefix;anchor=saas_broker]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Дүкен сервиспен брокер көмегімен өзара әрекеттеседі.
 
-VK OSB хаттамасы бойынша SaaS-қосымшасына арналған брокерді әзірлеңіз. VK OSB хаттамасын алу үшін [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) мекенжайына хат жіберіңіз. Брокер сервис инстанстарының өмірлік циклін сипаттайтын әдістерді жүзеге асыруы тиіс ({linkto(#pic_saas_broker)[text=сурет %number]}).
+VK OSB хаттамасы бойынша SaaS-қосымшасына арналған брокерді әзірлеңіз. VK OSB хаттамасын алу үшін [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) мекенжайына хат жіберіңіз. Брокер сервис инстанстарының өмірлік циклін сипаттайтын әдістерді жүзеге асыруы тиіс ([сурет 1](#pic_saas_broker)).
 
-{caption(Сурет {counter(pic)[id=numb_pic_saas_broker]} — Брокердің дүкенмен және SaaS-қосымшасымен өзара әрекеттесуі)[align=center;position=under;id=pic_saas_broker;number={const(numb_pic_saas_broker)} ]}
-![pic1](../../assets/SaaS_broker.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_saas_broker" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../assets/SaaS_broker.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 1 — Брокердің дүкенмен және SaaS-қосымшасымен өзара әрекеттесуі</div>
+</div>
 
 Брокерде сенімді сертификаттау орталығы шығарған сертификаты бар қауіпсіз HTTPS хаттамасы арқылы basic-аутентификация бапталуы тиіс.
 
-{note:err}
+<err>
+
+
 
 Өзі-өзін қолдаған сертификаттарды пайдалануға тыйым салынады.
 
-{/note}
+</err>
 
 Брокерді дүкен мен брокердің арасындағы өзара әрекеттесуі бұрыннан жүзеге асырылған үлгі негізінде әзірлеуге болады. Үлгіні брокердің нақты SaaS-қосымшасымен өзара әрекеттесуін сипаттайтын түзетулермен толықтыру қажет.
 
@@ -54,11 +69,14 @@ VK OSB хаттамасы бойынша SaaS-қосымшасына арнал�
 1. Клиентті сервис-менеджерге интеграциялаңыз.
 1. Брокерде аутентификацияны баптаңыз.
 
-SaaS-қосымшасында кейінгі төлемді тарифтік опциялар болса және олар бойынша метрикалар pull-модель арқылы жиналса (толығырақ — {linkto(../../concepts/about#xaas_billing)[text=%text]} бөлімінде), қосымша әрекеттерді орындаңыз:
+SaaS-қосымшасында кейінгі төлемді тарифтік опциялар болса және олар бойынша метрикалар pull-модель арқылы жиналса (толығырақ — [Тарификация](../../concepts/about#xaas_billing) бөлімінде), қосымша әрекеттерді орындаңыз:
 
 1. Сервис-менеджерде SaaS-қосымшасының іс жүзінде пайдаланылған ресурстары бойынша есеп алудың әдісін жүзеге асырыңыз. Сұрауға жауап ретінде брокер дүкенге есепті беруі тиіс.
 
-   {caption(SaaS-қосымшасының іс жүзінде пайдаланылған ресурстары туралы есептің мысалы)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">SaaS-қосымшасының іс жүзінде пайдаланылған ресурстары туралы есептің мысалы</div>
+   <div class="pp-caption-block__content">
+
    ```json
    {
      "batch_id": 35,
@@ -111,7 +129,9 @@ SaaS-қосымшасында кейінгі төлемді тарифтік о�
      ]
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Мұнда:
 

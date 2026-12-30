@@ -1,6 +1,6 @@
 LL NVMe (Low Latency NVMe) disks are high-performance local disks available on the VK Cloud platform. They offer fast response times and are available upon request via technical support. Among all the disk options on the VK Cloud platform, LL NVMe disks have the lowest latency, with a guaranteed response time of no more than 0.5 milliseconds. Unlike other disks available on the VK Cloud platform, LL NVMe disks are local, meaning they are located on the same hosts as the virtual machines they are connected to.
  
-## {heading(Before you begin)[id=prepare]}
+## Before you begin {params[anchor=prepare]}
 
 1. Contact [technical support](mailto:support@mcs.mail.ru) to get access to the configuration for connecting an LL NVMe disk to a worker node, which includes:
    
@@ -9,7 +9,8 @@ LL NVMe (Low Latency NVMe) disks are high-performance local disks available on t
    
    Wait for access to the configuration before proceeding to the next step.
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
 1. In your VK Cloud management console, [add](/en/kubernetes/k8s/instructions/manage-node-group#add_group) a worker node group with VMs based on the configuration for LL NVMe:
 
@@ -20,7 +21,7 @@ LL NVMe (Low Latency NVMe) disks are high-performance local disks available on t
 1. [Install and configure](/en/kubernetes/k8s/connect/kubectl) `kubectl` if not done so already.
 1. [Connect](/en/kubernetes/k8s/connect/kubectl#connect) to the cluster via `kubectl`.
 
-## {heading({counter(nvme)}. Add a storage class (StorageClass) for LL NVMe disks)[id=nvme_storageclass]}
+## 1. Add a storage class (StorageClass) for LL NVMe disks {params[anchor=nvme_storageclass]}
 
 1. Create a manifest file for `StorageClass`, for example `csi-ef-nvme.yaml`, and add the following content to the file:
 
@@ -50,7 +51,7 @@ LL NVMe (Low Latency NVMe) disks are high-performance local disks available on t
    kubectl apply -f csi-ef-nvme.yaml
    ```
 
-## {heading({counter(nvme)}. Create an application)[id=nvme_app]}
+## 2. Create an application {params[anchor=nvme_app]}
 
 To learn how to connect LL NVMe disks to worker nodes, deploy the `coffee` test app.
 
@@ -61,15 +62,21 @@ To learn how to connect LL NVMe disks to worker nodes, deploy the `coffee` test 
    - **Value**: `ef-nvme`.
    - Leave the other settings unchanged.
 
-   {note:warn}
+   <warn>
+
+   
    
    Relocating a pod to another node might lead to disk migration and temporary performance degradation. When configuring workloads, it is best to avoid relocating pods with LL NVMe disks between nodes to maintain stable performance.
 
-   {/note}
+   
+
+   </warn>
 
 1. Create the manifest file:
 
-   {cut(coffee.yaml)}
+   <details>
+   <summary>coffee.yaml</summary>
+
 
    ```yaml
    apiVersion: v1
@@ -147,7 +154,8 @@ To learn how to connect LL NVMe disks to worker nodes, deploy the `coffee` test 
        app: coffee
    ```
    
-   {/cut}
+   
+   </details>
 
 1. Create the required Kubernetes resources based on the manifest:
 
@@ -173,26 +181,39 @@ To learn how to connect LL NVMe disks to worker nodes, deploy the `coffee` test 
       <persistent volume ID>                     ...   Bound    example-app/coffee-pvc   csi-ef-nvme    ...
       ```
 
-## {heading(Delete unused resources)[id=k8s-llnvme-disks-delete]}
+## Delete unused resources {params[anchor=k8s-llnvme-disks-delete]}
 
-{include(/en/_includes/_remove-k8s-resources.md)} LL NVMe disks, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test LL NVMe disks, delete them:
 
 1. Delete the `example-app` namespace and the resources associated with it:
 
-   {tabs}
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns example-app
    ```
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    ```console
    kubectl delete ns example-app; `
    ```
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. [Delete](/en/kubernetes/k8s/concepts/storage#k8s-storage-reclaim-policies) the persistent volume that was created.
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

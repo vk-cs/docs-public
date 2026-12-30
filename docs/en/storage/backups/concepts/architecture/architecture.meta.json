@@ -1,0 +1,8 @@
+{
+    "title": "Service architecture",
+    "shortDescription": "Cloud Backup components, backup creation process, RPO and RTO",
+    "metaDescription": "Learn how Cloud Backup works: orchestrator, backup storage, creating backups of virtual machines and databases, RPO and RTO",
+    "sectionTitle": "Service architecture",
+    "icon": "",
+    "weight": 2
+}

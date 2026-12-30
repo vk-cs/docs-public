@@ -1,8 +1,15 @@
-# {heading(Сервис туралы)[id=mlplatform-about]}
+# Сервис туралы {params[number=1;position=prefix;anchor=mlplatform-about]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(MLOps тұжырымдамасы)[id=mlplatform-about-mlops]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## MLOps тұжырымдамасы {params[number=1.1;position=prefix;anchor=mlplatform-about-mlops]}
 
 ML саласында әзірлеудің стандартты процесі мына кезеңдерді қамтиды:
 
@@ -30,23 +37,32 @@ MLOps орындайтын міндеттер:
 - Кешенді, бірден көптеген міндеттерді жабатын (Kubeflow, MLflow).
 - Жекелеген міндеттерді шешуге арналған, өзара интеграцияланатын құралдар (мысалы, Jupyter + lakeFS + Airflow + KServe).
 
-## {heading(Cloud ML Platform)[id=mlplatform-about-mlpatform]}
+## Cloud ML Platform {params[number=1.2;position=prefix;anchor=mlplatform-about-mlpatform]}
 
 Cloud ML Platform — ашық бастапқы коды бар құралдар негізінде құрылған MLOps-платформа, ол деректермен эксперименттерден бастап production-ортада модельдерді орналастыруға дейінгі міндеттерді орындауға мүмкіндік береді.
 
 Cloud ML Platform компоненттері:
 
-[cols="1,3"]
-|===
-|**JupyterHub**
-|Деректермен эксперименттер жүргізуге арналған орта. Құрамында танымал кітапханалар жиынтығы және GPU үшін алдын ала бапталған орта бар. Көптеген пайдаланушының бір уақытта жұмыс істеуін қолдайды
-
-|**MLflow**
-|MLOps міндеттеріне арналған сервис. Деректер мамандарының модельдерін, эксперимент параметрлерін және жұмыс артефактілерін орталықтандырылған түрде трекингтеуді және сақтауды ұйымдастыруға мүмкіндік береді
-
-|**MLflow Deploy**
-|MLflow және JupyterHub-пен интеграцияланған сервис, ол модельдерді docker-контейнерлерге буып-түюге және оларды REST API арқылы қолжетімді етуге мүмкіндік береді
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**JupyterHub**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Деректермен эксперименттер жүргізуге арналған орта. Құрамында танымал кітапханалар жиынтығы және GPU үшін алдын ала бапталған орта бар. Көптеген пайдаланушының бір уақытта жұмыс істеуін қолдайды</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**MLflow**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLOps міндеттеріне арналған сервис. Деректер мамандарының модельдерін, эксперимент параметрлерін және жұмыс артефактілерін орталықтандырылған түрде трекингтеуді және сақтауды ұйымдастыруға мүмкіндік береді</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**MLflow Deploy**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">MLflow және JupyterHub-пен интеграцияланған сервис, ол модельдерді docker-контейнерлерге буып-түюге және оларды REST API арқылы қолжетімді етуге мүмкіндік береді</p></td>
+</tr>
+</tbody>
+</table>
 
 Cloud ML Platform артықшылықтары:
 
@@ -55,5 +71,5 @@ Cloud ML Platform артықшылықтары:
 - Cloud ML Platform ашық бастапқы коды бар танымал құралдар негізінде құрылған, бұл валюталық тәуекелдерден және шетелдік вендорға тәуелділіктен аулақ болуға, сондай-ақ импортты алмастыру талаптарын орындауға мүмкіндік береді.
 - Cloud ML Platform-та деректермен жұмыс істеуге арналған барлық құралдар бір ортада қолжетімді, өзара интеграцияланған және жылдам бастау үшін алдын ала бапталған.
 - Cloud ML Platform мамандардың рөлдері мен жауапкершілік аймақтарын бөле отырып, data-міндеттерді шешуді стандарттауға мүмкіндік береді.
-- Деректермен жұмыс істеу кезінде заңнамаға сәйкес қауіпсіздік қамтамасыз етілген. Cloud ML Platform 152-ФЗ, УЗ-1, PCI DSS сертификаттау талаптарына сәйкес келетін {var(cloud)} бұлтында орналастырылған.
+- Деректермен жұмыс істеу кезінде заңнамаға сәйкес қауіпсіздік қамтамасыз етілген. Cloud ML Platform 152-ФЗ, УЗ-1, PCI DSS сертификаттау талаптарына сәйкес келетін VK Cloud бұлтында орналастырылған.
 - Тек қажет ресурстар үшін «pay as you go» жүйесі бойынша төлем.

@@ -1,14 +1,8 @@
 {
     "title": "Управление SSL-сертификатами",
-      "shortDescription": "Как через личный кабинет добавить, изменить или удалить SSL-сертификат",
-      "metaDescription": "CDN VK Cloud: управление SSL-сертификатами через личный кабинет",
+    "shortDescription": "Как через личный кабинет добавить, изменить или удалить SSL-сертификат",
+    "metaDescription": "CDN VK Cloud: управление SSL-сертификатами через личный кабинет",
     "sectionTitle": "Управление SSL-сертификатами",
     "icon": "",
-    "weight": 5,
-    "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "c31fdbdc-51ec-4127-9c8f-7313ad0957bc"
+    "weight": 5
 }

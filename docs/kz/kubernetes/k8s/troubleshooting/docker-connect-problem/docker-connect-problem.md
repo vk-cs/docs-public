@@ -1,18 +1,27 @@
-# {heading(Docker-ге қосылу мүмкін емес)[id=k8s-docker-connect-problem]}
+# Docker-ге қосылу мүмкін емес {params[number=1;position=prefix;anchor=k8s-docker-connect-problem]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Docker тізіліміне қосылған кезде `x509: certificate signed by unknown authority` қатесі пайда болады.
 
-Мәселе {linkto(../../connect/docker-registry#k8s-docker-registry)[text=Docker тізіліміне қосылу]} үшін пайдаланылатын цифрлық сертификаттың түпнұсқалығын тексеру мүмкін болмаған жағдайда туындайды. Мысалы, әдепкі бойынша қосылу үшін жүйе жасаған өздігінен қол қойылған сертификат пайдаланылады.
+Мәселе [Docker тізіліміне қосылу](../../connect/docker-registry#k8s-docker-registry) үшін пайдаланылатын цифрлық сертификаттың түпнұсқалығын тексеру мүмкін болмаған жағдайда туындайды. Мысалы, әдепкі бойынша қосылу үшін жүйе жасаған өздігінен қол қойылған сертификат пайдаланылады.
 
-{note:info}
+<info>
 
-{linkto(/kz/kubernetes/k8s/instructions/create-cluster/create-webui#k8s-create-webui)[text=Кластерді жасау]} кезінде контейнер бейнелерін цифрлық сертификаттың түпнұсқалығын тексермей жүктеп алуға және іске қосуға болатын сенімді Docker тізілімдерінің мекенжайларын қоса аласыз.
 
-{/note}
 
-### {heading(Шешім)[id=k8s-docker-connect-problem-solution]}
+[Кластерді жасау](/kz/kubernetes/k8s/instructions/create-cluster/create-webui#k8s-create-webui) кезінде контейнер бейнелерін цифрлық сертификаттың түпнұсқалығын тексермей жүктеп алуға және іске қосуға болатын сенімді Docker тізілімдерінің мекенжайларын қоса аласыз.
+
+</info>
+
+### Шешім {params[anchor=k8s-docker-connect-problem-solution]}
 
 1. Docker конфигурациясының `daemon.json` файлына Docker тізілімінің endpoint мекенжайы бар `insecure-registries` параметрін қосыңыз.
 

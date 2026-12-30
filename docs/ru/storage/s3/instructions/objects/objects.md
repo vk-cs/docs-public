@@ -1,5 +1,3 @@
-# {heading(Объекты)[id=s3-instructions-objects]}
+# Объекты {params[number=1;position=prefix;anchor=s3-instructions-objects]}
 
-{ifdef(public)}
-Операции с объектами в объектном хранилище {var(s3)}.
-{/ifdef}
+Операции с объектами в объектном хранилище VK Object Storage.

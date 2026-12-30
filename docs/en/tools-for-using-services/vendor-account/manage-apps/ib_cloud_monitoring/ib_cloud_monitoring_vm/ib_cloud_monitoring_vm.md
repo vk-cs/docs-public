@@ -1,6 +1,13 @@
-# {heading(VM system metrics)[id=ib_cloud_monitoring_vm]}
+# VM system metrics {params[number=1;position=prefix;anchor=ib_cloud_monitoring_vm]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To collect VM system metrics and send them to Cloud Monitoring:
 
@@ -73,13 +80,20 @@ To collect VM system metrics and send them to Cloud Monitoring:
 
          Use the `ivkcs_agent_exec` resource.
 
-         {note:warn}
+         <warn>
+
+         
 
          To ensure correct operation of Cloud Monitoring, use the information from the `ivkcs_monitoring_user` data source to configure the output plugin.
 
-         {/note}
+         
 
-         {caption(Additional configuration and reloading of the monitoring agent)[align=left;position=above]}
+         </warn>
+
+         <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+         <div class="pp-caption pp-caption--left pp-caption--above">Additional configuration and reloading of the monitoring agent</div>
+         <div class="pp-caption-block__content">
+
          ```hcl
          resource "ivkcs_agent_exec" "monitoring" {
            hosts = [local.hosts_name]
@@ -135,4 +149,6 @@ To collect VM system metrics and send them to Cloud Monitoring:
            }
          }
          ```
-         {/caption}
+         
+         </div>
+         </div>

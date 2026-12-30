@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 1\. The subject of this Privacy Policy (hereinafter — the "Policy") is the relations between Limited Liability Company "Digital Cloud" (PSRN 1197746546568, Russia, 125167, Moscow, municipal district Khoroshyovsky, Leningradsky Prospekt, bldg. 39, bldg. 80, premises 1/9), hereinafter referred to as the "Company", providing Services within the VK Cloud Platform (hereinafter the "Platform", the "Services", and individually — the "Service") located on the Internet at [https://cloud.vk.ru](https://cloud.vk.ru), and you, hereinafter — the "User", regarding the processing of information about the User, including personal data and other data, in the process of such person's use of the VK Cloud Platform Services (hereinafter — the "Information").
 
@@ -11,20 +18,30 @@ All terms and definitions not specified in the Policy are contained, respectivel
 
 4\. By accepting the terms of this Policy, as well as by using the Platform and/or any of the Platform Services, Users accept and agree to the processing of the Information that becomes available to the Company in the process of these persons' use of the Platform or Services, which includes:
 
-[cols="1,1", options="header"]
-|===
-| Information collected
-| Purpose of processing
-
-| Account data, namely:
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Information collected</th>
+<th class="tableblock halign-left valign-top"> Purpose of processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Account data, namely:
 1\) User data provided by the User to create an account during registration on the Platform: email address.
-2\) Additional information filled in by the User when editing their account in the process of using the Platform: email address, first and last name, company, position, phone number.
-| Performance of the agreement with the User on providing access to the Platform, in particular, to confirm the ownership of the account by the applicant who has submitted a request to restore access to the account, for managing and administering services, and other purposes.
-
-| 3\) Other data related to the User that become available to the Company in the process of the User's interaction with the Platform, including, among others, the following data: IP address, information about the User's browser (including interface language, screen dimensions, information about cookies files (enabled/disabled), information contained in cookies files, browser User Agent, etc.), dimensions and supported colors of the screen of the User's personal device, time zone, system language, information about the operating system, support by the User's device of certain technologies and protocols (Retina, WebSocket, HTTP2), presence/absence on the User's device of a number of programs. Information about the User's activity during the use of the Service, namely, clicks and navigation within the Service interface.
-| Performance of the agreement with the User on providing the Service, in particular, in cases of internal control, improvement of the operation and content of the Service, prevention and suppression of any errors that may arise when using the Service, the need to notify the User of changes in the Service and to personalize the use of the Service.
-
-|===
+2\) Additional information filled in by the User when editing their account in the process of using the Platform: email address, first and last name, company, position, phone number.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Performance of the agreement with the User on providing access to the Platform, in particular, to confirm the ownership of the account by the applicant who has submitted a request to restore access to the account, for managing and administering services, and other purposes.</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> 3\) Other data related to the User that become available to the Company in the process of the User's interaction with the Platform, including, among others, the following data: IP address, information about the User's browser (including interface language, screen dimensions, information about cookies files (enabled/disabled), information contained in cookies files, browser User Agent, etc.), dimensions and supported colors of the screen of the User's personal device, time zone, system language, information about the operating system, support by the User's device of certain technologies and protocols (Retina, WebSocket, HTTP2), presence/absence on the User's device of a number of programs. Information about the User's activity during the use of the Service, namely, clicks and navigation within the Service interface.</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Performance of the agreement with the User on providing the Service, in particular, in cases of internal control, improvement of the operation and content of the Service, prevention and suppression of any errors that may arise when using the Service, the need to notify the User of changes in the Service and to personalize the use of the Service.</p></td>
+</tr>
+</tbody>
+</table>
 
 5\. The Company does not verify the Account data provided by the User and cannot judge their accuracy, as well as whether the User has sufficient legal capacity to provide the Account data. Nevertheless, the Company assumes that the User provides accurate and sufficient Account data and updates them in a timely manner. By registering in the relevant Service or gaining access to it without registration, the User confirms that they have reached the permissible age for using such Service in accordance with applicable legislation.
 

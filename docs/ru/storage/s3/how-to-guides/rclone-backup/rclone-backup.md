@@ -1,33 +1,37 @@
-# {heading(Резервное копирование данных в объектное хранилище с помощью rclone)[id=rclone-backup-scenarios]}
+# Резервное копирование данных в объектное хранилище с помощью rclone {params[number=1;position=prefix;anchor=rclone-backup-scenarios]}
 
-С помощью сервиса {var(s3)} можно организовать резервное копирование данных, выбрав подходящий инструмент под конкретную задачу. Для работы из командной строки подходит rclone — утилита, поддерживающая S3-совместимые хранилища, шифрование на лету и гибкие политики хранения.
+С помощью сервиса VK Object Storage можно организовать резервное копирование данных, выбрав подходящий инструмент под конкретную задачу. Для работы из командной строки подходит rclone — утилита, поддерживающая S3-совместимые хранилища, шифрование на лету и гибкие политики хранения.
 
 Для примера далее используются следующие данные:
 
 - Имя бакета: `backup-bucket`
 - Регион: `ru-msk`
-- Эндпоинт {var(s3)}: `https://hb.ru-msk.vkcloud-storage.ru`
+- Эндпоинт VK Object Storage: `https://hb.ru-msk.vkcloud-storage.ru`
 
-## {heading(Подготовительные шаги)[id=rclone-backup-scenarios-prepare]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=rclone-backup-scenarios-prepare]}
 
-1. Создайте аккаунт для сервиса {var(s3)}, если это еще не сделано:
-   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
-   1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. Создайте аккаунт для сервиса VK Object Storage, если это еще не сделано:
+   1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
+   1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
    1. Перейдите в раздел **Object Storage** → **Аккаунты**.
    1. Нажмите кнопку **Добавить аккаунт** или **Добавить**.
    1. Задайте имя аккаунта.
    1. Нажмите кнопку **Создать**.
    1. В открывшемся окне скопируйте и сохраните идентификатор ключа доступа (**Access Key ID**) и секретный ключ (**Secret Key**).
 
-      {note:warn}
-      После закрытия окна восстановить секретный ключ будет невозможно. Если ключ утерян, создайте новый.
-      {/note}
+      <warn>
 
-1. Убедитесь, что [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) установлен и настроен для работы с созданным аккаунтом {var(s3)}. Это понадобится, если планируете управлять жизненным циклом объектов через CLI.
-1. {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=Создайте]} бакет с именем `backup-bucket`.
+      
+      После закрытия окна восстановить секретный ключ будет невозможно. Если ключ утерян, создайте новый.
+      
+
+      </warn>
+
+1. Убедитесь, что [AWS CLI](../../../../tools-for-using-services/cli/aws-cli) установлен и настроен для работы с созданным аккаунтом VK Object Storage. Это понадобится, если планируете управлять жизненным циклом объектов через CLI.
+1. [Создайте](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) бакет с именем `backup-bucket`.
 1. Установите утилиту rclone, следуя [официальной документации](https://rclone.org/install/).
 
-## {heading(1. Настройте rclone для работы с {var(s3)})[id=rclone-backup-scenarios-step1]}
+## 1. Настройте rclone для работы с VK Object Storage {params[number=1.2;position=prefix;anchor=rclone-backup-scenarios-step1]}
 
 1. Запустите интерактивную настройку rclone:
 
@@ -57,10 +61,10 @@
 
     Здесь:
 
-    - `<ACCESS_KEY>` — значение **Access Key ID**, полученное при создании аккаунта {var(s3)}.
-    - `<SECRET_KEY>` — значение **Secret Key**, полученное при создании аккаунта {var(s3)}.
+    - `<ACCESS_KEY>` — значение **Access Key ID**, полученное при создании аккаунта VK Object Storage.
+    - `<SECRET_KEY>` — значение **Secret Key**, полученное при создании аккаунта VK Object Storage.
     - `ru-msk` — код региона аккаунта. Для региона Казахстан используйте `kz-ast`.
-    - `https://hb.ru-msk.vkcloud-storage.ru` — эндпоинт сервиса {var(s3)} региона Москва. Для региона Казахстан используйте `https://hb.kz-ast.vkcloud-storage.ru`.
+    - `https://hb.ru-msk.vkcloud-storage.ru` — эндпоинт сервиса VK Object Storage региона Москва. Для региона Казахстан используйте `https://hb.kz-ast.vkcloud-storage.ru`.
 
 1. Проверьте подключение, выполнив команду:
 
@@ -70,7 +74,7 @@
 
    В выводе должен появиться созданный бакет `backup-bucket`.
 
-## {heading(2. (Опционально) Настройте фильтры для оптимизации трафика)[id=rclone-backup-scenarios-step2]}
+## 2. (Опционально) Настройте фильтры для оптимизации трафика {params[number=1.3;position=prefix;anchor=rclone-backup-scenarios-step2]}
 
 При резервном копировании можно исключить временные и ненужные файлы, чтобы сократить объем передаваемых данных и время выполнения операции. Для этого создайте файл-фильтр `filter.txt` и укажите в нем файлы, которые нужно исключить:
 
@@ -89,13 +93,16 @@
 * исключить папку `node_modules` и все ее содержимое рекурсивно;
 * включить все остальное, что не совпало с предыдущими правилами.
 
-{note:info}
+<info>
+
+
 Порядок фильтров в `--filter-from` важен: rclone обрабатывает правила сверху вниз. Первое совпавшее правило определяет, будет файл включен или исключен.
-{/note}
+
+</info>
 
 Если случай сложный или файлов для фильтрации немного, можно будет указать их напрямую в команде синхронизации `sync` через флаги `--exclude` или `--include`.
 
-## {heading(3. (Опционально) Настройте шифрование данных на лету)[id=rclone-backup-scenarios-step3]}
+## 3. (Опционально) Настройте шифрование данных на лету {params[number=1.4;position=prefix;anchor=rclone-backup-scenarios-step3]}
 
 Утилита rclone поддерживает шифрование данных перед отправкой в хранилище с помощью подключения типа `crypt`. Это позволяет хранить данные в зашифрованном виде, даже если бакет не имеет серверного шифрования.
 
@@ -130,11 +137,15 @@
    * `<ПАРОЛЬ>` — зашифрованный пароль.
    * `<ПАРОЛЬ_СОЛЬ>` — дополнительный зашифрованный пароль, который алгоритм утилиты rclone объединяет с основным паролем для вычисления итогового криптографического ключа.
 
-   {note:warn}
-   Основной и дополнительный пароли невозможно восстановить. Сохраните их в безопасном месте — без них расшифровка данных будет невозможна.
-   {/note}
+   <warn>
 
-## {heading(4. (Опционально) Настройте политики хранения резервных копий)[id=rclone-backup-scenarios-step4]}
+   
+   Основной и дополнительный пароли невозможно восстановить. Сохраните их в безопасном месте — без них расшифровка данных будет невозможна.
+   
+
+   </warn>
+
+## 4. (Опционально) Настройте политики хранения резервных копий {params[number=1.5;position=prefix;anchor=rclone-backup-scenarios-step4]}
 
 Чтобы автоматически удалять устаревшие резервные копии, используйте встроенные возможности rclone:
 
@@ -151,7 +162,7 @@
 
 Для инкрементальных бэкапов с сохранением предыдущих версий используйте флаг `--backup-dir` напрямую в команде синхронизации `sync`.
 
-## {heading(5. Проверьте работоспособность резервного копирования)[id=rclone-backup-scenarios-check]}
+## 5. Проверьте работоспособность резервного копирования {params[number=1.6;position=prefix;anchor=rclone-backup-scenarios-check]}
 
 1. Создайте тестовый файл:
 
@@ -177,7 +188,9 @@
       * `--backup-dir` — опция для переопределения поведения команды `sync`: при каждом запуске текущая версия файлов из папки `current` будет перемещена в папку `archive/<ДАТА>`, а новые файлы загружены в `current`.
       * `--verbose` — опция включения подробного вывода: имена файлов, статус передачи, пропуски, ошибки, статистика и прогресс по потокам.
 
-   {cut(Пример вывода команды)}
+   <details>
+   <summary>Пример вывода команды</summary>
+
 
    ```console
    Transferred:        16 B / 16 B, 100%, 0 B/s, ETA -
@@ -185,7 +198,8 @@
    Elapsed time:         0.5s
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Проверьте, что файл появился в бакете:
 
@@ -218,9 +232,9 @@
 
    Вывод должен содержать: `test backup data`.
 
-## {heading(Удалите неиспользуемые ресурсы)[id=rclone-backup-scenarios-delete]}
+## Удалите неиспользуемые ресурсы {params[number=1.7;position=prefix;anchor=rclone-backup-scenarios-delete]}
 
-Бакет и загруженные в него объекты {linkto(../../tariffication#s3-tariffication)[text=тарифицируются]}. Если они вам больше не нужны:
+Бакет и загруженные в него объекты [тарифицируются](../../tariffication#s3-tariffication). Если они вам больше не нужны:
 
-1. {linkto(../../instructions/objects/manage-object#s3-instructions-manage-object-delete)[text=Удалите объекты]} из бакета.
-1. {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=Удалите бакет]}.
+1. [Удалите объекты](../../instructions/objects/manage-object#s3-instructions-manage-object-delete) из бакета.
+1. [Удалите бакет](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).

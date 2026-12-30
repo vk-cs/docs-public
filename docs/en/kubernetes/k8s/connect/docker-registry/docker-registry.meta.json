@@ -1,14 +1,8 @@
 {
-  "title": "Connecting to Docker Registry",
-  "shortDescription": "",
-  "metaDescription": "",
-  "sectionTitle": "Connecting to Docker Registry",
-  "icon": "",
-  "weight": 4,
-  "uuid": "816df8dd-1bcb-424d-bf87-f451d47d4a1d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Connecting to Docker Registry",
+    "shortDescription": "",
+    "metaDescription": "",
+    "sectionTitle": "Connecting to Docker Registry",
+    "icon": "",
+    "weight": 4
 }

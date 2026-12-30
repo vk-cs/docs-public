@@ -1,9 +1,16 @@
-# {heading(Viewing applications)[id=pp-applications]}
+# Viewing applications {params[number=1;position=prefix;anchor=pp-applications]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 1. [Go to](https://partners.tech.vk.ru) the VK Tech partner management console.
-1. On the main page, click the **Partner Account** button in the {var(cloud)} card.
+1. On the main page, click the **Partner Account** button in the VK Cloud card.
 1. Go to the **Deal Registration** section.
 1. Go to the **Open Applications** tab. The list of applications will open.
 1. (Optional) Configure the list:

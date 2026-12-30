@@ -1,14 +1,8 @@
 {
-  "title": "Linux ВМ-ге қосылу",
-  "sectionTitle": "Linux ВМ-ге қосылу",
-  "shortDescription": "SSH арқылы ВМ-ге қалай қосылуға болады",
-  "metaDescription": "Linux ВМ-ге қосылу",
-  "icon": "",
-  "weight": 0,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "e3605b88-9a53-45d5-9351-080fef1419d7"
+    "title": "Linux ВМ-ге қосылу",
+    "sectionTitle": "Linux ВМ-ге қосылу",
+    "shortDescription": "SSH арқылы ВМ-ге қалай қосылуға болады",
+    "metaDescription": "Linux ВМ-ге қосылу",
+    "icon": "",
+    "weight": 0
 }

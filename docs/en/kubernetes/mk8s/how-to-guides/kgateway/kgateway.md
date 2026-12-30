@@ -1,13 +1,13 @@
 Use the [Kgateway](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-kgateway) addon to configure traffic routing in a Kubernetes cluster via the [Gateway API](https://gateway-api.sigs.k8s.io/) and send requests to the test application.
 
-## {heading(Before you begin)[id=mk8s-kgateway-prepare]}
+## Before you begin {params[anchor=mk8s-kgateway-prepare]}
 
 1. [Create](/en/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2) a Kubernetes cluster of the latest version, if not done so already.
 1. [Install and configure](/en/kubernetes/mk8s/connect/kubectl#before_you_start) `kubectl`, if not done so already.
 1. [Connect](/en/kubernetes/mk8s/connect/kubectl#connect) to the cluster via `kubectl`.
 1. [Install the Kgateway add-on](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-kgateway), if not done so already.
 
-## {heading({counter(kgateway)}. Create a test application)[id=mk8s-kgateway-app]}
+## 1. Create a test application {params[anchor=mk8s-kgateway-app]}
    
 1. Create the `httpbin.yaml` manifest for the `httpbin` test application:
 
@@ -59,11 +59,14 @@ Use the [Kgateway](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-
 
 As a result of applying the manifest, the `httpbin` test application is launched as a `Deployment`, and a service for internal access to this application is created. Further, Kgateway will accept external HTTP traffic, route it, and redirect it to this service.
 
-## {heading({counter(kgateway)}. Create a Gateway object)[id=mk8s-kgateway-gateway]}
+## 2. Create a Gateway object {params[anchor=mk8s-kgateway-gateway]}
 
-{note:warn}
+<warn>
+
+
 For the Gateway object, a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) and a [Floating IP address](/en/networks/vnet/concepts/ips-and-inet#floating-ip) are created. You get [charged](/en/networks/vnet/tariffication) for using them.
-{/note}
+
+</warn>
 
 1. Create the `my-gateway.yaml` manifest for the Gateway API resource of the `Gateway` [type](https://gateway-api.sigs.k8s.io/reference/api-types/gateway/):
 
@@ -89,7 +92,7 @@ For the Gateway object, a [standard load balancer](/en/networks/balancing/concep
 
 As a result of applying the manifest, Kgateway creates a `LoadBalancer` type service. VK Cloud then automatically creates a standard load balancer and assigns it with a public Floating IP address for receiving traffic.
 
-## {heading({counter(kgateway)}. Create an HTTPRoute object)[id=mk8s-kgateway-route]}
+## 3. Create an HTTPRoute object {params[anchor=mk8s-kgateway-route]}
 
 1. Create the `my-route.yaml` manifest for the Gateway API resource of the `HTTPRoute` [type](https://gateway-api.sigs.k8s.io/reference/api-types/httproute/), which specifies the HTTP traffic routing rule for Kgateway:
 
@@ -116,7 +119,7 @@ As a result of applying the manifest, Kgateway creates a `LoadBalancer` type ser
 
 As a result of applying the manifest, HTTP requests will be sent to the `httpbin` service.
 
-## {heading({counter(kgateway)}. Test Kgateway)[id=mk8s-kgateway-check]}
+## 4. Test Kgateway {params[anchor=mk8s-kgateway-check]}
 
 1. Wait a few minutes for the load balancer to receive an external IP address, and run the command to get it:
 
@@ -139,7 +142,9 @@ As a result of applying the manifest, HTTP requests will be sent to the `httpbin
 
    A successful response to the request means that Kgateway correctly handles Gateway API resources and routes traffic to the `httpbin` service.
 
-   {cut(Example of a successful response)}
+   <details>
+   <summary>Example of a successful response</summary>
+
 
    ```console
    {
@@ -158,11 +163,13 @@ As a result of applying the manifest, HTTP requests will be sent to the `httpbin
     "url": "http://100.70.151.108:8080/get"
    }
    ```
-   {/cut}
+   
+   </details>
 
-## {heading(Delete unused resources)[id=mk8s-kgateway-delete]}
+## Delete unused resources {params[anchor=mk8s-kgateway-delete]}
 
-{include(/en/_includes/_remove-k8s-resources.md)} the Kgateway add-on, delete them: 
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test the Kgateway add-on, delete them: 
 
 1. Delete the `httpbin` namespace and the resources associated with it, including the load balancer and Floating IP address:
 
@@ -170,4 +177,5 @@ As a result of applying the manifest, HTTP requests will be sent to the `httpbin
    kubectl delete namespace httpbin
    ```
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

@@ -1,14 +1,8 @@
 {
-  "title": "Практикалық нұсқаулықтар",
-  "shortDescription": "Cloud Backup қызметін пайдалану мысалдары",
-  "metaDescription": "VK Cloud платформасындағы Cloud Backup қызметін пайдалану мысалдары.",
-  "sectionTitle": "Практикалық нұсқаулықтар",
-  "icon": "",
-  "weight": 2,
-  "uuid": "99c28c0c-d29d-4e01-a350-90d256467163",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Практикалық нұсқаулықтар",
+    "shortDescription": "Cloud Backup қызметін пайдалану мысалдары",
+    "metaDescription": "VK Cloud платформасындағы Cloud Backup қызметін пайдалану мысалдары.",
+    "sectionTitle": "Практикалық нұсқаулықтар",
+    "icon": "",
+    "weight": 3
 }

@@ -1,14 +1,8 @@
 {
-  "title": "Быстрый старт",
-  "shortDescription": "Начало работы с Kubernetes",
-  "metaDescription": "Сервис Managed Containers от VK Cloud: быстрый старт поможет вам начать работу с сервисом и познакомиться с его возможностями.",
-  "sectionTitle": "Быстрый старт",
-  "icon": "",
-  "weight": 1,
-  "uuid": "1c2d660b-07ce-4caa-8202-2ae821838853",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Быстрый старт",
+    "shortDescription": "Начало работы с Kubernetes",
+    "metaDescription": "Сервис Managed Containers от VK Cloud: быстрый старт поможет вам начать работу с сервисом и познакомиться с его возможностями.",
+    "sectionTitle": "Быстрый старт",
+    "icon": "",
+    "weight": 1
 }

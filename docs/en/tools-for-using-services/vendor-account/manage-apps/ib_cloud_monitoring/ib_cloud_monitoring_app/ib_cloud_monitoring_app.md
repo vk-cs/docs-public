@@ -1,18 +1,28 @@
-# {heading(Metrics of an image-based application)[id=ib_cloud_monitoring_app]}
+# Metrics of an image-based application {params[number=1;position=prefix;anchor=ib_cloud_monitoring_app]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Collecting metrics)[id=collect_metrics]}
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Collecting metrics {params[number=1.1;position=prefix;anchor=collect_metrics]}
 
 To collect metrics of an image-based application in addition to VM system metrics:
 
-1. Configure collection of VM system metrics (for details, see the section {linkto(../ib_cloud_monitoring_telegraf#ib_cloud_monitoring_telegraf)[text=%text]}).
+1. Configure collection of VM system metrics (for details, see the section [Monitoring agent](../ib_cloud_monitoring_telegraf#ib_cloud_monitoring_telegraf)).
 1. In the `plans/<PLAN_NAME>/deployment/deploy.tf` manifest included in the service package of the image-based application, configure the prometheus plugin:
 
    1. In the `/etc/telegraf/telegraf.d` directory, create a `metrics.conf` file and set the prometheus plugin settings.
    1. If the `/etc/telegraf/telegraf.d/` directory (including all files) does not have the `telegraf` owner and the `telegraf` group assigned, assign them.
 
-      {caption(Prometheus plugin configuration)[align=left;position=above]}
+      <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+      <div class="pp-caption pp-caption--left pp-caption--above">Prometheus plugin configuration</div>
+      <div class="pp-caption-block__content">
+
       ```hcl
       resource "ivkcs_agent_exec" "monitoring" {
       ...
@@ -44,14 +54,16 @@ To collect metrics of an image-based application in addition to VM system metric
       ...
       }
       ```
-      {/caption}
+      
+      </div>
+      </div>
 
    Here:
 
    * `<NAME>` — the prefix of the metrics. The value cannot be empty. If the `name_override` parameter is not set, the default value `prometheus` will be applied.
    * `<METRICS_URL>` — the URL from which the image-based application provides metrics. For example, `http://localhost:8428/metrics`.
 
-## {heading(Example of collected metrics)[id=collected_metrics_example]}
+## Example of collected metrics {params[number=1.2;position=prefix;anchor=collected_metrics_example]}
 
 For example, an image-based application provides metrics at `http://localhost:8428/metrics` in the format:
 

@@ -1,44 +1,53 @@
-# {heading(ДҚ конфигурацияларының конфигурациялары)[id=dbaas-work-configs]}
+# ДҚ конфигурацияларының конфигурациялары {params[number=1;position=prefix;anchor=dbaas-work-configs]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Cloud платформасында ДҚБЖ инстанстары конфигурацияларының үш түрі қолжетімді. Конфигурация түрі қандай мөлшерде ДҚ инстанстары жасалатынын және олардың архитектурасын анықтайды.
 
-Кез келген конфигурация түрі үшін {linkto(../../instructions/replication#dbaas-replication)[text=репликацияға]} арналған қосымша инстанс — реплика жасалуы мүмкін. Реплика дискінің түрі мен оның өлшемі мастерден өзгеше болуы мүмкін және бөлек беріледі.
+Кез келген конфигурация түрі үшін [репликацияға](../../instructions/replication#dbaas-replication) арналған қосымша инстанс — реплика жасалуы мүмкін. Реплика дискінің түрі мен оның өлшемі мастерден өзгеше болуы мүмкін және бөлек беріледі.
 
 Реплика мастерге түрлендірілуі мүмкін. Бұл жағдайда репликация тоқтатылады, ал инстанс оқу мен жазуға қолжетімді тәуелсіз мастер-инстансқа айналады. Жаңа мастер-инстанс мастерге түрлендірілгенге дейін репликада болған сол деректерді қамтиды.
 
 Әдепкі бойынша репликалар мен мастер бір ЦОД-та орналастырылады. Инстанстардың бірін басқа ЦОД-қа көшіру үшін [техникалық қолдауға](/kz/contacts) жүгініңіз.
 
-## {heading(Single)[id=single]}
+## Single {params[number=1.1;position=prefix;anchor=single]}
 
 Таңдалған типтегі ДҚБЖ сервері орнатылған бір виртуалды машина. Мұндай конфигурацияда инстансты тоқтатуға, іске қосуға және қайта іске қосуға болады.
 
-## {heading(Master-Replica)[id=master-replica]}
+## Master-Replica {params[number=1.2;position=prefix;anchor=master-replica]}
 
 Таңдалған типтегі ДҚБЖ серверлері орнатылған екі виртуалды машина. Инстанстар `master-replica` (active-passive) режимінде синхронды репликацияны қолдайды және бөлек масштабталады.
 
 Master-Replica конфигурациясындағы инстансты тоқтатуға, іске қосуға және қайта іске қосуға болады.
 
-## {heading(Кластер)[id=dbaas-work-configs-cluster]}
+## Кластер {params[number=1.3;position=prefix;anchor=dbaas-work-configs-cluster]}
 
 Таңдалған типтегі ДҚБЖ серверлері орнатылған, жүктеме теңгергіші бар, деректердің синхронды және асинхронды репликациясын қолдайтын виртуалды машиналар тобы. Мастер-инстанс қолжетімсіз болған кезде автоматты ауысу іске қосылады: репликалардың бірі мастерге түрлендіріледі, ал оның орнына тағы бір реплика жасалады.
 
-PostgreSQL кластерінің істен шығуға төзімділігін арттыру үшін синхронды және асинхронды репликаларды басқа аймақтарға бөлуге болады, ол үшін {linkto(#dbaas-work-configs-multi-az)[text=көпаймақты конфигурацияны]} таңдау керек. PostgreSQL кластерінің жоғары қолжетімділігін қамтамасыз ету үшін [Patroni](https://patroni.readthedocs.io/en/latest/index.html) қызметі қолданылады.
+PostgreSQL кластерінің істен шығуға төзімділігін арттыру үшін синхронды және асинхронды репликаларды басқа аймақтарға бөлуге болады, ол үшін [көпаймақты конфигурацияны](#dbaas-work-configs-multi-az) таңдау керек. PostgreSQL кластерінің жоғары қолжетімділігін қамтамасыз ету үшін [Patroni](https://patroni.readthedocs.io/en/latest/index.html) қызметі қолданылады.
 
 Диск өлшемін ұлғайтқанда немесе тік масштабтауда өзгерістер кластердің барлық инстанстарына қолданылады.
 
 Бұл конфигурацияда инстансты іске қосуға, қайта іске қосуға немесе тоқтатуға болмайды.
 
-## {heading(Көпаймақты кластер)[id=dbaas-work-configs-multi-az]}
+## Көпаймақты кластер {params[number=1.4;position=prefix;anchor=dbaas-work-configs-multi-az]}
 
-{note:info}
+<info>
+
+
 
 Көпаймақты кластер конфигурациясы тек 16 және 18-нұсқадағы PostgreSQL инстанстары үшін қолжетімді.
 
-{/note}
+</info>
 
-{linkto(#dbaas-work-configs-cluster)[text=Кластер]} конфигурациясына ұқсас істен шығуға төзімді шешім. ДҚБЖ серверлері орнатылған виртуалды машиналар тобы
+[Кластер](#dbaas-work-configs-cluster) конфигурациясына ұқсас істен шығуға төзімді шешім. ДҚБЖ серверлері орнатылған виртуалды машиналар тобы
 [қолжетімділік аймақтары](../../../../start/concepts/architecture#architecture-az) арасында бөлінген.
 
 Мұндай конфигурация бүкіл ЦОД істен шыққан жағдайда да максималды қолжетімділікті және автоматты қалпына келтіруді қамтамасыз етеді, бұл жоғары жүктемелі жобалар мен деректердің сақталуы үшін аса маңызды.
@@ -53,47 +62,65 @@ PostgreSQL кластерінің істен шығуға төзімділігі
 
 Түйіндердің тақ саны көпшілік құрылмайтын жағдайдың туындау ықтималдығын азайтуға мүмкіндік береді.
 
-## {heading(ДҚБЖ түрлері үшін қолжетімді конфигурациялар)[id=dbaas-work-configs-available-configs]}
+## ДҚБЖ түрлері үшін қолжетімді конфигурациялар {params[number=1.5;position=prefix;anchor=dbaas-work-configs-available-configs]}
 
-[cols="1,1,1,1", options="header"]
-|===
-| ДҚБЖ түрі
-| Single
-| Master-Replica
-| Кластер
-
-| MySQL
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-
-| Tarantool
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/no.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-
-| PostgreSQL
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-
-| ClickHouse
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/no.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-
-| Redis
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/no.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-
-| MongoDB
-| ![](../../../../assets/check.svg "inline")
-| ![](../../../../assets/no.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-
-| OpenSearch
-| ![](../../../../assets/no.svg "inline")
-| ![](../../../../assets/no.svg "inline")
-| ![](../../../../assets/check.svg "inline")
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+<col style="width: 25%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> ДҚБЖ түрі</th>
+<th class="tableblock halign-left valign-top"> Single</th>
+<th class="tableblock halign-left valign-top"> Master-Replica</th>
+<th class="tableblock halign-left valign-top"> Кластер</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MySQL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Tarantool</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> PostgreSQL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ClickHouse</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Redis</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> MongoDB</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> OpenSearch</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../assets/check.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>

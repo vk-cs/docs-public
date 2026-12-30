@@ -1,33 +1,63 @@
-# {heading(Active Directory арқылы куәліктер федерациясын баптау)[id=iam-ad-fim]}
+# Active Directory арқылы куәліктер федерациясын баптау {params[number=1;position=prefix;anchor=iam-ad-fim]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{var(cloud)} жүйесіне өзіңіздің куәландыру жеткізушіңізді (Identity Provider) қосуға болады. Бұл қызметкерлеріңізге куәландыру жеткізушісінің корпоративтік аутентификация деректерін пайдаланып, логин мен құпиясөзді енгізбей-ақ {var(cloud)} жүйесіне кіруге мүмкіндік береді. Мұндай режим куәліктер федерациясы деп аталады.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud жүйесіне өзіңіздің куәландыру жеткізушіңізді (Identity Provider) қосуға болады. Бұл қызметкерлеріңізге куәландыру жеткізушісінің корпоративтік аутентификация деректерін пайдаланып, логин мен құпиясөзді енгізбей-ақ VK Cloud жүйесіне кіруге мүмкіндік береді. Мұндай режим куәліктер федерациясы деп аталады.
 
 Федерация режимінде жұмыс істеу үшін куәландыру жеткізушісі SAML 2.0 стандартын қолдауы тиіс.
 
-Әрі қарай {var(cloud)} жүйесіне кіру үшін куәліктер федерациясын [Active Directory федерация қызметі](https://learn.microsoft.com/ru-ru/windows-server/identity/ad-fs/ad-fs-overview) (AD FS) мысалында баптау көрсетіледі.
+Әрі қарай VK Cloud жүйесіне кіру үшін куәліктер федерациясын [Active Directory федерация қызметі](https://learn.microsoft.com/ru-ru/windows-server/identity/ad-fs/ad-fs-overview) (AD FS) мысалында баптау көрсетіледі.
 
-{note:info}
-{var(cloud)} техникалық қолдау порталына куәліктер федерациясы арқылы кіруді баптау үшін [нұсқаулықпен](/kz/access/iam/instructions/support-fim) танысыңыз.
-{/note}
+<info>
 
-## {heading(Дайындық қадамдары)[id=iam-ad-fim-prepare]}
+
+VK Cloud техникалық қолдау порталына куәліктер федерациясы арқылы кіруді баптау үшін [нұсқаулықпен](/kz/access/iam/instructions/support-fim) танысыңыз.
+
+</info>
+
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=iam-ad-fim-prepare]}
 
 1. AD FS-ті [баптаңыз](https://learn.microsoft.com/ru-ru/windows-server/identity/ad-fs/ad-fs-deployment), пайдаланушылар мен топтарды [жасаңыз](https://learn.microsoft.com/en-us/powershell/module/activedirectory/add-adgroupmember?view=windowsserver2022-ps).
 1. AD FS метадеректері бар XML-файлды [экспорттаңыз](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/troubleshooting/ad-fs-tshoot-endpoints#federation-metadata-test).
 
-## {heading({counter(ad-fim)}. {var(cloud)} жүйесінде куәліктер федерациясын жасаңыз)[id=iam-ad-fim-create]}
+## 1. VK Cloud жүйесінде куәліктер федерациясын жасаңыз {params[number=1.2;position=prefix;anchor=iam-ad-fim-create]}
 
-{include(/kz/_includes/_create-fim.md)[tags=ad-fs]}
 
-{note:info}
+VK Cloud куәлік федерацияларын тек [рөлі](/kz/access/iam/concepts/rolesandpermissions) жоба иесі болып табылатын пайдаланушылар ғана жасай алады.
+
+1. [Өтіңіз](https://cloud.vk.kz/account) VK Cloud аккаунтына.
+1. **Куәлік федерациясы** бөліміне, **Федерациялар** қойындысына өтіңіз.
+1. **Жасау** батырмасын басыңыз.
+1. **IdP метадеректерін жүктеу** батырмасын басыңыз.
+
+1. AD FS метадеректері бар XML файлын қосып, **Жүктеу** батырмасын басыңыз.
+   
+
+
+1. Федерация метадеректері бар XML файлын сақтау үшін **Метадеректерді жүктеп алу** батырмасын басыңыз. Кейін бұл файл relying party trust арқылы сенім қатынасын жасау үшін пайдаланылады.
+
+**Федерациялар** қойындысында федерация деректері пайда болады:
+
+- VK Cloud жеке кабинетіне федеративті пайдаланушылардың кіру URL мекенжайы, мысалы: `https://cloud.vk.kz/v1/federation/saml/54f0267b-31f6-XXXX-XXX-2a24c5f436fb/signin`.
+- Федерация ID-і, мысалы: `54f0267b-31f6-XXXX-XXX-2a24c5f436fb`.
+
+
+<info>
+
+
 
 Active Directory домені өзгерген кезде бар федерацияны жойып, жаңасын баптаңыз.
 
-{/note}
+</info>
 
-## {heading({counter(ad-fim)}. AD FS-ті баптаңыз)[id=iam-ad-fim-set]}
+## 2. AD FS-ті баптаңыз {params[number=1.3;position=prefix;anchor=iam-ad-fim-set]}
 
 1. Федерация метадеректерінің көмегімен [сенім қатынасын жасаңыз](https://learn.microsoft.com/ru-ru/windows-server/identity/ad-fs/operations/create-a-relying-party-trust#to-create-a-claims-aware-relying-party-trust-using-federation-metadata). Федерацияны жасау кезінде алынған метадеректері бар XML-файлды пайдаланыңыз.
 1. Пайдаланушы атрибуттары мен AD FS шығыс мәлімдемелері түрлерінің (Claims Mapping) арасындағы сәйкестікті баптаңыз, ол үшін келесі ережелерді [қосыңыз](https://learn.microsoft.com/en-us/windows-server/identity/ad-fs/deployment/checklist--creating-claim-rules-for-a-relying-party-trust):
@@ -59,11 +89,11 @@ Active Directory домені өзгерген кезде бар федерац�
         - **Outgoing claim type**: `Group`.
         - **Outgoing claim value**: `<НАЗВАНИЕ_ГРУППЫ>`.
 
-## {heading({counter(ad-fim)}. {var(cloud)} жүйесінде топтар мен рөлдер арасындағы байланысты баптаңыз)[id=iam-ad-fim-connect]}
+## 3. VK Cloud жүйесінде топтар мен рөлдер арасындағы байланысты баптаңыз {params[number=1.4;position=prefix;anchor=iam-ad-fim-connect]}
 
-{var(cloud)} жүйесінде AD FS топтары мен рөлдері арасындағы байланысты баптау операциялары жеке кабинеттің келесі [рөлдеріне](/kz/access/iam/concepts/rolesandpermissions) ғана қолжетімді: иесіне, суперадминистраторға және пайдаланушылар әкімшісіне (IAM). Байланыстарды қарау жоба әкімшісі мен бақылаушыға да қолжетімді.
+VK Cloud жүйесінде AD FS топтары мен рөлдері арасындағы байланысты баптау операциялары жеке кабинеттің келесі [рөлдеріне](/kz/access/iam/concepts/rolesandpermissions) ғана қолжетімді: иесіне, суперадминистраторға және пайдаланушылар әкімшісіне (IAM). Байланыстарды қарау жоба әкімшісі мен бақылаушыға да қолжетімді.
 
-1. {var(cloud)} аккаунтына [өтіңіз](https://cloud.vk.kz/account).
+1. VK Cloud аккаунтына [өтіңіз](https://cloud.vk.kz/account).
 1. **Куәліктер федерациясы** бөліміне өтіңіз.
 1. **Топтар** қойындысына өтіңіз.
 1. Куәліктер федерациясы бапталатын жоба атауын басыңыз.
@@ -76,21 +106,23 @@ Active Directory домені өзгерген кезде бар федерац�
         - **Рұқсаттар**:
             - Бір жоба шеңберінде топ пен рөлдерді байланыстыру үшін **Жоба** таңдаңыз. Әртүрлі жобаларда бір топты әртүрлі рөлдермен байланыстыруға болады, бұл федеративті пайдаланушының жобаларға қол жеткізу деңгейін шектеуге мүмкіндік береді.
             - Бір иенің барлық жобаларында топ пен рөлдерді байланыстырып, федеративті пайдаланушыға оларға бірдей қол жеткізу деңгейін беру үшін **Домен** таңдаңыз. **Домен** рұқсаты тек жоба иесіне қолжетімді.
-        - **Топ рөлдері**: жасалатын топқа арналған қол жеткізу матрицаңызға сәйкес келетін [рөлдерді {var(cloud)}](/kz/access/iam/concepts/rolesandpermissions) таңдаңыз.
+        - **Топ рөлдері**: жасалатын топқа арналған қол жеткізу матрицаңызға сәйкес келетін [рөлдерді VK Cloud](/kz/access/iam/concepts/rolesandpermissions) таңдаңыз.
 
     1. **Қосу** түймесін басыңыз.
 
-## {heading({counter(ad-fim)}. Федерация арқылы кіру мүмкіндігін тексеріңіз)[id=iam-ad-fim-check]}
+## 4. Федерация арқылы кіру мүмкіндігін тексеріңіз {params[number=1.5;position=prefix;anchor=iam-ad-fim-check]}
 
-1. {var(cloud)} аккаунтына [өтіңіз](https://cloud.vk.kz/account).
+1. VK Cloud аккаунтына [өтіңіз](https://cloud.vk.kz/account).
 1. **Куәліктер федерациясы** бөліміне өтіп, **Федерациялар** қойындысын ашыңыз.
 1. **Федеративті пайдаланушыларға арналған кіру URL** параметрінің мәнін көшіріп алыңыз.
 1. Алынған URL мекенжайын браузер жолына қойыңыз. Сіз AD FS аутентификация бетіне қайта бағытталасыз.
-1. Өз корпоративтік аутентификация деректеріңізді енгізіңіз. Сәтті авторизациядан кейін {var(cloud)} жеке кабинетінің басты бетіне қайта бағытталасыз.
-1. {var(cloud)} пайдаланушысына автоматты түрде тағайындалған рөл [топты қосу](#iam-ad-fim-connect) кезінде таңдалған рөлге сәйкес келетінін тексеріңіз.
+1. Өз корпоративтік аутентификация деректеріңізді енгізіңіз. Сәтті авторизациядан кейін VK Cloud жеке кабинетінің басты бетіне қайта бағытталасыз.
+1. VK Cloud пайдаланушысына автоматты түрде тағайындалған рөл [топты қосу](#iam-ad-fim-connect) кезінде таңдалған рөлге сәйкес келетінін тексеріңіз.
 
-{note:warn}
+<warn>
 
-Active Directory {var(cloud)} жүйесімен автоматты түрде синхрондалмайды. Пайдаланушы Active Directory-де бұғатталғаннан кейін оны {var(cloud)} жеке кабинетінде жобалардан [жойыңыз](/kz/access/iam/instructions/access-manage#iam-access-manage-delete-user).
 
-{/note}
+
+Active Directory VK Cloud жүйесімен автоматты түрде синхрондалмайды. Пайдаланушы Active Directory-де бұғатталғаннан кейін оны VK Cloud жеке кабинетінде жобалардан [жойыңыз](/kz/access/iam/instructions/access-manage#iam-access-manage-delete-user).
+
+</warn>

@@ -1,2 +1,2 @@
-# {heading(CLI)[id=tools-cli]}
+# CLI {params[number=1;position=prefix;anchor=tools-cli]}
 

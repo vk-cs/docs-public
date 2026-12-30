@@ -1,14 +1,8 @@
 {
-  "title": "Technical support",
-  "shortDescription": "Information about technical support of services",
-  "metaDescription": "Information about technical support of services",
-  "sectionTitle": "Technical support",
-  "icon": "",
-  "weight": 4,
-  "uuid": "f25066c0-8de0-42ab-be41-57f542395bb6",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Technical support",
+    "shortDescription": "Information about technical support of services",
+    "metaDescription": "Information about technical support of services",
+    "sectionTitle": "Technical support",
+    "icon": "",
+    "weight": 4
 }

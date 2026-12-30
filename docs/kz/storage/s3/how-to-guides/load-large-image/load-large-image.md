@@ -1,14 +1,21 @@
-# {heading(Үлкен көлемдегі ОС бейнесінен диск жасау)[id=s3-load-large-image]}
+# Үлкен көлемдегі ОС бейнесінен диск жасау {params[number=1;position=prefix;anchor=s3-load-large-image]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} жүйесінде жүктеп алынатын операциялық жүйелердің бейнелерінің өлшеміне {linkto(../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3)[text=шектеулер қойылған]}. Лимиттен асқан кезде мына түрдегі хабарлама пайда болады:
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud жүйесінде жүктеп алынатын операциялық жүйелердің бейнелерінің өлшеміне [шектеулер қойылған](../../../../tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-s3). Лимиттен асқан кезде мына түрдегі хабарлама пайда болады:
 
 ```txt
 HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1f06dce4-XXXX-444c-bcaa-896ed69023c1/file, Request Entity Too Large
 ```
 
-Төменде {var(cloud)} объектілік қоймасы арқылы 500 ГБ-тан үлкен өлшемдегі ОС бейнесінен диск жасау қарастырылған.
+Төменде VK Cloud объектілік қоймасы арқылы 500 ГБ-тан үлкен өлшемдегі ОС бейнесінен диск жасау қарастырылған.
 
 Пайдаланылатын құралдар:
 
@@ -18,10 +25,10 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
   - [gzip](https://www.gnu.org/software/gzip/manual/gzip.html) утилитасы орнатылған;
   - өлшемі кемінде 500 ГБ `image.raw` ОС бейнесінің файлы бар.
 
-## {heading(Дайындық қадамдар)[id=s3-load-large-image-prepare]}
+## Дайындық қадамдар {params[number=1.1;position=prefix;anchor=s3-load-large-image-prepare]}
 
-1. {linkto(../../instructions/access-management/access-keys#s3-instructions-access-keys)[text=Аккаунт]} және `uc_bucket` {linkto(../../instructions/buckets/create-bucket#s3-instructions-create-bucket)[text=бакетін]} жасаңыз.
-1. AWS CLI {linkto(../../connect/s3-cli#s3-connect-cli)[text=орнатылғанын және бапталғанын]} тексеріңіз. Онда бакетке қосылу деректерін (`Access key ID` және `Secret key`) көрсетіңіз. `~/.aws/config` конфигурациялық файлын ашып, оған өзгертулер енгізіңіз:
+1. [Аккаунт](../../instructions/access-management/access-keys#s3-instructions-access-keys) және `uc_bucket` [бакетін](../../instructions/buckets/create-bucket#s3-instructions-create-bucket) жасаңыз.
+1. AWS CLI [орнатылғанын және бапталғанын](../../connect/s3-cli#s3-connect-cli) тексеріңіз. Онда бакетке қосылу деректерін (`Access key ID` және `Secret key`) көрсетіңіз. `~/.aws/config` конфигурациялық файлын ашып, оған өзгертулер енгізіңіз:
 
    ```txt
    [default]
@@ -35,11 +42,11 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
        addressing_style = path
    ```
 
-1. {var(cloud)} бұлтында Ubuntu 22.04 ВМ {linkto(../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасаңыз]}.
+1. VK Cloud бұлтында Ubuntu 22.04 ВМ [жасаңыз](../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create).
 1. ВМ-ға [gzip](https://www.gnu.org/software/gzip/manual/gzip.html) утилитасын орнатыңыз.
-1. Өлшемі кемінде 600 ГБ диск {linkto(../../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create)[text=жасап]}, оны ВМ-ға {linkto(../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk)[text=қосыңыз]}.
+1. Өлшемі кемінде 600 ГБ диск [жасап](../../../../computing/iaas/instructions/volumes/volumes-create#iaas-volumes-create), оны ВМ-ға [қосыңыз](../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk).
 
-## {heading(1. Бейнені жергілікті машинадан объектілік қоймаға жүктеп салыңыз)[id=s3-load-large-image-download]}
+## 1. Бейнені жергілікті машинадан объектілік қоймаға жүктеп салыңыз {params[number=1.2;position=prefix;anchor=s3-load-large-image-download]}
 
 1. Жергілікті машинада команданы орындаңыз:
 
@@ -53,7 +60,9 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
    aws s3api list-multipart-uploads --bucket uc_bucket --endpoint-url http://hb.ru-msk.vkcloud-storage.ru
    ```
 
-   {cut(Команда шығысының мысалы)}
+   <details>
+   <summary>Команда шығысының мысалы</summary>
+
 
    ```json
     {
@@ -76,7 +85,8 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
     }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Партицияларды мына команда арқылы тексеріңіз:
 
@@ -84,7 +94,9 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
    aws s3api list-parts --bucket uc_bucket --endpoint-url http://hb.ru-msk.vkcloud-storage.ru --key image.raw.gz  --upload-id 3ceXH7brs7r8DohqQ9BsJzfjkkhMxQux67Z8MQXYGh9BvfrmffLufWMzwiLWPbU3XkWE3ibSefgQ1GU81ER66EEHfKMZM8xxqRsDkBaN63XXXX
    ```
 
-   {cut(Команда шығысының мысалы)}
+   <details>
+   <summary>Команда шығысының мысалы</summary>
+
 
    ```json
     {
@@ -114,16 +126,19 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
     }
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Объектілік қоймаға жүктеп салудың аяқталуын күтіңіз. `aws s3api list-multipart-uploads` командасының шығысында `Uploads` блогінде деректер болмауы тиіс.
 
-## {heading(2. Бейнені {var(cloud)} дискіне жүктеп салыңыз)[id=s3-load-large-image-download-on-volume]}
+## 2. Бейнені VK Cloud дискіне жүктеп салыңыз {params[number=1.3;position=prefix;anchor=s3-load-large-image-download-on-volume]}
 
-1. SSH көмегімен ВМ-ға {linkto(../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix)[text=қосылыңыз]}.
+1. SSH көмегімен ВМ-ға [қосылыңыз](../../../../computing/iaas/instructions/vm/vm-connect/vm-connect-nix#iaas-vm-connect-nix).
 1. Қосылған дискінің бар екенін `lsblk` командасы арқылы тексеріңіз.
 
-   {cut(Команда шығысының мысалы)}
+   <details>
+   <summary>Команда шығысының мысалы</summary>
+
 
    ```console
    NAME  MAJ:MIN RM SIZE RO TYPE MOUNTPOINT
@@ -132,7 +147,8 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
    vdb   252:16  0  600G 0  disk
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Бейнені мына команда арқылы дискіге орналастырыңыз:
 
@@ -140,16 +156,16 @@ HttpException: 413: Client Error for url: https://infra.mail.ru:9292/v2/images/1
    wget https://uc_bucket.hb.ru-msk.vkcloud-storage.ru/image.raw.gz -O - | gunzip | dd of=/dev/vdb bs=32M
    ```
 
-1. Оған ОС бейнесі орналастырылған дискіні жүктегіш (bootable) ретінде {linkto(../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-changing-bootable-attribute)[text=белгілеңіз]}.
-1. ВМ-ның root-дискин ОС бейнесі орналастырылған дискіге {linkto(../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=ауыстырыңыз]}.
-1. ВМ {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=іске қосыңыз]}. Іске қосудың сәтті өткенін тексеріңіз.
+1. Оған ОС бейнесі орналастырылған дискіні жүктегіш (bootable) ретінде [белгілеңіз](../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-changing-bootable-attribute).
+1. ВМ-ның root-дискин ОС бейнесі орналастырылған дискіге [ауыстырыңыз](../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace).
+1. ВМ [іске қосыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart). Іске қосудың сәтті өткенін тексеріңіз.
 
-Сондай-ақ, ОС бейнесі орналастырылған дискіні ағымдағы ВМ-нан {linkto(../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk)[text=ажыратып]}, оны басқа ВМ үшін {linkto(../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace)[text=root-диск алмастырушысы]} ретінде пайдалана аласыз.
+Сондай-ақ, ОС бейнесі орналастырылған дискіні ағымдағы ВМ-нан [ажыратып](../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk), оны басқа ВМ үшін [root-диск алмастырушысы](../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace) ретінде пайдалана аласыз.
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=s3-load-large-image-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.4;position=prefix;anchor=s3-load-large-image-delete]}
 
 Жасалған ресурстар тарифтенеді және есептеу ресурстарын тұтынады. Егер олар сізге қажет болмаса:
 
-- ВМ {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete)[text=жойыңыз]} немесе {linkto(../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=тоқтатыңыз]}.
-- `uc_bucket` бакетін {linkto(../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete)[text=жойыңыз]}.
-- Дискіні {linkto(../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-delete)[text=жойыңыз]}.
+- ВМ [жойыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) немесе [тоқтатыңыз](../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart).
+- `uc_bucket` бакетін [жойыңыз](../../instructions/buckets/manage-bucket#s3-instructions-manage-bucket-delete).
+- Дискіні [жойыңыз](../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-delete).

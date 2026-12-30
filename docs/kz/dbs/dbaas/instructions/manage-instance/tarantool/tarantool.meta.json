@@ -1,19 +1,8 @@
 {
-  "title": "Tarantool",
-  "shortDescription": "",
-  "metaDescription": "VK Cloud дерекқорлары: Tarantool инстанстарын басқару.",
-  "sectionTitle": "Tarantool",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "1291399e-5b62-4107-9187-efef67842942"
+    "title": "Tarantool",
+    "shortDescription": "",
+    "metaDescription": "VK Cloud дерекқорлары: Tarantool инстанстарын басқару.",
+    "sectionTitle": "Tarantool",
+    "icon": "",
+    "weight": 6
 }

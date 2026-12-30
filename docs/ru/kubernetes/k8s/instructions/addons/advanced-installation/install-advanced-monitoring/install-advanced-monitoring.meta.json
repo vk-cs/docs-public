@@ -1,18 +1,8 @@
 {
-  "title": "Kube Prometheus Stack",
-  "shortDescription": "",
-  "metaDescription": "Настройка и установка аддона со средствами мониторинга.",
-  "sectionTitle": "Kube Prometheus Stack",
-  "icon": "",
-  "weight": 11,
-  "uuid": "8cf4a3e8-dc20-4b43-ae50-830b9d3d41fa",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pdf",
-      "private-pg",
-      "private-pg-pdf"
-    ]
-  }
+    "title": "Kube Prometheus Stack",
+    "shortDescription": "",
+    "metaDescription": "Настройка и установка аддона со средствами мониторинга.",
+    "sectionTitle": "Kube Prometheus Stack",
+    "icon": "",
+    "weight": 11
 }

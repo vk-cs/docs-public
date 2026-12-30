@@ -1,14 +1,8 @@
 {
-  "title": "Arenadata DB мониторинг қызметін орнату",
-  "shortDescription": "{var(cloud)} құрамында Arenadata дерекқорларын мониторингтеу жүйесін қосу және баптау",
-  "metaDescription": "VK Cloud құрамында Arenadata дерекқорларын мониторингтеу жүйесін қосу және баптау",
-  "sectionTitle": "Arenadata DB мониторинг қызметін орнату",
-  "icon": "",
-  "weight": 25,
-  "uuid": "e1e0656b-1ec9-4bf3-9b00-e7fc34300c05",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Arenadata DB мониторинг қызметін орнату",
+    "shortDescription": "VK Cloud құрамында Arenadata дерекқорларын мониторингтеу жүйесін қосу және баптау",
+    "metaDescription": "VK Cloud құрамында Arenadata дерекқорларын мониторингтеу жүйесін қосу және баптау",
+    "sectionTitle": "Arenadata DB мониторинг қызметін орнату",
+    "icon": "",
+    "weight": 25
 }

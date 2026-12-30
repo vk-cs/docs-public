@@ -1,18 +1,25 @@
-# {heading(Қызмет архитектурасы)[id=dbaas-architecture]}
+# Қызмет архитектурасы {params[number=1;position=prefix;anchor=dbaas-architecture]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Қызмет архитектурасы)[id=dbaas-architecture-service]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Қызмет архитектурасы {params[number=1.1;position=prefix;anchor=dbaas-architecture-service]}
 
 Cloud Databases қызметінің (қызмет ретінде дерекқор) ықшамдалған түрдегі архитектурасы:
 
-![Cloud Databases қызметінің архитектурасы](./assets/dbaas_architecture.png){params[width=30%; noBorder=true]}
+<img src="./assets/dbaas_architecture.png" alt="Cloud Databases қызметінің архитектурасы" class="pp-img--align-left pp-img-noBorder" width="30%" />
 
 VK Cloud басқару панелінде дерекқорды басқарудың алдын ала орнатылған құралдары бар виртуалды машина немесе кластер өрістетіледі. Виртуалды машина немесе кластер жасаған кезде реплика жасау керек пе ( **Master-Replica** конфигурациясы үшін) немесе түйіндер саны ( **Кластер** конфигурациясы үшін) таңдалады.
 
 Одан кейін клиенттік қолданбалар желілік интерфейс арқылы (IP-мекенжай, коннектор, API) дерекқормен кәдімгі жергілікті дерекқор сияқты әрекеттеседі — желілік қосылу жылдамдығына байланысты түзетулермен.
 
-## {heading(OpenSearch кластерінің архитектурасы)[id=dbaas-architecture-opensearch]}
+## OpenSearch кластерінің архитектурасы {params[number=1.2;position=prefix;anchor=dbaas-architecture-opensearch]}
 
 OpenSearch кластерінде деректер `data` рөлі бар түйіндерде сақталады және өңделеді. `master` рөлі бар кластер түйіндері кластерді басқаруға және оның күйін бақылауға жауап береді.
 

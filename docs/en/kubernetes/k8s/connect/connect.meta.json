@@ -1,14 +1,8 @@
 {
-  "title": "Connecting to cluster",
-  "shortDescription": "Ways to connect to a Kubernetes cluster in the Managed Containers service",
-  "metaDescription": "",
-  "sectionTitle": "Connecting to cluster",
-  "icon": "",
-  "weight": 3,
-  "uuid": "c8059744-4842-443c-8b70-0f3ad8630d7d",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Connecting to cluster",
+    "shortDescription": "Ways to connect to a Kubernetes cluster in the Managed Containers service",
+    "metaDescription": "",
+    "sectionTitle": "Connecting to cluster",
+    "icon": "",
+    "weight": 3
 }

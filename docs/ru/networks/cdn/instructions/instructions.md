@@ -1,3 +1,3 @@
-# {heading(Пошаговые инструкции)[id=cdn-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=cdn-instructions]}
 
 Краткие пошаговые инструкции по выполнению базовых операций в сервисе.

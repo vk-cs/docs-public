@@ -1,9 +1,16 @@
-# {heading(input/output error in cluster system components)[id=k8s-input-output-error]}
+# input/output error in cluster system components {params[number=1;position=prefix;anchor=k8s-input-output-error]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The `input/output error` in cluster system components (for example, `etcd-kubernetes-cluster`) indicates failures in the node disk subsystem.
 
-### {heading(Solution)[id=k8s-input-output-error-solution]}
+### Solution {params[anchor=k8s-input-output-error-solution]}
 
 To diagnose and resolve the issue, [contact technical support](/en/contacts).

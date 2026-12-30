@@ -1,6 +1,13 @@
-# {heading(Cloud Backup: configure backup)[id=onboarding-backup]}
+# Cloud Backup: configure backup {params[number=1;position=prefix;anchor=onboarding-backup]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 [Cloud Backup](/en/storage/backups/concepts/about) is a service for creating and storing backups of virtual machines, databases, and analytical databases. You can configure regular backups as well as create backups manually before important changes.
 
@@ -9,11 +16,15 @@ Backups allow you to restore individual files, directories, or the entire system
 Start working with the Cloud Backup service in any convenient way:
 
 - Use the [guide](#onboarding-backup-guide) to test restoring a deleted VM from a backup.
-- Watch the {linkto(#onboarding-backup-video)[text=video]} about working with the Cloud Backup service.
+- Watch the [video](#onboarding-backup-video) about working with the Cloud Backup service.
 
-{note:info}Cloud resources created during backup are billed.{/note}
+<info>
 
-## {heading(Configure backup)[id=onboarding-backup-guide]}
+Cloud resources created during backup are billed.
+
+</info>
+
+## Configure backup {params[number=1.1;position=prefix;anchor=onboarding-backup-guide]}
 
 After completing all the steps in this guide, you will:
 
@@ -21,7 +32,7 @@ After completing all the steps in this guide, you will:
 1. [Delete](#onboarding-backup-vm-delete) the VM.
 1. [Restore](#onboarding-backup-vm-restore) the VM from the backup.
 
-### {heading(Preparatory steps)[id=onboarding-backup-prepare]}
+### Preparatory steps {params[number=1.1.1;position=prefix;anchor=onboarding-backup-prepare]}
 
 1. To test it, [create](/en/intro/onboarding/quick-start/create-vm) a new Linux-based VM named `test-vm`.
 1. Create a file with arbitrary content on the VM that will be used to verify recovery from the backup.
@@ -32,21 +43,21 @@ After completing all the steps in this guide, you will:
    echo "Success" > test.txt
    ```
 
-### {heading(1. Create a backup manually)[id=onboarding-backup-backup-create]}
+### 1. Create a backup manually {params[number=1.1.2;position=prefix;anchor=onboarding-backup-backup-create]}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Cloud Computing → Virtual Machines** section.
 1. Click ![ ](../../../../assets/more-icon.svg "inline") for the desired VM and select **Create backup**.
 1. Click the **Create backup** button.
 
 A backup for the `test-vm` VM will appear in the **Cloud Backup → Backup** section on the **Manual** tab.
 
-### {heading(2. Delete the VM)[id=onboarding-backup-vm-delete]}
+### 2. Delete the VM {params[number=1.1.3;position=prefix;anchor=onboarding-backup-vm-delete]}
 
 1. In the list of virtual machines, click ![ ](../../../../assets/more-icon.svg "inline") for the test VM you want to delete.
 1. Select **Delete** and confirm the action.
 
-### {heading(3. Restore the VM from the backup)[id=onboarding-backup-vm-restore]}
+### 3. Restore the VM from the backup {params[number=1.1.4;position=prefix;anchor=onboarding-backup-vm-restore]}
 
 1. Go to the **Cloud Backup → Backup** section.
 1. Go to the **Manual** tab.
@@ -80,9 +91,9 @@ A backup for the `test-vm` VM will appear in the **Cloud Backup → Backup** sec
    Success
    ```
 
-### {heading(Delete unused resources)[id=onboarding-backup-delete]}
+### Delete unused resources {params[number=1.1.5;position=prefix;anchor=onboarding-backup-delete]}
 
-The restored `test-vm-restored` virtual machine is {linkto(../../../../computing/iaas/tariffication#iaas-tariffication)[text=billed]}, and the backup occupies disk space in the paid storage of the {var(s3)} service. If you no longer need them:
+The restored `test-vm-restored` virtual machine is [billed](../../../../computing/iaas/tariffication#iaas-tariffication), and the backup occupies disk space in the paid storage of the VK Object Storage service. If you no longer need them:
 
 1. Delete the `test-vm-restored` virtual machine:
 
@@ -95,63 +106,91 @@ The restored `test-vm-restored` virtual machine is {linkto(../../../../computing
    1. Go to the **Cloud Backup → Backup** section, **Manual** tab.
    1. Click ![ ](../../../../assets/more-icon.svg "inline") for the `test-vm` VM, select **Delete**, and confirm the action.
 
-## {heading(Video guides)[id=onboarding-backup-video]}
+## Video guides {params[number=1.2;position=prefix;anchor=onboarding-backup-video]}
 
 The videos show manual and automatic backup in the Cloud Backup service, as well as creating a backup plan.
 
-{cut(Manual backup)}
+<details>
+<summary>Manual backup</summary>
 
-{caption()[id=position=above;align=right;id=video_create_backup]}
-{video(https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239764&hd=3)[type=vkvideo]}
-{/caption}
 
-{/cut}
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--under">
+<div id="video_create_backup" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{cut(Automatic backup)}
+<div class="pp-video-container pp-video pp-video--align-left"><iframe src="https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239764&hd=3" frameborder="0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe></div>
 
-{caption()[id=position=above;align=right;id=video_schedule]}
-{video(https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239765&hd=3)[type=vkvideo]}
-{/caption}
+</div>
+<div class="pp-caption pp-caption--right pp-caption--under"></div>
+</div>
+</details>
 
-{/cut}
+<details>
+<summary>Automatic backup</summary>
 
-{cut(Creating a backup plan)}
 
-{caption()[id=position=above;align=right;id=video_create_plan]}
-{video(https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239766&hd=3)[type=vkvideo]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--under">
+<div id="video_schedule" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{/cut}
+<div class="pp-video-container pp-video pp-video--align-left"><iframe src="https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239765&hd=3" frameborder="0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe></div>
 
-## {heading(FAQ)[id=onboarding-backup-faq]}
+</div>
+<div class="pp-caption pp-caption--right pp-caption--under"></div>
+</div>
+</details>
 
-{cut(Where do I start configuring backup for my infrastructure?)}
+<details>
+<summary>Creating a backup plan</summary>
+
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--under">
+<div id="video_create_plan" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<div class="pp-video-container pp-video pp-video--align-left"><iframe src="https://vkvideo.ru/video_ext.php?oid=-164978780&id=456239766&hd=3" frameborder="0" allow="autoplay; encrypted-media; fullscreen; picture-in-picture; screen-wake-lock;" allowfullscreen></iframe></div>
+
+</div>
+<div class="pp-caption pp-caption--right pp-caption--under"></div>
+</div>
+</details>
+
+## FAQ {params[number=1.3;position=prefix;anchor=onboarding-backup-faq]}
+
+<details>
+<summary>Where do I start configuring backup for my infrastructure?</summary>
+
 
 Read the [best practices](/en/storage/backups/concepts/best-practices) for configuring backup.
+</details>
 
-{/cut}
+<details>
+<summary>What backup strategies are suitable for the Cloud Backup service?</summary>
 
-{cut(What backup strategies are suitable for the Cloud Backup service?)}
 
 - [Strategy](/en/storage/backups/concepts/forward-incremental) with a limit on the maximum number of stored copies.
 - [GFS strategy](/en/storage/backups/concepts/gfs-backup) with a limit on the retention period of copies.
 - [Strategy](/en/storage/backups/concepts/blocked-backup) for creating backups with deletion protection (locking).
+</details>
 
-{/cut}
+<details>
+<summary>Where are backups stored?</summary>
 
-{cut(Where are backups stored?)}
-In the {var(s3)} service (S3 object storage). Buckets for backups are created automatically; you cannot create or delete them yourself.
-{/cut}
+In the VK Object Storage service (S3 object storage). Buckets for backups are created automatically; you cannot create or delete them yourself.
+</details>
 
-{cut(How do I automate backup deletion?)}
+<details>
+<summary>How do I automate backup deletion?</summary>
+
 In the backup plan, configure automatic deletion of copies based on one of the criteria:
 
 - By time: enable the **Enable full copy retention strategy (GFS)** option and set the retention period. After it expires, the copies will be deleted.
 - By quantity: disable the **Enable full copy retention strategy (GFS)** option and specify the maximum number of full copies. When the limit is exceeded, the oldest copies are deleted.
+</details>
 
-{/cut}
+<details>
+<summary>What is billed in the Cloud Backup service?</summary>
 
-{cut(What is billed in the Cloud Backup service?)}
 Disk space is billed where the following are stored:
 
 - Backups. The cost is calculated according to the Cloud Backup pricing plans.
@@ -160,4 +199,4 @@ Disk space is billed where the following are stored:
   The cost is calculated according to the image pricing plans. Such pricing plans include "Snapshot" in their name.
 
 You can find the current pricing in the [price list](https://cloud.vk.ru/pricelist/).
-{/cut}
+</details>

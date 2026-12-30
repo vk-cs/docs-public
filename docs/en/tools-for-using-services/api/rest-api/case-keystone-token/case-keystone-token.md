@@ -6,19 +6,27 @@ A Keystone token is required to work with some components and resources of the V
 1. Make sure that [two-factor authentication](/en/access/iam/instructions/manage-2fa) and [API access](/en/tools-for-using-services/api/rest-api/enable-api) are enabled.
 1. At the top of your management console page, select the project for which you need a token.
 
-## {heading(Token generation)[id=rest-api-keystone-token-gen]}
+## Token generation {params[anchor=rest-api-keystone-token-gen]}
 
-{note:warn}
+<warn>
+
+
 
 A generated token is valid for one hour. All generated tokens remain valid for their lifetime.
 
-{/note}
+</warn>
 
 Get a token:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+<tab>cURL</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. On the [Project settings](https://msk.cloud.vk.com/app/en/project/keys/) page of the management console, open the **API access** tab.
 
@@ -28,9 +36,10 @@ Get a token:
 
     The token lifetime is shown when you hover your mouse over the ![Copy](assets/copy-icon.svg "inline") icon. If the token expires soon, use the **Reissue** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure you have the OpenStack client [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate yourself](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
 
@@ -42,9 +51,10 @@ Get a token:
 
     The token value will be output to the console.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(cURL)}
+
 
 1. Install the cURL [utility](https://github.com/curl/curl/blob/master/docs/INSTALL.md), if not already installed.
 
@@ -52,9 +62,14 @@ Get a token:
 
 1. Perform the command for your operating system:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Linux</tab>
+    <tab>Windows (cmd)</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Linux)}
+    
         
     ```console
     curl -X POST \
@@ -86,9 +101,12 @@ Get a token:
     -i "https://infra.mail.ru/infra/identity/v3/auth/tokens" | grep -i '^x-subject-token'| cut -d ':' -f 1,2
     ```
 
-    {/tab}
     
-    {tab(Windows (cmd))}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     ``` bash
     curl -X POST ^
@@ -96,17 +114,25 @@ Get a token:
     -d "{\"auth\": {\"identity\": {\"methods\": [\"password\"], \"password\": {\"user\": {\"domain\": {\"name\": \"%OS_USER_DOMAIN_NAME%\"}, \"name\": \"%OS_USERNAME%\",\"password\": \"%OS_PASSWORD%\"}}}, \"scope\": {\"project\": {\"id\": \"%OS_PROJECT_ID%\"}}}}" ^
     -i "https://infra.mail.ru/infra/identity/v3/auth/tokens" | findstr /B x-subject-token | findstr x-subject-token
     ```
-    {/tab}
     
-    {/tabs}
+    
+    </tabpanel>
+    </tabs>
 
 The token value will be output in the `x-subject-token` parameter.
 
-{cut(Examples of responses to a token generation request)}
+<details>
+<summary>Examples of responses to a token generation request</summary>
 
-{tabs}
 
-{tab(Linux)}
+<tabs>
+<tablist>
+<tab>Linux</tab>
+<tab>Windows (cmd)</tab>
+</tablist>
+<tabpanel>
+
+
 
 ```console
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
@@ -114,9 +140,11 @@ The token value will be output in the `x-subject-token` parameter.
 100 27038  100 26470  100   568  99259   2129 --:--:-- --:--:-- --:--:-- 99138
 x-subject-token: gAAAAABkirBWYerPg-2A_W0blpcg_qcmTck9K3cC1zf4JUnP3lnpq-bf3W_AXbMx8wDd7PNO704lf00QX3--BRvFB-UcI5IQq5GtVNVzkHoqem4Ocg_-fmRgCdtSSrKvw_KqjpxoksOi2EocauqogKJebeYgAoheSMEnrSz4G70OrTHwUmhI4z0
 ```
-{/tab}
 
-{tab(Windows (cmd))}
+</tabpanel>
+<tabpanel>
+
+
 
 ```console
   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
@@ -127,15 +155,13 @@ FINDSTR: Line 12 is too long.
 FINDSTR: Line 12 is too long.
 x-subject-token: <TOKEN_VALUE>
 ```
-{/tab}
 
-{/tabs}
+</tabpanel>
+</tabs>
+</details>
 
-{/cut}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Usage example for the token
 
@@ -149,7 +175,9 @@ Task: to get a list of networks via the REST API (Neutron service).
    curl https://infra.mail.ru:9696/v2.0/networks -H "Accept: application/json" -H "X-Auth-Token: <token generated in the previous step>"
    ```
 
-   {cut(An example of the result)}
+   <details>
+   <summary>An example of the result</summary>
+
 
    ``` json
    {
@@ -187,7 +215,8 @@ Task: to get a list of networks via the REST API (Neutron service).
    }
    ```
 
-   {/cut}
+   
+   </details>
 
 Other examples of token usage:
 

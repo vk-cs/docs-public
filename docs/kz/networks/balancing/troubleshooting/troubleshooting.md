@@ -1,7 +1,12 @@
-# {heading(Ақауларды жою)[id=balancing-troubleshooting]}
+# Ақауларды жою {params[number=1;position=prefix;anchor=balancing-troubleshooting]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Жүктеме теңгерімдеушілерімен байланысты типтік мәселелерді диагностикалау және шешу тәсілдері.
-{/ifdef}

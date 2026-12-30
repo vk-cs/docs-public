@@ -37,7 +37,9 @@ The Ubuntu OS image will be used as example to demonstrate how to work with imag
 
    The command's output will contain the list of images, which satisfy the search criteria.
 
-   {cut(Example output)}
+   <details>
+   <summary>Example output</summary>
+
 
    ```text
    NAME                             DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
@@ -52,7 +54,8 @@ The Ubuntu OS image will be used as example to demonstrate how to work with imag
    ...
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Pull the `ubuntu` image:
 
@@ -62,7 +65,9 @@ The Ubuntu OS image will be used as example to demonstrate how to work with imag
 
    The command's output will contain the information about the pulling progress.
 
-   {cut(Example output)}
+   <details>
+   <summary>Example output</summary>
+
 
    ```text
    Using default tag: latest
@@ -73,7 +78,8 @@ The Ubuntu OS image will be used as example to demonstrate how to work with imag
    docker.io/library/ubuntu:latest
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Make sure that the image was pulled by viewing the pulled images:
 
@@ -83,7 +89,9 @@ The Ubuntu OS image will be used as example to demonstrate how to work with imag
 
    The command's output will contain the list of pulled images.
 
-   {cut(Example output)}
+   <details>
+   <summary>Example output</summary>
+
 
    ```text
    REPOSITORY    TAG       IMAGE ID       CREATED         SIZE
@@ -91,7 +99,8 @@ The Ubuntu OS image will be used as example to demonstrate how to work with imag
    hello-world   latest    feb5d9fea6a5   18 months ago   13.3kB
    ```
 
-   {/cut}
+   
+   </details>
 
 ## Creating and running container
 
@@ -145,27 +154,38 @@ The operation will be demonstrated for the previously pulled `ubuntu` image:
 
 1. To manage containers it is necessary to obtain their identifiers. To do this, view the list of the containers:
 
-   {tabs}
-
-   {tab(The list of all containers)}
+   <tabs>
+   <tablist>
+   <tab>The list of all containers</tab>
+   <tab>The list of the running containers</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker ps -a
    ```
 
-   {/tab}
-
-   {tab(The list of the running containers)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker ps
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+   <details>
+   <summary>Example docker ps -a output</summary>
 
-   {cut(Example docker ps -a output)}
 
    ```text
    CONTAINER ID   IMAGE         COMMAND       CREATED          STATUS                       PORTS     NAMES
@@ -173,15 +193,22 @@ The operation will be demonstrated for the previously pulled `ubuntu` image:
    794ef863c235   hello-world   "/hello"      19 hours ago     Exited (0) 19 hours ago                dazzling_keldysh
    ```
 
-   {/cut}
+   
+   </details>
 
    A container identifier is listed in the `CONTAINER ID` column.
 
 1. Manage a container, using its identifier:
 
-   {tabs}
-
-   {tab(Start container)}
+   <tabs>
+   <tablist>
+   <tab>Start container</tab>
+   <tab>Stop container</tab>
+   <tab>Remove container</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker start <container identifier>
@@ -193,9 +220,12 @@ The operation will be demonstrated for the previously pulled `ubuntu` image:
    sudo docker start 8502eb90112b
    ```
 
-   {/tab}
-
-   {tab(Stop container)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker stop <container identifier>
@@ -207,9 +237,12 @@ The operation will be demonstrated for the previously pulled `ubuntu` image:
    sudo docker stop 8502eb90112b
    ```
 
-   {/tab}
-
-   {tab(Remove container)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    sudo docker rm <container identifier>
@@ -223,6 +256,7 @@ The operation will be demonstrated for the previously pulled `ubuntu` image:
    sudo docker rm 8502eb90112b
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

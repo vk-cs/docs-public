@@ -1,6 +1,13 @@
-# {heading(Headlamp арқылы кластерге қосылу)[id=mk8s-headlamp]}
+# Headlamp арқылы кластерге қосылу {params[number=1;position=prefix;anchor=mk8s-headlamp]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 [Headlamp](https://headlamp.dev/) — бұл Managed Containers қызметіндегі Kubernetes кластерлерін басқаруға арналған графикалық интерфейс (GUI). Headlamp — Lens-тің заманауи және икемді баламасы, ол кластердің ресурстарын `kubectl` қолмен енгізген командаșыз браузерде немесе жергілікті қосымшада қарауға және өңдеуге мүмкіндік береді.
 
@@ -12,13 +19,19 @@ Headlamp-ті екі тәсілмен орнатуға болады:
 
 Толығырақ [Headlamp ресми құжаттамасында](https://headlamp.dev/docs/latest/).
 
-## {heading(Дайындық қадамдары)[id=mk8s-headlamp-in-cluster-prep]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-headlamp-in-cluster-prep]}
 
-{tabs}
-{tab(Кластерге орнату)}
+<tabs>
+<tablist>
+<tab>Кластерге орнату</tab>
+<tab>Жергілікті орнату</tab>
+</tablist>
+<tabpanel>
 
-1. Егер әлі жасалмаса, {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=кластерді жасаңыз]}.
-1. {linkto(../kubectl#mk8s-kubectl-check-connection)[text=`kubectl` көмегімен кластерге қосыла алатыныңызға көз жеткізіңіз]}.
+
+
+1. Егер әлі жасалмаса, [кластерді жасаңыз](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2).
+1. [`kubectl` көмегімен кластерге қосыла алатыныңызға көз жеткізіңіз](../kubectl#mk8s-kubectl-check-connection).
 1. Кластерге қосылуды жоспарлап отырған хостта `kauthproxy` утилитасы әлі орнатылмаған болса, оны орнатыңыз:
 
     1. Қажетті нұсқаның архивін [релиздер бетінен](https://github.com/int128/kauthproxy/releases) жүктеңіз:
@@ -34,25 +47,115 @@ Headlamp-ті екі тәсілмен орнатуға болады:
         * Linux және macOS үшін: `/usr/local/bin` ішіне;
         * Windows үшін: `C:\` ішіне.
 
-1. Кластерге қосылуды жоспарлап отырған хостта, егер әлі жасалмаса, {linkto(../../install-tools/helm#mk8s-helm)[text=Helm клиентін орнатыңыз]}.
+1. Кластерге қосылуды жоспарлап отырған хостта, егер әлі жасалмаса, [Helm клиентін орнатыңыз](../../install-tools/helm#mk8s-helm).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Жергілікті орнату)}
 
-1. Егер әлі жасалмаса, {linkto(../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2)[text=кластерді жасаңыз]}.
-1. {linkto(../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate)[text=API арқылы қолжетімділік іске қосылғанына көз жеткізіңіз]}.
-1. {linkto(../../concepts/access-management#mk8s-access-management)[text=Single Sign-On (SSO)]} қолданып кластерге қосылу үшін `client-keystone-auth` плагинін орнатыңыз:
 
-   {include(/kz/_includes/_client-keystone-auth.md)}
+1. Егер әлі жасалмаса, [кластерді жасаңыз](../../instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2).
+1. [API арқылы қолжетімділік іске қосылғанына көз жеткізіңіз](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate).
+1. [Single Sign-On (SSO)](../../concepts/access-management#mk8s-access-management) қолданып кластерге қосылу үшін `client-keystone-auth` плагинін орнатыңыз:
 
-{/tab}
-{/tabs}
+   
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)</tab>
+   <tab>macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. `zip` және `unzip` пакеттері орнатылмаған болса, оларды орнатыңыз:
+   
+      ```console
+      sudo apt install zip unzip
+      ```
+   
+   1. Терминалда келесі пәрменді орындаңыз:
+   
+      ```console
+      curl -sSL \
+        https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+      | bash
+      ```
+   
+      `keystone-auth` утилитасын орнату басталады.
+   
+   1. Егер `bash`-тен өзгеше командалық қабықты пайдалансаңыз, утилитаға дейінгі жолды `PATH` орта айнымалысына қосыңыз.
+   
+   1. Командалық қабықты қайта іске қосыңыз немесе `source` пәрменін орындаңыз.
+   
+      Қажетті пәрмендер бойынша нұсқау орнату аяқталғаннан кейін көрсетіледі.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Терминалда келесі пәрменді орындаңыз:
+   
+      ```console
+      curl -sSL \
+        https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+      | bash
+      ```
+   
+      `keystone-auth` утилитасын орнату басталады.
+   
+   1. Егер `zsh`-тен өзгеше командалық қабықты пайдалансаңыз, утилитаға дейінгі жолды `PATH` орта айнымалысына қосыңыз.
+   
+   1. Командалық қабықты қайта іске қосыңыз немесе `source` пәрменін орындаңыз.
+   
+      Қажетті пәрмендер бойынша нұсқау орнату аяқталғаннан кейін көрсетіледі.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. PowerShell ішінде келесі пәрменді орындаңыз:
+   
+      ```console
+      iex (New-Object System.Net.WebClient).DownloadString( `
+      'https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/windows/client-install.ps1' `
+      )
+   
+      ```
+   
+      `keystone-auth` утилитасын орнату басталады.
+   
+   1. Сұрауға жауап ретінде `Y` енгізіп, утилита директориясын `PATH` орта айнымалысына қосуды растаңыз:
+   
+      ```text
+      Add client-keystone-auth installation dir to your PATH? [Y/n]
+      ```
+   
+   
+   
+   </tabpanel>
+   </tabs>
 
-## {heading(Headlamp-ті орнату)[id=mk8s-headlamp-install]}
+</tabpanel>
+</tabs>
 
-{tabs}
-{tab(Кластерге орнату)}
+## Headlamp-ті орнату {params[number=1.2;position=prefix;anchor=mk8s-headlamp-install]}
+
+<tabs>
+<tablist>
+<tab>Кластерге орнату</tab>
+<tab>Жергілікті орнату</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Headlamp репозиторийін қосыңыз:
 
@@ -77,19 +180,26 @@ Headlamp-ті екі тәсілмен орнатуға болады:
 
 Кластерге Headlamp орнатудың басқа тәсілдері [ресми құжаттамада](https://headlamp.dev/docs/latest/installation/in-cluster/) қолжетімді.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Жергілікті орнату)}
+
 
 [Ресми құжаттамада](https://headlamp.dev/docs/latest/installation/desktop/) сипатталған тәсілдердің бірімен Headlamp-ті құрылғыңызға орнатыңыз.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Кластерге қосылу)[id=mk8s-headlamp-in-cluster-connect]}
+## Кластерге қосылу {params[number=1.3;position=prefix;anchor=mk8s-headlamp-in-cluster-connect]}
 
-{tabs}
-{tab(Кластерге орнату)}
+<tabs>
+<tablist>
+<tab>Кластерге орнату</tab>
+<tab>Жергілікті орнату</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Хостта терминалдың бөлек сессиясында команданы орындаңыз:
 
@@ -99,21 +209,29 @@ Headlamp-ті екі тәсілмен орнатуға болады:
 
    Бұл терминал сессиясын жаппаңыз, әйтпесе Headlamp веб-интерфейсіне қолжетімділік жоғалады.
 
-1. Егер ол `kubeconfig` конфигурация файлына жазылмаса, {var(cloud)} жеке кабинетінің құпиясөзін енгізіңіз. `kauthproxy` бұл құпиясөзді мерзімді түрде қайта сұрайды.
+1. Егер ол `kubeconfig` конфигурация файлына жазылмаса, VK Cloud жеке кабинетінің құпиясөзін енгізіңіз. `kauthproxy` бұл құпиясөзді мерзімді түрде қайта сұрайды.
 
 Қосылғаннан кейін Headlamp веб-интерфейсі ашылады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Жергілікті орнату)}
 
-{include(/kz/_includes/_kubeconfig.md)[tags=headlamp]}
+
+   
+
 
 1. Кластерге қолжетімділіктің құпиясөзін тәсілдердің бірімен көрсетіңіз:
 
-   {tabs}
-
-   {tab(kubeconfig)}
+   <tabs>
+   <tablist>
+   <tab>kubeconfig</tab>
+   <tab>Уақытша орта айнымалысы</tab>
+   <tab>Тұрақты орта айнымалысы</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Бұл тәсіл нақты бір кластерге қосылу үшін құпиясөзді көрсетуге мүмкіндік береді.
 
@@ -127,60 +245,84 @@ Headlamp-ті екі тәсілмен орнатуға болады:
 
 #  value: "put your password here"
        ```
-    1. {var(cloud)} жеке кабинетіне авторизацияланғанда пайдаланатын құпиясөзді көрсетіңіз.
+    1. VK Cloud жеке кабинетіне авторизацияланғанда пайдаланатын құпиясөзді көрсетіңіз.
 
-   {/tab}
-
-   {tab(Уақытша орта айнымалысы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Бұл тәсіл терминал сессиясында құпиясөзді көрсетуге мүмкіндік береді. Құпиясөзді бірнеше кластерге қосылу үшін пайдалануға болады, бірақ тек сессия жұмыс істеп тұрған уақытта.
 
    Терминал сессиясын ашып, консольде құпиясөзді көрсетіңіз:
 
-   {tabs}
-
-   {tab(Windows)}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
       ```console
       $env:OS_PASSWORD = "<ҚҰПИЯСӨЗ>"
       ```
 
-   Мұнда `<ҚҰПИЯСӨЗ>` — {var(cloud)} жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
+   Мұнда `<ҚҰПИЯСӨЗ>` — VK Cloud жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
 
-   {/tab}
-
-   {tab(Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
       ```console
       export OS_PASSWORD=<ҚҰПИЯСӨЗ>
       ```
 
-   Мұнда `<ҚҰПИЯСӨЗ>` — {var(cloud)} жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
+   Мұнда `<ҚҰПИЯСӨЗ>` — VK Cloud жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-   {/tab}
-
-   {tab(Тұрақты орта айнымалысы)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Бұл тәсіл пайдаланушының тұрақты айнымалыларында құпиясөзді көрсетуге мүмкіндік береді. Құпиясөзді бірнеше кластерге қосылу үшін, терминал сессиясына тәуелсіз, пайдалануға болады.
 
-   {tabs}
-
-   {tab(Windows)}
+   <tabs>
+   <tablist>
+   <tab>Windows</tab>
+   <tab>Linux</tab>
+   <tab>macOS</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. Кластерге қосылуды жоспарлап отырған хостта **Пуск** → **Параметрлер** бөлімін ашыңыз.
     1. Іздеу жолынан **Ағымдағы пайдаланушының орта айнымалыларын өзгерту** опциясын таңдаңыз.
     1. **Пайдаланушының орта айнымалылары** терезесінде жаңа айнымалыны қосыңыз:
 
         * **Аты**: `OS_PASSWORD`;
-        * **Мәні**: {var(cloud)} жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
+        * **Мәні**: VK Cloud жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
 
-   {/tab}
-
-   {tab(Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. `~/.bashrc` файлын ашыңыз.
     1. Файлға жолды қосыңыз:
@@ -189,13 +331,16 @@ Headlamp-ті екі тәсілмен орнатуға болады:
        export OS_PASSWORD=<ҚҰПИЯСӨЗ> 
        ```
 
-       Мұнда `<ҚҰПИЯСӨЗ>` — {var(cloud)} жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
+       Мұнда `<ҚҰПИЯСӨЗ>` — VK Cloud жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
 
     1. Өзгерістерді сақтаңыз.
 
-   {/tab}
-
-   {tab(macOS)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. `.bashrc` немесе `.zshrc` файлын ашыңыз.
     1. Файлға жолды қосыңыз:
@@ -204,19 +349,21 @@ Headlamp-ті екі тәсілмен орнатуға болады:
        export OS_PASSWORD=<ҚҰПИЯСӨЗ> 
        ```
 
-       Мұнда `<ҚҰПИЯСӨЗ>` — {var(cloud)} жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
+       Мұнда `<ҚҰПИЯСӨЗ>` — VK Cloud жеке кабинетіне авторизациялану үшін сіздің құпиясөзіңіз.
 
     1. Өзгерістерді сақтаңыз.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Headlamp қосымшасын іске қосыңыз. Онда бұрын жүктеп алған конфигурация файлы бар кластердің беті автоматты түрде ашылады. Егер бірненде көп кластерді көрсетсеңіз, қажеттісін қолмен таңдаңыз.
 
-{/tab}
-{/tabs}
+</tabpanel>
+</tabs>

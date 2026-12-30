@@ -1,14 +1,8 @@
 {
-  "title": "Перенос рабочей нагрузки до миграции ресурсов",
-  "shortDescription": "",
-  "metaDescription": "Как в Managed Containers перенести рабочую нагрузку (workload) в кластерах Kubernetes в другую зону доступности до миграции ресурсов",
-  "sectionTitle": "Перенос рабочей нагрузки до миграции ресурсов",
-  "icon": "",
-  "weight": 1,
-  "uuid": "f828f980-a32e-4db4-b53b-a7561e8ac70f",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Перенос рабочей нагрузки до миграции ресурсов",
+    "shortDescription": "",
+    "metaDescription": "Как в Managed Containers перенести рабочую нагрузку (workload) в кластерах Kubernetes в другую зону доступности до миграции ресурсов",
+    "sectionTitle": "Перенос рабочей нагрузки до миграции ресурсов",
+    "icon": "",
+    "weight": 1
 }

@@ -1,27 +1,40 @@
-# {heading(Floating IP-мекенжайлары)[id=vnet-floating-ip]}
+# Floating IP-мекенжайлары {params[number=1;position=prefix;anchor=vnet-floating-ip]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сіз Floating IP-адрестерін басқара аласыз: оларды қарау, жобаға қосу және жобадан шығару, сондай-ақ осы IP-адрестерін байланыстыру және ажырату.
 
-## {heading(Floating IP-мекенжайларының тізімін қарау)[id=vnet-floating-ip-view]}
+## Floating IP-мекенжайларының тізімін қарау {params[number=1.1;position=prefix;anchor=vnet-floating-ip-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті IP-адрес орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер** → **IP-адрестер** бөліміне өтіңіз.
 1. **Floating IP** қойындысына өтіңіз.
 
    Floating IP-адрестерінің тізімі көрсетіледі (**Сыртқы IP** бағаны).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. {ifdef(public)}OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}{/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}OpenStack CLI-ге қосылыңыз{/ifdef}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Келесі пәрменді орындаңыз:
 
@@ -29,21 +42,28 @@
    openstack floating ip list
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Floating IP-мекенжайын жобаға қосу {params[number=1.2;position=prefix;anchor=vnet-floating-ip-add]}
 
-## {heading(Floating IP-мекенжайын жобаға қосу)[id=vnet-floating-ip-add]}
+<warn>
 
-{note:warn}
+
 Floating IP-адрес ортақ пулдан кездейсоқ түрде тағайындалады.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті IP-адрес орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер** → **IP-адрестер** бөліміне өтіңіз.
 1. **Floating IP** қойындысына өтіңіз.
@@ -51,11 +71,12 @@ Floating IP-адрес ортақ пулдан кездейсоқ түрде т�
 1. (Опционалды) Сипаттама қосыңыз.
 1. **IP қосу** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
+
+1. OpenStack клиенті [орнатылғанына](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
 
 1. Келесі пәрменді орындаңыз:
 
@@ -63,17 +84,21 @@ Floating IP-адрес ортақ пулдан кездейсоқ түрде т�
    openstack floating ip create ext-net
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Floating IP-мекенжайының сипаттамасын өңдеу {params[number=1.3;position=prefix;anchor=vnet-floating-ip-edit]}
 
-## {heading(Floating IP-мекенжайының сипаттамасын өңдеу)[id=vnet-floating-ip-edit]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті IP-адрес орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер** → **IP-адрестер** бөліміне өтіңіз.
 1. **Floating IP** қойындысына өтіңіз.
@@ -81,13 +106,14 @@ Floating IP-адрес ортақ пулдан кездейсоқ түрде т�
 1. Сипаттаманы орнатыңыз.
 1. **Сақтау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
 
-1. Floating IP-адрестерінің {linkto(#vnet-floating-ip-view)[text=тізімін алыңыз]}. Тізімнен сипаттамасын өңдеу қажет болатын Floating IP-адрестің идентификаторын табыңыз.
+1. OpenStack клиенті [орнатылғанына](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+
+1. Floating IP-адрестерінің [тізімін алыңыз](#vnet-floating-ip-view). Тізімнен сипаттамасын өңдеу қажет болатын Floating IP-адрестің идентификаторын табыңыз.
 
 1. Келесі пәрменді орындаңыз:
 
@@ -95,129 +121,167 @@ Floating IP-адрес ортақ пулдан кездейсоқ түрде т�
    openstack floating ip set <ID_FLOATING_IP-МЕКЕНЖАЙЫ> --description "<СИПАТТАМА>"
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Биллингке арналған белгілерді орнату {params[number=1.4;position=prefix;anchor=vnet-floating-ip-labels]}
 
-{ifdef(public)}
-## {heading(Биллингке арналған белгілерді орнату)[id=vnet-floating-ip-labels]}
 
-{include(/kz/_includes/_billing-labels.md)[tags=description]}
+[Биллингке арналған белгілер](/kz/intro/billing/concepts/balance#billing-details-labels) — VK Cloud ресурстары бойынша шығыстарды талдауға және оларды логикалық топтарға бөлуге көмектесетін кілт/мән жұптары. Кілт шығыстарды топтастыратын санатқа (мысалы, жоба немесе орта), ал мән осы санаттағы көрсеткішке жауап береді. Белгілер ресурстарды тұтыну туралы [гранулярлық есепте](/kz/intro/billing/concepts/balance#billing-details) көрсетіледі.
 
-{tabs}
-{tab(Жеке кабинет)}
+Белгілерді тек бұрыннан бар ресурстар үшін орнатуға болады. Ресурста бірнеше белгі болуы мүмкін.
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті IP-адрес орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер** → **IP-адрестер** бөліміне өтіңіз.
 1. **Floating IP** қойындысына өтіңіз.
 1. Қажетті Floating IP-адрес үшін ![ ](/kz/assets/more-icon.svg "inline") басып, **Биллинг белгілерін қосу** тармағын таңдаңыз.
 1. Floating IP-адреске биллингке арналған белгіні мына тәсілдердің бірімен тағайындаңыз:
 
-   {include(/kz/_includes/_billing-labels.md)[tags=steps]}
+   
+   
+   - Жаңа белгі қосыңыз: белгінің кілті мен мәнін көрсетіп, ![ ](/kz/assets/plus-icon.svg "inline") белгішесін басыңыз.
+   - Бар белгіні пайдаланыңыз: **Жасалған белгілерді көрсету** опциясын қосып, қажетті белгілерді таңдаңыз.
+   
+   
 
 1. **Қосу** түймесін басыңыз.
 
    Қосылған белгі Floating IP-адрес жолындағы **Биллинг белгілері** бағанында көрсетіледі.
 
-{/tab}
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>
 
-## {heading(Floating IP-мекенжайын байланыстыру)[id=vnet-floating-ip-associate]}
+## Floating IP-мекенжайын байланыстыру {params[number=1.5;position=prefix;anchor=vnet-floating-ip-associate]}
 
-{note:warn}
-Floating IP-адресті тек Floating IP-адрес тиесілі сол {linkto(../../../concepts/net-types#vnet-net-types-external-net)[text=сыртқы желіге]} қолжетімділігі бар маршрутизаторға қосылған ішкі желідегі портқа ғана байланыстыруға болады.
+<warn>
+
+
+Floating IP-адресті тек Floating IP-адрес тиесілі сол [сыртқы желіге](../../../concepts/net-types#vnet-net-types-external-net) қолжетімділігі бар маршрутизаторға қосылған ішкі желідегі портқа ғана байланыстыруға болады.
 
 Егер маршрутизатордың сыртқы желіге қолжетімділігі болмаса, Floating IP-адресті байланыстыру мүмкін болмайды.
-{/note}
 
-{tabs}
+</warn>
 
-{tab(Жеке кабинет)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті IP-адрес орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер** → **IP-адрестер** бөліміне өтіңіз.
 1. **Floating IP** қойындысына өтіңіз.
 1. **Ішкі IP** бағанында `Байланыстырылмаған` деп көрсетілген Floating IP-адрес үшін ![ ](../../../../../assets/more-icon.svg "inline") белгішесін басып, **IP байланыстыру** тармағын таңдаңыз.
 
-   {note:info}Байланыстырылмаған IP-адрестерде көршілес бағанда байланыстыруға арналған сілтеме де бар. Floating IP-адресті басқа ішкі IP-адреске байланыстыру үшін, алдымен оны ағымдағы адресінен {linkto(#vnet-floating-ip-disassociate)[text=ажыратыңыз]}.{/note}
+   <info>
+
+   Байланыстырылмаған IP-адрестерде көршілес бағанда байланыстыруға арналған сілтеме де бар. Floating IP-адресті басқа ішкі IP-адреске байланыстыру үшін, алдымен оны ағымдағы адресінен [ажыратыңыз](#vnet-floating-ip-disassociate).
+
+   </info>
 
 1. Ашылмалы тізімнен байланыстыру орындалатын ішкі IP-адресі бар OpenStack портын таңдаңыз.
 1. **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
 
-1. Floating IP-адрестерінің {linkto(#vnet-floating-ip-view)[text=тізімін алыңыз]}. Тізімнен портқа байланыстыру керек болатын Floating IP-адрестің идентификаторын табыңыз.
-1. Порттар тізімін {linkto(../../ports#vnet-ports)[text=алыңыз]}. Тізімнен Floating IP-адресті байланыстыру керек болатын порттың идентификаторын табыңыз.
+1. OpenStack клиенті [орнатылғанына](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+
+1. Floating IP-адрестерінің [тізімін алыңыз](#vnet-floating-ip-view). Тізімнен портқа байланыстыру керек болатын Floating IP-адрестің идентификаторын табыңыз.
+1. Порттар тізімін [алыңыз](../../ports#vnet-ports). Тізімнен Floating IP-адресті байланыстыру керек болатын порттың идентификаторын табыңыз.
 1. Келесі пәрменді орындаңыз:
 
    ```console
    openstack floating ip set <ID_FLOATING_IP-МЕКЕНЖАЙЫ> --port <ПОРТ_ID>
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Floating IP-мекенжайын байланыстырудан босу {params[number=1.6;position=prefix;anchor=vnet-floating-ip-disassociate]}
 
-## {heading(Floating IP-мекенжайын байланыстырудан босу)[id=vnet-floating-ip-disassociate]}
+<warn>
 
-{note:warn}
-Бар Floating IP-мекенжайлары ешбір портқа тағайындалмаған жағдайда да тарифтенеді. Егер босатылған Floating IP-мекенжайы сізге енді қажет болмаса, оны {linkto(#vnet-floating-ip-delete)[text=өшіріңіз]}.
-{/note}
 
-{tabs}
+Бар Floating IP-мекенжайлары ешбір портқа тағайындалмаған жағдайда да тарифтенеді. Егер босатылған Floating IP-мекенжайы сізге енді қажет болмаса, оны [өшіріңіз](#vnet-floating-ip-delete).
 
-{tab(Жеке кабинет)}
+</warn>
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті IP-мекенжай орналасқан жобаны таңдаңыз.
-1. **Виртуалды желілер** → {ifndef(public)}**Жылжымалы IP**.{/ifndef}{ifdef(public)}**IP-мекенжайлар** бөліміне өтіңіз.
-1. **Floating IP** қойындысына өтіңіз.{/ifdef}
+1. **Виртуалды желілер** → **IP-мекенжайлар** бөліміне өтіңіз.
+1. **Floating IP** қойындысына өтіңіз.
 1. Ішкі IP-мекенжайға байланыстырылған Floating IP-мекенжайы үшін ![ ](../../../../../assets/more-icon.svg "inline") түймесін басып, **IP-ді босату** тармағын таңдаңыз.
 1. **Растау** түймесін басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанын]} тексеріп, жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
-1. Floating IP-мекенжайларының тізімін {linkto(#vnet-floating-ip-view)[text=алыңыз]}. Тізімнен порттан босату қажет Floating IP-мекенжайының идентификаторын табыңыз.
+
+1. OpenStack клиенті [орнатылғанын](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) тексеріп, жобада [аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+1. Floating IP-мекенжайларының тізімін [алыңыз](#vnet-floating-ip-view). Тізімнен порттан босату қажет Floating IP-мекенжайының идентификаторын табыңыз.
 1. Команданы орындаңыз:
 
    ```console
    openstack floating ip unset <ID_FLOATING_IP-МЕКЕНЖАЙЫ> --port
    ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Floating IP-мекенжайын жобадан шығару {params[number=1.7;position=prefix;anchor=vnet-floating-ip-delete]}
 
-## {heading(Floating IP-мекенжайын жобадан шығару)[id=vnet-floating-ip-delete]}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Жеке кабинет)}
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private_pg,private_pdf,private_pg_pdf)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifdef} {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті IP-адрес орналасқан жобаны таңдаңыз.
 1. **Виртуалды желілер** → **IP-адрестер** бөліміне өтіңіз.
 1. **Floating IP** қойындысына өтіңіз.
 1. Қажетті Floating IP-адрес үшін ![ ](../../../../../assets/more-icon.svg "inline") белгішесін басып, **IP-ді жобадан шығару** тармағын таңдаңыз. Бірден бірнеше IP-адресті ажырату үшін, оларды құсбелгілер арқылы таңдап, **IP-ді жобадан шығару** батырмасын басыңыз.
 1. **Растау** батырмасын басыңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. OpenStack клиенті {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=орнатылғанына]} көз жеткізіңіз және жобада {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=аутентификациядан өтіңіз]}.
 
-1. Floating IP-адрестерінің {linkto(#vnet-floating-ip-view)[text=тізімін алыңыз]}. Тізімнен жобадан жою қажет болатын Floating IP-адрестің идентификаторын табыңыз.
+1. OpenStack клиенті [орнатылғанына](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) көз жеткізіңіз және жобада [аутентификациядан өтіңіз](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize).
+
+1. Floating IP-адрестерінің [тізімін алыңыз](#vnet-floating-ip-view). Тізімнен жобадан жою қажет болатын Floating IP-адрестің идентификаторын табыңыз.
 
 1. Келесі пәрменді орындаңыз:
 
@@ -225,6 +289,5 @@ Floating IP-адресті тек Floating IP-адрес тиесілі сол {
    openstack floating ip delete <ID_FLOATING_IP-МЕКЕНЖАЙЫ>
    ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

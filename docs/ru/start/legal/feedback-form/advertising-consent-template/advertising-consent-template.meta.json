@@ -1,16 +1,10 @@
 {
-  "title": "Согласие на получение рекламы",
-  "shortDescription": "",
-  "metaDescription": "Согласие на получение рекламы",
-  "sectionTitle": "Согласие на получение рекламы",
-  "icon": "",
-  "disableGithub": true,
-  "disableDateInformation": true,
-  "weight": 2,
-  "uuid": "99fb0643-38b9-4fa8-9d69-77bcda367181",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Согласие на получение рекламы",
+    "shortDescription": "",
+    "metaDescription": "Согласие на получение рекламы",
+    "sectionTitle": "Согласие на получение рекламы",
+    "icon": "",
+    "disableGithub": true,
+    "disableDateInformation": true,
+    "weight": 2
 }

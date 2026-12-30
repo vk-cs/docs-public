@@ -1,78 +1,120 @@
-# {heading(Управление группами источников)[id=cdn-manage-origin-groups]}
+# Управление группами источников {params[number=1;position=prefix;anchor=cdn-manage-origin-groups]}
 
-## {heading(Получение списка групп источников)[id=cdn-manage-origin-groups-list]}
+## Получение списка групп источников {params[number=1.1;position=prefix;anchor=cdn-manage-origin-groups-list]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находятся группы источников.
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находятся группы источников.
 1. Перейдите в раздел **CDN → Группы источников**.
 
 Будет выведен список групп источников.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Добавление группы источников {params[number=1.2;position=prefix;anchor=cdn-manage-origin-groups-add-group]}
 
-## {heading(Добавление группы источников)[id=cdn-manage-origin-groups-add-group]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где нужно добавить группу источников.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где нужно добавить группу источников.
 1. Перейдите в раздел **CDN → Группы источников**.
 1. Нажмите кнопку **Создать группу источников**.
 1. Задайте имя группы источников.
-1. {linkto(#cdn-manage-origin-groups-add-origin)[text=Добавьте]} один или несколько источников.
-1. (Опционально) {linkto(#cdn-manage-origin-groups-edit-origin)[text=Отредактируйте]} список источников в группе.
+1. [Добавьте](#cdn-manage-origin-groups-add-origin) один или несколько источников.
+1. (Опционально) [Отредактируйте](#cdn-manage-origin-groups-edit-origin) список источников в группе.
 1. Убедитесь, что для доменов всех добавленных источников (в том числе выключенных) настроены DNS-записи.
 
-   {note:warn}
-   Если {var(cloud)} не сможет проверить доступность этих доменов с помощью запроса к DNS, то группу источников создать не удастся.
-   {/note}
+   <warn>
 
-1. Выберите опцию **Использовать следующий источник из списка при 4XX и 5XX кодах на источнике**, чтобы CDN-серверы обращались к следующим источникам из списка, если запрашиваемый источник недоступен. Подробнее о выборе источника читайте в разделе {linkto(../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups)[text=Группы источников]}.
+   
+   Если VK Cloud не сможет проверить доступность этих доменов с помощью запроса к DNS, то группу источников создать не удастся.
+   
+
+   </warn>
+
+1. Выберите опцию **Использовать следующий источник из списка при 4XX и 5XX кодах на источнике**, чтобы CDN-серверы обращались к следующим источникам из списка, если запрашиваемый источник недоступен. Подробнее о выборе источника читайте в разделе [Группы источников](../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups).
 
    Oпция доступна, если в группе источников настроено более одного источника.
 
 1. Нажмите кнопку **Создать группу**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Добавление источника в группу {params[number=1.3;position=prefix;anchor=cdn-manage-origin-groups-add-origin]}
 
-## {heading(Добавление источника в группу)[id=cdn-manage-origin-groups-add-origin]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **CDN → Группы источников**.
 1. Откройте страницу редактирования группы одним из способов:
 
    - Нажмите на имя группы, в которую нужно добавить источник.
    - Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужной группы и выберите пункт **Настройки группы**.
 
-{include(../../../../_includes/_cdn_add_origin.md)}
 
-{/tab}
+1. Нажмите ![plus-icon](/ru/assets/plus-icon.svg "inline") **Добавить источник**.
+1. Задайте адрес источника — URL, по которому CDN-ресурс будет обращаться к источнику. Требования к адресу:
 
-{/tabs}
+   - URL может содержать только латинские буквы, цифры и спецсимволы `.`, `-`.
+   - URL не должен содержать схему (`http://` или `https://`): она уже добавлена автоматически в виде `http(s)://`. Конкретный протокол определяется соответствующим параметром, который задается опцией **Протокол взаимодействия с источником** при [создании](/ru/networks/cdn/instructions/create-resource#cdn-create-resource) или изменении CDN-ресурса.
+   - В URL можно передать только доменное имя (FQDN).
+   - Максимальная длина всего URL — 255 символов. Максимальная длина поддомена — 63 символа.
 
-## {heading(Редактирование источников в группе)[id=cdn-manage-origin-groups-edit-origin]}
+   <details>
+   <summary>Примеры</summary>
 
-{tabs}
 
-{tab(Личный кабинет)}
+   - `example.org`,
+   - `images.example.com`.
+      
+   
+   </details>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
+1. Задайте тип источника: активный или резервный.
+
+   Эта опция влияет на порядок выбора источника при запросе контента CDN-серверами. По умолчанию контент запрашивается только с активных источников. Резервные источники используются в случае недоступности активных источников. Подробнее о выборе источника читайте в разделе [Группы источников](/ru/networks/cdn/concepts/origin-groups#cdn-origin-groups).
+
+   Первый источник, который добавляется в пустую группу, всегда будет активным. Добавьте другие источники, чтобы можно было выбрать их тип.
+
+1. Нажмите кнопку **Добавить источник**.
+
+</tabpanel>
+</tabs>
+
+## Редактирование источников в группе {params[number=1.4;position=prefix;anchor=cdn-manage-origin-groups-edit-origin]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
 1. Перейдите в раздел **CDN → Группы источников**.
 1. Откройте страницу редактирования группы одним из способов:
 
@@ -87,7 +129,7 @@
    1. В поле **Адрес** измените URL, по которому CDN-ресурс будет обращаться к источнику:
 
       - URL может содержать только латинские буквы, цифры и спецсимволы `.`, `-`.
-      - URL не должен содержать схему (`http://` или `https://`): она уже добавлена автоматически в виде `http(s)://`. Конкретный протокол определяется соответствующим параметром, который задается опцией **Протокол взаимодействия с источником** при {linkto(../../../../networks/cdn/instructions/create-resource#cdn-create-resource)[text=создании]} или изменении CDN-ресурса.
+      - URL не должен содержать схему (`http://` или `https://`): она уже добавлена автоматически в виде `http(s)://`. Конкретный протокол определяется соответствующим параметром, который задается опцией **Протокол взаимодействия с источником** при [создании](../../../../networks/cdn/instructions/create-resource#cdn-create-resource) или изменении CDN-ресурса.
       - В URL можно передать только доменное имя (FQDN).
       - Максимальная длина всего URL — 255 символов. Максимальная длина поддомена — 63 символа.
 
@@ -103,18 +145,21 @@
 
 1. Нажмите **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Редактирование группы источников {params[number=1.5;position=prefix;anchor=cdn-manage-origin-groups-edit-group]}
 
-## {heading(Редактирование группы источников)[id=cdn-manage-origin-groups-edit-group]}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Личный кабинет)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужная группа источников.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужная группа источников.
 1. Перейдите в раздел **CDN → Группы источников**.
 1. Откройте страницу редактирования группы одним из способов:
 
@@ -122,44 +167,53 @@
    - Нажмите ![ ](../../../../assets/more-icon.svg "inline") в строке группы и выберите пункт **Настройки группы**.
 
 1. (Опционально) Измените имя группы источников.
-1. (Опционально) {linkto(#cdn-manage-origin-groups-add-origin)[text=Добавьте]} один или несколько источников.
-1. (Опционально) {linkto(#cdn-manage-origin-groups-edit-origin)[text=Отредактируйте]} источники в группе.
+1. (Опционально) [Добавьте](#cdn-manage-origin-groups-add-origin) один или несколько источников.
+1. (Опционально) [Отредактируйте](#cdn-manage-origin-groups-edit-origin) источники в группе.
 1. Если вы добавляли новые источники или изменяли существующие, то убедитесь, что для доменов этих источников (в том числе выключенных) настроены DNS-записи.
 
-   {note:warn}
-   Если {var(cloud)} не сможет проверить доступность этих доменов с помощью запроса к DNS, то группу источников создать не удастся.
-   {/note}
+   <warn>
+
+   
+   Если VK Cloud не сможет проверить доступность этих доменов с помощью запроса к DNS, то группу источников создать не удастся.
+   
+
+   </warn>
 
 1. (Опционально) Включите или отключите **Использовать следующий источник из списка при 4XX и 5XX кодах на источнике**.
 
-   Когда опция выбрана, CDN-серверы будут обращаться к следующим источникам из списка, если запрашиваемый источник недоступен. Подробнее о выборе источника читайте в разделе {linkto(../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups)[text=Группы источников]}.
+   Когда опция выбрана, CDN-серверы будут обращаться к следующим источникам из списка, если запрашиваемый источник недоступен. Подробнее о выборе источника читайте в разделе [Группы источников](../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups).
 
    Oпция доступна, если в группе источников настроено более одного источника.
 
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Удаление группы источников {params[number=1.6;position=prefix;anchor=cdn-manage-origin-groups-delete]}
 
-## {heading(Удаление группы источников)[id=cdn-manage-origin-groups-delete]}
+<warn>
 
-{note:warn}
+
 Группу источников нельзя удалить, если она используется CDN-ресурсом.
 
-Чтобы получить возможность удалить такую группу, сначала назначьте другую группу источников для этого ресурса или {linkto(../../../../networks/cdn/instructions/delete-resource#cdn-delete-resource)[text=удалите ресурс]}.
-{/note}
+Чтобы получить возможность удалить такую группу, сначала назначьте другую группу источников для этого ресурса или [удалите ресурс](../../../../networks/cdn/instructions/delete-resource#cdn-delete-resource).
 
-{tabs}
+</warn>
 
-{tab(Личный кабинет)}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужная группа источников.
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужная группа источников.
 1. Перейдите в раздел **CDN → Группы источников**.
 1. Нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужной группы источников и выберите пункт **Удалить группу**.
 1. Нажмите кнопку **Подтвердить**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

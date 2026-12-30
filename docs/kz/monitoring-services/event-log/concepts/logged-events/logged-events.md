@@ -1,5 +1,12 @@
-# {heading(Тіркелетін оқиғалар)[id=event-log-logged-events]}
+# Тіркелетін оқиғалар {params[number=1;position=prefix;anchor=event-log-logged-events]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{var(cloud)} сервистері Cloud Audit-ке жіберетін оқиғалар.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud сервистері Cloud Audit-ке жіберетін оқиғалар.

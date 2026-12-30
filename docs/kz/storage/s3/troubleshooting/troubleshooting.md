@@ -1,7 +1,12 @@
-# {heading(Ақауларды жою)[id=s3-troubleshooting]}
+# Ақауларды жою {params[number=1;position=prefix;anchor=s3-troubleshooting]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Объекттік қоймадағы типтік мәселелерді диагностикалау және шешу тәсілдері.
-{/ifdef}

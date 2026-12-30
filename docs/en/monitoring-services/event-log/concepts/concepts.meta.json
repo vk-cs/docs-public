@@ -1,14 +1,8 @@
 {
-  "title": "Concepts",
-  "shortDescription": "Service capabilities and query language for searching the event log",
-  "metaDescription": "",
-  "sectionTitle": "Concepts",
-  "icon": "",
-  "weight": 1,
-  "uuid": "6672830b-ae43-49b6-b51f-298a2abd995f",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Concepts",
+    "shortDescription": "Service capabilities and query language for searching the event log",
+    "metaDescription": "",
+    "sectionTitle": "Concepts",
+    "icon": "",
+    "weight": 1
 }

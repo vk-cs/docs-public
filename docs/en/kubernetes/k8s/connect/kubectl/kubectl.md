@@ -9,17 +9,30 @@ The way to connect to the cluster depends on its IP address:
 
 1. On the host from which you plan to connect to the cluster, install `kubectl` if the utility is not already installed.
 
-   {note:warn}
+   <warn>
+
+   
 
    Make sure that the minor version of `kubectl` differs by no more than one from the minor version of the cluster you are connecting to. For example, `kubectl` version 1.33 works correctly with clusters of versions 1.**31**, 1.**32**, and 1.**33**.
 
    See [official Kubernetes documentation](https://kubernetes.io/releases/version-skew-policy/#kubectl) for more details.
 
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Linux (curl))}
+   <tabs>
+   <tablist>
+   <tab>Linux (curl)</tab>
+   <tab>Linux (apt)</tab>
+   <tab>Linux (yum)</tab>
+   <tab>macOS (curl)</tab>
+   <tab>macOS (Homebrew)</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
    
    1. Download the correct version of `kubectl`.
 
@@ -47,9 +60,12 @@ The way to connect to the cluster depends on its IP address:
       kubectl version
       ```
 
-   {/tab}
-
-   {tab(Linux (apt))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Add the Kubernetes repository:
 
@@ -80,11 +96,15 @@ The way to connect to the cluster depends on its IP address:
       sudo apt-get install -y kubectl
       ```
 
-      {note:info}
+      <info>
+
+      
 
       You can get the list of all available versions by using the command `sudo apt-cache policy kubectl`.
 
-      {/note}
+      
+
+      </info>
 
    1. Check the `kubectl` version by running the command:
 
@@ -92,9 +112,12 @@ The way to connect to the cluster depends on its IP address:
       kubectl version
       ```
 
-   {/tab}
-
-   {tab(Linux (yum))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Add the Kubernetes repository. Examples of the commands for clusters of version 1.33.0:
 
@@ -115,11 +138,15 @@ The way to connect to the cluster depends on its IP address:
       sudo yum install -y kubectl
       ```
 
-      {note:info}
+      <info>
+
+      
 
       You can get the list of all available versions by using the command `yum --showduplicates list kubectl`.
 
-      {/note}
+      
+
+      </info>
 
    1. Check the `kubectl` version by running the command:
 
@@ -127,9 +154,12 @@ The way to connect to the cluster depends on its IP address:
       kubectl version
       ```
 
-   {/tab}
-
-   {tab(macOS (curl))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Download the correct version of `kubectl`.
 
@@ -164,9 +194,12 @@ The way to connect to the cluster depends on its IP address:
       kubectl version
       ```
 
-   {/tab}
-
-   {tab(macOS (Homebrew))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Run one of the installation commands:
 
@@ -186,8 +219,12 @@ The way to connect to the cluster depends on its IP address:
       kubectl version
       ```
 
-   {/tab}
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Download the correct version of `kubectl`.
 
@@ -202,14 +239,18 @@ The way to connect to the cluster depends on its IP address:
       1. Go to **Start → This Computer → Properties → Advanced System Settings → Environment Variables → System Variables**.
       1. Change the value of the `PATH` variable by appending the path to the directory with the file `kubectl.exe` to it.
 
-      {note:info}
+      <info>
+
+      
 
       Docker Desktop for Windows adds its own version of `kubectl` to the `PATH` environment variable. If Docker Desktop is installed, select one of the options:
 
       - Specify the path to the downloaded file before the entry added by the Docker Desktop installer.
       - Remove the `kubectl` utility provided with Docker Desktop.
 
-      {/note}
+      
+
+      </info>
 
    1. Check the `kubectl` version by running the command:
 
@@ -217,28 +258,195 @@ The way to connect to the cluster depends on its IP address:
       kubectl version
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Prepare everything you need to connect using [Single Sign-On (SSO)](/en/kubernetes/k8s/concepts/access-management).
 
    1. On the host from which you plan to connect to the cluster, install `client-keystone-auth` if the plugin is not already installed:
 
-      {include(/en/_includes/_client_keystone_auth.md)}
+      
+      <tabs>
+      <tablist>
+      <tab>Linux (bash)</tab>
+      <tab>macOS (zsh)</tab>
+      <tab>Windows (PowerShell)</tab>
+      </tablist>
+      <tabpanel>
+      
+      
+      
+      1. Install the `zip` and `unzip` packages if they are not installed:
+      
+         ```console
+         sudo apt install zip unzip
+         ```
+      
+      1. In the terminal, run the command:
+      
+         ```console
+         curl -sSL \
+           https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+         | bash
+         ```
+      
+         The installation of the `keystone-auth` utility will begin.
+      
+      1. If you are using a command shell other than `bash`, manually add the path to the utility to the `PATH` environment variable.
+      
+      1. Restart the command shell or run the `source` command.
+      
+         A prompt with the necessary commands will be displayed once the installation is complete.
+      
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
+      
+      1. In the terminal, run the command:
+      
+         ```console
+         curl -sSL \
+           https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/linux/client-install.sh \
+         | bash
+         ```
+      
+         The installation of the `keystone-auth` utility will begin.
+      
+      1. If you are using a command shell other than `zsh`, manually add the path to the utility to the `PATH` environment variable.
+      
+      1. Restart the command shell or run the `source` command.
+      
+         A prompt with the necessary commands will be displayed once the installation is complete.
+      
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
+      
+      1. In PowerShell, run the command:
+      
+         ```console
+         iex (New-Object System.Net.WebClient).DownloadString( `
+         'https://hub.mcs.mail.ru/repository/client-keystone-auth/latest/windows/client-install.ps1' `
+         )
+      
+         ```
+      
+         The installation of the `keystone-auth` utility will begin.
+      
+      1. Confirm adding the directory with the utility to the `PATH` environment variable by entering `Y` in response to the prompt:
+      
+         ```text
+         Add client-keystone-auth installation dir to your PATH? [Y/n]
+         ```
+      
+      
+      
+      </tabpanel>
+      </tabs>
 
    1. Check if you have the [required role](/en/access/iam/concepts/rolesandpermissions#roles_permissions_kubernetes) to work with Kubernetes clusters. If you do not have one, ask the project owner or superadmin to add it for you.
    1. [Activate](/en/tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate) API access.
 
-## {heading(Connecting to cluster)[id=connect]}
+## Connecting to cluster {params[anchor=connect]}
 
-{include(/en/_includes/_kubeconfig.md)[tags=novariables,variables]}
 
-## {heading(Checking connection to cluster)[id=check_connection]}
+Follow the steps on the host from which you plan to connect to the cluster:
 
-{tabs}
+1. Upload the cluster configuration file:
 
-{tab(Version of Kubernetes 1.23 and higher)}                                                        
+    1. [Go to](https://msk.cloud.vk.com/app/) your VK Cloud management console under the account of the user who will connect to the cluster.
+    1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the cluster you need is located.
+    1. Go to the **Kubernetes Clusters → Kubernetes Clusters** section.
+    1. Click ![ ](/en/assets/more-icon.svg "inline") for the cluster and select **Get Kubeconfig to access the cluster**.
+
+   The configuration file is automatically created for each new cluster and has a name in the format of `<cluster name>_kubeconfig.yaml`. 
+
+   Let the downloaded file is named `kubernetes-cluster-1234_kubeconfig.yaml` and is located in the `C:\Users\user\.kube` (for Windows) or `/home/user/.kube` (for Linux and macOS) directory. Edit the commands below if needed.
+
+1. The configuration file contains sensitive information that should not be accessible to other users. So restrict access rights to this file:
+
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+
+   ```console
+   sudo chmod 0600 /home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   ```console
+   icacls.exe 'C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml' `
+     /c /t `
+     /Inheritance:d `
+     /Remove:g BUILTIN\Administrators Everyone Users `
+     /Grant:r ${env:UserName}:RW
+   ```
+   
+   
+   
+   </tabpanel>
+   </tabs>
+
+1. Specify the path to the config file in the `$KUBECONFIG` environment variable:
+
+   <tabs>
+   <tablist>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   <tab>Windows (PowerShell)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   ```console
+   export KUBECONFIG=/home/user/.kube/kubernetes-cluster-1234_kubeconfig.yaml
+   ```
+
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+
+   ```console
+   $env:KUBECONFIG = 'C:\Users\user\.kube\kubernetes-cluster-1234_kubeconfig.yaml'
+   ```
+
+   
+   
+   </tabpanel>
+   </tabs>   
+
+## Checking connection to cluster {params[anchor=check_connection]}
+
+<tabs>
+<tablist>
+<tab>Version of Kubernetes 1.23 and higher</tab>
+<tab>Version of Kubernetes 1.22 and lower</tab>
+</tablist>
+<tabpanel>
+
+                                                        
 
 On the host:
 
@@ -252,9 +460,10 @@ On the host:
 
    This is necessary for [authentication](/en/kubernetes/k8s/concepts/access-management) when connecting to the cluster.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Version of Kubernetes 1.22 and lower)}
+
 
 Run the command on the host:
 
@@ -262,9 +471,8 @@ Run the command on the host:
 kubectl cluster-info
 ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 If the cluster is operating normally and `kubectl` is configured to work with it, similar information will be displayed:
 

@@ -1,12 +1,19 @@
-# {heading(NFS файлдық қоймасы ВМ-ға қосылмайды)[id=iaas-fs-connect-problem]}
+# NFS файлдық қоймасы ВМ-ға қосылмайды {params[number=1;position=prefix;anchor=iaas-fs-connect-problem]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Файлдық қойманы (NFS) виртуалды машинаға қосу кезінде `mount.nfs: No route to host` қатесі пайда болады. Бұл ретте файлдық қойма мен виртуалды машина бір желіде орналасқан.
 
 Мәселе желіде DHCP өшірілген болса, туындауы мүмкін.
 
-### {heading(Шешім)[id=iaas-fs-connect-problem-decision]}
+### Шешім {params[anchor=iaas-fs-connect-problem-decision]}
 
 1. Файлдық қойма мен виртуалды машина орналасқан ішкі желіде DHCP қосулы екеніне көз жеткізіңіз. Ол үшін ішкі желіні өңдеу бетін [ашыңыз](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit).
 1. Егер DHCP өшірілген болса, оны қосып, өзгерістерді сақтаңыз.

@@ -4,11 +4,5 @@
     "metaDescription": "Как создать CDN-ресурс в VK Cloud напрямую или из интерфейса бакета.",
     "sectionTitle": "Создание CDN-ресурса",
     "icon": "",
-    "weight": 1,
-    "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "751827b4-25bd-4813-a12f-342366db9fd4"
+    "weight": 1
 }

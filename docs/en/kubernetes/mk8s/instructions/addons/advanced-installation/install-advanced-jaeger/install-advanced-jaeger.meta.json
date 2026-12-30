@@ -1,14 +1,8 @@
 {
-  "title": "Jaeger",
-  "shortDescription": "",
-  "metaDescription": "Managed Containers service in VK Cloud: configuring and installing the Jaeger add-on.",
-  "sectionTitle": "Jaeger",
-  "icon": "",
-  "weight": 140,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "cc582dfd-0671-4e94-8fc9-eee2d6952464"
+    "title": "Jaeger",
+    "shortDescription": "",
+    "metaDescription": "Managed Containers service in VK Cloud: configuring and installing the Jaeger add-on.",
+    "sectionTitle": "Jaeger",
+    "icon": "",
+    "weight": 140
 }

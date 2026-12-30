@@ -1,14 +1,8 @@
 {
-  "title": "{var(s3)}",
-  "shortDescription": "API операциялары, сұрау және жауап құрылымдары, қате кодтары",
-  "metaDescription": "API операциялары, сұрау және жауап құрылымдары, қате кодтары.",
-  "sectionTitle": "{var(s3)}",
-  "icon": "",
-  "weight": 11,
-  "uuid": "f2c78538-f573-4d55-9d3b-ca02056f6f7f",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "VK Object Storage",
+    "shortDescription": "API операциялары, сұрау және жауап құрылымдары, қате кодтары",
+    "metaDescription": "API операциялары, сұрау және жауап құрылымдары, қате кодтары.",
+    "sectionTitle": "VK Object Storage",
+    "icon": "",
+    "weight": 11
 }

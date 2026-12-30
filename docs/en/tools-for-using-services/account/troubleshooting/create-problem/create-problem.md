@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 An error when creating a project can occur if too many projects have been created in the account. Under the [basic quotas](/en/tools-for-using-services/account/concepts/quotasandlimits#quotasandlimits-general), one user can create no more than 5 projects.
 

@@ -1,7 +1,12 @@
-# {heading(Тұжырымдамалар)[id=monitoring-concepts]}
+# Тұжырымдамалар {params[number=1;position=prefix;anchor=monitoring-concepts]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{ifdef(public)}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
 Виртуалды машиналар сервистері мен платформалық қолданбаларды мониторингтеу құралдары туралы негізгі ақпарат.
-{/ifdef}

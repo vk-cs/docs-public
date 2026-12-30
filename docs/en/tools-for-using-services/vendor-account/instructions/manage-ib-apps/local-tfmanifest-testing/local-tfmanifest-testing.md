@@ -1,15 +1,26 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 To locally test the Terraform manifest describing the cloud infrastructure for your image-based application and its deployment procedure:
 
 1. Prepare a [network and subnet](/en/networks/vnet/instructions/net): use subnets of existing networks or create a new network and use its subnet.
 
-   {note:err}
+   <err>
+
+   
 
    It is forbidden to use external networks (such as `ext-net` or `internet`) and their subnets for local testing.
 
-   {/note}
+   
+
+   </err>
 
 1. Install Terraform locally:
 
@@ -51,11 +62,15 @@ To locally test the Terraform manifest describing the cloud infrastructure for y
 1. Send an email to [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) to receive the iVK CS provider plugin. In the email, specify the OS of the computer on which you will locally test the manifest, as well as the OS architecture. Example: Linux on the amd64 architecture.
 1. If the CLI configuration file for Terraform is missing on your local computer or has been cleared, download the Null provider plugin from the [official Terraform website](https://hashicorp-releases.mcs.mail.ru/terraform-provider-null/).
 
-   {note:info}
+   <info>
+
+   
 
    If the CLI configuration file for Terraform is configured for simultaneous work with mirrors and local providers, Terraform will download the Null provider plugin automatically.
 
-   {/note}
+   
+
+   </info>
 
 1. In the `terraform.d` directory, create a `plugins` directory. The `terraform.d` directory is created on the computer automatically after Terraform installation; its path depends on the OS. For more information, see [the official Terraform documentation](https://developer.hashicorp.com/terraform/cli/config/config-file#implied-local-mirror-directories).
 1. In the `plugins` directory, create the following directory structure:

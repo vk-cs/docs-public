@@ -1,12 +1,6 @@
 {
-  "title": "Сервисті жариялау",
-  "shortDescription": "",
-  "metaDescription": "Сервисті жариялау",
-  "sectionTitle": "Сервисті жариялау",
-  "uuid": "fe9c622f-9e0d-4e2e-88d4-fcb68eb31dcb",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Сервисті жариялау",
+    "shortDescription": "",
+    "metaDescription": "Сервисті жариялау",
+    "sectionTitle": "Сервисті жариялау"
 }

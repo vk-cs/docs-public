@@ -1,6 +1,13 @@
-# {heading(Cannot delete a subnet)[id=vnet-subnet-delete-problem]}
+# Cannot delete a subnet {params[number=1;position=prefix;anchor=vnet-subnet-delete-problem]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 An error occurs when deleting a subnet:
 
@@ -12,7 +19,7 @@ All available ports in the subnet are deleted, but there are ports that cannot b
 
 The problem occurs when a virtual machine has been deleted, but its port remains and is still considered connected to this VM. Therefore, an error occurs when trying to delete a subnet with such a port.
 
-### {heading(Solution)[id=vnet-subnet-delete-problem-resolve]}
+### Solution {params[anchor=vnet-subnet-delete-problem-resolve]}
 
 1. Detach the port from the deleted VM by attaching it to a non-existent resource:
 
@@ -31,4 +38,4 @@ The problem occurs when a virtual machine has been deleted, but its port remains
    ```
    Here `<SUBNET_ID>` is the [identifier of the subnet](../../../../networks/vnet/instructions/net) to delete.
 
-1. If the problem persists, contact {ifdef(public)}[technical support](mailto:support@mcs.mail.ru){/ifdef}{ifdef(private,private-pg)}your {var(cloud)} administrator{/ifdef}.
+1. If the problem persists, contact [technical support](mailto:support@mcs.mail.ru).

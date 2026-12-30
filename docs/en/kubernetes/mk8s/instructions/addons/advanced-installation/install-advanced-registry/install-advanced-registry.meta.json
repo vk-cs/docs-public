@@ -1,14 +1,8 @@
 {
-  "title": "Docker Registry",
-  "shortDescription": "",
-  "metaDescription": "Configuring and installing the Docker Registry add-on",
-  "sectionTitle": "Docker Registry",
-  "icon": "",
-  "weight": 50,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "8f7e776d-b5b2-4005-8385-66c189ec03c3"
+    "title": "Docker Registry",
+    "shortDescription": "",
+    "metaDescription": "Configuring and installing the Docker Registry add-on",
+    "sectionTitle": "Docker Registry",
+    "icon": "",
+    "weight": 50
 }

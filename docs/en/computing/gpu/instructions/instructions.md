@@ -1,1 +1,1 @@
-# {heading(Step-by-step instructions)[id=gpu-instructions]}
+# Step-by-step instructions {params[number=1;position=prefix;anchor=gpu-instructions]}

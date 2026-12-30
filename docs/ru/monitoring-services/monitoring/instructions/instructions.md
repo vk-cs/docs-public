@@ -1,5 +1,3 @@
-# {heading(Пошаговые инструкции)[id=monitoring-instructions]}
+# Пошаговые инструкции {params[number=1;position=prefix;anchor=monitoring-instructions]}
 
-{ifdef(public)}
 Как установить и настроить агент мониторинга на виртуальные машины.
-{/ifdef}

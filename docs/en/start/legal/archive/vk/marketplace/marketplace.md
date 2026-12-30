@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 This document constitutes the User Agreement for the "Application Store" (hereinafter — the "Service") and is an integral part of the Terms of Use of the VK Cloud Platform (hereinafter — the "Terms of Use"), posted on the Internet at [https://cloud.vk.ru/docs/ru/start/legal/archive/vk/legal-terms](/en/start/legal/archive/vk/legal-terms).
 

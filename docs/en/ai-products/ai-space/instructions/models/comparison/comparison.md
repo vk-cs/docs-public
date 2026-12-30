@@ -1,14 +1,45 @@
-# {heading(Comparing model performance)[id=ai-space-instructions-models-comparison]}
+# Comparing model performance {params[number=1;position=prefix;anchor=ai-space-instructions-models-comparison]}
 
-In VK AI Space, you can compare the performance of different {linkto(../../../concepts/models#ai-space-concepts-models)[text=models]} or of one model with different {linkto(../../../concepts/models#ai-space-concepts-models-parameters)[text=generation parameters]}. You can compare up to 10 models at a time.
+In VK AI Space, you can compare the performance of different [models](../../../concepts/models#ai-space-concepts-models) or of one model with different [generation parameters](../../../concepts/models#ai-space-concepts-models-parameters). You can compare up to 10 models at a time.
 
-## {heading(Comparing different models)[id=ai-space-instructions-models-comparison-models]}
+## Comparing different models {params[number=1.1;position=prefix;anchor=ai-space-instructions-models-comparison-models]}
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
-1. If you work on prepayment, make sure that your {linkto(../../billing/balance#ai-space-instructions-billing-balance-topup)[text=billing account balance]} is positive.
+1. If you work on prepayment, make sure that your [billing account balance](../../billing/balance#ai-space-instructions-billing-balance-topup) is positive.
 
    Model testing is unavailable when the balance is zero.
 
@@ -28,9 +59,22 @@ In VK AI Space, you can compare the performance of different {linkto(../../../co
 
    The chats of the selected models will open. If more than 10 models are selected, the first 10 will open.
 
-1. (Optional) Configure the {linkto(../../../concepts/models#ai-space-concepts-models-parameters)[text=generation parameters]} in each model's chat:
+1. (Optional) Configure the [generation parameters](../../../concepts/models#ai-space-concepts-models-parameters) in each model's chat:
 
-   {include(../../../_includes/_model-settings.md)[tags=model-settings]}
+   
+   1. In the model chat, click the **Parameters** button (![](../../../../assets/settings-icon.svg "inline")).
+   1. Set the parameters:
+   
+      - **Temperature**: affects the randomness of response generation. Low values make responses more accurate and predictable, while high values make them more creative and diverse.
+      - **Output tokens**: the maximum length of the response that the model can generate.
+      - **Top-p**: limits the choice of the next word to the most likely options with a total probability that does not exceed the specified threshold. The lower the value, the more accurate the response.
+      - **Top-k**: limits the choice of the next word to a specified number of the most likely options. A lower value produces more predictable text, while a higher value produces more diverse text.
+   
+      If the model does not support a [parameter](/en/ai-products/ai-space/concepts/models#ai-space-concepts-models-parameters), its field is unavailable.
+   
+   1. Apply the changes.
+   
+   
 
 1. (Optional) In each model's chat, click the **System prompt** button (![](../../../../assets/prompt-icon.svg "inline")) and enter a prompt.
 
@@ -44,13 +88,44 @@ In VK AI Space, you can compare the performance of different {linkto(../../../co
 
 To remove a model from the comparison, click ![](../../../../assets/cross-delete.svg "inline") in its chat.
 
-## {heading(Comparing a model with different settings)[id=ai-space-instructions-models-comparison-settings]}
+## Comparing a model with different settings {params[number=1.2;position=prefix;anchor=ai-space-instructions-models-comparison-settings]}
 
 1. Log in to VK AI Space:
 
-   {include(../../../_includes/_ai-login.md)[tags=ai-go]}
+   
+   <tabs>
+   <tablist>
+   <tab>Management console</tab>
+   <tab>By link</tab>
+   </tablist>
+   <tabpanel>
+   
+   
+   
+   1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+   1. Go to the **AI Space** section.
+   1. In the model catalog card, click the **Go to** button.
+   1. Log in with VK Tech ID.
+   
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   1. Follow the VK AI Space link.
+   1. Enter the email address and the password that you set on your first login.
+   
+   
+   
+   </tabpanel>
+   </tabs>
+   
+   
+   
 
-1. If you work on prepayment, make sure that your {linkto(../../billing/balance#ai-space-instructions-billing-balance-topup)[text=billing account balance]} is positive.
+1. If you work on prepayment, make sure that your [billing account balance](../../billing/balance#ai-space-instructions-billing-balance-topup) is positive.
 
    Model testing is unavailable when the balance is zero.
 
@@ -58,9 +133,22 @@ To remove a model from the comparison, click ![](../../../../assets/cross-delete
 1. In the **Models** section, go to the **Testing** tab.
 1. Click the **Add model** button and select a model.
 1. Add the same model as many times as you need using the same **Add model** button.
-1. Configure the {linkto(../../../concepts/models#ai-space-concepts-models-parameters)[text=generation parameters]} in each open chat:
+1. Configure the [generation parameters](../../../concepts/models#ai-space-concepts-models-parameters) in each open chat:
 
-   {include(../../../_includes/_model-settings.md)[tags=model-settings]}
+   
+   1. In the model chat, click the **Parameters** button (![](../../../../assets/settings-icon.svg "inline")).
+   1. Set the parameters:
+   
+      - **Temperature**: affects the randomness of response generation. Low values make responses more accurate and predictable, while high values make them more creative and diverse.
+      - **Output tokens**: the maximum length of the response that the model can generate.
+      - **Top-p**: limits the choice of the next word to the most likely options with a total probability that does not exceed the specified threshold. The lower the value, the more accurate the response.
+      - **Top-k**: limits the choice of the next word to a specified number of the most likely options. A lower value produces more predictable text, while a higher value produces more diverse text.
+   
+      If the model does not support a [parameter](/en/ai-products/ai-space/concepts/models#ai-space-concepts-models-parameters), its field is unavailable.
+   
+   1. Apply the changes.
+   
+   
 
 1. (Optional) In each model's chat, click the **System prompt** button (![](../../../../assets/prompt-icon.svg "inline")) and enter a prompt.
 1. Write a message with any request and send it.

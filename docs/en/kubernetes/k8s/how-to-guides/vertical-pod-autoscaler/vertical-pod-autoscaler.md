@@ -1,23 +1,33 @@
-# {heading(Using Vertical Pod Autoscaler)[id=k8s-vertical-pod-autoscaler]}
+# Using Vertical Pod Autoscaler {params[number=1;position=prefix;anchor=k8s-vertical-pod-autoscaler]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{linkto(../../concepts/addons-and-settings/addons#k8s-addons-vpa)[text=Vertical Pod Autoscaler]} (VPA) is a tool for automatically configuring resources (CPU and RAM) for Kubernetes containers. To fully explore how it works, use it with the Updater component in `Recreate` mode. In this mode, VPA:
 
-1. Creates {linkto(../../reference/resource-limiting#k8s-resource-limiting)[text=resource request]} recommendations for already existing pods.
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+[Vertical Pod Autoscaler](../../concepts/addons-and-settings/addons#k8s-addons-vpa) (VPA) is a tool for automatically configuring resources (CPU and RAM) for Kubernetes containers. To fully explore how it works, use it with the Updater component in `Recreate` mode. In this mode, VPA:
+
+1. Creates [resource request](../../reference/resource-limiting#k8s-resource-limiting) recommendations for already existing pods.
 1. Deletes these pods and recreates them with the recommended values.
 
-## {heading(Preparation steps)[id=k8s-vertical-pod-autoscaler-prepare]}
+## Preparation steps {params[number=1.1;position=prefix;anchor=k8s-vertical-pod-autoscaler-prepare]}
 
-{include(/en/_includes/_create-test-cluster.md)[tags=magnum]}
-1. {linkto(../../connect/kubectl#k8s-kubectl)[text=Install and configure]} `kubectl` if you have not already done so.
-1. {linkto(../../connect/kubectl#k8s-kubectl-check-connection)[text=Connect]} to the cluster using `kubectl`.
-1. {linkto(../../instructions/addons/advanced-installation/install-advanced-vpa#k8s-install-advanced-vpa)[text=Install the VPA add-on]}, if you have not already done so.
-1. (Optional) {linkto(../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring)[text=Install the Kube Prometheus Stack add-on]}, if you have not already done so. You will be able to use it to view VPA dashboards.
 
-   When installing the add-on, {linkto(../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring-edit-code)[text=edit]} its code by adding metrics for VPA dashboard configuration to the `kube-state-metrics` component:
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
+1. [Install and configure](../../connect/kubectl#k8s-kubectl) `kubectl` if you have not already done so.
+1. [Connect](../../connect/kubectl#k8s-kubectl-check-connection) to the cluster using `kubectl`.
+1. [Install the VPA add-on](../../instructions/addons/advanced-installation/install-advanced-vpa#k8s-install-advanced-vpa), if you have not already done so.
+1. (Optional) [Install the Kube Prometheus Stack add-on](../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring), if you have not already done so. You will be able to use it to view VPA dashboards.
 
-   {cut(Metrics for VPA dashboard configuration)}
+   When installing the add-on, [edit](../../instructions/addons/advanced-installation/install-advanced-monitoring#k8s-install-advanced-monitoring-edit-code) its code by adding metrics for VPA dashboard configuration to the `kube-state-metrics` component:
+
+   <details>
+   <summary>Metrics for VPA dashboard configuration</summary>
+
    
    ```yaml
 
@@ -160,9 +170,10 @@
 
 # end
    ```
-   {/cut}
+   
+   </details>
 
-## {heading(1. Create a Deployment workload controller)[id=k8s-vertical-pod-autoscaler-create-deployment]}
+## 1. Create a Deployment workload controller {params[number=1.2;position=prefix;anchor=k8s-vertical-pod-autoscaler-create-deployment]}
 
 1. Create a manifest file for a `Deployment` type [workload](https://kubernetes.io/docs/concepts/workloads/) controller for the `nginx` application:
 
@@ -196,7 +207,7 @@
              cpu: 100m
              memory: 100Mi
    ```
-   Here, the `resources` block {linkto(../../reference/resource-limiting#k8s-resource-limiting)[text=requests]} 50 mebibytes of RAM and 50m of CPU for the pods and sets a limit of 100 mebibytes of RAM and 100m of CPU.
+   Here, the `resources` block [requests](../../reference/resource-limiting#k8s-resource-limiting) 50 mebibytes of RAM and 50m of CPU for the pods and sets a limit of 100 mebibytes of RAM and 100m of CPU.
 
 1. Set the `LoadBalancer` type for the `Deployment` controller:
 
@@ -217,7 +228,7 @@
    nginx    LoadBalancer     ...          100.70.146.28           ...
    ```
 
-## {heading(2. Create a VPA add-on object with the Updater component in Recreate mode and run testing)[id=k8s-vertical-pod-autoscaler-create-vpa]}
+## 2. Create a VPA add-on object with the Updater component in Recreate mode and run testing {params[number=1.3;position=prefix;anchor=k8s-vertical-pod-autoscaler-create-vpa]}
 
 1. Create a manifest file for the VPA add-on with the Updater component in `Recreate` mode (`updateMode: "Recreate"`):
 
@@ -251,7 +262,7 @@
    hey -z 300s -c 1000 http://100.70.146.28
    ```
 
-## {heading(3. View the results)[id=k8s-vertical-pod-autoscaler-results]}
+## 3. View the results {params[number=1.4;position=prefix;anchor=k8s-vertical-pod-autoscaler-results]}
 
 1. View the VPA recommendations using the command:
 
@@ -388,9 +399,13 @@
 
 1. (Optional) View the add-on operation results in the Grafana dashboard:
 
-   1. {linkto(../../connect/addons-ui#k8s-addons-ui-web-ui)[text=Connect]} to the Grafana web interface included in the Kube Prometheus Stack add-on.
+   1. [Connect](../../connect/addons-ui#k8s-addons-ui-web-ui) to the Grafana web interface included in the Kube Prometheus Stack add-on.
    1. View the dashboards in the **Home → Dashboards → General → VPA Recommendations** section.
 
-## {heading(Delete unused resources)[id=k8s-vertical-pod-autoscaler-delete]}
+## Delete unused resources {params[number=1.5;position=prefix;anchor=k8s-vertical-pod-autoscaler-delete]}
 
-{include(/en/_includes/_delete-test-cluster.md)}
+
+A running cluster consumes computing resources and is charged accordingly. If you created it for testing purposes and no longer need it:
+
+- [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) it to use it later.
+- [Delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

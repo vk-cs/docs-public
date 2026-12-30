@@ -1,18 +1,7 @@
 {
-  "title": "Keystone рұқсат токенін алу",
-  "shortDescription": "REST API арқылы сервистерге қол жеткізу үшін X-Subject-Token токенін қалай жасау",
-  "metaDescription": "REST API арқылы сервистерге қол жеткізу үшін X-Subject-Token токенін жасау.",
-  "sectionTitle": "Keystone рұқсат токенін алу",
-  "weight": 2,
-  "uuid": "70123755-37ab-4024-a5c6-fc56967933d7",
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  }
+    "title": "Keystone рұқсат токенін алу",
+    "shortDescription": "REST API арқылы сервистерге қол жеткізу үшін X-Subject-Token токенін қалай жасау",
+    "metaDescription": "REST API арқылы сервистерге қол жеткізу үшін X-Subject-Token токенін жасау.",
+    "sectionTitle": "Keystone рұқсат токенін алу",
+    "weight": 2
 }

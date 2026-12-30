@@ -1,14 +1,8 @@
 {
-  "title": "Kube Prometheus Stack",
-  "shortDescription": "",
-  "metaDescription": "Мониторинг құралдары бар аддонды баптау және орнату.",
-  "sectionTitle": "Kube Prometheus Stack",
-  "icon": "",
-  "weight": 15,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "9c6309e3-9a8c-4e30-8e20-7fae5569f13a"
+    "title": "Kube Prometheus Stack",
+    "shortDescription": "",
+    "metaDescription": "Мониторинг құралдары бар аддонды баптау және орнату.",
+    "sectionTitle": "Kube Prometheus Stack",
+    "icon": "",
+    "weight": 15
 }

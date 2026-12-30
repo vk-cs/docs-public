@@ -1,27 +1,37 @@
-# {heading(Лицензиялау токенін баптаумен бірге Linux-жүйесіне арналған vGPU драйверін орнату)[id=gpu-instructions-driver-install-vgpu-linux]}
+# Лицензиялау токенін баптаумен бірге Linux-жүйесіне арналған vGPU драйверін орнату {params[number=1;position=prefix;anchor=gpu-instructions-driver-install-vgpu-linux]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:info}
-{var(cloud)} компаниясының vGPU-ге арналған арнайы Linux-бейнесінен {linkto(../../../../iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасалған]} ВМ үшін vGPU драйверін қосымша орнатудың және лицензиялау токенін баптаудың қажеті жоқ.
-{/note}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<info>
+
+
+VK Cloud компаниясының vGPU-ге арналған арнайы Linux-бейнесінен [жасалған](../../../../iaas/instructions/vm/vm-create#iaas-vm-create) ВМ үшін vGPU драйверін қосымша орнатудың және лицензиялау токенін баптаудың қажеті жоқ.
+
+</info>
 
 Нұсқаулықты орындағаннан кейін vGPU драйвері орнатылады, ал лицензиялау токені бапталады.
 
-vGPU драйвері жаңартуды қолдамайды. Оның нұсқасын өзгерту үшін алдымен оны {linkto(../../driver-uninstall#gpu-instructions-driver-uninstall-vgpu-linux)[text=жойыңыз]}, содан кейін осы нұсқаулықтың қадамдарын қайтадан орындап, оны қайта орнатыңыз.
+vGPU драйвері жаңартуды қолдамайды. Оның нұсқасын өзгерту үшін алдымен оны [жойыңыз](../../driver-uninstall#gpu-instructions-driver-uninstall-vgpu-linux), содан кейін осы нұсқаулықтың қадамдарын қайтадан орындап, оны қайта орнатыңыз.
 
-## {heading(Дайындық қадамдары)[id=gpu-instructions-driver-install-vgpu-linux-preparation]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=gpu-instructions-driver-install-vgpu-linux-preparation]}
 
 1. ВМ-ыңыздың конфигурация түрін тексеріңіз:
 
-   1. {ifdef(public)}{var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{var(cloud)} жеке кабинетіне {linkto(../../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=өтіңіз]}{/ifdef}.
+   1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app/).
    1. **Бұлттық есептеулер** → **Виртуалды машиналар** бөліміне өтіңіз.
-   1. Шыққан тізімнен vGPU драйверін орнату қажет ВМ-ды табыңыз. **Түрі** бағанында {linkto(../../../concepts/about#gpu-about-vgpu-flavors)[text=vGPU конфигурациясының шаблоны]} көрсетілгеніне көз жеткізіңіз.
+   1. Шыққан тізімнен vGPU драйверін орнату қажет ВМ-ды табыңыз. **Түрі** бағанында [vGPU конфигурациясының шаблоны](../../../concepts/about#gpu-about-vgpu-flavors) көрсетілгеніне көз жеткізіңіз.
 
-1. ВМ-ды бұрын жасалмаған болса, сыртқы желіге {linkto(../../../../iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect)[text=қосыңыз]}.
-1. vGPU бар ВМ-ге {linkto(../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]}.
+1. ВМ-ды бұрын жасалмаған болса, сыртқы желіге [қосыңыз](../../../../iaas/instructions/vm/vm-add-net#iaas-vm-add-net-connect).
+1. vGPU бар ВМ-ге [қосылыңыз](../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect).
 
-## {heading({counter(TOC)}. vGPU драйверін орнатыңыз)[id=gpu-instructions-vgpu-linux-install]}
+## 1. vGPU драйверін орнатыңыз {params[number=1.2;position=prefix;anchor=gpu-instructions-vgpu-linux-install]}
 
 1. vGPU драйвері орнатылған-орнатылмағанын тексеріңіз:
 
@@ -33,19 +43,28 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
 
    - `No such file or directory` қатесі драйвердің орнатылмағанын білдіреді.
    - Команда шығысында драйвер нұсқасы көрсетіледі, ал виртуализация түрі vGPU ретінде көрсетіледі. Бұл драйвердің орнатылғанын және NVIDIA стегінің сәтті іске қосылғанын білдіреді. Бұдан кейінгі әрекеттер қажет емес.
-   - `nvidia-smi` орындалады, бірақ команда шығысында `... couldn't communicate with the NVIDIA driver` қатесі шығады. Бұл драйвердің зақымдалғанын немесе оның дұрыс емес нұсқасы пайдаланылатынын білдіреді (мысалы, {linkto(../../../concepts/about#gpu-about-flavors-model)[text=бөлінген GPU]} үшін). Драйверді қайта орнату қажет, ол үшін алдымен оны {linkto(../../driver-uninstall#gpu-instructions-driver-uninstall-vgpu-linux)[text=жойыңыз]}, содан кейін осы нұсқаулықтың қадамдарын қайтадан орындап, оны қайта орнатыңыз.
+   - `nvidia-smi` орындалады, бірақ команда шығысында `... couldn't communicate with the NVIDIA driver` қатесі шығады. Бұл драйвердің зақымдалғанын немесе оның дұрыс емес нұсқасы пайдаланылатынын білдіреді (мысалы, [бөлінген GPU](../../../concepts/about#gpu-about-flavors-model) үшін). Драйверді қайта орнату қажет, ол үшін алдымен оны [жойыңыз](../../driver-uninstall#gpu-instructions-driver-uninstall-vgpu-linux), содан кейін осы нұсқаулықтың қадамдарын қайтадан орындап, оны қайта орнатыңыз.
 
 1. ОЖ-нің алдын ала баптауын орындаңыз:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. (Опционалды) Үйлесімділік мәселелерін болдырмау үшін жүйелік компоненттерді жаңартып, ВМ-ды қайта іске қосыңыз.
 
-      {note:warn}
+      <warn>
+
+      
       Компоненттермен бірге Linux ядросының нұсқасы да жаңаруы мүмкін. Егер ОЖ-де қазіргі ядро нұсқасын қажет ететін бағдарламалық қамтылым бұрыннан пайдаланылып жатса, бұл қадамды өткізіп жіберген жөн.
-      {/note}
+      
+
+      </warn>
 
       Командаларды орындаңыз:
 
@@ -61,15 +80,22 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
       sudo apt install -y build-essential dkms perl pkg-config libelf-dev linux-headers-$(uname -r)
       ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. (Опционалды) Үйлесімділік мәселелерін болдырмау үшін жүйелік компоненттерді жаңартып, ВМ-ды қайта іске қосыңыз.
 
-      {note:warn}
+      <warn>
+
+      
       Компоненттермен бірге Linux ядросының нұсқасы да жаңаруы мүмкін. Егер ОЖ-де қазіргі ядро нұсқасын қажет ететін бағдарламалық қамтылым бұрыннан пайдаланылып жатса, бұл қадамды өткізіп жіберген жөн.
-      {/note}
+      
+
+      </warn>
 
       Командаларды орындаңыз:
 
@@ -84,31 +110,41 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
       sudo dnf -y install gcc make perl dkms pkgconf-pkg-config elfutils-libelf-devel "kernel-devel-uname-r == $(uname -r)" "kernel-headers-uname-r == $(uname -r)"
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. NVIDIA® GRID драйверін тәсілдердің бірімен жүктеп алыңыз:
 
-   {tabs}
-
-   {tab(wget)}
+   <tabs>
+   <tablist>
+   <tab>wget</tab>
+   <tab>curl</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```shell
    wget https://hub.mcs.mail.ru/repository/gpu-drivers-raw/bin/nvidia/guest-drivers/latest/vgpu_driver_linux.run
    ```
 
-   {/tab}
-
-   {tab(curl)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```shell
    curl -O https://hub.mcs.mail.ru/repository/gpu-drivers-raw/bin/nvidia/guest-drivers/latest/vgpu_driver_linux.run
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Жүктеп алынған файлға орындау құқығын беріңіз:
 
@@ -124,29 +160,38 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
 
 1. ВМ-ды қайта іске қосыңыз.
 
-## {heading({counter(TOC)}. Лицензиялау токенін баптаңыз)[id=gpu-instructions-vgpu-linux-token]}
+## 2. Лицензиялау токенін баптаңыз {params[number=1.3;position=prefix;anchor=gpu-instructions-vgpu-linux-token]}
 
 1. Лицензиялау скриптін тәсілдердің бірімен жүктеп алыңыз:
 
-   {tabs}
-
-   {tab(wget)}
+   <tabs>
+   <tablist>
+   <tab>wget</tab>
+   <tab>curl</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```shell
    wget https://hub.mcs.mail.ru/repository/gpu-drivers-raw/bin/nvidia/nvidia-token-fetcher/latest/nvidia_token_fetcher
    ```
 
-   {/tab}
-
-   {tab(curl)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```shell
    curl -O https://hub.mcs.mail.ru/repository/gpu-drivers-raw/bin/nvidia/nvidia-token-fetcher/latest/nvidia_token_fetcher
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Скриптке орындау құқығын беріңіз:
 
@@ -185,9 +230,14 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
 
    ВМ жасалған кезде [дайындалған OpenStack-бейнесі](https://docs.openstack.org/image-guide/obtain-images.html) пайдаланылған болса, автоматтандыруды [cloud-init](https://cloudinit.readthedocs.io/) арқылы баптауға болады. Сондай-ақ systemd мүмкіндіктерін пайдалануға болады.
 
-   {tabs}
-
-   {tab(cloud-init-ге кіріктіру)}
+   <tabs>
+   <tablist>
+   <tab>cloud-init-ге кіріктіру</tab>
+   <tab>systemd үшін unit-файл жасау</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Скрипт файлын арнайы директорияға көшіріңіз:
 
@@ -195,9 +245,12 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
    sudo cp nvidia_token_fetcher /var/lib/cloud/scripts/per-boot/
    ```
 
-   {/tab}
-
-   {tab(systemd үшін unit-файл жасау)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Скрипт файлын жалпыға қолжетімді директорияда сақтаңыз:
 
@@ -236,6 +289,7 @@ vGPU драйвері жаңартуды қолдамайды. Оның нұсқ
       sudo systemctl enable nvidia-token.service
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>

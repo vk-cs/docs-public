@@ -1,14 +1,8 @@
 {
-  "title": "Encryption",
-  "shortDescription": "Настройка бакета для шифрования загружаемых объектов",
-  "metaDescription": "Все доступные методы для работы с шифрованием в бакетах VK Object Storage: Установить шифрование бакета (PutBucketEncryption), проверить конфигурацию шифрования бакета (GetBucketEncryption), отключить шифрование бакета (DeleteBucketEncryption)",
-  "sectionTitle": "Encryption",
-  "icon": "",
-  "weight": 4,
-  "uuid": "26fd48b5-e904-49f4-8494-94eaccead8d5",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Encryption",
+    "shortDescription": "Настройка бакета для шифрования загружаемых объектов",
+    "metaDescription": "Все доступные методы для работы с шифрованием в бакетах VK Object Storage: Установить шифрование бакета (PutBucketEncryption), проверить конфигурацию шифрования бакета (GetBucketEncryption), отключить шифрование бакета (DeleteBucketEncryption)",
+    "sectionTitle": "Encryption",
+    "icon": "",
+    "weight": 4
 }

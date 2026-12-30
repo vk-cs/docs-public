@@ -1,14 +1,8 @@
 {
-  "title": "Working with add-ons",
-  "shortDescription": "How to install and manage add-ons in Kubernetes cluster",
-  "metaDescription": "How to install and manage add-ons in Kubernetes cluster",
-  "sectionTitle": "Working with add-ons",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "99853fba-5c26-4927-b727-0b71fca7d32d"
+    "title": "Working with add-ons",
+    "shortDescription": "How to install and manage add-ons in Kubernetes cluster",
+    "metaDescription": "How to install and manage add-ons in Kubernetes cluster",
+    "sectionTitle": "Working with add-ons",
+    "icon": "",
+    "weight": 6
 }

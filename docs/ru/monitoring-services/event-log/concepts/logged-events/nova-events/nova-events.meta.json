@@ -1,14 +1,8 @@
 {
-  "title": "События компонента Nova",
-  "shortDescription": "События, которые сервис управления вычислительными ресурсами передает в Cloud Audit",
-  "metaDescription": "События, которые сервис управления вычислительными ресурсами передает в Cloud Audit",
-  "sectionTitle": "События компонента Nova",
-  "icon": "",
-  "weight": 5,
-  "uuid": "d5c8fc79-2ff1-4391-a023-1b8495fed81f",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "События компонента Nova",
+    "shortDescription": "События, которые сервис управления вычислительными ресурсами передает в Cloud Audit",
+    "metaDescription": "События, которые сервис управления вычислительными ресурсами передает в Cloud Audit",
+    "sectionTitle": "События компонента Nova",
+    "icon": "",
+    "weight": 5
 }

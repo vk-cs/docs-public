@@ -1,19 +1,8 @@
 {
-  "title": "ДҚБЖ түрлері",
-  "shortDescription": "Сервисте пайдалануға болатын қолдау көрсетілетін ДҚБЖ түрлері",
-  "metaDescription": "Cloud Databases: сервистегі қолдау көрсетілетін ДҚБЖ түрлері",
-  "sectionTitle": "ДҚБЖ түрлері",
-  "icon": "",
-  "weight": 2,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "3003b066-957f-4f08-91f0-ddfae329497f"
+    "title": "ДҚБЖ түрлері",
+    "shortDescription": "Сервисте пайдалануға болатын қолдау көрсетілетін ДҚБЖ түрлері",
+    "metaDescription": "Cloud Databases: сервистегі қолдау көрсетілетін ДҚБЖ түрлері",
+    "sectionTitle": "ДҚБЖ түрлері",
+    "icon": "",
+    "weight": 2
 }

@@ -1,51 +1,77 @@
-# {heading(Ресурс ivkcs_dns)[id=ivkcs_dns]}
+# Ресурс ivkcs_dns {params[number=1;position=prefix;anchor=ivkcs_dns]}
 
-Аргументы ресурса `ivkcs_dns` приведены в {linkto(#tab_arguments)[text=таблице %number]}.
+Аргументы ресурса `ivkcs_dns` приведены в [таблице 1](#tab_arguments).
 
-{caption(Таблица {counter(table)[id=numb_tab_arguments]} — Аргументы ресурса ivkcs_dns)[align=right;position=above;id=tab_arguments;number={const(numb_tab_arguments)}]}
-[cols="2,5,2,2,2", options="header"]
-|===
-|Имя
-|Описание
-|Формат
-|Обязательный
-|Пересоздание ресурса при изменении значения
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_arguments" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Таблица 1 — Аргументы ресурса ivkcs_dns</div>
+<div class="pp-caption-block__content">
 
-|
-`name`
-|
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 15.3846%;">
+<col style="width: 38.4615%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3846%;">
+<col style="width: 15.3847%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Имя</th>
+<th class="tableblock halign-left valign-top">Описание</th>
+<th class="tableblock halign-left valign-top">Формат</th>
+<th class="tableblock halign-left valign-top">Обязательный</th>
+<th class="tableblock halign-left valign-top">Пересоздание ресурса при изменении значения</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Уникальное доменное имя 5-го или последующего уровня.
 
-{note:info}
+<info>
+
+
 
 Чтобы обеспечить уникальность имени, используйте идентификатор развертывания сервиса UUID как часть имени.
 
-{/note}
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
-
-|
-`domain`
-|
+</info></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`domain`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Домен, поддерживаемый облачной платформой.
 
-Значение должно быть `xaas.msk.vkcs.cloud`
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/check.svg "inline")
+Значение должно быть `xaas.msk.vkcs.cloud`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+`ip`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+IP-адрес хоста</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/check.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../../assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
-|
-`ip`
-|
-IP-адрес хоста
-|string
-| ![](../../../../../../assets/check.svg "inline")
-| ![](../../../../../../assets/no.svg "inline")
-|===
-{/caption}
+</div>
+</div>
 
-{caption(Пример ресурса `ivkcs_dns`)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Пример ресурса `ivkcs_dns`</div>
+<div class="pp-caption-block__content">
+
 ```hcl
 resource "ivkcs_dns" "dns" {
   name = "<UUID>_testname"
@@ -53,4 +79,6 @@ resource "ivkcs_dns" "dns" {
   ip = "8.8.8.8"
 }
 ```
-{/caption}
+
+</div>
+</div>

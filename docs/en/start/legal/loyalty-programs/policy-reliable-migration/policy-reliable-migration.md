@@ -1,5 +1,12 @@
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 These Regulations of the "Reliable Migration" Promotion (hereinafter — the **"Promotion Regulations"**) constitute an agreement between You (hereinafter — the **"Participant"**) and the Promotion Organizer, the subject of which is participation in the Promotion, establishment of the rights and obligations of Promotion Participants, as well as the procedure for organizing and conducting the Promotion. By participating in the Promotion, You unconditionally and fully accept the Promotion Regulations.
 
@@ -85,14 +92,24 @@ The Participant undertakes to comply with the VK Cloud platform terms of use pub
 6.1. Relations related to the processing of information about Participants are governed by these Promotion Regulations, as well as by the current legislation of the Russian Federation.
 6.2. The Promotion Organizer processes information about Participants in accordance with the conditions provided below:
 
-[cols="1,1", options="header"]
-|===
-| Information collected
-| Purpose of processing
-
-| a) company name; b) full name of the Participant's representative; c) phone number (if available); d) email address
-| Conclusion, execution, modification, maintenance, and termination of the Promotion Regulations with Participants, taking into account the requirements of the current legislation
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 50%;">
+<col style="width: 50%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Information collected</th>
+<th class="tableblock halign-left valign-top"> Purpose of processing</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> a) company name; b) full name of the Participant's representative; c) phone number (if available); d) email address</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Conclusion, execution, modification, maintenance, and termination of the Promotion Regulations with Participants, taking into account the requirements of the current legislation</p></td>
+</tr>
+</tbody>
+</table>
 
 6.3. The Organizer processes the Participants' data by collecting, receiving, recording, systematizing, accumulating, storing, clarifying (updating, changing), matching, using, blocking, deleting, and destroying the Participant's data.
 

@@ -1,43 +1,33 @@
-# {heading(О сервисе)[id=backup-about]}
-{ifndef(private-cert)}
-Cloud Backup — сервис, в котором можно централизованно управлять созданием резервных копий и восстанавливать из них различные облачные объекты:
+# О сервисе {params[number=1;position=prefix;anchor=backup-about]}
+Cloud Backup позволяет создавать резервные копии облачных ресурсов и восстанавливать их из созданных копий. Резервное копирование поддерживается для:
 
-- виртуальные машины;
-  {/ifndef}
-  {ifdef(public)}
-- инстансы аналитических баз данных;
-  {/ifdef}
-  {ifndef(private-cert)}
-- инстансы баз данных.
-  {/ifndef}
+- виртуальных машин (ВМ);
+  
+- инстансов аналитических баз данных;
+  
+- инстансов баз данных.
+  
 
-{ifdef(private-cert)}
-Cloud Backup — сервис, в котором можно централизованно управлять созданием резервных копий виртуальных машин и восстанавливать из них ВМ.
-{/ifdef}
 
-Cloud Backup позволяет:
+Резервные копии можно создавать:
 
-- {linkto(../../instructions/create-backup-copy#backup-copy-create)[text=запускать резервное копирование вручную]}, например, перед операциями, связанными с риском утраты данных;
-- {linkto(../../instructions/create-backup-plan#backup-plan-create)[text=создавать резервные копии автоматически]} по заранее настроенному расписанию.
+- [вручную](../../instructions/create-backup-copy#backup-copy-create), например, перед операциями, связанными с риском утраты данных;
+- [автоматически](../../instructions/create-backup-plan#backup-plan-create) по заранее настроенному расписанию. 
 
-Для копирования по расписанию Cloud Backup предоставляет выбор между стратегиями создания и хранения резервных копий:
+   Для копирования по расписанию доступны стратегии хранения: [ограничение числа полных копий](../forward-incremental#backup-forward-incremental) или [GFS](../gfs-backup#backup-gfs) (Grandfather-Father-Son, «дед-отец-сын»).
 
-- Стратегия {linkto(../forward-incremental#backup-forward-incremental)[text=с ограничением по максимальному числу]} хранимых полных копий.
-- {linkto(../gfs-backup#backup-gfs)[text=GFS-стратегия]}.
-  {ifdef(public)}
-- Создание резервных копий с {linkto(../blocked-backup#backup-blocked)[text=блокировкой (защитой) от удаления]}.
+Чтобы защитить резервные копии ВМ от удаления, настройте [блокировку](../blocked-backup#backup-blocked). Блокировка от удаления несовместима со стратегией хранения GFS.
 
-Для СУБД PostgreSQL также поддерживается механизм непрерывного архивирования и восстановления на момент времени ({linkto(../../instructions/point-in-time-recovery-pitr#backup-pitr)[text=Point-in-Time Recovery, PITR]}).
-{/ifdef}
+Для СУБД PostgreSQL также поддерживается механизм непрерывного архивирования и восстановления на момент времени ([Point-in-Time Recovery, PITR](../../instructions/point-in-time-recovery-pitr#backup-pitr)).
 
-Резервные копии хранятся в объектном хранилище {ifdef(public)}{var(s3)} в автоматически создаваемых бакетах с {linkto(../../../s3/concepts/about#s3-concepts-about)[text=классом хранения]} `BackupBucket`{/ifdef}{ifndef(public)}(или ином, в зависимости от настроек){/ifndef}.
+Для автоматизации части операций можно использовать Terraform. Подробнее в [документации Terraform-провайдера](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/backup_plan.md).
 
-При настройке резервного копирования виртуальных машин можно выбрать, какие подключенные к ВМ диски сохранятся в ее резервной копии. Исключив из резервной копии часть дисков, например большие data-диски, вы можете сократить время резервного копирования и уменьшить размер копии. Выбор дисков доступен и в ручном, и в автоматическом режиме резервного копирования.
+## Что дальше {params[number=1.1;position=prefix;anchor=backup-about-next-steps]}
 
-На скорость восстановления ВМ из резервной копии влияют:
-
-- Тип резервной копии — восстановление из инкрементальной копии занимает больше времени, так как при этом сначала восстанавливаются данные из полной копии, а затем последовательно добавляются изменения из более поздних инкрементальных копий.
-
-- Тип диска — чем {ifdef(public)}{linkto(../../../../computing/iaas/concepts/data-storage/volume-sla#iaas-volume-sla)[text=быстрее диск]}{/ifdef}{ifndef(public)}быстрее диск{/ifndef} целевой ВМ, тем быстрее будет происходить восстановление.
-
-- Тип восстановления — восстановление в исходную ВМ занимает меньше времени.
+- [Познакомьтесь с архитектурой сервиса](../architecture#backup-architecture).
+- [Создайте резервную копию вручную](../../instructions/create-backup-copy#backup-copy-create).
+- [Создайте план резервного копирования](../../instructions/create-backup-plan#backup-plan-create).
+- [Изучите рекомендации по настройке резервного копирования](../best-practices#backup-best-practices).
+- [Узнайте о квотах и лимитах сервиса](../quotasandlimits#backup-concepts-quotasandlimits).
+- [Узнайте, как тарифицируется сервис](../../tariffication#backup-backup-cost).
+  

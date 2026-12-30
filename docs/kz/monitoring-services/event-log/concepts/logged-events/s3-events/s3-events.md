@@ -1,334 +1,419 @@
-# {heading(VK Object Storage оқиғалары)[id=event-log-s3]}
+# VK Object Storage оқиғалары {params[number=1;position=prefix;anchor=event-log-s3]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 VK Object Storage Cloud Audit сервисіне жіберетін оқиғалар.
 
-[cols="2,1,3", options="header"]
-|===
-|Оқиға
-|Әдіс
-|Сипаттама
-
-3+|**Аккаунттар және қолжетімділік кілттері**
-
-|Аккаунт жасау
-|PUT
-|![](../../../../../assets/no.svg "inline")
-
-|Бар аккаунтқа екінші қолжетімділік кілтін қосу
-|PUT
-|![](../../../../../assets/no.svg "inline")
-
-|Қолжетімділік кілтін өшіру
-|PUT
-|![](../../../../../assets/no.svg "inline")
-
-|Қолжетімділік кілтін жою
-|DEL
-|![](../../../../../assets/no.svg "inline")
-
-|Аккаунтты жою
-|DEL
-|![](../../../../../assets/no.svg "inline")
-
-3+|**Префиксі бар қолжетімділік кілттері**
-
-|`CreatePrefixKey`
-|PUT
-|Префиксі бар қолжетімділік кілтін жасау
-
-|`ListPrefixKeys`
-|GET
-|Префиксі бар қолжетімділік кілттерінің тізімін алу
-
-|`DeletePrefixKey`
-|DEL
-|Префиксі бар қолжетімділік кілтін жою
-
-3+|**Бакеттер**
-
-|`CreateBucket`
-|PUT
-|Бакет жасау
-
-|`HeadBucket`
-|HEAD
-|Бакеттің бар-жоғын тексеру
-
-|`ListBuckets`
-|GET
-|Бакеттер тізімін алу
-
-|`ListObjects`
-|GET
-|Бакеттегі объектілер тізімін алу
-
-|`ListObjectsV2`
-|GET
-|Бакеттегі объектілер тізімін алу (API 2-нұсқасы)
-
-|`GetBucketLocation`
-|GET
-|Бакет орналасқан аймақты алу
-
-|`DeleteBucket`
-|DEL
-|Бакетті жою
-
-3+|**Статикалық сайт**
-
-|`GetBucketWebsite`
-|GET
-|Бакеттің статикалық сайт баптауларын алу
-
-|`PutBucketWebsite`
-|PUT
-|Бакеттің статикалық сайтын баптау
-
-|`DeleteBucketWebsite`
-|DEL
-|Бакеттің статикалық сайтын өшіру
-
-3+|**Қолжетімділік тізімдері (ACL)**
-
-|`GetBucketACL`
-|GET
-|Бакеттің қолжетімділік тізімін алу
-
-|`PutBucketACL`
-|PUT
-|Бакеттің қолжетімділік тізімін өзгерту
-
-|`GetObjectACL`
-|GET
-|Объектінің қолжетімділік тізімін алу
-
-|`PutObjectACL`
-|PUT
-|Объектінің қолжетімділік тізімін өзгерту
-
-3+|**Саясаттар**
-
-|`GetBucketPolicy`
-|GET
-|Бакет саясатын алу
-
-|`GetBucketPolicyStatus`
-|GET
-|Бакет саясатының мәртебесін алу
-
-|`PutBucketPolicy`
-|PUT
-|Бакет саясатын орнату
-
-|`DeleteBucketPolicy`
-|DEL
-|Бакет саясатын жою
-
-3+|**Өмірлік цикл**
-
-|`GetBucketLifecycle`
-|GET
-|Бакеттің өмірлік цикл ережелерін алу
-
-|`PutBucketLifecycle`
-|PUT
-|Бакеттің өмірлік цикл ережелерін орнату
-
-|`DeleteBucketLifecycle`
-|DEL
-|Бакеттің өмірлік цикл ережелерін жою
-
-|`GetBucketLifecycleConfiguration`
-|GET
-|Бакеттің өмірлік цикл конфигурациясын алу
-
-|`PutBucketLifecycleConfiguration`
-|PUT
-|Бакеттің өмірлік цикл конфигурациясын орнату
-
-3+|**CORS**
-
-|`GetBucketCORS`
-|GET
-|Бакеттің CORS баптауларын алу
-
-|`PutBucketCors`
-|PUT
-|Бакеттің CORS баптауларын орнату
-
-|`DeleteBucketCORS`
-|DEL
-|Бакеттің CORS баптауларын жою
-
-{ifdef(s3,s3-pdf)}
-3+|**Шифрлау**
-
-|`GetBucketEncryption`
-|GET
-|Бакеттің шифрлау баптауларын алу
-
-|`PutBucketEncryption`
-|PUT
-|Бакеттің шифрлауын орнату
-
-|`DeleteBucketEncryption`
-|DEL
-|Бакеттің шифрлауын өшіру
-
-{/ifdef}
-3+|**Хабарламалар**
-
-|`GetBucketNotification`
-|GET
-|Бакеттің хабарлама баптауларын алу
-
-|`PutBucketNotification`
-|PUT
-|Бакеттің хабарламаларын орнату
-
-|`DeleteBucketNotification`
-|DEL
-|Бакеттің хабарламаларын жою
-
-|`GetBucketNotificationConfiguration`
-|GET
-|Бакеттің хабарлама конфигурациясын алу
-
-|`PutBucketNotificationConfiguration`
-|PUT
-|Бакеттің хабарлама конфигурациясын орнату
-
-|`DeleteBucketNotificationConfiguration`
-|DEL
-|Бакеттің хабарлама конфигурациясын жою
-
-3+|**OwnershipControls**
-
-|`GetBucketOwnershipControls`
-|GET
-|Бакет объектілеріне меншік құқығы баптауларын алу, атап айтқанда {linkto(../../../../../storage/s3/concepts/access/bucket-policy#s3-concepts-bucket-policy)[text=қолжетімділік саясатын]}
-
-|`PutBucketOwnershipControls`
-|PUT
-|Бакет объектілеріне меншік құқығы баптауларын орнату
-
-|`DeleteBucketOwnershipControls`
-|DEL
-|Бакет объектілеріне меншік құқығы баптауларын жою
-
-3+|**Объектілер**
-
-|`HeadObject`
-|HEAD
-|Объектінің бар-жоғын тексеру
-
-|`PutObjectCopy`
-|PUT
-|Объектіні көшіру
-
-|`GetObjectRange`
-|GET
-|Объектінің байт диапазоны бойынша бөлігін алу
-
-|`GetObject`
-|GET
-|Объектіні алу. Тек маңыздылық деңгейі `WARNING`, `ERROR`, `CRITICAL`, `ALERT` және `EMERGENCY` болатын оқиғалар ғана жіберіледі
-
-|`PutObject`
-|PUT
-|Объектіні жүктеу. Тек маңыздылық деңгейі `WARNING`, `ERROR`, `CRITICAL`, `ALERT` және `EMERGENCY` болатын оқиғалар ғана жіберіледі
-
-|`OptionsObject`
-|OPTIONS
-|Объектіге рұқсат етілген CORS сұрауларын тексеру
-
-|`DeleteObject`
-|DEL
-|Объектіні жою
-
-|`DeleteMultipleObjects` / `DeleteObjects`
-|DEL
-|Бірнеше объектіні жою
-
-|`GetObjectAttributes`
-|GET
-|Объект атрибуттарын алу
-
-3+|**Объект нұсқалары**
-
-|`ListObjectVersions`
-|GET
-|Бакет объектілерінің нұсқалар тізімін алу
-
-3+|**Құрама жүктеу**
-
-|`InitiateMultipart`
-|POST
-|Объектіні құрама жүктеуді бастау
-
-|`UploadPart`
-|PUT
-|Объект бөлігін жүктеу
-
-|`AbortMultipart`
-|DEL
-|Объектіні құрама жүктеуден бас тарту
-
-|`ListParts`
-|GET
-|Жүктелген объект бөліктерінің тізімін алу
-
-|`CompleteMultipart`
-|POST
-|Объектіні құрама жүктеуді аяқтау
-
-|`ListMultiparts`
-|GET
-|Аяқталмаған құрама жүктеулер тізімін алу
-
-|`UploadPartCopy`
-|PUT
-|Объект бөлігін басқа объектіден көшіру
-
-3+|**Object Lock**
-
-|`GetObjectLegalHold`
-|GET
-|Объектінің мерзімсіз бұғаттау мәртебесін алу
-
-|`GetObjectLockConfiguration`
-|GET
-|Бакет объектілерінің бұғаттау конфигурациясын алу
-
-|`GetObjectRetention`
-|GET
-|Объектінің уақытша бұғаттау мәртебесін алу
-
-|`PutObjectLegalHold`
-|PUT
-|Объектіге мерзімсіз бұғаттау орнату
-
-|`PutObjectLockConfiguration`
-|PUT
-|Бакет объектілерінің бұғаттау конфигурациясын орнату
-
-|`PutObjectRetention`
-|PUT
-|Объектінің уақытша бұғаттауын орнату немесе өзгерту
-
-3+|**Объект тегтері**
-
-|`GetObjectTagging`
-|GET
-|Объект тегтерін алу
-
-|`PutObjectTagging`
-|PUT
-|Объект тегтерін орнату
-
-|`DeleteObjectTagging`
-|DEL
-|Объект тегтерін жою
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 33.3333%;">
+<col style="width: 16.6666%;">
+<col style="width: 50.0001%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Оқиға</th>
+<th class="tableblock halign-left valign-top">Әдіс</th>
+<th class="tableblock halign-left valign-top">Сипаттама</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Аккаунттар және қолжетімділік кілттері**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Аккаунт жасау</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бар аккаунтқа екінші қолжетімділік кілтін қосу</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қолжетімділік кілтін өшіру</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Қолжетімділік кілтін жою</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Аккаунтты жою</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Префиксі бар қолжетімділік кілттері**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`CreatePrefixKey`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Префиксі бар қолжетімділік кілтін жасау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListPrefixKeys`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Префиксі бар қолжетімділік кілттерінің тізімін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeletePrefixKey`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Префиксі бар қолжетімділік кілтін жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Бакеттер**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`CreateBucket`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет жасау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`HeadBucket`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HEAD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің бар-жоғын тексеру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListBuckets`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттер тізімін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListObjects`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттегі объектілер тізімін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListObjectsV2`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттегі объектілер тізімін алу (API 2-нұсқасы)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketLocation`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет орналасқан аймақты алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucket`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакетті жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Статикалық сайт**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketWebsite`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің статикалық сайт баптауларын алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketWebsite`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің статикалық сайтын баптау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketWebsite`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің статикалық сайтын өшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Қолжетімділік тізімдері (ACL)**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketACL`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің қолжетімділік тізімін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketACL`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің қолжетімділік тізімін өзгерту</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectACL`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің қолжетімділік тізімін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectACL`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің қолжетімділік тізімін өзгерту</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Саясаттар**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketPolicy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет саясатын алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketPolicyStatus`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет саясатының мәртебесін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketPolicy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет саясатын орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketPolicy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет саясатын жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Өмірлік цикл**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketLifecycle`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің өмірлік цикл ережелерін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketLifecycle`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің өмірлік цикл ережелерін орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketLifecycle`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің өмірлік цикл ережелерін жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketLifecycleConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің өмірлік цикл конфигурациясын алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketLifecycleConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің өмірлік цикл конфигурациясын орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**CORS**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketCORS`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің CORS баптауларын алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketCors`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің CORS баптауларын орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketCORS`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің CORS баптауларын жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Хабарламалар**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketNotification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің хабарлама баптауларын алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketNotification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің хабарламаларын орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketNotification`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің хабарламаларын жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketNotificationConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің хабарлама конфигурациясын алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketNotificationConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің хабарлама конфигурациясын орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketNotificationConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакеттің хабарлама конфигурациясын жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**OwnershipControls**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetBucketOwnershipControls`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет объектілеріне меншік құқығы баптауларын алу, атап айтқанда [қолжетімділік саясатын](../../../../../storage/s3/concepts/access/bucket-policy#s3-concepts-bucket-policy)</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutBucketOwnershipControls`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет объектілеріне меншік құқығы баптауларын орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteBucketOwnershipControls`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет объектілеріне меншік құқығы баптауларын жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Объектілер**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`HeadObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">HEAD</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің бар-жоғын тексеру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectCopy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектіні көшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectRange`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің байт диапазоны бойынша бөлігін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектіні алу. Тек маңыздылық деңгейі `WARNING`, `ERROR`, `CRITICAL`, `ALERT` және `EMERGENCY` болатын оқиғалар ғана жіберіледі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектіні жүктеу. Тек маңыздылық деңгейі `WARNING`, `ERROR`, `CRITICAL`, `ALERT` және `EMERGENCY` болатын оқиғалар ғана жіберіледі</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`OptionsObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">OPTIONS</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектіге рұқсат етілген CORS сұрауларын тексеру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteObject`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектіні жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteMultipleObjects` / `DeleteObjects`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бірнеше объектіні жою</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectAttributes`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект атрибуттарын алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Объект нұсқалары**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListObjectVersions`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет объектілерінің нұсқалар тізімін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Құрама жүктеу**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`InitiateMultipart`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">POST</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектіні құрама жүктеуді бастау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`UploadPart`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект бөлігін жүктеу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`AbortMultipart`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектіні құрама жүктеуден бас тарту</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListParts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жүктелген объект бөліктерінің тізімін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`CompleteMultipart`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">POST</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектіні құрама жүктеуді аяқтау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`ListMultiparts`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Аяқталмаған құрама жүктеулер тізімін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`UploadPartCopy`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект бөлігін басқа объектіден көшіру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Object Lock**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectLegalHold`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің мерзімсіз бұғаттау мәртебесін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectLockConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет объектілерінің бұғаттау конфигурациясын алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectRetention`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің уақытша бұғаттау мәртебесін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectLegalHold`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектіге мерзімсіз бұғаттау орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectLockConfiguration`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бакет объектілерінің бұғаттау конфигурациясын орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectRetention`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объектінің уақытша бұғаттауын орнату немесе өзгерту</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top" colspan="3"><p class="tableblock">**Объект тегтері**</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`GetObjectTagging`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">GET</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект тегтерін алу</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`PutObjectTagging`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">PUT</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект тегтерін орнату</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`DeleteObjectTagging`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">DEL</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объект тегтерін жою</p></td>
+</tr>
+</tbody>
+</table>

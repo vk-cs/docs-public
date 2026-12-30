@@ -1,6 +1,10 @@
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to create a DB instance.
@@ -21,11 +25,15 @@
 
         Instance hostnames will consist of the specified name and a suffix. The suffix will be different for different DBMS.
 
-        {note:info}
+        <info>
+
+        
 
         In the **Master-Replica** configuration, the suffix `-1` will be added to the instance name, which does not affect the host names. For example, if the instance name is `my-instance`, then the final instance name will take the form `my-instance-1`, and the hosts will get names like `my-instance-...`, but not `my-instance-1-...`.
 
-        {/note}
+        
+
+        </info>
 
       - **Category of virtual machine**: select the flavor of the VM. For more information, see [Cloud Servers service overview](/en/computing/iaas/concepts/about#flavors).
 
@@ -37,11 +45,15 @@
 
       - **Disk Type**: [disk type](/en/computing/iaas/concepts/about#disks) for the DB instance.
 
-        Low Latency NVMe disks are available only for {linkto(../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor)[text=VM flavors]} of the `High-performance CPUs` category and only for PostgreSQL.
+        Low Latency NVMe disks are available only for [VM flavors](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor) of the `High-performance CPUs` category and only for PostgreSQL.
 
-        {note:warn}
+        <warn>
+
+        
         If you are creating a PostgreSQL database and selected the Low Latency NVMe disk type, we recommend setting up regular backups. To reduce latency, such disks are located on the same hypervisor as the DB instance. If the hypervisor fails, data may be lost and can be restored only from a backup.
-        {/note}
+        
+
+        </warn>
 
       - **Disk size, GB:** disk size (in gigabytes).
 
@@ -55,11 +67,15 @@
 
         Such a DB instance will be accessible from the Internet.
 
-        {note:warn}
+        <warn>
+
+        
 
         The use of a floating IP address is [charged](/en/networks/vnet/tariffication).
 
-        {/note}
+        
+
+        </warn>
 
       - **Firewall settings:** a list of security groups for the DB instance.
       - **Create replica:** this option affects the instance configuration and determines whether a replica will be added.
@@ -74,25 +90,38 @@
         - If this option is not selected, a DB instance will be created in the **Single** configuration: with a single host with the `Master` role.
         - If this option is selected, a DB instance will be created in the **Master-Replica** configuration: with one host as `Master` and another host as `Replica`.
 
-        {note:info}
+        <info>
+
+        
 
         The name of each replica consists of the instance name and a suffix with the host sequence number (for example, `my-instance-3`). Instance hosts numbering starts with `1`.
 
-        {/note}
+        
+
+        </info>
 
    1. Set up a backup. If necessary, the backup parameters can be [set](/en/storage/backups/instructions/create-backup-plan) or [changed](/en/storage/backups/instructions/manage-backup-plan) after the cluster is created.
 
       Backup is not available for Tarantool.
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>Disabled</tab>
+      <tab>Point-in-time recovery</tab>
+      <tab>Full</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(Disabled)}
+      
       
       Select this option to not use backup for the DB instance.
 
-      {/tab}
       
-      {tab(Point-in-time recovery)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       This option is only available for PostgreSQL. This option allows you to perform Point-In-Time-Recovery backups (PITR).
 
@@ -104,9 +133,12 @@
 
       - **Backup interval**: the frequency of creating backups.
 
-      {/tab}
       
-      {tab(Full)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       Set the backup options:
 
@@ -114,9 +146,10 @@
       - If necessary, enable backup by [GFS strategy](/en/storage/backups/concepts/retention-policy/gfs-backup) and configure storage settings.
       - If GFS backup is not enabled, set the maximum number of full backups.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Next step** button.
 
@@ -124,9 +157,14 @@
 
    1. Specify the database initialization parameters. The available parameters depend on the **Creation type** selected:
 
-      {tabs}
+      <tabs>
+      <tablist>
+      <tab>New database</tab>
+      <tab>Restore from copy</tab>
+      </tablist>
+      <tabpanel>
       
-      {tab(New database)}
+      
             
       A new empty database will be created.
 
@@ -139,9 +177,12 @@
       - Specify the name of the database.
       - Specify a username and password.
 
-      {/tab}
       
-      {tab(Restore from copy)}
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
       
       This option is inactive if:
 
@@ -163,14 +204,14 @@
 
       For others DBMS from the drop-down list **Backup** select the backup from which you want to restore.
 
-      {/tab}
       
-      {/tabs}
+      
+      </tabpanel>
+      </tabs>
 
    1. Click the **Create database** button.
 
       Wait for the operation to complete. Creating a DB instance can take a long time.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

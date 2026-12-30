@@ -1,14 +1,8 @@
 {
-  "title": "Network in cluster",
-  "shortDescription": "Kubernetes clusters integration with VK Cloud network services",
-  "metaDescription": "",
-  "sectionTitle": "Network in cluster",
-  "icon": "",
-  "weight": 6,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "f5d09be2-7dc6-43b9-9ca3-2ec75887e5de"
+    "title": "Network in cluster",
+    "shortDescription": "Kubernetes clusters integration with VK Cloud network services",
+    "metaDescription": "",
+    "sectionTitle": "Network in cluster",
+    "icon": "",
+    "weight": 6
 }

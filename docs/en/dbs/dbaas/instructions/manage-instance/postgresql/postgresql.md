@@ -1,27 +1,45 @@
-# {heading(PostgreSQL)[id=dbaas-postgresql]}
+# PostgreSQL {params[number=1;position=prefix;anchor=dbaas-postgresql]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Starting, restarting, and stopping a DB instance or its hosts)[id=dbaas-postgresql-start-restart]}
 
-{note:info}
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Starting, restarting, and stopping a DB instance or its hosts {params[number=1.1;position=prefix;anchor=dbaas-postgresql-start-restart]}
+
+<info>
+
+
 A DB instance in the **Cluster** configuration cannot be started, restarted, or stopped.
-{/note}
 
-{ifdef(public)}
-{tabs}
+</info>
 
-{tab(Management console)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Start an instance</tab>
+   <tab>Restart an instance</tab>
+   <tab>Stop an instance</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Start an instance)}
+   
       
    - To start a DB instance as a whole with all of its hosts, perform one of the following actions:
 
@@ -30,9 +48,12 @@ A DB instance in the **Cluster** configuration cannot be started, restarted, or 
 
    - To start a separate replica of a DB instance, click ![](../../../../../assets/more-icon.svg "inline") for the desired host with the `Replica` role and select **Start**.
 
-   {/tab}
    
-   {tab(Restart an instance)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    - To restart a DB instance as a whole with all of its hosts, perform one of the following actions:
 
@@ -41,9 +62,12 @@ A DB instance in the **Cluster** configuration cannot be started, restarted, or 
 
    - To restart a separate replica of a DB instance, click ![](../../../../../assets/more-icon.svg "inline") for the desired host with the `Replica` role and select **Restart**.
 
-   {/tab}
    
-   {tab(Stop an instance)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    - To stop a DB instance as a whole with all of its hosts, perform one of the following actions:
 
@@ -52,27 +76,27 @@ A DB instance in the **Cluster** configuration cannot be started, restarted, or 
 
    - To stop a separate replica of a DB instance, click ![](../../../../../assets/more-icon.svg "inline") for the desired host with the `Replica` role and select **Stop**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Getting information about a DB instance)[id=dbaas-postgresql-get-info]}
+## Getting information about a DB instance {params[number=1.2;position=prefix;anchor=dbaas-postgresql-get-info]}
 
 Different information is available for active and stopped DB instances.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
@@ -83,243 +107,276 @@ Different information is available for active and stopped DB instances.
 
    A page with the information will open.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
 
-{ifdef(public)}
-
-## {heading(Managing an external IP address)[id=dbaas-postgresql-ip-management]}
+## Managing an external IP address {params[number=1.3;position=prefix;anchor=dbaas-postgresql-ip-management]}
 
 You can assign an external IP address or unbind it at the level of an individual host that is part of a DB instance:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
 
-1. [Go to](https://msk.cloud.vk.ru/app/) the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Perform the desired operation:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Assign an external IP address to a host</tab>
+   <tab>Unbind an external IP address from a host</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Assign an external IP address to a host)}
+   
       
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired host and select **Assign external IP**.
    1. Select an existing IP address or the **Add a new IP** option from the drop-down list.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Unbind an external IP address from a host)}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
    
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired host and select **Unbind external IP**.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Creating a backup {params[number=1.4;position=prefix;anchor=dbaas-postgresql-create-backup]}
 
-## {heading(Creating a backup)[id=dbaas-postgresql-create-backup]}
+The operation is described in detail in the section [Creating a backup manually](../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create).
 
-The operation is described in detail in the section {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Creating a backup manually]}.
+## Expanding a DB instance {params[number=1.5;position=prefix;anchor=dbaas-postgresql-scaling]}
 
-## {heading(Expanding a DB instance)[id=dbaas-postgresql-scaling]}
+<tabs>
+<tablist>
+<tab>Single configuration</tab>
+<tab>Master-Replica configuration</tab>
+<tab>Cluster configuration</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Single configuration)}
 
-To expand an instance, add a replica to it. The operation is described in detail in the section {linkto(../../../instructions/replication#dbaas-replication)[text=Replication]}.
+To expand an instance, add a replica to it. The operation is described in detail in the section [Replication](../../../instructions/replication#dbaas-replication).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Master-Replica configuration)}
 
-To expand an instance, add a replica to it. The operation is described in detail in the section {linkto(../../../instructions/replication#dbaas-replication)[text=Replication]}.
 
-{/tab}
+To expand an instance, add a replica to it. The operation is described in detail in the section [Replication](../../../instructions/replication#dbaas-replication).
 
-{tab(Cluster configuration)}
+</tabpanel>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Expand cluster**.
-{ifdef(public)}
 1. Specify for the replica being added:
 
    - the availability zone;
    - the disk type.
-{/ifdef}
-{ifndef(public)}
-1. Specify the cluster parameters:
-
-   * **Availability zone** — the VM availability zone (you can select one from the list of available zones, or it will be assigned automatically).
-   * **Disk type** — a {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types)[text=disk type]} from the list. Select a type, or it will be assigned automatically.
-{/ifndef}
-{ifdef(public)}
 1. If necessary, enable the **Monitoring** option.
-{/ifdef}
 1. Click **Add**.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Vertical scaling)[id=dbaas-postgresql-vertical-scaling]}
+## Vertical scaling {params[number=1.6;position=prefix;anchor=dbaas-postgresql-vertical-scaling]}
 
 You can change the virtual machine type used by the hosts of a DB instance:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. To perform vertical scaling:
 
-   {tabs}
-
-   {tab(Single configuration)}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Master-Replica configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host with the `Master` role and select **Vertical scaling**.
    1. Select the desired virtual machine category and type.
    1. Click **Save size**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Master-Replica configuration)}
+   <info>
 
-   {note:info}
+   
    In this configuration, hosts are scaled independently of each other.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host with the `Master` or `Replica` role that needs to be scaled, and select **Vertical scaling**.
    1. Select the desired virtual machine category and type.
    1. Click **Save size**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, scaling is performed for all hosts that are part of the cluster.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Vertical scaling**.
    1. Select the desired virtual machine category and type.
    1. Click **Save size**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+</tabs>
 
-{ifdef(public)}
-{/tab}
 
-{/tabs}
-{/ifdef}
-
-{ifdef(public)}
-
-## {heading(Updating a DB instance)[id=dbaas-postgresql-update-instance]}
+## Updating a DB instance {params[number=1.7;position=prefix;anchor=dbaas-postgresql-update-instance]}
 
 To update a DB instance to a newer PostgreSQL version, create a new instance from a Cloud Backup backup.
 
-{note:warn}
+<warn>
+
+
 The [replication](https://www.postgresql.org/docs/current/runtime-config-replication.html) mechanism is not supported. Before starting the update, it is recommended to stop writing to the databases of the instance to avoid losing data added after the backup was created.
-{/note}
 
-1. {linkto(../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create)[text=Create]} a backup.
-1. Prepare a new DB instance with the version you need to upgrade to using {linkto(../../instructions/db-instance-rebuild#dbaas-db-instance-rebuild)[text=restoration]} from the previously created Cloud Backup backup.
-1. {linkto(../../instructions/managing-extensions#dbaas-managing-extensions-install)[text=Install]} the same extensions as on the original DB instance.
+</warn>
+
+1. [Create](../../../../../storage/backups/instructions/create-backup-copy#backup-copy-create) a backup.
+1. Prepare a new DB instance with the version you need to upgrade to using [restoration](../../instructions/db-instance-rebuild#dbaas-db-instance-rebuild) from the previously created Cloud Backup backup.
+1. [Install](../../instructions/managing-extensions#dbaas-managing-extensions-install) the same extensions as on the original DB instance.
 1. Switch services and applications to the new DB instance. Make sure that the former DB instance is no longer used.
-1. Perform a test shutdown of the former instance. To do this, {linkto(#dbaas-postgresql-ip-management)[text=unbind]} the external Floating IP address from the former DB instance.
+1. Perform a test shutdown of the former instance. To do this, [unbind](#dbaas-postgresql-ip-management) the external Floating IP address from the former DB instance.
 
-   If the test shutdown fails, {linkto(#dbaas-postgresql-ip-management)[text=assign]} the same Floating IP address again and re-check that all necessary services and applications work with the new DB instance.
+   If the test shutdown fails, [assign](#dbaas-postgresql-ip-management) the same Floating IP address again and re-check that all necessary services and applications work with the new DB instance.
 
-1. {linkto(#dbaas-postgresql-disk-delete)[text=Delete]} the former DB instance.
+1. [Delete](#dbaas-postgresql-disk-delete) the former DB instance.
 
-{/ifdef}
-
-## {heading(Promoting a replica to master)[id=dbaas-postgresql-replica-to-master]}
+## Promoting a replica to master {params[number=1.8;position=prefix;anchor=dbaas-postgresql-replica-to-master]}
 
 For DB instances in the **Master-Replica** configuration, you can promote a replica to a separate DB instance.
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance host with the `Replica` role and select **Promote to master**.
 1. Read the warning and click **Confirm**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
-
-## {heading(Switching the master)[id=dbaas-postgresql-switch-master]}
+## Switching the master {params[number=1.9;position=prefix;anchor=dbaas-postgresql-switch-master]}
 
 For DB instances in the **Cluster** configuration, you can switch the `Master` role from the current host to a host with the `Sync replica` role:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host with the `Sync replica` role and select **Assign as master**.
 1. Read the warning and click **Assign**.
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Increasing the WAL disk size {params[number=1.10;position=prefix;anchor=dbaas-postgresql-wal-increase]}
 
-## {heading(Increasing the WAL disk size)[id=dbaas-postgresql-wal-increase]}
+<info>
 
-{note:info}
+
 The disk size cannot be reduced.
-{/note}
+
+</info>
 
 A WAL disk is a disk where the write-ahead log (WAL) is stored. To increase its size:
 
-{ifdef(public)}
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Increase the WAL disk size:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Master-Replica configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Perform one of the following actions:
 
@@ -329,13 +386,20 @@ A WAL disk is a disk where the write-ahead log (WAL) is stored. To increase its 
    1. Specify the new disk size.
    1. Click **Save**.
 
-   {/tab}
-
-   {tab(Master-Replica configuration)}
    
-   {note:info}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, the disk size is changed for each host individually. You can change the disk size of a host with the `Master` or `Replica` role.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host with the `Master` or `Replica` role whose disk size needs to be changed, and select **Change WAL disk size**.
 
@@ -344,48 +408,64 @@ A WAL disk is a disk where the write-ahead log (WAL) is stored. To increase its 
    1. Specify the new disk size.
    1. Click **Save**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, the disk size is changed for all hosts that are part of the cluster.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Change WAL disk sizes**.
    1. Specify the new disk size.
    1. Click **Save**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Increasing the data disk size {params[number=1.11;position=prefix;anchor=dbaas-postgresql-disk-increase]}
 
-## {heading(Increasing the data disk size)[id=dbaas-postgresql-disk-increase]}
+<info>
 
-{note:info}
+
 The disk size cannot be reduced.
-{/note}
 
-{ifdef(public)}
-{tabs}
+</info>
 
-{tab(Management console)}
-{/ifdef}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Increase the size of the disk where the data is stored:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Master-Replica configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Perform one of the following actions:
 
@@ -395,13 +475,20 @@ The disk size cannot be reduced.
    1. Specify the new disk size.
    1. Click **Save**.
 
-   {/tab}
    
-   {tab(Master-Replica configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, the disk size is changed for each host individually. You can change the disk size of a host with the `Master` or `Replica` role.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host with the `Master` or `Replica` role whose disk size needs to be changed, and select **Change disk size**.
 
@@ -410,44 +497,57 @@ The disk size cannot be reduced.
    1. Specify the new disk size.
    1. Click **Save**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
    
-   {note:info}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, the disk size is changed for all hosts that are part of the cluster.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Change disk size**.
    1. Specify the new disk size.
    1. Click **Save**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Disk autoscaling configuration for the disk with data {params[number=1.12;position=prefix;anchor=dbaas-postgresql-disk-autoscaling]}
 
-## {heading(Disk autoscaling configuration for the disk with data)[id=dbaas-postgresql-disk-autoscaling]}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Personal account)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Configure autoscaling for the disk where the data is stored:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Master-Replica configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Perform one of the following actions:
 
@@ -458,15 +558,22 @@ The disk size cannot be reduced.
    1. If the autoscaling option is enabled, set the maximum disk size.
    1. Click **Confirm**.
 
-   {/tab}
-
-   {tab(Master-Replica configuration)}
    
-   {note:info}
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <info>
+
+   
    In this configuration, disk autoscaling settings are changed for each host individually. You can change the settings for a host with the `Master` or `Replica` role.
 
    Autoscaling will proceed sequentially on each of the hosts.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the DB instance host with the `Master` or `Replica` role for which you need to change the disk autoscaling settings, and select **Change disk autoscaling**.
 
@@ -476,58 +583,78 @@ The disk size cannot be reduced.
    1. If the autoscaling option is enabled, set the maximum disk size.
    1. Click **Confirm**.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Cluster configuration)}
+   <info>
 
-   {note:info}
+   
    In this configuration, autoscaling settings are changed for all hosts in the cluster at once.
 
    Autoscaling will proceed synchronously on all hosts.
-   {/note}
+   
+
+   </info>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Change disk autoscaling**.
    1. Enable or disable the disk autoscaling option.
    1. If the autoscaling option is enabled, set the maximum disk size.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-{/ifdef}
+## Deleting a DB instance or its hosts {params[number=1.13;position=prefix;anchor=dbaas-postgresql-disk-delete]}
 
-## {heading(Deleting a DB instance or its hosts)[id=dbaas-postgresql-disk-delete]}
+<tabs>
+<tablist>
+<tab>Personal account</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
-{tabs}
 
-{tab(Personal account)}
-{/ifdef}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifndef} the {var(cloud)} management console.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired DB instance is located.
 1. Go to **Databases** → **Database instances**.
 1. Depending on the configuration, you can delete either the entire instance or its individual replicas:
 
-   {tabs}
+   <tabs>
+   <tablist>
+   <tab>Single configuration</tab>
+   <tab>Master-Replica configuration</tab>
+   <tab>Cluster configuration</tab>
+   </tablist>
+   <tabpanel>
    
-   {tab(Single configuration)}
+   
       
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete**.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Master-Replica configuration)}
    
-   {note:warn}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <warn>
+
+   
    In this configuration, you can delete either an individual host with the `Replica` role or the entire DB instance.
-   {/note}
+   
+
+   </warn>
 
    - To delete an individual replica:
 
@@ -539,23 +666,28 @@ The disk size cannot be reduced.
      1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete**.
      1. Click **Confirm**.
 
-   {/tab}
    
-   {tab(Cluster configuration)}
    
-   {note:warn}
+   </tabpanel>
+   <tabpanel>
+   
+   
+   
+   <warn>
+
+   
    In this configuration, you can only delete the entire DB instance, with all of its hosts.
-   {/note}
+   
+
+   </warn>
 
    1. Click ![](../../../../../assets/more-icon.svg "inline") for the desired DB instance and select **Delete cluster**.
    1. Click **Confirm**.
 
-   {/tab}
    
-   {/tabs}
+   
+   </tabpanel>
+   </tabs>
 
-{ifdef(public)}
-{/tab}
-
-{/tabs}
-{/ifdef}
+</tabpanel>
+</tabs>

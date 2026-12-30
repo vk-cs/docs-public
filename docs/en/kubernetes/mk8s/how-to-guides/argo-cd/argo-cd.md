@@ -1,20 +1,20 @@
-# {heading(Using Argo CD)[id=mk8s-argo-cd]}
+# Using Argo CD {params[number=1;position=prefix;anchor=mk8s-argo-cd]}
 
-Use the {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-argo-cd)[text=Argo CD]} add-on to deploy applications to a cluster from a Git repository with the GitOps approach, based on which Argo CD monitors the repository and automatically brings the cluster to the state described in the manifests.
+Use the [Argo CD](../../concepts/addons-and-settings/addons#mk8s-addons-argo-cd) add-on to deploy applications to a cluster from a Git repository with the GitOps approach, based on which Argo CD monitors the repository and automatically brings the cluster to the state described in the manifests.
 
-This guide shows how to deploy GitLab CE from the {var(cloud)} [Marketplace](/en/applications-and-services/marketplace/concepts/about), connect a repository to Argo CD, and create a demo application. You will also verify that Argo CD applies changes from Git to the cluster automatically. Optionally, you can open the application at a public address with Kgateway.
+This guide shows how to deploy GitLab CE from the VK Cloud [Marketplace](/en/applications-and-services/marketplace/concepts/about), connect a repository to Argo CD, and create a demo application. You will also verify that Argo CD applies changes from Git to the cluster automatically. Optionally, you can open the application at a public address with Kgateway.
 
-## {heading(Before you start)[id=mk8s-argo-cd-prepare]}
+## Before you start {params[number=1.1;position=prefix;anchor=mk8s-argo-cd-prepare]}
 
 1. [Install and configure](/en/kubernetes/mk8s/connect/kubectl#before_you_start) `kubectl`, if not done so already.
 1. Make sure that the project has enough [quotas](/en/tools-for-using-services/account/concepts/quotasandlimits) for one cluster node and a VM with GitLab CE.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-add)[text=Create]} a network with the **Internet access** option enabled. The cluster and GitLab CE will be located in this network. The `argocd-net` network is used as an example.
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-subnet-edit)[text=Edit]} the subnet created for this network and specify the required settings. In this example:
+1. [Create](../../../../networks/vnet/instructions/net#vnet-net-add) a network with the **Internet access** option enabled. The cluster and GitLab CE will be located in this network. The `argocd-net` network is used as an example.
+1. [Edit](../../../../networks/vnet/instructions/net#vnet-net-subnet-edit) the subnet created for this network and specify the required settings. In this example:
 
    - subnet name: `argocd-subnet`
    - **Private DNS**: disabled
 
-## {heading({counter(argo-cd)}. Create a cluster and install the Argo CD add-on)[id=mk8s-argo-cd-cluster]}
+## 1. Create a cluster and install the Argo CD add-on {params[number=1.2;position=prefix;anchor=mk8s-argo-cd-cluster]}
 
 1. [Create](/en/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2) a cluster with the following settings:
 
@@ -33,11 +33,11 @@ This guide shows how to deploy GitLab CE from the {var(cloud)} [Marketplace](/en
    - namespace: `argocd`
    - web interface service name: `argocd-server`
 
-1. {linkto(../../connect/kubectl#connect)[text=Connect]} to the cluster via `kubectl`.
+1. [Connect](../../connect/kubectl#connect) to the cluster via `kubectl`.
 
-## {heading({counter(argo-cd)}. Deploy GitLab CE)[id=mk8s-argo-cd-gitlab]}
+## 2. Deploy GitLab CE {params[number=1.3;position=prefix;anchor=mk8s-argo-cd-gitlab]}
 
-1. {linkto(../../../../applications-and-services/marketplace/initial-configuration/gitlab-start#gitlab-start)[text=Deploy the GitLab CE service]} from the Marketplace with the following server and access settings:
+1. [Deploy the GitLab CE service](../../../../applications-and-services/marketplace/initial-configuration/gitlab-start#gitlab-start) from the Marketplace with the following server and access settings:
 
    1. At the **Server parameters** step, specify:
 
@@ -55,20 +55,24 @@ This guide shows how to deploy GitLab CE from the {var(cloud)} [Marketplace](/en
 
 1. Wait until the service status in **Marketplace** → **My services** changes to **Active**. Then you will receive an email with a one-time link to the access data.
 
-   {note:info}
+   <info>
+
+   
    GitLab CE takes longer to start than the VM. For the first few minutes after the service is activated, the web interface may respond with the `502` error.
-   {/note}
+   
+
+   </info>
 
 1. Follow the link from the email. The page that opens shows the access data:
 
    - `productURL`: GitLab CE web interface address.
    - `gitlabUser` and `gitlabPassword`: GitLab CE administrator username and password.
 
-   Save this data: you will need it to sign in to GitLab CE and to connect the repository to Argo CD. If the access data is lost, {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access)[text=generate]} new credentials.
+   Save this data: you will need it to sign in to GitLab CE and to connect the repository to Argo CD. If the access data is lost, [generate](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-update-access) new credentials.
 
 1. Open `productURL` in a browser and sign in to GitLab CE with `gitlabUser` and `gitlabPassword`.
 
-## {heading({counter(argo-cd)}. Create a repository with manifests)[id=mk8s-argo-cd-repo]}
+## 3. Create a repository with manifests {params[number=1.4;position=prefix;anchor=mk8s-argo-cd-repo]}
 
 1. In GitLab CE, create a private project named `infra`.
 1. In the `main` branch, add the demo application to the project with the following structure:
@@ -170,7 +174,7 @@ This guide shows how to deploy GitLab CE from the {var(cloud)} [Marketplace](/en
 
 As a result, the repository describes the demo application: a `Deployment` with two replicas, a service to access it, and a `ConfigMap` with the page that the application serves.
 
-## {heading({counter(argo-cd)}. Create a deploy token)[id=mk8s-argo-cd-token]}
+## 4. Create a deploy token {params[number=1.5;position=prefix;anchor=mk8s-argo-cd-token]}
 
 For Argo CD to read the private repository, create a read-only token for it:
 
@@ -184,11 +188,15 @@ For Argo CD to read the private repository, create a read-only token for it:
 
 1. Click **Create deploy token** and copy the token.
 
-   {note:warn}
-   The token is shown only once. Save it to use later in this guide.
-   {/note}
+   <warn>
 
-## {heading({counter(argo-cd)}. Open the Argo CD web interface)[id=mk8s-argo-cd-ui]}
+   
+   The token is shown only once. Save it to use later in this guide.
+   
+
+   </warn>
+
+## 5. Open the Argo CD web interface {params[number=1.6;position=prefix;anchor=mk8s-argo-cd-ui]}
 
 The commands below use the `argocd` namespace and the `argocd-server` service. If you changed these values when installing the add-on, adjust the commands.
 
@@ -200,9 +208,13 @@ The `argocd-server` service is of the `ClusterIP` type. It is available only ins
    kubectl -n argocd port-forward svc/argocd-server 8080:443
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Do not close this session, or access to the Argo CD web interface will be lost.
-   {/note}
+   
+
+   </warn>
 
 1. In a separate terminal session, get the administrator password:
 
@@ -219,12 +231,18 @@ The `argocd-server` service is of the `ClusterIP` type. It is available only ins
 
 1. Change the administrator password. To do this, in the Argo CD web interface, go to **User Info** and click **Update Password**.
 
-## {heading({counter(argo-cd)}. Connect the repository to Argo CD)[id=mk8s-argo-cd-connect-repo]}
+## 6. Connect the repository to Argo CD {params[number=1.7;position=prefix;anchor=mk8s-argo-cd-connect-repo]}
 
 1. Connect the repository using one of the following methods:
 
-   {tabs}
-   {tab(Argo CD web interface)}
+   <tabs>
+   <tablist>
+   <tab>Argo CD web interface</tab>
+   <tab>kubectl</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. In the Argo CD web interface, go to **Settings → Repositories** and click **Connect Repo**.
    1. In the **Choose your connection method** field, select `VIA HTTPS`.
@@ -234,12 +252,16 @@ The `argocd-server` service is of the `ClusterIP` type. It is available only ins
       - **Project**: `default`.
       - **Repository URL**: `<GITLAB_URL>/<GITLAB_USERNAME>/infra.git`, where `<GITLAB_URL>` and `<GITLAB_USERNAME>` are the `productURL` and `gitlabUser` values saved earlier.
       - **Username**: `argocd`.
-      - **Password**: the {linkto(#mk8s-argo-cd-token)[text=deploy token created earlier]}.
+      - **Password**: the [deploy token created earlier](#mk8s-argo-cd-token).
 
    1. Click **Connect**.
 
-   {/tab}
-   {tab(kubectl)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Create a secret with the repository connection settings:
 
@@ -254,7 +276,7 @@ The `argocd-server` service is of the `ClusterIP` type. It is available only ins
       Here:
 
       - `<GITLAB_URL>` and `<GITLAB_USERNAME>` are the `productURL` and `gitlabUser` values saved earlier.
-      - `<DEPLOY_TOKEN>` is the {linkto(#mk8s-argo-cd-token)[text=deploy token created earlier]}.
+      - `<DEPLOY_TOKEN>` is the [deploy token created earlier](#mk8s-argo-cd-token).
 
    1. Add a label to the secret. Argo CD uses this label to determine that the secret contains repository data:
 
@@ -263,12 +285,14 @@ The `argocd-server` service is of the `ClusterIP` type. It is available only ins
         argocd.argoproj.io/secret-type=repository
       ```
 
-   {/tab}
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. In the Argo CD web interface, go to **Settings → Repositories** and make sure that the repository has the `Successful` status.
 
-## {heading({counter(argo-cd)}. Create an application in Argo CD)[id=mk8s-argo-cd-app]}
+## 7. Create an application in Argo CD {params[number=1.8;position=prefix;anchor=mk8s-argo-cd-app]}
 
 1. Create the `application.yaml` manifest file for the `Application` object that links the repository and the cluster:
 
@@ -311,7 +335,7 @@ The `argocd-server` service is of the `ClusterIP` type. It is available only ins
 
 As a result, Argo CD starts monitoring the `apps/demo` directory of the repository and, within a few minutes, creates the objects described there in the cluster.
 
-## {heading({counter(argo-cd)}. Check the application)[id=mk8s-argo-cd-check]}
+## 8. Check the application {params[number=1.9;position=prefix;anchor=mk8s-argo-cd-check]}
 
 1. Check the application status:
 
@@ -341,13 +365,17 @@ As a result, Argo CD starts monitoring the `apps/demo` directory of the reposito
    kubectl -n demo port-forward deploy/demo 8081:8080
    ```
 
-   {note:info}
+   <info>
+
+   
    Later, you will check the `prune` function, and the `demo` service will be deleted from the cluster. To keep the connection when the service is deleted, `port-forward` targets the `Deployment`, not the service.
-   {/note}
+   
+
+   </info>
 
 1. Open `http://localhost:8081` in a browser. The `demo v1` page must appear.
 
-## {heading({counter(argo-cd)}. Check automatic synchronization with Git)[id=mk8s-argo-cd-gitops]}
+## 9. Check automatic synchronization with Git {params[number=1.10;position=prefix;anchor=mk8s-argo-cd-gitops]}
 
 1. In GitLab CE, edit the `apps/demo/configmap.yaml` file:
 
@@ -365,9 +393,13 @@ As a result, Argo CD starts monitoring the `apps/demo` directory of the reposito
 
    The command outputs the full ID of the new commit. It must start with the short commit ID shown in GitLab CE. If the output shows the previous revision, repeat the command later.
 
-   {note:info}
+   <info>
+
+   
    By default, Argo CD polls the repository every three minutes. To start synchronization right after a commit, configure a webhook from GitLab CE to Argo CD. For more information, see the [official Argo CD documentation](https://argo-cd.readthedocs.io/en/stable/operator-manual/webhook/).
-   {/note}
+   
+
+   </info>
 
 1. Keep the `port-forward` session started earlier open and request the application page:
 
@@ -390,13 +422,16 @@ As a result, Argo CD starts monitoring the `apps/demo` directory of the reposito
    1. Delete the `apps/demo/service.yaml` file from the repository and the `- service.yaml` line from `apps/demo/kustomization.yaml`, then commit the changes. Within a few minutes, Argo CD deletes the `demo` service from the cluster.
    1. Return the file and the line to the repository and commit the changes. Within a few minutes, Argo CD creates the `demo` service again.
 
-## {heading({counter(argo-cd)}. (Optional) Open the application at a public address with Kgateway)[id=mk8s-argo-cd-kgateway]}
+## 10. (Optional) Open the application at a public address with Kgateway {params[number=1.11;position=prefix;anchor=mk8s-argo-cd-kgateway]}
 
-To open the application at a permanent address, install the {linkto(../../concepts/addons-and-settings/addons#mk8s-addons-kgateway)[text=Kgateway]} add-on. The `Gateway` and `HTTPRoute` objects describe the routing. You add them to the repository with the demo application, and Argo CD applies them like the other manifests.
+To open the application at a permanent address, install the [Kgateway](../../concepts/addons-and-settings/addons#mk8s-addons-kgateway) add-on. The `Gateway` and `HTTPRoute` objects describe the routing. You add them to the repository with the demo application, and Argo CD applies them like the other manifests.
 
-{note:warn}
-For the `Gateway` object, a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) and a {linkto(../../../../networks/vnet/concepts/ips-and-inet#floating-ip)[text=Floating IP address]} are created. You get [charged](/en/networks/vnet/tariffication) for using them.
-{/note}
+<warn>
+
+
+For the `Gateway` object, a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) and a [Floating IP address](../../../../networks/vnet/concepts/ips-and-inet#floating-ip) are created. You get [charged](/en/networks/vnet/tariffication) for using them.
+
+</warn>
 
 1. [Install the Kgateway add-on](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-kgateway), if not done so already.
 1. Create the `apps/demo/gateway.yaml` file in the repository. It describes the traffic entry point: the `Gateway` object accepts HTTP requests on port `80` and allows only the routes from the same namespace:
@@ -472,7 +507,7 @@ For the `Gateway` object, a [standard load balancer](/en/networks/balancing/conc
 
    A successful response means that the application is available at the public address. It also means that Argo CD delivered all objects from Git to the cluster, including `Gateway` and `HTTPRoute`.
 
-## {heading(Delete unused resources)[id=mk8s-argo-cd-delete]}
+## Delete unused resources {params[number=1.12;position=prefix;anchor=mk8s-argo-cd-delete]}
 
 A running cluster is charged and uses computing resources. If you no longer need the resources created to check the Argo CD add-on, delete them:
 
@@ -488,7 +523,8 @@ A running cluster is charged and uses computing resources. If you no longer need
    kubectl delete namespace demo
    ```
 
-1. {linkto(../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete)[text=Delete]} the GitLab CE service, if you no longer need it.
+1. [Delete](../../../../applications-and-services/marketplace/instructions/pr-instance-manage#marketplace-pr-instance-manage-delete) the GitLab CE service, if you no longer need it.
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
-1. {linkto(../../../../networks/vnet/instructions/net#vnet-net-delete)[text=Delete]} the `argocd-net` network, if you no longer need it.
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.
+1. [Delete](../../../../networks/vnet/instructions/net#vnet-net-delete) the `argocd-net` network, if you no longer need it.

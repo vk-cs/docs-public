@@ -7,11 +7,16 @@ You can:
 
 File storages are created in your VK Cloud management console or in the OpenStack CLI. Connecting file storages, writing and reading data are only available in VK Cloud virtual machines. Other file storage functions are available in your VK Cloud management console or in the OpenStack CLI using the `openstack share` commands.
 
-## {heading(Creating a file storage)[id=fs-create]}
+## Creating a file storage {params[anchor=fs-create]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where you want to create a file storage.
@@ -32,25 +37,35 @@ File storages are created in your VK Cloud management console or in the OpenStac
     1. Select the access mode.
     1. Click the **Add rule** button.
 
-   {note:info}
+   <info>
+
+   
 
    You can also add access rules after creating the file storage.
 
-   {/note}
+   
+
+   </info>
 
 1. Click **Add file server**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 1. Make sure that the Manila client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Select an existing file storage network or create a new one.
 
-    {tabs}
-
-    {tab(Selecting an existing network)}
+    <tabs>
+    <tablist>
+    <tab>Selecting an existing network</tab>
+    <tab>Creating a new network</tab>
+    </tablist>
+    <tabpanel>
+    
+    
         
     1. Get the list of existing file storage networks by running the command:
 
@@ -67,9 +82,12 @@ File storages are created in your VK Cloud management console or in the OpenStac
 
         Here, `<NETWORK>` is the name or ID of a file storage network that exists in your project.
 
-    {/tab}
     
-    {tab(Creating a new network)}
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
    Run the command:
 
@@ -85,9 +103,10 @@ File storages are created in your VK Cloud management console or in the OpenStac
 
     Write down the name or ID of the created network.
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
 1. Create a file storage using the command:
 
@@ -102,33 +121,44 @@ File storages are created in your VK Cloud management console or in the OpenStac
       - `<PROTOCOL>` — the access protocol. To access the storage from Windows, specify the CIFS protocol, from Linux — NFS.
       - `<SIZE>` — the required file storage size in GB. Must be within the quota, not less than 10 GB and not more than 10000 GB.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Connecting file storage)[id=fs-connect]}
+## Connecting file storage {params[anchor=fs-connect]}
 
 The way to connect the file storage depends on the operating system, [Windows](/en/computing/iaas/instructions/fs-manage#fs-connect-windows) or [Linux](/en/computing/iaas/instructions/fs-manage#fs-connect-linux), and the protocol selected when you created the storage.
 
-### {heading(Windows)[id=fs-connect-windows]}
+### Windows {params[anchor=fs-connect-windows]}
 
-{note:info}
+<info>
+
+
 
 Instructions are provided for Windows Server 2012 R2. For information about connecting to other versions of Windows, see the developer documentation.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>NFS protocol</tab>
+<tab>CIFS protocol</tab>
+</tablist>
+<tabpanel>
 
-{tab(NFS protocol)}
+
 
 In Windows, you can connect a file storage via the NFS protocol using the Windows Server component — Client for NFS.
 
 1. Install Client for NFS from the Server Manager interface or using PowerShell:
 
-    {tabs}
+    <tabs>
+    <tablist>
+    <tab>Server Manager</tab>
+    <tab>PowerShell</tab>
+    </tablist>
+    <tabpanel>
     
-    {tab(Server Manager)}
+    
         
     1. Open Server Manager and choose **Add Roles and Features**.
     1. Go to the **Installation Type** section, select the **Add Roles and Features** option and click **Next**.
@@ -137,9 +167,12 @@ In Windows, you can connect a file storage via the NFS protocol using the Window
     1. Make sure that all the necessary components are selected and click **Install**.
     1. Wait for the installation to complete and restart the server.
 
-    {/tab}
-
-    {tab(PowerShell)}
+    
+    
+    </tabpanel>
+    <tabpanel>
+    
+    
     
     1. Install:
 
@@ -154,9 +187,10 @@ In Windows, you can connect a file storage via the NFS protocol using the Window
 
     2. Wait for the installation to finish and restart the server.
 
-    {/tab}
-
-    {/tabs}
+    
+    
+    </tabpanel>
+    </tabs>
 
 2. Change the client settings using the Server Manager:
 
@@ -177,9 +211,10 @@ In Windows, you can connect a file storage via the NFS protocol using the Window
     - `<MOUNT_POINT>` — the address of the file storage specified in its description.
     - `<DISK_NAME>` — the uppercase Latin letter not used as the name of other disks.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(CIFS protocol)}
+
 
 To connect the file storage, run the command specified in its [properties](#viewing_a_list_of_file_storages).
 
@@ -194,21 +229,27 @@ Here:
 - `<MOUNT_POINT>` — the address of the file storage specified in its description.
 - `<DISK_NAME>` — the uppercase Latin letter not used as the name of other disks.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+### Linux {params[anchor=fs-connect-linux]}
 
-### {heading(Linux)[id=fs-connect-linux]}
+<info>
 
-{note:info}
+
 
 The instructions are given for Ubuntu. For information about connecting to other Unix-like operating systems, read the developer's documentation.
 
-{/note}
+</info>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>NFS protocol</tab>
+<tab>CIFS protocol</tab>
+</tablist>
+<tabpanel>
 
-{tab(NFS protocol)}
+
 
 1. Install the `nfs-common` package using the command:
 
@@ -233,9 +274,10 @@ The instructions are given for Ubuntu. For information about connecting to other
     - `<MOUNT_POINT>` — the address of the file storage specified in its description.
     - `<DIRECTORY_NAME>` — the name of the directory created earlier.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(CIFS protocol)}
+
 
 1. Install `cifs-utils` using the command:
 
@@ -260,23 +302,28 @@ The instructions are given for Ubuntu. For information about connecting to other
     - `<MOUNT_POINT>` — the address of the file storage specified in its description.
     - `<DIRECTORY_NAME>` — the name of the directory created earlier.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Viewing a list of file storages {params[anchor=viewing_a_list_of_file_storages]}
 
-## {heading(Viewing a list of file storages)[id=viewing_a_list_of_file_storages]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
 1. Go to **Cloud Servers** → **File share**. A list of file storages will be displayed.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -288,24 +335,29 @@ The instructions are given for Ubuntu. For information about connecting to other
     openstack share list
     ```
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Viewing information about file storage
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
 1. Go to **Cloud Servers** → **File share**.
 1. Click the name of the required file storage. Information about it will be displayed.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -319,15 +371,19 @@ The instructions are given for Ubuntu. For information about connecting to other
 
     Here, `<STORAGE>` is the name or ID of a file storage.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Increasing file storage size
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
@@ -335,9 +391,10 @@ The instructions are given for Ubuntu. For information about connecting to other
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required storage and select **Change size**.
 1. Enter a new value and click **Confirm**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -354,21 +411,27 @@ The instructions are given for Ubuntu. For information about connecting to other
     - `<STORAGE>` — the name or ID of a file storage.
     - `<SIZE>` — a new size for the file storage, in GB.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<info>
 
-{note:info}
+
 
 The size of the file storage cannot be reduced.
 
-{/note}
+</info>
 
 ## Creating a snapshot
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
@@ -377,9 +440,10 @@ The size of the file storage cannot be reduced.
 1. (Optional) Change the name of the snapshot and add a description.
 1. Click **Create snapshot**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -396,24 +460,29 @@ The size of the file storage cannot be reduced.
     - `<SNAPSHOT_NAME>` — a name for the file storage snapshot that will be created.
     - `<STORAGE>` — the name or ID of a file storage.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Getting snapshots list
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
 1. Go to **Cloud Servers** → **File share**.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required storage and select **List of snapshots**. Information about the snapshots will be displayed.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -427,15 +496,19 @@ The size of the file storage cannot be reduced.
 
     Here, `<STORAGE>` is the name or ID of a file storage.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Restoring a storage from its snapshot
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
@@ -444,9 +517,10 @@ The size of the file storage cannot be reduced.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required snapshot and select **Restore file storage**.
 1. Click **Confirm**. The process of creating a new storage from the snapshot will begin.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -468,15 +542,19 @@ The size of the file storage cannot be reduced.
 
     The `<STORAGE_TYPE>`, `<PROTOCOL>`, and `<SIZE>` values ​​must match the corresponding snapshot characteristics.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting a snapshot {params[anchor=deleting_a_snapshot]}
 
-## {heading(Deleting a snapshot)[id=deleting_a_snapshot]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
@@ -485,9 +563,10 @@ The size of the file storage cannot be reduced.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required snapshot and select **Delete snapshot**.
 1. Click **Confirm**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -501,15 +580,19 @@ The size of the file storage cannot be reduced.
 
     Here, `<SNAPSHOT>` — the name or ID of the snapshot to be deleted.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Adding an access rule
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
@@ -520,9 +603,10 @@ The size of the file storage cannot be reduced.
 1. Specify the source IP or subnet address and select an access mode.
 1. Click the **Add rule** button.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -548,15 +632,19 @@ The size of the file storage cannot be reduced.
 
     Here, `<STORAGE>` is the name or ID of a file storage.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Deleting an access rule
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
@@ -566,9 +654,10 @@ The size of the file storage cannot be reduced.
 1. Click ![ ](/en/assets/more-icon.svg "inline") for the required rule and select **Delete**.
 1. Click **Confirm**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -593,17 +682,21 @@ The size of the file storage cannot be reduced.
     - `<STORAGE>` — the name or ID of a file storage.
     - `<RULE_ID>` — the ID of the access rule to be deleted.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Deleting a file storage and its network
 
 To delete a file storage, you must first disconnect it from virtual machines and [delete](#deleting_a_snapshot) all its snapshots.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the required file storage is located.
@@ -613,9 +706,10 @@ To delete a file storage, you must first disconnect it from virtual machines and
 
 Simultaneously with the file storage, the network created for it will be deleted.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
+
 
 1. Make sure that the OpenStack client is [installed](/en/tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](/en/tools-for-using-services/cli/openstack-cli#openstack-authorize) to the project.
 
@@ -637,6 +731,5 @@ Simultaneously with the file storage, the network created for it will be deleted
 
     Here, `<NETWORK_ID>` is the ID of the file storage network to be deleted.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

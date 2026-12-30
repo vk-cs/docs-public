@@ -1,5 +1,12 @@
-# {heading(Cloud Direct Connect)[id=directconnect]}
+# Cloud Direct Connect {params[number=1;position=prefix;anchor=directconnect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-Жергілікті инфрақұрылым мен {var(cloud)} бұлтындағы жоба арасындағы бөлінген қосылым.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Жергілікті инфрақұрылым мен VK Cloud бұлтындағы жоба арасындағы бөлінген қосылым.

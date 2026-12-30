@@ -1,19 +1,34 @@
-# {heading(Replacing a VM root disk)[id=iaas-vm-root-replace]}
+# Replacing a VM root disk {params[number=1;position=prefix;anchor=iaas-vm-root-replace]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-{note:warn}
-The new {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-root-boot)[text=root disk]} must contain the components and system files required to boot and run the virtual machine's operating system. Their absence will render the VM inoperable.
-{/note}
 
-{tabs}
+<info>
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf,private-cert)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Stop the VM]} whose root disk needs to be replaced.
-1. {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=Detach from the VM]} the disk that will be used to replace the root disk.
-1. If necessary, {linkto(../../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-clone-volume)[text=clone]} the target disk.
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+<warn>
+
+
+The new [root disk](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types-root-boot) must contain the components and system files required to boot and run the virtual machine's operating system. Their absence will render the VM inoperable.
+
+</warn>
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+1. [Stop the VM](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) whose root disk needs to be replaced.
+1. [Detach from the VM](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk) the disk that will be used to replace the root disk.
+1. If necessary, [clone](../../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-clone-volume) the target disk.
 1. Open the page with the desired list of disks.
 
    - All disks: go to **Cloud Computing** → **Disks**.
@@ -38,23 +53,27 @@ The new {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#i
 
 1. In the window that opens, select the **New root disk** and click the **Replace** button.
 
-   {note:info}
-   If the desired disk is not in the list, check that it is {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=detached from the VM]}.
-   {/note}
+   <info>
 
-{/tab}
+   
+   If the desired disk is not in the list, check that it is [detached from the VM](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk).
+   
 
-{ifdef(public)}
-{tab(OpenStack CLI)}
+   </info>
 
-1. Make sure the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. Obtain an {linkto(../../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token-gen)[text=access token]}.
+</tabpanel>
+<tabpanel>
+
+
+
+1. Make sure the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. Obtain an [access token](../../../../../tools-for-using-services/api/rest-api/case-keystone-token#rest-api-keystone-token-gen).
 1. View the list of virtual machines and copy the ID of the virtual machine whose root disk needs to be replaced:
 
    ```console
    openstack server list
    ```
-1. {linkto(../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart)[text=Stop]} this VM.
+1. [Stop](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) this VM.
 1. View the list of disks:
 
    ```console
@@ -63,15 +82,20 @@ The new {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#i
 
 1. Check the parameters of the disk selected to replace the root disk:
 
-   - The disk is detached from the VM (`Status`: `available`). If not, {linkto(../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk)[text=detach the disk]}.
-   - The disk is bootable (`Bootable`: `true`). If not, {linkto(../../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-changing-bootable-attribute)[text=make it bootable]}.
+   - The disk is detached from the VM (`Status`: `available`). If not, [detach the disk](../../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-dismount-disk).
+   - The disk is bootable (`Bootable`: `true`). If not, [make it bootable](../../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-changing-bootable-attribute).
 
 1. Copy the ID of the selected disk.
 1. Replace the root disk:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Run the command:
 
@@ -84,9 +108,12 @@ The new {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#i
         -d '{"replaceRoot": {"volume_id": "<REPLACEMENT_DISK_ID>"}}'
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    In PowerShell, run the command:
 
@@ -99,11 +126,10 @@ The new {linkto(../../../../../computing/iaas/concepts/data-storage/disk-types#i
             -d "{\"replaceRoot\": {\"volume_id\": \"<REPLACEMENT_DISK_ID>\"}}"
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-{/ifdef}
-
-{/tabs}
+</tabpanel>
+</tabs>

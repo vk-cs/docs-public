@@ -1,14 +1,8 @@
 {
-  "title": "Storage in cluster",
-  "shortDescription": "Integration of Kubernetes clusters with storage services",
-  "metaDescription": "",
-  "sectionTitle": "Storage in cluster",
-  "icon": "",
-  "weight": 7,
-  "uuid": "00d84a35-fd8d-49cc-87bc-20e6347bfb84",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Storage in cluster",
+    "shortDescription": "Integration of Kubernetes clusters with storage services",
+    "metaDescription": "",
+    "sectionTitle": "Storage in cluster",
+    "icon": "",
+    "weight": 7
 }

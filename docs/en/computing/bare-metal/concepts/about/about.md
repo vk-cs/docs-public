@@ -1,14 +1,21 @@
-# {heading(About the service)[id=bare-metal-about]}
+# About the service {params[number=1;position=prefix;anchor=bare-metal-about]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-Bare Metal from {var(cloud)} is a physical server rental service. You can rent a server by choosing one of the ready-made configurations and use this server in the {var(cloud)} cloud infrastructure. <!-- добавить ссылку на статью про конфигурации, когда она будет -->
 
-Unlike the {linkto(../../../../computing/iaas/concepts/about#iaas-about)[text=Cloud Servers]} service, where the resources of a physical server are shared among several virtual machines, in Bare Metal you get the entire server. The resources of the rented server are isolated, and its performance does not suffer from the activity of other virtual machines on the same physical server. This is important for the stable operation of resource-intensive applications. You can deploy your own hypervisor on a Bare Metal server and controllably manage the distribution of the server's resources.
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+Bare Metal from VK Cloud is a physical server rental service. You can rent a server by choosing one of the ready-made configurations and use this server in the VK Cloud cloud infrastructure. <!-- добавить ссылку на статью про конфигурации, когда она будет -->
+
+Unlike the [Cloud Servers](../../../../computing/iaas/concepts/about#iaas-about) service, where the resources of a physical server are shared among several virtual machines, in Bare Metal you get the entire server. The resources of the rented server are isolated, and its performance does not suffer from the activity of other virtual machines on the same physical server. This is important for the stable operation of resource-intensive applications. You can deploy your own hypervisor on a Bare Metal server and controllably manage the distribution of the server's resources.
 
 Bare Metal users can install the OS and software they need and configure the system without the restrictions that can be imposed by the cloud virtualization environment.
 
-Bare Metal supports integration with the {var(cloud)} cloud platform, which makes it possible to build a hybrid infrastructure with load distribution between cloud resources and physical servers. A rented physical server is connected to the cloud private network and communicates with other cloud resources in your {linkto(../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=project]}.
+Bare Metal supports integration with the VK Cloud cloud platform, which makes it possible to build a hybrid infrastructure with load distribution between cloud resources and physical servers. A rented physical server is connected to the cloud private network and communicates with other cloud resources in your [project](../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects).
 
 In cases where a high level of security or compliance with strict regulatory requirements is needed, using dedicated physical servers may be preferable to using virtual machines.
 

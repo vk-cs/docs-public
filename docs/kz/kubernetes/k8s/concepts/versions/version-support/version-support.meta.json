@@ -1,14 +1,8 @@
 {
-  "title": "Kubernetes нұсқаларын қолдау саясаты",
-  "shortDescription": "VK Cloud кластерлерінде Kubernetes-тің қандай нұсқалары қолдау көрсетіледі және қандай қағидаттар бойынша",
-  "metaDescription": "Kubernetes,K8S,нұсқа,саясат,қолдау",
-  "sectionTitle": "Kubernetes нұсқаларын қолдау саясаты",
-  "icon": "",
-  "weight": 1,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "6938f381-fe9f-4050-8a73-65bed3538630"
+    "title": "Kubernetes нұсқаларын қолдау саясаты",
+    "shortDescription": "VK Cloud кластерлерінде Kubernetes-тің қандай нұсқалары қолдау көрсетіледі және қандай қағидаттар бойынша",
+    "metaDescription": "Kubernetes,K8S,нұсқа,саясат,қолдау",
+    "sectionTitle": "Kubernetes нұсқаларын қолдау саясаты",
+    "icon": "",
+    "weight": 1
 }

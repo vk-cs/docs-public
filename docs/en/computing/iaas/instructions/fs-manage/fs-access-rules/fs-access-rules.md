@@ -1,15 +1,27 @@
-# {heading(Managing access rules)[id=iaas-fs-access-rules]}
+# Managing access rules {params[number=1;position=prefix;anchor=iaas-fs-access-rules]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-## {heading(Adding an access rule)[id=iaas-fs-access-rules-adding]}
 
-{tabs}
+<info>
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
-1. Select the {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=project]} where the desired file storage is located.
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+## Adding an access rule {params[number=1.1;position=prefix;anchor=iaas-fs-access-rules-adding]}
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+1. Select the [project](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) where the desired file storage is located.
 1. Go to the **Cloud Computing** → **File Storage** section.
 1. Click on the name of the desired file storage.
 1. Go to the **Access Rules** tab.
@@ -17,12 +29,13 @@
 1. Specify the IP or subnet address of the source and the access mode.
 1. Click **Add rule**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. Make sure that the Manila client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=installed]}.
+
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. Make sure that the Manila client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Add an access rule using the command:
 
    ```console
@@ -43,30 +56,35 @@
 
    Here `<STORAGE>` — name or identifier of the file storage.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Deleting an access rule {params[number=1.2;position=prefix;anchor=iaas-fs-access-rules-deleting]}
 
-## {heading(Deleting an access rule)[id=iaas-fs-access-rules-deleting]}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Management console)}
 
-1. {ifdef(public)}[Go to](https://msk.cloud.vk.ru/app/){/ifdef}{ifdef(private,private-pg,private-pdf,private-pg-pdf)}{linkto(../../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Go to]}{/ifdef} the {var(cloud)} management console.
-1. Select the {linkto(../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects)[text=project]} where the desired file storage is located.
+1. [Go to](https://msk.cloud.vk.ru/app/) the VK Cloud management console.
+1. Select the [project](../../../../../tools-for-using-services/account/concepts/projects#tools-account-concepts-projects) where the desired file storage is located.
 1. Go to the **Cloud Computing** → **File Storage** section.
 1. Click on the name of the desired file storage.
 1. Go to the **Access Rules** tab.
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the desired rule and select **Delete**.
 1. Click **Confirm**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(OpenStack CLI)}
 
-1. Make sure that the OpenStack client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install)[text=installed]} and {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize)[text=authenticate]} in the project.
-1. Make sure that the Manila client is {linkto(../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package)[text=installed]}.
+
+1. Make sure that the OpenStack client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install) and [authenticate](../../../../../tools-for-using-services/cli/openstack-cli#openstack-authorize) in the project.
+1. Make sure that the Manila client is [installed](../../../../../tools-for-using-services/cli/openstack-cli#openstack-install-package).
 1. Get the identifier of the desired rule by requesting the list of access rules:
 
    ```console
@@ -86,6 +104,5 @@
    - `<STORAGE>` — name or identifier of the file storage.
    - `<RULE_ID>` — identifier of the access rule to be deleted.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

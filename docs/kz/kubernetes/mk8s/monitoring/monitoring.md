@@ -1,43 +1,50 @@
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Kubernetes кластерінің күйін бақылау үшін келесі құралдар қолжетімді:
 
-- {linkto(#mk8s-monitoring-dashboard)[text=Алдын ала орнатылған дашборд]} жеке кабинетте. Ол әр кластер үшін автоматты түрде жасалады және кластер ресурстарының күйін көрсетеді.
+- [Алдын ала орнатылған дашборд](#mk8s-monitoring-dashboard) жеке кабинетте. Ол әр кластер үшін автоматты түрде жасалады және кластер ресурстарының күйін көрсетеді.
 
-- {linkto(../concepts/addons-and-settings/addons#mk8s-addons-kube-prometheus-stack)[text=Kube Prometheus Stack мониторинг аддоны]}.
+- [Kube Prometheus Stack мониторинг аддоны](../concepts/addons-and-settings/addons#mk8s-addons-kube-prometheus-stack).
 
-  Аддон Kubernetes ресурстарының метрикаларын жеке подтарға дейін қарауға, метрикалардың шекті мәндерінен асқанда хабарлама жіберетін alert-терді пайдалануға және кластер ресурстарының тұтынылуын {linkto(#mk8s-monitoring-forecast-consumption)[text=болжауға]} мүмкіндік береді. Болжау аддонның `68.3.3` {linkto(../concepts/versions/components#mk8s-components-addons)[text=нұсқасында]} қолжетімді.
+  Аддон Kubernetes ресурстарының метрикаларын жеке подтарға дейін қарауға, метрикалардың шекті мәндерінен асқанда хабарлама жіберетін alert-терді пайдалануға және кластер ресурстарының тұтынылуын [болжауға](#mk8s-monitoring-forecast-consumption) мүмкіндік береді. Болжау аддонның `68.3.3` [нұсқасында](../concepts/versions/components#mk8s-components-addons) қолжетімді.
 
-## {heading(Кластер күйінің дашборды)[id=mk8s-monitoring-dashboard]}
+## Кластер күйінің дашборды {params[anchor=mk8s-monitoring-dashboard]}
 
-Әр кластер үшін {linkto(/kz/monitoring-services/monitoring#monitoring)[text=Cloud Monitoring]} негізінде дашборд автоматты түрде жасалады. Ол кластер ресурстарының күйін, оларды пайдалану динамикасын және ресурстардың негізгі тұтынушыларын көрсетеді. Деректер түйіндердің, контейнерлердің және желінің автоматты түрде жиналатын метрикаларынан алынады.
+Әр кластер үшін [Cloud Monitoring](/kz/monitoring-services/monitoring#monitoring) негізінде дашборд автоматты түрде жасалады. Ол кластер ресурстарының күйін, оларды пайдалану динамикасын және ресурстардың негізгі тұтынушыларын көрсетеді. Деректер түйіндердің, контейнерлердің және желінің автоматты түрде жиналатын метрикаларынан алынады.
 
-Дашборд жеке кабинетте әр кластердің бетінде {linkto(../instructions/manage-cluster#mk8s-manage-cluster-view-state)[text=қолжетімді]}. Дашборд көрсеткіштері негізінде Cloud Monitoring-те alert-терді {linkto(/kz/monitoring-services/alerting/instructions/triggers#alerting-triggers-add)[text=баптауға]} болады.
+Дашборд жеке кабинетте әр кластердің бетінде [қолжетімді](../instructions/manage-cluster#mk8s-manage-cluster-view-state). Дашборд көрсеткіштері негізінде Cloud Monitoring-те alert-терді [баптауға](/kz/monitoring-services/alerting/instructions/triggers#alerting-triggers-add) болады.
 
 Дашбордтағы кластер күйінің көрсеткіштерін шартты түрде үш топқа бөлуге болады:
 
 - Кластердің денсаулығы — кластерге ресурстар жеткілікті ме, соны бағалауға болатын негізгі көрсеткіштер:
 
    - Кластердің CPU мен жадты пайдалануы — барлық жүктемелердің ресурстарды нақты тұтынуы (usage). Максимумға жақын мәндер түйіндердегі есептеу ресурстарының қоры дерлік таусылғанын білдіреді.
-   - CPU мен жад сұраулары бойынша толу — подтардың сұраулары резервтеген {linkto(../concepts/flavors#mk8s-flavors-available-node-resources)[text=түйіндегі қолжетімді есептеу ресурстарының]} (allocatable) үлесі. Мән жоғары болғанда, нақты тұтыну төмен болса да, жоспарлағыш жаңа подтарды орналастыра алмайды. Мұны түзету үшін {linkto(../troubleshooting/pods-pending#mk8s-pods-pending)[text=%text]} бөліміндегі шешімдерді қолданып көріңіз.
+   - CPU мен жад сұраулары бойынша толу — подтардың сұраулары резервтеген [түйіндегі қолжетімді есептеу ресурстарының](../concepts/flavors#mk8s-flavors-available-node-resources) (allocatable) үлесі. Мән жоғары болғанда, нақты тұтыну төмен болса да, жоспарлағыш жаңа подтарды орналастыра алмайды. Мұны түзету үшін [Кластер подтары Pending күйінде тым ұзақ болады](../troubleshooting/pods-pending#mk8s-pods-pending) бөліміндегі шешімдерді қолданып көріңіз.
 
 - Кластер ресурстары — ресурстарды пайдалану динамикасының көрсеткіштері:
 
-   - CPU мен жад динамикасы — нақты тұтынуды ресурстардың {linkto(../reference/resource-limiting#mk8s-resource-limiting)[text=сұраулары мен лимиттерімен]} (requests және limits), сондай-ақ түйіндегі қолжетімді есептеу ресурстарының үлесімен салыстыру.
+   - CPU мен жад динамикасы — нақты тұтынуды ресурстардың [сұраулары мен лимиттерімен](../reference/resource-limiting#mk8s-resource-limiting) (requests және limits), сондай-ақ түйіндегі қолжетімді есептеу ресурстарының үлесімен салыстыру.
    - Түйіндердің утилизациясы — әр түйін бойынша CPU, жад және файлдық жүйені пайдалану. Шамадан тыс жүктелген түйіндерді және жүктеменің біркелкі бөлінбеуін табуға көмектеседі.
    - Түйіндердің желілік трафигі — әр түйін бойынша кіріс және шығыс трафик. Желілік жүктемедегі қалыптан тыс өсулерді байқауға мүмкіндік береді.
 
 - Ресурстарды тұтынушылар мен тәуекелдер — ресурстарды ең көп тұтынатын немесе олардың таусылуына жақын контейнерлер:
 
-   - Ресурстарды ең көп тұтынатын контейнерлер. Мұндай контейнерлер үшін ресурстардың сұраулары мен лимиттері нақты жүктемеге сәйкес келетінін {linkto(../concepts/addons-and-settings/settings#mk8s-settings-requests-and-limits)[text=тексеріңіз]}. Олар берілмесе, әдепкі мәндер қолданылады.
+   - Ресурстарды ең көп тұтынатын контейнерлер. Мұндай контейнерлер үшін ресурстардың сұраулары мен лимиттері нақты жүктемеге сәйкес келетінін [тексеріңіз](../concepts/addons-and-settings/settings#mk8s-settings-requests-and-limits). Олар берілмесе, әдепкі мәндер қолданылады.
    - Жад лимитіне жақын контейнерлер. Лимит асып кетсе, Linux ядросы жад жетіспегендіктен контейнер процесін аяқтайды, содан кейін контейнер қайта іске қосылуы мүмкін. Лимиті берілмеген контейнерлер тізімге кірмейді.
 
-## {heading(Кластер метрикаларын көру үшін Grafana-ға қосылу)[id=mk8s-monitoring-connect-grafana]}
+## Кластер метрикаларын көру үшін Grafana-ға қосылу {params[anchor=mk8s-monitoring-connect-grafana]}
 
-1. Кластерде мониторинг аддоны (`kube-prometheus-stack`) {linkto(../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring)[text=орнатылғанына]} {linkto(../instructions/addons/manage-addons#mk8s-manage-addons-view)[text=көз жеткізіңіз]}.
+1. Кластерде мониторинг аддоны (`kube-prometheus-stack`) [орнатылғанына](../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring) [көз жеткізіңіз](../instructions/addons/manage-addons#mk8s-manage-addons-view).
 
-1. {linkto(../connect/kubectl#mk8s-kubectl-check-connection)[text=Көз жеткізіңіз]}, кластерге `kubectl` көмегімен қосыла алатыныңызға.
+1. [Көз жеткізіңіз](../connect/kubectl#mk8s-kubectl-check-connection), кластерге `kubectl` көмегімен қосыла алатыныңызға.
 
 1. Grafana веб-интерфейсіне қол жеткізіңіз:
 
@@ -55,9 +62,13 @@ Kubernetes кластерінің күйін бақылау үшін келес�
       kubectl -n prometheus-monitoring port-forward service/<ИМЯ_СЕРВИСА_GRAFANA> 8001:80
       ```
 
-      {note:warn}
+      <warn>
+
+      
       Бұл сессияны жаппаңыз, әйтпесе Grafana веб-интерфейсіне қол жеткізу жоғалады.
-      {/note}
+      
+
+      </warn>
 
    1. Команда шығысы бойынша Grafana-ға қол жеткізу үшін `kubectl` ашқан портты анықтаңыз.
 
@@ -76,7 +87,7 @@ Kubernetes кластерінің күйін бақылау үшін келес�
 
       Grafana кіру беті ашылады.
 
-1. Grafana-ға кіріңіз. Аддон қандай параметрлермен {linkto(../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring)[text=орнатылғанына]} байланысты мыналардың бірін пайдаланыңыз:
+1. Grafana-ға кіріңіз. Аддон қандай параметрлермен [орнатылғанына](../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring) байланысты мыналардың бірін пайдаланыңыз:
 
    - `admin` логині мен уақытша құпиясөз. Құпиясөзді алғашқы кіруден кейін ауыстыру қажет болады.
    - `admin` логині мен Kubernetes құпиясынан алынған тұрақты құпиясөз.
@@ -85,32 +96,39 @@ Kubernetes кластерінің күйін бақылау үшін келес�
 
 Grafana-мен жұмыс туралы толығырақ [ресми құжаттамадан](https://grafana.com/docs/grafana/latest/) қараңыз.
 
-## {heading(Кластер ресурстарының тұтынылуын болжау)[id=mk8s-monitoring-forecast-consumption]}
+## Кластер ресурстарының тұтынылуын болжау {params[anchor=mk8s-monitoring-forecast-consumption]}
 
 `kube-prometheus-stack` мониторинг аддонының `68.3.3` нұсқасына кластердің белгілі бір ресурстары берілген уақыттан кейін таусылады деп болжанған жағдайда хабарламалар жіберуге арналған alert-тер ендірілген. Сондай-ақ бұл аддон Grafana-да ресурстар тұтынылуының ағымдағы болжамдары көрсетілетін дашбордтарды ұсынады.
 
 Аддон болжамдарды [сызықтық регрессия әдісімен](https://prometheus.io/docs/prometheus/latest/querying/functions/#predict_linear) жасайды: берілген кезең шегінде белгілі бір аралықпен жиналған метрика мәндері бойынша сызықтық функция құрылады; болжам осы функцияның болашақтағы берілген уақыттан кейінгі мәні ретінде есептеледі. Алынған мән Kubernetes объектісіндегі ресурс сыйымдылығының ең жоғарғы мәнінен пайызбен өрнектеледі.
 
-{note:warn}
-master-түйіндері объектілері үшін болжау орындалмайды.
-{/note}
+<warn>
 
-1. Кластерде `kube-prometheus-stack` мониторинг аддонының `68.3.3` немесе одан жоғары нұсқасы {linkto(../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring)[text=орнатылғанына]} {linkto(../instructions/addons/manage-addons#mk8s-manage-addons-view)[text=көз жеткізіңіз]}.
-1. `kube-prometheus-stack` аддоны кодының өңдеу бетіне {linkto(../instructions/addons/manage-addons#mk8s-manage-addons-edit-code)[text=өтіңіз]} және кодтағы `grafana.alerts.enabled` параметрі `true` мәніне тең екеніне көз жеткізіңіз. Бұл мән параметрге аддонды орнату кезінде беріледі.
+
+master-түйіндері объектілері үшін болжау орындалмайды.
+
+</warn>
+
+1. Кластерде `kube-prometheus-stack` мониторинг аддонының `68.3.3` немесе одан жоғары нұсқасы [орнатылғанына](../instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring) [көз жеткізіңіз](../instructions/addons/manage-addons#mk8s-manage-addons-view).
+1. `kube-prometheus-stack` аддоны кодының өңдеу бетіне [өтіңіз](../instructions/addons/manage-addons#mk8s-manage-addons-edit-code) және кодтағы `grafana.alerts.enabled` параметрі `true` мәніне тең екеніне көз жеткізіңіз. Бұл мән параметрге аддонды орнату кезінде беріледі.
 1. Егер бұл параметр `false` болып өзгертілсе, оны `true` етіп түзетіп, жаңартылған баптауларды сақтаңыз.
 
-   {note:warn}
-   `grafana.alerts.enabled` параметрі өшірілген болса немесе әдепкі баптаулармен үйлеспейтін басқа өзгерістер енгізілсе, ресурстардың таусылуы туралы хабарламалар жіберілуіне кепілдік берілмейді.
-   {/note}
+   <warn>
 
-1. {linkto(#mk8s-monitoring-connect-grafana)[text=Grafana-ға кіріңіз]}.
+   
+   `grafana.alerts.enabled` параметрі өшірілген болса немесе әдепкі баптаулармен үйлеспейтін басқа өзгерістер енгізілсе, ресурстардың таусылуы туралы хабарламалар жіберілуіне кепілдік берілмейді.
+   
+
+   </warn>
+
+1. [Grafana-ға кіріңіз](#mk8s-monitoring-connect-grafana).
 1. Бүйірлік мәзірден **Dashboards** бөліміне өтіңіз.
 1. **VK Cloud** бөліміндегі дашбордтар тізімінен **K8s Resources Prediction** дашбордын ашыңыз.
 1. Ресурстар тұтынылуының қолжетімді болжамдарын қараңыз:
 
    - **CPU Leaders**: worker-түйіндерінің CPU тұтыну болжамы.
    - **Memory Leaders**: worker-түйіндерінің RAM тұтыну болжамы.
-   - **Persistent Volume Leaders**: тұрақты томдағы ({linkto(../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)[text=PV]}) орын тұтыну болжамы.
+   - **Persistent Volume Leaders**: тұрақты томдағы ([PV](../reference/pvs-and-pvcs#mk8s-pvs-and-pvcs)) орын тұтыну болжамы.
    - **Inode Leaders**: тұрақты томдағы индекс дескрипторларының (inode) тұтынылу болжамы.
 
 1. (Опционалды) Grafana басқару элементтері арқылы болжамдардың өзіңізге ыңғайлы көрсетілуін баптаңыз.

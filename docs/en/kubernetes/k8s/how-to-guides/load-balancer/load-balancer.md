@@ -17,13 +17,14 @@ For all Kubernetes services of the `spec.type: LoadBalancer` type, the VK Cloud 
 
 ## Before you begin
 
-{include(/en/_includes/_create-test-cluster.md)}
+
+1. [Create](/en/kubernetes/mk8s/instructions/create-cluster) a Kubernetes cluster of the latest version, if not done so already.
 
    Select the cluster parameters at your own discretion.
 
 1. Make sure you can connect to the cluster with `kubectl`.
 
-## {counter(lb)}. Create application
+## 1. Create application
 
 Requests to this application will be served by the load balancer. To demonstrate the behavior of the load balancer, the application will be deployed as a StatefulSet of two replicas. In this case, all the sub-applications will be numbered, and it will be easy to determine which replica the load balancer will send the request to.
 
@@ -31,7 +32,9 @@ To create such an application:
 
 1. Create a manifest file:
 
-   {cut(coffee.yaml)}
+   <details>
+   <summary>coffee.yaml</summary>
+
 
    ```yaml
    apiVersion: apps/v1
@@ -56,7 +59,8 @@ To create such an application:
            - containerPort: 8080
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Create the Kubernetes resource based on the manifest:
 
@@ -64,7 +68,7 @@ To create such an application:
    kubectl apply -f coffee.yaml
    ```
 
-## {counter(lb)}. Create load balancers
+## 2. Create load balancers
 
 Create several load balancers with different behaviors that serve the deployed `coffee` application.
 
@@ -75,9 +79,16 @@ The tabs below describe different scenarios for creating load balancers:
 - Scenario 3 — automatic assignment of a dynamic public address, random replica selection, access limiting
 - Scenario 4 — automatic assignment of a dynamic private address with random replica selection.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Scenario 1</tab>
+<tab>Scenario 2</tab>
+<tab>Scenario 3</tab>
+<tab>Scenario 4</tab>
+</tablist>
+<tabpanel>
 
-{tab(Scenario 1)}
+
 
 1. Select the public IP address you want to assign to the balancer or create a new one. You can do this in [VK Cloud management console](/en/networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-add).
 
@@ -118,9 +129,10 @@ The tabs below describe different scenarios for creating load balancers:
 
    Wait for the service to be assigned a static public IP address that was set manually earlier: in the `EXTERNAL-IP` table column, an IP address will appear instead of `<pending>`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 2)}
+
 
 1. Create the `lb-session-affinity.yaml` manifest file.
 
@@ -157,9 +169,10 @@ The tabs below describe different scenarios for creating load balancers:
 
    Wait for the service to be assigned a dynamic public IP address: in the `EXTERNAL-IP` table column, an IP address will appear instead of `<pending>`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 3)}
+
 
 1. Find a public IP address of the host that should be allowed access to the application.
 
@@ -207,9 +220,10 @@ The tabs below describe different scenarios for creating load balancers:
 
    Wait for the service to be assigned a dynamic public IP address: in the `EXTERNAL-IP` table column, an IP address will appear instead of `<pending>`.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 4)}
+
 
 1. Create the `lb-private-ip.yaml` manifest file.
 
@@ -247,13 +261,12 @@ The tabs below describe different scenarios for creating load balancers:
 
    Wait for the service to be assigned a private IP address: in the `EXTERNAL-IP` table column, an IP address will appear instead of `<pending>`.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 Read more about services and load balancers in [official Kubernetes documentation](https://kubernetes.io/docs/concepts/services-networking/).
 
-## {counter(lb)}. Check the operation of the load balancers
+## 3. Check the operation of the load balancers
 
 The tabs below describe different scenarios for testing load balancers:
 
@@ -262,9 +275,16 @@ The tabs below describe different scenarios for testing load balancers:
 - Scenario 3 — load balancer with automatic assignment of dynamic public address, random replica, access limiting.
 - Scenario 4 — load balancer with automatic assignment of dynamic public address, random replica.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Scenario 1</tab>
+<tab>Scenario 2</tab>
+<tab>Scenario 3</tab>
+<tab>Scenario 4</tab>
+</tablist>
+<tabpanel>
 
-{tab(Scenario 1)}
+
 
 1. Get the IP address assigned to the load balancer:
 
@@ -282,9 +302,10 @@ The tabs below describe different scenarios for testing load balancers:
 
    Different pods may respond: both `coffee-0` and `coffee-1`. This behavior means that the load balancer is sending requests to random replicas of the application.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 2)}
+
 
 1. Get the IP address assigned to the load balancer:
 
@@ -302,9 +323,10 @@ The tabs below describe different scenarios for testing load balancers:
 
    All requests will be answered by a single selected pod: `coffee-0` or `coffee-1`. This behavior means that the balancer sends requests from a specific IP address to the same application replica.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 3)}
+
 
 1. Get the IP address assigned to the load balancer:
 
@@ -324,9 +346,10 @@ The tabs below describe different scenarios for testing load balancers:
 
 1. Try to make the same request from a host with a different IP address. The request will fail.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Scenario 4)}
+
 
 1. Get the IP address assigned to the load balancer:
 
@@ -348,25 +371,34 @@ The tabs below describe different scenarios for testing load balancers:
 
    Different pods may respond: both `coffee-0` and `coffee-1`. This behavior means that the load balancer is sending requests to random replicas of the application.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Delete unused resources
 
-{include(/en/_includes/_remove-k8s-resources.md)} load balancers, delete them:
+
+A running cluster consumes computing resources and is charged accordingly. If you no longer need the Kubernetes resources you created to test load balancers, delete them:
 
 1. Delete the created services and StatefulSet:
 
-   {note:warn}
+   <warn>
+
+   
 
    Along with the services, their respective balancers will be deleted. This process might take a long time.
 
-   {/note}
+   
 
-   {tabs}
+   </warn>
 
-   {tab(Linux/macOS)}
+   <tabs>
+   <tablist>
+   <tab>Linux/macOS</tab>
+   <tab>Windows</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete svc coffee-svc-public-static-ip
@@ -377,9 +409,12 @@ The tabs below describe different scenarios for testing load balancers:
 
    ```
 
-   {/tab}
-
-   {tab(Windows)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    kubectl delete svc coffee-svc-public-static-ip; `
@@ -389,10 +424,12 @@ The tabs below describe different scenarios for testing load balancers:
    kubectl delete statefulset coffee
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Delete the static public IP address that was assigned to the `coffee-svc-public-static-ip` service.
 
-{include(/en/_includes/_delete-test-cluster-short.md)}
+
+1. [Stop](/en/kubernetes/mk8s/instructions/manage-cluster#stop) the cluster you created to use it later or [delete](/en/kubernetes/mk8s/instructions/manage-cluster#k8s-manage-cluster-delete) it permanently.

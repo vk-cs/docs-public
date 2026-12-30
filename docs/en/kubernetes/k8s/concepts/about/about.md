@@ -1,4 +1,4 @@
-## {heading(What the service can do)[id=k8s-about-purpose]}
+## What the service can do {params[anchor=k8s-about-purpose]}
 
 The container service allows you to create Kubernetes clusters and run various services and applications in them. All the usual Kubernetes tools are available, e.g:
 
@@ -15,13 +15,15 @@ The container service allows you to create Kubernetes clusters and run various s
   - Creating event-triggered data handlers.
   - Integration of Kubernetes clusters and data with other [VK Cloud machine learning platform services](/en/ml).
 
-{note:info}
+<info>
+
+
 
 VK Cloud's Kubernetes distribution has been certified [Certified Kubernetes - Hosted](https://www.cncf.io/certification/software-conformance/#logos) by CNCF ([Cloud Native Computing Foundation](https://www.cncf.io/)). This means that the distribution has been tested for reliability and standards compliance, it meets all functional requirements of the community and is compatible with the standard [Kubernetes API](https://kubernetes.io/ru/docs/concepts/overview/kubernetes-api/). VK Cloud is the only cloud provider in Russia that has achieved this certification.
 
-{/note}
+</info>
 
-## {heading(Service features)[id=k8s-about-features]}
+## Service features {params[anchor=k8s-about-features]}
 
 - Management of [cluster](/en/kubernetes/k8s/instructions/manage-cluster) and [groups of nodes](/en/kubernetes/k8s/instructions/manage-node-group) using the VK Cloud management console and VK Cloud own Terraform provider.
 
@@ -55,7 +57,7 @@ VK Cloud's Kubernetes distribution has been certified [Certified Kubernetes - Ho
 
 - Monitoring the state of the cluster with Prometheus. You can view the monitoring data in [several ways](/en/kubernetes/k8s/monitoring).
 
-## {heading(What's next)[id=k8s-about-next-steps]}
+## What's next {params[anchor=k8s-about-next-steps]}
 
 - [Get to know the service architecture](/en/kubernetes/k8s/concepts/architecture).
 - [Get to know the network structure in the cluster](/en/kubernetes/k8s/concepts/network).

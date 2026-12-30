@@ -1,5 +1,12 @@
-# {heading(Жеке кабинет)[id=tools-account]}
+# Жеке кабинет {params[number=1;position=prefix;anchor=tools-account]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Жеке кабинетте {var(cloud)} пайдаланушы инфрақұрылымын басқару құралдары бар.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+Жеке кабинетте VK Cloud пайдаланушы инфрақұрылымын басқару құралдары бар.

@@ -1,5 +1,12 @@
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Marketplace сервисі мен SaaS-қосымшасы бір-бірімен [SaaS-брокер](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_vendor_index_type_services) арқылы VK OSB хаттамасы бойынша өзара әрекеттеседі. Хаттаманы VK Cloud платформасы ұсынады.
 
@@ -7,25 +14,32 @@ SaaS-брокерге қойылатын талаптар:
 
 * Брокер сервис инстанстарының өмірлік циклін сипаттайтын әдістерді іске асыруы керек. Әдістер схемада көрсетілген.
 
-    {cut(Брокердің дүкенмен және SaaS-қосымшасымен өзара әрекеттесу схемасы)}
+    <details>
+    <summary>Брокердің дүкенмен және SaaS-қосымшасымен өзара әрекеттесу схемасы</summary>
 
-    ![](../assets/SaaS_broker.png){params[noBorder=true]}
 
-    {/cut}
+    <img src="../assets/SaaS_broker.png" alt="" class="pp-img--align-left pp-img-noBorder" />
+
+    
+    </details>
 
 * Брокерде сенімді сертификаттау орталығы берген сертификатпен қауіпсіз HTTPS хаттамасы бойынша аутентификация теңшелген болуы керек.
 
-    {note:err}
+    <err>
+
+    
 
     Өзін-өзі қол қойған сертификаттарды пайдалануға тыйым салынады.
 
-    {/note}
+    
+
+    </err>
 
 SaaS-қосымшасының жеткізушісі SaaS-брокерді толығымен өз бетінше немесе VK Cloud платформасы ұсынатын үлгі негізінде әзірлейді. Үлгіде дүкен мен брокер арасындағы өзара әрекеттесу бұрыннан іске асырылған. Оны нақты SaaS-қосымшасымен брокердің өзара әрекеттесуін сипаттаумен толықтыру қажет. Үлгі [FastAPI](https://fastapi.tiangolo.com/tutorial/first-steps) фреймворкі негізінде Python тілінде әзірленген.
 
 Бұл нұсқаулық VK Cloud үлгісі негізінде SaaS-брокерді әзірлеу жағдайына арналған.
 
-## {heading(Дайындық қадамдар)[id=preparatory_steps]}
+## Дайындық қадамдар {params[anchor=preparatory_steps]}
 
 1. [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) мекенжайына хат жіберіңіз. Хатта сұраңыз:
    * VK OSB хаттамасын;
@@ -43,50 +57,364 @@ SaaS-қосымшасының жеткізушісі SaaS-брокерді то�
 
 1. VK Cloud-те [тіркеліңіз](/kz/intro/onboarding/account). Дүкенде қосымшаны тестілеу үшін VK Cloud тіркелгісі қажет.
 
-## {heading(1. Сервис конфигурациясын сипаттаңыз (тарифтік жоспарлар, опциялар))[id=service_config]}
+## 1. Сервис конфигурациясын сипаттаңыз (тарифтік жоспарлар, опциялар) {params[anchor=service_config]}
 
 1. `catalog_<СЕРВИС_АТАУЫ>.json` файлын жасаңыз.
 1. JSON-файлда келесі құрылымды пайдалана отырып, сервис конфигурациясын сипаттаңыз:
 
-    {include(/kz/_includes/_saas_add_update.md)[tags=service_config]}
+    
+    
+    ```json
+    {
+        "services": [
+        {
+        <ПАРАМЕТРЫ_СЕРВИСА>,
+        "preview": {
+            "parameters": [
+                {
+                "name": "<ИМЯ_ОПЦИИ_1>" // Имя первой тарифной опции
+                },
+                {
+                "name": "<ИМЯ_ОПЦИИ_2>" // Имя второй тарифной опции
+                },
+                ...
+            ]
+            },
+        "plans": [
+            { // Описание первого тарифного плана
+                <ПАРАМЕТРЫ_ПЛАНА>,
+                "display": {
+                },
+                "billing": {
+                },
+                "schemas": {
+                }
+            },
+            { // Описание второго тарифного плана
+                <ПАРАМЕТРЫ_ПЛАНА>,
+                "display": {
+                },
+                "billing": {
+                },
+                "schemas": {
+                }
+            },
+            ...
+            ]
+        }
+        ]
+    }
+    ```
+    
+    Мұнда:
+    
+    * `<ПАРАМЕТРЫ_СЕРВИСА>` — [сервис параметрлері](../../reference/saas-apps-reference/saas-param).
+    * `preview` және `plans` секциялары бірге [тарифтік жоспарлар матрицасының](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_tariff_matrix) көрінісін анықтайды. Матрицада `plans` секциясында көрсетілген барлық тарифтік жоспарлар және `preview` секциясында көрсетілген тарифтік опциялар бейнеленеді.
+    * `preview` секциясының `parameters` массиві тарифтік опциялардың атауларын қамтиды, бос болуы мүмкін. Бұл атаулар тек конфигурациялық JSON-файлында қолданылады. Дүкен интерфейсінде тарифтік опциялар осы опциялардың [schemas секциясындағы](../../reference/saas-apps-reference/schemas-section) `description` параметрімен берілген атаулармен көрсетіледі.
+    * `plans` секциясы тарифтік жоспарлар мен олардың опцияларын сипаттайды және әр жоспар үшін келесі блоктарды қамтиды:
+    
+      * `<ПАРАМЕТРЫ_ПЛАНА>` — [жоспар параметрлері](../../reference/saas-apps-reference/saas-plan).
+      * [display секциясы](../../reference/saas-apps-reference/display-section) тарифтік жоспарды конфигурациялау шеберін сипаттайды.
+      * [billing секциясы](../../reference/saas-apps-reference/billing-section) жоспар мен оның опцияларының құны және тарификациялау тәсілі туралы ақпаратты қамтиды.
+      * [schemas секциясы](../../reference/saas-apps-reference/schemas-section) жоспардың тарифтік опцияларын тізімдейді.
+    
+    <details>
+    <summary>Конфигурациялық JSON-файлдың мысалы</summary>
 
-## {heading(2. SaaS-брокерді әзірлеңіз)[id=saas_broker]}
+    
+    ```json
+    {
+      "services": [
+        {
+          "id": "04527a41-XXXX-57e1aecb3ebc",
+          "revision": "v. 1.0",
+          "name": "VK Testers",
+          "short_description": "Көпмыңдық бета-тестілеушілер қауымдастығы және деректермен жұмыс істеуге арналған жеке платформасы бар крауд-тестілеу бағдарламасы",
+          "full_description": "Біз тестілеу процесін ұйымдастыруға арналған ыңғайлы баг-трекерді ұсынамыз:\n   - API көмегімен процестерді автоматтандыру\n   - Жобаларды икемді баптау\n   - Сыртқы таск-трекерлермен интеграция\n   - Тестілік жинақтарды дистрибуциялау\n   - Баг-трекердің десктоп және мобильді нұсқалары",
+          "singleton": false,
+          "auto_bind": true,
+          "icon": "https://vk.ru/images/bugs/vktesters_logo.svg",
+          "help": "http://vk.cc/vktesters_po_faq",
+          "bindable": true,
+          "plan_updateable": true,
+          "deactivatable": false,
+          "bindings_retrievable": true,
+          "instances_retrievable": true,
+          "preview": {
+            "parameters": [
+              {
+                "name": "api_requests_daily_limit"
+              },
+              {
+                "name": "products"
+              },
+              {
+                "name": "members"
+              }
+            ]
+          },
+          "plans": [
+            {
+              "id": "f6593bfb-c0b8-40a3-8b82-c05e07f6ae9a",
+              "revision": "v. 2.0",
+              "name": "free",
+              "description": "Тегін",
+              "free": true,
+              "metadata": {
+                "test_ns": ["test"],
+                "prod_ns": ["vkcs_ru"]
+              },
+              "refundable": true,
+              "billing_cycle_flat": "1 mons",
+              "display": {
+                "pages": [
+                  {
+                    "name": "Баптаулар",
+                    "index": 0,
+                    "groups": [
+                      {
+                        "name": "",
+                        "index": 0,
+                        "parameters": [
+                          {
+                            "name": "api_requests_daily_limit",
+                            "index": 0
+                          },
+                          {
+                            "name": "groups",
+                            "index": 1
+                          },
+                          {
+                            "name": "products",
+                            "index": 2
+                          },
+                          {
+                            "name": "members",
+                            "index": 3
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+              "billing": {
+                "cost": 0,
+                "options": {
+                  "products": {
+                    "base": 5,
+                    "cost": 100,
+                    "unit": {
+                      "size": 10
+                    }
+                  },
+                  "groups": {
+                    "base": 0,
+                    "cost": 200,
+                    "unit": {
+                      "size": 5
+                    }
+                  },
+                  "members": {
+                    "base": 5,
+                    "cost": 100,
+                    "unit": {
+                      "size": 1
+                    }
+                  },
+                  "checklists_per_product": {
+                    "base": 2,
+                    "cost": 50,
+                    "unit": {
+                      "size": 1
+                    }
+                  },
+                  "api_requests_daily_limit": {
+                    "base": 1000,
+                    "cost": 50,
+                    "unit": {
+                      "size": 1000,
+                      "measurement": "Тәулігіне сұраулар"
+                    }
+                  }
+                }
+              },
+              "schemas": {
+                "service_instance": {
+                  "create": {
+                    "parameters": {
+                      "$schema": "http://json-schema.org/draft-04/schema#",
+                      "type": "object",
+                      "properties": {
+                        "products": {
+                          "description": "Өнімдер саны",
+                          "hint": "Платформада тестіленетін жобалардың шекті саны: өнімдерге есептер мен чек-парақтар бекітіледі, сондай-ақ жинақтар жүктеледі.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "groups": {
+                          "type": "integer",
+                          "description": "Пайдаланушылар топтарының саны",
+                          "hint": "Тапсырыс беруші қызметкерлерін таңдалған өнімдерде әртүрлі құқықтары бар жеке топтарға бөлу мүмкіндігі. Құрал қолжетімділіктер мен тестіленетін өнімдерді көрсетілген критерийлер бойынша топтарға біріктіріп, құрылымдауға мүмкіндік береді, бұл бақылау деңгейін арттырады.",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "members": {
+                          "type": "integer",
+                          "description": "Қатысушылар саны",
+                          "hint": "Тапсырыс беруші компания қызметкерлерінің саны, олар тестілеу инфрақұрылымын пайдаланып, VK Testers тестілеушілерінен келіп түсетін есептерді өңдей алады.",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "checklists_per_product": {
+                          "type": "integer",
+                          "description": "Бір өнімге шаққандағы чек-парақтар саны",
+                          "hint": "Чек-парақ — өнімді тестілеу кезінде орындалуы тиіс әрекеттер тізімі. Чек-парақтардың көбірек болуы VK Testers қатысушылары жүргізетін тексерулерді жақсырақ құрылымдауға мүмкіндік береді.",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "api_requests_daily_limit": {
+                          "type": "integer",
+                          "description": "Ашық API-ге қолжетімділік",
+                          "hint": "Ашық API тестілеу платформасын компанияңыздағы қолданыстағы шешімдердің жұмысына енгізуге көмектеседі. Сұрауларға арналған тәуліктік лимиттің ұлғаюы бір уақытта көбірек интеграцияны қолдауға мүмкіндік береді.",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "report_notifications": {
+                          "type": "boolean",
+                          "description": "Жаңа есептер туралы хабарландырулар",
+                          "hint": "Компания қызметкерлері үшін жаңа есептердің пайда болуы туралы лезде хабарландыруларды баптау.",
+                          "const": false
+                        }
+                      }
+                    }
+                  },
+                  "update": {
+                    "parameters": {
+                      "$schema": "http://json-schema.org/draft-04/schema#",
+                      "type": "object",
+                      "properties": {
+                        "products": {
+                          "description": "Өнімдер саны",
+                          "hint": "Платформада тестіленетін жобалардың шекті саны: өнімдерге есептер мен чек-парақтар бекітіледі, сондай-ақ жинақтар жүктеледі.",
+                          "type": "integer",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "groups": {
+                          "type": "integer",
+                          "description": "Пайдаланушылар топтарының саны",
+                          "hint": "Тапсырыс беруші қызметкерлерін таңдалған өнімдерде әртүрлі құқықтары бар жеке топтарға бөлу мүмкіндігі. Құрал қолжетімділіктер мен тестіленетін өнімдерді көрсетілген критерийлер бойынша топтарға біріктіріп, құрылымдауға мүмкіндік береді, бұл бақылау деңгейін арттырады.",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "members": {
+                          "type": "integer",
+                          "description": "Қатысушылар саны",
+                          "hint": "Тапсырыс беруші компания қызметкерлерінің саны, олар тестілеу инфрақұрылымын пайдаланып, VK Testers тестілеушілерінен келіп түсетін есептерді өңдей алады.",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "checklists_per_product": {
+                          "type": "integer",
+                          "description": "Бір өнімге шаққандағы чек-парақтар саны",
+                          "hint": "Чек-парақ — өнімді тестілеу кезінде орындалуы тиіс әрекеттер тізімі. Чек-парақтардың көбірек болуы VK Testers қатысушылары жүргізетін тексерулерді жақсырақ құрылымдауға мүмкіндік береді.",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "api_requests_daily_limit": {
+                          "type": "integer",
+                          "description": "Ашық API-ге қолжетімділік",
+                          "hint": "Ашық API тестілеу платформасын компанияңыздағы қолданыстағы шешімдердің жұмысына енгізуге көмектеседі. Сұрауларға арналған тәуліктік лимиттің ұлғаюы бір уақытта көбірек интеграцияны қолдауға мүмкіндік береді.",
+                          "minimum": 0,
+                          "default": 0
+                        },
+                        "report_notifications": {
+                          "type": "boolean",
+                          "description": "Жаңа есептер туралы хабарландырулар",
+                          "hint": "Компания қызметкерлері үшін жаңа есептердің пайда болуы туралы лезде хабарландыруларды баптау.",
+                          "const": false
+                        }
+                      }
+                    }
+                  }
+                },
+                "service_binding": {
+                  "create": {
+                    "parameters": {
+                      "type": "object",
+                      "properties": {
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+    ```
+    
+    
+    </details>
+    
+    
+    
+    
+
+## 2. SaaS-брокерді әзірлеңіз {params[anchor=saas_broker]}
 
 1. Сервисіңіздің API-мен өзара әрекеттесуге арналған клиентті әзірлеңіз.
 1. Брокер мен сервис арасындағы өзара әрекеттесуді сипаттайтын сервис-менеджерді әзірлеңіз. Ол үшін келесі әдістерді іске асырыңыз:
 
-   [cols="1,3", options="header"]
-   |===
-   |Әдіс
-   |Кіріс деректер
-
-   |Тенанттың немесе аккаунттың жасалуы
-   |
+   <table class="tableblock frame-all grid-all stretch">
+   <colgroup>
+   <col style="width: 25%;">
+   <col style="width: 75%;">
+   </colgroup>
+   <thead>
+   <tr>
+   <th class="tableblock halign-left valign-top">Әдіс</th>
+   <th class="tableblock halign-left valign-top">Кіріс деректер</th>
+   </tr>
+   </thead>
+   <tbody>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Тенанттың немесе аккаунттың жасалуы</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">
    * Сервиске қосылу кезінде дүкен жасайтын сервис инстансының OSB ID-сі. SaaS-қосымшасы сервис инстансының ID-сін құруы үшін OSB ID SaaS-қосымшасына беріледі. Сервис инстансының ID-сі кестеде төменде сипатталған әдістерде пайдаланылады.
    * Тарифтік жоспардың ID-сі.
    * Сервис конфигурациясының JSON-файлында [plans.schemas.service_instance.create](../../../reference/saas-apps-reference/schemas-section) бөлімінде сипатталған жоспардың тарифтік опциялары.
-   * (Қалау бойынша) Пайдаланушы туралы ақпаратты қамтитын контекст: электрондық пошта, [жобаның бірегей идентификаторы (PID)](/kz/tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)
-
-   |Тенанттың немесе аккаунттың жаңартылуы
-   |
+   * (Қалау бойынша) Пайдаланушы туралы ақпаратты қамтитын контекст: электрондық пошта, [жобаның бірегей идентификаторы (PID)](/kz/tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Тенанттың немесе аккаунттың жаңартылуы</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">
    * Сервис инстансының ID-сі.
    * Тарифтік жоспардың ID-сі.
-   * Сервис конфигурациясының JSON-файлында [plans.schemas.service_instance.update](../../../reference/saas-apps-reference/schemas-section) бөлімінде сипатталған жоспардың тарифтік опциялары
-
-   |Тенанттың немесе аккаунттың алынуы және жойылуы
-   |Сервис инстансының ID-сі
-
-   |Сервис привязкаларын (bindings) жасау
-   |
+   * Сервис конфигурациясының JSON-файлында [plans.schemas.service_instance.update](../../../reference/saas-apps-reference/schemas-section) бөлімінде сипатталған жоспардың тарифтік опциялары</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Тенанттың немесе аккаунттың алынуы және жойылуы</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Сервис инстансының ID-сі</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Сервис привязкаларын (bindings) жасау</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">
    * Сервис инстансының ID-сі.
    * Сервис конфигурациясының JSON-файлында [plans.schemas.service_binding.create](../../../reference/saas-apps-reference/schemas-section) бөлімінде сипатталған сервис привязкаларының параметрлері.
-   * (Қалау бойынша) Пайдаланушы туралы ақпаратты қамтитын контекст: электрондық пошта, [жобаның бірегей идентификаторы (PID)](/kz/tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)
-
-   |Сервис привязкаларын алу және жою
-   |
+   * (Қалау бойынша) Пайдаланушы туралы ақпаратты қамтитын контекст: электрондық пошта, [жобаның бірегей идентификаторы (PID)](/kz/tools-for-using-services/account/instructions/project-settings/manage#project-pid-view)</p></td>
+   </tr>
+   <tr>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Сервис привязкаларын алу және жою</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">
    * Сервис инстансының ID-сі.
-   * Сервис привязкасының ID-сі
-   |===
+   * Сервис привязкасының ID-сі</p></td>
+   </tr>
+   </tbody>
+   </table>
 
 1. Клиентті сервис-менеджерге интеграциялаңыз.
 1. Брокерде аутентификацияны теңшеңіз.
@@ -95,7 +423,9 @@ SaaS-қосымшасының жеткізушісі SaaS-брокерді то�
 
     1. Сервис-менеджерде SaaS-қосымшасының іс жүзінде пайдаланылған ресурстары бойынша есеп алудың әдісін іске асырыңыз. Сұрауға жауап ретінде брокер дүкенге есепті беруі керек.
 
-        {cut(SaaS-қосымшасының іс жүзінде пайдаланылған ресурстары бойынша есеп мысалы)}
+        <details>
+        <summary>SaaS-қосымшасының іс жүзінде пайдаланылған ресурстары бойынша есеп мысалы</summary>
+
 
         ```json
         {
@@ -161,11 +491,12 @@ SaaS-қосымшасының жеткізушісі SaaS-брокерді то�
         * `plan_uuid` — тарифтік жоспардың ID-сі.
         * `instance_uuid` — сервис инстансының (тенанттың/аккаунттың) ID-сі.
 
-        {/cut}
+        
+        </details>
 
     1. Сервис-менеджерде брокерге есеп өңделгені туралы (есеп бойынша ақша алынды немесе жоспарланды) хабарлайтын әдісті іске асырыңыз.
 
-## {heading(3. Сервис конфигурациясын брокерге жүктеңіз)[id=saas_load_configuration_to_broker]}
+## 3. Сервис конфигурациясын брокерге жүктеңіз {params[anchor=saas_load_configuration_to_broker]}
 
 1. Брокер орналасқан директорияға өтіңіз.
 1. Сервис конфигурациясы бар `catalog_<СЕРВИС_АТАУЫ>.json` файлын `resources` ішкі директориясына қойыңыз.
@@ -217,31 +548,41 @@ SaaS-қосымшасының жеткізушісі SaaS-брокерді то�
 1. Брокер орналасқан директориядағы `.env` файлында брокердің БД-на кіру үшін айнымалылардың мәндерін көрсетіңіз.
 1. Python-кітапханаларын орнатыңыз, команданы орындай отырып:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    pip install -r requirements/prod.txt
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Брокерді іске қосыңыз, команданы орындай отырып:
 
-   {tabs}
-
-   {tab(Linux)}
+   <tabs>
+   <tablist>
+   <tab>Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    gunicorn app.main:app --log-file - --workers ${UVICORN_WORKERS:-1} --worker-class uvicorn.workers.UvicornWorker --bind 0.0.0.0:${BROKER_PORT:-8000} --timeout ${WORKER_TIMEOUT:-90}
    ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
    Брокерді іске қосу командасына жауап мысалы:
 
@@ -266,11 +607,13 @@ SaaS-қосымшасының жеткізушісі SaaS-брокерді то�
 
 Образды жинау үшін брокер үлгісінің директориясындағы `Dockerfile` файлын пайдаланыңыз.
 
-{note:warn}
+<warn>
+
+
 
 Marketplace брокермен және SaaS-қосымшасымен өзара әрекеттесе алуы үшін брокер тәулік бойы қолжетімді болуы керек.
 
-{/note}
+</warn>
 
 ## 6. Брокерді тіркеп қойыңыз
 
@@ -285,60 +628,80 @@ Marketplace брокермен және SaaS-қосымшасымен өзара
 * Сервис инстанстарын жасау кезінде қателіктер туралы хабарламалар келетін пайдаланушының электрондық поштасы.
 * Кестеде келтірілген брокер параметрлері.
 
-[cols="2,5,2,2", options="header"]
-|===
-|Атауы
-|Сипаттамасы
-|Форматы
-|Міндетті
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Атауы</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Форматы</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`name`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Брокердің атауы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`url`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Дүкеннен сұраулар жіберілетін URL мекенжайы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`description`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Брокердің сипаттамасы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`osb_version`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK OSB хаттамасының нұсқасы</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/check.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`username`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Брокермен сервисаралық өзара әрекеттесу үшін дүкеннің атауы.
 
-|`name`
-|Брокердің атауы
-|string
-| ![](/kz/assets/check.svg "inline")
+<err>
 
-|`url`
-|Дүкеннен сұраулар жіберілетін URL мекенжайы
-|string
-| ![](/kz/assets/check.svg "inline")
 
-|`description`
-|Брокердің сипаттамасы
-|string
-| ![](/kz/assets/no.svg "inline")
-
-|`osb_version`
-|VK OSB хаттамасының нұсқасы
-|string
-| ![](/kz/assets/check.svg "inline")
-
-|`username`
-|Брокермен сервисаралық өзара әрекеттесу үшін дүкеннің атауы.
-
-{note:err}
 
 Брокер директориясындағы `.env` файлындағы `BROKER_USERNAME` орта айнымалысының мәніне сәйкес болуы керек
 
-{/note}
+</err></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`password`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Брокермен сервисаралық өзара әрекеттесу үшін дүкеннің паролі.
 
-|string
-| ![](/kz/assets/no.svg "inline")
+<err>
 
-|`password`
-|Брокермен сервисаралық өзара әрекеттесу үшін дүкеннің паролі.
 
-{note:err}
 
 Брокер директориясындағы `.env` файлындағы `BROKER_PASSWORD` орта айнымалысының мәніне сәйкес болуы керек
 
-{/note}
-|string
-| ![](/kz/assets/no.svg "inline")
-|===
+</err></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">string</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ![](/kz/assets/no.svg "inline")</p></td>
+</tr>
+</tbody>
+</table>
 
 Брокер тіркелгеннен кейін SaaS-қосымшасы дүкеннің тесттік кеңістігінде қолжетімді болады. Дүкеннің ашық кеңістігінде сервис жарияланғаннан кейін ғана қолжетімді болады.
 
-## {heading(7. Сервисді дүкенде тестілеңіз)[id=saas_test_marketplace]}
+## 7. Сервисді дүкенде тестілеңіз {params[anchor=saas_test_marketplace]}
 
 Сервисдің VK Cloud-те қалай жұмыс істейтінін тексеру үшін оны дүкеннің тесттік кеңістігінде тестілеңіз:
 
@@ -348,7 +711,22 @@ Marketplace брокермен және SaaS-қосымшасымен өзара
    * [JSON сервис конфигурация файлында](../../../reference/saas-apps-reference/saas-param) `metadata` параметрінде көрсетілген Marketplace тесттік кеңістіктерінің атаулары.
    * Marketplace тесттік кеңістіктеріне кіру қажет болатын пайдаланушының электрондық поштасы.
 
-{include(/kz/_includes/_saas_add_update.md)[tags=test_service]}
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/services/marketplace) VK Cloud жеке кабинетінің **Қолданбалар дүкені** бөліміне.
+1. **Барлық шешімдер** батырмасын басыңыз.
+1. Қызметіңіздің карточкасын басып, **Тарифтік жоспарлар** қойындысына өтіңіз.
+1. Әр тарифтік жоспардың конфигурациялау шебері дұрыс көрсетілетініне көз жеткізіңіз.
+1. Сервисті қосыңыз.
+1. Сервис инстансын жаңартыңыз:
+
+   1. Ағымдағы тарифтік жоспардың тарифтік опцияларының мәндерін өзгертіңіз.
+   1. Жаңа тарифтік жоспарға өтіңіз.
+
+1. Сервистің негізгі пайдаланушы сценарийлерін тексеріңіз.
+1. [Жойыңыз](/kz/applications-and-services/marketplace/instructions/pr-instance-manage#udalenie_instansa_servisa) сервис инстансын.
+
 
 1. Қажет болса, сервис конфигурациясына өзгерістер енгізіңіз:
 
@@ -358,7 +736,7 @@ Marketplace брокермен және SaaS-қосымшасымен өзара
 
 1. Егер тестілеу және отладка кезеңіне сервис конфигурациясында құнның тесттік мәндерін көрсеткен болсаңыз, `catalog_<СЕРВИС_АТАУЫ>.json` файлын өңдеп, оған нақты мәндерді көрсетіңіз.
 
-## {heading(8. Сервисді жариялаңыз)[id=saas_publish_service]}
+## 8. Сервисді жариялаңыз {params[anchor=saas_publish_service]}
 
 [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com) мекенжайына хат жіберіңіз. Хатта сервис ID-сін және оның ревизиясын көрсетіңіз.
 
@@ -366,8 +744,10 @@ Marketplace брокермен және SaaS-қосымшасымен өзара
 
 Жарияланатын сервис ревизиясы дүкеннің тесттік кеңістігінен [JSON сервис конфигурация файлында](../../../reference/saas-apps-reference/saas-param) `metadata` параметрінде көрсетілген ашық кеңістікке ауысады. Сервис осы ашық кеңістікке кіру мүмкіндігі бар барлық пайдаланушыларға қолжетімді болады.
 
-{note:warn}
+<warn>
+
+
 
 Ашық кеңістіктерде сервисдің соңғы жарияланған ревизиясы ғана қолжетімді.
 
-{/note}
+</warn>

@@ -1,234 +1,309 @@
-# {heading(API эндпоинттері)[id=rest-api-endpoints]}
+# API эндпоинттері {params[number=1;position=prefix;anchor=rest-api-endpoints]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Жеке кабинетте API-ның қолжетімді эндпоинттерінің мекенжайларын көре аласыз.{ifdef(public)} Эндпоинттердің тізімі мен мекенжайлары {linkto(../../../account/concepts/regions#tools-account-concepts-regions)[text=өңірлер]} бойынша ерекшеленеді.
 
-{var(cloud)} қызметімен API арқылы жұмыс істеу үшін {linkto(../enable-api#rest-api-enable)[text=API бойынша қолжетімділікті белсендіріңіз]}. Қызметтермен жұмыс істеу туралы толығырақ {linkto(../../api-spec#tools-api-spec)[text=%text]} бөлімінде оқыңыз.{/ifdef}
+<info>
 
-## {heading(Эндпоинттер тізімін көру)[id=rest-api-endpoints-list]}
 
-{ifdef(public)}
-Тізім пайдаланушылардың {linkto(../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions)[text=рөліне]} қарамастан барлық пайдаланушыларға қолжетімді.
-{/ifdef}
+Жасанды интеллект көмегімен аударылған мақала.
 
-Эндпоинттер тізімін көру үшін{ifdef(public)} сіздің өңіріңіз үшін{/ifdef}:
+</info>
 
-{tabs}
+Жеке кабинетте API-ның қолжетімді эндпоинттерінің мекенжайларын көре аласыз. Эндпоинттердің тізімі мен мекенжайлары [өңірлер](../../../account/concepts/regions#tools-account-concepts-regions) бойынша ерекшеленеді.
 
-{tab(Жеке кабинет)}
+VK Cloud қызметімен API арқылы жұмыс істеу үшін [API бойынша қолжетімділікті белсендіріңіз](../enable-api#rest-api-enable). Қызметтермен жұмыс істеу туралы толығырақ [API спецификациясы](../../api-spec#tools-api-spec) бөлімінде оқыңыз.
 
-1. {ifdef(public)}[Өтіңіз](https://kz.cloud.vk.kz/app/){/ifdef}{ifndef(public)}{linkto(../../../account/instructions/lk-entry#tools-account-lk-entry)[text=Өтіңіз]}{/ifndef} {var(cloud)} жеке кабинетіне.
+## Эндпоинттер тізімін көру {params[number=1.1;position=prefix;anchor=rest-api-endpoints-list]}
+
+Тізім пайдаланушылардың [рөліне](../../../../access/iam/concepts/rolesandpermissions#iam-concepts-rolesandpermissions) қарамастан барлық пайдаланушыларға қолжетімді.
+
+Эндпоинттер тізімін көру үшін сіздің өңіріңіз үшін:
+
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Беттің жоғарғы жағындағы пайдаланушы атын басып, **Жоба баптаулары** тармағын таңдаңыз.
 1. **API endpoints** қойындысына өтіңіз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{ifndef(public)}
-{tab(OpenStack CLI)}
 
-1. {linkto(../../../cli/openstack-cli#tools-cli-openstack)[text=Орнатыңыз]} OpenStack клиентін және жобада аутентификациядан өтіңіз.
-1. Команданы орындаңыз:
+## Москва өңірінің эндпоинттері {params[number=1.2;position=prefix;anchor=rest-api-endpoints-msk]}
 
-   ```console
-   openstack catalog list
-   ```
-{/tab}
-{/ifndef}
+### Cloud Servers {params[number=1.2.1;position=prefix;anchor=rest-api-endpoints-iaas]}
 
-{/tabs}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Мекенжай</th>
+<th class="tableblock halign-left valign-top">Мақсаты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Nova</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru:8774/v2.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[ВМ](../../../../computing/iaas/instructions/vm#iaas-vm) басқару</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Cinder</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://public.infra.mail.ru:8776/v3/<project_id></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Дисктер](../../../../computing/iaas/instructions/volumes#iaas-volumes) және олардың снапшоттарын басқару</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Glance</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru:9292</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[ВМ образдарын](../../../../computing/iaas/instructions/images#iaas-images) басқару</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Karboii</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/infra/karboii/v1
+ ВМ және дерекқор инстанстарының [резервтік көшірмелерін](../../api-spec/backup-api#api-spec-karboii) басқару</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Manila</p></td>
+</tr>
+</tbody>
+</table>
 
-{ifdef(public)}
+<info>
 
-## {heading(Москва өңірінің эндпоинттері)[id=rest-api-endpoints-msk]}
 
-### {heading(Cloud Servers)[id=rest-api-endpoints-iaas]}
+Жеке кабинетте Cloud Logging эндпоинті (https://mcs.mail.ru/cloudlogs/v1/logs) көрсетілмеген — ол [ВМ логтарын жинауға](../../api-spec/logging#api-spec-logging) мүмкіндік береді.
 
-[cols="1,2,2", options="header"]
-|===
+</info>
 
-|Эндпоинт
-|Мекенжай
-|Мақсаты
+<details>
+<summary>Қалған эндпоинттер</summary>
 
-|Nova
-|https://infra.mail.ru:8774/v2.1
-|{linkto(../../../../computing/iaas/instructions/vm#iaas-vm)[text=ВМ]} басқару
 
-|Cinder
-|https://public.infra.mail.ru:8776/v3/<project_id>
-|{linkto(../../../../computing/iaas/instructions/volumes#iaas-volumes)[text=Дисктер]} және олардың снапшоттарын басқару
+### Managed Containers {params[number=1.2.2;position=prefix;anchor=rest-api-endpoints-k8s]}
 
-|Glance
-|https://infra.mail.ru:9292
-|{linkto(../../../../computing/iaas/instructions/images#iaas-images)[text=ВМ образдарын]} басқару
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Мекенжай</th>
+<th class="tableblock halign-left valign-top">Мақсаты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Magnum</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://msk.cloud.vk.ru/infra/kubernetes/v1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed Containers қызметіндегі [бірінші буын](../../../../kubernetes/k8s#k8s-k8s) Kubernetes кластерлерін басқару</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed Kubernetes</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://msk.cloud.vk.ru/infra/container/managed-kubernetes/v1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed Containers қызметіндегі [екінші буын](../../../../kubernetes/mk8s#mk8s-k8s) Kubernetes кластерлерін басқару</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Magnum-addons</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/infra/container/addons</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed Containers қызметінің [аддондарын](../../../../kubernetes/k8s/instructions/addons#k8s-addons) басқару</p></td>
+</tr>
+</tbody>
+</table>
 
-|Karboii
-|https://mcs.mail.ru/infra/karboii/v1
- ВМ және дерекқор инстанстарының {linkto(../../api-spec/backup-api#api-spec-karboii)[text=резервтік көшірмелерін]} басқару
+### Cloud Networks {params[number=1.2.3;position=prefix;anchor=rest-api-endpoints-network]}
 
-|Manila
-|https://public.infra.mail.ru:8786/v2/<project_id>
-|{linkto(../../../../computing/iaas/instructions/fs-manage#iaas-fs-manage)[text=Файлдық сақтау құрылғыларын]} басқару
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Мекенжай</th>
+<th class="tableblock halign-left valign-top">Мақсаты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Neutron</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru:9696</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жалпыға қолжетімді DNS-зоналар мен жүктеме теңгерушілерін қоспағанда, [text=желілік инфрақұрылымы]}[Жүктеме теңгерушілерін](../../../../networks/vnet#vnet) объектілерінің барлығын басқару</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Octavia</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://public.infra.mail.ru:9876</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">{linkto(../../../../networks/balancing/instructions/manage-lb) басқару</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Publicdns</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/public-dns</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жалпыға қолжетімді [DNS-зоналарды](../../../../networks/dns/instructions/publicdns#dns-publicdns) басқару</p></td>
+</tr>
+</tbody>
+</table>
 
-|===
+### Cloud Databases {params[number=1.2.4;position=prefix;anchor=rest-api-endpoints-dbaas]}
 
-{note:info}
-Жеке кабинетте Cloud Logging эндпоинті (https://mcs.mail.ru/cloudlogs/v1/logs) көрсетілмеген — ол {linkto(../../api-spec/logging#api-spec-logging)[text=ВМ логтарын жинауға]} мүмкіндік береді.
-{/note}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Мекенжай</th>
+<th class="tableblock halign-left valign-top">Мақсаты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Trove</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://msk.cloud.vk.ru/infra/database/v1.0/<project_id></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Дерекқорларды](../../../../dbs/dbaas#dbaas-dbaas) басқару</p></td>
+</tr>
+</tbody>
+</table>
 
-{cut(Қалған эндпоинттер)}
+### VK Object Storage {params[number=1.2.5;position=prefix;anchor=rest-api-endpoints-s3]}
 
-### {heading(Managed Containers)[id=rest-api-endpoints-k8s]}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Мекенжай</th>
+<th class="tableblock halign-left valign-top">Мақсаты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">VK Object Storage домені</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://hb.ru-msk.vkcloud-storage.ru/</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[VK Object Storage](../../api-spec/s3-rest-api#api-spec-s3) басқару</p></td>
+</tr>
+</tbody>
+</table>
 
-[cols="1,2,2", options="header"]
-|===
+### Cloud ML Platform {params[number=1.2.6;position=prefix;anchor=rest-api-endpoints-ml]}
 
-|Эндпоинт
-|Мекенжай
-|Мақсаты
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Мекенжай</th>
+<th class="tableblock halign-left valign-top">Мақсаты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Mlplatform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://msk.cloud.vk.ru/infra/mlplatform</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Cloud ML Platform](../../../../ml/mlplatform#mlplatform) басқару</p></td>
+</tr>
+</tbody>
+</table>
 
-|Magnum
-|https://msk.cloud.vk.ru/infra/kubernetes/v1
-|Managed Containers қызметіндегі {linkto(../../../../kubernetes/k8s#k8s-k8s)[text=бірінші буын]} Kubernetes кластерлерін басқару
+### Қызметтермен байланыстырылмаған эндпоинттер {params[number=1.2.7;position=prefix;anchor=rest-api-endpoints-other]}
 
-|Managed Kubernetes
-|https://msk.cloud.vk.ru/infra/container/managed-kubernetes/v1
-|Managed Containers қызметіндегі {linkto(../../../../kubernetes/mk8s#mk8s-k8s)[text=екінші буын]} Kubernetes кластерлерін басқару
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Эндпоинт</th>
+<th class="tableblock halign-left valign-top">Мекенжай</th>
+<th class="tableblock halign-left valign-top">Мақсаты</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Audit</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/auditlogs/v1/<project_id></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жобадағы пайдаланушылар әрекеттерінің статистикасын жинау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Barbican</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://public.infra.mail.ru:9311</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Құпиясөздерді (SSH-кілттерін, Keystone токендерін, TLS сертификаттарын) қорғалған түрде сақтау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Keystone</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru/infra/identity/v3/</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жоба пайдаланушыларын басқару, [токендер](../case-keystone-token#rest-api-keystone-token) негізінде пайдаланушыларды авторизациялау</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Quota-manager</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://mcs.mail.ru/quota-manager</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Жобаның [квоттарын](../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits) көру</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Heat</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">https://infra.mail.ru:8004/v1/<project_id></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Бұлттық қызметтердің оркестрациясы (эндпоинт ескірген)</p></td>
+</tr>
+</tbody>
+</table>
 
-|Magnum-addons
-|https://mcs.mail.ru/infra/container/addons
-|Managed Containers қызметінің {linkto(../../../../kubernetes/k8s/instructions/addons#k8s-addons)[text=аддондарын]} басқару
+<info>
 
-|===
 
-### {heading(Cloud Networks)[id=rest-api-endpoints-network]}
+Жеке кабинетте Service Users эндпоинті (https://msk.cloud.vk.ru/service-users/) көрсетілмеген — ол [сервистік тіркелгілерді](../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts) басқаруға мүмкіндік береді.
 
-[cols="1,2,2", options="header"]
-|===
+</info>
+</details>
 
-|Эндпоинт
-|Мекенжай
-|Мақсаты
-
-|Neutron
-|https://infra.mail.ru:9696
-|Жалпыға қолжетімді DNS-зоналар мен жүктеме теңгерушілерін қоспағанда, [text=желілік инфрақұрылымы]}{linkto(../../../../networks/vnet#vnet) объектілерінің барлығын басқару
-
-|Octavia
-|https://public.infra.mail.ru:9876
-|{linkto(../../../../networks/balancing/instructions/manage-lb#balancing-manage-lb)[text=Жүктеме теңгерушілерін]} басқару
-
-|Publicdns
-|https://mcs.mail.ru/public-dns
-|Жалпыға қолжетімді {linkto(../../../../networks/dns/instructions/publicdns#dns-publicdns)[text=DNS-зоналарды]} басқару
-
-|===
-
-### {heading(Cloud Databases)[id=rest-api-endpoints-dbaas]}
-
-[cols="1,2,2", options="header"]
-|===
-
-|Эндпоинт
-|Мекенжай
-|Мақсаты
-
-|Trove
-|https://msk.cloud.vk.ru/infra/database/v1.0/<project_id>
-|{linkto(../../../../dbs/dbaas#dbaas-dbaas)[text=Дерекқорларды]} басқару
-
-|===
-
-### {heading({var(s3)})[id=rest-api-endpoints-s3]}
-
-[cols="1,2,2", options="header"]
-|===
-
-|Эндпоинт
-|Мекенжай
-|Мақсаты
-
-|{var(s3)} домені
-|https://hb.ru-msk.vkcloud-storage.ru/
-|{linkto(../../api-spec/s3-rest-api#api-spec-s3)[text={var(s3)}]} басқару
-
-|===
-
-### {heading(Cloud ML Platform)[id=rest-api-endpoints-ml]}
-
-[cols="1,2,2", options="header"]
-|===
-
-|Эндпоинт
-|Мекенжай
-|Мақсаты
-
-|Mlplatform
-|https://msk.cloud.vk.ru/infra/mlplatform
-|{linkto(../../../../ml/mlplatform#mlplatform)[text=Cloud ML Platform]} басқару
-
-|===
-
-### {heading(Қызметтермен байланыстырылмаған эндпоинттер)[id=rest-api-endpoints-other]}
-
-[cols="1,2,2", options="header"]
-|===
-
-|Эндпоинт
-|Мекенжай
-|Мақсаты
-
-|Audit
-|https://mcs.mail.ru/auditlogs/v1/<project_id>
-|Жобадағы пайдаланушылар әрекеттерінің статистикасын жинау
-
-|Barbican
-|https://public.infra.mail.ru:9311
-|Құпиясөздерді (SSH-кілттерін, Keystone токендерін, TLS сертификаттарын) қорғалған түрде сақтау
-
-|Keystone
-|https://infra.mail.ru/infra/identity/v3/
-|Жоба пайдаланушыларын басқару, {linkto(../case-keystone-token#rest-api-keystone-token)[text=токендер]} негізінде пайдаланушыларды авторизациялау
-
-|Quota-manager
-|https://mcs.mail.ru/quota-manager
-|Жобаның {linkto(../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=квоттарын]} көру
-
-|Heat
-|https://infra.mail.ru:8004/v1/<project_id>
-|Бұлттық қызметтердің оркестрациясы (эндпоинт ескірген)
-
-|===
-
-{note:info}
-Жеке кабинетте Service Users эндпоинті (https://msk.cloud.vk.ru/service-users/) көрсетілмеген — ол {linkto(../../../../access/iam/concepts/service-accounts#iam-concepts-service-accounts)[text=сервистік тіркелгілерді]} басқаруға мүмкіндік береді.
-{/note}
-
-{/cut}
-{/ifdef}
-
-## {heading(Project ID алу)[id=rest-api-endpoints-get-project-id]}
+## Project ID алу {params[number=1.3;position=prefix;anchor=rest-api-endpoints-get-project-id]}
 
 Кейбір эндпоинттердің мекенжайларында `<project_id>` айнымалысы бар. Сұраныс жасағанда бұл айнымалыны ағымдағы жобаның Project ID мәніне ауыстырыңыз.
 
-Project ID жеке кабинеттегі {linkto(../../../account/instructions/project-settings/manage#project-pid-view)[text=жоба идентификаторына]} сәйкес келмейді. Бұл конфигурациялық файлдарда қолданылатын тағы бір идентификатор:
+Project ID жеке кабинеттегі [жоба идентификаторына](../../../account/instructions/project-settings/manage#project-pid-view) сәйкес келмейді. Бұл конфигурациялық файлдарда қолданылатын тағы бір идентификатор:
 
 - `openrc.sh` файлында `OS_PROJECT_ID` айнымалысының мәні ретінде. Бұл файл OpenStack CLI немесе cURL сияқты қосымша құралдар арқылы жұмыс істеу үшін қажет.
 - `vkcs_provider.tf` файлында `project_id` параметрінің мәні ретінде. Бұл файл Terraform арқылы жұмыс істеу үшін қажет.
 
 Жоба үшін Project ID мәнін алу үшін:
 
-1. [Өтіңіз](https://kz.cloud.vk.kz/app/) {var(cloud)} жеке кабинетіне.
+1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті жобаны жеке кабинет бетінің жоғарғы жағындағы тізімнен таңдап ашыңыз.
 1. Беттің жоғарғы жағындағы пайдаланушы атын басып, **Жоба баптаулары** тармағын таңдаңыз.
 1. **API бойынша қолжетімділік** қойындысын немесе **Terraform** қойындысын ашыңыз.
 
    Мән екі қойындыда да қолжетімді, тиісінше **Project ID** және **Project ID / tenant_id** тақырыптарының астында.
-   {ifdef(public)}
 
-   {note:info}
+   <info>
+
+   
    **API бойынша қолжетімділік** қойындысында **Project ID** мәні API бойынша қолжетімділік белсендірілген жағдайда көрсетіледі.
-   {/note}
+   
 
-   {/ifdef}
+   </info>
+
+   

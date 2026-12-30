@@ -1,15 +1,24 @@
-# {heading(CUDA компоненттерін орнату)[id=gpu-instructions-cuda-install]}
+# CUDA компоненттерін орнату {params[number=1;position=prefix;anchor=gpu-instructions-cuda-install]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-{note:info}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+<info>
+
+
 
 Бұл бөлімде тек [NVIDIA CUDA репозиторийінен](https://developer.download.nvidia.com/compute/cuda/repos/) CUDA Toolkit, CUDA Runtime, CUDA Libraries және cuDNN компоненттері орнатылады және жаңартылады. Сондай-ақ [басқа қажетті компоненттерді](https://docs.nvidia.com/cuda/cuda-installation-guide-linux/#meta-packages) қосуға болады.
 
-{/note}
+</info>
 
-1. GPU бар ВМ-ге {linkto(../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect)[text=қосылыңыз]} немесе бұрын жасалмаған болса, жаңасын {linkto(../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=жасаңыз]}.
-1. Бұрын орнатылмаған болса, GPU драйверін {linkto(../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux)[text=орнатыңыз]}.
+1. GPU бар ВМ-ге [қосылыңыз](../../../../../computing/iaas/instructions/vm/vm-connect#iaas-vm-connect) немесе бұрын жасалмаған болса, жаңасын [жасаңыз](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create).
+1. Бұрын орнатылмаған болса, GPU драйверін [орнатыңыз](../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux).
 1. CUDA Toolkit, CUDA Runtime, CUDA Libraries және cuDNN орнатылғанын тексеріңіз:
 
    - CUDA Toolkit:
@@ -28,23 +37,28 @@
 
       - `libcudart.so` — CUDA Runtime.
       - `libcublas.so` — CUDA Libraries.
-      - `libcuda.so` — драйвер кітапханасы. Драйвер дұрыс орнатылған болса, ол көрсетілуі тиіс. Драйвердің бар-жоғын {linkto(../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux)[text=%text]} бөлімінде тексеруге немесе қайта орнатуға болады.
+      - `libcuda.so` — драйвер кітапханасы. Драйвер дұрыс орнатылған болса, ол көрсетілуі тиіс. Драйвердің бар-жоғын [Linux-жүйесіне арналған GPU драйверін орнату](../../driver-install/gpu-linux#gpu-instructions-driver-install-gpu-linux) бөлімінде тексеруге немесе қайта орнатуға болады.
       - `libcudnn.so` — cuDNN.
 
       Егер кітапханалардың бірі көрсетілмесе, тиісті компонент жүйеде орнатылмаған.
 
-   Егер барлық қажетті компоненттер орнатылған, бірақ олардың нұсқасы қажеттіден төмен болса, {linkto(../update#gpu-instructions-cuda-update)[text=%text]} бөліміне өтіңіз.
+   Егер барлық қажетті компоненттер орнатылған, бірақ олардың нұсқасы қажеттіден төмен болса, [CUDA компоненттерін жаңарту](../update#gpu-instructions-cuda-update) бөліміне өтіңіз.
 
    Егер компоненттердің бірі орнатылмаған болса, сценарийлердің бірін таңдаңыз:
 
-   - Тек жетіспейтін компоненттерді, бұрыннан орнатылғандармен бірдей нұсқада орнатыңыз. Бұл тәсілді бұрыннан орнатылған нұсқалар сіздің тапсырмаларыңызға сай келсе пайдаланыңыз. Қажет болса, оларды кейін {linkto(../update#gpu-instructions-cuda-update)[text=жаңартуға]} болады.
-   - Барлық компоненттерді толығымен қайта орнатыңыз. Бұл үшін алдымен барлық компоненттерді толығымен {linkto(../uninstall#gpu-instructions-cuda-uninstall)[text=жойыңыз]}, содан кейін орнатуға қайта оралыңыз. Бұл тәсілді нұсқаны төмендету немесе таза орнату қажет болғанда пайдаланыңыз.
+   - Тек жетіспейтін компоненттерді, бұрыннан орнатылғандармен бірдей нұсқада орнатыңыз. Бұл тәсілді бұрыннан орнатылған нұсқалар сіздің тапсырмаларыңызға сай келсе пайдаланыңыз. Қажет болса, оларды кейін [жаңартуға](../update#gpu-instructions-cuda-update) болады.
+   - Барлық компоненттерді толығымен қайта орнатыңыз. Бұл үшін алдымен барлық компоненттерді толығымен [жойыңыз](../uninstall#gpu-instructions-cuda-uninstall), содан кейін орнатуға қайта оралыңыз. Бұл тәсілді нұсқаны төмендету немесе таза орнату қажет болғанда пайдаланыңыз.
 
 1. [NVIDIA CUDA репозиторийінен](https://developer.download.nvidia.com/compute/cuda/repos/) CUDA Toolkit, CUDA Runtime, CUDA Libraries және cuDNN орнатыңыз. Ол үшін:
 
-   {tabs}
-
-   {tab(Ubuntu/Debian)}
+   <tabs>
+   <tablist>
+   <tab>Ubuntu/Debian</tab>
+   <tab>Red Hat Enterprise Linux</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Дистрибутив нұсқасын анықтаңыз:
 
@@ -95,9 +109,12 @@
          cudnn9-cuda-<МАЖОР_НҰСҚА>-<МИНОР_НҰСҚА>
       ```
 
-   {/tab}
-
-   {tab(Red Hat Enterprise Linux)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Дистрибутивіңіз негізделген Red Hat Enterprise Linux нұсқасын анықтаңыз:
 
@@ -146,9 +163,10 @@
          cudnn9-cuda-<МАЖОР_НҰСҚА>-<МИНОР_НҰСҚА>
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. CUDA Toolkit жұмысқа қабілеттілігін тексеріңіз:
 

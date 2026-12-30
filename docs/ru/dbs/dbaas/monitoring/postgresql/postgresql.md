@@ -1,24 +1,24 @@
-# {heading(Мониторинг PostgreSQL)[id=dbaas-monitoring-postgresql]}
+# Мониторинг PostgreSQL {params[number=1;position=prefix;anchor=dbaas-monitoring-postgresql]}
 
-## {heading(Просмотр данных мониторинга)[id=dbaas-monitoring-postgresql-monitoring-data]}
+## Просмотр данных мониторинга {params[number=1.1;position=prefix;anchor=dbaas-monitoring-postgresql-monitoring-data]}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных → Инстансы баз данных**.
 1. Нажмите на имя узла инстанса БД.
 1. Перейдите на вкладку **Мониторинг**.
 
-Будет выведено несколько {linkto(#dbaas-monitoring-postgresql-metrics)[text=счетчиков и графиков]}:
+Будет выведено несколько [счетчиков и графиков](#dbaas-monitoring-postgresql-metrics):
 
 - Счетчики отражают текущее значение метрик.
 - Графики отражают динамику изменения значений метрик в рамках определенного временного периода.
 
 На счетчиках и графиках отображаются данные за указанный период. По умолчанию — 12 часов.
 
-## {heading(Добавление данных мониторинга БД в свои графики)[id=dbaas-monitoring-postgresql-add-monitoring-data]}
+## Добавление данных мониторинга БД в свои графики {params[number=1.2;position=prefix;anchor=dbaas-monitoring-postgresql-add-monitoring-data]}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, где находится нужный инстанс БД.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный инстанс БД.
 1. Перейдите в раздел **Базы данных → Инстансы баз данных**.
 1. Нажмите на имя узла инстанса БД.
 1. Перейдите на вкладку **Мониторинг**.
@@ -31,118 +31,126 @@
     1. Раскройте раздел, на который добавлен счетчик или график.
     1. Убедитесь, что в разделе есть добавленный счетчик или график.
 
-{ifndef(private-pg, private-pg-pdf)}
-## {heading(Доступные метрики мониторинга)[id=dbaas-monitoring-postgresql-metrics]}
-{/ifndef}
+## Доступные метрики мониторинга {params[number=1.3;position=prefix;anchor=dbaas-monitoring-postgresql-metrics]}
 
-{ifdef(private-pg, private-pg-pdf)}
-## {heading(Доступные метрики мониторинга PostgreSQL, Postgres Pro Standard, Postgres Pro Enterprise)[id=dbaas-monitoring-postgresql-metrics]}
-{/ifdef}
 
-### {heading(Счетчики)[id=dbaas-monitoring-postgresql-counters]}
+### Счетчики {params[number=1.3.1;position=prefix;anchor=dbaas-monitoring-postgresql-counters]}
+Метрики CPU
 
-{ifndef(private-pdf,private-pg-pdf)}Метрики CPU{/ifndef}
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Current IOWait**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процент от общего количества ресурсов процессора узла, затраченных на ожидание завершения операций ввода-вывода</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Current CPU**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процент времени, в течение которого процессор узла обеспечивает работу инстанса БД и связанной с ним инфраструктуры</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**RAM Used**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процент занятой памяти от общего количества памяти на узле</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Free connections**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процент доступных подключений от общего числа</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**PostgreSQL Uptime**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Время непрерывной работы БД без перезагрузки или остановки в секундах</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Replication lag**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Время отставания реплики от источника репликации в секундах. Эта метрика показывается только при просмотре данных мониторинга узлов-реплик</p></td>
+</tr>
+</tbody>
+</table>
 
-{ifdef(private-pdf,private-pg-pdf)}
-{caption(Таблица {counter(table)[id=numb_tab_postgresql-counters-cpu]} — Метрики CPU)[align=right;position=above;id=tab_postgresql-counters-cpu;number={const(numb_tab_postgresql-counters-cpu)}]}
-{/ifdef}
-[cols="1,3"]
-|===
-|**Current IOWait**
-|Процент от общего количества ресурсов процессора узла, затраченных на ожидание завершения операций ввода-вывода
+### Графики {params[number=1.3.2;position=prefix;anchor=dbaas-monitoring-postgresql-graph]}
+Нагрузка на CPU
 
-|**Current CPU**
-|Процент времени, в течение которого процессор узла обеспечивает работу инстанса БД и связанной с ним инфраструктуры
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Database size**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Объем данных, хранящихся в БД, включая таблицы, индексы, представления и другие объекты</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**CPU IOWait**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процент от общего количества ресурсов процессора узла, затраченных на ожидание завершения операций ввода-вывода</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**CPU User**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процент времени, в течение которого процессор узла обеспечивает работу инстанса БД и связанной с ним инфраструктуры</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**RAM Used**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процент занятой памяти от общего количества памяти на узле</p></td>
+</tr>
+</tbody>
+</table>
+Нагрузка на базу данных
 
-|**RAM Used**
-|Процент занятой памяти от общего количества памяти на узле
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Fetch Data (Select)**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Интенсивность чтения из базы данных: количество строк, извлеченных в ходе выполнения запросов, в секунду</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Returned Data**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Интенсивность ответов от базы данных: количество строк, возвращенных в результате выполнения запросов, в секунду</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Update Data**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Интенсивность обновления данных в базе данных: количество строк, измененное запросами `UPDATE`, в секунду</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Insert Data**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Интенсивность вставки данных в базу данных: количество строк, вставленное запросами `INSERT`, в секунду</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Deleted Data**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Интенсивность удаления данных из базы данных: количество строк, удаленное запросами `DELETE`, в секунду</p></td>
+</tr>
+</tbody>
+</table>
+Нагрузка на дисковую подсистему
 
-|**Free connections**
-|Процент доступных подключений от общего числа
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Disk Read Time**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Время, затраченное на операции чтения с диска, в секундах</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Disk Write Time**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Время, затраченное на операции записи на диск, в секундах</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">**Disk used**</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Процент использованного дискового пространства от общего объема на узле. Отображаются столбчатые диаграммы заполненности некоторых разделов, например связанных с PostgreSQL и журналом транзакций WAL</p></td>
+</tr>
+</tbody>
+</table>
 
-|**PostgreSQL Uptime**
-|Время непрерывной работы БД без перезагрузки или остановки в секундах
-
-|**Replication lag**
-|Время отставания реплики от источника репликации в секундах. Эта метрика показывается только при просмотре данных мониторинга узлов-реплик
-|===
-{ifdef(private-pdf,private-pg-pdf)}
-{/caption}
-{/ifdef}
-
-### {heading(Графики)[id=dbaas-monitoring-postgresql-graph]}
-
-{ifndef(private-pdf,private-pg-pdf)}Нагрузка на CPU{/ifndef}
-
-{ifdef(private-pdf,private-pg-pdf)}
-{caption(Таблица {counter(table)[id=numb_tab_clickhouse-graph-cpu]} — Нагрузка на CPU)[align=right;position=above;id=tab_clickhouse-graph-cpu;number={const(numb_tab_clickhouse-graph-cpu)}]}
-{/ifdef}
-[cols="1,3"]
-|===
-|**Database size**
-|Объем данных, хранящихся в БД, включая таблицы, индексы, представления и другие объекты
-
-|**CPU IOWait**
-|Процент от общего количества ресурсов процессора узла, затраченных на ожидание завершения операций ввода-вывода
-
-|**CPU User**
-|Процент времени, в течение которого процессор узла обеспечивает работу инстанса БД и связанной с ним инфраструктуры
-
-|**RAM Used**
-|Процент занятой памяти от общего количества памяти на узле
-|===
-{ifdef(private-pdf,private-pg-pdf)}
-{/caption}
-{/ifdef}
-
-{ifndef(private-pdf,private-pg-pdf)}Нагрузка на базу данных{/ifndef}
-
-{ifdef(private-pdf,private-pg-pdf)}
-{caption(Таблица {counter(table)[id=numb_tab_clickhouse-graph-db]} — Нагрузка на базу данных)[align=right;position=above;id=tab_clickhouse-graph-db;number={const(numb_tab_clickhouse-graph-db)}]}
-{/ifdef}
-[cols="1,3"]
-|===
-|**Fetch Data (Select)**
-|Интенсивность чтения из базы данных: количество строк, извлеченных в ходе выполнения запросов, в секунду
-
-|**Returned Data**
-|Интенсивность ответов от базы данных: количество строк, возвращенных в результате выполнения запросов, в секунду
-
-|**Update Data**
-|Интенсивность обновления данных в базе данных: количество строк, измененное запросами `UPDATE`, в секунду
-
-|**Insert Data**
-|Интенсивность вставки данных в базу данных: количество строк, вставленное запросами `INSERT`, в секунду
-
-|**Deleted Data**
-|Интенсивность удаления данных из базы данных: количество строк, удаленное запросами `DELETE`, в секунду
-|===
-{ifdef(private-pdf,private-pg-pdf)}
-{/caption}
-{/ifdef}
-
-{ifndef(private-pdf,private-pg-pdf)}Нагрузка на дисковую подсистему{/ifndef}
-
-{ifdef(private-pdf,private-pg-pdf)}
-{caption(Таблица {counter(table)[id=numb_tab_clickhouse-graph-disk]} — Нагрузка на дисковую подсистему)[align=right;position=above;id=tab_clickhouse-graph-disk;number={const(numb_tab_clickhouse-graph-disk)}]}
-{/ifdef}
-[cols="1,3"]
-|===
-|**Disk Read Time**
-|Время, затраченное на операции чтения с диска, в секундах
-
-|**Disk Write Time**
-|Время, затраченное на операции записи на диск, в секундах
-
-|**Disk used**
-|Процент использованного дискового пространства от общего объема на узле. Отображаются столбчатые диаграммы заполненности некоторых разделов, например связанных с PostgreSQL и журналом транзакций WAL
-|===
-{ifdef(private-pdf,private-pg-pdf)}
-{/caption}
-{/ifdef}
-
-{ifdef(public)}
-## {heading(Использование сведений мониторинга)[id=dbaas-monitoring-postgresql-using-monitoring-data]}
+## Использование сведений мониторинга {params[number=1.4;position=prefix;anchor=dbaas-monitoring-postgresql-using-monitoring-data]}
 
 Высокие показатели утилизации CPU и оперативной памяти, нагрузки на дисковую подсистему, а также интенсивная или неравномерная нагрузка на базу данных свидетельствуют о высокой нагрузке на узлы или о неоптимальных индексах и запросах.
 
@@ -162,9 +170,8 @@
 
 Оптимизируйте использование ресурсов:
 
-- {linkto(../../instructions/db-config#dbaas-db-config)[text=Увеличите значение параметра]} `max_connections`.
+- [Увеличите значение параметра](../../instructions/db-config#dbaas-db-config) `max_connections`.
 - Оптимизируйте запросы так, чтобы не было длинных транзакций.
 - Используйте [PgBouncer](https://www.pgbouncer.org/) для уменьшения нагрузки на сервер и оптимизации использование ресурсов.
 
 При возникновении проблем, связанных с отставанием реплики, обратитесь к официальной документации [Patroni](https://patroni.readthedocs.io/en/latest/replication_modes.html) и [PostgreSQL](https://www.postgresql.org/docs/current/warm-standby.html#STREAMING-REPLICATION).
-{/ifdef}

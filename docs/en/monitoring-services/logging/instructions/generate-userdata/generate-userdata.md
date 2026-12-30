@@ -6,9 +6,13 @@ The following credentials are used to record logs to the Cloud Logging service:
 
 To generate the credentials for the service:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en) your VK Cloud management console.
 1. Go to **Monitoring** → **Logging**.
@@ -17,6 +21,5 @@ To generate the credentials for the service:
 1. Click the **Generate** button.
 1. Save the received credentials.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

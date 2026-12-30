@@ -1,8 +1,12 @@
 ## Starting a cluster
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired cluster is located.
@@ -12,15 +16,18 @@
    - Click ![ ](/en/assets/more-icon.svg "inline") for the desired cluster and select **Launch**.
 1. Confirm the operation.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Stopping a cluster
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired cluster is located.
@@ -30,42 +37,56 @@
    - Click ![ ](/en/assets/more-icon.svg "inline") for the desired cluster and select **Stop**.
 1. Confirm the operation.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Retrieving cluster information
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired cluster is located.
 1. Go to the **ML Platform** → **Spark in k8s** section.
 1. Click the name of the desired cluster.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Changing the virtual machine type for master nodes
 
-{note:warn}The virtual machine type can only be changed when the cluster is running.{/note}
+<warn>
+
+The virtual machine type can only be changed when the cluster is running.
+
+</warn>
 
 The process is described in detail in the [Cluster Node Scaling](/en/kubernetes/mk8s/concepts/scale) section.
 
 ## Connecting to a cluster
 
-{note:warn}Do not use the kubectl configuration file and key pair to connect to the cluster.{/note}
+<warn>
+
+Do not use the kubectl configuration file and key pair to connect to the cluster.
+
+</warn>
 
 To connect to the cluster, use access tokens in the VK Cloud management console or the Cloud ML Platform library. The token creation process is described in detail in the [Authentication and authorization](/ru/ml/spark-to-k8s/ml-platform-library/authz "change-lang") or in the [Working with tokens](/en/ml/spark-to-k8s/instructions/tokens) section.
 
 ## Deleting a Cluster
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
 
-{tab(Management console)}
+
 
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) where the desired cluster is located.
@@ -75,6 +96,5 @@ To connect to the cluster, use access tokens in the VK Cloud management console 
    - Click ![ ](/en/assets/more-icon.svg "inline") for the desired cluster and select **Delete**.
 1. Confirm the operation.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

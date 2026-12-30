@@ -1,24 +1,21 @@
-# {heading(Жизненный цикл объектов в бакете)[id=s3-instructions-manage-lifecycle]}
+# Жизненный цикл объектов в бакете {params[number=1;position=prefix;anchor=s3-instructions-manage-lifecycle]}
 
-Чтобы настроить правила {linkto(../../concepts/lifecycle#s3-concepts-lifecycle)[text=жизненного цикла]} (lifecycle):
+Чтобы настроить правила [жизненного цикла](../../concepts/lifecycle#s3-concepts-lifecycle) (lifecycle):
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>AWS CLI</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
 
-{ifdef(public)}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет {var(cloud)}.
 
-{/ifdef}
+1. [Перейдите](https://msk.cloud.vk.ru/app) в личный кабинет VK Cloud.
 
-{ifdef(s3,s3-pdf)}
 
-1. {linkto(../iamo/iamo-auth#s3-instructions-iamo-auth)[text=Войдите]} в личный кабинет IAM Only.
-
-{/ifdef}
-
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}, в котором находится нужный бакет.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), в котором находится нужный бакет.
 1. Перейдите в раздел **Object Storage** → **Бакеты**.
 1. Перейдите в настройки бакета одним из способов:
 
@@ -27,9 +24,16 @@
 
 1. Перейдите на вкладку **Жизненный цикл**. Выполните необходимую операцию с правилами.
 
-   {tabs}
-
-   {tab(Добавить)}
+   <tabs>
+   <tablist>
+   <tab>Добавить</tab>
+   <tab>Редактировать</tab>
+   <tab>Включить или выключить</tab>
+   <tab>Удалить</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. Откройте форму добавления правил одним из способов.
 
@@ -62,9 +66,12 @@
    1. Чтобы добавить в форму еще одно правило, нажмите кнопку ![plus-icon](../../assets/plus-icon.svg "inline") **Добавить правило** и задайте его параметры так же, как описано выше.
    1. Нажмите кнопку **Сохранить**.
 
-   {/tab}
-
-   {tab(Редактировать)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Откройте форму редактирования правила одним из способов:
 
@@ -97,37 +104,55 @@
    1. Чтобы добавить в форму еще одно правило, нажмите кнопку ![plus-icon](../../assets/plus-icon.svg "inline") **Добавить правило** и задайте его параметры так же, как описано выше.
    1. Нажмите кнопку **Сохранить**.
 
-   {/tab}
-
-   {tab(Включить или выключить)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Выберите с помощью флажка нужные правила, нажмите на кнопку **Выключить** или **Включить** и подтвердите действие.
 
-   {/tab}
-
-   {tab(Удалить)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    - Для множественного удаления выберите с помощью флажка нужные правила, нажмите кнопку **Удалить** и подтвердите действие.
    - Для удаления одного правила нажмите ![more-icon](../../assets/more-icon.svg "inline") рядом с правилом, которое нужно удалить, выберите пункт ![trash-icon](../../assets/trash-icon.svg "inline") **Удалить** и подтвердите действие.
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
+</tabpanel>
+<tabpanel>
 
-{/tab}
 
-{tab(AWS CLI)}
 
-{note:warn}
+<warn>
+
+
 Загрузка конфигурации правил с помощью `put-bucket-lifecycle-configuration` удаляет текущую конфигурацию, в том числе правила, заданные в личном кабинете.
-{/note}
 
-1. Установите и настройте {linkto(../../connect/s3-cli#s3-connect-cli)[text=AWS CLI]}, если он еще не установлен.
+</warn>
+
+1. Установите и настройте [AWS CLI](../../connect/s3-cli#s3-connect-cli), если он еще не установлен.
 1. Выполните необходимую операцию с конфигурацией правил жизненного цикла.
 
-   {tabs}
-
-   {tab(Запросить)}
+   <tabs>
+   <tablist>
+   <tab>Запросить</tab>
+   <tab>Создать</tab>
+   <tab>Редактировать</tab>
+   <tab>Удалить</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    Чтобы узнать текущую конфигурацию, выполните команду:
 
@@ -138,21 +163,20 @@
    Здесь:
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, конфигурацию правил которого нужно получить.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
    - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
    - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-     {/ifdef}
+     
 
-   {/tab}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
-   {tab(Создать)}
-
-   1. Подготовьте новый JSON-файл с {linkto(../../concepts/lifecycle#s3-concepts-lifecycle-config)[text=конфигурацией правил жизненного цикла]} одним из способов.
+   1. Подготовьте новый JSON-файл с [конфигурацией правил жизненного цикла](../../concepts/lifecycle#s3-concepts-lifecycle-config) одним из способов.
 
    1. Загрузите конфигурацию жизненного цикла:
 
@@ -164,19 +188,18 @@
 
       - `<ИМЯ_БАКЕТА>` — имя бакета, которому нужно добавить конфигурацию правил.
       - `<ИМЯ_ФАЙЛА>` — имя файла с конфигурацией правил жизненного цикла.
-        {ifdef(public)}
-      - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+      - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
          - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
          - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-        {/ifdef}
-        {ifdef(s3,s3-pdf)}
-      - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-        {/ifdef}
+        
 
-   {/tab}
-
-   {tab(Редактировать)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Сохраните текущую конфигурацию в файл:
 
@@ -187,18 +210,14 @@
       Здесь:
 
       - `<ИМЯ_БАКЕТА>` — имя бакета, конфигурацию правил которого нужно получить.
-        {ifdef(public)}
-      - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+      - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
          - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
          - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-        {/ifdef}
-        {ifdef(s3,s3-pdf)}
-      - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-        {/ifdef}
+        
       - `<ИМЯ_ФАЙЛА>` — имя файла в который будет записана текущая конфигурация правил жизненного цикла.
 
-   1. Внесите необходимые изменения в {linkto(../../concepts/lifecycle#s3-concepts-lifecycle-config)[text=конфигурацию правил жизненного цикла]}.
+   1. Внесите необходимые изменения в [конфигурацию правил жизненного цикла](../../concepts/lifecycle#s3-concepts-lifecycle-config).
    1. Загрузите конфигурацию жизненного цикла:
 
       ```console
@@ -209,19 +228,18 @@
 
       - `<ИМЯ_БАКЕТА>` — имя бакета, которому нужно добавить конфигурацию правил.
       - `<ИМЯ_ФАЙЛА>` — имя файла с конфигурацией правил жизненного цикла.
-        {ifdef(public)}
-      - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+      - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
          - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
          - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-        {/ifdef}
-        {ifdef(s3,s3-pdf)}
-      - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-        {/ifdef}
+        
 
-   {/tab}
-
-   {tab(Удалить)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    Чтобы полностью удалить все правила жизненного цикла, выполните команду:
 
@@ -232,20 +250,16 @@
    Здесь:
 
    - `<ИМЯ_БАКЕТА>` — имя бакета, конфигурацию правил которого нужно удалить.
-     {ifdef(public)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта {var(s3)}. Должен соответствовать {linkto(../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions)[text=региону]} аккаунта:
+   - `<ENDPOINT_URL>` — адрес эндпоинта VK Object Storage. Должен соответствовать [региону](../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) аккаунта:
 
       - `https://hb.vkcloud-storage.ru` или `https://hb.ru-msk.vkcloud-storage.ru` — для региона Москва;
       - `https://hb.kz-ast.vkcloud-storage.ru` — для региона Казахстан.
-     {/ifdef}
-     {ifdef(s3,s3-pdf)}
-   - `<ENDPOINT_URL>` — адрес эндпоинта с доменным именем, которое используется в вашей инсталляции {var(s3)}. Формат имени может отличаться. Чтобы узнать точный формат ссылки, обратитесь к вашему администратору.
-     {/ifdef}
+     
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

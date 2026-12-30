@@ -1,31 +1,40 @@
-# {heading(Проверка резервной копии на целостность данных)[id=backup-consistency]}
+# Проверка резервной копии на целостность данных {params[number=1;position=prefix;anchor=backup-consistency]}
 
-1. {ifdef(public)}[Перейдите](https://msk.cloud.vk.ru/app/){/ifdef}{ifndef(public)}{linkto(../../../../tools-for-using-services/account/instructions/lk-entry#tools-account-lk-entry)[text=Перейдите]}{/ifndef} в личный кабинет {var(cloud)}.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
 1. Перейдите в раздел **Cloud Backup → Резервное копирование**.
 1. Откройте нужный список резервных копий.
 
-   {tabs}
-
-   {tab(Созданные автоматически)}
+   <tabs>
+   <tablist>
+   <tab>Созданные автоматически</tab>
+   <tab>Созданные вручную</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
     1. Перейдите на вкладку **Автоматическое**.
     1. Нажмите на название нужного плана или нажмите ![ ](../../../../assets/more-icon.svg "inline") для нужного плана и выберите пункт **Просмотр резервных копий**.
     1. Нажмите для нужного инстанса на его имя или на значок ![ ](../../../../assets/right-arrow-icon.svg "inline").
 
-   {/tab}
-
-   {tab(Созданные вручную)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
     1. Перейдите на вкладку **Ручное**.
     1. Найдите нужный инстанс в списке.
     1. Нажмите на ссылку в столбце **Точки восстановления** для нужного инстанса.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Найдите нужную резервную копию в списке и нажмите для нее **Проверить** в столбце **Целостность**.
 1. Дождитесь результата проверки:
 
-   - `Подтверждена` — в копии нет ошибок и ее можно безопасно {linkto(../restore-from-backup#backup-restore)[text=восстановить]}.
-   - `Не подтверждена` — в копии найдены ошибки или несогласованные данные. Создайте новую резервную копию — {linkto(../create-backup-plan#backup-plan-create)[text=автоматически]} или {linkto(../create-backup-copy#backup-copy-create)[text=вручную]}.
+   - `Подтверждена` — проверка целостности пройдена.
+   - `Не подтверждена` — проверка выявила ошибку. Создайте новую резервную копию — [автоматически](../create-backup-plan#backup-plan-create) или [вручную](../create-backup-copy#backup-copy-create).

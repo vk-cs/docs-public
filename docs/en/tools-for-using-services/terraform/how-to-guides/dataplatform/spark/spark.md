@@ -1,8 +1,15 @@
-# {heading(Creating a Spark cluster)[id=terraform-spark]}
+# Creating a Spark cluster {params[number=1;position=prefix;anchor=terraform-spark]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-This article provides an example of creating a Spark cluster on the {var(data-p)} platform using Terraform.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+This article provides an example of creating a Spark cluster on the VK Data Platform platform using Terraform.
 
 The cluster creation uses:
 
@@ -17,16 +24,16 @@ The cluster creation uses:
 
 For a full description of the parameters, see the [Terraform provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/tree/master/docs).
 
-## {heading(Preparatory steps)[id=terraform-spark-prepare]}
+## Preparatory steps {params[number=1.1;position=prefix;anchor=terraform-spark-prepare]}
 
-1. Check the {linkto(../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits)[text=quotas]}. Make sure that the selected {linkto(../../../../account/concepts/regions#tools-account-concepts-regions)[text=region]} has enough resources to create a CDN resource. Different quotas may be configured for different regions.
+1. Check the [quotas](../../../../account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits). Make sure that the selected [region](../../../../account/concepts/regions#tools-account-concepts-regions) has enough resources to create a CDN resource. Different quotas may be configured for different regions.
 
-   If necessary, {linkto(../../../../account/instructions/project-settings/quotas#project-increase-quota)[text=increase]} the quotas.
+   If necessary, [increase](../../../../account/instructions/project-settings/quotas#project-increase-quota) the quotas.
 
-1. {linkto(../../../quick-start#terraform-quick-start)[text=Install Terraform and configure the environment]}, if this has not been done yet.
-1. Make sure that the `vkcs_provider.tf` file specifies provider version 0.7.0 or higher. If the provider version is lower, {linkto(../../../quick-start#terraform-quick-start-update)[text=update the provider]}.
+1. [Install Terraform and configure the environment](../../../quick-start#terraform-quick-start), if this has not been done yet.
+1. Make sure that the `vkcs_provider.tf` file specifies provider version 0.7.0 or higher. If the provider version is lower, [update the provider](../../../quick-start#terraform-quick-start-update).
 
-## {heading(1. Create a file with the cluster description)[id=terraform-spark-cluster-file]}
+## 1. Create a file with the cluster description {params[number=1.2;position=prefix;anchor=terraform-spark-cluster-file]}
 
 Create a Terraform configuration file `main.tf` with the following content:
 
@@ -130,47 +137,56 @@ Here:
 
 - `network_id` — the ID of the network where the cluster will be hosted. The cluster can be hosted in an existing network or in a new one. The ID can be specified in the manifest, or obtained from a data source or resource.
 
-  {cut(Examples)}
+  <details>
+  <summary>Examples</summary>
+
 
   - `network_id = vkcs_networking_network.default.id`: the cluster will be hosted in a new network that will be created by the `vkcs_networking_network` resource. The resource will be created later.
   - `network_id = data.vkcs_networking_network.default.id`: the cluster will be hosted in an existing network; its ID is taken from the `vkcs_networking_network` data source. The data source will be created later.
-  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: the cluster will be hosted in an existing network. Its ID obtained from the {linkto(../../../../../networks/vnet/instructions/net#vnet-net-view)[text=list of networks]} in the {var(cloud)} management console or via Openstack CLI is specified.
+  - `network_id = "bb76507d-yyyy-yyyy-yyyy-2bca1a4c4cfc"`: the cluster will be hosted in an existing network. Its ID obtained from the [list of networks](../../../../../networks/vnet/instructions/net#vnet-net-view) in the VK Cloud management console or via Openstack CLI is specified.
 
-  {/cut}
-
-- `product_name` — the name of the Spark service on the {var(data-p)} platform.
   
-  {cut(Examples)}
+  </details>
+
+- `product_name` — the name of the Spark service on the VK Data Platform platform.
+  
+  <details>
+  <summary>Examples</summary>
+
 
   - `product_name = "spark"`: the service name will be specified directly in the cluster configuration.
-  - `product_name = data.vkcs_dataplatform_product.spark.product_name`: the service name will be specified in another configuration file; it is taken from the `vkcs_dataplatform_product` data source. The data source will be {linkto(#terraform-spark-product)[text=created]} later.
+  - `product_name = data.vkcs_dataplatform_product.spark.product_name`: the service name will be specified in another configuration file; it is taken from the `vkcs_dataplatform_product` data source. The data source will be [created](#terraform-spark-product) later.
 
-  {/cut}
+  
+  </details>
 
-- `product_version` — the version of the Spark service on the {var(data-p)} platform.
+- `product_version` — the version of the Spark service on the VK Data Platform platform.
 
-   {cut(Examples)}
+   <details>
+   <summary>Examples</summary>
+
 
    - `product_version = "3.5.1"`: the service version will be specified directly in the cluster configuration.
-   - `product_version = data.vkcs_dataplatform_product.spark.product_version`: the service version will be specified in another configuration file; it is taken from the `vkcs_dataplatform_product` data source. The data source will be {linkto(#terraform-spark-product)[text=created]} later.
+   - `product_version = data.vkcs_dataplatform_product.spark.product_version`: the service version will be specified in another configuration file; it is taken from the `vkcs_dataplatform_product` data source. The data source will be [created](#terraform-spark-product) later.
 
-   {/cut}
+   
+   </details>
 
 - `availability_zone` — the [availability zone](../../../../../start/concepts/architecture#architecture-az) where the cluster is created.
 - `configs` — the cluster configuration parameters:
   
   - `settings` — general parameters. The `sparkproxy.spark_version` parameter defines the Spark version for running jobs.
   - `maintenance` — the maintenance start time in Cron format.
-  - `warehouses` — connections to {linkto(../../../../../data-platform/spark/concepts/parameters#parameters_data_sources)[text=data sources]}.
+  - `warehouses` — connections to [data sources](../../../../../data-platform/spark/concepts/parameters#parameters_data_sources).
          
 - `pod_groups` — the cluster compute resource groups:
 
   - `sparkconnect` — resources for interactive data processing.
   - `sparkhistory` — resources for storing the Spark job history.
 
-## {heading(2. (Optional) Define the Spark service on the {var(data-p)} platform via a data source)[id=terraform-spark-product]}
+## 2. (Optional) Define the Spark service on the VK Data Platform platform via a data source {params[number=1.3;position=prefix;anchor=terraform-spark-product]}
 
-Create a Terraform configuration file `product.tf` describing the Spark service on the {var(data-p)} platform:
+Create a Terraform configuration file `product.tf` describing the Spark service on the VK Data Platform platform:
 
 ```hcl
 data "vkcs_dataplatform_product" "spark" {
@@ -184,13 +200,18 @@ You will be able to reference `data.vkcs_dataplatform_product.spark.product_name
 
 For a full description of the parameters, see the [Terraform provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/data-sources/dataplatform_product.md).
 
-## {heading(3. (Optional) Create a file describing the network infrastructure for the cluster)[id=terraform-spark-net-file]}
+## 3. (Optional) Create a file describing the network infrastructure for the cluster {params[number=1.4;position=prefix;anchor=terraform-spark-net-file]}
 
 Create a Terraform configuration file `network.tf` describing the network infrastructure for the cluster:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Description of an existing network</tab>
+<tab>Creating a new network</tab>
+</tablist>
+<tabpanel>
 
-{tab(Description of an existing network)}
+
 
 Example of describing a data source for a network that already exists in the project:
 
@@ -200,9 +221,11 @@ data "vkcs_networking_network" "default" {
   sdn = "neutron"
 }
 ```
-{/tab}
 
-{tab(Creating a new network)}
+</tabpanel>
+<tabpanel>
+
+
 
 ```hcl
 resource "vkcs_networking_network" "db" {
@@ -217,11 +240,10 @@ resource "vkcs_networking_subnet" "db" {
 }
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(4. (Optional) Create a file describing the database for connecting to Spark)[id=terraform-spark-db-file]}
+## 4. (Optional) Create a file describing the database for connecting to Spark {params[number=1.5;position=prefix;anchor=terraform-spark-db-file]}
 
 Create a Terraform configuration file `db.tf` to describe the database that Spark connects to:
 
@@ -254,7 +276,7 @@ resource "vkcs_db_user" "postgres_user" {
 }
 ```
 
-## {heading(5. Create the required resources using Terraform)[id=terraform-spark-resource]}
+## 5. Create the required resources using Terraform {params[number=1.6;position=prefix;anchor=terraform-spark-resource]}
 
 1. Place the Terraform configuration files in one directory:
   
@@ -281,14 +303,14 @@ resource "vkcs_db_user" "postgres_user" {
 
 1. Wait for the operation to complete.
 
-## {heading(Verify the configuration was applied)[id=terraform-spark-check]}
+## Verify the configuration was applied {params[number=1.7;position=prefix;anchor=terraform-spark-check]}
 
 Make sure that the Spark cluster was created successfully:
 
-1. [Go to](https://cloud.vk.ru/app/) the {var(cloud)} management console.
+1. [Go to](https://cloud.vk.ru/app/) the VK Cloud management console.
 1. Go to the **Data Platform** → **Service instances** section. Make sure that the Spark cluster is created and active.
 
-## {heading(Delete unused resources)[id=terraform-spark-delete]}
+## Delete unused resources {params[number=1.8;position=prefix;anchor=terraform-spark-delete]}
 
 If the resources created with Terraform are no longer needed, delete them:
 

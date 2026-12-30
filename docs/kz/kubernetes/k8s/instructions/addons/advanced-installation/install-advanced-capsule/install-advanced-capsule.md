@@ -1,24 +1,45 @@
-# {heading(Capsule)[id=k8s-install-advanced-capsule]}
+# Capsule {params[number=1;position=prefix;anchor=k8s-install-advanced-capsule]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Дайындық қадамдары)[id=k8s-install-advanced-capsule-prepare]}
 
-{include(/kz/_includes/_addon-prep.md)}
+<info>
 
-## {heading(Аддонды орнату)[id=k8s-install-advanced-capsule-install]}
 
-Аддон үшін {linkto(../../../../concepts/addons-and-settings/addons#k8s-addons-install-features)[text=орнатудың бірнеше нұсқасы]} қолжетімді.
+Жасанды интеллект көмегімен аударылған мақала.
 
-{tabs}
+</info>
 
-{tab(Стандартты орнату)}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=k8s-install-advanced-capsule-prepare]}
+
+
+1. Аддонды орнату үшін жеткілікті ресурстарыңыз бар екеніне көз жеткізу мақсатында оның [жүйелік талаптарымен](/kz/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-available) танысыңыз.
+
+1. (Қосымша) worker-түйіндер топтарын [қолмен масштабтауды орындаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-vertical-worker-nodes) немесе [автоматты масштабтауды баптаңыз](/kz/kubernetes/mk8s/instructions/scale#mk8s-instructions-scale-horizontal-autoscaling-worker-nodes).
+
+## Аддонды орнату {params[number=1.2;position=prefix;anchor=k8s-install-advanced-capsule-install]}
+
+Аддон үшін [орнатудың бірнеше нұсқасы](../../../../concepts/addons-and-settings/addons#k8s-addons-install-features) қолжетімді.
+
+<tabs>
+<tablist>
+<tab>Стандартты орнату</tab>
+<tab>Бөлінген worker-түйіндерге орнату</tab>
+<tab>Жылдам орнату</tab>
+</tablist>
+<tabpanel>
+
+
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -34,21 +55,28 @@
       - таңдалған нұсқаны;
       - қолданба атауын;
       - аддон орнатылатын атаулар кеңістігінің атауын;
-      - {linkto(#k8s-install-advanced-capsule-edit-code)[text=аддонды баптау коды]}.
+      - [аддонды баптау коды](#k8s-install-advanced-capsule-edit-code).
 
-        {note:warn}
+        <warn>
+
+        
 
         Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
 
-        {/note}
+        
+
+        </warn>
 
    1. **Аддонды орнату** батырмасын басыңыз.
 
       Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Егер бұл әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../../../tools-for-using-services/terraform/quick-start).
    1. Кластерді сипаттайтын Terraform конфигурация файлдарыңызға мыналарды қосыңыз:
@@ -59,9 +87,13 @@
 
       Қажет болса, сілтемелерде келтірілген ресурстар мен дереккөздерді пайдалану мысалдарын өз міндетіңізге және Terraform конфигурацияңызға бейімдеңіз. Мысалы, `vkcs_kubernetes_addon` ресурсын өзгерту арқылы аддонды баптау кодын өңдей аласыз.
 
-      {note:warn}
+      <warn>
+
+      
       Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
-      {/note}
+      
+
+      </warn>
 
    1. Конфигурация файлдарының дұрыс екенін және қажетті өзгерістерді қамтитынын тексеріңіз:
 
@@ -75,21 +107,27 @@
       terraform apply
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Опционалды түрде) [Аддонмен жұмыс істеу бойынша Capsule ресми құжаттамасымен танысыңыз](https://capsule.clastix.io/docs/general/tutorial).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Бөлінген worker-түйіндерге орнату)}
+
 
 1. Егер бұл әлі жасалмаса, аддонды орнату үшін бөлінген worker-түйіндер тобын дайындаңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -98,22 +136,28 @@
 
    1. Кластерде аддондар орналастырылатын бөлінген worker-түйіндер тобы бар екеніне көз жеткізіңіз.
 
-      Егер мұндай топ жоқ болса — {linkto(../../../manage-node-group#k8s-manage-node-group-add-group)[text=оны қосыңыз]}.
+      Егер мұндай топ жоқ болса — [оны қосыңыз](../../../manage-node-group#k8s-manage-node-group-add-group).
 
-   1. Егер бұл әлі жасалмаса, осы түйіндер тобы үшін {linkto(../../../manage-node-group#k8s-manage-node-group-labels-taints)[text=мына мәндерді орнатыңыз]}:
+   1. Егер бұл әлі жасалмаса, осы түйіндер тобы үшін [мына мәндерді орнатыңыз](../../../manage-node-group#k8s-manage-node-group-labels-taints):
 
       - **Белгіні (label)**: `addonNodes` кілті, `dedicated` мәні.
       - **Шектеуді (taint)**: `NoSchedule` әсері, `addonNodes` кілті, `dedicated` мәні.
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -129,13 +173,18 @@
       - таңдалған нұсқаны;
       - қолданба атауын;
       - аддон орнатылатын атаулар кеңістігінің атауын;
-      - {linkto(#k8s-install-advanced-capsule-edit-code)[text=аддонды баптау коды]}.
+      - [аддонды баптау коды](#k8s-install-advanced-capsule-edit-code).
 
    1. Аддонды баптау кодында қажетті ерекшеліктерді (tolerations) және түйін селекторларын (nodeSelector) орнатыңыз:
 
-      {tabs}
-
-      {tab(Ерекшеліктер)}
+      <tabs>
+      <tablist>
+      <tab>Ерекшеліктер</tab>
+      <tab>Түйін селекторлары</tab>
+      </tablist>
+      <tabpanel>
+      
+      
 
       ```yaml
       tolerations:
@@ -147,9 +196,12 @@
 
       Бұл ерекшелікті `tolerations` өрісі үшін орнатыңыз.
 
-      {/tab}
-
-      {tab(Түйін селекторлары)}
+      
+      
+      </tabpanel>
+      <tabpanel>
+      
+      
 
       ```yaml
       nodeSelector:
@@ -158,23 +210,31 @@
 
       Бұл селекторды `nodeSelector` өрісі үшін орнатыңыз.
 
-      {/tab}
+      
+      
+      </tabpanel>
+      </tabs>
 
-      {/tabs}
+      <warn>
 
-      {note:warn}
+      
 
       Қате берілген баптау коды орнату кезінде қателерге немесе аддонның жұмыс істемеуіне әкелуі мүмкін.
 
-      {/note}
+      
+
+      </warn>
 
    1. **Аддонды орнату** батырмасын басыңыз.
 
       Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Егер бұл әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../../../tools-for-using-services/terraform/quick-start).
    1. Кластерді сипаттайтын Terraform конфигурация файлдарыңызға мыналарды қосыңыз:
@@ -197,29 +257,38 @@
       terraform apply
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Опционалды түрде) [Аддонмен жұмыс істеу бойынша Capsule ресми құжаттамасымен танысыңыз](https://capsule.clastix.io/docs/general/tutorial).
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Жылдам орнату)}
 
-{note:info}
+
+<info>
+
+
 
 Жылдам орнату кезінде аддонды баптау коды өңделмейді.
 
 Егер бұл сізге сәйкес келмесе, **стандартты орнатуды** немесе **бөлінген worker-түйіндерге орнатуды** орындаңыз.
 
-{/note}
+</info>
 
 1. Аддонды орнатыңыз:
 
-   {tabs}
-
-   {tab(Жеке кабинет)}
+   <tabs>
+   <tablist>
+   <tab>Жеке кабинет</tab>
+   <tab>Terraform</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
    1. Қажетті кластер орналасқан жобаны таңдаңыз.
@@ -240,9 +309,12 @@
 
       Кластерге аддонды орнату басталады. Бұл процесс ұзақ уақыт алуы мүмкін.
 
-   {/tab}
-
-   {tab(Terraform)}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    1. Егер бұл әлі жасалмаса, [Terraform орнатып, ортаны баптаңыз](../../../../../../tools-for-using-services/terraform/quick-start).
    1. Кластерді сипаттайтын Terraform конфигурация файлдарыңызға мыналарды қосыңыз:
@@ -265,26 +337,28 @@
       terraform apply
       ```
 
-   {/tab}
-
-   {/tabs}
+   
+   
+   </tabpanel>
+   </tabs>
 
 1. (Опционалды түрде) [Аддонмен жұмыс істеу бойынша Capsule ресми құжаттамасымен танысыңыз](https://capsule.clastix.io/docs/general/tutorial).
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Орнату кезінде аддонды баптау кодын өңдеу)[id=k8s-install-advanced-capsule-edit-code]}
+## Орнату кезінде аддонды баптау кодын өңдеу {params[number=1.3;position=prefix;anchor=k8s-install-advanced-capsule-edit-code]}
 
 Аддон кодын өңдеу стандартты орнатуға және бөлінген worker-түйіндерге орнатуға қолданылады.
 
 Өрістер сипаттамасымен бірге аддонды баптаудың толық коды [GitHub](https://github.com/projectcapsule/capsule/blob/main/charts/capsule/values.yaml)-та қолжетімді.
 
-{note:err}
+<err>
+
+
 
 `podAnnotations.timestamp` өрістерін немесе оларда берілген мәндерді өшірмеңіз. Бұл өрістер аддонды дұрыс орнату және оның жұмыс істеуі үшін қажет.
 
-{/note}
+</err>
 
-Кодты өңдегеннен кейін {linkto(#k8s-install-advanced-capsule-install)[text=аддонды орнатуды жалғастырыңыз]}.
+Кодты өңдегеннен кейін [аддонды орнатуды жалғастырыңыз](#k8s-install-advanced-capsule-install).

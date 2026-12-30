@@ -1,26 +1,28 @@
-# {heading({var(s3)} аккаунты және оның қол жеткізу кілттері)[id=s3-instructions-access-keys]}
+# VK Object Storage аккаунты және оның қол жеткізу кілттері {params[number=1;position=prefix;anchor=s3-instructions-access-keys]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(s3)} қызметімен AWS CLI, API және файл менеджерлері арқылы жұмыс істеу үшін қол жеткізу кілті қажет. Кілт алу үшін ол байланыстырылатын {linkto(#s3-instructions-access-keys-new-account-access-key)[text={var(s3)} аккаунтын]} жасаңыз.
 
-{note:warn}
-Аккаунтқа байланыстырылған кілттер аккаунттың барлық бакеттеріне қол жеткізуге мүмкіндік береді. Егер тек бір бакетке немесе ондағы нысандардың бір бөлігіне қол жеткізуге рұқсат беру қажет болса, осы бакетке жеке қол жеткізу кілттерін {linkto(../bucket-keys#s3-instructions-bucket-keys-add)[text=қосыңыз]}.
-{/note}
+<info>
 
-## {heading(Аккаунт және қол жеткізу кілтін жасау)[id=s3-instructions-access-keys-new-account-access-key]}
 
-{ifdef(public)}
+Жасанды интеллект көмегімен аударылған мақала.
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+</info>
 
-{/ifdef}
+VK Object Storage қызметімен AWS CLI, API және файл менеджерлері арқылы жұмыс істеу үшін қол жеткізу кілті қажет. Кілт алу үшін ол байланыстырылатын [VK Object Storage аккаунтын](#s3-instructions-access-keys-new-account-access-key) жасаңыз.
 
-{ifdef(s3,s3-pdf)}
+<warn>
 
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
 
-{/ifdef}
+Аккаунтқа байланыстырылған кілттер аккаунттың барлық бакеттеріне қол жеткізуге мүмкіндік береді. Егер тек бір бакетке немесе ондағы нысандардың бір бөлігіне қол жеткізуге рұқсат беру қажет болса, осы бакетке жеке қол жеткізу кілттерін [қосыңыз](../bucket-keys#s3-instructions-bucket-keys-add).
+
+</warn>
+
+## Аккаунт және қол жеткізу кілтін жасау {params[number=1.1;position=prefix;anchor=s3-instructions-access-keys-new-account-access-key]}
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+
 
 1. **Object Storage** → **Аккаунтар** бөліміне өтіңіз.
 1. **Добавить** (**Қосу**) түймесін басыңыз.
@@ -32,25 +34,20 @@
 
 1. Кілт идентификаторын (**Access Key ID**) және құпия кілтті (**Secret Key**) қамтитын терезе ашылады. **Secret Key** өрісінің мәнін көшіріп, өз құрылғыңызда сақтаңыз.
 
-{note:warn}
+<warn>
+
+
 Терезе жабылғаннан кейін құпия кілтті қалпына келтіру мүмкін болмайды. Егер кілт жоғалса, жаңасын жасаңыз.
-{/note}
 
-## {heading(Бар аккаунтқа қол жеткізу кілтін қосу)[id=s3-instructions-access-keys-existing-account-access-key]}
+</warn>
 
-Егер аккаунт үшін екі кілт жасалған болса, жаңа кілттерді қосу мүмкін емес. Жаңа кілт қосу үшін кілттердің бірін {linkto(#s3-instructions-access-keys-delete-access-key)[text=жойыңыз]}.
+## Бар аккаунтқа қол жеткізу кілтін қосу {params[number=1.2;position=prefix;anchor=s3-instructions-access-keys-existing-account-access-key]}
 
-{ifdef(public)}
+Егер аккаунт үшін екі кілт жасалған болса, жаңа кілттерді қосу мүмкін емес. Жаңа кілт қосу үшін кілттердің бірін [жойыңыз](#s3-instructions-access-keys-delete-access-key).
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. **Object Storage** → **Аккаунтар** бөліміне өтіңіз.
 1. Кілтті келесі тәсілдердің бірімен қосыңыз:
@@ -62,19 +59,11 @@
 
 1. **Secret Key** өрісінің мәнін көшіріп, өз құрылғыңызда сақтаңыз. Терезе жабылғаннан кейін құпия кілтті қалпына келтіру мүмкін болмайды.
 
-## {heading(Қол жеткізу кілтін деактивациялау)[id=s3-instructions-access-keys-deactivate-access-key]}
+## Қол жеткізу кілтін деактивациялау {params[number=1.3;position=prefix;anchor=s3-instructions-access-keys-deactivate-access-key]}
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. **Object Storage** → **Аккаунтар** бөліміне өтіңіз.
 1. Кілт байланыстырылған аккаунттың атауын басыңыз.
@@ -82,19 +71,11 @@
 
 Егер кілт деактивацияланса, оның көмегімен қызметке қол жеткізу мүмкін болмайды. Деактивацияланған кілттердің қолданылу мерзімі жоқ, оларды кез келген уақытта қайта белсендіруге болады.
 
-## {heading(Қол жеткізу кілтін жою)[id=s3-instructions-access-keys-delete-access-key]}
+## Қол жеткізу кілтін жою {params[number=1.4;position=prefix;anchor=s3-instructions-access-keys-delete-access-key]}
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. **Object Storage** → **Аккаунтар** бөліміне өтіңіз.
 1. Қол жеткізу кілтін жою қажет аккаунттың атауын басыңыз.
@@ -103,23 +84,15 @@
 
 Егер кілт жойылса, оның көмегімен қызметке қол жеткізу мүмкін болмайды. Жойылған қол жеткізу кілттерін қалпына келтіру мүмкін емес.
 
-## {heading(Аккаунтты жою)[id=s3-instructions-access-keys-delete-account]}
+## Аккаунтты жою {params[number=1.5;position=prefix;anchor=s3-instructions-access-keys-delete-account]}
 
 Бұл топтық операция: қажет болған жағдайда бірнеше аккаунтты бірден жоюға болады, оларды құсбелгілер арқылы таңдап, аккаунттар тізімінің үстіндегі **Удалить** (**Жою**) түймесін басу арқылы.
 
 Аккаунтты және оның кілттерін жою үшін:
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. **Object Storage** → **Аккаунтар** бөліміне өтіңіз.
 1. Жою қажет аккаунтты таңдап, оң жақтағы ![Удалить](../../../assets/delete-icon.svg "inline") белгішесін басыңыз.

@@ -2,15 +2,18 @@ To filter the output of data in JSON format, use the [jq](https://jqlang.github.
 
 jq must be pre-installed on your system.
 
-{cut(Example of unformatted JSON)}
+<details>
+<summary>Example of unformatted JSON</summary>
+
 
   ```json
   {"status":200,"body":{"object_labels":[{"status":0,"name":"file","labels":[{"eng":"Close-up","rus":"Крупный план","eng_categories":[],"rus_categories":[],"prob":0.4843,"coord":[165,0,834,477]},{"eng":"Macro Photography","rus":"Макросъемка","eng_categories":[],"rus_categories":[],"prob":0.5021,"coord":[165,0,834,477]},{"eng":"Plant","rus":"Растение","eng_categories":["Plants"],"rus_categories":["Растения"],"prob":0.827,"coord":[165,0,834,668]},{"eng":"Leaf","rus":"Листок","eng_categories":[],"rus_categories":[],"prob":0.6623,"coord":[165,0,834,573]}]}],"scene_labels":[{"status":0,"name":"file","labels":[{"eng":"Rice Paddy","rus":"Рисовое поле","eng_categories":[],"rus_categories":[],"prob":0.6255}]}]},"htmlencoded":false,"last_modified":0}
   ```
+</details>
 
-{/cut}
+<details>
+<summary>Example of JSON using jq</summary>
 
-{cut(Example of JSON using jq)}
 
   ```json
       {
@@ -100,22 +103,29 @@ jq must be pre-installed on your system.
       "last_modified": 0
       }
   ```
+</details>
 
-{/cut}
+## Installation {params[anchor=rest-api-jq-install]}
 
-## {heading(Installation)[id=rest-api-jq-install]}
+<tabs>
+<tablist>
+<tab>Debian/Ubuntu</tab>
+<tab>RHEL/CentOS 7/8</tab>
+<tab>Windows</tab>
+<tab>Mac OS</tab>
+</tablist>
+<tabpanel>
 
-{tabs}
 
-{tab(Debian/Ubuntu)}
 
 ```console
 sudo apt-get install jq
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(RHEL/CentOS 7/8)}
+
 
 ```console
 yum install epel-release -y
@@ -123,9 +133,10 @@ yum update -y
 yum install jq -y
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows)}
+
 
 1. [Install](https://community.chocolatey.org/courses/installation/installing) package manager [Chocolatey](https://chocolatey.org), if it is not already installed.
 1. Open PowerShell and run the command:
@@ -134,9 +145,10 @@ yum install jq -y
    choco install jq -y
    ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Mac OS)}
+
 
 Use the package manager that is convenient for you:
 
@@ -158,11 +170,10 @@ Use the package manager that is convenient for you:
   port install jq
   ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Usage example)[id=rest-api-jq-example]}
+## Usage example {params[anchor=rest-api-jq-example]}
 
 [Get the list](/en/storage/backups/how-to-guides/api-examples#get_list_of_created_backup_plans) plans via Karboii API in formatted JSON.
 
@@ -172,7 +183,9 @@ Command:
 curl -X GET -H "Accept: application/json" -H "X-Auth-Token: <token>" "https://mcs.mail.ru/infra/karboii/v1/${OS_PROJECT_ID}/plans" | jq "."
 ```
 
-{cut(The result of the command execution)}
+<details>
+<summary>The result of the command execution</summary>
+
 
   ```json
       {
@@ -228,11 +241,12 @@ curl -X GET -H "Accept: application/json" -H "X-Auth-Token: <token>" "https://mc
         ]
       }
   ```
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 
 Detailed information about the syntax and use of the utility in the [official documentation](https://jqlang.github.io/jq/manual/).
 
-{/note}
+</info>

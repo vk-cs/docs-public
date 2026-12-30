@@ -1,21 +1,25 @@
-# {heading(Подключение к кластеру Spark через Spark Connect)[id=mlspark-connect-spark-connect]}
+# Подключение к кластеру Spark через Spark Connect {params[number=1;position=prefix;anchor=mlspark-connect-spark-connect]}
 
 Spark Connect позволяет удаленно подключиться к кластеру Spark и работать с ним через IDE.
 
-## {heading(Подготовительные шаги)[id=mlspark-connect-spark-connect-prerequirements]}
+## Подготовительные шаги {params[number=1.1;position=prefix;anchor=mlspark-connect-spark-connect-prerequirements]}
 
-1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет {var(cloud)}.
-1. {linkto(../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select)[text=Выберите проект]}.
-1. {linkto(../../instructions/create#mlspark-instructions-create)[text=Создайте]} кластер Spark, если это еще не сделано. Выберите **Тип виртуальной машины**, в котором не менее 6 CPU и 12 ГБ RAM.
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select).
+1. [Создайте](../../instructions/create#mlspark-instructions-create) кластер Spark, если это еще не сделано. Выберите **Тип виртуальной машины**, в котором не менее 6 CPU и 12 ГБ RAM.
 
-    {note:info}
+    <info>
+
+    
 
     Вы также можете [создать кластер через Terraform](/ru/tools-for-using-services/terraform/how-to-guides/mlplatform/spark-k8s).
 
-    {/note}
+    
+
+    </info>
 
 1. Сохраните доменное имя кластера для дальнейшего использования.
-1. Поместите нужный набор данных в привязанный к кластеру бакет {var(s3)}:
+1. Поместите нужный набор данных в привязанный к кластеру бакет VK Object Storage:
 
     1. Перейдите в раздел **Object Storage** → **Бакеты**.
     1. Выберите бакет, привязанный к кластеру. Его имя соответствует маске `<ИМЯ_КЛАСТЕРА>-<ДОМЕННОЕ_ИМЯ>-bucket`.
@@ -25,13 +29,18 @@ Spark Connect позволяет удаленно подключиться к к
 
     Сохраните токен для дальнейшего использования.
 
-## {heading(1. Установите PySpark)[id=mlspark-connect-spark-connect-install-pyspark]}
+## 1. Установите PySpark {params[number=1.2;position=prefix;anchor=mlspark-connect-spark-connect-install-pyspark]}
 
 Установите PySpark и все зависимости пакета для работы со Spark Connect одним из способов:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Python</tab>
+<tab>Jupyter Notebook</tab>
+</tablist>
+<tabpanel>
 
-{tab(Python)}
+
 
 ```console
 pip3 install pyspark
@@ -42,9 +51,10 @@ pip3 install protobuf
 pip3 install grpcio-status
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Jupyter Notebook)}
+
 
 ```console
 %pip install pyspark
@@ -55,11 +65,10 @@ pip3 install grpcio-status
 %pip install grpcio-status
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(2. Подключитесь к кластеру)[id=mlspark-connect-spark-connect-connect-cluster]}
+## 2. Подключитесь к кластеру {params[number=1.3;position=prefix;anchor=mlspark-connect-spark-connect-connect-cluster]}
 
 Чтобы подключиться к кластеру и отобразить данные, загруженные в бакет, выполните действия:
 
@@ -84,24 +93,28 @@ pip3 install grpcio-status
 
     - `<ТОКЕН_ДОСТУПА>` — токен доступа к библиотеке ML Platform, созданный ранее;
 
-    {note:err}
+    <err>
 
-    Для простоты значение токена доступа указано в примере скрипта Python. При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными.  {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Подробнее про токены]}.
+    
 
-    {/note}
+    Для простоты значение токена доступа указано в примере скрипта Python. При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными.  [Подробнее про токены](../../ml-platform-library/authz#mlspark-library-authz).
+
+    
+
+    </err>
 
     - `<ДОМЕННОЕ_ИМЯ_КЛАСТЕРА>` — DNS-имя кластера, например: `k8s-3d3b7fddd30040.ml.bizmrg.com`;
     - `<ИМЯ_ПРИЛОЖЕНИЯ>` — имя приложения, которое будет отображаться в интерфейсе кластера;
-    - `<ИМЯ_БАКЕТА>` — имя бакета {var(s3)}, связанного с кластером Spark;
-    - `<ИМЯ_НАБОРА_ДАННЫХ>` — имя набора данных, загруженного ранее в бакет {var(s3)}.
+    - `<ИМЯ_БАКЕТА>` — имя бакета VK Object Storage, связанного с кластером Spark;
+    - `<ИМЯ_НАБОРА_ДАННЫХ>` — имя набора данных, загруженного ранее в бакет VK Object Storage.
 
 1. Откройте скрипт в вашей IDE и запустите выполнение скрипта.
 
-В результате отобразятся данные набора, который был загружен ранее в бакет {var(s3)}.
+В результате отобразятся данные набора, который был загружен ранее в бакет VK Object Storage.
 
 Другие примеры удаленной работы с кластером Managed Spark вы можете скачать по [ссылке](assets/connect_demo.ipynb "download").
 
-## {heading(3. (Опционально) Создайте датафрейм)[id=mlspark-connect-spark-connect-create-dataframe]}
+## 3. (Опционально) Создайте датафрейм {params[number=1.4;position=prefix;anchor=mlspark-connect-spark-connect-create-dataframe]}
 
 1. Создайте скрипт Python или файл Jupyter-ноутбука со следующим содержимым:
 
@@ -131,11 +144,15 @@ pip3 install grpcio-status
 
     - `<ТОКЕН_ДОСТУПА>` — токен доступа к библиотеке ML Platform, созданный ранее;
 
-    {note:err}
+    <err>
 
-    Для простоты значение токена доступа указано в примере скрипта Python. При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Подробнее про токены]}.
+    
 
-    {/note}
+    Для простоты значение токена доступа указано в примере скрипта Python. При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../ml-platform-library/authz#mlspark-library-authz).
+
+    
+
+    </err>
 
     - `<ДОМЕННОЕ_ИМЯ_КЛАСТЕРА>` — DNS-имя кластера, например: `k8s-3d3b7fddd30040.ml.bizmrg.com`;
     - `<ИМЯ_ПРИЛОЖЕНИЯ>` — имя приложения, которое будет отображаться в интерфейсе кластера.
@@ -154,7 +171,7 @@ pip3 install grpcio-status
 +---+---+-------+----------+-------------------+
 ```
 
-## {heading(4. (Опционально) Загрузите jar-зависимости)[id=mlspark-connect-spark-connect-upload-jar]}
+## 4. (Опционально) Загрузите jar-зависимости {params[number=1.5;position=prefix;anchor=mlspark-connect-spark-connect-upload-jar]}
 
 1. Создайте скрипт Python или файл Jupyter-ноутбука со следующим содержимым:
 
@@ -177,11 +194,15 @@ pip3 install grpcio-status
 
     - `<ТОКЕН_ДОСТУПА>` — токен доступа к библиотеке ML Platform, созданный ранее;
 
-    {note:err}
+    <err>
 
-    Для простоты значение токена доступа указано в примере скрипта Python. При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. {linkto(../../ml-platform-library/authz#mlspark-library-authz)[text=Подробнее про токены]}.
+    
 
-    {/note}
+    Для простоты значение токена доступа указано в примере скрипта Python. При работе в production-среде не оперируйте токенами в открытом виде. Используйте переменные среды окружения, хранилища секретов или другие инструменты для работы с чувствительными данными. [Подробнее про токены](../../ml-platform-library/authz#mlspark-library-authz).
+
+    
+
+    </err>
 
     - `<ДОМЕННОЕ_ИМЯ_КЛАСТЕРА>` — DNS-имя кластера, например: `k8s-3d3b7fddd30040.ml.bizmrg.com`;
     - `<ИМЯ_ПРИЛОЖЕНИЯ>` — имя приложения, которое будет отображаться в интерфейсе кластера;

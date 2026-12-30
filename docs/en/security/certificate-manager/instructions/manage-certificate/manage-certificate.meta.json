@@ -1,0 +1,8 @@
+{
+    "title": "Managing certificates",
+    "shortDescription": "Adding, viewing, exporting, and deleting certificates",
+    "metaDescription": "Step-by-step guides for working with certificates in the VK Cloud certificate manager: adding a CA certificate with a chain and a private key, viewing the certificate list and certificate information, exporting and deleting a certificate.",
+    "sectionTitle": "Managing certificates",
+    "icon": "",
+    "weight": 1
+}

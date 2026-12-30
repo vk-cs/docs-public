@@ -1,14 +1,8 @@
 {
-  "title": "MongoDB",
-  "shortDescription": "",
-  "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған MongoDB инстансын жайылту бойынша бейне-нұсқаулық",
-  "sectionTitle": "MongoDB",
-  "icon": "",
-  "weight": 4,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "a74d4cd9-da73-4446-8b64-eb2c9ba04346"
+    "title": "MongoDB",
+    "shortDescription": "",
+    "metaDescription": "Cloud Databases VK Cloud: бұлттағы реляциялық дерекқорлармен жұмыс істеуге арналған MongoDB инстансын жайылту бойынша бейне-нұсқаулық",
+    "sectionTitle": "MongoDB",
+    "icon": "",
+    "weight": 4
 }

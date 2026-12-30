@@ -1,12 +1,19 @@
-# {heading(Автоматты масштабтау агенті OpenStack немесе Kubernetes API жүйесінде аутентификациядан өте алмайды)[id=k8s-ca-pod-crashes]}
+# Автоматты масштабтау агенті OpenStack немесе Kubernetes API жүйесінде аутентификациядан өте алмайды {params[number=1;position=prefix;anchor=k8s-ca-pod-crashes]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-OpenStack немесе Kubernetes API жүйесіне қосылу әрекеті кезінде {linkto(../../concepts/cluster-autoscaler#k8s-cluster-autoscaler)[text=автоматты масштабтау агентінің (Cluster Autoscaler)]} поды `CrashLoopBackOff` күйінде болады, соның салдарынан аутентификациядан өтпейді.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+OpenStack немесе Kubernetes API жүйесіне қосылу әрекеті кезінде [автоматты масштабтау агентінің (Cluster Autoscaler)](../../concepts/cluster-autoscaler#k8s-cluster-autoscaler) поды `CrashLoopBackOff` күйінде болады, соның салдарынан аутентификациядан өтпейді.
 
 Мәселе автоматты масштабтау агенті подының манифестінде аутентификация үшін қажет параметрлер көрсетілмеген жағдайда туындайды. Манифест автоматты түрде жасалады, сондықтан ондағы параметрлердің болмауы әртүрлі себептерден болуы мүмкін. Манифесті өз бетіңізше өзгертпеңіз, пайда болатын қателер туралы егжей-тегжейлі ақпаратты беріп, мәселені техникалық қолдау арқылы түзетіңіз.
 
-### {heading(Шешім)[id=k8s-ca-pod-crashes-solution]}
+### Шешім {params[anchor=k8s-ca-pod-crashes-solution]}
 
 1. `kube-system` аттар кеңістігіндегі автоматты масштабтау агенті подының логтарын шығарыңыз:
 

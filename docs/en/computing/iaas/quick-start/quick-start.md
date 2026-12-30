@@ -7,13 +7,15 @@ After going through all the steps of a quick start, you will:
 1. Create a new virtual machine (VM).
 2. Connect to the created VM via SSH.
 
-{note:info}
+<info>
+
+
 
 A running VM consumes computing resources.
 
 After passing the quick start, stop or delete the VM if you no longer need it.
 
-{/note}
+</info>
 
 ## 1. Preparatory steps
 
@@ -35,11 +37,13 @@ After passing the quick start, stop or delete the VM if you no longer need it.
 8. In the field **Firewall settings** choose `Only ssh is allowed`.
 9. Click the **Next step** and **Create instance** buttons.
 
-{note:warn}
+<warn>
+
+
 
 Do not close the page until the VM creation process is complete.
 
-{/note}
+</warn>
 
 10. Save the suggested key file `.pem`.
 11. Wait until the virtual machine creation process is completed and the page of the new VM based on Ubuntu 22.04 opens.
@@ -52,37 +56,15 @@ After the VM is successfully created, wait at least 10-15 minutes. During this p
 
 You can connect to a Linux-based virtual machine created from an Ubuntu image via SSH.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Linux/macOS</tab>
+<tab>Windows 10/11</tab>
+<tab>Windows 7/8</tab>
+</tablist>
+<tabpanel>
 
-{tab(Linux/macOS)}
 
-Run the command in the terminal:
-
-```shell
-ssh -i <the path to the key> ubuntu@<external IP address of the virtual machine>
-```
-
-For example:
-
-```shell
-ssh -i ubuntu-key.pem ubuntu@213.219.212.130
-```
-
-The external IP address of the VM can be viewed in VK Cloud [management console](https://msk.cloud.vk.com/app/en/) to **Cloud Servers → Virtual machines**.
-
-The first time you connect to the VM, you will be asked to confirm the connection to a previously unknown host:
-
-```txt
-The authenticity of host '213.219.212.130 (213.219.212.130)' can't be established.
-ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+jha/DSBgd9McI.
-Are you sure you want to continue connecting (yes/no)?
-```
-
-Type `yes` in the terminal and press _Enter_.
-
-{/tab}
-
-{tab(Windows 10/11)}
 
 Run the command in the terminal:
 
@@ -108,9 +90,39 @@ Are you sure you want to continue connecting (yes/no)?
 
 Type `yes` in the terminal and press _Enter_.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Windows 7/8)}
+
+
+Run the command in the terminal:
+
+```shell
+ssh -i <the path to the key> ubuntu@<external IP address of the virtual machine>
+```
+
+For example:
+
+```shell
+ssh -i ubuntu-key.pem ubuntu@213.219.212.130
+```
+
+The external IP address of the VM can be viewed in VK Cloud [management console](https://msk.cloud.vk.com/app/en/) to **Cloud Servers → Virtual machines**.
+
+The first time you connect to the VM, you will be asked to confirm the connection to a previously unknown host:
+
+```txt
+The authenticity of host '213.219.212.130 (213.219.212.130)' can't be established.
+ECDSA key fingerprint is SHA256:aYZIWs9N6KRtfFOuic6eoWcluhSp6+jha/DSBgd9McI.
+Are you sure you want to continue connecting (yes/no)?
+```
+
+Type `yes` in the terminal and press _Enter_.
+
+</tabpanel>
+<tabpanel>
+
+
 
 In Windows 7/8, use the PuTTY application to connect via SSH.
 
@@ -130,11 +142,15 @@ In Windows 7/8, use the PuTTY application to connect via SSH.
 
    1. In the field **Host Name (or IP address)** enter the external IP address of the VM. Specify the port `22` and the connection type `SSH`.
 
-   {note:info}
+   <info>
+
+   
 
    The external IP address of the VM can be viewed in VK Cloud [management console](https://msk.cloud.vk.com/app/en/) to **Cloud Servers → Virtual machines**.
 
-   {/note}
+   
+
+   </info>
 
    2. In the tree on the left, go to the category **Connection → SSH → Auth**.
    3. Set the flag **Allow agent forwarding**.
@@ -148,9 +164,8 @@ In Windows 7/8, use the PuTTY application to connect via SSH.
 
       If everything is configured correctly, a connection to the server will be established.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## Delete unused resources
 
@@ -158,3 +173,7 @@ A running VM consumes computing resources. If you don't need it anymore:
 
 - [stop](../instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) it to use it later;
 - [delete](../instructions/vm/vm-manage#iaas-vm-manage-delete) it.
+
+## What's next? {params[anchor=iaas-quick-start-what-next]}
+
+Protect the data on your VM: [create a backup](../../../storage/backups/quick-start#backup-quick-start) and use Cloud Backup to restore a test VM from it.

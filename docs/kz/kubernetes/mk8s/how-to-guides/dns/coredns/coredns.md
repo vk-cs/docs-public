@@ -1,20 +1,28 @@
-# {heading(Статикалық DNS жазбаларын қосу)[id=mk8s-coredns]}
+# Статикалық DNS жазбаларын қосу {params[number=1;position=prefix;anchor=mk8s-coredns]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Домендік атау берілген IP мекенжайға үнемі шешілуі үшін, кластердің DNS сервисіне статикалық DNS жазбасын қосу қажет.
 
 Мақалада [СoreDNS](https://coredns.io/manual/toc/) ресурсын пайдаланып, домен мен IP мекенжайды кластердің DNS сервисіне қалай қосу керектігінің мысалы көрсетілген. 
 
-## {heading(Дайындық қадамдары)[id=mk8s-coredns-prepare]}
+## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-coredns-prepare]}
 
-{include(/kz/_includes/_create-test-cluster.md)}
+
+1. [Жасаңыз](/kz/kubernetes/mk8s/instructions/create-cluster/create-webui-gen-2#mk8s-create-webui-gen-2) Kubernetes кластерін өзекті нұсқада, егер бұл әлі жасалмаған болса.
 
    Кластер параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
-1. `kubectl` көмегімен кластерге қосыла алатыныңызға {linkto(../../../connect/kubectl#mk8s-kubectl)[text=көз жеткізіңіз]}.
+1. `kubectl` көмегімен кластерге қосыла алатыныңызға [көз жеткізіңіз](../../../connect/kubectl#mk8s-kubectl).
 
-## {heading(1. Хост мекенжайын CoreDNS ресурсының ConfigMap файлына қосыңыз)[id=mk8s-coredns-add-address]}
+## 1. Хост мекенжайын CoreDNS ресурсының ConfigMap файлына қосыңыз {params[number=1.2;position=prefix;anchor=mk8s-coredns-add-address]}
 
 1. Команданы орындаңыз:
 
@@ -56,7 +64,7 @@
 
    CoreDNS конфигурацияны 1-2 минут ішінде автоматты түрде қайта жүктейді. Өзгерістердің қолданылғанын күтіңіз.
 
-## {heading(2. Конфигурацияның қолданылуын тексеріңіз)[id=mk8s-coredns-config-check]}
+## 2. Конфигурацияның қолданылуын тексеріңіз {params[number=1.3;position=prefix;anchor=mk8s-coredns-config-check]}
 
 1. Уақытша под жасаңыз:
 
@@ -90,6 +98,11 @@
       kubectl run -it --rm dns-test --image=busybox:1.28 --restart=Never -- nslookup myhost.com
       ```
 
-## {heading(Пайдаланылмайтын ресурстарды жойыңыз)[id=mk8s-coredns-delete]}
+## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.4;position=prefix;anchor=mk8s-coredns-delete]}
 
-{include(/kz/_includes/_delete-test-cluster.md)}
+
+Жұмыс істеп тұрған кластер тарификацияланады және есептеу ресурстарын тұтынады. Егер сіз кластерді тестілеу мақсатында жасап, ол енді қажет болмаса:
+
+- [тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) оны кейінірек пайдалану үшін;
+- [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.
+

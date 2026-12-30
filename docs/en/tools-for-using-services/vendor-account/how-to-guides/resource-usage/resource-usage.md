@@ -1,24 +1,35 @@
-You can pass resource consumption metrics to {var(cloud)} when users work with your image-based applications purchased in Marketplace. This allows {var(cloud)} to automatically charge users for the consumed resources according to their selected tariff plan.
+You can pass resource consumption metrics to VK Cloud when users work with your image-based applications purchased in Marketplace. This allows VK Cloud to automatically charge users for the consumed resources according to their selected tariff plan.
 
-The example below shows how to organize secure delivery of metrics to {var(cloud)} using the following security mechanisms:
+The example below shows how to organize secure delivery of metrics to VK Cloud using the following security mechanisms:
 
 - access to the Marketplace API via temporary tokens with automatic rotation performed without service downtime;
 - data encryption using a public and private key pair;
 - storing private keys only in protected infrastructure;
 - multi-level compromise detection.
 
-## {heading(Preparatory steps)[id=preparatory_steps]}
+## Preparatory steps {params[anchor=preparatory_steps]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 1. To encrypt request data to the Marketplace API and verify the authenticity of the digital signature of the response from the Marketplace server, request the public encryption key at [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com).
 1. When [preparing the image](../../manage-apps/ibservice_add/ib_image_create) of the VM where your image-based application is installed, create a folder for storing the file with the Marketplace API access token.
 
-    {note:warn}
+    <warn>
+
+    
 
     It is not recommended to use existing system folders for this purpose, since access permissions for the folder with the token will be restricted by security mechanisms. This may cause errors in the operation of the OS or other applications.
 
-    {/note}
+    
+
+    </warn>
 
 1. Specify in the application code the path to the file with the access token.
 1. When preparing the service package of your image-based application, add additional resources to the [Terraform manifest](../../manage-apps/ibservice_add/tf_manifest/tf_manifest_steps) as shown in the example:
@@ -50,7 +61,7 @@ The example below shows how to organize secure delivery of metrics to {var(cloud
     - `token_file_owner` — the user who will be assigned as the owner of the token file. Optional argument.
     - `token_file_group` — the group that will be assigned to the token file. Optional argument.
     - `token_rotate` — a flag indicating whether automatic token rotation is performed:
-        - `true` — the token will be updated from time to time. It is recommended to enable token rotation when passing sensitive information to {var(cloud)}, such as resource consumption metrics of users of your application.
+        - `true` — the token will be updated from time to time. It is recommended to enable token rotation when passing sensitive information to VK Cloud, such as resource consumption metrics of users of your application.
         - `false` — the token will not be updated. This is the default value.
 
     For more information about the resource arguments, see the section [The ivkcs_user_data resource](../../manage-apps/ivkcs/ivkcs_resources/ivkcs_user_data).
@@ -67,25 +78,35 @@ The example below shows how to organize secure delivery of metrics to {var(cloud
 
    If the `agent_install` argument is not specified or has the value `true`, the agent will be installed automatically during the deployment of your image-based application.
 
-   {note:warn}
+   <warn>
+
+   
 
    It is not recommended to prohibit the agent installation if you enable token rotation. Without the agent, the token in the file will not be updated. Your application will need to regularly [request the token](#get_token) from the Marketplace API to receive its updates in a timely manner.
 
-   {/note}
+   
 
-## {heading(1. Get the Marketplace API access token)[id=get_token]}
+   </warn>
+
+## 1. Get the Marketplace API access token {params[anchor=get_token]}
 
 On the first API call, extract the token from the file whose path was [specified](#preparatory_steps) in the `token_file_path` parameter of the Terraform manifest. On subsequent calls, the way to obtain the token depends on whether the agent is installed on your application instance.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Agent is installed</tab>
+<tab>Agent is not installed</tab>
+</tablist>
+<tabpanel>
 
-{tab(Agent is installed)}
+
 
 Extract the current version of the token from the file whose path was [specified](#preparatory_steps) in the `token_file_path` parameter of the Terraform manifest.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Agent is not installed)}
+
 
 Get the token via a request to the Marketplace API:
 
@@ -114,15 +135,16 @@ Here:
 
 If the response does not contain the `secondary_key` parameter, continue using the current token. Otherwise, in subsequent API requests use the token passed in the `key` parameter. After replacing the token with a new one, the previous one will become invalid.
 
-{note:warn}
+<warn>
+
+
 
 If token rotation is enabled, token requests must be performed regularly to keep the token up to date.
 
-{/note}
+</warn>
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>
 
 ## 2. Prepare the source data
 
@@ -156,9 +178,12 @@ You can send no more than 50 metrics at a time.
 
 ## 3. Encrypt the data for sending
 
-{note:info}
+<info>
+
+
 Examples of how you can implement data encryption in your application are provided below.
-{/note}
+
+</info>
 
 1. Generate a key for AES-256 symmetric encryption. Generation parameters:
 
@@ -199,11 +224,18 @@ Examples of how you can implement data encryption in your application are provid
     - `<ENCRYPTED_KEY>` — the encrypted symmetric encryption key.
     - `<ENCRYPTED_IV>` — the encrypted initialization vector.
 
-{cut(Data encryption examples)}
+<details>
+<summary>Data encryption examples</summary>
 
-{tabs}
 
-{tab(Python)}
+<tabs>
+<tablist>
+<tab>Python</tab>
+<tab>Golang</tab>
+</tablist>
+<tabpanel>
+
+
 
 ```python
 def encrypt_message(public_key_pem: str, data) -> dict:
@@ -251,9 +283,10 @@ def encrypt_message(public_key_pem: str, data) -> dict:
     return api_request
 ```
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Golang)}
+
 
 ```golang
 package main
@@ -412,15 +445,13 @@ func main() {
 }
 ```
 
-{/tab}
-
-{/tabs}
-
-{/cut}
+</tabpanel>
+</tabs>
+</details>
 
 ## 4. (Optional) Test sending metrics
 
-To debug the process of sending metrics to {var(cloud)}, make a request to the Marketplace API:
+To debug the process of sending metrics to VK Cloud, make a request to the Marketplace API:
 
 ```shell
 curl -X POST https://msk.cloud.vk.ru/marketplace/api/infra-api/v1-public/metrics/decrypt \
@@ -454,13 +485,15 @@ Response example:
 }
 ```
 
-{note:warn}
+<warn>
+
+
 
 Resource consumption accounting based on the passed metrics and corresponding charges for users will not be performed.
 
-{/note}
+</warn>
 
-## 5. Send the metrics to {var(cloud)}
+## 5. Send the metrics to VK Cloud
 
 Make a request to the Marketplace API:
 

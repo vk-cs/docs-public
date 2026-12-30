@@ -1,63 +1,88 @@
-# {heading(Spark Connect-пен жұмыс істеу)[id=mlspark-library-reference-spark-connect]}
+# Spark Connect-пен жұмыс істеу {params[number=1;position=prefix;anchor=mlspark-library-reference-spark-connect]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Бұл әдістер Spark Connect клиенті арқылы Managed Spark кластерімен қашықтан жұмыс істеуге мүмкіндік береді.
 
-{note:warn}
+<warn>
 
-Осы әдістерді пайдаланбас бұрын, {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Spark Connect арқылы Managed Spark кластеріне қосылыңыз]}.
 
-{/note}
 
-## {heading(add_spark_connect_jars)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars]}
+Осы әдістерді пайдаланбас бұрын, [Spark Connect арқылы Managed Spark кластеріне қосылыңыз](../../../connect/spark-connect#mlspark-connect-spark-connect).
+
+</warn>
+
+## add_spark_connect_jars {params[number=1.1;position=prefix;anchor=mlspark-library-reference-spark-connect-add_spark_connect_jars]}
 
 Spark Connect арқылы jar-файлдарға, Maven пакеттеріне және баламалы репозиторийлерге жолдарды Managed Spark кластеріне беру.
 
-Токеннің қажетті рөлі: `Администратор`. {linkto(../../authz#mlspark-library-authz)[text=Токен рөлдері туралы толығырақ]}.
+Токеннің қажетті рөлі: `Администратор`. [Токен рөлдері туралы толығырақ](../../authz#mlspark-library-authz).
 
-### {heading(Аргументы метода)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars-arguments]}
+### Аргументы метода {params[number=1.1.1;position=prefix;anchor=mlspark-library-reference-spark-connect-add_spark_connect_jars-arguments]}
 
-[cols="1,1,4", options="header", width=100%]
-|===
-|Аргумент
-|Түрі
-|Сипаттамасы
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 16.6666%;">
+<col style="width: 16.6666%;">
+<col style="width: 66.6668%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аргумент</th>
+<th class="tableblock halign-left valign-top">Түрі</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`cluster_id`
 
-|`cluster_id`
+(міндетті)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`str`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Managed Spark кластерінің идентификаторы.
 
-(міндетті)
-|`str`
-|Managed Spark кластерінің идентификаторы.
+Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`jars`
 
-Managed Spark кластерлерінің тізімін және олардың идентификаторларын [get_clusters](../clusters#mlspark-library-reference-clusters-get_clusters) әдісі арқылы алуға болады
+(міндетті емес)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`list[str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">jar-файлдарға жолдар тізімі немесе `None` мәні. Әдепкі мәні: `None`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`packages`
 
-|`jars`
+(міндетті емес)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`list[str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Maven пакеттеріне жолдар тізімі немесе `None` мәні. Әдепкі мәні: `None`</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`repositories`
 
-(міндетті емес)
-|`list[str]`
-|jar-файлдарға жолдар тізімі немесе `None` мәні. Әдепкі мәні: `None`
+(міндетті емес)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">`list[str]`</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Баламалы репозиторийлерге жолдар тізімі немесе `None` мәні. Әдепкі мәні: `None`</p></td>
+</tr>
+</tbody>
+</table>
 
-|`packages`
-
-(міндетті емес)
-|`list[str]`
-|Maven пакеттеріне жолдар тізімі немесе `None` мәні. Әдепкі мәні: `None`
-
-|`repositories`
-
-(міндетті емес)
-|`list[str]`
-|Баламалы репозиторийлерге жолдар тізімі немесе `None` мәні. Әдепкі мәні: `None`
-|===
-
-### {heading(Возвращаемое значение)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars-result]}
+### Возвращаемое значение {params[number=1.1.2;position=prefix;anchor=mlspark-library-reference-spark-connect-add_spark_connect_jars-result]}
 
 Spark серверінің баптаулары туралы ақпаратты қамтитын `K8sSparkConnectSettings` класының объектісі.
 
-### {heading(Сигнатура метода и пример использования)[id=mlspark-library-reference-spark-connect-add_spark_connect_jars-signature]}
+### Сигнатура метода и пример использования {params[number=1.1.3;position=prefix;anchor=mlspark-library-reference-spark-connect-add_spark_connect_jars-signature]}
 
-{cut(Әдіс сигнатурасы)}
+<details>
+<summary>Әдіс сигнатурасы</summary>
+
 
 ```python
 add_spark_connect_jars(cluster_id: str,
@@ -67,25 +92,28 @@ add_spark_connect_jars(cluster_id: str,
                        **kwargs
                       ) -> mlplatform_client.serializers.spark_proxy.K8sSparkConnectSettings
 ```
+</details>
 
-{/cut}
+<details>
+<summary>Әдісті пайдалану мысалы</summary>
 
-{cut(Әдісті пайдалану мысалы)}
 
-{note:err}
+<err>
+
+
 
 Қарапайымдылық үшін қол жеткізу токенінің мәні Python скриптінің мысалында көрсетілген.
 
-Production-ортада токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиясөздер қоймаларын немесе басқа құралдарды пайдаланыңыз. {linkto(../../authz#mlspark-library-authz)[text=Токендер туралы толығырақ]}.
+Production-ортада токендерді ашық түрде пайдаланбаңыз. Сезімтал деректермен жұмыс істеу үшін орта айнымалыларын, құпиясөздер қоймаларын немесе басқа құралдарды пайдаланыңыз. [Токендер туралы толығырақ](../../authz#mlspark-library-authz).
 
-{/note}
+</err>
 
-1. {linkto(../../install#mlspark-library-install)[text=Кітапхананы орнатыңыз]}, егер бұл әлі жасалмаса.
-1. {linkto(../../authz#mlspark-library-authz)[text=Қол жеткізу токенін жасаңыз]} `Администратор` рөлімен, егер бұл әлі жасалмаса.
-1. {linkto(../../../instructions/create#mlspark-instructions-create)[text=Spark кластерін жасаңыз]}, егер бұл әлі жасалмаса.
+1. [Кітапхананы орнатыңыз](../../install#mlspark-library-install), егер бұл әлі жасалмаса.
+1. [Қол жеткізу токенін жасаңыз](../../authz#mlspark-library-authz) `Администратор` рөлімен, егер бұл әлі жасалмаса.
+1. [Spark кластерін жасаңыз](../../../instructions/create#mlspark-instructions-create), егер бұл әлі жасалмаса.
 1. [Managed Spark кластерінің бакетіне](/kz/storage/s3/instructions/objects/upload-object) Spark Connect арқылы қосу қажет jar-файлдарды жүктеңіз.
 1. Бакет атауын сақтаңыз. Әрі қарай скриптте `spark-k8s-XXXX-bucket` атауы пайдаланылады.
-1. {linkto(../../../connect/spark-connect#mlspark-connect-spark-connect)[text=Spark Connect арқылы Managed Spark кластеріне қосылыңыз]}, егер бұл әлі жасалмаса.
+1. [Spark Connect арқылы Managed Spark кластеріне қосылыңыз](../../../connect/spark-connect#mlspark-connect-spark-connect), егер бұл әлі жасалмаса.
 1. Python скриптін орындаңыз:
 
    ```python
@@ -132,5 +160,4 @@ Production-ортада токендерді ашық түрде пайдала�
    spark.jars s3a://spark-k8s-XXXX-bucket/spark-files/example1.jar,s3a://spark-k8s-XXXX-bucket/spark-files/example2.jar
    spark.jars.packages ai.catboost:catboost-spark_3.4_2.12:1.2.2,com.databricks:spark-csv_2.10:1.3.0
    ```
-
-{/cut}
+</details>

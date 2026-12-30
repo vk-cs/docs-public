@@ -1,19 +1,9 @@
 {
-  "title": "Grafana қосу",
-  "shortDescription": "Жиналған мониторинг метрикаларын визуализациялау үшін Grafana сервисін қалай қосуға болады",
-  "metaDescription": "Жиналған мониторинг метрикаларын визуализациялау үшін Grafana сервисін қалай қосуға болады",
-  "sectionTitle": "Grafana қосу",
-  "icon": "",
-  "weight": 4,
-  "isBeta": true,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf"
-    ]
-  },
-  "uuid": "cdfab340-a228-4b4f-887e-519698bfaf8a"
+    "title": "Grafana қосу",
+    "shortDescription": "Жиналған мониторинг метрикаларын визуализациялау үшін Grafana сервисін қалай қосуға болады",
+    "metaDescription": "Жиналған мониторинг метрикаларын визуализациялау үшін Grafana сервисін қалай қосуға болады",
+    "sectionTitle": "Grafana қосу",
+    "icon": "",
+    "weight": 4,
+    "isBeta": true
 }

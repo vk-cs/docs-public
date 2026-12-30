@@ -1,5 +1,12 @@
-# {heading(Практикалық нұсқаулықтар)[id=vnet-how-to-guides]}
+# Практикалық нұсқаулықтар {params[number=1;position=prefix;anchor=vnet-how-to-guides]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Мұнда виртуалды желілер сервисін пайдаланудың ең танымал сценарийлері келтірілген.

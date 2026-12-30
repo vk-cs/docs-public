@@ -1,1 +1,0 @@
-Configuring the Cloud Desktop service components.

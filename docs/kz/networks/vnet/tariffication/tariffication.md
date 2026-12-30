@@ -1,16 +1,23 @@
-# {heading(Тарификация)[id=vnet-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=vnet-tariffication]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
 
-## {heading(Тарификация туралы)[id=vnet-tariffication-about]}
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+## Тарификация туралы {params[number=1.1;position=prefix;anchor=vnet-tariffication-about]}
 
 Тарификация «pay as you go» қағидаты бойынша жүргізіледі: төлем секундқа дейінгі дәлдікпен тек тұтынылған ресурстар үшін алынады.
 
 Желілік сервистердің құны [прайс-парақта](https://cloud.vk.kz/pricelist) келтірілген. Желілік сервистерді пайдаланатын платформаның басқа сервистерінің жалпы құнын есептеу үшін [калькуляторды](https://cloud.vk.kz/pricing) пайдалануға болады. Платформа сервистерінің ақысын төлеуге қатысты құралдар қалай жұмыс істейтіні туралы [Биллинг](../../../intro/billing) бөлімінен оқыңыз.
 
-## {heading(Тарификацияланады)[id=vnet-tariffication-charged]}
+## Тарификацияланады {params[number=1.2;position=prefix;anchor=vnet-tariffication-charged]}
 
-Бұл ресурстардың құны оларды пайдаланатын сервистердің жалпы құны құрамында {var(cloud)} жеке кабинетінде көрсетіледі.
+Бұл ресурстардың құны оларды пайдаланатын сервистердің жалпы құны құрамында VK Cloud жеке кабинетінде көрсетіледі.
 
 Мыналар тарификацияланады:
 
@@ -18,9 +25,9 @@
   - Егер порт `ext-net` немесе `internet` желісіне қосылған болса, портқа тағайындалған жария IP-адрес.
   - Қолданыстағы жария Floating IP-адрестер (тіпті олар ешбір портқа тағайындалмаса да).
 
-- {linkto(../../balancing/concepts/about#balancing-load-balancer-types)[text=Стандартты және сервистік]} жүктеме теңгергіштері.
+- [Стандартты және сервистік](../../balancing/concepts/about#balancing-load-balancer-types) жүктеме теңгергіштері.
 
-## {heading(Тарификацияланбайды)[id=vnet-tariffication-not-charged]}
+## Тарификацияланбайды {params[number=1.3;position=prefix;anchor=vnet-tariffication-not-charged]}
 
 - **Сыртқы желіге қосылу** опциясы таңдалған кезде маршрутизаторға тағайындалған жария IP-адрес.
 

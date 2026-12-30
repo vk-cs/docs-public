@@ -1,46 +1,72 @@
-# {heading(display.yaml файлы)[id=ib_display]}
+# display.yaml файлы {params[number=1;position=prefix;anchor=ib_display]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{linkto(/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard)[text=%text]} сипаттау үшін `plans/<PLAN_NAME>/display.yaml` файлында {linkto(#tab_plans)[text=%number кестеде]} келтірілген параметрлерді көрсетіңіз.
 
-{caption(Кесте {counter(table)[id=numb_tab_plans]} — plans/<PLAN_NAME>/display.yaml файлының параметрлері)[align=right;position=above;id=tab_plans;number={const(numb_tab_plans)}]}
-[cols="2,5,2,2", options="header"]
-|===
-|Аты
-|Сипаттамасы
-|Пішімі
-|Міндетті
+<info>
 
-|pages
-|
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+[Тарифтік жоспар конфигурациясының шебері](/kz/tools-for-using-services/vendor-account/manage-apps/concepts/about#xaas_wizard) сипаттау үшін `plans/<PLAN_NAME>/display.yaml` файлында [1 кестеде](#tab_plans) келтірілген параметрлерді көрсетіңіз.
+
+<div class="pp-caption-block pp-caption-block--right pp-caption-block--above">
+<div id="tab_plans" class="pp-caption-block__anchor"></div>
+<div class="pp-caption pp-caption--right pp-caption--above">Кесте 1 — plans/<PLAN_NAME>/display.yaml файлының параметрлері</div>
+<div class="pp-caption-block__content">
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 18.1818%;">
+<col style="width: 45.4545%;">
+<col style="width: 18.1818%;">
+<col style="width: 18.1819%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Аты</th>
+<th class="tableblock halign-left valign-top">Сипаттамасы</th>
+<th class="tableblock halign-left valign-top">Пішімі</th>
+<th class="tableblock halign-left valign-top">Міндетті</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">pages</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Тарифтік жоспарды баптау шеберінің бірінші және соңғы беттерден басқа барлық беттерін сипаттайды.
 
-Параметр көрсетілмесе, баптау шебері тек автоматты түрде қалыптастырылатын беттерден тұрады
-|Массив (толығырақ — {linkto(../ib_display#IBdisplay_pages)[text=%text]} бөлімінде)
-|
-Жоқ
-
-|entities
-|
+Параметр көрсетілмесе, баптау шебері тек автоматты түрде қалыптастырылатын беттерден тұрады</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Массив (толығырақ — [pages массиві](../ib_display#IBdisplay_pages) бөлімінде)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Жоқ</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">entities</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
 Бұлттық платформаның инфрақұрылым элементтерін сипаттайды, чтобы тарифтік жоспарды баптау шеберінде олардың құнының есебі көрсетілді:
 
 * ВМ.
 * Жүктеме балансирлеушілері.
 * Сыртқы IP-адрестер.
 
-Құн бұлттық платформаның тарифтеріне сәйкес автоматты түрде есептеледі
-|Массив (толығырақ — {linkto(../ib_display#IBdisplay_entities)[text=%text]} бөлімінде)
-|
-Иә
-|===
-{/caption}
+Құн бұлттық платформаның тарифтеріне сәйкес автоматты түрде есептеледі</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Массив (толығырақ — [entities массиві](../ib_display#IBdisplay_entities) бөлімінде)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">
+Иә</p></td>
+</tr>
+</tbody>
+</table>
 
-## {heading(pages массиві)[id=IBdisplay_pages]}
+</div>
+</div>
 
-Әдепкі бойынша тарифтік жоспарды баптау шеберінде `groups` тарифтік опциялар топтарының барлығы көрсетіледі және бапталады. Топтардың көрсетілуін шарттарға байланысты баптау үшін `when` құрылымын пайдаланыңыз (толығырақ — {linkto(../ib_display#IBdisplay_when)[text=%text]} бөлімінде).
+## pages массиві {params[number=1.1;position=prefix;anchor=IBdisplay_pages]}
 
-Тарифтік жоспарды баптау шеберінің беттерін сипаттау үшін ({linkto(#pic_wizard_ib_page)[text=%number сурет]}):
+Әдепкі бойынша тарифтік жоспарды баптау шеберінде `groups` тарифтік опциялар топтарының барлығы көрсетіледі және бапталады. Топтардың көрсетілуін шарттарға байланысты баптау үшін `when` құрылымын пайдаланыңыз (толығырақ — [when құрылымы](../ib_display#IBdisplay_when) бөлімінде).
+
+Тарифтік жоспарды баптау шеберінің беттерін сипаттау үшін ([1 сурет](#pic_wizard_ib_page)):
 
 1. `plans/<PLAN_NAME>/display.yaml` файлында `pages` массивін көрсетіңіз.
 1. `pages` ішінде көрсетіңіз:
@@ -57,18 +83,31 @@
 
    Дүкен интерфейсінде тарифтік опциялар олардың YAML-файлдарындағы `schema` бөлімінде берілген атаулармен көрсетіледі.
 
-   {note:warn}
+   <warn>
+
+   
 
    Бір тарифтік опция тек бір топта ғана көрсетілуі мүмкін.
 
-   {/note}
+   
+
+   </warn>
 1. Тарифтік жоспарды баптау шеберінің келесі беттерін де осылай сипаттаңыз. Беттердің максималды саны — 5.
 
-{caption(Сурет {counter(pic)[id=numb_pic_wizard_ib_page]} — Тарифтік жоспарды баптау шебері)[align=center;position=under;id=pic_wizard_ib_page;number={const(numb_pic_wizard_ib_page)} ]}
-![pic1](../../../assets/Wizard_IB_page.png)
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_wizard_ib_page" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption(Тарифтік жоспарды баптау шеберінің **Сервисті баптау** бетін сипаттау мысалы)[align=left;position=above]}
+![pic1](../../../assets/Wizard_IB_page.png)
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 1 — Тарифтік жоспарды баптау шебері</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Тарифтік жоспарды баптау шеберінің **Сервисті баптау** бетін сипаттау мысалы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 pages:
 - name: Настройки сервиса # Имя страницы
@@ -84,17 +123,21 @@ pages:
     - name: volume_size
     - name: volume_type
 ```
-{/caption}
 
-{note:warn}
+</div>
+</div>
+
+<warn>
+
+
 
 Жоспардың барлық тарифтік опциялары `plans/<PLAN_NAME>/display.yaml` файлында көрсетілуі тиіс.
 
-{/note}
+</warn>
 
-## {heading(entities массиві)[id=IBdisplay_entities]}
+## entities массиві {params[number=1.2;position=prefix;anchor=IBdisplay_entities]}
 
-Әдепкі бойынша тарифтік жоспарды баптау шеберінде `entities` массивінде сипатталған инфрақұрылым элементтерінің бәрінің құны есептеледі. Инфрақұрылым құнының көрсетілуін шарттарға байланысты баптау үшін `when` құрылымын пайдаланыңыз (толығырақ — {linkto(../ib_display#IBdisplay_when)[text=%text]} бөлімінде).
+Әдепкі бойынша тарифтік жоспарды баптау шеберінде `entities` массивінде сипатталған инфрақұрылым элементтерінің бәрінің құны есептеледі. Инфрақұрылым құнының көрсетілуін шарттарға байланысты баптау үшін `when` құрылымын пайдаланыңыз (толығырақ — [when құрылымы](../ib_display#IBdisplay_when) бөлімінде).
 
 Инфрақұрылым элементінің түрі `entities.entity` параметрінде анықталады:
 
@@ -102,15 +145,17 @@ pages:
 * `load_balancing` — жүктеме балансирлеуші.
 * `floating_ip` — сыртқы IP-адрес.
 
-{note:warn}
+<warn>
+
+
 
 Terraform манифесттері `entities` құрамындағы инфрақұрылым элементтерінің сипаттамасын қамтуы тиіс.
 
-{/note}
+</warn>
 
-### {heading(ВМ)[id=IBdisplay_vm]}
+### ВМ {params[number=1.2.1;position=prefix;anchor=IBdisplay_vm]}
 
-Тарифтік жоспарды баптау шеберінде ВМ құны есептелуі үшін ({linkto(#pic_wizard_ib_price)[text=%number сурет]}):
+Тарифтік жоспарды баптау шеберінде ВМ құны есептелуі үшін ([2 сурет](#pic_wizard_ib_price)):
 
 1. `plans/<PLAN_NAME>/display.yaml` файлында `entities` массивін көрсетіңіз.
 1. `entities` ішінде келесі параметрлерді көрсетіңіз:
@@ -148,11 +193,20 @@ Terraform манифесттері `entities` құрамындағы инфра�
 
          Диск өлшемі тарифтік опцияның мәнімен анықталса, `size.param` параметрін және сәйкес тарифтік опция YAML-файлының атауын көрсетіңіз.
 
-{caption(Сурет {counter(pic)[id=numb_pic_wizard_ib_price]} — Тарифтік жоспарды баптау шебері. Инфрақұрылым құны туралы ақпарат)[align=center;position=under;id=pic_wizard_ib_price;number={const(numb_pic_wizard_ib_price)} ]}
-![pic1](../../../assets/Wizard_IB_price.png)
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_wizard_ib_price" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
 
-{caption(Тарифтік жоспарды баптау шебері үшін ВМ сипаттамасының мысалы)[align=left;position=above]}
+![pic1](../../../assets/Wizard_IB_price.png)
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 2 — Тарифтік жоспарды баптау шебері. Инфрақұрылым құны туралы ақпарат</div>
+</div>
+
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Тарифтік жоспарды баптау шебері үшін ВМ сипаттамасының мысалы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 entities:
   - entity: vm
@@ -171,15 +225,19 @@ entities:
         size:
           param: data_size
 ```
-{/caption}
 
-{note:warn}
+</div>
+</div>
+
+<warn>
+
+
 
 Егер сервис инфрақұрылымының баптауында диск түрін сипаттайтын `datasource` түріндегі тарифтік опция қолданылса, онда ВМ сипаттау кезінде `disks` массиві міндетті түрде толтырылуы тиіс.
 
-{/note}
+</warn>
 
-### {heading(Жүктеме балансирлеуші)[id=IBdisplay_lb]}
+### Жүктеме балансирлеуші {params[number=1.2.2;position=prefix;anchor=IBdisplay_lb]}
 
 Тарифтік жоспарды баптау шеберінде жүктеме балансирлеушінің құны есептелуі үшін:
 
@@ -193,16 +251,21 @@ entities:
 
       Жүктеме балансирлеушілерінің саны тарифтік опцияның мәнімен анықталса, `count.param` параметрін және сәйкес YAML-файлдың атауын көрсетіңіз.
 
-{caption(Тарифтік жоспарды баптау шебері үшін жүктеме балансирлеушісінің сипаттамасының мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Тарифтік жоспарды баптау шебері үшін жүктеме балансирлеушісінің сипаттамасының мысалы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 entities:
   - entity: load_balancing
     count:
       param: number_balancing # Имя YAML-файла тарифной опции
 ```
-{/caption}
 
-### {heading(Сыртқы IP-адрес)[id=IBdisplay_floating_ip]}
+</div>
+</div>
+
+### Сыртқы IP-адрес {params[number=1.2.3;position=prefix;anchor=IBdisplay_floating_ip]}
 
 Тарифтік жоспарды баптау шеберінде сыртқы IP-адрестің құны есептелуі үшін:
 
@@ -216,16 +279,21 @@ entities:
 
       Сыртқы IP-адрестердің саны тарифтік опцияның мәнімен анықталса, `count.param` параметрін және сәйкес YAML-файлдың атауын көрсетіңіз.
 
-{caption(Тарифтік жоспарды баптау шебері үшін сыртқы IP-адрестің сипаттамасының мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">Тарифтік жоспарды баптау шебері үшін сыртқы IP-адрестің сипаттамасының мысалы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 entities:
   - entity: floating_ip
     count:
       const: 1
 ```
-{/caption}
 
-## {heading(when құрылымы)[id=IBdisplay_when]}
+</div>
+</div>
+
+## when құрылымы {params[number=1.3;position=prefix;anchor=IBdisplay_when]}
 
 `when` құрылымы шартты тармақталуды басқарады. Оған кіреді:
 
@@ -241,7 +309,10 @@ entities:
 
    `key` ішінде бір мән, `values` ішінде бір немесе бірнеше мән беруге болады.
 
-{caption(YAML пішіміндегі `when` құрылымы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">YAML пішіміндегі `when` құрылымы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 when:
   in: # Или not_in
@@ -252,28 +323,34 @@ when:
       - param: <OPTION>
       ...
 ```
-{/caption}
+
+</div>
+</div>
 
 Мұнда:
 
 * `<OPTION>` — тарифтік опция YAML-файлының атауы.
 * `<VALUE>` — константаның мәні.
 
-{note:warn}
+<warn>
+
+
 
 Terraform манифесттеріндегі ресурстар `when` құрылымдарында берілген шарттарды ескере отырып сипатталуы тиіс.
 
-{/note}
+</warn>
 
-### {heading(pages массивінде)[id=IBdisplay_when_in_pages]}
+### pages массивінде {params[number=1.3.1;position=prefix;anchor=IBdisplay_when_in_pages]}
 
 `pages` массивінде `when` құрылымында тарифтік опциялар тобын көрсетуге болатынын анықтайтын шарт беріледі.
 
-{note:warn}
+<warn>
+
+
 
 Топтар арасындағы тәуелділіктерде иерархияның тек бірінші деңгейі қолдау көрсетіледі. Егер топта `when` құрылымы көрсетілсе, бұл топтың тарифтік опцияларын (`parameters` ішінде көрсетілген) басқа топтардағы `when` құрылымында пайдалануға болмайды.
 
-{/note}
+</warn>
 
 `when` құрылымын пайдаланған кезде тарифтік опциялары бар бет келесі шарттар орындалғанда жасырылады:
 
@@ -282,7 +359,10 @@ Terraform манифесттеріндегі ресурстар `when` құры�
 
 Бір тарифтік опция әр түрлі топтардағы `when` құрылымдарында пайдаланылуы мүмкін. Тарифтік опцияның мәніне байланысты сол немесе басқа топтар көрсетіледі.
 
-{caption(`pages` массивінде `when` құрылымын пайдалану мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`pages` массивінде `when` құрылымын пайдалану мысалы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 pages:
 - name: Настройки бекапа # Имя страницы
@@ -297,7 +377,9 @@ pages:
         values:
           - const: high-frequency
 ```
-{/caption}
+
+</div>
+</div>
 
 Жоғарыдағы мысалда high-frequency әдісі үшін бекап жасау жиілігі бапталады: егер `backup_method` тарифтік опциясының мәні `high-frequency` болса, тарифтік жоспарды баптау шеберінде `frequency_per_day` тарифтік опциясы бар `High-frequency бекап` тобын көрсетеді.
 
@@ -311,11 +393,14 @@ pages:
 * `when` құрылымында, себебі тәуелділіктер иерархиясының бір деңгейі қолдау көрсетіледі.
 * `parameters` ішінде, себебі бір тарифтік опция тек бір топта көрсетілуі мүмкін.
 
-### {heading(entities массивінде)[id=IBdisplay_when_in_entities]}
+### entities массивінде {params[number=1.3.2;position=prefix;anchor=IBdisplay_when_in_entities]}
 
 `entities` массивінде `when` құрылымында `entities` ішінде сипатталған элементтің құнын сервис инстансының инфрақұрылымының құнына қосу керектігін анықтайтын шарт беріледі. Құн тарифтік жоспарды баптау шеберінде көрсетіледі.
 
-{caption(`entities` массивінде `when` құрылымын пайдалану мысалы)[align=left;position=above]}
+<div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+<div class="pp-caption pp-caption--left pp-caption--above">`entities` массивінде `when` құрылымын пайдалану мысалы</div>
+<div class="pp-caption-block__content">
+
 ```yaml
 entities:
   - entity: vm
@@ -336,10 +421,18 @@ entities:
         size:
           const: 500 # Размер диска
 ```
-{/caption}
 
-Жоғарыдағы мысалда Алькаир БӘЖ үшін ВМ құнының көрсетілуі бапталған: егер `need_install_alkair_software` тарифтік опциясының мәні `true` болса, тарифтік жоспарды баптау шеберінде `entities.entity` ішінде сипатталған ВМ құны көрсетіледі ({linkto(#pic_alkair_included)[text=%number сурет]}).
+</div>
+</div>
 
-{caption(Сурет {counter(pic)[id=numb_pic_alkair_included]} — Тарифтік опция қосылған, Алькаир БӘЖ үшін ВМ құны инфрақұрылым құнына ескеріледі)[align=center;position=under;id=pic_alkair_included;number={const(numb_pic_alkair_included)} ]}
+Жоғарыдағы мысалда Алькаир БӘЖ үшін ВМ құнының көрсетілуі бапталған: егер `need_install_alkair_software` тарифтік опциясының мәні `true` болса, тарифтік жоспарды баптау шеберінде `entities.entity` ішінде сипатталған ВМ құны көрсетіледі ([3 сурет](#pic_alkair_included)).
+
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_alkair_included" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
 ![pic1](../../../assets/when_entities.png)
-{/caption}
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Сурет 3 — Тарифтік опция қосылған, Алькаир БӘЖ үшін ВМ құны инфрақұрылым құнына ескеріледі</div>
+</div>

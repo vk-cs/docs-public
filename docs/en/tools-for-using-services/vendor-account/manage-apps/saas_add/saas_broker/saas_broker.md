@@ -1,22 +1,37 @@
-# {heading(Broker for a SaaS application)[id=saas_broker]}
+# Broker for a SaaS application {params[number=1;position=prefix;anchor=saas_broker]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
+
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
 
 The Store interacts with the service via a broker.
 
-Develop a broker for a SaaS application using the VK OSB protocol. To obtain the VK OSB protocol, send an email to [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com). The broker must implement methods describing the lifecycle of service instances ({linkto(#pic_saas_broker)[text=figure %number]}).
+Develop a broker for a SaaS application using the VK OSB protocol. To obtain the VK OSB protocol, send an email to [marketplace@cloud.vk.com](mailto:marketplace@cloud.vk.com). The broker must implement methods describing the lifecycle of service instances ([figure 1](#pic_saas_broker)).
 
-{caption(Figure {counter(pic)[id=numb_pic_saas_broker]} — Interaction of the broker with the Store and the SaaS application)[align=center;position=under;id=pic_saas_broker;number={const(numb_pic_saas_broker)} ]}
-![pic1](../../assets/SaaS_broker.png){params[noBorder=true]}
-{/caption}
+<div class="pp-caption-block pp-caption-block--center pp-caption-block--under">
+<div id="pic_saas_broker" class="pp-caption-block__anchor"></div>
+<div class="pp-caption-block__content">
+
+<img src="../../assets/SaaS_broker.png" alt="pic1" class="pp-img--align-left pp-img-noBorder" />
+
+</div>
+<div class="pp-caption pp-caption--center pp-caption--under">Figure 1 — Interaction of the broker with the Store and the SaaS application</div>
+</div>
 
 The broker must have basic authentication configured over the secure HTTPS protocol with a certificate issued by a trusted certificate authority.
 
-{note:err}
+<err>
+
+
 
 The use of self-signed certificates is prohibited.
 
-{/note}
+</err>
 
 The broker can be developed based on a template that already implements the interaction between the Store and the broker. The template must be supplemented with a description of the broker's interaction with a specific SaaS application.
 
@@ -54,11 +69,14 @@ To develop a broker based on the template:
 1. Integrate the client into the service manager.
 1. Configure authentication in the broker.
 
-If the SaaS application has postpaid tariff options and metrics for them are collected using the pull model (for more details, see the section {linkto(../../concepts/about#xaas_billing)[text=%text]}), perform the following additional steps:
+If the SaaS application has postpaid tariff options and metrics for them are collected using the pull model (for more details, see the section [Billing](../../concepts/about#xaas_billing)), perform the following additional steps:
 
 1. In the service manager, implement a method for obtaining a report on the actual resources used by the SaaS application. In response to the request, the broker must send the report to the Store.
 
-   {caption(Example of a report on the actual resources used by the SaaS application)[align=left;position=above]}
+   <div class="pp-caption-block pp-caption-block--left pp-caption-block--above">
+   <div class="pp-caption pp-caption--left pp-caption--above">Example of a report on the actual resources used by the SaaS application</div>
+   <div class="pp-caption-block__content">
+
    ```json
    {
      "batch_id": 35,
@@ -111,7 +129,9 @@ If the SaaS application has postpaid tariff options and metrics for them are col
      ]
    }
    ```
-   {/caption}
+   
+   </div>
+   </div>
 
    Where:
 

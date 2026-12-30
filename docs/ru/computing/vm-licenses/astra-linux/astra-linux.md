@@ -1,8 +1,8 @@
-# {heading(Астра Линукс)[id=vm-licenses-astra-linux]}
+# Астра Линукс {params[number=1;position=prefix;anchor=vm-licenses-astra-linux]}
 
-В рамках {var(cloud)} поддерживается установка виртуальных машин с поддержкой образов от компании [Астра Линукс](https://astralinux.ru).
+В рамках VK Cloud поддерживается установка виртуальных машин с поддержкой образов от компании [Астра Линукс](https://astralinux.ru).
 
-Доступные редакции операционной системы отображаются в раскрывающемся списке **Операционная система** при создании ВМ через [личный кабинет](https://msk.cloud.vk.ru/app/services/infra/servers/add) {var(cloud)}.
+Доступные редакции операционной системы отображаются в раскрывающемся списке **Операционная система** при создании ВМ через [личный кабинет](https://msk.cloud.vk.ru/app/services/infra/servers/add) VK Cloud.
 
 Astra Linux Speсial Edition 1.7 подходит для следующих сценариев применения:
 
@@ -16,13 +16,13 @@ Astra Linux Speсial Edition 1.7 подходит для следующих сц
 
 В России пользователям платформы доступны поддержка от вендора и возможность регулярно получать обновления, в которых закрываются обнаруженные уязвимости и реализуются функциональные улучшения. Открытый репозиторий Astra Linux содержит широкий набор протестированных разработчиком и гарантированно совместимых приложений.
 
-## {heading(Astra Linux Special Edition 1.7 «Орел»)[id=vm-licenses-astra-linux-orel]}
+## Astra Linux Special Edition 1.7 «Орел» {params[number=1.1;position=prefix;anchor=vm-licenses-astra-linux-orel]}
 
 Astra Linux Special Edition 1.7 «Орел» — это вариант лицензирования российской полнофункциональной операционной системы специального назначения Astra Linux, рекомендованный для применения в открытых сегментах инфраструктур, подключенных к сетям общего доступа, в образовательных учреждениях и других ИТ-системах, не обрабатывающих конфиденциальную информацию.
 
 Решение является полноценной серверной платформой, так как содержит оптимизированное под серверную нагрузку ядро, а также репозиторий с широким набором приложений для множества задач.
 
-## {heading(Astra Linux Special Edition 1.7 «Воронеж»)[id=vm-licenses-astra-linux-voronezh]}
+## Astra Linux Special Edition 1.7 «Воронеж» {params[number=1.2;position=prefix;anchor=vm-licenses-astra-linux-voronezh]}
 
 Astra Linux Special Edition 1.7 «Воронеж» — это вариант лицензирования операционной системы специального назначения Astra Linux с комплексом встроенных сертифицированных СЗИ, который позволяет обеспечить защиту сведений конфиденциального характера, в том числе в ГИС, ИСПДн и на значимых объектах КИИ любого класса (уровня) защищенности (категории значимости).
 
@@ -38,17 +38,17 @@ Astra Linux Special Edition 1.7 «Воронеж» — это вариант л�
 
 Astra Linux Special Edition 1.7 «Воронеж» может выступать в качестве полноценной серверной платформы, так как содержит оптимизированное под серверную нагрузку ядро, а также репозиторий с широким набором приложений для множества задач.
 
-## {heading(Условия использования)[id=vm-licenses-astra-linux-use-conditions]}
+## Условия использования {params[number=1.3;position=prefix;anchor=vm-licenses-astra-linux-use-conditions]}
 
 На одну ВМ может быть поставлена только одна лицензия.
 
 **Используя данный продукт, вы соглашаетесь с условиями использования следующих продуктов**: [Астра Линукс](https://astralinux.ru/info/law/).
 
-## {heading(Цена)[id=vm-licenses-astra-linux-price]}
+## Цена {params[number=1.4;position=prefix;anchor=vm-licenses-astra-linux-price]}
 
 Цену за месяц использования ПО можно узнать:
 
 - в [прайс-листе](https://cloud.vk.ru/pricelist);
-- при {linkto(../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create)[text=создании]} виртуальной машины (ВМ);
+- при [создании](../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) виртуальной машины (ВМ);
 - в [настройках проекта](https://msk.cloud.vk.ru/app/project/) на вкладке **Цены**.
 - в разделе **Баланс** [личного кабинета](https://msk.cloud.vk.ru/app/services/billing).

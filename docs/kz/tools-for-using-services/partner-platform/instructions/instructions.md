@@ -1,5 +1,12 @@
-# {heading(Қадамдық нұсқаулар)[id=partner-platform-instructions]}
+# Қадамдық нұсқаулар {params[number=1;position=prefix;anchor=partner-platform-instructions]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-{var(cloud)} серіктестік платформасы арқылы клиенттерді және олардың жобаларын басқару.
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
+
+VK Cloud серіктестік платформасы арқылы клиенттерді және олардың жобаларын басқару.

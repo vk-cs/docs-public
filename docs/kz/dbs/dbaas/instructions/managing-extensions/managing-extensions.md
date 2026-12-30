@@ -1,46 +1,65 @@
-# {heading(Кеңейтімдерді басқару)[id=dbaas-managing-extensions]}
+# Кеңейтімдерді басқару {params[number=1;position=prefix;anchor=dbaas-managing-extensions]}
 
-{include(/kz/_includes/_translated_by_ai.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 
 Сіз ДҚ инстанстары үшін кеңейтімдерді орната аласыз және кеңейтім параметрлерін өзгерте аласыз. ДҚ инстансының түріне
 байланысты әртүрлі кеңейтімдер қолжетімді болады.
 
-## {heading(Орнатылған кеңейтімдерді қарау)[id=dbaas-managing-extensions-view]}
+## Орнатылған кеңейтімдерді қарау {params[number=1.1;position=prefix;anchor=dbaas-managing-extensions-view]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenSearch</tab>
+<tab>Басқа ДҚБЖ</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenSearch)}
+
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
 1. **Дерекқорлар → Дерекқор инстанстары** бөліміне өтіңіз.
 1. Инстанс атауын басып, **Плагиндер** қойындысына өтіңіз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Басқа ДҚБЖ)}
+
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
 1. **Дерекқорлар → Дерекқор инстанстары** бөліміне өтіңіз.
 1. Инстанс атауын басып, **Кеңейтімдер** қойындысына өтіңіз.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Кеңейтімді орнату {params[number=1.2;position=prefix;anchor=dbaas-managing-extensions-install]}
 
-## {heading(Кеңейтімді орнату)[id=dbaas-managing-extensions-install]}
+<warn>
 
-{note:warn}
+
 
 VK Cloud платформасы орнатылған кеңейтімдерді жоюға мүмкіндік бермейді. Оларды баламалы әдістермен жойған кезде дерекқор инстансының тұрақты
 жұмысына кепілдік берілмейді.
 
-{/note}
+</warn>
 
-{tabs}
+<tabs>
+<tablist>
+<tab>OpenSearch</tab>
+<tab>Басқа ДҚБЖ</tab>
+</tablist>
+<tabpanel>
 
-{tab(OpenSearch)}
+
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -53,9 +72,10 @@ VK Cloud платформасы орнатылған кеңейтімдерді 
 
    Кеңейтімді орнату басталады. Процесс аяқталғаннан кейін кеңейтім жалпы тізімде пайда болады.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Басқа ДҚБЖ)}
+
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
 1. Қажетті ДҚ инстансы орналасқан жобаны таңдаңыз.
@@ -70,27 +90,32 @@ VK Cloud платформасы орнатылған кеңейтімдерді 
     1. **Параметр қосу** сілтемесін басыңыз.
     1. Ашылмалы тізімнен қажетті параметрді таңдап, оның мәнін көрсетіңіз. Қажет болса, тағы параметрлер қосыңыз.
 
-       {note:info}
+       <info>
+
+       
 
        Параметрді жою үшін ![Себет](./assets/trash-icon.svg "inline") белгішесін басыңыз.
 
-       {/note}
+       
+
+       </info>
 
 1. **Қосу** түймесін басыңыз.
 
    Кеңейтімді орнату басталады. Процесс аяқталғаннан кейін кеңейтім жалпы тізімде пайда болады.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+## Кеңейтім параметрлерін өзгерту {params[number=1.3;position=prefix;anchor=dbaas-managing-extensions-settings]}
 
-## {heading(Кеңейтім параметрлерін өзгерту)[id=dbaas-managing-extensions-settings]}
+<warn>
 
-{note:warn}
+
 
 OpenSearch үшін кеңейтім параметрлерін өзгерту қолжетімсіз.
 
-{/note}
+</warn>
 
 Кеңейтім параметрлерін өзгерту үшін:
 
@@ -104,12 +129,14 @@ OpenSearch үшін кеңейтім параметрлерін өзгерту �
 1. Кеңейтім параметрлерін өзгертіңіз.
 1. **Сақтау** түймесін басыңыз.
 
-## {heading(Кеңейтімді жою)[id=dbaas-managing-extensions-delete]}
+## Кеңейтімді жою {params[number=1.4;position=prefix;anchor=dbaas-managing-extensions-delete]}
 
 VK Cloud платформасы орнатылған кеңейтімдерді жоюға мүмкіндік бермейді.
 
-{note:warn}
+<warn>
+
+
 
 Кеңейтімдерді баламалы әдістермен жойған кезде дерекқор инстансының тұрақты жұмысына кепілдік берілмейді.
 
-{/note}
+</warn>

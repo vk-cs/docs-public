@@ -1,12 +1,22 @@
-# {heading(Взаимодействие с источником)[id=cdn-origin-settings]}
+# Взаимодействие с источником {params[number=1;position=prefix;anchor=cdn-origin-settings]}
 
-## {heading(Изменение протокола взаимодействия с источником)[id=cdn-origin-settings-protocol]}
+## Изменение протокола взаимодействия с источником {params[number=1.1;position=prefix;anchor=cdn-origin-settings-protocol]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Основные настройки**.
 1. В блоке **Настройка доступа и протокола** выберите протокол взаимодействия с источником:
@@ -16,11 +26,16 @@
     - `HTTP и HTTPS` — контент на источнике доступен по HTTP и HTTPS. В этом случае в запросе от CDN-ресурса к источнику сохранится протокол запроса конечного пользователя. При этом в кеше CDN-ресурса будут храниться две версии файла для каждого протокола.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса в параметре `originProtocol` пропишите значение:
 
@@ -42,11 +57,10 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Изменение источника данных)[id=cdn-origin-settings-data-source]}
+## Изменение источника данных {params[number=1.2;position=prefix;anchor=cdn-origin-settings-data-source]}
 
 Настройка позволяет изменить источник, с которого CDN-ресурс будет забирать контент.
 
@@ -54,11 +68,21 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
 Чтобы изменить источник:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Основные настройки**.
 1. Раскройте блок **Конфигурация источников и доменов**.
@@ -70,7 +94,33 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
      1. Задайте имя группы источников.
      1. Добавьте первый источник:
 
-        {include(../../../../../_includes/_cdn_add_origin.md)}
+        
+        1. Нажмите ![plus-icon](/ru/assets/plus-icon.svg "inline") **Добавить источник**.
+        1. Задайте адрес источника — URL, по которому CDN-ресурс будет обращаться к источнику. Требования к адресу:
+        
+           - URL может содержать только латинские буквы, цифры и спецсимволы `.`, `-`.
+           - URL не должен содержать схему (`http://` или `https://`): она уже добавлена автоматически в виде `http(s)://`. Конкретный протокол определяется соответствующим параметром, который задается опцией **Протокол взаимодействия с источником** при [создании](/ru/networks/cdn/instructions/create-resource#cdn-create-resource) или изменении CDN-ресурса.
+           - В URL можно передать только доменное имя (FQDN).
+           - Максимальная длина всего URL — 255 символов. Максимальная длина поддомена — 63 символа.
+        
+           <details>
+           <summary>Примеры</summary>
+
+        
+           - `example.org`,
+           - `images.example.com`.
+              
+           
+           </details>
+        
+        1. Задайте тип источника: активный или резервный.
+        
+           Эта опция влияет на порядок выбора источника при запросе контента CDN-серверами. По умолчанию контент запрашивается только с активных источников. Резервные источники используются в случае недоступности активных источников. Подробнее о выборе источника читайте в разделе [Группы источников](/ru/networks/cdn/concepts/origin-groups#cdn-origin-groups).
+        
+           Первый источник, который добавляется в пустую группу, всегда будет активным. Добавьте другие источники, чтобы можно было выбрать их тип.
+        
+        1. Нажмите кнопку **Добавить источник**.
+        
 
      1. (Опционально) Добавьте другие источники.
 
@@ -84,24 +134,33 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 
      1. Убедитесь, что для доменов всех добавленных источников (в том числе выключенных) настроены DNS-записи.
 
-        {note:warn}
-        Если {var(cloud)} не сможет проверить доступность домена с помощью запроса к DNS, то группу источников создать не удастся.
-        {/note}
+        <warn>
+
+        
+        Если VK Cloud не сможет проверить доступность домена с помощью запроса к DNS, то группу источников создать не удастся.
+        
+
+        </warn>
 
      1. Выберите опцию **Использовать следующий источник из списка при 4XX и 5XX кодах на источнике**, чтобы повлиять на порядок выбора источника при запросе контента CDN-серверами.
 
-        При выбранной опции CDN-серверы будут обращаться к следующим источникам из списка, если тот источник, к которому эти серверы обращаются, недоступен. Если все источники недоступны, CDN-серверы будут возвращать ответ последнего источника в списке при запросе контента. Подробнее о выборе источника читайте в разделе {linkto(../../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups)[text=Группы источников]}.
+        При выбранной опции CDN-серверы будут обращаться к следующим источникам из списка, если тот источник, к которому эти серверы обращаются, недоступен. Если все источники недоступны, CDN-серверы будут возвращать ответ последнего источника в списке при запросе контента. Подробнее о выборе источника читайте в разделе [Группы источников](../../../../../networks/cdn/concepts/origin-groups#cdn-origin-groups).
 
         Эта опция доступна, если в группе источников настроено более одного источника.
 
      1. Нажмите кнопку **Создать группу**.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса пропишите параметры:
 
@@ -134,15 +193,17 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{note:info}
+<info>
+
+
 Для редактирования или добавления самой группы источников воспользуйтесь методами для работы с группами источников.
-{/note}
 
-{/tab}
+</info>
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Изменение заголовка Host)[id=cdn-origin-settings-host-header]}
+## Изменение заголовка Host {params[number=1.3;position=prefix;anchor=cdn-origin-settings-host-header]}
 
 CDN-серверы указывают в HTTP-запросах обязательный заголовок [Host](https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Host), когда запрашивают контент с источников. Использование этого заголовка позволяет обращаться к нужному виртуальному хосту на источниках.
 
@@ -150,11 +211,21 @@ CDN-серверы указывают в HTTP-запросах обязател�
 
 Чтобы изменить заголовок:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Основные настройки**.
 1. Раскройте блок **Конфигурация источников и доменов**.
@@ -162,7 +233,9 @@ CDN-серверы указывают в HTTP-запросах обязател�
 
     - `Не менять` —  значение заголовка совпадает с первым CNAME, то есть, с именем первого настроенного персонального домена.
 
-        {cut(Пример)}
+        <details>
+        <summary>Пример</summary>
+
 
         Пусть настроена группа из двух источников:
 
@@ -176,11 +249,14 @@ CDN-серверы указывают в HTTP-запросах обязател�
 
         Тогда при обращении CDN-серверов к любому из этих источников будет использоваться заголовок `Host: cdn.contoso.com`.
 
-        {/cut}
+        
+        </details>
 
     - `Кастомный` — в качестве значения заголовка будет использоваться указанное значение домена или IP-адреса. Источник должен уметь обрабатывать запросы для указанного заголовка.
 
-        {cut(Пример)}
+        <details>
+        <summary>Пример</summary>
+
 
         Пусть настроена группа из двух источников:
 
@@ -191,11 +267,14 @@ CDN-серверы указывают в HTTP-запросах обязател�
 
         Тогда при обращении CDN-серверов к любому из этих источников будет использоваться заголовок `Host: content-source.example.org`.
 
-        {/cut}
+        
+        </details>
 
     - `Пересылать` — при запросе контента с источника отправляется тот же заголовок Host, что и при запросе к CDN.
 
-        {cut(Пример)}
+        <details>
+        <summary>Пример</summary>
+
 
         Пусть настроена группа из двух источников:
 
@@ -212,15 +291,21 @@ CDN-серверы указывают в HTTP-запросах обязател�
         - при обращении к `cdn.contoso.com` — `Host: cdn.contoso.com`;
         - при обращении к  `cdn.example.org` — `Host: cdn.example.org`.
 
-        {/cut}
+        
+        </details>
 
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-{include(../../../../../_includes/_api_cdn_create_change.md)}
+
+
+- При создании CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `POST /projects/{project_id}/resources/`.
+
+- Для существующего CDN-ресурса воспользуйтесь [методом](../../../../../tools-for-using-services/api/api-spec/api-cdn#api-spec-cdn) `PUT /projects/{project_id}/resources/{resources_id}`.
+
 
 В теле запроса пропишите параметры:
 
@@ -270,29 +355,43 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 }'
 ```
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
+<warn>
 
-{note:warn}
-После внесения изменений в опцию необходимо {linkto(../../../../../networks/cdn/instructions/manage-cdn/content-settings#cdn-content-settings-cache-clearing)[text=очистить кеш CDN-ресурса]}.
-{/note}
 
-## {heading(Включение шилдинга)[id=cdn-origin-settings-shielding]}
+После внесения изменений в опцию необходимо [очистить кеш CDN-ресурса](../../../../../networks/cdn/instructions/manage-cdn/content-settings#cdn-content-settings-cache-clearing).
+
+</warn>
+
+## Включение шилдинга {params[number=1.4;position=prefix;anchor=cdn-origin-settings-shielding]}
 
 Шилдинг источника позволяет защитить источник от высоких нагрузок. Для этого используется прекеш-сервер, который собирает все запросы пользователей и по одному отправляет их к источнику, если нужного контента нет в кеше самого прекеш-сервера.
 
-{note:info}
+<info>
+
+
 Подключение шилдинга источника увеличит потребление суммарного трафика CDN.
-{/note}
+
+</info>
 
 Чтобы подключить шилдинг источника:
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
 
-{tab(Личный кабинет)}
 
-{include(../../../../../_includes/_open-cdn.md)}
+
+
+1. [Перейдите](https://mcs.mail.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](/ru/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный CDN-ресурс.
+1. Перейдите в раздел **CDN → CDN-ресурсы**.
+1. Нажмите на имя нужного персонального домена в списке.
+
 
 1. Перейдите на вкладку **Основные настройки**.
 1. Раскройте блок **Конфигурация источников и доменов**.
@@ -301,6 +400,5 @@ curl --location --request PUT 'https://msk.cloud.vk.ru/api/cdn/api/v1/projects/e
 1. Выберите дата-центр, расположенный ближе к вашему источнику.
 1. Нажмите кнопку **Сохранить изменения**.
 
-{/tab}
-
-{/tabs}
+</tabpanel>
+</tabs>

@@ -1,4 +1,11 @@
-# {heading(Қолданбалар және IT-қызметтер)[id=applications-and-services]}
+# Қолданбалар және IT-қызметтер {params[number=1;position=prefix;anchor=applications-and-services]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
+
+
+<info>
+
+
+Жасанды интеллект көмегімен аударылған мақала.
+
+</info>
 

@@ -1,14 +1,8 @@
 {
-  "title": "Практикалық нұсқаулықтар",
-  "shortDescription": "Cloud Direct Connect сервисін нақты мысалдарда пайдалану",
-  "metaDescription": "Cloud Direct Connect сервисін қалай қосуға және баптауға болады. On-premises инфрақұрылымы мен VK Cloud платформасы арасындағы қосылымдарды жасау және басқару бойынша қадамдық нұсқаулықтар",
-  "sectionTitle": "Практикалық нұсқаулықтар",
-  "icon": "",
-  "weight": 100,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "1cf8c52f-4982-4872-be1a-a6ad44f4a50e"
+    "title": "Практикалық нұсқаулықтар",
+    "shortDescription": "Cloud Direct Connect сервисін нақты мысалдарда пайдалану",
+    "metaDescription": "Cloud Direct Connect сервисін қалай қосуға және баптауға болады. On-premises инфрақұрылымы мен VK Cloud платформасы арасындағы қосылымдарды жасау және басқару бойынша қадамдық нұсқаулықтар",
+    "sectionTitle": "Практикалық нұсқаулықтар",
+    "icon": "",
+    "weight": 100
 }

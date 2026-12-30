@@ -4,9 +4,11 @@ Use Service Users REST API to manage [service accounts](/en/access/iam/concepts/
 - view, create, and delete service accounts
 - download an OpenStack RC file to use for authentication as a service account
 
-{cut(Getting the endpoint, authorization, and authentication)}
+<details>
+<summary>Getting the endpoint, authorization, and authentication</summary>
 
-1. [Go to](https://msk.cloud.vk.com/app) your {var(cloud)} management console.
+
+1. [Go to](https://msk.cloud.vk.com/app) your VK Cloud management console.
 1. Enable API access if it has not been done yet:
 
    1. Click the username in the page header and select **Security**.
@@ -15,12 +17,14 @@ Use Service Users REST API to manage [service accounts](/en/access/iam/concepts/
 1. Click the username in the page header and select **Project settings**.
 1. Go to the **API Endpoints** tab.
 1. In the **OpenStack service** block, find the **Service Users** endpoint. If it is not in the list, use `https://msk.cloud.vk.com/service-users/`.
-1. {linkto(../../rest-api/case-keystone-token#rest-api-keystone-token-gen)[text=Obtain]} the `X-Auth-Token` access token. Use the token in the header when sending requests.
+1. [Obtain](../../rest-api/case-keystone-token#rest-api-keystone-token-gen) the `X-Auth-Token` access token. Use the token in the header when sending requests.
+</details>
 
-{/cut}
+<info>
 
-{note:info}
+
 You can download the source JSON specification via the [link](assets/api-service-users.json "download").
-{/note}
+
+</info>
 
 ![{swagger}](assets/api-service-users.json)

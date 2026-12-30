@@ -1,14 +1,8 @@
 {
-  "title": "Step by step instructions",
-  "shortDescription": "How to perform basic operations in a service",
-  "metaDescription": "",
-  "sectionTitle": "Step by step instructions",
-  "icon": "",
-  "weight": 50,
-  "uuid": "313bd652-afd8-400d-a846-4e47f57ae2ec",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Step by step instructions",
+    "shortDescription": "How to perform basic operations in a service",
+    "metaDescription": "",
+    "sectionTitle": "Step by step instructions",
+    "icon": "",
+    "weight": 50
 }

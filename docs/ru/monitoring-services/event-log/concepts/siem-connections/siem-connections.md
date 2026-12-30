@@ -1,6 +1,6 @@
-# {heading(SIEM-подключения)[id=event-log-siem-connections]}
+# SIEM-подключения {params[number=1;position=prefix;anchor=event-log-siem-connections]}
 
-SIEM-подключение — это канал передачи сведений о событиях безопасности из сервиса Cloud Audit во внешнюю SIEM-систему, содержащий {linkto(../logged-events#event-log-logged-events)[text=регистрируемые события]}  от облачных сервисов {var(cloud)}.
+SIEM-подключение — это канал передачи сведений о событиях безопасности из сервиса Cloud Audit во внешнюю SIEM-систему, содержащий [регистрируемые события](../logged-events#event-log-logged-events)  от облачных сервисов VK Cloud.
 
 В Cloud Audit можно добавить несколько SIEM-подключений из одной или нескольких SIEM-систем. При этом в каждый момент только одно из этих подключений может быть активным.
 
@@ -8,7 +8,7 @@ SIEM-подключение — это канал передачи сведен�
 
 - Точку приема данных на стороне SIEM-системы: IP-адрес и порт.
 - Протокол передачи данных: TCP, UDP или TCP через TLS.
-- Формат передаваемых сообщений: Syslog ([RFC5424](https://datatracker.ietf.org/doc/html/rfc5424)) или CEF (Common Event Format). Сопоставление полей события и полей сообщения — в разделе {linkto(../siem-export-format#event-log-siem-export-format)[text=%text]}.
+- Формат передаваемых сообщений: Syslog ([RFC5424](https://datatracker.ietf.org/doc/html/rfc5424)) или CEF (Common Event Format). Сопоставление полей события и полей сообщения — в разделе [Формат событий при экспорте в SIEM](../siem-export-format#event-log-siem-export-format).
 - (Опционально) Фильтр событий, которые нужно передавать.
 
 Перед активацией подключения Cloud Audit проверяет доступность SIEM-системы по заданным параметрам. Чтобы проверка и последующая передача данных прошли успешно, на стороне SIEM-системы должен быть разрешен входящий трафик с IP-адресов:
@@ -19,4 +19,4 @@ SIEM-подключение — это канал передачи сведен�
 - `89.208.219.252/30`,
 - `90.156.148.16/28`.
 
-Подробнее о настройке SIEM-подключений в разделе {linkto(../../instructions/siem-integration#event-log-siem-connection)[text=%text]}.
+Подробнее о настройке SIEM-подключений в разделе [Управление SIEM-подключениями](../../instructions/siem-integration#event-log-siem-connection).

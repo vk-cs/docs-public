@@ -1,22 +1,8 @@
 {
-  "title": "Практикалық нұсқаулықтар",
-  "sectionTitle": "Практикалық нұсқаулықтар",
-  "shortDescription": "Бұлтты ДБ сервисін пайдалану сценарийлері",
-  "metaDescription": "Бұлтты ДБ сервисін пайдалану сценарийлері",
-  "icon": "",
-  "weight": 5,
-  "build": {
-    "for": [
-      "public",
-      "private",
-      "private-pg",
-      "private-pdf",
-      "private-pg-pdf",
-      "private-cert"
-    ]
-  },
-  "uuid": "8bb6c2ab-8b2b-43d1-bee9-2e5b57b3ab51",
-  "additionalUuids": [
-    "f748abb3-84d7-4792-aa45-e917d946b9d2"
-  ]
+    "title": "Практикалық нұсқаулықтар",
+    "sectionTitle": "Практикалық нұсқаулықтар",
+    "shortDescription": "Бұлтты ДБ сервисін пайдалану сценарийлері",
+    "metaDescription": "Бұлтты ДБ сервисін пайдалану сценарийлері",
+    "icon": "",
+    "weight": 5
 }

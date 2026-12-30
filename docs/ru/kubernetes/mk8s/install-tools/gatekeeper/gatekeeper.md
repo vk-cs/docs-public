@@ -1,25 +1,33 @@
-# {heading(Установка Gatekeeper)[id=mk8s-gatekeeper]}
+# Установка Gatekeeper {params[number=1;position=prefix;anchor=mk8s-gatekeeper]}
 
-Gatekeeper — это контроллер, встраиваемый между Kubernetes API и движком политик Open Policy Agent (OPA) для проверки создаваемых, изменяемых и удаляемых ресурсов Kubernetes на соответствие политикам. Более подробная информация о Gatekeeper приведена в {linkto(../../reference/gatekeeper#mk8s-gatekeeper)[text=справочнике Kubernetes]} и в [официальной документации Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/).
+Gatekeeper — это контроллер, встраиваемый между Kubernetes API и движком политик Open Policy Agent (OPA) для проверки создаваемых, изменяемых и удаляемых ресурсов Kubernetes на соответствие политикам. Более подробная информация о Gatekeeper приведена в [справочнике Kubernetes](../../reference/gatekeeper#mk8s-gatekeeper) и в [официальной документации Gatekeeper](https://open-policy-agent.github.io/gatekeeper/website/docs/).
 
-## {heading(Установка)[id=mk8s-gatekeeper-install]}
+## Установка {params[number=1.1;position=prefix;anchor=mk8s-gatekeeper-install]}
 
-1. {linkto(../helm#mk8s-helm)[text=Установите Helm]}, если утилита еще не установлена.
+1. [Установите Helm](../helm#mk8s-helm), если утилита еще не установлена.
 
 1. Выполните команды:
 
-   {tabs}
-
-   {tab(Windows (PowerShell))}
+   <tabs>
+   <tablist>
+   <tab>Windows (PowerShell)</tab>
+   <tab>Linux (bash)/macOS (zsh)</tab>
+   </tablist>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add gatekeeper https://open-policy-agent.github.io/gatekeeper/charts; `
    helm install gatekeeper/gatekeeper --name-template=gatekeeper --namespace opa-gatekeeper --create-namespace
    ```
 
-   {/tab}
-
-   {tab(Linux (bash)/macOS (zsh))}
+   
+   
+   </tabpanel>
+   <tabpanel>
+   
+   
 
    ```console
    helm repo add gatekeeper https://open-policy-agent.github.io/gatekeeper/charts
@@ -27,11 +35,12 @@ Gatekeeper — это контроллер, встраиваемый между 
 
    ```
 
-   {/tab}
+   
+   
+   </tabpanel>
+   </tabs>
 
-   {/tabs}
-
-## {heading(Проверка работоспособности)[id=mk8s-gatekeeper-check]}
+## Проверка работоспособности {params[number=1.2;position=prefix;anchor=mk8s-gatekeeper-check]}
 
 Проверьте, что поды Gatekeeper создались и работают, выполнив команду:
 
@@ -49,21 +58,28 @@ gatekeeper-audit-...                             1/1     Running   0          ..
 gatekeeper-controller-manager-...                1/1     Running   0          ...
 ```
 
-## {heading((Опционально) Настройка ограничений и шаблонов)[id=mk8s-gatekeeper-set-constraint]}
+## (Опционально) Настройка ограничений и шаблонов {params[number=1.3;position=prefix;anchor=mk8s-gatekeeper-set-constraint]}
 
-В кластерах Kubernetes в сервисе Managed Containers действуют {linkto(../../concepts/addons-and-settings/settings#mk8s-settings-templates-and-limitations)[text=политики безопасности по умолчанию]}, которые обеспечивают базовую защиту кластера от нескольких распространенных уязвимостей. Чтобы защитить кластеры версии 1.20 или ниже, самостоятельно создайте ограничения и шаблоны ограничений Gatekeeper, которые соответствуют этим политикам.
+В кластерах Kubernetes в сервисе Managed Containers действуют [политики безопасности по умолчанию](../../concepts/addons-and-settings/settings#mk8s-settings-templates-and-limitations), которые обеспечивают базовую защиту кластера от нескольких распространенных уязвимостей. Чтобы защитить кластеры версии 1.20 или ниже, самостоятельно создайте ограничения и шаблоны ограничений Gatekeeper, которые соответствуют этим политикам.
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Ограничение host-namespaces</tab>
+<tab>Ограничение host-filesystem</tab>
+</tablist>
+<tabpanel>
 
-{tab(Ограничение host-namespaces)}
 
-Эта политика запрещает получать доступ к инструментам межпроцессной коммуникации (IPC) и процессам узла кластера Kubernetes c помощью параметров `hostIPC: true` и `hostPID: true`. Подробнее читайте в {linkto(../../concepts/security-policies#mk8s-security-policies-host-namespaces)[text=описании политики]}.
+
+Эта политика запрещает получать доступ к инструментам межпроцессной коммуникации (IPC) и процессам узла кластера Kubernetes c помощью параметров `hostIPC: true` и `hostPID: true`. Подробнее читайте в [описании политики](../../concepts/security-policies#mk8s-security-policies-host-namespaces).
 
 Чтобы настроить эту политику в кластере:
 
 1. Создайте манифесты для ресурсов Gatekeeper:
 
-   {cut(Шаблон ограничения host-namespaces-template.yaml)}
+   <details>
+   <summary>Шаблон ограничения host-namespaces-template.yaml</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -111,9 +127,12 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
            }
    ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(Ограничение host-namespaces-constraint.yaml )}
+   <details>
+   <summary>Ограничение host-namespaces-constraint.yaml </summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -130,7 +149,8 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
          - Pod
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Примените созданные манифесты:
 
@@ -142,7 +162,9 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
 
    1. Создайте манифест пода, который не удовлетворяет политике:
 
-      {cut(Манифест pod_namespace.yaml)}
+      <details>
+      <summary>Манифест pod_namespace.yaml</summary>
+
 
       <!-- prettier-ignore -->
       ```yaml
@@ -160,7 +182,8 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
             image: nginx
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Попытайтесь применить этот манифест:
 
@@ -176,17 +199,20 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
 
    Под, нарушивший политику, не будет создан.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(Ограничение host-filesystem)}
 
-Запрещает монтировать в контейнер директории файловой системы узла кластера Kubernetes с помощью [hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath). Подробнее читайте в {linkto(../../concepts/security-policies#mk8s-security-policies-host-filesystem)[text=описании соответствующей политики безопасности]}.
+
+Запрещает монтировать в контейнер директории файловой системы узла кластера Kubernetes с помощью [hostPath](https://kubernetes.io/docs/concepts/storage/volumes/#hostpath). Подробнее читайте в [описании соответствующей политики безопасности](../../concepts/security-policies#mk8s-security-policies-host-filesystem).
 
 Чтобы настроить эту политику в кластере:
 
 1. Создайте манифесты для ресурсов Gatekeeper:
 
-   {cut(Шаблон ограничения host-filesystem-template.yaml)}
+   <details>
+   <summary>Шаблон ограничения host-filesystem-template.yaml</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -328,9 +354,12 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
            }
    ```
 
-   {/cut}
+   
+   </details>
 
-   {cut(Ограничение host-filesystem-constraint.yaml)}
+   <details>
+   <summary>Ограничение host-filesystem-constraint.yaml</summary>
+
 
    <!-- prettier-ignore -->
    ```yaml
@@ -351,7 +380,8 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
          readOnly: true
    ```
 
-   {/cut}
+   
+   </details>
 
 1. Примените созданные манифесты:
 
@@ -363,7 +393,9 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
 
    1. Создайте манифест пода, который не удовлетворяет политике:
 
-      {cut(Манифест pod_filesystem.yaml)}
+      <details>
+      <summary>Манифест pod_filesystem.yaml</summary>
+
 
       <!-- prettier-ignore -->
       ```yaml
@@ -387,7 +419,8 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
               path: /tmp # directory on host
       ```
 
-      {/cut}
+      
+      </details>
 
    1. Попытайтесь применить этот манифест:
 
@@ -403,11 +436,10 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
 
    Под, нарушивший политику, не будет создан.
 
-{/tab}
+</tabpanel>
+</tabs>
 
-{/tabs}
-
-## {heading(Удаление)[id=mk8s-gatekeeper-delete]}
+## Удаление {params[number=1.4;position=prefix;anchor=mk8s-gatekeeper-delete]}
 
 1. Чтобы удалить Gatekeeper, выполните команду:
 
@@ -421,6 +453,10 @@ gatekeeper-controller-manager-...                1/1     Running   0          ..
    kubectl delete crd -l gatekeeper.sh/system=yes
    ```
 
-   {note:warn}
+   <warn>
+
+   
    Эта операция приведет к удалению ограничений и их шаблонов.
-   {/note}
+   
+
+   </warn>

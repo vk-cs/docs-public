@@ -1,26 +1,30 @@
-# {heading(Бакетке қол жеткізу кілттері)[id=s3-instructions-bucket-keys]}
+# Бакетке қол жеткізу кілттері {params[number=1;position=prefix;anchor=s3-instructions-bucket-keys]}
 
-{include(/kz/_includes/_translated_by_ai_kz.md)}
 
-Бакеттегі нысандарға біреуге қол жеткізуге мүмкіндік беру үшін оған {linkto(../../../concepts/access/account-and-keys#s3-concepts-account-and-keys-bucket-access-keys)[text=қол жеткізу кілттерін]} қосыңыз. Бакетке байланыстырылған кілттер бүкіл бакетке немесе ондағы ортақ {linkto(../../../concepts/about#s3-concepts-about-object-key)[text=префиксі]} бар нысандарға қол жеткізуге мүмкіндік береді.
 
-## {heading(Қол жеткізу кілттерін қосу)[id=s3-instructions-bucket-keys-add]}
+<info>
 
-{tabs}
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+Жасанды интеллект көмегімен аударылған мақала.
 
-{ifdef(public)}
+</info>
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+Бакеттегі нысандарға біреуге қол жеткізуге мүмкіндік беру үшін оған [қол жеткізу кілттерін](../../../concepts/access/account-and-keys#s3-concepts-account-and-keys-bucket-access-keys) қосыңыз. Бакетке байланыстырылған кілттер бүкіл бакетке немесе ондағы ортақ [префиксі](../../../concepts/about#s3-concepts-about-object-key) бар нысандарға қол жеткізуге мүмкіндік береді.
 
-{/ifdef}
+## Қол жеткізу кілттерін қосу {params[number=1.1;position=prefix;anchor=s3-instructions-bucket-keys-add]}
 
-{ifdef(s3,s3-pdf)}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
 
-{/ifdef}
+
+
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -31,44 +35,44 @@
    - 4-тен 74-ке дейін таңбадан тұрады;
    - әріп немесе цифрмен басталып, аяқталады;
    - тек кіші латын әріптерінен, цифрлардан және `.`, `-`, `_` таңбаларынан тұрады;
-   - барлық аймақтардағы {ifdef(public)}{var(cloud)} платформасы{/ifdef}{ifdef(s3,s3-pdf)}{var(s3)} инсталляциясы{/ifdef} ауқымында бірегей болады.
+   - барлық аймақтардағы VK Cloud платформасы ауқымында бірегей болады.
 
 1. Бакеттің кейбір нысандарына ғана қол жеткізу қажет болса, **Қол жеткізуді шектеу** опциясын қосыңыз. Опция өшірулі болса, жасалған кілт бакеттің барлық нысандарына қол жеткізуге мүмкіндік береді.
 1. Нысандардың префиксін енгізіңіз — қол жеткізу атауында көрсетілген префикс бар нысандарға ғана беріледі. Бакетте әлі жоқ префиксті көрсетсеңіз, префикс атауымен бос каталог қосылады.
 1. **Жасау** түймесін басыңыз.
 1. Кілт идентификаторы (**Access Key ID**) және құпия кілт (**Secret Key**) бар терезе ашылады. **Secret Key** өрісінің мәнін көшіріп алып, құрылғыңызда сақтаңыз.
 
-{note:warn}
+<warn>
+
+
 Терезе жабылғаннан кейін құпия кілтті қалпына келтіру мүмкін болмайды. Кілт жоғалған жағдайда жаңа кілт жасаңыз.
-{/note}
 
-{/tab}
+</warn>
 
-{tab(API)}
+</tabpanel>
+<tabpanel>
 
-Сервистің {linkto(../../../api/pak#api-spec-s3-pak-create)[text=REST API-нің]} `CreatePrefixKey` әдісін пайдаланыңыз.
 
-{/tab}
 
-{/tabs}
+Сервистің [REST API-нің](../../../api/pak#api-spec-s3-pak-create) `CreatePrefixKey` әдісін пайдаланыңыз.
 
-## {heading(Қол жеткізу кілттерін көру)[id=s3-instructions-bucket-keys-view]}
+</tabpanel>
+</tabs>
 
-{tabs}
+## Қол жеткізу кілттерін көру {params[number=1.2;position=prefix;anchor=s3-instructions-bucket-keys-view]}
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
 
-{ifdef(s3,s3-pdf)}
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -76,35 +80,32 @@
 
 **Кілттер** қойындысында бакетке қосылған қол жеткізу кілттерінің тізімі көрсетіледі.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/pak#api-spec-s3-pak-list)[text=REST API-нің]} `ListPrefixKeys` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/pak#api-spec-s3-pak-list) `ListPrefixKeys` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>
 
-## {heading(Қол жеткізу кілттерін жою)[id=s3-instructions-bucket-keys-delete]}
+## Қол жеткізу кілттерін жою {params[number=1.3;position=prefix;anchor=s3-instructions-bucket-keys-delete]}
 
-{tabs}
+<tabs>
+<tablist>
+<tab>Жеке кабинет</tab>
+<tab>API</tab>
+</tablist>
+<tabpanel>
 
-{tab(Жеке кабинет{ifdef(s3,s3-pdf)} IAM Only{/ifdef})}
+
 
 Бұл топтық операция: қажет болған жағдайда бірнеше кілтті бірден жоюға болады, оларды құсбелгілер арқылы таңдаңыз.
 
-{ifdef(public)}
 
-1. {var(cloud)} жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
+1. VK Cloud жеке кабинетіне [өтіңіз](https://kz.cloud.vk.kz/app).
 
-{/ifdef}
-
-{ifdef(s3,s3-pdf)}
-
-1. IAM Only жеке кабинетіне {linkto(../../iamo/iamo-auth#s3-instructions-iamo-auth)[text=кіріңіз]}.
-
-{/ifdef}
 
 1. Қажетті бакет орналасқан жобаны таңдаңыз.
 1. **Object Storage** → **Бакеттер** бөліміне өтіңіз.
@@ -116,12 +117,12 @@
 
 1. Жоюды растаңыз.
 
-{/tab}
+</tabpanel>
+<tabpanel>
 
-{tab(API)}
 
-Сервистің {linkto(../../../api/pak#api-spec-s3-pak-delete)[text=REST API-нің]} `DeletePrefixKey` әдісін пайдаланыңыз.
 
-{/tab}
+Сервистің [REST API-нің](../../../api/pak#api-spec-s3-pak-delete) `DeletePrefixKey` әдісін пайдаланыңыз.
 
-{/tabs}
+</tabpanel>
+</tabs>

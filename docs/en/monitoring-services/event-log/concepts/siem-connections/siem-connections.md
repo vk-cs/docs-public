@@ -1,8 +1,15 @@
-# {heading(SIEM connections)[id=event-log-siem-connections]}
+# SIEM connections {params[number=1;position=prefix;anchor=event-log-siem-connections]}
 
-{include(/en/_includes/_translated_by_ai_en.md)}
 
-An SIEM connection is a channel for transmitting security event information from the Cloud Audit service to an external SIEM system, containing {linkto(../logged-events#event-log-logged-events)[text=logged events]} from {var(cloud)} cloud services.
+
+<info>
+
+
+This article was translated with the help of artificial intelligence.
+
+</info>
+
+An SIEM connection is a channel for transmitting security event information from the Cloud Audit service to an external SIEM system, containing [logged events](../logged-events#event-log-logged-events) from VK Cloud cloud services.
 
 In Cloud Audit, you can add several SIEM connections from one or more SIEM systems. However, only one of these connections can be active at any given time.
 
@@ -21,4 +28,4 @@ Before activating a connection, Cloud Audit checks the availability of the SIEM 
 - `89.208.219.252/30`,
 - `90.156.148.16/28`.
 
-For more information on configuring SIEM connections, see the section {linkto(../../instructions/siem-integration#event-log-siem-connection)[text=%text]}.
+For more information on configuring SIEM connections, see the section [ссылка](../../instructions/siem-integration#event-log-siem-connection).

@@ -1,14 +1,8 @@
 {
-  "title": "Notification channels",
-  "shortDescription": "Instructions for creating and managing notification channels in Cloud Alerting",
-  "metaDescription": "",
-  "sectionTitle": "Notification channels",
-  "icon": "",
-  "weight": 0,
-  "uuid": "9adb8868-387a-4d79-bec3-814c1fba9bd7",
-  "build": {
-    "for": [
-      "public"
-    ]
-  }
+    "title": "Notification channels",
+    "shortDescription": "Instructions for creating and managing notification channels in Cloud Alerting",
+    "metaDescription": "",
+    "sectionTitle": "Notification channels",
+    "icon": "",
+    "weight": 0
 }

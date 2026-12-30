@@ -1,6 +1,6 @@
-# {heading(Использование расширения PostGIS в PostgreSQL)[id=dbaas-using-postgis]}
+# Использование расширения PostGIS в PostgreSQL {params[number=1;position=prefix;anchor=dbaas-using-postgis]}
 
-### {heading(Как построить пространственный запрос?)[id=dbaas-using-postgis-query]}
+### Как построить пространственный запрос? {params[anchor=dbaas-using-postgis-query]}
 
 Чтобы построить пространственный запрос, вы должны создать таблицу со столбцом типа _geometry_, который будет содержать ваши ГИС-данные. Соединитесь с вашей базой данных с помощью PSQL и выполните SQL:
 
@@ -30,7 +30,7 @@ SELECT id, name, AsText(geom) AS geom FROM gtest;
  1  | First geometry | line(2 3,4 5,6 5,7 8) (1 row)
 ```
 
-### {heading(Как вставить объект ГИС в базу данных?)[id=dbaas-using-postgis-put-object]}
+### Как вставить объект ГИС в базу данных? {params[anchor=dbaas-using-postgis-put-object]}
 
 Так же, как вы строите другие запросы к базе данных, используя SQL-запрос для получения значений, функций, логических тестов.
 

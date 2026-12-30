@@ -1,14 +1,8 @@
 {
-  "title": "Argo CD",
-  "shortDescription": "",
-  "metaDescription": "Installing the Argo CD add-on in Kubernetes: step-by-step instructions for VK Cloud, dedicated worker nodes and quick installation",
-  "sectionTitle": "Argo CD",
-  "icon": "",
-  "weight": 10,
-  "build": {
-    "for": [
-      "public"
-    ]
-  },
-  "uuid": "fb720ef9-b6f6-4533-b46c-4316f9ccd4be"
+    "title": "Argo CD",
+    "shortDescription": "",
+    "metaDescription": "Installing the Argo CD add-on in Kubernetes: step-by-step instructions for VK Cloud, dedicated worker nodes and quick installation",
+    "sectionTitle": "Argo CD",
+    "icon": "",
+    "weight": 10
 }

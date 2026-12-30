@@ -1,1 +1,1 @@
-# {heading(Справочники SDK)[id=captcha-concepts-reference-sdk]}
+# Справочники SDK {params[number=1;position=prefix;anchor=captcha-concepts-reference-sdk]}

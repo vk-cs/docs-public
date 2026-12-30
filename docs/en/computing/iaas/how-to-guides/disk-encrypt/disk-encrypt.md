@@ -1,10 +1,13 @@
-{note:warn}
+<warn>
+
+
 [Make a backup copy of the VM](/en/storage/backups/instructions/create-backup-copy) before encrypting the disk.
-{/note}
+
+</warn>
 
 Configure virtual machine disk encryption using [cryptsetup](https://manpages.ubuntu.com/manpages/trusty/man8/cryptsetup.8.html) for Linux.
 
-## {heading(Preparatory steps)[id=iaas-disk-encrypt-preparatory-steps]}
+## Preparatory steps {params[anchor=iaas-disk-encrypt-preparatory-steps]}
 
 Follow the preparatory steps to create a test Linux VM running CentOS 7.9, as well as an additional disk that will be encrypted.
 
@@ -70,7 +73,7 @@ Follow the preparatory steps to create a test Linux VM running CentOS 7.9, as we
    lsblk
    ```
 
-## {heading(1. Install cryptsetup)[id=iaas-disk-encrypt_install]}
+## 1. Install cryptsetup {params[anchor=iaas-disk-encrypt_install]}
 
 Run the command to install:
 
@@ -78,13 +81,15 @@ Run the command to install:
 sudo yum install -y cryptsetup cryptsetup-reencrypt
 ```
 
-## {heading(2. Encrypt the disk)[id=iaas-disk-encrypt_it]}
+## 2. Encrypt the disk {params[anchor=iaas-disk-encrypt_it]}
 
-{note:err}
+<err>
+
+
 
 Restarting the VM before [bootloader configuration](#iaas-disk-encrypt-param-edit) is completed will result in loss of access to the VM.
 
-{/note}
+</err>
 
 1. Make the disk [non-bootable](../../instructions/volumes#replacing_root_disk).
 2. Stop all processes using the disk:
@@ -139,11 +144,15 @@ Restarting the VM before [bootloader configuration](#iaas-disk-encrypt-param-edi
    Verify passphrase:
    ```
 
-   {note:warn}
+   <warn>
+
+   
 
    Remember the key phrase. Without it, it is impossible to decrypt the disk and use the VM.
 
-   {/note}
+   
+
+   </warn>
 
 7. Wait for the encryption process to complete:
 
@@ -201,13 +210,15 @@ Restarting the VM before [bootloader configuration](#iaas-disk-encrypt-param-edi
          exit
          ```
 
-## {heading(3. Change the loader parameters)[id=iaas-disk-encrypt-param-edit]}
+## 3. Change the loader parameters {params[anchor=iaas-disk-encrypt-param-edit]}
 
-{note:err}
+<err>
+
+
 
 Restarting the VM before the bootloader configuration is completed will result in the loss of access to the VM.
 
-{/note}
+</err>
 
 Configure the bootloader so that the passphrase for decrypting the disk is requested when the system boots. To enter a passphrase, use the [VNC console](../../instructions/vm/vm-console#the_vnc_console) of the VM.
 
@@ -231,7 +242,7 @@ Configure the bootloader so that the passphrase for decrypting the disk is reque
 
 4. Restart the VM.
 
-## {heading(4. Get access to the VM)[id=iaas-disk-encrypt-access]}
+## 4. Get access to the VM {params[anchor=iaas-disk-encrypt-access]}
 
 1. Go to the [VNC Console](../../instructions/vm/vm-console#the_vnc_console) virtual machine. In the console output, when the operating system boots, you will be prompted to enter a keyword:
 

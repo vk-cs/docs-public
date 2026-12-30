@@ -1,6 +1,6 @@
-# {heading(Тарификация)[id=captcha-tariffication]}
+# Тарификация {params[number=1;position=prefix;anchor=captcha-tariffication]}
 
-## {heading(О тарификации)[id=captcha-tariffication-about]}
+## О тарификации {params[number=1.1;position=prefix;anchor=captcha-tariffication-about]}
 
 Тарификация производится по принципу «pay as you go»: плата взимается только за успешно пройденную капчу.
 
@@ -16,24 +16,27 @@
 
 Например, за 50 000 успешно пройденных проверок пользователя начисляется 25 пакетов по полной цене, за 201 000 — 175 пакетов по полной цене и 1 пакет по сниженной.
 
-В Marketplace сервис подключается по постоплатному тарифному плану: стоимость рассчитывается по фактическому числу успешных проверок за расчетный период и списывается со счета проекта. Подробнее о {linkto(../../../applications-and-services/marketplace/tariffication#marketplace-tariffication-about)[text=тарификации Marketplace]}.
+В Marketplace сервис подключается по постоплатному тарифному плану: стоимость рассчитывается по фактическому числу успешных проверок за расчетный период и списывается со счета проекта. Подробнее о [тарификации Marketplace](../../../applications-and-services/marketplace/tariffication#marketplace-tariffication-about).
 
-## {heading(Тарифицируется)[id=captcha-tariffication-yes]}
+## Тарифицируется {params[number=1.2;position=prefix;anchor=captcha-tariffication-yes]}
 
 Каждая успешно пройденная проверка пользователя, после которой сервис выдал токен `success_token`.
 
-## {heading(Не тарифицируется)[id=captcha-tariffication-no]}
+## Не тарифицируется {params[number=1.3;position=prefix;anchor=captcha-tariffication-no]}
 
 - Создание капча-сессии и показ задания пользователю.
 - Проверки без `success_token`, когда пользователь не прошел капчу или токен не был выдан. В рамках одной капча-сессии учитывается только проверка с выданным токеном.
-- Валидация токена `success_token` методом {linkto(../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.validate]}.
+- Валидация токена `success_token` методом [GET /captchaNotRobot.validate](../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha).
 - Первые 25 000 успешно пройденных проверок пользователя в расчетный период.
 - Запросы с IP-адресов и CIDR, которые добавлены в исключения. Для них проверка не проводится, а капча считается пройденной.
 - Запросы в режиме тестирования.
 
-Чтобы протестировать сервис бесплатно, при вызове метода {linkto(../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha)[text=GET /captchaNotRobot.createSession]} передайте заголовок `Captcha-Test` со значением `true`. В режиме тестирования все попытки прохождения капчи считаются успешными, а запросы не тарифицируются.
+Чтобы протестировать сервис бесплатно, при вызове метода [GET /captchaNotRobot.createSession](../../../tools-for-using-services/api/api-spec/captcha-api#api-spec-captcha) передайте заголовок `Captcha-Test` со значением `true`. В режиме тестирования все попытки прохождения капчи считаются успешными, а запросы не тарифицируются.
 
-{note:warn}
+<warn>
+
+
 Режим тестирования предназначен только для проверки интеграции вашего приложения с сервисом. Не используйте заголовок `Captcha-Test` в production-среде — в этом режиме VK Капча не защищает от автоматизированных атак.
-{/note}
+
+</warn>
 
