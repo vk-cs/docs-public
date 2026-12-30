@@ -92,7 +92,7 @@ Packer қалаған госттік ОС бар базалық бейнеге �
 1. Алынған мәндерді айнымалыларға жазыңыз:
 
    ```console
-   export NET_ID=<ID_СЕТИ>
+   export NETWORK_ID=<ID_СЕТИ>
    export SOURCE_IMAGE=<ID_ОБРАЗА>
    ```
 

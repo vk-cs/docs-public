@@ -1,0 +1,8 @@
+{
+    "title": "Managing charts",
+    "shortDescription": "How to create charts, edit them, change their position, and manage visibility",
+    "metaDescription": "Learn how to work with monitoring charts: how to create a chart by parameters or by a PromQL query, edit, delete, move, and hide a chart in VK Cloud",
+    "sectionTitle": "Managing charts",
+    "icon": "",
+    "weight": 2
+}

@@ -14,7 +14,7 @@ After you apply the settings, the system component switches to one of the follow
 <warn>
 
 
-You can manage system components in clusters of [version 1.33](/en/kubernetes/mk8s/concepts/versions/version-support) and higher. For existing clusters, this functionality becomes available only after you [update](/en/kubernetes/mk8s/instructions/update) the cluster version.
+You can manage system components in clusters of [version 1.33](/en/kubernetes/mk8s/concepts/versions/version-support) and higher. 
 
 </warn>
 

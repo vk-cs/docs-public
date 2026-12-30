@@ -28,14 +28,15 @@ The retention settings specified in this example correspond to the best practice
 
 ## 1. Create a backup plan with a GFS strategy {params[number=1.2;position=prefix;anchor=gfs-setup-step1]}
 
-1. Go to the **Cloud Backup** section.
-1. Click **Create schedule**.
+1. Go to **Cloud Backup → Backup**.
+1. Go to the **Automatic** tab.
+1. Click **Add**.
 1. Enter the plan name: `gfs-compliance-plan`.
 1. Select the resource type: `Virtual machine`.
-1. Add the VM `audit-vm` using the **Add** button.
-1. Enable the **Enable incremental backups** option and configure the schedule:
+1. In the **Backup** field, select **Choose**, click **Select from the list**, and select the VM `audit-vm`.
+1. Select the **Incremental** backup type and configure the schedule:
 
-   - In the **Days of full backup creation** field, select a day of the week (for example, Sunday) and specify a time (for example, `02:00`).
+   - Select the day for creating a full backup (for example, Sunday) and specify the time (for example, `02:00`).
    - Incremental backups will be created on the other days of the week.
 
    <info>
@@ -46,11 +47,11 @@ The retention settings specified in this example correspond to the best practice
 
    </info>
 
-1. Enable the **Enable full copy retention strategy (GFS)** option and configure the retention periods for backups according to your compliance requirements, for example:
+1. Make sure that **Full backup retention strategy (GFS)** is enabled and configure the retention periods for backups according to your compliance requirements, for example:
 
-   1. In the **Retain weekly full copies** field, specify `4` weeks.
-   1. Enable the **Retain monthly full copies** option and specify `12` months.
-   1. Enable the **Retain yearly full copies** option and specify `5` years.
+   1. In the **Keep weekly backups** field, specify `4` weeks.
+   1. Enable the **Keep monthly backups** option and specify `12` months.
+   1. Enable the **Keep yearly backups** option and specify `5` years.
 
    <info>
 
@@ -60,7 +61,7 @@ The retention settings specified in this example correspond to the best practice
 
    </info>
 
-1. (Optional) Click the **Configure disks for selected virtual machines** button and specify which disks to include in the backup. By default, all disks are backed up.
+1. (Optional) Enable **Configure disks for selected virtual machines** and specify which disks to include in the backup. By default, all disks are backed up.
 
    <warn>
 
@@ -70,7 +71,7 @@ The retention settings specified in this example correspond to the best practice
 
    </warn>
 
-1. Click **Create plan**. The created plan will appear in the list.
+1. Click **Create a plan**. The created plan will appear in the list.
 
 ## 2. Verify backup creation {params[number=1.3;position=prefix;anchor=gfs-setup-step2]}
 
@@ -96,7 +97,7 @@ The retention settings specified in this example correspond to the best practice
 
 ## 3. Verify operability {params[number=1.4;position=prefix;anchor=gfs-setup-check]}
 
-1. [Restore](../../instructions/restore-from-backup#backup-restore-vm) the `audit-vm` VM from a backup:
+1. [Restore](../../instructions/restore-from-backup#backup-restore-instance) the `audit-vm` VM from a backup:
 
    - In the **Recovery type** field, select `To a new instance` for a test recovery.
    - Wait for the recovery to complete.

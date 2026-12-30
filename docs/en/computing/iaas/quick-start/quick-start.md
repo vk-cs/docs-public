@@ -173,3 +173,7 @@ A running VM consumes computing resources. If you don't need it anymore:
 
 - [stop](../instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) it to use it later;
 - [delete](../instructions/vm/vm-manage#iaas-vm-manage-delete) it.
+
+## What's next? {params[anchor=iaas-quick-start-what-next]}
+
+Protect the data on your VM: [create a backup](../../../storage/backups/quick-start#backup-quick-start) and use Cloud Backup to restore a test VM from it.

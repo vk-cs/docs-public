@@ -1,0 +1,8 @@
+{
+    "title": "Cloud Backup",
+    "shortDescription": "Как использовать Terraform для управления резервным копированием",
+    "metaDescription": "Как использовать Terraform для управления планами резервного копирования, защитой копий от удаления и восстановлением виртуальных машин в сервисе Cloud Backup VK Cloud",
+    "sectionTitle": "Cloud Backup",
+    "icon": "",
+    "weight": 25
+}

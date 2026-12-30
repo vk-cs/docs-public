@@ -20,7 +20,7 @@
 
 Агент Bare Metal сервер метрикаларын жинап, оларды [Cloud Monitoring](../../../monitoring-services/monitoring#monitoring) сервисіне жібереді. Бұл процессордың жүктемесін, жад пен диск кеңістігінің пайдаланылуын, желі жүктемесін және басқа көрсеткіштерді бақылауға мүмкіндік береді.
 
-Сервердің метрикаларының ең аз жиынтығын VK Cloud жеке кабинетіндегі сервер картасында [көруге](../instructions/manage-server#bare-metal-server-get-info) немесе графиктері бар өз дашбордыңызды [дайындауға](../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-create-custom-chart) болады.
+Сервердің метрикаларының ең аз жиынтығын VK Cloud жеке кабинетіндегі сервер картасында [көруге](../instructions/manage-server#bare-metal-server-get-info) немесе графиктері бар өз дашбордыңызды [дайындауға](../../../monitoring-services/monitoring/instructions/manage-dashboards/manage-charts#monitoring-create-custom-chart) болады.
 
 ## Bare Metal сервер метрикалары {params[number=1.1;position=prefix;anchor=bare-metal-monitoring-metrics]}
 

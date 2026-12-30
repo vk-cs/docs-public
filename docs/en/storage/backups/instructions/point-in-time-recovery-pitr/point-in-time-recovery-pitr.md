@@ -1,3 +1,5 @@
+# Point-in-time recovery (PITR) {params[number=1;position=prefix;anchor=backup-pitr]}
+
 <warn>
 
 
@@ -6,7 +8,7 @@ The PITR function is only available for databases running PostgreSQL.
 
 </warn>
 
-## Creating schedule
+## Creating schedule {params[number=1.1;position=prefix;anchor=backup-pitr-create]}
 
 When creating a PITR schedule, DBMS logs will be copied.
 
@@ -21,7 +23,7 @@ When creating a PITR schedule, DBMS logs will be copied.
 1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
 1. Go to **Cloud Backup → Backup**.
 1. Go to the **Point-in-time recovery** tab.
-1. Click **Add**.
+1. Click **Add schedule**.
 1. In the window that opens, specify:
 
    1. **Schedule Name**: specify a name for the schedule being created.
@@ -35,7 +37,7 @@ When creating a PITR schedule, DBMS logs will be copied.
 </tabpanel>
 </tabs>
 
-## Editing existing schedule
+## Editing existing schedule {params[number=1.2;position=prefix;anchor=backup-pitr-edit]}
 
 <tabs>
 <tablist>
@@ -54,7 +56,7 @@ When creating a PITR schedule, DBMS logs will be copied.
 </tabpanel>
 </tabs>
 
-## Viewing backups created within schedule
+## Viewing backups created within schedule {params[number=1.3;position=prefix;anchor=backup-pitr-view]}
 
 <tabs>
 <tablist>
@@ -74,7 +76,7 @@ A list of backups for the selected schedule will be displayed.
 </tabpanel>
 </tabs>
 
-## Creating database instance from backup
+## Creating database instance from backup {params[number=1.4;position=prefix;anchor=backup-pitr-restore]}
 
 <tabs>
 <tablist>

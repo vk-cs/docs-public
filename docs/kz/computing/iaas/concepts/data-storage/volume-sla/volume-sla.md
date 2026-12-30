@@ -50,7 +50,7 @@ VK Cloud деректерді сақтау жүйесінде әртүрлі т�
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Желілік HDD-диск<br/>(ceph-hdd)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">300–2400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300–2000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">150–800</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
@@ -102,65 +102,82 @@ VK Cloud деректерді сақтау жүйесінде әртүрлі т�
 
 Төменде әртүрлі көлемдегі желілік HDD-дисктер үшін күтілетін өнімділік сипаттамалары берілген.
 
-| Өлшемі, ГБ | Оқу, IOPS<br/>bs=4k,<br/>iodepth=32 | Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16 | Жазу, IOPS<br/>bs=4k,<br/>iodepth=32 | Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16 |
-|--------------|--------------|--------------|--------------|--------------|
-| 10           | 300          | 38           | 150          | 19           |
-| 50           | 300          | 38           | 150          | 19           |
-| 128          | 300          | 38           | 150          | 19           |
-| 256          | 300          | 38           | 250          | 31           |
-| 512          | 500          | 63           | 500          | 63           |
-| 1024         | 1000         | 125          | 800          | 100          |
-| 1540         | 1500         | 188          | 800          | 100          |
-| 2048         | 2000         | 250          | 800          | 100          |
-
-|10
-|300
-|38
-|150
-|19
-
-|50
-|300
-|38
-|150
-|19
-
-|100
-|300
-|38
-|150
-|19
-
-|250
-|300
-|38
-|250
-|31
-
-|500
-|500
-|63
-|500
-|63
-
-|1000
-|1000
-|125
-|800
-|100
-
-|1500
-|1500
-|188
-|800
-|100
-
-|2000
-|2000
-|250
-|800
-|100
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Өлшемі, ГБ</th>
+<th class="tableblock halign-left valign-top">Оқу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Жазу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">31</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">125</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+</tr>
+</tbody>
+</table>
 
 Мұнда `bs` және `iodepth` — [өнімділікті тестілеу](#iaas-volume-sla-volume-test) параметрлері.
 
@@ -168,65 +185,82 @@ VK Cloud деректерді сақтау жүйесінде әртүрлі т�
 
 Төменде әртүрлі көлемдегі желілік SDD-дисктер үшін күтілетін өнімділік сипаттамалары берілген.
 
-| Өлшемі, ГБ | Оқу, IOPS<br/>bs=4k,<br/>iodepth=32 | Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16 | Жазу, IOPS<br/>bs=4k,<br/>iodepth=32 | Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16 |
-|--------------|--------------|--------------|--------------|--------------|
-| 10           | 1000         | 125          | 500          | 63           |
-| 50           | 1500         | 188          | 750          | 94           |
-| 128          | 3000         | 375          | 1500         | 188          |
-| 256          | 7500         | 400          | 3750         | 400          |
-| 512          | 15000        | 400          | 7500         | 400          |
-| 1024         | 16000        | 400          | 8000         | 400          |
-| 1540         | 16000        | 400          | 8000         | 400          |
-| 2048         | 16000        | 400          | 8000         | 400          |
-
-|10
-|1000
-|125
-|500
-|63
-
-|50
-|1500
-|188
-|750
-|94
-
-|100
-|3000
-|375
-|1500
-|188
-
-|250
-|7500
-|400
-|3750
-|400
-
-|500
-|15000
-|400
-|7500
-|400
-
-|1000
-|16000
-|400
-|8000
-|400
-
-|1500
-|16000
-|400
-|8000
-|400
-
-|2000
-|16000
-|400
-|8000
-|400
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Өлшемі, ГБ</th>
+<th class="tableblock halign-left valign-top">Оқу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Жазу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">125</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">94</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
+</tr>
+</tbody>
+</table>
 
 Мұнда `bs` және `iodepth` — [өнімділікті тестілеу](#iaas-volume-sla-volume-test) параметрлері.
 
@@ -234,65 +268,82 @@ VK Cloud деректерді сақтау жүйесінде әртүрлі т�
 
 Төменде әртүрлі көлемдегі High-IOPS SSD желілік дисктері үшін күтілетін өнімділік сипаттамалары берілген.
 
-| Өлшемі, ГБ | Оқу, IOPS<br/>bs=4k,<br/>iodepth=32 | Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16 | Жазу, IOPS<br/>bs=4k,<br/>iodepth=32 | Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16 |
-|--------------|--------------|--------------|--------------|--------------|
-| 10           | 10000        | 500          | 5000         | 500          |
-| 50           | 10000        | 500          | 5000         | 500          |
-| 128          | 10000        | 500          | 5000         | 500          |
-| 256          | 10000        | 500          | 6250         | 500          |
-| 512          | 15000        | 500          | 12500        | 500          |
-| 1024         | 30000        | 500          | 25000        | 500          |
-| 1540         | 45000        | 500          | 30000        | 500          |
-| 2048         | 45000        | 500          | 30000        | 500          |
-
-|10
-|10000
-|500
-|5000
-|500
-
-|50
-|10000
-|500
-|5000
-|500
-
-|100
-|10000
-|500
-|5000
-|500
-
-|250
-|10000
-|500
-|6250
-|500
-
-|500
-|15000
-|500
-|12500
-|500
-
-|1000
-|30000
-|500
-|25000
-|500
-
-|1500
-|45000
-|500
-|30000
-|500
-
-|2000
-|45000
-|500
-|30000
-|500
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Өлшемі, ГБ</th>
+<th class="tableblock halign-left valign-top">Оқу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Жазу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">6250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">45000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">45000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+</tbody>
+</table>
 
 Мұнда `bs` және `iodepth` — [өнімділікті тестілеу](#iaas-volume-sla-volume-test) параметрлері.
 
@@ -300,65 +351,82 @@ VK Cloud деректерді сақтау жүйесінде әртүрлі т�
 
 Төменде әртүрлі көлемдегі High-IOPS HA SSD желілік дисктері үшін күтілетін өнімділік сипаттамалары берілген.
 
-| Өлшемі, ГБ | Оқу, IOPS<br/>bs=4k,<br/>iodepth=32 | Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16 | Жазу, IOPS<br/>bs=4k,<br/>iodepth=32 | Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16 |
-|--------------|--------------|--------------|--------------|--------------|
-| 10           | 7500         | 375          | 2000         | 250          |
-| 50           | 7500         | 375          | 2000         | 250          |
-| 128          | 7500         | 375          | 2000         | 250          |
-| 256          | 7500         | 375          | 3750         | 300          |
-| 512          | 12500        | 375          | 7500         | 300          |
-| 1024         | 25000        | 375          | 12000        | 300          |
-| 1540         | 35000        | 375          | 12000        | 300          |
-| 2048         | 35000        | 375          | 12000        | 300          |
-
-|10
-|7500
-|375
-|2000
-|250
-
-|50
-|7500
-|375
-|2000
-|250
-
-|100
-|7500
-|375
-|2000
-|250
-
-|250
-|7500
-|375
-|3750
-|300
-
-|500
-|12500
-|375
-|7500
-|300
-
-|1000
-|25000
-|375
-|12000
-|300
-
-|1500
-|35000
-|375
-|12000
-|300
-
-|2000
-|35000
-|375
-|12000
-|300
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Өлшемі, ГБ</th>
+<th class="tableblock halign-left valign-top">Оқу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Жазу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
+</tr>
+</tbody>
+</table>
 
 Мұнда `bs` және `iodepth` — [өнімділікті тестілеу](#iaas-volume-sla-volume-test) параметрлері.
 
@@ -366,65 +434,82 @@ VK Cloud деректерді сақтау жүйесінде әртүрлі т�
 
 Төменде әртүрлі көлемдегі Low Latency NVMe локальды дисктері үшін толық күтілетін өнімділік сипаттамалары берілген.
 
-| Өлшемі, ГБ | Оқу, IOPS<br/>bs=4k,<br/>iodepth=32 | Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16 | Жазу, IOPS<br/>bs=4k,<br/>iodepth=32 | Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16 |
-|--------------|--------------|--------------|--------------|--------------|
-| 10           | 10000        | 500          | 5000         | 500          |
-| 50           | 10000        | 500          | 5000         | 500          |
-| 128          | 10000        | 500          | 5000         | 500          |
-| 256          | 18750        | 586          | 8750         | 500          |
-| 512          | 37500        | 1172         | 17500        | 547          |
-| 1024         | 75000        | 1200         | 35000        | 900          |
-| 1540         | 75000        | 1200         | 50000        | 900          |
-| 2048         | 75000        | 1200         | 50000        | 900          |
-
-|10
-|10000
-|500
-|5000
-|500
-
-|50
-|10000
-|500
-|5000
-|500
-
-|100
-|10000
-|500
-|5000
-|500
-
-|250
-|18750
-|586
-|8750
-|500
-
-|500
-|37500
-|1172
-|17500
-|547
-
-|1000
-|75000
-|1200
-|35000
-|900
-
-|1500
-|75000
-|1200
-|50000
-|900
-
-|2000
-|75000
-|1200
-|50000
-|900
-|===
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+<col style="width: 20%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Өлшемі, ГБ</th>
+<th class="tableblock halign-left valign-top">Оқу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Оқу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+<th class="tableblock halign-left valign-top">Жазу, IOPS<br/>bs=4k,<br/>iodepth=32</th>
+<th class="tableblock halign-left valign-top">Жазу, МБ/с<br/>bs=1M,<br/>iodepth=16</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">18750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">586</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">8750</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">37500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1172</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">17500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">547</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">50000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
+</tr>
+</tbody>
+</table>
 
 Мұнда `bs` және `iodepth` — [өнімділікті тестілеу](#iaas-volume-sla-volume-test) параметрлері.
 

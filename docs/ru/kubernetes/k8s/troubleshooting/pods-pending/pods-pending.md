@@ -219,7 +219,7 @@
 
 1. Решите проблему одним из способов:
 
-   - Создайте PV вручную или скорректируйте параметры для его [динамической подготовки](../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs-prepare). Подробнее о работе с постоянными томами в [практическом руководстве](../../how-to-guides/storage#k8s-storage) и [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/). 
+   - Создайте PV вручную или скорректируйте параметры для его [динамической подготовки](../../reference/pvs-and-pvcs#k8s-pvs-and-pvcs-prepare). Подробнее о работе с постоянными томами в [официальной документации Kubernetes](https://kubernetes.io/docs/concepts/storage/persistent-volumes/). 
    - Убедитесь, что класс хранения для PVC существует и указан, а также что его параметры соответствуют требованиям PVC (тип диска, зона доступности, размер и так далее).
 </details>
 

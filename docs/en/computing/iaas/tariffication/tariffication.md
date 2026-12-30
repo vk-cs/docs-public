@@ -29,6 +29,12 @@ CPU (vCPU) and RAM are charged only when the virtual machine is running. When th
 - Monitoring.
 - Public disk images pre-configured in VK Cloud.
 
+## Charging for preemptible VMs {params[anchor=iaas-tariffication-preemptible]}
+
+Charging for [preemptible VMs](../../../computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) differs from charging for regular VMs: CPU (vCPU) and RAM are charged at separate, reduced prices. Current prices are listed in the [price list](https://cloud.vk.ru/pricelist/).
+
+While a preemptible VM is stopped, CPU and RAM are not charged. Disks, public IP addresses, and licenses are charged the same as for a regular VM.
+
 ## Example of price calculation {params[anchor=iaas-tariffication-prices]}
 
 For example, the price of a virtual machine with Ubuntu Linux OS, 4 CPU, 16 GB RAM, 100 GB SSD disk and public IP address will be calculated as follows:

@@ -31,8 +31,6 @@ Ingress-контроллерін VK Cloud платформасының [HTTP ж�
 
    Кластердің қалған параметрлерін өз қалауыңыз бойынша таңдаңыз.
 
-1. [Тексеріңіз](../../../instructions/addons/manage-addons#mk8s-manage-addons-view), кластерде NGINX Ingress (`ingress-nginx`) аддоны **орнатылмаған** болуы керек. Көрсету мақсатында Ingress-контроллері қолмен орнатылады.
-
 1. [Тексеріңіз](../../../connect/kubectl#mk8s-kubectl), `kubectl` көмегімен кластерге қосыла алуыңыз керек.
 
 1. Утилита әлі орнатылмаған болса, [Helm орнатыңыз](../../../install-tools/helm#mk8s-helm).

@@ -1,4 +1,6 @@
-## Перечень сокращений
+# Термины и определения {params[number=1;position=prefix;anchor=terms]}
+
+## Перечень сокращений {params[number=1.1;position=prefix;anchor=legal-abbreviation-list]}
 
 | **Сокращение** | **Расшифровка сокращения** |
 | --- | --- |
@@ -18,7 +20,7 @@
 | ТР | Технические работы |
 | SLA | Service Level Agreement. Соглашение об уровне услуг |
 
-## Термины и определения
+## Термины и определения {params[number=1.2;position=prefix;anchor=legal-terms-list]}
 
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>

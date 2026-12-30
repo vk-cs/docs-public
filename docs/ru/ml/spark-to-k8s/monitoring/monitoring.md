@@ -26,7 +26,7 @@
 
 Сервис [Cloud Monitoring](/ru/monitoring-services/monitoring) позволяет отслеживать и анализировать состояние кластера в режиме реального времени по заданным метрикам. Сервис отображает данные сбора метрик на графиках, которые можно настроить так, чтобы получать только нужную информацию о работе кластера.
 
-Чтобы добавить график мониторинга кластера, воспользуйтесь [инструкцией](/ru/monitoring-services/monitoring/instructions/manage-dashboards#monitoring-create-custom-chart). В поле **Тип ресурса** выберите вариант **Сервис Spark в k8s**.
+Чтобы добавить график мониторинга кластера, воспользуйтесь [инструкцией](/ru/monitoring-services/monitoring/instructions/manage-dashboards/manage-charts#monitoring-create-custom-chart). В поле **Тип ресурса** выберите вариант **Сервис Spark в k8s**.
 
 ## Использование Cloud Alerting {params[number=1.3;position=prefix;anchor=mlspark-monitoring-cloud-alerting]}
 

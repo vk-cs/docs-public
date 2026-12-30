@@ -7,9 +7,9 @@
 <warn>
 
 
-При создании кластера для него будет создан [сервисный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types). При выборе [аддона](../../../concepts/addons-and-settings/addons#k8s-addons) NGINX Ingress Controller для него будет создан [стандартный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types).
+При создании кластера для него будет создан [сервисный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types).
 
-Использование балансировщиков [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
+Использование балансировщика [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
 
 </warn>
 

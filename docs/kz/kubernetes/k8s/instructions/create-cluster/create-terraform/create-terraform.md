@@ -16,9 +16,9 @@ Kubernetes кластерін тек Terraform арқылы ғана емес, �
 <warn>
 
 
-Кластерді құру кезінде оған [сервистік жүктемелік балансировщик](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) құрылады. NGINX Ingress Controller [аддоны](../../../concepts/addons-and-settings/addons#k8s-addons) таңдалған жағдайда оған [стандартты жүктемелік балансировщик](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) құрылады.
+Кластерді құру кезінде оған [сервистік жүктемелік балансировщик](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) құрылады.
 
-Балансировщиктерді пайдалану [тарифтеленеді](../../../../../networks/vnet/tariffication#vnet-tariffication).
+Балансировщикті пайдалану [тарифтеленеді](../../../../../networks/vnet/tariffication#vnet-tariffication).
 
 </warn>
 

@@ -6,7 +6,7 @@ Ready-to-use examples of configuration files to create different clusters are li
 
 
 
-When installing the cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types). When you select [add-on](/en/kubernetes/k8s/concepts/addons-and-settings/addons) NGINX Ingress Controller, VK Cloud also creates a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) for it.
+When installing the cluster, VK Cloud creates a [service load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types).
 
 Usage of this load balancer is [charged](/en/networks/vnet/tariffication).
 

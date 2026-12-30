@@ -26,7 +26,6 @@
 
 
 
-
 ## Особенности установки аддонов {params[number=1.1;position=prefix;anchor=mk8s-addons-install-features]}
 
 
@@ -81,7 +80,6 @@
 
 
 
-
 ## Доступные аддоны {params[number=1.2;position=prefix;anchor=mk8s-addons-available]}
 
 
@@ -91,7 +89,6 @@
 <!--Доступные аддоны -->
 
 Доступность конкретных аддонов зависит от [региона](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions), в котором планируется разместить кластер.
-
 
 
 
@@ -148,11 +145,10 @@
 
 - **CPU**: 512m;
 - **RAM**: 1024Mi;
-- **Стандартный балансировщик нагрузки**: одна штука (при настройке внешнего доступа к кластеру, например через [Ingress Controller](#mk8s-addons-ingress-controller-nginx)).
+- **Стандартный балансировщик нагрузки**: одна штука (при настройке внешнего доступа к кластеру).
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -249,7 +245,6 @@
 
 
 
-
 ### cert-operator {params[number=1.2.3;position=prefix;anchor=mk8s-addons-cert-operator]}
 
 
@@ -305,7 +300,6 @@
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -386,7 +380,6 @@ S3-CSI может создавать бакеты в любом S3-совмес�
 
 
 
-
 ### Docker Registry {params[number=1.2.5;position=prefix;anchor=mk8s-addons-docker-registry]}
 
 
@@ -436,7 +429,6 @@ S3-CSI может создавать бакеты в любом S3-совмес�
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -545,7 +537,6 @@ S3-CSI может создавать бакеты в любом S3-совмес�
 
 
 
-
 ### External Secrets Operator {params[number=1.2.7;position=prefix;anchor=mk8s-addons-eso]}
 
 
@@ -585,7 +576,6 @@ S3-CSI может создавать бакеты в любом S3-совмес�
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -650,7 +640,6 @@ S3-CSI может создавать бакеты в любом S3-совмес�
 
 
 
-
 ### Fluent Bit для Cloud Logging (logaas-integration) {params[number=1.2.9;position=prefix;anchor=mk8s-addons-fluent-bit-logaas-managed]}
 
 
@@ -692,7 +681,6 @@ Fluent Bit в комбинации со [специальными фильтра
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -785,7 +773,6 @@ GPU Operator позволяет управлять [GPU на узлах клас
 
 
 
-
 ### HAMi {params[number=1.2.11;position=prefix;anchor=mk8s-addons-hami]}
 
 
@@ -854,75 +841,7 @@ GPU Operator позволяет управлять [GPU на узлах клас
 
 
 
-
-### Ingress Controller (NGINX) {params[number=1.2.12;position=prefix;anchor=mk8s-addons-ingress-controller-nginx]}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!--Ingress Controller (NGINX) -->
-
-<warn>
-
-
-При установке аддона для него будет создан [стандартный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types).
-
-Использование балансировщика [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
-
-</warn>
-
-<tabs>
-<tablist>
-<tab>Описание</tab>
-<tab>Системные требования</tab>
-</tablist>
-<tabpanel>
-
-
-
-[Ingress-контроллер](https://kubernetes.io/docs/concepts/services-networking/ingress/) на базе [NGINX](https://docs.nginx.com/nginx-ingress-controller/intro/overview/) работает в качестве обратного прокси (reverse proxy) и позволяет организовать единую точку входа для сервисов в кластере, которые работают по HTTP или HTTPS.
-
-При наличии контроллера достаточно создать [ресурс Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/), чтобы такие сервисы стали доступны извне кластера Kubernetes.
-
-Ingress-контроллер тесно интегрируется с платформой VK Cloud. Подробнее в разделе [Сеть в кластере](../../network#mk8s-network).
-
-</tabpanel>
-<tabpanel>
-
-
-
-- **CPU**: 210m — 610m.
-- **RAM**: 238Mi — 660Mi.
-- **Стандартный балансировщик нагрузки**: одна штука.
-- **Floating IP-адрес**: одна штука (при установке с [настройками по умолчанию](../../../instructions/addons/advanced-installation/install-advanced-ingress#mk8s-install-advanced-ingress)).
-
-</tabpanel>
-</tabs>
-
-
-
-
-
-
-
-
-### Istio {params[number=1.2.13;position=prefix;anchor=mk8s-addons-istio]}
-
+### Istio {params[number=1.2.12;position=prefix;anchor=mk8s-addons-istio]}
 
 
 
@@ -979,8 +898,7 @@ Ingress-контроллер тесно интегрируется с платф
 
 
 
-### Jaeger {params[number=1.2.14;position=prefix;anchor=mk8s-addons-jaeger]}
-
+### Jaeger {params[number=1.2.13;position=prefix;anchor=mk8s-addons-jaeger]}
 
 
 
@@ -1076,8 +994,7 @@ Jaeger выполняет трассировку запросов на осно�
 
 
 
-### Kgateway {params[number=1.2.15;position=prefix;anchor=mk8s-addons-kgateway]}
-
+### Kgateway {params[number=1.2.14;position=prefix;anchor=mk8s-addons-kgateway]}
 
 
 
@@ -1139,8 +1056,7 @@ Jaeger выполняет трассировку запросов на осно�
 
 
 
-### Kube Prometheus Stack {params[number=1.2.16;position=prefix;anchor=mk8s-addons-kube-prometheus-stack]}
-
+### Kube Prometheus Stack {params[number=1.2.15;position=prefix;anchor=mk8s-addons-kube-prometheus-stack]}
 
 
 
@@ -1194,8 +1110,7 @@ Kube Prometheus Stack — система мониторинга состояни
 
 
 
-### Velero {params[number=1.2.17;position=prefix;anchor=mk8s-addons-velero]}
-
+### Velero {params[number=1.2.16;position=prefix;anchor=mk8s-addons-velero]}
 
 
 

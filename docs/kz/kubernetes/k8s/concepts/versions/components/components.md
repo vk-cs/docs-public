@@ -21,17 +21,19 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
+<col style="width: 22.2222%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-middle">Компонент</th>
+<th class="tableblock halign-left valign-middle">1.36.x</th>
 <th class="tableblock halign-left valign-middle">1.35.x</th>
 <th class="tableblock halign-left valign-middle">1.34.x, 1.33.x</th>
 <th class="tableblock halign-left valign-middle">1.32.x</th>
@@ -44,6 +46,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[CoreDNS](https://github.com/coredns/coredns)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.14.6-mcs.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.14.6-mcs.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.12.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.11.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.11.3</p></td>
@@ -52,6 +55,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Calico](https://github.com/projectcalico/calico)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.29.1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.29.1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.30.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.29.1</p></td>
@@ -62,6 +66,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Gatekeeper](https://github.com/open-policy-agent/gatekeeper)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.18.2-mcs.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.18.2-mcs.1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.18.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.18.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.18.2</p></td>
@@ -70,6 +75,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Helm](https://github.com/helm/helm)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.21.3-mcs.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.21.3-mcs.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.18.4</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.14.2</p></td>
@@ -80,6 +86,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Kubernetes Dashboard](https://github.com/kubernetes/dashboard)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.7.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.7.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.7.0</p></td>
@@ -89,6 +96,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Metrics Server](https://github.com/kubernetes-sigs/metrics-server)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.9.0-mcs.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.9.0-mcs.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.7.1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.7.1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.7.1</p></td>
@@ -97,6 +105,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Shell-operator](https://github.com/flant/shell-operator)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.0.9</p></td>
@@ -188,17 +197,19 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
-<col style="width: 25%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
-<col style="width: 12.5%;">
+<col style="width: 22.2222%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1111%;">
+<col style="width: 11.1112%;">
 </colgroup>
 <thead>
 <tr>
 <th class="tableblock halign-left valign-middle">Аддон</th>
+<th class="tableblock halign-left valign-middle">1.36.x</th>
 <th class="tableblock halign-left valign-middle">1.35.x</th>
 <th class="tableblock halign-left valign-middle">1.34.x, 1.33.x</th>
 <th class="tableblock halign-left valign-middle">1.32.x</th>
@@ -211,6 +222,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Capsule](https://github.com/projectcapsule/capsule)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.7.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.7.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.7.2</p></td>
@@ -219,6 +231,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[cert-manager](https://github.com/cert-manager/cert-manager)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.16.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.16.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.16.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.16.3</p></td>
@@ -234,9 +247,11 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2.2.2</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Fluent Bit](https://github.com/fluent/fluent-bit)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
@@ -247,6 +262,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Fluent Bit для Cloud Logging (logaas-integration)](../../../instructions/addons/advanced-installation/install-advanced-logaas-integration-magnum#k8s-install-advanced-logaas-integration)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">0.48.5</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.34.2</p></td>
@@ -256,23 +272,16 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[GPU Operator](https://github.com/NVIDIA/gpu-operator)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">25.10.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">25.10.1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">24.9.0</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">[Ingress NGINX](https://github.com/kubernetes/ingress-nginx)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.12.0/4.12.1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.10.1/4.12.1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.10.1/4.12.1</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Istio](https://github.com/istio/istio)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.29.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.29.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.24.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.24.2</p></td>
@@ -282,6 +291,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Istio Gateway](https://github.com/istio/gateway-api)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.29.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.29.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.24.2</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.24.2</p></td>
@@ -295,11 +305,13 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">3.4.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.71.4</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">0.71.4</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Kiali](https://github.com/kiali/kiali)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.4.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2.4.0</p></td>
@@ -310,6 +322,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Kube Prometheus Stack](https://github.com/prometheus-operator/kube-prometheus)</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">68.3.3</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">68.3.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">68.3.4-vk.1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">68.3.3</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">68.3.3</p></td>
@@ -318,6 +331,7 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Vertical Pod Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">4.8.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">4.8.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">4.8.0</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">4.8.0</p></td>
@@ -391,13 +405,6 @@ Managed Containers ішіндегі Kubernetes кластерінің нұсқа
 <td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"> ![](../../../../../assets/no.svg "inline")</p></td>
-</tr>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">[Ingress NGINX](https://github.com/kubernetes/ingress-nginx)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.7.1</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.4</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.4</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">4.1.4</p></td>
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Istio](https://github.com/istio/istio)</p></td>

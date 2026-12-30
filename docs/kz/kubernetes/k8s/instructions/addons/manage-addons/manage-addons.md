@@ -111,9 +111,9 @@ Managed Containers сервисінің Kubernetes кластерлеріне а
 
 
 
-Docker Registry және Ingress NGINX аддондарын орнату кезінде олар үшін [стандартты жүктеме теңгергіштері](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) құрылады.
+Docker Registry аддонын орнату кезінде ол үшін [стандартты жүктеме теңгергіші](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) құрылады.
 
-Теңгергіштерді пайдалану [тарифтеледі](../../../../../networks/vnet/tariffication#vnet-tariffication).
+Теңгергішті пайдалану [тарифтеледі](../../../../../networks/vnet/tariffication#vnet-tariffication).
 
 </warn>
 

@@ -41,7 +41,7 @@
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Сетевой HDD-диск<br/>(ceph-hdd)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">300–2400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300–2000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">150–800</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>

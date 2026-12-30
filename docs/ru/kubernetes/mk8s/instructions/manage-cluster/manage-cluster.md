@@ -103,7 +103,7 @@
 
 Подробнее о работе с графиками и оповещениями в Cloud Monitoring в разделах:
 
-- [Управление дашбордами и графиками](../../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-manage-dashboards);
+- [Управление дашбордами](../../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-manage-dashboards);
 - [Создание триггера](../../../../monitoring-services/alerting/instructions/triggers#alerting-triggers-add).
 
 </tabpanel>

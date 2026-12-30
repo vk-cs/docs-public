@@ -141,5 +141,4 @@ Managed Containers кластерлерінде таңдалған сақтау 
 
 - [Managed Containers ішіндегі сақтау қалай ұйымдастырылған](../../concepts/storage#mk8s-storage).
 - [Алдын ала бапталған storage classes тізімі](../../concepts/storage#mk8s-storage-storage-classes).
-- Әртүрлі PVC пайдаланылуын көрсететін [пайдалану сценарийі](../../how-to-guides/storage#mk8s-storage).
 - PVC және PV туралы толығырақ ақпараты бар [Kubernetes ресми құжаттамасы](https://kubernetes.io/docs/concepts/storage/persistent-volumes).

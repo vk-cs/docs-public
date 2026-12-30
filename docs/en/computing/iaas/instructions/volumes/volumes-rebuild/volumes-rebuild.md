@@ -53,7 +53,7 @@ This article was translated with the help of artificial intelligence.
    
 
    1. Go to the **Manual** tab.
-   1. In the instance list, click the link in the **Recovery points** column for the required VM.
+   1. In the instance list, click the link in the **Restore points** column for the required VM.
 
    
    
@@ -61,13 +61,13 @@ This article was translated with the help of artificial intelligence.
    </tabs>
 
 1. Decide which backup to use for recovery.
-1. Make sure the data in the backup is not corrupted:
+1. Run the backup consistency check:
 
-   1. Click **Verify** in the **Integrity** column for the required copy.
+   1. Click **Verify** in the **Consistency** column for the required copy.
    1. Wait for the verification result:
 
-      - `Confirmed` — the copy has no errors and can be safely [restored](../restore-from-backup#backup-restore).
-      - `Not confirmed` — errors or inconsistent data were found in the copy. Create a new backup — [automatically](../create-backup-plan#backup-plan-create) or [manually](../create-backup-copy#backup-copy-create).
+      - `Verified` — the consistency check passed.
+      - `Not verified` — the check found an error. Create a new backup — [automatically](/en/storage/backups/instructions/create-backup-plan) or [manually](/en/storage/backups/instructions/create-backup-copy).
 
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the required copy and select **Restore disk**.
    

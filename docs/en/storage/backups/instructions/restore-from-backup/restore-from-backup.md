@@ -1,4 +1,6 @@
-## Restoring instance from backup
+# Restoring from backups {params[number=1;position=prefix;anchor=backup-restore]}
+
+## Restoring instance from backup {params[number=1.1;position=prefix;anchor=backup-restore-instance]}
 
 <tabs>
 <tablist>
@@ -82,7 +84,7 @@
 
          - New disks will be created from the copies of disks saved in the VM backup. They will be connected to the original VM. The old disks will be disconnected from the VM and will remain in the project. [Delete](/en/computing/iaas/instructions/volumes#deleting_disk) them if you are no longer need them.
          - Disks connected to the VM that were not backed up will not change their state.
-         - After restoring a VM from a copy created within a backup plan, the plan will be automatically updated and the disk selection for the VM will change to `All disks`. If necessary, [adjust](../manage-backup-plan#edit_backup_plan) the plan settings after restoring the VM.
+         - After restoring a VM from a copy created within a backup plan, the plan will be automatically updated and the disk selection for the VM will change to `All disks`. If necessary, [adjust](../manage-backup-plan#backup-plan-edit) the plan settings after restoring the VM.
 
          The restored VM will be rebooted.
 
@@ -115,7 +117,7 @@
     The speed of restoring a VM from a backup depends on:
 
     - Backup type — restoring from an incremental copy takes longer because it first restores data from a full copy and then sequentially adds changes from later incremental backups.
-    - Disk type — the [faster the disk](/en/computing/iaas/concepts/volume-sla) of the target VM, the faster the restoring will be.
+    - Disk type — the [faster the disk](/en/computing/iaas/concepts/data-storage/volume-sla) of the target VM, the faster the restoring will be.
     - Restoring type — restoring to the original VM takes less time.
 
     
@@ -172,7 +174,7 @@
 </tabpanel>
 </tabs>
 
-## Restoring VM disk from backup
+## Restoring VM disk from backup {params[number=1.2;position=prefix;anchor=backup-restore-volume]}
 
 <tabs>
 <tablist>

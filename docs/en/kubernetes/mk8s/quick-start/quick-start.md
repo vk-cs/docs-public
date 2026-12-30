@@ -8,7 +8,7 @@ After going through all the steps of the quickstart, you will:
    1. Connect management and monitoring tools.
    1. Load the Docker images into the Docker registry.
    1. Deploy simple applications based on the downloaded images, with the ability to use VK Object Storage.
-   1. Provide access to the deployed applications using the Ingress controller.
+   1. Provide access to the deployed applications using Kgateway.
    1. Make sure that these applications actually work.
 
 <warn>
@@ -88,9 +88,9 @@ Wait for the cluster to be created, this process might take a while.
 
 
 
-When installing the Docker Registry and Ingress NGINX add-ons, [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for them.
+When installing the Docker Registry add-on, a [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for it.
 
-Usage of load balancers is [charged](/en/networks/vnet/tariffication).
+Usage of the load balancer is [charged](/en/networks/vnet/tariffication).
 
 </warn>
 
@@ -102,15 +102,13 @@ Usage of load balancers is [charged](/en/networks/vnet/tariffication).
 
    [Specify](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-temp-password) a password for the Grafana web interface. If you don't specify a password, one will be generated automatically and you'll need to [retrieve it](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-get-password) from the Kubernetes secret.
 
-1. [Install](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-ingress) the `ingress-nginx` add-on with default parameters.
-
-   Write down the floating IP address for the load balancer.
+1. [Install](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-kgateway) the `kgateway` add-on with default parameters.
 
 Further, the following values will be used in the commands and configuration files for the example. Replace them with the ones that are relevant to you.
 
 | Parameter                                                   | Value                      |
 | ----------------------------------------------------------- | -------------------------- |
-| IP address of the load balancer<br>for the Ingress controller | `192.0.2.2`              |
+| IP address of the load balancer<br>for Kgateway             | `192.0.2.2`              |
 | URL of the Docker registry endpoint                         | `192.0.2.22:5000`          |
 | Login of the Docker registry user                           | `registry`                 |
 | Password of the Docker registry user                        | `registry-password-123456` |
@@ -403,7 +401,7 @@ To put your own images in the Docker cluster registry:
 
               default_type text/plain;
               expires -1;
-              return 200 'Server address: $server_addr:$server_port\nServer name: $hostname\nDate: $time_local\nURI: $request_uri\nRequest ID: $request_id\nRemote address (NGINX Ingress Controller): $remote_addr\nX-Forwarded-For (Request source): $http_x_forwarded_for\n\nK8S Persistent Volume status: $k8s_pv\n';
+              return 200 'Server address: $server_addr:$server_port\nServer name: $hostname\nDate: $time_local\nURI: $request_uri\nRequest ID: $request_id\nRemote address (Kgateway): $remote_addr\nX-Forwarded-For (Request source): $http_x_forwarded_for\n\nK8S Persistent Volume status: $k8s_pv\n';
           }
       }
       ```
@@ -460,7 +458,7 @@ For each of the applications the following will be created:
 - [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), in which will be set:
   - Number of replicas.
   - Volume to mount in pod.
-- [Service](https://kubernetes.io/docs/concepts/services-networking/service/) to provide access to the application. The Ingress controller will forward incoming requests to this Service.
+- [Service](https://kubernetes.io/docs/concepts/services-networking/service/) to provide access to the application. Kgateway will forward incoming requests to this Service.
 
 To deploy the applications:
 
@@ -712,65 +710,106 @@ To deploy the applications:
    </tabpanel>
    </tabs>
 
-## 6. Configure Ingress for demo applications
+## 6. Configure routing for demo applications
 
-The [Ingress Controller](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/) add-on for NGINX was installed in the cluster to route incoming user requests to the applications deployed in the cluster.
+The [Kgateway](/en/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-kgateway) add-on was installed in the cluster to route incoming user requests to the applications deployed in the cluster using the [Gateway API](https://gateway-api.sigs.k8s.io/).
 
-For Ingress controller to route requests to the corresponding Service resources, through which the `tea` and `coffee` demo applications were published, do the following:
+<warn>
 
-1. Place the following file in the `~/k8s-deployments` directory:
+
+
+A [standard load balancer](/en/networks/balancing/concepts/about#balancing-load-balancer-types) and a [floating IP address](/en/networks/vnet/concepts/ips-and-inet#floating-ip) will be created for the Gateway object.
+
+Their usage is [charged](/en/networks/vnet/tariffication).
+
+</warn>
+
+For Kgateway to route requests to the corresponding Service resources, through which the `tea` and `coffee` demo applications were published, do the following:
+
+1. Place the following files in the `~/k8s-deployments` directory:
 
    <details>
-   <summary>deploy-ingress.yaml</summary>
+   <summary>deploy-gateway.yaml</summary>
 
 
    ```yaml
-   apiVersion: networking.k8s.io/v1
-   kind: Ingress
+   apiVersion: gateway.networking.k8s.io/v1
+   kind: Gateway
    metadata:
-     name: cafe-ingress
+     name: cafe-gateway
    spec:
-     ingressClassName: nginx
-     rules:
-       - host: cafe.example.com
-         http:
-           paths:
-             - path: /tea
-               pathType: Prefix
-               backend:
-                 service:
-                   name: tea-svc
-                   port:
-                     number: 80
-             - path: /coffee
-               pathType: Prefix
-               backend:
-                 service:
-                   name: coffee-svc
-                   port:
-                     number: 80
+     gatewayClassName: kgateway
+     listeners:
+       - name: http
+         protocol: HTTP
+         port: 80
    ```
 
    
    </details>
 
-1. Deploy the [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/) resource:
+   <details>
+   <summary>deploy-httproute.yaml</summary>
 
-   ```console
-   kubectl apply -f deploy-ingress.yaml
+
+   ```yaml
+   apiVersion: gateway.networking.k8s.io/v1
+   kind: HTTPRoute
+   metadata:
+     name: cafe-route
+   spec:
+     parentRefs:
+       - name: cafe-gateway
+     hostnames:
+       - cafe.example.com
+     rules:
+       - matches:
+           - path:
+               type: PathPrefix
+               value: /tea
+         backendRefs:
+           - name: tea-svc
+             port: 80
+       - matches:
+           - path:
+               type: PathPrefix
+               value: /coffee
+         backendRefs:
+           - name: coffee-svc
+             port: 80
    ```
 
-1. Check if the deployment is correct by running the following `kubectl` command:
+   
+   </details>
+
+1. Deploy the [Gateway](https://gateway-api.sigs.k8s.io/reference/api-types/gateway/) and [HTTPRoute](https://gateway-api.sigs.k8s.io/reference/api-types/httproute/) resources:
 
    ```console
-   kubectl get ingress
+   kubectl apply -f deploy-gateway.yaml -f deploy-httproute.yaml
    ```
 
-   You will see information that there is a working Ingress resource.
+   Kgateway will create a service of the `LoadBalancer` type. VK Cloud will automatically create a standard load balancer and assign a public floating IP address to it to receive traffic.
+
+1. Check if the deployment is correct by running the following `kubectl` commands:
+
+   ```console
+   kubectl get gateway cafe-gateway
+   kubectl get httproute cafe-route
+   ```
+
+   You will see information that there are working Gateway and HTTPRoute resources.
+
+1. Wait a few minutes until the load balancer gets an external IP address, then run the following command to get it:
+
+   ```console
+   kubectl get svc cafe-gateway
+   ```
+
+   Write down the `EXTERNAL-IP` value for the load balancer.
 
 ## 7. Check that all the created resources in the cluster are working
 
-To verify that the example is working, run `curl` requests to the IP address `192.0.2.2` of the load balancer. The Ingress controller associated with the load balancer will then deliver these requests to the appropriate applications.
+To verify that the example is working, run `curl` requests to the IP address `192.0.2.2` of the load balancer. Kgateway associated with the load balancer will then deliver these requests to the appropriate applications.
 
 Requests for:
 
@@ -795,8 +834,8 @@ Server name: tea-8697dc7b86-s5vgn
 Date: 24/Aug/2022:09:27:34 +0000
 URI: /tea
 Request ID: ed83bd555afd25c103bfa05ee12cbfff
-Remote address (NGINX Ingress Controller): <IP address of Ingress controller>
-X-Forwarded-For (Request source): <IP address of host that sourced the request>
+Remote address (Kgateway): <KGATEWAY_IP_ADDRESS>
+X-Forwarded-For (Request source): <REQUEST_SOURCE_IP_ADDRESS>
 
 K8S Persistent Volume status: present
 ```
@@ -818,8 +857,8 @@ Server name: coffee-5f48899848-4q97z
 Date: 24/Aug/2022:09:35:57 +0000
 URI: /coffee
 Request ID: 35e93a2538be8843c1c1fcd65b5aac4c
-Remote address (NGINX Ingress Controller): <IP address of Ingress controller>
-X-Forwarded-For (Request source): <IP address of host that sourced the request>
+Remote address (Kgateway): <KGATEWAY_IP_ADDRESS>
+X-Forwarded-For (Request source): <REQUEST_SOURCE_IP_ADDRESS>
 
 K8S Persistent Volume status: present
 ```
@@ -831,7 +870,7 @@ This result demonstrates that:
 
 1. You can run applications using Docker images from the Docker cluster registry.
 1. You can mount storage to pods using Persistent Volume Claim.
-1. The Ingress controller provided with the cluster is configured correctly because it shows the real IP address of the request source.
+1. Kgateway installed in the cluster is configured correctly because it routes requests to the appropriate applications.
 
 ## Delete unused resources {params[anchor=mk8s-quick-start-delete-resources]}
 
@@ -844,5 +883,6 @@ A running cluster consumes computing resources. If you no longer need it:
 ## What's next? {params[anchor=mk8s-quick-start-what-next]}
 
 - [Get to know the usage scenarios](/en/kubernetes/mk8s/how-to-guides) of the cluster.
+- [Get to know the how-to guide on working with Kgateway](/en/kubernetes/mk8s/how-to-guides/kgateway).
 - [Get to know the concepts](/en/kubernetes/mk8s/concepts) of the container service.
 - [Get to know the detailed instructions](/en/kubernetes/mk8s/connect) on how to connect to the cluster.

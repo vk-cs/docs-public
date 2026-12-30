@@ -1,8 +1,8 @@
 {
-    "title": "Managing dashboards and charts",
+    "title": "Managing dashboards",
     "shortDescription": "How to create and configure custom charts and dashboards to visualize metrics",
-    "metaDescription": "Managing monitoring dashboards and charts: how to create and configure custom charts and dashboards to visualize VK Cloud metrics",
-    "sectionTitle": "Managing dashboards and charts",
+    "metaDescription": "Learn how to manage monitoring dashboards and charts: how to create and configure custom charts and dashboards to visualize VK Cloud metrics",
+    "sectionTitle": "Managing dashboards",
     "icon": "",
     "weight": 5
 }

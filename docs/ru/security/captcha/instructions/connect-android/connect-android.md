@@ -15,7 +15,7 @@
       ```kotlin
       dependencyResolutionManagement {
           repositories {
-              maven(url = "https://artifactory-external.vkpartner.ru/artifactory/vkid-sdk-android/")
+              maven(url = "https://nexus-external.vkteam.ru/repository/maven/")
           }
       }
       ```

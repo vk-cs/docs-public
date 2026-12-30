@@ -64,7 +64,7 @@
 <warn>
 
 
-Добавить группу узлов с типом развертывания `Bare Metal` можно только в уже существующий кластер с [версией](../../concepts/versions/version-support#mk8s-version-support) не ниже 1.34. Если на существующем кластере этой версии не удается создать группу worker-узлов с этим типом развертывания, [обновите](../update#mk8s-update) его до версии 1.35.
+Добавить группу узлов с типом развертывания `Bare Metal` можно только в уже существующий кластер с [версией](../../concepts/versions/version-support#mk8s-version-support) не ниже 1.34. Если на существующем кластере этой версии не удается создать группу worker-узлов с этим типом развертывания, [обновите](../update#mk8s-update) его до версии 1.35 или выше.
 
 </warn>
 
@@ -147,7 +147,78 @@
 
 Подробнее в разделе [Метки и ограничения](../../reference/labels-and-taints#mk8s-labels-and-taints).
 
-## Настроить параметры обновления {params[number=1.5;position=prefix;anchor=mk8s-manage-node-group-configure-node-update]}
+## Настроить группы безопасности {params[number=1.5;position=prefix;anchor=mk8s-manage-node-group-security-groups]}
+
+Для группы worker-узлов на виртуальных машинах вы можете назначить пользовательские [группы безопасности](../../../../networks/vnet/instructions/secgroups#vnet-secgroups) из своего проекта. Подробнее в разделе [Сеть в кластере](../../concepts/network#mk8s-network-sg-node-groups).
+
+### Назначить группу безопасности группе узлов {params[number=1.5.1;position=prefix;anchor=mk8s-manage-node-group-security-groups-assign]}
+
+<warn>
+
+
+После назначения группе узлов первой пользовательской группы безопасности группа `<ИМЯ_КЛАСТЕРА>-minion` будет заменена на служебную группу. Трафик, который разрешала группа `<ИМЯ_КЛАСТЕРА>-minion`, может оказаться заблокированным. Перед назначением убедитесь, что в пользовательские группы безопасности добавлены [правила доступа](../../concepts/network#mk8s-network-sg-recommended-rules) для вашего трафика.
+
+Подробнее в разделе [Сеть в кластере](../../concepts/network#mk8s-network-sg-node-groups).
+
+</warn>
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
+1. Перейдите в раздел **Кластеры Kubernetes → Кластеры Kubernetes**.
+1. Найдите нужный кластер и группу узлов в нем.
+1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Настройки firewall**.
+
+   Откроется страница со списком групп безопасности проекта. Если нужной группы безопасности нет в списке:
+
+   1. [Cоздайте ее](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add) и [добавьте правила](../../../../networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) в разделе **Виртуальные сети** → **Настройки firewall**.
+   1. Вернитесь на страницу **Настройка Firewall** для группы узлов.
+
+1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы безопасности и выберите пункт **Применить**.
+1. Подтвердите действие.
+
+</tabpanel>
+</tabs>
+
+### Отвязать группу безопасности от группы узлов {params[number=1.5.2;position=prefix;anchor=mk8s-manage-node-group-security-groups-unassign]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. [Выберите проект](../../../../tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select), где находится нужный кластер.
+1. Перейдите в раздел **Кластеры Kubernetes** → **Кластеры Kubernetes**.
+1. Найдите нужный кластер и группу узлов в нем.
+1. Нажмите ![](../../../../assets/more-icon.svg "inline") для нужной группы узлов и выберите пункт **Настройки firewall**.
+
+   Откроется страница со списком групп безопасности проекта.
+1. Нажмите ![](../../../../assets/more-icon.svg "inline") для назначенной группы безопасности и выберите пункт **Отключить для инстанса**.
+1. Подтвердите действие.
+
+   <info>
+
+   
+   Если вы отвяжете последнюю пользовательскую группу безопасности, служебная группа автоматически заменится на группу `<ИМЯ_КЛАСТЕРА>-minion`, которая разрешает весь трафик, то есть будет восстановлено состояние по умолчанию.
+   
+
+   </info>
+
+</tabpanel>
+</tabs>
+
+## Настроить параметры обновления {params[number=1.6;position=prefix;anchor=mk8s-manage-node-group-configure-node-update]}
 
 Для повышения скорости сервис Managed Containers обновляет сразу несколько worker-узлов в группе. Чтобы максимально сохранить доступность ваших приложений и сервисов во время обновления, укажите максимальный процент недоступных узлов для группы узлов перед [обновлением кластера](../update#mk8s-update).
 
@@ -172,7 +243,7 @@
 
 Подробнее об особенностях обновления в разделе [Обновление версии кластера](../../concepts/update#mk8s-update).
 
-## Удалить группу узлов {params[number=1.6;position=prefix;anchor=mk8s-manage-node-group-delete-node-group]}
+## Удалить группу узлов {params[number=1.7;position=prefix;anchor=mk8s-manage-node-group-delete-node-group]}
 
 Эту операцию можно выполнить только когда кластер запущен.
 

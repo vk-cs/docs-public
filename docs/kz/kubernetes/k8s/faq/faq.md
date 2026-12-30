@@ -24,24 +24,6 @@
 </details>
 
 <details>
-<summary>Kubernetes сервисінің жүктеме теңгергіші клиенттердің IP мекенжайларын ала ала ма?</summary>
-
-
-Иә, ала алады.
-
-[ingress-nginx](../instructions/addons/advanced-installation/install-advanced-ingress#k8s-install-advanced-ingress) аддонын пайдаланыңыз. Аддонды орнату кезінде бұл баптау әдепкі бойынша қосылады.
-
-Егер сіз ingress-nginx аддонын орнатпай-ақ Ingress NGINX компонентін пайдалансаңыз, Ingress конфигурациясында (ConfigMap) `use-proxy-protocol` аннотациясын қолданыңыз:
-
-```console
-annotations:
-     nginx.ingress.kubernetes.io/use-proxy-protocol: "true"
-```
-
-`use-proxy-protocol` аннотациясы proxy protocol-ды қосады. Бұл прокси-серверлер мен жүктеме теңгергіштері арқылы берілетін клиенттердің IP мекенжайларын алуға мүмкіндік береді.
-</details>
-
-<details>
 <summary>Limit Range арқылы подтар үшін шектеулерді автоматты түрде қоюды өшіруге бола ма?</summary>
 
 

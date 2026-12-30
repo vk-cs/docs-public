@@ -48,7 +48,7 @@
 Такой балансировщик создается пользователем и может использоваться для обеспечения отказоустойчивости и гибкого масштабирования приложений:
 
 - При работе с [сервисом Cloud Servers](/ru/computing/iaas) для распределения входящего трафика между виртуальными серверами.
-- При работе с [сервисом Managed Containers](/ru/kubernetes), например при использовании [Ingress-контроллеров](/ru/kubernetes/k8s/how-to-guides/ingress) (в том числе [предустановленного](../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-ingress-controller-nginx)) или сервисов типа [Load Balancer](/ru/kubernetes/k8s/how-to-guides/load-balancer).
+- При работе с [сервисом Managed Containers](/ru/kubernetes), например при использовании [Ingress-контроллеров](/ru/kubernetes/k8s/how-to-guides/ingress) или сервисов типа [Load Balancer](/ru/kubernetes/k8s/how-to-guides/load-balancer).
 
 </tabpanel>
 <tabpanel>

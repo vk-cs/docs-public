@@ -1,4 +1,6 @@
-## Viewing information about backup plans
+# Managing backup plans {params[number=1;position=prefix;anchor=backup-plan]}
+
+## Viewing information about backup plans {params[number=1.1;position=prefix;anchor=backup-plan-view]}
 
 <tabs>
 <tablist>
@@ -28,7 +30,7 @@
 </tabpanel>
 </tabs>
 
-## Viewing list of backup copies created by plan {params[anchor=view_copies_list]}
+## Viewing list of backup copies created by plan {params[number=1.2;position=prefix;anchor=backup-plan-view-copies-list]}
 
 <info>
 
@@ -68,7 +70,7 @@ The list of backup copies created according to a plan is grouped by the instance
 </tabpanel>
 </tabs>
 
-## Editing backup plan {params[anchor=edit_backup_plan]}
+## Editing backup plan {params[number=1.3;position=prefix;anchor=backup-plan-edit]}
 
 <warn>
 
@@ -108,31 +110,32 @@ When editing a plan, you cannot change the selection of instances for backup.
 
    
    
-   1. Specify what kind of backups to create: full only or full and incremental.
+   1. Select the **Backup type**: **Full** or **Incremental**.
    
-      - If you want to create only full backups, select one or more weekdays in the **Days of creating a full backup** field and specify the time.
-      - If you want to create both full and incremental backups, enable the **Enable incremental backups** option, select **Full backup create day** and specify the time. On other weekdays, incremental backups will be created.
+      - If you want to create only full backups, select **Full**. Then select one or more weekdays in the **Days of creating a full backup** field and specify the **Time**.
+      - If you want to create both full and incremental backups, select **Incremental**, select the day for creating a full backup, and specify the time. On other weekdays, incremental backups will be created.
    
          <info>
 
          
    
-         The **Enable incremental backups** option allows you to speed up the creation of backup copies, reduce their size and storage costs, but the time to restore a VM from such a copy will be longer.
+         The **Incremental** type allows you to speed up the creation of backup copies, reduce their size and storage costs, but the time to restore a VM from such a copy will be longer.
    
          
 
          </info>
    
-   1. Select one of the [approaches to storing](/en/storage/backups/concepts/retention-policy) full backups: GFS strategy or limiting the number of backups. Use the appropriate option: **Enable full copy storage strategy (GFS)** or **Max. number of full copies**.
+   1. Select one of the [approaches to storing](/en/storage/backups/concepts/retention-policy) full backups: GFS strategy or limiting the number of backups. To use the GFS strategy, enable **Full backup retention strategy (GFS)**. To limit the number of backups, disable this option and use **Max. number of full copies**.
    1. Specify parameters for the selected approach.
    
       - For the [GFS strategy](/en/storage/backups/concepts/retention-policy/gfs-backup):
-         1. Specify how many weeks to **Keep weekly complete copies**.
-         1. (Optional) Enable the **Keep monthly complete copies** option and specify the number of months.
-         1. (Optional) Enable the **Keep yearly complete copies** option and specify the number of years.
+         1. Specify how many weeks to **Keep weekly backups**.
+         1. (Optional) Enable the **Keep monthly backups** option and specify the number of months.
+         1. (Optional) Enable the **Keep yearly backups** option and specify the number of years.
    
       - For the [approach with limiting the number of backup copies](/en/storage/backups/concepts/retention-policy/forward-incremental), set the maximum number of full backups. When this limit is reached, the oldest backups will be deleted automatically.
    
+   1. (Optional) To protect backups from deletion, enable **Backup lock**. For details, see [Tamper-proof backups](/en/storage/backups/concepts/blocked-backup).
    
    
    
@@ -142,8 +145,13 @@ When editing a plan, you cannot change the selection of instances for backup.
    
    
    
-   1. In the **Virtual machines** block, select the required VM from the list.
-   1. (Optional) Select the disks connected to the VM that you want to save in its backup. By default, all disks will be saved.
+   
+   1. In the **Backup** field, select which VMs to back up:
+   
+      - **For all virtual machines**. To add all new VMs of the project to the plan automatically, select the **All new VMs in the project will be added to this plan automatically** checkbox.
+      - **Choose**. Click **Select from the list** and select the required VMs.
+   
+   1. (Optional) To select the disks connected to the VMs that you want to save in their backups, enable **Configure disks for selected virtual machines**. By default, all disks will be saved.
    
       <warn>
 
@@ -157,8 +165,7 @@ When editing a plan, you cannot change the selection of instances for backup.
    
       For details on restoring a VM from a backup where not all disks connected to it are saved, see the [Restoring from backups](/en/storage/backups/instructions/restore-from-backup#restore_instance_from_backup) section.
    
-   1. (Optional) Add one more VM to the backup using the **Add virtual machine** button.
-   1. Once all the required VMs are added, click the **Create a plan** or **Save plan** button.
+   1. Click **Create a plan** or **Save plan**.
    
    
    
@@ -229,7 +236,7 @@ When editing a plan, you cannot change the selection of instances for backup.
 </tabpanel>
 </tabs>
 
-## Activating, stopping, and deleting backup plan {params[anchor=activate_stop_delete_backup_plan]}
+## Activating, stopping, and deleting backup plan {params[number=1.4;position=prefix;anchor=backup-plan-activate-stop-delete]}
 
 <err>
 

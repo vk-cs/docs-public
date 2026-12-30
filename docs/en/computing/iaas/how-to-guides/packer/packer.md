@@ -81,7 +81,7 @@ Import the image according to the [instructions](../../instructions/images/image
 1. Specify the copied IDs in the following variables:
 
     ```console
-    export NET_ID=<NETWORK_ID>
+    export NETWORK_ID=<NETWORK_ID>
     export SOURCE_IMAGE=<IMAGE_ID>
     ```
 

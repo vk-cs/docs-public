@@ -38,10 +38,10 @@ The following data is used as an example:
 
 * **Plan name**: `compliance-locked-plan`.
 * **Resource type**: `Virtual machine`.
-* In the list of VMs, select `secure-vm`.
-* In the **Days of full backup creation** field, select the days of the week (for example, all days) and specify the time (for example, `02:00`).
-* (Optional) Enable the **Enable incremental backups** option so that incremental copies are created on days without a full backup.
-* In the storage approach selection block, enable the **Enable non-removable backups** option.
+* In the **Backup** field, select **Choose**, click **Select from the list**, and select `secure-vm`.
+* In the **Days of creating a full backup** field, select the days of the week (for example, all days) and specify the time (for example, `02:00`).
+* (Optional) Select the **Incremental** backup type so that incremental copies are created on days without a full backup.
+* Enable **Backup lock**.
 * Select the lock type: `Temporary protection`.
 * In the retention period field, specify `3` days.
 * In the protection mode selection field, select `Compliance` to enable ([a strict lock](../../concepts/blocked-backup#backup-blocked-compliance-lock)).
@@ -66,7 +66,7 @@ The following data is used as an example:
 
 ## 3. Verify that everything works {params[number=1.4;position=prefix;anchor=data-security-check]}
 
-1. [Restore](../../instructions/restore-from-backup#backup-restore-vm) the `secure-vm` VM from a protected backup to a new instance.
+1. [Restore](../../instructions/restore-from-backup#backup-restore-instance) the `secure-vm` VM from a protected backup to a new instance.
 1. Wait for the restoration to complete.
 1. Check the restored VM:
 

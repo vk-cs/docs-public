@@ -34,8 +34,6 @@ To allow a pod that is placed behind the Ingress controller to see the user's re
 
   If you plan to handle HTTPS traffic, configure SSL connection termination on this Ingress controller because the TCP balancer that will be created for the controller cannot terminate SSL connections itself.
 
-  The [NGINX-based Ingress Controller](/en/kubernetes/k8s/concepts/addons-and-settings/addons) provided by VK Cloud supports the proxy protocol and is already configured to work with it.
-
 - [Separate HTTP(S) balancer with additional settings](/en/kubernetes/k8s/how-to-guides/ingress/ingress-http):
 
   - If you plan to handle HTTPS traffic, configure SSL connection termination on this balancer.

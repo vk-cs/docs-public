@@ -57,7 +57,7 @@ Different types of balancers are billed differently.
 Such a balancer is created by the user and can be used to provide fault tolerance and flexible scaling of applications:
 
 - When working with the [Cloud Servers service](/en/computing/iaas) to distribute incoming traffic between virtual servers.
-- When working with the [Managed Containers service](/en/kubernetes), for example, when using [Ingress controllers](/en/kubernetes/k8s/how-to-guides/ingress) (including the [pre-installed one](../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-ingress-controller-nginx)) or [Load Balancer](/en/kubernetes/k8s/how-to-guides/load-balancer) type services.
+- When working with the [Managed Containers service](/en/kubernetes), for example, when using [Ingress controllers](/en/kubernetes/k8s/how-to-guides/ingress) or [Load Balancer](/en/kubernetes/k8s/how-to-guides/load-balancer) type services.
 
 </tabpanel>
 <tabpanel>

@@ -28,11 +28,11 @@ Backups are not deleted in case of hardware or service failures.
 The time it takes to create a VM backup depends on the following factors:
 
 - the amount of information on the disks connected to the VM that are backed up;
-- the [performance](/en/computing/iaas/concepts/volume-sla) of these disks.
+- the [performance](/en/computing/iaas/concepts/data-storage/volume-sla) of these disks.
 
 The time it takes to back up a database depends on its size.
 
-For backups [created automatically](../instructions/create-backup-plan) according to a pre-configured plan, the creation time can be calculated as the difference between the end time and the start time of the backup. This data can be found in the **Cloud Backup → Backup** section in the [list of backup copies of the plan](../instructions/manage-backup-plan#view_copies_list).
+For backups [created automatically](../instructions/create-backup-plan) according to a pre-configured plan, the creation time can be calculated as the difference between the end time and the start time of the backup. This data can be found in the **Cloud Backup → Backup** section in the [list of backup copies of the plan](../instructions/manage-backup-plan#backup-plan-view-copies-list).
 </details>
 
 <details>

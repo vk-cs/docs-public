@@ -7,13 +7,8 @@
 
 
 1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
-{ifdef(public)}
 1. Убедитесь, что [активирован](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate) доступ по API.
 1. В шапке страницы личного кабинета выберите проект, в котором планируете использовать токен.
-
-
-
-{/ifdef}
 
 ## Генерация токена {params[number=1.2;position=prefix;anchor=rest-api-keystone-token-gen]}
 

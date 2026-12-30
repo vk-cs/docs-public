@@ -17,8 +17,6 @@ It is assumed throughout the document that the NGINX Ingress Controller will be 
 
    Select other cluster settings at your discretion.
 
-1. [Make sure](/en/kubernetes/mk8s/instructions/addons/manage-addons#viewing_addons) that the NGINX Ingress add-on (`ingress-nginx`) **is not installed** in the cluster. For demonstration purposes, the Ingress controller will be installed manually.
-
 1. [Make sure](/en/kubernetes/mk8s/connect/kubectl) that you can connect to the cluster using `kubectl`.
 
 1. [Install](/en/kubernetes/mk8s/install-tools/helm) Helm if the utility is not already installed.

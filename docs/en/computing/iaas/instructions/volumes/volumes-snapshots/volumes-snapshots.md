@@ -128,6 +128,7 @@ Snapshot creation is [billed](../../../tariffication#iaas-tariffication).
    - **Virtual machine type**: select a predefined VM configuration.
      
      To create a VM with a graphics accelerator, you need a [Cloud GPU configuration template](../../../../../computing/gpu/concepts/about#gpu-about). If the required template is not in the list, [request](../../../../../computing/gpu/connect#gpu-connect) it.
+   - **Preemptible VM**: enable the option to create a [preemptible VM](/en/computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) at a lower cost. Such VMs can be stopped by VK Cloud at any moment without notification.
      
    
 

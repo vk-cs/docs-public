@@ -1,0 +1,8 @@
+{
+    "title": "Настройка расписания PITR для инстанса PostgreSQL",
+    "shortDescription": "Как настроить расписание резервного копирования PITR для инстанса PostgreSQL с помощью Terraform",
+    "metaDescription": "Cloud Backup: как настроить с помощью Terraform расписание PITR для инстанса PostgreSQL в VK Cloud — время первого запуска, интервал копирования и количество хранимых копий",
+    "sectionTitle": "Настройка расписания PITR для инстанса PostgreSQL",
+    "icon": "",
+    "weight": 3
+}

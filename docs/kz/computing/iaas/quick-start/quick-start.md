@@ -208,3 +208,8 @@ Ubuntu образынан жасалған Linux негізіндегі вирт
 
 - оны кейінірек пайдалану үшін [тоқтатыңыз](/kz/computing/iaas/instructions/vm/vm-manage#start_stop_restart_vm);
 - оны біржола [жойыңыз](/kz/computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete).
+
+
+## Келесі не? {params[number=1.2;position=prefix;anchor=iaas-quick-start-what-next]}
+
+ВМ-дағы деректерді қорғаңыз: [резервтік көшірме жасаңыз](../../../storage/backups/quick-start#backup-quick-start) және Cloud Backup сервисі арқылы одан сынақ ВМ-ді қалпына келтіріңіз.

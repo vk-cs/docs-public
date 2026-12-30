@@ -1,0 +1,604 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "certificate-manager-api",
+    "description": "Сертификаттар менеджерінің API\n"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8083",
+      "variables": {
+        "basePath": {
+          "default": "v1"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "S2S-API-Certificates"
+    }
+  ],
+  "paths": {
+    "/certificates": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/XReqId"
+        },
+        {
+          "$ref": "#/components/parameters/XAuthToken"
+        },
+        {
+          "$ref": "#/components/parameters/XVaultToken"
+        }
+      ],
+      "get": {
+        "summary": "Сертификаттар тізімін алу",
+        "description": "Жоба сертификаттарының тізімін қайтарады. Тек `GET` әдісіне қолдау көрсетіледі. `LIST` әдісі үшін 405 жауабы қайтарылады (`Allow: GET`).\n\nТізімге кез келген мәртебедегі сертификаттар, соның ішінде `in_progress` және `error` кіреді. Сертификаттар `id` бойынша сұрыпталған.\n\nНәтижені беттерге бөлу үшін `after` және `limit` параметрлерін пайдаланыңыз. `after` параметрінде алдыңғы беттегі соңғы сертификаттың `id` мәнін (UUID) беріңіз. Егер мән UUID болмаса, 400 қатесі қайтарылады.\n\n`data` өрісінде нысан қайтарылады: `certificates` — беттегі сертификаттар, `count` — `after` және `limit` ескерілмегендегі жобадағы сертификаттардың жалпы саны.\n",
+        "operationId": "S2SApiCertificatesList",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CertificatesAfter"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      },
+      "post": {
+        "summary": "Сертификатты импорттау",
+        "description": "Сертификатты, қажет болса, тізбекпен және жеке кілтпен бірге импорттайды.\n\nЖауап бірден қайтарылады, сертификат `in_progress` мәртебесін алады. Импорт асинхронды түрде аяқталады, мәртебені `GET /certificates/{id}` сұрауы арқылы тексеруге болады.\n\nӘрбір импорт жаңа `id` бар жаңа сертификат жасайды, жобада дәл осындай сертификат бұрыннан бар болса да: көшірмелер қадағаланбайды.\n\nЕгер сұрау денесінің өлшемі 22 МиБ-тан көп болса, `request body is too large: at most 22 MiB allowed` хабарламасымен 413 қатесі қайтарылады.\n\nТексеру қателері кезінде `errors` өрісінде бір жолмен 400 жауабы қайтарылады. Қате мәтініндегі нөмір деректер жиынындағы орынды көрсетеді. Деректер жиыны `certificate`, `chain` және `private_key` өрістерінен тұрады, олар осы реттілікпен біріктіріледі (бос өрістер өткізіп жіберіледі). Нөмірлеу жоғарыдан төмен қарай, 1-ден басталады:\n\n- `certificate N` — сертификаттар (`CERTIFICATE` блоктары) арасындағы реттік нөмір. Алдымен `certificate` өрісіндегі сертификаттар, содан кейін `chain` өрісіндегі сертификаттар нөмірленеді. Кілттер есепке алынбайды. Мысалы, егер `certificate` өрісінде бір сертификат, ал `chain` өрісінде екі сертификат болса, `certificate 3` — бұл `chain` өрісіндегі екінші сертификат.\n- `block N` — кілттерді қоса алғанда, барлық PEM-блоктар арасындағы реттік нөмір. Егер соңғы блоктан кейін бөтен мәтін болса, `N` — келесі блоктың нөмірі. Мысалы, екі блоктан кейін `block 3` болады.\n\nТізбекті тексеру қателерінде сертификат нөмірмен емес, `subject` мәнімен көрсетіледі, мысалы, `CN=example.com`.\n",
+        "operationId": "S2SApiCertificatesImport",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificateImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/certificates/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/XReqId"
+        },
+        {
+          "$ref": "#/components/parameters/XAuthToken"
+        },
+        {
+          "$ref": "#/components/parameters/XVaultToken"
+        },
+        {
+          "$ref": "#/components/parameters/CertificateId"
+        }
+      ],
+      "get": {
+        "summary": "Сертификат туралы ақпаратты алу",
+        "description": "Сертификаттың метадеректерін және X.509 өрістерін қайтарады. PEM-деректер мен жеке кілт қайтарылмайды. Оларды алу үшін `GET /certificates/{id}/export` сұрауын пайдаланыңыз.\n\nКөрсетілген `id` бар сертификат жоқ болса, 404 қатесі қайтарылады.\n",
+        "operationId": "S2SApiCertificatesInfo",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Сертификатты жою",
+        "description": "Сертификатты, тізбекті және жеке кілтті жояды. Жою асинхронды түрде орындалады.\n\nЕгер сертификат `in_progress` немесе `deletion` мәртебесінде болса (импорт немесе жою жүріп жатыр), 409 қатесі қайтарылады.\n",
+        "operationId": "S2SApiCertificatesDelete",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "responses": {
+          "204": {
+            "description": "Жою сұрауы қабылданды"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/certificates/{id}/export": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/XReqId"
+        },
+        {
+          "$ref": "#/components/parameters/XAuthToken"
+        },
+        {
+          "$ref": "#/components/parameters/XVaultToken"
+        },
+        {
+          "$ref": "#/components/parameters/CertificateId"
+        }
+      ],
+      "get": {
+        "summary": "Сертификатты, тізбекті және жеке кілтті экспорттау",
+        "description": "Сертификаттың таңдалған бөліктерін PEM пішімінде қайтарады. `data` өрісінде тек сұралған өрістер болады: `certificate`, `chain`, `private_key`. Кемінде бір бөлікті таңдау қажет, әйтпесе 400 қатесі қайтарылады.\n\nЭкспорттау ерекшеліктері:\n\n- Егер сертификат мәртебесі `active` болмаса, 409 қатесі қайтарылады.\n- `certificate` — тек тізбектің төменгі сертификаты, бір `CERTIFICATE` блогы.\n- `chain` — төменгі сертификатсыз тізбек. Блоктар төменнен жоғары қарай орналасады: төменгі сертификаттың ата-анасы, оның ата-анасы және тізбектің жоғарғы жағына дейін солай жалғасады. Түбірлік сертификат импорт кезінде берілген болса ғана болады. Блоктар арасында бос жолдар жоқ, сондықтан `certificate` және `chain` бірге дайын толық тізбекті (fullchain) құрайды. Егер тізбек импорт кезінде жүктелмеген болса, 409 қатесі қайтарылады.\n- `private_key` — тек `writer` рөлі үшін қолжетімді, әйтпесе 403 қатесі қайтарылады. Егер кілт импорт кезінде жүктелмеген болса, 409 қатесі қайтарылады. Жеке кілтті экспорттау аудит журналында тіркеледі.\n",
+        "operationId": "S2SApiCertificatesExport",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "parameters": [
+          {
+            "name": "certificate",
+            "in": "query",
+            "required": false,
+            "description": "Тізбектің төменгі сертификатын қайтару.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Импорт кезінде жүктелген сертификаттар тізбегін төменгі сертификатсыз қайтару. Блоктар төменнен жоғары қарай орналасады: төменгі сертификаттың ата-анасынан тізбектің жоғарғы жағына дейін. Түбірлік сертификат импорт кезінде берілген болса ғана қайтарылады.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "private_key",
+            "in": "query",
+            "required": false,
+            "description": "Жеке кілтті қайтару. Тек `writer` рөлі үшін қолжетімді, әрекет аудит журналында тіркеледі.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "XReqId": {
+        "name": "X-Req-Id",
+        "in": "header",
+        "description": "Сұрау идентификаторы.",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "XAuthToken": {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "description": "Пайдаланушының қолжетімділік токені.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XVaultToken": {
+        "name": "X-Vault-Token",
+        "in": "header",
+        "description": "Пайдаланушының қолжетімділік токені. `X-Auth-Token` тақырыбы берілмеген жағдайда ғана пайдаланылады.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "Жауаптағы элементтердің ең көп саны. Әдепкі бойынша барлық элементтер қайтарылады.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "CertificatesAfter": {
+        "name": "after",
+        "in": "query",
+        "description": "Сертификат идентификаторы (UUID). Тізім көрсетілген сертификаттан кейінгі сертификаттан басталады.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "CertificateId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Сертификат идентификаторы (UUID).",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "schemas": {
+      "CertificateImportRequest": {
+        "type": "object",
+        "description": "Сертификат және, қажет болса, тізбек пен жеке кілт PEM пішімінде.",
+        "required": [
+          "certificate",
+          "name"
+        ],
+        "properties": {
+          "certificate": {
+            "type": "string",
+            "description": "PEM пішіміндегі сертификат. Оны тізбекпен бірге (fullchain) беруге болады, блоктар реті маңызды емес. Бұл өрісте тізбектің төменгі сертификаты болуы тиіс: егер мұнда түбірлік сертификат берілсе, ал оның ұрпақтары `chain` өрісінде болса, 400 қатесі қайтарылады. Бүкіл деректер жиынын, соның ішінде жеке кілтті, бір өрісте беруге болады. Сертификатсыз жеке кілт 400 қатесін тудырады.\n\nӘрбір сертификат үшін мына жағдайларда 400 қатесі қайтарылады:\n\n- `not_before` мәні ағымдағы уақыттан 1 сағаттан астамға кеш болса;\n- күндердегі жыл 1970–3000 ауқымынан тыс болса;\n- `not_after` мәні `not_before` мәнінен ерте болса;\n- `subject` немесе `issuer` 4096 таңбадан ұзын болса;\n- сериялық нөмір 20 октеттен ұзын болса.\n\nМерзімі өткен сертификаттар қабылданады.\n\nТізбек RFC 5280 бойынша тексеріледі: қолтаңбалар, түбірлік сертификаттың өздігінен қол қойылғандығы, критикалық кеңейтімдер, `pathlen`, әрекет ету мерзімдерінің қиылысуы. Тізбектің жоғарғы сертификаты сенімді деп есептеледі, түбірлік сертификат міндетті емес. Тексеру сәтсіз аяқталса, 400 жауабы қайтарылады."
+          },
+          "chain": {
+            "type": "string",
+            "description": "`certificate` өрісіндегі сертификаттың PEM пішіміндегі ата-ана сертификаттарының тізбегі. Блоктар реті маңызды емес. Егер өрісте `certificate` өрісіндегі сертификатпен қол қойылған сертификат немесе жеке кілт берілсе, 400 қатесі қайтарылады."
+          },
+          "private_key": {
+            "type": "string",
+            "description": "`certificate` өрісіндегі сертификатқа арналған PEM пішіміндегі жеке кілт, құпиясөзсіз. Егер өрісте сертификат берілсе, 400 қатесі қайтарылады."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_]([A-Za-z0-9_.-]*[A-Za-z0-9_])?$",
+            "description": "Жоба ішінде бірегей сертификат атауы. Рұқсат етілген таңбалар: латын әріптері, сандар, `_`, `-`, `.`. Бірінші және соңғы таңба әріп, сан немесе `_` болуы тиіс. Ең үлкен ұзындығы — 64 таңба. `default` атауын кез келген регистрде пайдалануға болмайды. Басындағы және соңындағы бос орындар жойылады. Егер атау бос емес болса, 409 қатесі қайтарылады.\n"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "Сертификаттың сипаттамасы, 1024 таңбаға дейін. NUL (U+0000) таңбасын пайдалануға болмайды, әйтпесе 400 қатесі қайтарылады."
+          }
+        }
+      },
+      "CertificateStatus": {
+        "type": "string",
+        "description": "Сертификат мәртебесі:\n\n- `in_progress` — импорт орындалуда.\n- `active` — сертификат импортталды.\n- `deletion` — жою орындалуда.\n- `error` — импорт ішкі қатеге байланысты сәтсіз аяқталды. Қате себебі қайтарылмайды. Осы мәртебедегі сертификатты жойып, қайта импорттауға болады.\n",
+        "enum": [
+          "in_progress",
+          "active",
+          "deletion",
+          "error"
+        ]
+      },
+      "CertificateInfo": {
+        "type": "object",
+        "description": "Сертификат туралы ақпарат.",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "status",
+          "subject",
+          "issuer",
+          "serial_number",
+          "not_before",
+          "not_after",
+          "checksum",
+          "has_private_key",
+          "has_chain",
+          "created_time"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Сертификат идентификаторы (UUID)."
+          },
+          "name": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификат атауы."
+          },
+          "description": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификат сипаттамасы."
+          },
+          "status": {
+            "$ref": "#/components/schemas/CertificateStatus",
+            "description": "Сертификат мәртебесі."
+          },
+          "subject": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификат субъектісі (subject)."
+          },
+          "issuer": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификат эмитенті (issuer)."
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Сертификаттың сериялық нөмірі. Әрбір байт кіші регистрдегі екі он алтылық таңбамен жазылады, байттар қос нүктемен бөлінеді. Алдыңғы нөлдер сақталады. Мысалы, `0a:1b:2c:3d`."
+          },
+          "not_before": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Сертификаттың әрекет ету мерзімі басталатын күн мен уақыт."
+          },
+          "not_after": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Сертификаттың әрекет ету мерзімі аяқталатын күн мен уақыт."
+          },
+          "checksum": {
+            "type": "string",
+            "description": "Тізбектің төменгі сертификатының DER-көрінісінен (тізбексіз және кілтсіз) алынған SHA-256 бақылау сомасы: ажыратқыштарсыз кіші регистрдегі 64 он алтылық таңба. Мәнді тексеру үшін `openssl x509 -in cert.pem -outform DER | sha256sum` пәрменін орындаңыз. PEM-файлдың бақылау сомасы басқа болады."
+          },
+          "has_private_key": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификатпен бірге жеке кілт жүктелгенін көрсететін белгі."
+          },
+          "has_chain": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификатпен бірге тізбек жүктелгенін көрсететін белгі."
+          },
+          "created_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Сертификат жасалған күн мен уақыт."
+          }
+        }
+      },
+      "CertificatesListResponse": {
+        "type": "object",
+        "description": "Сертификаттар тізімінің беті және жобадағы сертификаттардың жалпы саны.",
+        "required": [
+          "certificates",
+          "count"
+        ],
+        "properties": {
+          "certificates": {
+            "type": "array",
+            "description": "`after` өрісінен кейінгі беттегі сертификаттар, `limit` мәнінен көп емес. Сертификаттар болмаса, бос `[]` массиві қайтарылады.",
+            "items": {
+              "$ref": "#/components/schemas/CertificateListItemInfo"
+            },
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "`after` және `limit` ескерілмегендегі жобадағы сертификаттардың жалпы саны.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          }
+        }
+      },
+      "CertificateListItemInfo": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "subject",
+          "issuer",
+          "serial_number",
+          "not_after",
+          "has_private_key",
+          "has_chain",
+          "created_time"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Сертификат идентификаторы (UUID)."
+          },
+          "name": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификат атауы."
+          },
+          "status": {
+            "$ref": "#/components/schemas/CertificateStatus",
+            "description": "Сертификат мәртебесі."
+          },
+          "subject": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификат субъектісі (subject)."
+          },
+          "issuer": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификат эмитенті (issuer)."
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "Сертификаттың сериялық нөмірі. Әрбір байт кіші регистрдегі екі он алтылық таңбамен жазылады, байттар қос нүктемен бөлінеді. Алдыңғы нөлдер сақталады. Мысалы, `0a:1b:2c:3d`.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "not_after": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Сертификаттың әрекет ету мерзімі аяқталатын күн мен уақыт."
+          },
+          "has_private_key": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификатпен бірге жеке кілт жүктелгенін көрсететін белгі."
+          },
+          "has_chain": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Сертификатпен бірге тізбек жүктелгенін көрсететін белгі."
+          },
+          "created_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Сертификат жасалған күн мен уақыт."
+          }
+        },
+        "description": "Тізімдегі сертификат туралы қысқаша ақпарат."
+      },
+      "CertificateExportResponse": {
+        "type": "object",
+        "description": "Сертификаттың таңдалған бөліктері. Сұралмаған өрістер болмайды.",
+        "properties": {
+          "certificate": {
+            "type": "string",
+            "description": "PEM пішіміндегі тізбектің төменгі сертификаты, бір `CERTIFICATE` блогы. `certificate=true` параметрі берілсе қайтарылады."
+          },
+          "chain": {
+            "type": "string",
+            "description": "PEM пішіміндегі төменгі сертификатсыз сертификаттар тізбегі. Блоктар төменнен жоғары қарай орналасады: төменгі сертификаттың ата-анасынан тізбектің жоғарғы жағына дейін. Түбірлік сертификат импорт кезінде берілген болса ғана қайтарылады. Блоктар бос жолдарсыз орналасады, сондықтан `certificate` және `chain` бірге fullchain құрайды. `chain=true` параметрі берілсе қайтарылады. Егер тізбек импорт кезінде жүктелмеген болса, 409 қатесі қайтарылады."
+          },
+          "private_key": {
+            "type": "string",
+            "description": "PEM пішіміндегі жеке кілт. `private_key=true` параметрі берілсе қайтарылады. Тек `writer` рөлі үшін қолжетімді."
+          }
+        }
+      },
+      "DefaultError": {
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Қате туралы хабарламалар тізімі."
+          }
+        }
+      },
+      "DefaultResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CertificateInfo"
+              },
+              {
+                "$ref": "#/components/schemas/CertificatesListResponse"
+              },
+              {
+                "$ref": "#/components/schemas/CertificateExportResponse"
+              }
+            ],
+            "description": "Жауап деректері. Құрылымы сұрауға байланысты."
+          },
+          "wrap_info": {
+            "nullable": true,
+            "description": "Жауапты орау (response wrapping) туралы ақпарат.",
+            "type": "object",
+            "additionalProperties": true
+          },
+          "warnings": {
+            "description": "Ескертулер.",
+            "nullable": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "auth": {
+            "nullable": true,
+            "description": "Сұрауды аутентификациялау туралы ақпарат.",
+            "type": "object",
+            "additionalProperties": true
+          },
+          "lease_duration": {
+            "type": "integer",
+            "description": "Жалдау ұзақтығы.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "lease_id": {
+            "type": "string",
+            "description": "Жалдау идентификаторы.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "renewable": {
+            "type": "boolean",
+            "description": "Жалдауды ұзартуға болатынын көрсететін белгі.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          }
+        }
+      }
+    },
+    "responses": {
+      "DefaultError": {
+        "description": "Қате",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DefaultError"
+            }
+          }
+        }
+      },
+      "DefaultResponse": {
+        "description": "Сәтті жауап",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DefaultResponse"
+            }
+          }
+        }
+      }
+    }
+  }
+}

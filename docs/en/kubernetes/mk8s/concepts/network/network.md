@@ -34,6 +34,25 @@ The VK Cloud platform load balancer is based on [OpenStack Octavia](https://docs
 
 For high availability, two instances of the balancer are deployed, one in active mode and one in standby mode. State synchronization and traffic switching between these balancers takes place using the [VRRP](https://www.rfc-editor.org/rfc/rfc5798) protocol. The cluster treats such a high-available configuration as a single load balancer.
 
+### Regional load balancers {params[anchor=mk8s-network-regional-loadbalancer]}
+
+<warn>
+
+
+Regional load balancers work only in [Sprut SDN](/en/networks/vnet/concepts/sdn#vnet-sdn-sprut).
+
+</warn>
+
+Regional load balancers serve a `LoadBalancer` service in several [availability zones](/en/start/concepts/architecture#architecture-az) at once. To receive traffic, they use an [anycast IP address](/en/networks/vnet/concepts/ips-and-inet#anycast-ip): the same IP address is available in each of the selected zones. Traffic goes to the nearest or least loaded zone based on [BGP](https://www.rfc-editor.org/rfc/rfc4271) metrics. If one of the zones is unavailable, traffic is automatically redirected to the other zones, so the application remains available.
+
+Billing and resource management for a regional load balancer work as follows.
+
+- The anycast IP address is not billed, but each load balancer instance is. For example, if you specify two zones, you will be billed for the two load balancers that are created. One [floating IP address](/en/networks/vnet/concepts/ips-and-inet#floating-ip) from the `floatingip` [quota](/en/tools-for-using-services/account/concepts/quotasandlimits#nets) of the project is also used, and the anycast IP address counts towards the `anycastip` quota.
+- The anycast IP address is not deleted together with the cluster. Delete it manually, otherwise it keeps using the `anycastip` quota.
+- If you change the annotation, a new load balancer is created, and the existing one is kept. If you remove the annotation from a regional load balancer, its resources are not deleted.
+
+For details on how to work with a regional load balancer, see [Using load balancers](/en/kubernetes/mk8s/how-to-guides/load-balancer).
+
 ## Ingress controller and real user IP address detection {params[anchor=mk8s-network-ingress-real-ip]}
 
 Sometimes when using the Ingress controller, the pod in the cluster needs to see the real IP address of the user who sent the original request to the balancer, not the IP address of the balancer itself. This can be important for some kinds of network applications.
@@ -43,8 +62,6 @@ To allow a pod that is placed behind the Ingress controller to see the user's re
 - [Ingress controller with proxy protocol support](/en/kubernetes/mk8s/how-to-guides/ingress/ingress-tcp).
 
   If you plan to handle HTTPS traffic, configure SSL connection termination on this Ingress controller because the TCP balancer that will be created for the controller cannot terminate SSL connections itself.
-
-  The [NGINX-based Ingress Controller](/en/kubernetes/mk8s/concepts/addons-and-settings/addons) provided by VK Cloud supports the proxy protocol and is already configured to work with it.
 
 - [Separate HTTP(S) balancer with additional settings](/en/kubernetes/mk8s/how-to-guides/ingress/ingress-http):
 
@@ -63,19 +80,112 @@ A dedicated TCP load balancer is created for each cluster, which handles incomin
 
 ### Security group rules {params[anchor=mk8s-network-sg-rules]}
 
-Three groups of rules are created for each cluster:
+Two groups of rules are created for each cluster:
 
-- `<CLUSTER_NAME>-base`: allow communication between master nodes and groups of worker nodes.
 - `<CLUSTER_NAME>-master`: allow communication with the master nodes.
 - `<CLUSTER_NAME>-minion`: provide communication between groups of worker nodes.
 
 <warn>
 
 
-
-Changing these rule groups may render the cluster inoperable.
+Changing the `<CLUSTER_NAME>-master` and `<CLUSTER_NAME>-minion` rule groups may render the cluster inoperable.
 
 </warn>
+
+For the worker node groups deployed on virtual machines, you can assign [custom security groups](#mk8s-network-sg-node-groups).
+
+### Security groups for worker node groups {params[anchor=mk8s-network-sg-node-groups]}
+
+To manage network access rules flexibly for worker node groups deployed on virtual machines, you can [assign](/en/kubernetes/mk8s/instructions/manage-node-group#mk8s-manage-node-group-security-groups-assign) custom [security groups](/en/networks/vnet/instructions/secgroups) from your project. This way, you can set separate access rules for each node group.
+
+By default, every worker node group, whether new or created earlier, uses the `<CLUSTER_NAME>-minion` group which allows all traffic. When you assign a custom security group, Managed Containers automatically replaces it with a service security group. The service group is located in a [service project](/en/kubernetes/mk8s/concepts/cluster-generations#service-projects), so you cannot view or edit it in the list of security groups in your project.
+
+The service group allows only incoming IPv4 TCP traffic to port 10250 from the security group of the master nodes. This enables the master nodes to access kubelet on the worker nodes. Security groups work on the [principle](/en/networks/vnet/concepts/traffic-limiting#secgroups) of "everything that is not allowed is prohibited". After the replacement, only the traffic that the service group or your custom groups allow is permitted. As the `<CLUSTER_NAME>-minion` group allows all traffic, once you assign a custom group, your application traffic might get blocked. Before you assign a custom group, [add](/en/networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) the [recommended access rules](#mk8s-network-sg-recommended-rules) that your applications need to this group.
+
+If you [unassign](/en/kubernetes/mk8s/instructions/manage-node-group#mk8s-manage-node-group-security-groups-unassign) the last custom security group from a node group, the service group is automatically replaced with the `<CLUSTER_NAME>-minion` group.
+
+### Recommended access rules for security groups {params[anchor=mk8s-network-sg-recommended-rules]}
+
+To keep the nodes operational after the service group replaces the `<CLUSTER_NAME>-minion` group, add the rules from the table below to your custom security group. The set of rules may change.
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 14.2857%;">
+<col style="width: 14.2857%;">
+<col style="width: 28.5714%;">
+<col style="width: 42.8572%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Direction</th>
+<th class="tableblock halign-left valign-top"> Protocol and ports</th>
+<th class="tableblock halign-left valign-top"> Source or destination</th>
+<th class="tableblock halign-left valign-top"> Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Incoming</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Any, all ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Cluster pod network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Pod-to-pod communication</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Incoming</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Any, all ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> This security group itself</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Communication between the nodes of the group</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Incoming</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> TCP, all ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> System pod network (`172.31.250.0/22`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Incoming TCP traffic from the system pods of the master nodes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Incoming</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ICMP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> System pod network (`172.31.250.0/22`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Path MTU Discovery (PMTUD) for incoming connections</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Incoming</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> ICMP</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Cluster subnet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Path MTU Discovery (PMTUD) for incoming connections</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Outgoing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Any, all ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Cluster pod network</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Pod-to-pod communication</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Outgoing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Any, all ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> System pod network (`172.31.250.0/22`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Communication with system pods</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Outgoing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Any, all ports</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Cluster subnet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Access to the cluster nodes</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Outgoing</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> TCP, 5010</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Any address (`0.0.0.0/0`)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Access to the internal image registry</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Incoming</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> TCP, UDP, 30000–32767</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Load balancer subnet</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> NodePort services and load balancer health checks. Add these rules only if you use NodePort services.</p></td>
+</tr>
+</tbody>
+</table>
 
 ## See also {params[anchor=mk8s-network-see-also]}
 

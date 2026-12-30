@@ -37,6 +37,8 @@
 
 - Тек белгілі бір IP мекенжайларынан қолжеткізуге рұқсат бере алады.
 
+- [Аймақтық теңгергішті](../../concepts/network#mk8s-network-regional-loadbalancer) пайдалана отырып, бірнеше [қолжетімділік аймағында](../../../../start/concepts/architecture#architecture-az) бір мезгілде жұмыс істей алады.
+
 ## Дайындық қадамдары {params[number=1.1;position=prefix;anchor=mk8s-load-balancer-prepare]}
 
 
@@ -97,6 +99,7 @@
 - 2-сценарий — динамикалық жария мекенжайды автоматты түрде тағайындау және репликаны бекіту.
 - 3-сценарий — динамикалық жария мекенжайды автоматты түрде тағайындау, репликаны кездейсоқ таңдау, қолжеткізуді шектеу.
 - 4-сценарий — динамикалық жеке мекенжайды автоматты түрде тағайындау және репликаны кездейсоқ таңдау.
+- 5-сценарий — [аймақтық теңгергіштерді](../../concepts/network#mk8s-network-regional-loadbalancer) пайдалану (яғни бірнеше қолжетімділік аймағындағы теңгергіштер).
 
 <tabs>
 <tablist>
@@ -104,6 +107,7 @@
 <tab>2-сценарий</tab>
 <tab>3-сценарий</tab>
 <tab>4-сценарий</tab>
+<tab>5-сценарий</tab>
 </tablist>
 <tabpanel>
 
@@ -124,7 +128,7 @@
      name: coffee-svc-public-static-ip
    spec:
      type: LoadBalancer
-     loadBalancerIP: <таңдалған IP мекенжайы>
+     loadBalancerIP: <ТАҢДАЛҒАН_IP_МЕКЕНЖАЙЫ>
      ports:
      - port: 80
        targetPort: 8080
@@ -215,7 +219,7 @@
    spec:
      type: LoadBalancer
      loadBalancerSourceRanges: 
-       - <жария IP мекенжайы>/32
+       - <ЖАРИЯ_IP_МЕКЕНЖАЙЫ>/32
      ports:
      - port: 80
        targetPort: 8080
@@ -281,6 +285,56 @@
    Сервиске жеке IP мекенжайы тағайындалғанша күтіңіз: кестедегі `EXTERNAL-IP` бағанында `<pending>` орнына IP мекенжайы пайда болады.
 
 </tabpanel>
+<tabpanel>
+
+
+
+<warn>
+
+
+Аймақтық жүктеме теңгергіші тек [SDN Sprut-та](../../../../networks/vnet/concepts/sdn#vnet-sdn-sprut) жұмыс істейді.
+
+</warn>
+
+1. `lb-regional.yaml` манифест файлын жасаңыз.
+
+   Сервис метадеректерінде қажетті [қолжетімділік аймақтарын](../../../../start/concepts/architecture#architecture-az) үтір арқылы көрсете отырып, `loadbalancer.openstack.org/availability-zones` аннотациясын көрсетіңіз (кемінде 2, көбі 3).
+
+   ```yaml
+   apiVersion: v1
+   kind: Service
+   metadata:
+     name: coffee-svc-regional
+     annotations:
+       loadbalancer.openstack.org/availability-zones: <ҚОЛЖЕТІМДІЛІК_АЙМАҒЫ_1>,<ҚОЛЖЕТІМДІЛІК_АЙМАҒЫ_2>
+   spec:
+     type: LoadBalancer
+     ports:
+     - port: 80
+       targetPort: 8080
+       protocol: TCP
+       name: http
+     selector:
+       app: coffee
+   ```
+
+1. Манифест негізінде Kubernetes ресурс жасаңыз:
+
+   ```console
+   kubectl apply -f lb-regional.yaml
+   ```
+
+   Нәтижесінде көрсетілген әрбір қолжетімділік аймағында біреуден [аймақтық жүктеме теңгергіштері](../../concepts/network#mk8s-network-regional-loadbalancer) жасалады. Олар аймақтардың бірі қолжетімсіз болған жағдайда да қолданбаның қолжетімді болып қалуы үшін қажет.
+
+1. Сервистің күйін келесі командамен мезгіл-мезгіл тексеріп отырыңыз:
+
+   ```console
+   kubectl get svc coffee-svc-regional
+   ```
+
+   Сервиске [Anycast IP мекенжайы](../../../../networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-anycast-ip) автоматты түрде тағайындалғанша күтіңіз: кестедегі `EXTERNAL-IP` бағанында `<pending>` орнына IP мекенжайы пайда болады.
+
+</tabpanel>
 </tabs>
 
 Сервистер мен жүктеме теңгергіштері туралы толығырақ [Kubernetes ресми құжаттамасында](https://kubernetes.io/docs/concepts/services-networking/).
@@ -293,6 +347,7 @@
 - 2-сценарий — динамикалық жария мекенжайы бар және репликаны бекітетін теңгергіш.
 - 3-сценарий — динамикалық жария мекенжайы бар, репликаны кездейсоқ таңдайтын және қолжеткізуді шектейтін теңгергіш.
 - 4-сценарий — динамикалық жеке мекенжайы бар және репликаны кездейсоқ таңдайтын теңгергіш.
+- 5-сценарий — [аймақтық теңгергіштер](../../concepts/network#mk8s-network-regional-loadbalancer) (яғни бірнеше қолжетімділік аймағындағы теңгергіштер).
 
 <tabs>
 <tablist>
@@ -300,6 +355,7 @@
 <tab>2-сценарий</tab>
 <tab>3-сценарий</tab>
 <tab>4-сценарий</tab>
+<tab>5-сценарий</tab>
 </tablist>
 <tabpanel>
 
@@ -389,6 +445,29 @@
    Әртүрлі подтар жауап беруі мүмкін: `coffee-0` да, `coffee-1` де. Мұндай мінез-құлық теңгергіштің сұрауларды қолданбаның кездейсоқ репликаларына жіберетінін білдіреді.
 
 </tabpanel>
+<tabpanel>
+
+
+
+1. Теңгергішке тағайындалған IP мекенжайын алыңыз:
+
+   ```console
+   kubectl get svc coffee-svc-regional
+   ```
+
+   Қажетті мекенжай кестедегі `EXTERNAL-IP` бағанында орналасқан.
+
+1. Қолданбаға жүктеме теңгергіші арқылы бірнеше рет сұрау орындаңыз:
+
+   ```console
+   curl http://<ТЕҢГЕРГІШТІҢ_IP_МЕКЕНЖАЙЫ>
+   ```
+
+   Әртүрлі подтар жауап беруі мүмкін: `coffee-0` да, `coffee-1` де. Мұндай мінез-құлық теңгергіштің сұрауларды қолданбаның кездейсоқ репликаларына жіберетінін білдіреді.
+
+   Қолданба аймақтық теңгергішке тағайындалған бір Anycast IP мекенжайы бойынша қолжетімді. Таңдалған аймақтардың бірі қолжетімсіз болса, трафик автоматты түрде басқа аймақтарға қайта бағытталады, ал қолданба жауап беруін жалғастырады. Толығырақ [Аймақтық жүктеме теңгергіштері](../../concepts/network#mk8s-network-regional-loadbalancer) бөлімінде.
+
+</tabpanel>
 </tabs>
 
 ## Пайдаланылмайтын ресурстарды жойыңыз {params[number=1.5;position=prefix;anchor=mk8s-load-balancer-delete]}
@@ -421,6 +500,7 @@
    kubectl delete svc coffee-svc-session-affinity
    kubectl delete svc coffee-svc-restrict-access-by-ip
    kubectl delete svc coffee-svc-private-ip
+   kubectl delete svc coffee-svc-regional
    kubectl delete statefulset coffee
 
    ```
@@ -437,6 +517,7 @@
    kubectl delete svc coffee-svc-session-affinity; `
    kubectl delete svc coffee-svc-restrict-access-by-ip; `
    kubectl delete svc coffee-svc-private-ip; `
+   kubectl delete svc coffee-svc-regional; `
    kubectl delete statefulset coffee
    ```
 
@@ -446,6 +527,8 @@
    </tabs>
 
 1. `coffee-svc-public-static-ip` сервисіне тағайындалған статикалық жария IP мекенжайын [жойыңыз](../../../../networks/vnet/instructions/ip/floating-ip#vnet-floating-ip-delete).
+
+1. `coffee-svc-regional` сервисіне тағайындалған Anycast IP мекенжайын [жойыңыз](../../../../networks/vnet/instructions/ip/anycast-ip#vnet-anycast-ip-delete).
 
 
 1. [Тоқтатыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-stop) жасалған кластерді, оны кейінірек пайдалану үшін, немесе [жойыңыз](/kz/kubernetes/mk8s/instructions/manage-cluster#mk8s-manage-cluster-delete) оны біржола.

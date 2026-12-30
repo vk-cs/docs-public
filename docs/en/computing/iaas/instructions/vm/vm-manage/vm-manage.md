@@ -56,6 +56,13 @@ To manage a VM using the OpenStack CLI, you need a vm ID.
 
 ## Starting, stopping, reboot the VM {params[number=1.2;position=prefix;anchor=iaas-vm-manage-start-stop-restart]}
 
+<info>
+
+
+When a [preemptible VM](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) is stopped, it is unloaded from the host, so a repeated start is not guaranteed: if there are no free resources, the start will fail. If the VM was stopped by the cloud, it is displayed with the `Stopped by cloud` status. Start such a VM manually.
+
+</info>
+
 <tabs>
 <tablist>
 <tab>Management console</tab>

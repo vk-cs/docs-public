@@ -42,7 +42,13 @@ CPU (vCPU) және жедел жад (RAM) тек виртуалды машин
 - Мониторинг.
 - VK Cloud ішінде алдын ала бапталған жария диск образдары.
 
-## Пример расчета цены {params[number=1.3;position=prefix;anchor=iaas-tariffication-prices]}
+## Үзілетін ВМ тарификациясы {params[number=1.3;position=prefix;anchor=iaas-tariffication-preemptible]}
+
+[Үзілетін ВМ](../../../computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) тарификациясы қарапайым ВМ тарификациясынан ерекшеленеді: CPU (vCPU) және жедел жады (RAM) бөлек, төмендетілген бағалармен тарификацияланады. Өзекті бағалар [баға тізімінде](https://cloud.vk.ru/pricelist/) көрсетілген.
+
+Үзілетін ВМ тоқтатылған кезде CPU және RAM тарификацияланбайды. Дисктер, жария IP мекенжайлары және лицензиялар қарапайым ВМ сияқты тарификацияланады.
+
+## Пример расчета цены {params[number=1.4;position=prefix;anchor=iaas-tariffication-prices]}
 
 Мысалы, Ubuntu Linux ОС, 4 CPU, 16 ГБ RAM, 100 ГБ SSD-дискі және жария IP бар виртуалды машинаның бағасы былай есептеледі:
 

@@ -29,7 +29,7 @@ If possible, attach any available diagnostic information: screenshots, logs, and
 <summary>How fast does support respond?</summary>
 
 
-Information about response and resolution times can be found in the [SLA](../support/sla#support-sla) section.
+Information about response and resolution times can be found in the [Technical Support SLA](../support/sla#support-sla) section.
 </details>
 
 <details>
@@ -64,7 +64,7 @@ The [list](../concepts/architecture#architecture-az) of data centers and availab
 <summary>Where can I view the current SLA metrics of VK Cloud?</summary>
 
 
-The [Service Level Agreement (SLA)](../support/sla#support-sla). Actual availability metrics and incident reports are published on the platform status page.
+The [ссылка](../legal/offer/service-level-agreement#start-legal-service-level-agreement). Actual availability metrics and incident reports are published on the platform status page.
 </details>
 
 <details>

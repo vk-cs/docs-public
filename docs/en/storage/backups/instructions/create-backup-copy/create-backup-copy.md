@@ -1,3 +1,5 @@
+# Creating backups manually {params[number=1;position=prefix;anchor=backup-copy-create]}
+
 In addition to [automatic backups](../create-backup-plan), you can create backups manually in your VK Cloud management console:
 
 - on the Cloud Backup service page
@@ -13,7 +15,7 @@ Backups are stored in the VK Object Storage with the Backup storage class.
 
 </info>
 
-## Creating backup copy via Cloud Backup service
+## Creating backup copy via Cloud Backup service {params[number=1.1;position=prefix;anchor=backup-copy-create-via-service]}
 
 <tabs>
 <tablist>
@@ -59,7 +61,7 @@ Backups are stored in the VK Object Storage with the Backup storage class.
 </tabpanel>
 </tabs>
 
-## Creating backup copy via instance page
+## Creating backup copy via instance page {params[number=1.2;position=prefix;anchor=backup-copy-create-via-instance]}
 
 <tabs>
 <tablist>
@@ -140,7 +142,7 @@ Backups are stored in the VK Object Storage with the Backup storage class.
 </tabpanel>
 </tabs>
 
-## Creating backup copy of virtual machine via catalog of services
+## Creating backup copy of virtual machine via catalog of services {params[number=1.3;position=prefix;anchor=backup-copy-create-via-catalog]}
 
 <tabs>
 <tablist>

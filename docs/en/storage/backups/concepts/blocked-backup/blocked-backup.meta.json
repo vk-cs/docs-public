@@ -1,8 +1,8 @@
 {
     "title": "Deletion-protected backups",
     "shortDescription": "Creating backups with a temporary or permanent deletion lock",
-    "metaDescription": "Creating backups with a temporary or permanent deletion lock. Temporary lock (retention period) and permanent lock (legal hold). Managed (GOVERNANCE) and strict (COMPLIANCE) temporary lock modes.",
+    "metaDescription": "Learn how to protect backups from deletion in Cloud Backup: temporary Governance and Compliance locks, permanent Legal Hold lock, and retention rules.",
     "sectionTitle": "Deletion-protected backups",
     "icon": "",
-    "weight": 4
+    "weight": 5
 }

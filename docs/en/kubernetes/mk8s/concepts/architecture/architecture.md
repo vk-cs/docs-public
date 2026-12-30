@@ -65,6 +65,10 @@ Regardless of the cluster topology chosen, the master nodes use distributed key-
 - Clusters with multiple master nodes have multiple instances of `etcd` running in cluster mode for high availability.
 - Each `etcd` instance has a dedicated high-performance SSD disk (High-IOPS). This allows for the fastest possible interaction with the cluster API endpoint with minimal latency.
 
+When you create virtual machines for a Kubernetes cluster, the Managed Containers service applies the `soft-anti-affinity` policy: the platform places the VMs of the same cluster on different physical servers whenever possible. The policy applies to master and worker nodes, including worker nodes of the same group.
+
+The policy does not guarantee this placement: if there are not enough free resources, several VMs of the cluster may end up on the same physical server.
+
 For high availability at the worker node level, it is recommended to create several groups of worker nodes in different availability zones and place application replicas on these nodes so that the replicas are also in different availability zones.
 
 ## Cluster environment

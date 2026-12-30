@@ -134,7 +134,40 @@ VK Cloud предлагает следующие модели развертыв
 
 <img src="assets/vkcloud_architecture.png" alt="Архитектура VK Cloud" class="pp-img--align-left pp-img-noBorder" />
 
-## Способы управления сервисами VK Cloud {params[number=1.3;position=prefix;anchor=architecture-control-methods]}
+## Стадии готовности сервиса {params[number=1.3;position=prefix;anchor=architecture-stages]}
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 25%;">
+<col style="width: 75%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top"> Версия</th>
+<th class="tableblock halign-left valign-top"> Описание</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Beta</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Предварительные версии услуг на стадии тестирования. Подходят для разработчиков, готовых использовать максимальный набор новых функций, стабильность работы которых на данном этапе не гарантируется: возможны сбои или некорректное функционирование.
+
+Beta-версии сервисов не тарифицируются, их использование бесплатно. Если beta-версия сервиса в процессе работы использует какую-либо тарифицируемую услугу VK Cloud, то это оплачивается согласно [прайс-листу](https://cloud.vk.ru/pricelist).
+
+Техническая поддержка для beta-версий ограничена: предоставление ответа и исправление даже критичных ошибок не гарантируется, не действует [Соглашения об уровне технической поддержки Услуг](../../legal/offer/service-level-agreement/sla-support#sla-support), а время ожидания ответа не регламентировано.
+
+Документация по beta-версиям может быть неполной или отсутствовать</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> General Availability</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"> Стабильные версии услуг, доступные всем пользователям для приобретения и использования. Могут полноценно применяться для решения задач бизнеса клиентов.
+
+Для этих услуг действуют условия тарификации, и техническая поддержка предоставляется в полном объеме с учетом [Соглашения об уровне технической поддержки Услуг](../../legal/offer/service-level-agreement/sla-support#sla-support), либо согласно [отдельному договору](../../legal/support-agreement#support-agreement) на использование услуг Платформы VK Cloud</p></td>
+</tr>
+</tbody>
+</table>
+
+## Способы управления сервисами VK Cloud {params[number=1.4;position=prefix;anchor=architecture-control-methods]}
 
 Управление облачными сервисами выполняется с помощью API. Пользователи взаимодействуют с API через один или несколько [инструментов](../../../tools-for-using-services#tools-for-using-services):
 
@@ -142,9 +175,9 @@ VK Cloud предлагает следующие модели развертыв
   - OpenStack CLI;
   - Terraform с отдельным провайдером.
 
-VK Cloud предоставляет [техническую поддержку](../../support/support-info#support-info) для своих сервисов. Партнерские решения (например, AntiDDoS, WAF) поддерживаются совместно с партнером.
+VK Cloud предоставляет [техническую поддержку](../../support#start-support) для своих сервисов. Партнерские решения (например, AntiDDoS, WAF) поддерживаются совместно с партнером.
 
-## Отказоустойчивость {params[number=1.4;position=prefix;anchor=architecture-fault-tolerance]}
+## Отказоустойчивость {params[number=1.5;position=prefix;anchor=architecture-fault-tolerance]}
 
 Физическая отказоустойчивость реализована размещением VK Cloud в трех дата-центрах уровня надежности Tier III в РФ. Условия доступности описаны в [Соглашении об уровне обслуживания](../../legal/offer/service-level-agreement#start-legal-service-level-agreement).
 
@@ -160,7 +193,7 @@ VK Cloud предоставляет [техническую поддержку](
 
 </info>
 
-### Зоны доступности {params[number=1.4.1;position=prefix;anchor=architecture-az]}
+### Зоны доступности {params[number=1.5.1;position=prefix;anchor=architecture-az]}
 
 В каждой зоне доступности находится один или несколько центров обработки данных (ЦОДов), где физически размещены объекты облачной инфраструктуры. В VK Cloud зона доступности соответствует отдельному ЦОД уровня Tier III. VK Cloud предоставляет зоны доступности:
 
@@ -203,7 +236,7 @@ VK Cloud предоставляет [техническую поддержку](
 
 Зоны доступности одного региона соединены с помощью резервированной выделенной оптоволоконной сети высокой пропускной способности и с низким уровнем задержек для высокой скорости передачи данных между зонами.
 
-## Безопасность {params[number=1.5;position=prefix;anchor=architecture-security]}
+## Безопасность {params[number=1.6;position=prefix;anchor=architecture-security]}
 
 Безопасность VK Cloud обеспечивается постоянным мониторингом сервисов VK Cloud, проведением внешних аудитов. Информационная система VK Cloud [аттестована](https://cloud.vk.ru/cloud-platform/certificates) по требованиям 21 Приказа ФСТЭК России для работы с персональными данными.
 
@@ -211,6 +244,6 @@ VK Cloud предоставляет [техническую поддержку](
 
 Подробная информация приведена в разделе [Безопасность платформы](../../../intro/it-security#it-security).
 
-## Миграция в VK Cloud {params[number=1.6;position=prefix;anchor=architecture-migration]}
+## Миграция в VK Cloud {params[number=1.7;position=prefix;anchor=architecture-migration]}
 
 VK Cloud поддерживает миграцию с использованием [стороннего ПО](../../../intro/migration#migration) или [средствами платформы](../../../intro/migration/migrate-hstx-mr#migration-migrate-hstx-mr). Перенос виртуальных ресурсов обходится дешевле за счет реализации сервисов на базе OSS-решений (Open Source Solutions).

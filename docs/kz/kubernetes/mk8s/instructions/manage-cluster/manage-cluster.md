@@ -112,7 +112,7 @@ Managed Containers қызметі арқылы [VK Data Platform](../../../../da
 
 Cloud Monitoring-те графиктермен және хабарландырулармен жұмыс істеу туралы толығырақ мына бөлімдерде:
 
-- [Дашбордтар мен графиктерді басқару](../../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-manage-dashboards);
+- [Дашбордтарды басқару](../../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-manage-dashboards);
 - [Триггер жасау](../../../../monitoring-services/alerting/instructions/triggers#alerting-triggers-add).
 
 </tabpanel>

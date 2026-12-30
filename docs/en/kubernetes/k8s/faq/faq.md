@@ -24,24 +24,6 @@ To increase the available disk space:
 </details>
 
 <details>
-<summary>Can a Kubernetes service load balancer receive client IP addresses?</summary>
-
-
-Yes, it can.
-
-Use the [ingress-nginx](../instructions/addons/advanced-installation/install-advanced-ingress#k8s-install-advanced-ingress) add-on. When the add-on is installed, this setting is enabled by default.
-
-If you use the Ingress NGINX component without installing the ingress-nginx add-on, apply the `use-proxy-protocol` annotation in the Ingress configuration (ConfigMap):
-
-```console
-annotations:
-     nginx.ingress.kubernetes.io/use-proxy-protocol: "true"
-```
-
-The `use-proxy-protocol` annotation enables the proxy protocol. This allows receiving client IP addresses passed through proxy servers and load balancers.
-</details>
-
-<details>
 <summary>Can the automatic substitution of pod constraints via Limit Range be disabled?</summary>
 
 

@@ -4,6 +4,7 @@
 
 В данный момент в Kubernetes aaS от VK Cloud доступны следующие версии Kubernetes:
 
+- 1.36.5
 - 1.35.6
 - 1.34.2
 - 1.33.3
@@ -50,6 +51,12 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.36.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22.04.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22.12.2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">22.02.2028</p></td>
+</tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.35.6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">17.12.2025</p></td>
@@ -216,7 +223,7 @@
 <thead>
 <tr>
 <th class="tableblock halign-left valign-top">Название</th>
-<th class="tableblock halign-left valign-top">1.35.х–1.27.x</th>
+<th class="tableblock halign-left valign-top">1.36.х–1.27.x</th>
 <th class="tableblock halign-left valign-top">1.26.x–1.24.x</th>
 <th class="tableblock halign-left valign-top">1.23.x–1.21.4</th>
 <th class="tableblock halign-left valign-top">1.20.x–1.17.x</th>
@@ -320,6 +327,11 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1.36.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">[Kubernetes v1.36: ハル (Haru)](https://kubernetes.io/blog/2026/04/22/kubernetes-v1-36-release/)</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">![](../../../../../assets/no.svg "inline")</p></td>
+</tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1.35.6</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">[Kubernetes v1.35: Timbernetes](https://kubernetes.io/blog/2025/12/17/kubernetes-v1-35-release/)</p></td>

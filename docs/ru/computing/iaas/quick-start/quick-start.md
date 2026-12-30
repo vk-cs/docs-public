@@ -199,3 +199,7 @@
 
 - [остановите](/ru/computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) ее, чтобы воспользоваться ею позже;
 - [удалите](/ru/computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-delete) ее навсегда.
+
+## Что дальше? {params[number=1.3;position=prefix;anchor=iaas-quick-start-what-next]}
+
+Защитите данные на ВМ: [создайте резервную копию](../../../storage/backups/quick-start#backup-quick-start) и восстановите из нее тестовую ВМ с помощью сервиса Cloud Backup.

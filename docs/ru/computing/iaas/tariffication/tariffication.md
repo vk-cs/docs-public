@@ -41,7 +41,13 @@ CPU (vCPU) и оперативная память (RAM) тарифицируют
 - Мониторинг.
 - Публичные преднастроенные в VK Cloud образы диска.
 
-## Пример расчета цены {params[number=1.3;position=prefix;anchor=iaas-tariffication-prices]}
+## Тарификация прерываемых ВМ {params[number=1.3;position=prefix;anchor=iaas-tariffication-preemptible]}
+
+Тарификация [прерываемых ВМ](../../../computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) отличается от тарификации обычных ВМ: CPU (vCPU) и оперативная память (RAM) тарифицируются по отдельным, сниженным ценам. Актуальные цены указаны в [прайс-листе](https://cloud.vk.ru/pricelist/).
+
+Пока прерываемая ВМ остановлена, CPU и RAM не тарифицируются. Диски, публичные IP-адреса и лицензии тарифицируются как для обычной ВМ.
+
+## Пример расчета цены {params[number=1.4;position=prefix;anchor=iaas-tariffication-prices]}
 
 Например, цена виртуальной машины с ОС Ubuntu Linux, 4 CPU, 16 ГБ RAM, SSD-диском на 100 ГБ и публичным IP-адрес будет рассчитываться так:
 

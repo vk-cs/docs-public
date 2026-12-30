@@ -2,7 +2,56 @@
 
 Изменить параметры и состояние виртуальной машины в VK Cloud можно в [личном кабинете](https://msk.cloud.vk.ru/app/) или с помощью интерфейса командной строки OpenStack CLI.
 
-## Получение ID виртуальной машины {params[number=1.1;position=prefix;anchor=iaas-vm-manage-id-get]}
+## Получение информации о ВМ {params[number=1.1;position=prefix;anchor=iaas-vm-manage-info-get]}
+
+<tabs>
+<tablist>
+<tab>Личный кабинет</tab>
+<tab>OpenStack CLI</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Перейдите](https://msk.cloud.vk.ru/app/) в личный кабинет VK Cloud.
+1. Перейдите в раздел **Облачные вычисления** → **Виртуальные машины**.
+1. В списке ВМ нажмите на имя нужной виртуальной машины.
+1. Выберите вкладку с нужной информацией:
+
+   - **Общая информация**: платформа, количество vCPU, объем оперативной памяти, общий объем дисков, цена, идентификатор ВМ (**ID виртуальной машины**), зона доступности, дата создания, теги и метки биллинга, IP-адреса и группы безопасности.
+   - **Диски**: диски, подключенные к ВМ, и их параметры — название и идентификатор, признак загрузочного диска, тип, размер, зона доступности, метки биллинга и правило размещения.
+   - **Сети**: сетевые подключения ВМ — имя подключения, имя сети и подсети, IP-адрес, доменное имя и настройки Firewall.
+   - **Консоль**: подключение к ВМ с помощью VNC-консоли. Подробнее — в инструкции [Диагностика ВМ](../vm-console#iaas-vm-console).
+   - **Логи**: журнал событий ВМ. Подробнее — в разделе [Просмотр журнала событий](#iaas-vm-manage-view-logs).
+   - **Метаданные**: метаданные ВМ. Подробнее — в разделе [ссылка](#iaas-vm-manage-metadata).
+   - **Резервное копирование**: резервные копии ВМ. Подробнее — в разделе [Просмотр списка резервных копий инстанса](../../../../../storage/backups/instructions/manage-backup-copy#backup-copy-view-list).
+
+</tabpanel>
+<tabpanel>
+
+
+
+1. [Установите](../../../../../tools-for-using-services/cli/openstack-cli#tools-cli-openstack) клиент OpenStack CLI и пройдите аутентификацию в проекте, если этого еще не сделано.
+1. Выполните одно из действий.
+
+   - Если известно имя или идентификатор ВМ, получите информацию о виртуальной машине:
+
+     ```console
+     openstack server show <ИМЯ_ИЛИ_ID_ВМ>
+     ```
+
+     В выводе указаны, в частности, идентификатор (`id`), статус, флейвор, зона доступности, IP-адреса (`addresses`) и подключенные диски (`volumes_attached`).
+
+   - Если точное имя ВМ неизвестно, выведите список виртуальных машин и найдите в нем нужную:
+
+     ```console
+     openstack server list
+     ```
+
+</tabpanel>
+</tabs>
+
+## Получение ID виртуальной машины {params[number=1.2;position=prefix;anchor=iaas-vm-manage-id-get]}
 
 Для управления ВМ с помощью OpenStack CLI нужен идентификатор виртуальной машины.
 
@@ -43,7 +92,14 @@
 </tabpanel>
 </tabs>
 
-## Запуск, остановка, перезагрузка ВМ {params[number=1.2;position=prefix;anchor=iaas-vm-manage-start-stop-restart]}
+## Запуск, остановка, перезагрузка ВМ {params[number=1.3;position=prefix;anchor=iaas-vm-manage-start-stop-restart]}
+
+<info>
+
+
+При остановке [прерываемой ВМ](../../../../../computing/iaas/concepts/vm/flavor#iaas-flavor-preemptible) она выгружается с хоста, поэтому повторный запуск не гарантирован: если свободных ресурсов нет, запуск завершится ошибкой. Если ВМ остановило облако, она отображается в статусе `Остановлена облаком`. Запустите такую ВМ вручную.
+
+</info>
 
 <tabs>
 <tablist>
@@ -105,7 +161,7 @@
 </tabpanel>
 </tabs>
 
-## Принудительный перезапуск ВМ {params[number=1.3;position=prefix;anchor=iaas-vm-manage-restart]}
+## Принудительный перезапуск ВМ {params[number=1.4;position=prefix;anchor=iaas-vm-manage-restart]}
 
 Если виртуальная машина не отвечает, используйте принудительный перезапуск.
 
@@ -157,7 +213,7 @@
 </tabpanel>
 </tabs>
 
-## Блокировка и разблокировка ВМ {params[number=1.4;position=prefix;anchor=iaas-vm-manage-block_unblock]}
+## Блокировка и разблокировка ВМ {params[number=1.5;position=prefix;anchor=iaas-vm-manage-block_unblock]}
 
 Заблокируйте виртуальную машину, если нужно запретить изменение ее состояния и параметров.
 
@@ -190,7 +246,7 @@
 </tabpanel>
 </tabs>
 
-## Удаление ВМ {params[number=1.5;position=prefix;anchor=iaas-vm-manage-delete]}
+## Удаление ВМ {params[number=1.6;position=prefix;anchor=iaas-vm-manage-delete]}
 
 В VK Cloud виртуальная машина по умолчанию удаляется вместе с root-диском. Удаление дополнительных дисков зависит от настроек соответствующей политики.
 
@@ -276,7 +332,7 @@
    </tabpanel>
    </tabs>
 
-## Переименование и изменение типа ВМ {params[number=1.6;position=prefix;anchor=iaas-vm-manage-rename]}
+## Переименование и изменение типа ВМ {params[number=1.7;position=prefix;anchor=iaas-vm-manage-rename]}
 
 В VK Cloud можно переименовать виртуальную машину, а также изменить тип ВМ — количество процессоров (vCPU) и объем оперативной памяти (RAM).
 
@@ -345,7 +401,7 @@
 </tabpanel>
 </tabs>
 
-## Установка меток для биллинга {params[number=1.7;position=prefix;anchor=iaas-vm-manage-labels]}
+## Установка меток для биллинга {params[number=1.8;position=prefix;anchor=iaas-vm-manage-labels]}
 
 
 [Метки для биллинга](/ru/intro/billing/concepts/balance#billing-details-labels) — это пары ключ/значение, которые помогают анализировать расходы по ресурсам VK Cloud и разделять их на логические группы. Ключ отвечает за категорию, по которой вы группируете расходы (например, проект или среда), а значение — за показатель внутри этой категории. Метки отображаются в [гранулярном отчете](/ru/intro/billing/concepts/balance#billing-details) о потреблении ресурсов.
@@ -382,7 +438,7 @@
 </tabpanel>
 </tabs>
 
-## Присвоение тегов {params[number=1.8;position=prefix;anchor=iaas-vm-manage-tags]}
+## Присвоение тегов {params[number=1.9;position=prefix;anchor=iaas-vm-manage-tags]}
 
 Теги позволяют отфильтровать список виртуальных машин и быстрее найти нужную ВМ. Используйте существующие теги или создайте новый. Имя и цвет тега должны соответствовать [требованиям](../../../../../computing/iaas/concepts/vm/tags#iaas-tags).
 
@@ -438,7 +494,7 @@
 </tabs>
 
 
-## Установка и изменение пароля {params[number=1.9;position=prefix;anchor=iaas-vm-manage-password]}
+## Установка и изменение пароля {params[number=1.10;position=prefix;anchor=iaas-vm-manage-password]}
 
 Пароль [учетной записи по умолчанию](../../../../../computing/iaas/concepts/oper-system#iaas-oper-system-default-account) нужно установить самостоятельно при первой авторизации в OC. Установленный пароль можно будет изменить.
 
@@ -535,7 +591,7 @@ systemctl status qemu-guest-agent
 
 </info>
 
-## Восстановление доступа к ВМ по ключу {params[number=1.10;position=prefix;anchor=iaas-vm-manage-recovery-access-key]}
+## Восстановление доступа к ВМ по ключу {params[number=1.11;position=prefix;anchor=iaas-vm-manage-recovery-access-key]}
 
 Для восстановления доступа к виртуальной машине Linux по SSH с использованием ключевой пары необходимо знать пароль пользователя ОС.
 
@@ -597,7 +653,7 @@ systemctl status qemu-guest-agent
       - `<ЛОГИН>` — логин.
       - `<IP-АДРЕС>` — внешний IP-адрес ВМ.
 
-## Подключение диска к ВМ {params[number=1.11;position=prefix;anchor=iaas-vm-manage-mount-disk]}
+## Подключение диска к ВМ {params[number=1.12;position=prefix;anchor=iaas-vm-manage-mount-disk]}
 
 <tabs>
 <tablist>
@@ -697,7 +753,7 @@ systemctl status qemu-guest-agent
 
 </info>
 
-## Просмотр журнала событий {params[number=1.12;position=prefix;anchor=iaas-vm-manage-view-logs]}
+## Просмотр журнала событий {params[number=1.13;position=prefix;anchor=iaas-vm-manage-view-logs]}
 
 Журнал событий содержит информацию об изменении состояния ВМ и о действиях пользователя.
 
@@ -741,7 +797,7 @@ systemctl status qemu-guest-agent
 </tabpanel>
 </tabs>
 
-## Перенос ВМ в другой проект {params[number=1.13;position=prefix;anchor=iaas-vm-manage-transfer]}
+## Перенос ВМ в другой проект {params[number=1.14;position=prefix;anchor=iaas-vm-manage-transfer]}
 
 Перенос виртуальной машины между проектами выполняется через создание копии ее диска и запуск новой ВМ из этой копии.
 

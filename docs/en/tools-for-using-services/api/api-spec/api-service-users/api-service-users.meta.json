@@ -4,5 +4,5 @@
     "metaDescription": "Learn how to manage service accounts using the OpenAPI specification: HTTP requests for creating, deleting, editing service accounts, obtaining scripts to use for authentication as a service account, etc.",
     "sectionTitle": "Service accounts",
     "icon": "",
-    "weight": 16
+    "weight": 17
 }

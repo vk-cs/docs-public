@@ -130,5 +130,4 @@ In VK Cloud Kubernetes clusters, the storage type selected affects [available re
 
 - [How storage is organized in Managed Containers](/en/kubernetes/mk8s/concepts/storage).
 - [List of pre-configured storage classes](/en/kubernetes/mk8s/concepts/storage#mk8s-storage-storage-classes).
-- [Use-case](/en/kubernetes/mk8s/how-to-guides/storage) that demonstrates using of various PVCs.
 - [Official Kubernetes documentation](https://kubernetes.io/docs/concepts/storage/persistent-volumes) for more information about PVCs and PVs.

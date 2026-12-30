@@ -35,7 +35,7 @@ To be able to view cluster logs:
 
 The [Cloud Monitoring](/en/monitoring-services/monitoring) service allows you to monitor and analyze the cluster state in real time using specified metrics. The service displays collected metrics data on charts that can be configured to show only the information you need about cluster operation.
 
-To add a cluster monitoring chart, follow the [instruction](/en/monitoring-services/monitoring/instructions/manage-dashboards#monitoring-create-custom-chart). In the **Resource type** field, select the **Spark service in k8s** option.
+To add a cluster monitoring chart, follow the [instruction](/en/monitoring-services/monitoring/instructions/manage-dashboards/manage-charts#monitoring-create-custom-chart). In the **Resource type** field, select the **Spark service in k8s** option.
 
 ## Using Cloud Alerting {params[number=1.3;position=prefix;anchor=mlspark-monitoring-cloud-alerting]}
 

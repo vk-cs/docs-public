@@ -39,7 +39,6 @@ Managed Containers кластерлері үшін әртүрлі аддонда
 
 
 
-
 <info>
 
 
@@ -106,7 +105,6 @@ Managed Containers кластерлері үшін әртүрлі аддонда
 
 
 
-
 <info>
 
 
@@ -124,7 +122,6 @@ Managed Containers кластерлері үшін әртүрлі аддонда
 <!--Қолжетімді аддондар-->
 
 Белгілі бір аддондардың қолжетімділігі кластерді орналастыру жоспарланатын [өңірге](../../../../../tools-for-using-services/account/concepts/regions#tools-account-concepts-regions) байланысты.
-
 
 
 
@@ -189,7 +186,6 @@ Kubernetes кластерлері Kubernetes ресурстарын жеке а�
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -297,7 +293,6 @@ Kubernetes кластерлері Kubernetes ресурстарын жеке а�
 
 
 
-
 <info>
 
 
@@ -354,7 +349,6 @@ Kubernetes кластерлері Kubernetes ресурстарын жеке а�
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -433,7 +427,6 @@ Kubernetes кластерлері Kubernetes ресурстарын жеке а�
 
 
 
-
 <info>
 
 
@@ -482,7 +475,6 @@ Lua тілінде жазылған [арнайы сүзгілермен](https:
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -590,7 +582,6 @@ GPU Operator [кластер тораптарындағы GPU-ді](../../flavor
 
 
 
-
 <info>
 
 
@@ -599,83 +590,7 @@ GPU Operator [кластер тораптарындағы GPU-ді](../../flavor
 </info>
 
 
-### Ingress Controller (NGINX) {params[number=1.2.7;position=prefix;anchor=k8s-addons-ingress-controller-nginx]}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!--Ingress Controller (NGINX)-->
-
-<warn>
-
-
-
-Аддонды орнату кезінде ол үшін [стандартты жүктеме теңгергіші](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types) жасалады. Теңгергішті пайдалану [тарифтеледі](../../../../../networks/vnet/tariffication#vnet-tariffication).
-
-</warn>
-
-<tabs>
-<tablist>
-<tab>Сипаттама</tab>
-<tab>Жүйелік талаптар</tab>
-</tablist>
-<tabpanel>
-
-
-
-[NGINX](https://docs.nginx.com/nginx-ingress-controller/intro/overview/) негізіндегі [Ingress-контроллер](https://kubernetes.io/docs/concepts/services-networking/ingress/) кері прокси (reverse proxy) ретінде жұмыс істейді және HTTP немесе HTTPS бойынша жұмыс істейтін кластер сервистері үшін бірыңғай кіру нүктесін ұйымдастыруға мүмкіндік береді.
-
-Контроллер бар болған жағдайда, мұндай сервистер Kubernetes кластерінен тыс жерден қолжетімді болуы үшін [Ingress ресурсын](https://kubernetes.io/docs/concepts/services-networking/ingress/) жасау жеткілікті.
-
-Ingress-контроллер VK Cloud платформасымен тығыз интеграцияланады. Толығырақ [Кластердегі желі](../../network#mk8s-network) бөлімінен қараңыз.
-
-</tabpanel>
-<tabpanel>
-
-
-
-- **CPU**: 210m — 610m.
-- **RAM**: 238Mi — 660Mi.
-- **Стандартты жүктеме теңгергіші**: бір дана.
-- **Floating IP-адрес**: бір дана ([әдепкі баптаулармен](../../../instructions/addons/advanced-installation/install-advanced-ingress#mk8s-install-advanced-ingress) орнатылғанда).
-
-</tabpanel>
-</tabs>
-
-
-
-
-
-
-
-
-
-
-<info>
-
-
-Жасанды интеллект көмегімен аударылған мақала.
-
-</info>
-
-
-### Istio {params[number=1.2.8;position=prefix;anchor=k8s-addons-istio]}
-
+### Istio {params[number=1.2.7;position=prefix;anchor=k8s-addons-istio]}
 
 
 
@@ -743,8 +658,7 @@ Ingress-контроллер VK Cloud платформасымен тығыз и
 </info>
 
 
-### Jaeger {params[number=1.2.9;position=prefix;anchor=k8s-addons-jaeger]}
-
+### Jaeger {params[number=1.2.8;position=prefix;anchor=k8s-addons-jaeger]}
 
 
 
@@ -851,8 +765,7 @@ Jaeger-дің тұрақты жұмысын қамтамасыз ету үшін
 </info>
 
 
-### Kiali {params[number=1.2.10;position=prefix;anchor=k8s-addons-kiali]}
-
+### Kiali {params[number=1.2.9;position=prefix;anchor=k8s-addons-kiali]}
 
 
 
@@ -912,8 +825,7 @@ Jaeger-дің тұрақты жұмысын қамтамасыз ету үшін
 </info>
 
 
-### Kube Prometheus Stack {params[number=1.2.11;position=prefix;anchor=k8s-addons-kube-prometheus-stack]}
-
+### Kube Prometheus Stack {params[number=1.2.10;position=prefix;anchor=k8s-addons-kube-prometheus-stack]}
 
 
 
@@ -977,8 +889,7 @@ Kube Prometheus Stack — [Prometheus](https://prometheus.io/) және [Grafana
 </info>
 
 
-### Vertical Pod Autoscaler (VPA) {params[number=1.2.12;position=prefix;anchor=k8s-addons-vpa]}
-
+### Vertical Pod Autoscaler (VPA) {params[number=1.2.11;position=prefix;anchor=k8s-addons-vpa]}
 
 
 

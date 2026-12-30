@@ -18,21 +18,20 @@ After completing all the steps of the quick start, you will:
 ## 1. Create a graph
 
 1. Go to the **Monitoring → Dashboards** section.
-1. Click the **Add graph** button.
-1. At the **Graph configuration** step, select:
+1. Click the **Add graph** button, select the **By parameters** creation mode, and click **Next**.
+1. In the **Configuration** block, select:
 
    - **Graph title**: specify the graph name, for example, `cpu-monitoring`.
    - **Resource type**: select the **Virtual machine** option.
    - **Chart type**: select the **Line** option.
 
-1. Click the **Next step** button.
-1. At the **Parameters** step, select:
+1. In the **Parameters** block, select:
 
    - **Metric name**: select `cpu_usage`.
    - **Grouping**: select the `vm_uuid` field.
    - **Aggregation function**: arithmetic mean.
 
-1. Click the **Create graph** button.
+1. Click the **Create** button.
 
 If configured correctly, values for the created VM will appear on the graph.
 

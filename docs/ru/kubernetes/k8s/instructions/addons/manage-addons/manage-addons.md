@@ -103,9 +103,9 @@
 <warn>
 
 
-При установке аддонов Docker Registry и Ingress NGINX для них будут созданы [стандартные балансировщики нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types).
+При установке аддона Docker Registry для него будет создан [стандартный балансировщик нагрузки](../../../../../networks/balancing/concepts/about#balancing-load-balancer-types).
 
-Использование балансировщиков [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
+Использование балансировщика [тарифицируется](../../../../../networks/vnet/tariffication#vnet-tariffication).
 
 </warn>
 

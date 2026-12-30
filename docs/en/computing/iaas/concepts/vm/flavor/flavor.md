@@ -173,3 +173,22 @@ Examples:
 </tr>
 </tbody>
 </table>
+
+## Preemptible VMs {params[number=1.3;position=prefix;anchor=iaas-flavor-preemptible]}
+
+A preemptible VM is a lower-cost virtual machine that can be stopped by VK Cloud at any moment, but no later than 24 hours after its last start. Such VMs are suitable for tasks that tolerate interruption and a manual restart: CI/CD, batch data processing, model training with intermediate state saving, development and test environments, and background tasks that can be scaled. Because a VM can be stopped at any moment, it is recommended to regularly export the results of your work to other storage systems, for example, [file storage](../../data-storage/file-share#iaas-file-share) or [VK Object Storage](../../../../../storage/s3/concepts/about#s3-concepts-about).
+
+It is not recommended to use preemptible VMs for services that require constant availability: databases and business-critical systems. The [Service Level Agreement (SLA)](/en/start/legal/offer/service-level-agreement) does not apply to preemptible VMs.
+
+The preemptible VM mode is selected when [creating](../../../../../computing/iaas/instructions/vm/vm-create#iaas-vm-create) the VM. After that, a preemptible VM cannot be made regular, and, conversely, a regular VM cannot be made preemptible. [Configuration templates](#iaas-flavor-vm-categories) with local disks and GPUs do not support the preemptible VM mode.
+
+At a random moment or after 24 hours, a preemptible VM is shut down. First, an attempt is made to shut down the operating system gracefully (graceful shutdown). If the attempt fails, the VM is powered off forcibly (power off). Data on disks, network ports, IP addresses, and MAC addresses are retained.
+
+There is no automatic restart or stop notification. To continue working, you must [start](../../../../../computing/iaas/instructions/vm/vm-manage#iaas-vm-manage-start-stop-restart) the VM yourself. However, a repeated start is not guaranteed: if there are no free resources in the cloud, the start attempt will fail.
+
+Also, for a preemptible VM:
+
+- Backup using the Cloud Backup service is unavailable.
+- The available operations are limited to starting, stopping, rebooting, deleting, and attaching and detaching disks and network interfaces.
+
+[Charging](../../../../../computing/iaas/tariffication#iaas-tariffication-preemptible) for preemptible VMs follows its own rules.

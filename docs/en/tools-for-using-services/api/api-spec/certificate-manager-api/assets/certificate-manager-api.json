@@ -1,0 +1,604 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "version": "1.0.0",
+    "title": "certificate-manager-api",
+    "description": "Certificate Manager API\n"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:8083",
+      "variables": {
+        "basePath": {
+          "default": "v1"
+        }
+      }
+    }
+  ],
+  "tags": [
+    {
+      "name": "S2S-API-Certificates"
+    }
+  ],
+  "paths": {
+    "/certificates": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/XReqId"
+        },
+        {
+          "$ref": "#/components/parameters/XAuthToken"
+        },
+        {
+          "$ref": "#/components/parameters/XVaultToken"
+        }
+      ],
+      "get": {
+        "summary": "Getting the list of certificates",
+        "description": "Returns the list of project certificates. Only the `GET` method is supported. For the `LIST` method, the 405 response is returned (`Allow: GET`).\n\nThe list includes certificates in any status, including `in_progress` and `error`. Certificates are sorted by `id`.\n\nTo paginate the output, use the `after` and `limit` parameters. In the `after` parameter, pass the `id` of the last certificate from the previous page (UUID). If the value is not a UUID, the 400 error is returned.\n\nThe `data` field contains an object: `certificates` is the certificates on the page, `count` is the total number of certificates in the project, regardless of `after` and `limit`.\n",
+        "operationId": "S2SApiCertificatesList",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/CertificatesAfter"
+          },
+          {
+            "$ref": "#/components/parameters/Limit"
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      },
+      "post": {
+        "summary": "Importing a certificate",
+        "description": "Imports a certificate, optionally with a chain and a private key.\n\nThe response is returned immediately, and the certificate gets the `in_progress` status. The import is completed asynchronously. You can check the status using the `GET /certificates/{id}` request.\n\nEach import creates a new certificate with a new `id`, even if the same certificate already exists in the project: duplicates are not tracked.\n\nIf the request body is larger than 22 MiB, the 413 error is returned with the `request body is too large: at most 22 MiB allowed` message.\n\nIf validation fails, the 400 response is returned with a single string in the `errors` field. The number in the error text points to a place in the data set. The data set consists of the `certificate`, `chain`, and `private_key` fields, combined in this order (empty fields are skipped). The numbering goes from top to bottom, starting from 1:\n\n- `certificate N` is the sequence number among certificates (`CERTIFICATE` blocks). Certificates from the `certificate` field are numbered first, then those from the `chain` field. Keys are not counted. For example, if the `certificate` field contains one certificate and the `chain` field contains two, `certificate 3` is the second certificate from the `chain` field.\n- `block N` is the sequence number among all PEM blocks, including keys. If there is extraneous text after the last block, `N` is the number of the next block. For example, after two blocks, it will be `block 3`.\n\nIn chain validation errors, the certificate is specified not by a number but by its `subject` value, for example, `CN=example.com`.\n",
+        "operationId": "S2SApiCertificatesImport",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CertificateImportRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/certificates/{id}": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/XReqId"
+        },
+        {
+          "$ref": "#/components/parameters/XAuthToken"
+        },
+        {
+          "$ref": "#/components/parameters/XVaultToken"
+        },
+        {
+          "$ref": "#/components/parameters/CertificateId"
+        }
+      ],
+      "get": {
+        "summary": "Getting certificate information",
+        "description": "Returns the certificate metadata and X.509 fields. PEM data and the private key are not returned. To get them, use the `GET /certificates/{id}/export` request.\n\nIf a certificate with the specified `id` does not exist, the 404 error is returned.\n",
+        "operationId": "S2SApiCertificatesInfo",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      },
+      "delete": {
+        "summary": "Deleting a certificate",
+        "description": "Deletes the certificate, chain, and private key. The deletion is performed asynchronously.\n\nIf the certificate is in the `in_progress` or `deletion` status (import or deletion is in progress), the 409 error is returned.\n",
+        "operationId": "S2SApiCertificatesDelete",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "responses": {
+          "204": {
+            "description": "The deletion request is accepted"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      }
+    },
+    "/certificates/{id}/export": {
+      "parameters": [
+        {
+          "$ref": "#/components/parameters/XReqId"
+        },
+        {
+          "$ref": "#/components/parameters/XAuthToken"
+        },
+        {
+          "$ref": "#/components/parameters/XVaultToken"
+        },
+        {
+          "$ref": "#/components/parameters/CertificateId"
+        }
+      ],
+      "get": {
+        "summary": "Exporting a certificate, chain, and private key",
+        "description": "Returns the selected parts of the certificate in the PEM format. The `data` field contains only the requested fields: `certificate`, `chain`, `private_key`. You must select at least one part, otherwise the 400 error is returned.\n\nExport specifics:\n\n- If the certificate status is not `active`, the 409 error is returned.\n- `certificate` is only the bottom certificate of the chain, one `CERTIFICATE` block.\n- `chain` is the chain without the bottom certificate. The blocks go from bottom to top: the parent of the bottom certificate, its parent, and so on up to the top of the chain. The root certificate is present only if it was passed during import. The blocks go without empty lines between them, so `certificate` and `chain` together form a ready-made full chain (fullchain). If the chain was not uploaded during import, the 409 error is returned.\n- `private_key` is available only for the `writer` role, otherwise the 403 error is returned. If the key was not uploaded during import, the 409 error is returned. Private key export is recorded in the audit log.\n",
+        "operationId": "S2SApiCertificatesExport",
+        "tags": [
+          "S2S-API-Certificates"
+        ],
+        "parameters": [
+          {
+            "name": "certificate",
+            "in": "query",
+            "required": false,
+            "description": "Return the bottom certificate of the chain.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "chain",
+            "in": "query",
+            "required": false,
+            "description": "Return the certificate chain uploaded during import, without the bottom certificate. The blocks go from bottom to top: from the parent of the bottom certificate to the top of the chain. The root certificate is returned only if it was passed during import.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          },
+          {
+            "name": "private_key",
+            "in": "query",
+            "required": false,
+            "description": "Return the private key. Available only for the `writer` role, the operation is recorded in the audit log.",
+            "schema": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "$ref": "#/components/responses/DefaultResponse"
+          },
+          "default": {
+            "$ref": "#/components/responses/DefaultError"
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "XReqId": {
+        "name": "X-Req-Id",
+        "in": "header",
+        "description": "Request ID.",
+        "required": false,
+        "schema": {
+          "type": "string",
+          "nullable": true
+        }
+      },
+      "XAuthToken": {
+        "name": "X-Auth-Token",
+        "in": "header",
+        "description": "User access token.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "XVaultToken": {
+        "name": "X-Vault-Token",
+        "in": "header",
+        "description": "User access token. Used only if the `X-Auth-Token` header is not passed.",
+        "required": false,
+        "schema": {
+          "type": "string"
+        }
+      },
+      "Limit": {
+        "name": "limit",
+        "in": "query",
+        "description": "The maximum number of items in the response. By default, all items are returned.",
+        "schema": {
+          "type": "integer"
+        }
+      },
+      "CertificatesAfter": {
+        "name": "after",
+        "in": "query",
+        "description": "Certificate ID (UUID). The list starts with the certificate that follows the specified one.",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      },
+      "CertificateId": {
+        "name": "id",
+        "in": "path",
+        "required": true,
+        "description": "Certificate ID (UUID).",
+        "schema": {
+          "type": "string",
+          "format": "uuid"
+        }
+      }
+    },
+    "schemas": {
+      "CertificateImportRequest": {
+        "type": "object",
+        "description": "A certificate and, optionally, a chain and a private key in the PEM format.",
+        "required": [
+          "certificate",
+          "name"
+        ],
+        "properties": {
+          "certificate": {
+            "type": "string",
+            "description": "A certificate in the PEM format. You can pass it together with the chain (fullchain), the block order does not matter. This field must contain the bottom certificate of the chain: if a root certificate is passed here and its descendants are in the `chain` field, the 400 error is returned. You can pass the entire data set in one field, including the private key. A private key without a certificate causes the 400 error.\n\nFor each certificate, the 400 error is returned if:\n\n- the `not_before` value is more than 1 hour later than the current time;\n- the year in the dates is outside the 1970–3000 range;\n- `not_after` is earlier than `not_before`;\n- `subject` or `issuer` is longer than 4096 characters;\n- the serial number is longer than 20 octets.\n\nExpired certificates are accepted.\n\nThe chain is validated according to RFC 5280: signatures, self-signed root certificate, critical extensions, `pathlen`, and overlapping validity periods. The top certificate of the chain is considered trusted, the root certificate is optional. If validation fails, the 400 response is returned."
+          },
+          "chain": {
+            "type": "string",
+            "description": "The chain of ancestor certificates for the certificate from the `certificate` field in the PEM format. The block order does not matter. If the field contains a certificate signed by the certificate from the `certificate` field, or a private key, the 400 error is returned."
+          },
+          "private_key": {
+            "type": "string",
+            "description": "The private key for the certificate from the `certificate` field in the PEM format, without a password. If the field contains a certificate, the 400 error is returned."
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 64,
+            "pattern": "^[A-Za-z0-9_]([A-Za-z0-9_.-]*[A-Za-z0-9_])?$",
+            "description": "The certificate name, unique within the project. Allowed characters: Latin letters, digits, `_`, `-`, `.`. The first and last characters must be a letter, a digit, or `_`. The maximum length is 64 characters. The `default` name cannot be used in any case. Leading and trailing spaces are removed. If the name is already taken, the 409 error is returned.\n"
+          },
+          "description": {
+            "type": "string",
+            "maxLength": 1024,
+            "description": "The certificate description, up to 1024 characters. The NUL character (U+0000) cannot be used, otherwise the 400 error is returned."
+          }
+        }
+      },
+      "CertificateStatus": {
+        "type": "string",
+        "description": "Certificate status:\n\n- `in_progress`: the import is in progress.\n- `active`: the certificate is imported.\n- `deletion`: the deletion is in progress.\n- `error`: the import failed due to an internal error. The error reason is not returned. You can delete a certificate in this status and import it again.\n",
+        "enum": [
+          "in_progress",
+          "active",
+          "deletion",
+          "error"
+        ]
+      },
+      "CertificateInfo": {
+        "type": "object",
+        "description": "Certificate information.",
+        "required": [
+          "id",
+          "name",
+          "description",
+          "status",
+          "subject",
+          "issuer",
+          "serial_number",
+          "not_before",
+          "not_after",
+          "checksum",
+          "has_private_key",
+          "has_chain",
+          "created_time"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Certificate ID (UUID)."
+          },
+          "name": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Certificate name."
+          },
+          "description": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Certificate description."
+          },
+          "status": {
+            "$ref": "#/components/schemas/CertificateStatus",
+            "description": "Certificate status."
+          },
+          "subject": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Certificate subject."
+          },
+          "issuer": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Certificate issuer."
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "The certificate serial number. Each byte is written as two lowercase hexadecimal characters, and bytes are separated by a colon. Leading zeros are preserved. For example, `0a:1b:2c:3d`."
+          },
+          "not_before": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the certificate validity period starts."
+          },
+          "not_after": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the certificate validity period ends."
+          },
+          "checksum": {
+            "type": "string",
+            "description": "The SHA-256 checksum of the DER representation of the bottom certificate of the chain (without the chain and the key): 64 lowercase hexadecimal characters without separators. To check the value, run the `openssl x509 -in cert.pem -outform DER | sha256sum` command. The checksum of the PEM file will be different."
+          },
+          "has_private_key": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Indicates that a private key was uploaded with the certificate."
+          },
+          "has_chain": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Indicates that a chain was uploaded with the certificate."
+          },
+          "created_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the certificate was created."
+          }
+        }
+      },
+      "CertificatesListResponse": {
+        "type": "object",
+        "description": "A page of the certificate list and the total number of certificates in the project.",
+        "required": [
+          "certificates",
+          "count"
+        ],
+        "properties": {
+          "certificates": {
+            "type": "array",
+            "description": "Certificates on the page after `after`, no more than `limit`. If there are no certificates, an empty array `[]` is returned.",
+            "items": {
+              "$ref": "#/components/schemas/CertificateListItemInfo"
+            },
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "count": {
+            "type": "integer",
+            "format": "int64",
+            "description": "The total number of certificates in the project, regardless of `after` and `limit`.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          }
+        }
+      },
+      "CertificateListItemInfo": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "status",
+          "subject",
+          "issuer",
+          "serial_number",
+          "not_after",
+          "has_private_key",
+          "has_chain",
+          "created_time"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "description": "Certificate ID (UUID)."
+          },
+          "name": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Certificate name."
+          },
+          "status": {
+            "$ref": "#/components/schemas/CertificateStatus",
+            "description": "Certificate status."
+          },
+          "subject": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Certificate subject."
+          },
+          "issuer": {
+            "type": "string",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Certificate issuer."
+          },
+          "serial_number": {
+            "type": "string",
+            "description": "The certificate serial number. Each byte is written as two lowercase hexadecimal characters, and bytes are separated by a colon. Leading zeros are preserved. For example, `0a:1b:2c:3d`.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "not_after": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the certificate validity period ends."
+          },
+          "has_private_key": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Indicates that a private key was uploaded with the certificate."
+          },
+          "has_chain": {
+            "type": "boolean",
+            "x-omitempty": false,
+            "x-omitzero": false,
+            "description": "Indicates that a chain was uploaded with the certificate."
+          },
+          "created_time": {
+            "type": "string",
+            "format": "date-time",
+            "description": "Date and time when the certificate was created."
+          }
+        },
+        "description": "Brief certificate information in the list."
+      },
+      "CertificateExportResponse": {
+        "type": "object",
+        "description": "The selected parts of the certificate. Fields that were not requested are absent.",
+        "properties": {
+          "certificate": {
+            "type": "string",
+            "description": "The bottom certificate of the chain in the PEM format, one `CERTIFICATE` block. Returned if the `certificate=true` parameter is passed."
+          },
+          "chain": {
+            "type": "string",
+            "description": "The certificate chain in the PEM format without the bottom certificate. The blocks go from bottom to top: from the parent of the bottom certificate to the top of the chain. The root certificate is returned only if it was passed during import. The blocks go without empty lines, so `certificate` and `chain` together form a fullchain. Returned if the `chain=true` parameter is passed. If the chain was not uploaded during import, the 409 error is returned."
+          },
+          "private_key": {
+            "type": "string",
+            "description": "The private key in the PEM format. Returned if the `private_key=true` parameter is passed. Available only for the `writer` role."
+          }
+        }
+      },
+      "DefaultError": {
+        "type": "object",
+        "required": [
+          "errors"
+        ],
+        "properties": {
+          "errors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "List of error messages."
+          }
+        }
+      },
+      "DefaultResponse": {
+        "type": "object",
+        "properties": {
+          "data": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CertificateInfo"
+              },
+              {
+                "$ref": "#/components/schemas/CertificatesListResponse"
+              },
+              {
+                "$ref": "#/components/schemas/CertificateExportResponse"
+              }
+            ],
+            "description": "Response data. The structure depends on the request."
+          },
+          "wrap_info": {
+            "nullable": true,
+            "description": "Response wrapping information.",
+            "type": "object",
+            "additionalProperties": true
+          },
+          "warnings": {
+            "description": "Warnings.",
+            "nullable": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "auth": {
+            "nullable": true,
+            "description": "Request authentication information.",
+            "type": "object",
+            "additionalProperties": true
+          },
+          "lease_duration": {
+            "type": "integer",
+            "description": "Lease duration.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "lease_id": {
+            "type": "string",
+            "description": "Lease ID.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          },
+          "renewable": {
+            "type": "boolean",
+            "description": "Indicates whether the lease can be renewed.",
+            "x-omitempty": false,
+            "x-omitzero": false
+          }
+        }
+      }
+    },
+    "responses": {
+      "DefaultError": {
+        "description": "Error",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DefaultError"
+            }
+          }
+        }
+      },
+      "DefaultResponse": {
+        "description": "Successful response",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/DefaultResponse"
+            }
+          }
+        }
+      }
+    }
+  }
+}

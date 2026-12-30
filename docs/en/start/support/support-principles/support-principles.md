@@ -13,7 +13,7 @@ A multi-tier technical support model is used to handle requests on the VK Cloud 
 
 <img src="../assets/support_line.png" alt="Technical support structure" class="pp-img--align-left pp-img-noBorder" width="60%" />
 
-The guaranteed response time for requests is defined by the [Service Level Agreement (SLA)](../sla#support-sla).
+The response time and resolution times for requests are provided in the [Technical Support SLA](../sla#support-sla) section.
 
 ## First support line (L1) {params[number=1.1;position=prefix;anchor=support-principles-l1]}
 

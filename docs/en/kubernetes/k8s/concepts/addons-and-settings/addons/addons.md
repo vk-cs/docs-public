@@ -37,7 +37,6 @@ Various add-ons (additional services) are available for Kubernetes clusters in t
 
 
 
-
 ## Features of installing add-ons {params[number=1.1;position=prefix;anchor=k8s-addons-install-features]}
 
 
@@ -96,7 +95,6 @@ Various add-ons (additional services) are available for Kubernetes clusters in t
 
 
 
-
 ## Available add-ons {params[number=1.2;position=prefix;anchor=k8s-addons-available]}
 
 
@@ -106,7 +104,6 @@ Various add-ons (additional services) are available for Kubernetes clusters in t
 <!--Available add-ons -->
 
 The availability of specific add-ons depends on the [region](/en/tools-for-using-services/account/concepts/regions) in which the cluster is planned to be placed.
-
 
 
 
@@ -163,7 +160,6 @@ Kubernetes clusters allow you to organize the logical division of Kubernetes res
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -264,7 +260,6 @@ The requirements of the individual add-on components:
 
 
 
-
 ### Docker Registry {params[number=1.2.3;position=prefix;anchor=k8s-addons-docker-registry]}
 
 
@@ -312,7 +307,6 @@ See [Connecting to the Docker registry](/en/kubernetes/mk8s/connect/docker-regis
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -383,7 +377,6 @@ The add-on does not have its own system requirements. The add-on subs use [limit
 
 
 
-
 ### Fluent Bit for Cloud Logging (logaas-integration) {params[number=1.2.5;position=prefix;anchor=k8s-addons-fluent-bit-logaas-magnum]}
 
 
@@ -424,7 +417,6 @@ The add-on does not have its own system requirements. The add-on subs use [limit
 
 </tabpanel>
 </tabs>
-
 
 
 
@@ -524,75 +516,7 @@ If the add-on is installed on several worker nodes, then NFD-Worker will be inst
 
 
 
-
-### Ingress Controller (NGINX) {params[number=1.2.7;position=prefix;anchor=k8s-addons-ingress-controller-nginx]}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-<!--Ingress Controller (NGINX) -->
-
-<warn>
-
-
-When installing the add-on, [standard load balancers](/en/networks/balancing/concepts/about#balancing-load-balancer-types) will be created for them. You get charged for using them according to the [tariffs](/en/networks/vnet/tariffication) of the Cloud Networks service.
-
-</warn>
-
-<tabs>
-<tablist>
-<tab>Description</tab>
-<tab>System requirements</tab>
-</tablist>
-<tabpanel>
-
-
-
-[Ingress controller](https://kubernetes.io/docs/concepts/services-networking/ingress/) based on [NGINX](https://docs.nginx.com/nginx-ingress-controller/intro/overview/) works as a reverse proxy and allows to organize single entry point for services in cluster which work via HTTP or HTTPS.
-
-If you have a controller, it is sufficient to create [Ingress resource](https://kubernetes.io/docs/concepts/services-networking/ingress/) to make such services available from outside of the cluster.
-
-The pre-installed Ingress controller integrates tightly with the VK Cloud platform. For more information, see [Network in cluster](/en/kubernetes/mk8s/concepts/network).
-
-</tabpanel>
-<tabpanel>
-
-
-
-- **CPU**: 210m — 610m
-- **RAM**: 238Mi — 660Mi
-- **Standard load balancer**: one piece
-- **Floating IP**: one piece (when installed with [default settings](/en/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-ingress#installing_addon))
-
-</tabpanel>
-</tabs>
-
-
-
-
-
-
-
-
-
-### Istio {params[number=1.2.8;position=prefix;anchor=k8s-addons-istio]}
-
+### Istio {params[number=1.2.7;position=prefix;anchor=k8s-addons-istio]}
 
 
 
@@ -652,8 +576,7 @@ The pre-installed Ingress controller integrates tightly with the VK Cloud platfo
 
 
 
-### Jaeger {params[number=1.2.9;position=prefix;anchor=k8s-addons-jaeger]}
-
+### Jaeger {params[number=1.2.8;position=prefix;anchor=k8s-addons-jaeger]}
 
 
 
@@ -752,8 +675,7 @@ To ensure stable operation of Jaeger, it is recommended to install it on a dedic
 
 
 
-### Kiali {params[number=1.2.10;position=prefix;anchor=k8s-addons-kiali]}
-
+### Kiali {params[number=1.2.9;position=prefix;anchor=k8s-addons-kiali]}
 
 
 
@@ -805,8 +727,7 @@ To ensure stable operation of Jaeger, it is recommended to install it on a dedic
 
 
 
-### Kube Prometheus Stack {params[number=1.2.11;position=prefix;anchor=k8s-addons-kube-prometheus-stack]}
-
+### Kube Prometheus Stack {params[number=1.2.10;position=prefix;anchor=k8s-addons-kube-prometheus-stack]}
 
 
 
@@ -864,8 +785,7 @@ Add-on version `68.3.3` includes built-in [cluster resource consumption forecast
 
 
 
-### Vertical Pod Autoscaler (VPA) {params[number=1.2.12;position=prefix;anchor=k8s-addons-vpa]}
-
+### Vertical Pod Autoscaler (VPA) {params[number=1.2.11;position=prefix;anchor=k8s-addons-vpa]}
 
 
 

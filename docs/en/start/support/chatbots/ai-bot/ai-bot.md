@@ -1,21 +1,12 @@
 # VK Cloud AI assistant {params[number=1;position=prefix;anchor=support-ai-bot]}
 
-
-
-<info>
-
-
-This article was translated with the help of artificial intelligence.
-
-</info>
-
-The AI assistant is a bot in MAX and Telegram based on artificial intelligence. It answers questions about the VK Cloud platform services, relying on the public documentation. The bot understands natural speech, and you can communicate with it as with a human.
+The AI assistant is a bot in MAX based on artificial intelligence. It answers questions about the VK Cloud platform services, relying on the public documentation. The bot understands natural speech, and you can communicate with it as with a human.
 
 The AI assistant works only with the public documentation and has no access to VK Cloud internal systems. For example, it cannot answer questions about the status of your requests to technical support.
 
 ## How to use the AI assistant {params[number=1.1;position=prefix;anchor=support-ai-bot-using]}
 
-1.	Go to the AI assistant via direct links [in MAX](https://max.ru/vk_tech_support_bot) or [in Telegram](https://t.me/vk_cloud_support_bot), or find it manually by entering `@vk_cloud_support_bot` or `VK Cloud AI assistant` in the search bar.
+1.	Go to the AI assistant via direct links [in MAX](https://max.ru/vk_tech_support_bot), or find it manually by entering `@vk_cloud_support_bot` or `VK Cloud AI assistant` in the search bar.
 
 1.	Ask the bot a question as if you were talking to a human. The more detailed you describe what interests you, the more accurate the bot's answer will be.
 

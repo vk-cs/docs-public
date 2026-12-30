@@ -129,5 +129,4 @@
 
 - [Как устроено хранилище в Managed Containers](../../concepts/storage#k8s-storage).
 - [Список преднастроенных классов хранения](../../concepts/storage#k8s-storage-storage-classes).
-- [Сценарий использования](../../how-to-guides/storage#k8s-storage), демонстрирующий использование различных PVC.
 - [Официальную документацию Kubernetes](https://kubernetes.io/docs/concepts/storage/persistent-volumes) с более подробной информацией про PVC и PV.

@@ -50,13 +50,13 @@ When restoring a virtual machine from a backup, a new virtual machine with a new
    </tabs>
 
 1. Decide which backup to use for restoration.
-1. (Optional) Make sure the data in the backup is not corrupted. To do this:
+1. (Optional) Run the backup consistency check:
 
-   1. For the required backup, click **Check** in the **Integrity** column.
-   1. Wait for the check result:
+   1. For the required backup, click **Verify** in the **Consistency** column.
+   1. Wait for the verification result:
 
-      - `Confirmed` — the backup has no errors and can be safely restored.
-      - `Not confirmed` — errors or inconsistent data were found in the backup. Create a new backup — [automatically](../create-backup-plan#backup-plan-create) or [manually](../create-backup-copy#backup-copy-create).
+      - `Verified` — the consistency check passed.
+      - `Not verified` — the check found an error. Create a new backup — [automatically](/en/storage/backups/instructions/create-backup-plan) or [manually](/en/storage/backups/instructions/create-backup-copy).
 
 1. Click ![ ](../../../../../assets/more-icon.svg "inline") for the required backup and select **Restore instance** or **Restore from backup**.
    

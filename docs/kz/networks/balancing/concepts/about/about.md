@@ -57,7 +57,7 @@ VK Cloud жүйесінде балансировщиктердің екі түр
 Мұндай балансировщикті пайдаланушы жасайды және оны қолданбалардың ақауға төзімділігін және икемді масштабталуын қамтамасыз ету үшін пайдалануға болады:
 
 - [Cloud Servers қызметімен](/kz/computing/iaas) жұмыс істегенде виртуалды серверлер арасында кіретін трафикті бөлу үшін.
-- [Managed Containers қызметімен](/kz/kubernetes) жұмыс істегенде, мысалы, [Ingress-контроллерлерін](/kz/kubernetes/k8s/how-to-guides/ingress) пайдаланғанда (оның ішінде [алдын ала орнатылған](../../../../kubernetes/k8s/concepts/addons-and-settings/addons#k8s-addons-ingress-controller-nginx)) немесе [Load Balancer](/kz/kubernetes/k8s/how-to-guides/load-balancer) текті қызметтерде.
+- [Managed Containers қызметімен](/kz/kubernetes) жұмыс істегенде, мысалы, [Ingress-контроллерлерін](/kz/kubernetes/k8s/how-to-guides/ingress) пайдаланғанда немесе [Load Balancer](/kz/kubernetes/k8s/how-to-guides/load-balancer) текті қызметтерде.
 
 </tabpanel>
 <tabpanel>

@@ -17,14 +17,8 @@ Keystone токені VK Cloud кейбір сервистерімен және 
 
 
 1. [Өтіңіз](https://kz.cloud.vk.kz/app/) VK Cloud жеке кабинетіне.
-{ifdef(public)}
 1. API арқылы қолжетімділіктің [белсендірілгеніне](../../../../tools-for-using-services/api/rest-api/enable-api#rest-api-enable-activate) көз жеткізіңіз.
 1. Жеке кабинет бетінің тақырыбында токенді пайдаланғыңыз келетін жобаны таңдаңыз.
-
-
-
-
-{/ifdef}
 
 ## Токенді генерациялау {params[number=1.2;position=prefix;anchor=rest-api-keystone-token-gen]}
 

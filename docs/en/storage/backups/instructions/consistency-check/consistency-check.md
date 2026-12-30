@@ -35,15 +35,15 @@ This article was translated with the help of artificial intelligence.
 
     1. Go to the **Manual** tab.
     1. Find the desired instance in the list.
-    1. Click on the link in the **Recovery points** column for the desired instance.
+    1. Click on the link in the **Restore points** column for the desired instance.
 
    
    
    </tabpanel>
    </tabs>
 
-1. Find the desired backup in the list and click **Verify** for it in the **Integrity** column.
+1. Find the desired backup in the list and click **Verify** for it in the **Consistency** column.
 1. Wait for the verification result:
 
-   - `Verified` — the backup contains no errors and can be safely [restored](../restore-from-backup#backup-restore).
-   - `Not verified` — errors or inconsistent data were found in the backup. Create a new backup — [automatically](../create-backup-plan#backup-plan-create) or [manually](../create-backup-copy#backup-copy-create).
+   - `Verified` — the consistency check passed.
+   - `Not verified` — the check found an error. Create a new backup — [automatically](/en/storage/backups/instructions/create-backup-plan) or [manually](/en/storage/backups/instructions/create-backup-copy).

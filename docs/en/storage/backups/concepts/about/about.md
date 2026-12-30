@@ -1,21 +1,29 @@
-Cloud Backup is a service where you can manage the creation of backup copies and restore various cloud objects from them:
+# About the service {params[number=1;position=prefix;anchor=backup-about]}
 
-- virtual machines
-- database instances
+Cloud Backup lets you create backups of cloud resources and restore the resources from these backups. You can back up:
+
+- virtual machines (VMs)
 - analytical database instances
+- database instances
 
-Cloud Backup allows you to:
+You can create backups:
 
-- [run backups manually](/en/storage/backups/instructions/create-backup-copy), for example, before operations associated with the risk of data loss
-- [create backups automatically](/en/storage/backups/instructions/create-backup-plan) according to a pre-configured schedule
+- [manually](../../instructions/create-backup-copy#backup-copy-create), for example, before operations that risk data loss
+- [automatically](../../instructions/create-backup-plan#backup-plan-create) on a pre-configured schedule
 
-When configuring a backup of virtual machines, you can choose which disks connected to the VM to save in its backup. By excluding some disks from the backup, such as large data disks, you can reduce the backup time and the copy size. Disk selection is available in both manual and automatic backup modes.
+  For scheduled backups, you can choose one of the storage strategies: a [limit on the number of full copies](../forward-incremental#backup-forward-incremental) or [GFS](../gfs-backup#backup-gfs) (Grandfather-Father-Son).
 
-For scheduled backups, Cloud Backup offers a choice between two strategies for creating and storing backups:
+To protect VM backups from deletion, set up a [lock](../blocked-backup#backup-blocked). You can't use a deletion lock with the GFS strategy.
 
-- a strategy [with a limit on the maximum number](/en/storage/backups/concepts/retention-policy/forward-incremental) of stored full copies
-- [the GFS strategy](/en/storage/backups/concepts/retention-policy/gfs-backup)
+For PostgreSQL, Cloud Backup also supports continuous archiving and point-in-time recovery ([Point-in-Time Recovery, PITR](../../instructions/point-in-time-recovery-pitr#backup-pitr)).
 
-For the PostgreSQL DBMS, a mechanism for continuous archiving and point-in-time recovery is also supported ([Point-in-Time Recovery, PITR](/en/storage/backups/instructions/point-in-time-recovery-pitr)).
+To automate some operations, you can use Terraform. For details, refer to the [Terraform provider documentation](https://github.com/vk-cs/terraform-provider-vkcs/blob/master/docs/resources/backup_plan.md).
 
-Backups are stored in the VK Object Storage with the Backup storage class.
+## What's next {params[number=1.1;position=prefix;anchor=backup-about-next-steps]}
+
+- Learn about the [service architecture](../architecture#backup-architecture).
+- [Create a backup manually](../../instructions/create-backup-copy#backup-copy-create).
+- [Create a backup plan](../../instructions/create-backup-plan#backup-plan-create).
+- Read the [recommendations for configuring backups](../best-practices#backup-best-practices).
+- Learn about the service [quotas and limits](../quotasandlimits#backup-concepts-quotasandlimits).
+- Learn [how the service is billed](../../tariffication#backup-backup-cost).

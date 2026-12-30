@@ -77,6 +77,77 @@ Labels and taints can be set both with the interfaces supported by the VK Cloud 
 
 See [Labels and taints](/en/kubernetes/mk8s/reference/labels-and-taints) for details.
 
+## Configure security groups {params[anchor=mk8s-manage-node-group-security-groups]}
+
+For a worker node group on virtual machines, you can assign custom [security groups](/en/networks/vnet/instructions/secgroups#vnet-secgroups) from your project. For details, see [Network in cluster](/en/kubernetes/mk8s/concepts/network#mk8s-network-sg-node-groups).
+
+### Assign security group to node group {params[anchor=mk8s-manage-node-group-security-groups-assign]}
+
+<warn>
+
+
+After you assign the first custom security group to a node group, the `<CLUSTER_NAME>-minion` group is replaced with a service group. Traffic that the `<CLUSTER_NAME>-minion` group allowed might get blocked. Before you assign a group, make sure that your custom security groups include the [access rules](/en/kubernetes/mk8s/concepts/network#mk8s-network-sg-recommended-rules) for your traffic.
+
+For details, refer to [Network in cluster](/en/kubernetes/mk8s/concepts/network#mk8s-network-sg-node-groups).
+
+</warn>
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the required cluster.
+1. Go to **Kubernetes Clusters → Kubernetes Clusters**.
+1. Locate the required cluster and node group.
+1. Click ![ ](/en/assets/more-icon.svg "inline") for the required node group and select **Firewall settings**.
+
+   The page with the list of project security groups opens. If the required security group is not in the list:
+
+   1. [Create it](/en/networks/vnet/instructions/secgroups#vnet-secgroups-add) and [add rules](/en/networks/vnet/instructions/secgroups#vnet-secgroups-add-rule) in **Virtual networks** → **Firewall settings**.
+   1. Return to the **Firewall settings** page for the node group.
+
+1. Click ![ ](/en/assets/more-icon.svg "inline") for the required security group and select **Apply**.
+1. Confirm the action.
+
+</tabpanel>
+</tabs>
+
+### Unassign security group from node group {params[anchor=mk8s-manage-node-group-security-groups-unassign]}
+
+<tabs>
+<tablist>
+<tab>Management console</tab>
+</tablist>
+<tabpanel>
+
+
+
+1. [Go to](https://msk.cloud.vk.com/app/en/) your VK Cloud management console.
+1. [Select the project](/en/tools-for-using-services/account/instructions/project-settings/manage#tools-account-project-select) that contains the required cluster.
+1. Go to **Kubernetes Clusters → Kubernetes Clusters**.
+1. Locate the required cluster and node group.
+1. Click ![ ](/en/assets/more-icon.svg "inline") for the required node group and select **Firewall settings**.
+
+   The page with the list of project security groups opens.
+1. Click ![ ](/en/assets/more-icon.svg "inline") for the assigned security group and select **Disable for instance**.
+1. Confirm the action.
+
+   <info>
+
+   
+   If you unassign the last custom security group, the service group is automatically replaced with the `<CLUSTER_NAME>-minion` group, which allows all traffic. This restores the default state.
+   
+
+   </info>
+
+</tabpanel>
+</tabs>
+
 ## Configure update settings {params[anchor=configure_node_update]}
 
 To increase update speed, the container service updates multiple nodes in a group at once. To keep your applications and services available during the update process, specify the maximum percentage of unavailable nodes for the node group before [updating the cluster](/en/kubernetes/mk8s/instructions/update).

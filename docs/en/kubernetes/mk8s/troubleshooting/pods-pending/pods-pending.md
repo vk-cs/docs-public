@@ -224,7 +224,7 @@ There might be several possible reasons for this behavior. Follow the instructio
 
 1. Solve the issue using one of the following approaches:
 
-   - Create a PV manually or adjust parameters for its [dynamic provisioning](/en/kubernetes/mk8s/reference/pvs-and-pvcs#dynamic-provisioning). For more details on working with PVs, refer to the respective [how-to guide](/en/kubernetes/mk8s/how-to-guides/storage) and the [official Kubernetes documentation](https://kubernetes.io/docs/concepts/storage/persistent-volumes/). 
+   - Create a PV manually or adjust parameters for its [dynamic provisioning](/en/kubernetes/mk8s/reference/pvs-and-pvcs#dynamic-provisioning). For more details on working with PVs, refer to the [official Kubernetes documentation](https://kubernetes.io/docs/concepts/storage/persistent-volumes/). 
    - Make sure that the storage class for the PVC exists and is specified, and its parameters meet the requirements of the PVC (disk type, availability zone, size, and so on).
 </details>
 

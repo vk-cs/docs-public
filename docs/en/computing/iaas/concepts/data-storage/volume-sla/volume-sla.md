@@ -19,13 +19,12 @@ The VK Cloud data storage system uses disks of various types:
 
 For more information, see the section on [block storage disks](../../../../../computing/iaas/concepts/data-storage/disk-types#iaas-disk-types) in VK Cloud.
 
-Each disk type is guaranteed certain performance characteristics. Quotas and limits on the number and size of disks are provided in the article [Quotas and limits](../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits).
+The table shows the expected performance characteristics for each disk type. Quotas and limits on the number and size of disks are provided in the article [Quotas and limits](../../../../../tools-for-using-services/account/concepts/quotasandlimits#tools-account-concepts-quotasandlimits).
 
 <info>
 
 
-The latency value is guaranteed only for Low Latency NVMe disks.<br/>
-For other disk types, the latency value is approximate and provided for reference only.
+Latency values for all disk types are expected and provided for reference.
 
 </info>
 
@@ -51,7 +50,7 @@ For other disk types, the latency value is approximate and provided for referenc
 <tbody>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Network HDD disk<br/>(ceph-hdd)</p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock">300–2400</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">300–2000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">150–800</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1</p></td>
@@ -101,7 +100,7 @@ Disk performance depends on its volume. In some cases, to increase the data proc
 
 ## Network HDD disk {params[number=1.1;position=prefix;anchor=iaas-volume-sla-hdd]}
 
-Below are detailed performance characteristics for network HDD disks of different volumes.
+Below are the expected performance characteristics for network HDD disks of different volumes.
 
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -136,42 +135,42 @@ Below are detailed performance characteristics for network HDD disks of differen
 <td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">150</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">19</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">38</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">31</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">63</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">125</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">800</p></td>
@@ -184,7 +183,7 @@ Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-te
 
 ## Network SSD disk {params[number=1.2;position=prefix;anchor=iaas-volume-sla-ssd]}
 
-Below are detailed performance characteristics for network SDD disks of different volumes.
+Below are the expected performance characteristics for network SDD disks of different volumes.
 
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -219,42 +218,42 @@ Below are detailed performance characteristics for network SDD disks of differen
 <td class="tableblock halign-left valign-top"><p class="tableblock">94</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">188</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3750</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">15000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">16000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">400</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">8000</p></td>
@@ -267,7 +266,7 @@ Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-te
 
 ## High-IOPS SSD {params[number=1.3;position=prefix;anchor=iaas-volume-sla-high-iops-ssd]}
 
-Below are detailed performance characteristics for network High-IOPS SSD disks of different volumes.
+Below are the expected performance characteristics for network High-IOPS SSD disks of different volumes.
 
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -302,42 +301,42 @@ Below are detailed performance characteristics for network High-IOPS SSD disks o
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">6250</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">15000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">12500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">25000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">45000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">45000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">30000</p></td>
@@ -350,7 +349,7 @@ Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-te
 
 ## High-IOPS HA SSD {params[number=1.4;position=prefix;anchor=iaas-volume-sla-high-iops-ha-ssd]}
 
-Below are detailed performance characteristics for network High-IOPS HA SSD disks of different volumes.
+Below are the expected performance characteristics for network High-IOPS HA SSD disks of different volumes.
 
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -385,42 +384,42 @@ Below are detailed performance characteristics for network High-IOPS HA SSD disk
 <td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">3750</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">12500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">7500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">25000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">300</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">375</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">12000</p></td>
@@ -433,7 +432,7 @@ Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-te
 
 ## Low Latency NVMe {params[number=1.5;position=prefix;anchor=iaas-volume-sla-llnvme]}
 
-Below are detailed performance characteristics for local Low Latency NVMe disks of different volumes.
+Below are the detailed expected performance characteristics for local Low Latency NVMe disks of different volumes.
 
 <table class="tableblock frame-all grid-all stretch">
 <colgroup>
@@ -468,42 +467,42 @@ Below are detailed performance characteristics for local Low Latency NVMe disks 
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">100</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">128</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">10000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">5000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">250</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">256</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">18750</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">586</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">8750</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">512</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">37500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1172</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">17500</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">547</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1024</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">35000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">1500</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">1540</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">50000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">900</p></td>
 </tr>
 <tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock">2000</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">2048</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">75000</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">1200</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">50000</p></td>
@@ -521,7 +520,7 @@ Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-te
    - the disk is [non-bootable](../../../../../computing/iaas/instructions/vm/vm-root-replace#iaas-vm-root-replace);
    - there is no load on the disk from the operating system.
 
-   If these conditions are met, the IOPS measurement results should match the following values:
+   If these conditions are met, the expected IOPS measurement results are:
 
    <table class="tableblock frame-all grid-all stretch">
    <colgroup>
@@ -537,15 +536,15 @@ Here `bs` and `iodepth` are the [performance testing](#iaas-volume-sla-volume-te
    <tbody>
    <tr>
    <td class="tableblock halign-left valign-top"><p class="tableblock">Read and write with 4 KB blocks in 32 threads</p></td>
-   <td class="tableblock halign-left valign-top"><p class="tableblock">Matches the SLA</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">Matches the target performance</p></td>
    </tr>
    <tr>
    <td class="tableblock halign-left valign-top"><p class="tableblock">Read and write with 8 KB blocks in 32 threads</p></td>
-   <td class="tableblock halign-left valign-top"><p class="tableblock">At least 75% of the SLA</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">At least 75% of the target performance</p></td>
    </tr>
    <tr>
    <td class="tableblock halign-left valign-top"><p class="tableblock">Read and write with 16 KB blocks in 32 threads</p></td>
-   <td class="tableblock halign-left valign-top"><p class="tableblock">At least 50% of the SLA</p></td>
+   <td class="tableblock halign-left valign-top"><p class="tableblock">At least 50% of the target performance</p></td>
    </tr>
    </tbody>
    </table>

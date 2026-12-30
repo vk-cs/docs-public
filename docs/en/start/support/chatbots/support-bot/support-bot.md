@@ -1,14 +1,5 @@
 # AI consultant VK Cloud {params[number=1;position=prefix;anchor=support-bot]}
 
-
-
-<info>
-
-
-This article was translated with the help of artificial intelligence.
-
-</info>
-
 VK Tech Support is a bot in MAX and Telegram that allows you to manage technical support requests. Using the bot, you can:
 
 - create new requests;
@@ -28,7 +19,6 @@ To use these features, register with the chat bot.
 <tabs>
 <tablist>
 <tab>MAX</tab>
-<tab>Telegram</tab>
 </tablist>
 <tabpanel>
 
@@ -55,31 +45,6 @@ To use these features, register with the chat bot.
    
 
 </tabpanel>
-<tabpanel>
-
-
-
-
-1. In the left side menu, select **Registration in the chat bot**.
-1. Specify the phone number linked to your Telegram account. When entering the number, use the format: `+7XXXXXXXXXXX`.
-1. Check the **I agree to use the portal data via the Telegram bot** option and click **Register**.
-
-    A successful registration message will be displayed.
-
-1. Open Telegram and enter `@vk_tech_support_bot` in the search bar.
-1. Go to the **VK Tech Support** bot page.
-1. To start a dialog with the bot, click **Start** or enter the `/start` command in the input field.
-1. On the right in the input field, click the button to send the bot your phone number.
-1. Confirm sending the number.
-
-    The bot will send a PIN code to the email linked to your account.
-
-1. Specify the received PIN code in the chat with the bot.
-
-    Registration is complete.
-   
-
-</tabpanel>
 </tabs>
 
 ## Creating a technical support request {params[number=1.2;position=prefix;anchor=support-bot-creatе-request]}
@@ -87,7 +52,6 @@ To use these features, register with the chat bot.
 <tabs>
 <tablist>
 <tab>MAX</tab>
-<tab>Telegram</tab>
 </tablist>
 <tabpanel>
 
@@ -96,22 +60,6 @@ To use these features, register with the chat bot.
 
 
 1. On the **VK Tech Support** bot page in MAX, select **New request** from the menu or enter the `/new` command in the input field.
-1. Select the desired product from the list of available ones.
-1. Briefly describe the issue (no more than 60 characters). This text will be used as the request title.
-1. Describe the issue in detail.
-1. Send the bot a file, photo, or video to be attached to the request, or select the **Leave empty** option.
-1. To confirm the request creation, enter `Yes` in the input field.
-
-    The bot will register the request on the VK Tech technical support portal and display its number and content in the chat.
-
-</tabpanel>
-<tabpanel>
-
-
-
-
-
-1. On the **VK Tech Support** bot page in Telegram, select **Create new request** from the menu or enter the `/new` command in the input field.
 1. Select the desired product from the list of available ones.
 1. Briefly describe the issue (no more than 60 characters). This text will be used as the request title.
 1. Describe the issue in detail.
@@ -191,7 +139,6 @@ You can add the chat bot to any group in MAX or Telegram. This allows you to qui
 <tabs>
 <tablist>
 <tab>MAX</tab>
-<tab>Telegram</tab>
 </tablist>
 <tabpanel>
 
@@ -211,29 +158,6 @@ You can add the chat bot to any group in MAX or Telegram. This allows you to qui
 1. Configure the chat bot for operation in the group.
 
    1. Type the `/main` command in the input field.
-   1. Select the desired service from the list offered by the bot.
-
-   The bot connection and configuration for use in the group are complete.
-
-</tabpanel>
-<tabpanel>
-
-
-
-1. Go to the desired group in Telegram.
-1. Open the list of group members and add the VK Tech Support bot to it.
-1. To allow the bot to register technical support requests, grant it group administrator rights:
-
-   1. Switch to the group editing mode.
-   1. Select **Administrators**.
-   1. Select **Add administrator** or click the corresponding button.
-   1. Select the member — VK Tech Support.
-   1. (Optional) Edit the rights for the new administrator.
-   1. Click **Done** or **Save**.
-
-1. Configure the chat bot for operation in the group.
-
-   1. On the group page, type the `/config@vk_tech_support_bot` command in the input field.
    1. Select the desired service from the list offered by the bot.
 
    The bot connection and configuration for use in the group are complete.

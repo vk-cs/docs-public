@@ -1,4 +1,6 @@
-## About tariffication
+# Tariffication {params[number=1;position=prefix;anchor=backup-backup-cost]}
+
+## About tariffication {params[number=1.1;position=prefix;anchor=backup-tariffication]}
 
 The cost of using [backups](/en/storage/backups/concepts/about) in Cloud Backup is made up by the cost of storage for a temporary snapshot and then a backup copy:
 
@@ -25,12 +27,12 @@ You can see the cost of services in the [price list](https://cloud.vk.com/pricel
 
 To calculate the total price for the services, use the [calculator](https://cloud.vk.com/pricing).
 
-## What is charged
+## What is charged {params[number=1.2;position=prefix;anchor=backup-tariffication-yes]}
 
 - Disk snapshots for each 1 GB of the disk space. The price is the same for all disk types and is available in the [price list](https://cloud.vk.com/pricelist)  in the **Virtual Servers** section.
 - Volume of the data stored for each 1 GB by the VK Object Storage [tariffs](/en/storage/s3/tariffication) for the `BackupBucket` storage class. 
 
-## What is not charged
+## What is not charged {params[number=1.3;position=prefix;anchor=backup-tariffication-no]}
 
 - Requests to VK Object Storage.
 - Operations of creating backup copies.

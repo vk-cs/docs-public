@@ -83,7 +83,7 @@ Packer позволяет сконструировать новый образ �
 1. Запишите полученные значения в переменные:
 
    ```console
-   export NET_ID=<ID_СЕТИ>
+   export NETWORK_ID=<ID_СЕТИ>
    export SOURCE_IMAGE=<ID_ОБРАЗА>
    ```
 

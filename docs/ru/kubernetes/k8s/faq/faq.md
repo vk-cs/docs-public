@@ -15,24 +15,6 @@
 </details>
 
 <details>
-<summary>Может ли балансировщик сервиса Kubernetes получать IP-адреса клиентов?</summary>
-
-
-Да, может. 
-
-Используйте аддон [ingress-nginx](../instructions/addons/advanced-installation/install-advanced-ingress#k8s-install-advanced-ingress). При установке аддона эта настройка по умолчанию включена.
-
-Если вы используете компонент Ingress NGINX без установки аддона ingress-nginx, в конфигурации (ConfigMap) Ingress примените аннотацию `use-proxy-protocol`:
-
-```console
-annotations:
-     nginx.ingress.kubernetes.io/use-proxy-protocol: "true"
-```
-
-Аннотация `use-proxy-protocol` включает прокси-протокол. Это позволит получать IP-адреса клиентов, передаваемые через прокси-серверы и балансировщики нагрузки.
-</details>
-
-<details>
 <summary>Можно ли отключить автоматическую подстановку ограничений для подов через Limit Range?</summary>
 
 

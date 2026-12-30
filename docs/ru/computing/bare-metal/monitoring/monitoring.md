@@ -11,7 +11,7 @@
 
 Агент собирает метрики сервера Bare Metal и передает их в сервис [Cloud Monitoring](../../../monitoring-services/monitoring#monitoring). Это позволяет отслеживать загрузку процессора, использование памяти и дискового пространства, нагрузку сети и другие показатели.
 
-Вы можете [посмотреть](../instructions/manage-server#bare-metal-server-get-info) минимальный набор метрик сервера в его карточке в личном кабинете VK Cloud или [подготовить](../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-create-custom-chart) собственный дашборд с графиками.
+Вы можете [посмотреть](../instructions/manage-server#bare-metal-server-get-info) минимальный набор метрик сервера в его карточке в личном кабинете VK Cloud или [подготовить](../../../monitoring-services/monitoring/instructions/manage-dashboards/manage-charts#monitoring-create-custom-chart) собственный дашборд с графиками.
 
 ## Метрики сервера Bare Metal {params[number=1.1;position=prefix;anchor=bare-metal-monitoring-metrics]}
 

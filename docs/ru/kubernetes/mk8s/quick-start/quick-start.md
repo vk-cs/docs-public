@@ -10,7 +10,7 @@
    1. Подключите инструменты для управления и мониторинга.
    1. Загрузите Docker-образы в реестр Docker.
    1. Развернете простые приложения на основе загруженных образов, с возможностью использовать хранилище VK Object Storage.
-   1. Предоставите доступ к развернутым приложениям с помощью Ingress-контроллера.
+   1. Предоставите доступ к развернутым приложениям с помощью Kgateway.
    1. Убедитесь, что эти приложения действительно работают.
 
 <warn>
@@ -82,9 +82,9 @@
 <warn>
 
 
-При установке аддонов Docker Registry и Ingress NGINX для них будут созданы [стандартные балансировщики нагрузки](/ru/networks/balancing/concepts/about#balancing-load-balancer-types).
+При установке аддона Docker Registry для него будет создан [стандартный балансировщик нагрузки](/ru/networks/balancing/concepts/about#balancing-load-balancer-types).
 
-Использование балансировщиков [тарифицируется](/ru/networks/vnet/tariffication).
+Использование балансировщика [тарифицируется](/ru/networks/vnet/tariffication).
 
 </warn>
 
@@ -96,15 +96,13 @@
 
    [Укажите](/ru/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-temp-password) пароль для доступа к веб-интерфейсу Grafana. Если не указать пароль, он будет сгенерирован автоматически и его нужно будет [получить](/ru/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-monitoring#mk8s-install-advanced-monitoring-get-password) из секрета Kubernetes.
 
-1. [Установите аддон](/ru/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-ingress) `ingress-nginx` с параметрами по умолчанию.
-
-   Запишите Floating IP-адрес для балансировщика нагрузки.
+1. [Установите аддон](/ru/kubernetes/mk8s/instructions/addons/advanced-installation/install-advanced-kgateway) `kgateway` с параметрами по умолчанию.
 
 Далее в командах и конфигурационных файлах для примера будут использоваться следующие значения. Замените их на актуальные для вас.
 
 | Параметр                                                    | Значение                   |
 | ----------------------------------------------------------- | -------------------------- |
-| IP-адрес балансировщика нагрузки<br>для Ingress-контроллера | `192.0.2.2`                |
+| IP-адрес балансировщика нагрузки<br>для Kgateway            | `192.0.2.2`                |
 | URL эндпоинта реестра Docker                                | `192.0.2.22:5000`          |
 | Логин пользователя реестра Docker                           | `registry`                 |
 | Пароль пользователя реестра Docker                          | `registry-password-123456` |
@@ -394,7 +392,7 @@
 
               default_type text/plain;
               expires -1;
-              return 200 'Server address: $server_addr:$server_port\nServer name: $hostname\nDate: $time_local\nURI: $request_uri\nRequest ID: $request_id\nRemote address (NGINX Ingress Controller): $remote_addr\nX-Forwarded-For (Request source): $http_x_forwarded_for\n\nK8S Persistent Volume status: $k8s_pv\n';
+              return 200 'Server address: $server_addr:$server_port\nServer name: $hostname\nDate: $time_local\nURI: $request_uri\nRequest ID: $request_id\nRemote address (Kgateway): $remote_addr\nX-Forwarded-For (Request source): $http_x_forwarded_for\n\nK8S Persistent Volume status: $k8s_pv\n';
           }
       }
       ```
@@ -451,7 +449,7 @@
 - [Deployment](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/), в котором будут заданы:
    - Количество реплик.
    - Том для монтирования в под.
-- [Service](https://kubernetes.io/docs/concepts/services-networking/service/) для обеспечения доступа к приложению. В дальнейшем Ingress-контроллер будет пересылать входящие запросы к этому Service.
+- [Service](https://kubernetes.io/docs/concepts/services-networking/service/) для обеспечения доступа к приложению. В дальнейшем Kgateway будет пересылать входящие запросы к этому Service.
 
 Чтобы развернуть приложения:
 
@@ -701,65 +699,105 @@
    </tabpanel>
    </tabs>
 
-## 6. Настройте Ingress для демоприложений
+## 6. Настройте маршрутизацию для демоприложений
 
-В кластере был установлен аддон [Ingress-контроллера](https://kubernetes.io/docs/concepts/services-networking/ingress-controllers/) NGINX, позволяющий маршрутизировать входящие запросы пользователей к развернутым в кластере приложениям.
+В кластере был установлен аддон [Kgateway](/ru/kubernetes/mk8s/concepts/addons-and-settings/addons#mk8s-addons-kgateway), позволяющий маршрутизировать входящие запросы пользователей к развернутым в кластере приложениям с помощью [Gateway API](https://gateway-api.sigs.k8s.io/).
 
-Чтобы Ingress-контроллер маршрутизировал запросы к соответствующим ресурсам Service, через которые опубликованы демоприложения `tea` и `coffee`:
+<warn>
 
-1. Поместите в директорию `~/k8s-deployments` следующий файл:
+
+Для объекта Gateway будут созданы [стандартный балансировщик нагрузки](/ru/networks/balancing/concepts/about#balancing-load-balancer-types) и [Floating IP-адрес](/ru/networks/vnet/concepts/ips-and-inet#vnet-ips-and-inet-floating-ip).
+
+Их использование [тарифицируется](/ru/networks/vnet/tariffication).
+
+</warn>
+
+Чтобы Kgateway маршрутизировал запросы к соответствующим ресурсам Service, через которые опубликованы демоприложения `tea` и `coffee`:
+
+1. Поместите в директорию `~/k8s-deployments` следующие файлы:
 
    <details>
-   <summary>deploy-ingress.yaml</summary>
+   <summary>deploy-gateway.yaml</summary>
 
 
    ```yaml
-   apiVersion: networking.k8s.io/v1
-   kind: Ingress
+   apiVersion: gateway.networking.k8s.io/v1
+   kind: Gateway
    metadata:
-     name: cafe-ingress
+     name: cafe-gateway
    spec:
-     ingressClassName: nginx
-     rules:
-       - host: cafe.example.com
-         http:
-           paths:
-             - path: /tea
-               pathType: Prefix
-               backend:
-                 service:
-                   name: tea-svc
-                   port:
-                     number: 80
-             - path: /coffee
-               pathType: Prefix
-               backend:
-                 service:
-                   name: coffee-svc
-                   port:
-                     number: 80
+     gatewayClassName: kgateway
+     listeners:
+       - name: http
+         protocol: HTTP
+         port: 80
    ```
 
    
    </details>
 
-1. Разверните ресурс [Ingress](https://kubernetes.io/docs/concepts/services-networking/ingress/):
+   <details>
+   <summary>deploy-httproute.yaml</summary>
 
-   ```console
-   kubectl apply -f deploy-ingress.yaml
+
+   ```yaml
+   apiVersion: gateway.networking.k8s.io/v1
+   kind: HTTPRoute
+   metadata:
+     name: cafe-route
+   spec:
+     parentRefs:
+       - name: cafe-gateway
+     hostnames:
+       - cafe.example.com
+     rules:
+       - matches:
+           - path:
+               type: PathPrefix
+               value: /tea
+         backendRefs:
+           - name: tea-svc
+             port: 80
+       - matches:
+           - path:
+               type: PathPrefix
+               value: /coffee
+         backendRefs:
+           - name: coffee-svc
+             port: 80
    ```
 
-1. Проверьте корректность развертывания с помощью `kubectl`, выполнив команду:
+   
+   </details>
+
+1. Разверните ресурсы [Gateway](https://gateway-api.sigs.k8s.io/reference/api-types/gateway/) и [HTTPRoute](https://gateway-api.sigs.k8s.io/reference/api-types/httproute/):
 
    ```console
-   kubectl get ingress
+   kubectl apply -f deploy-gateway.yaml -f deploy-httproute.yaml
    ```
 
-   Будет видна информация о том, что есть работающий ресурс Ingress.
+   Kgateway создаст сервис типа `LoadBalancer`. VK Cloud автоматически создаст стандартный балансировщик нагрузки и назначит ему публичный Floating IP-адрес для приема трафика.
+
+1. Проверьте корректность развертывания с помощью `kubectl`, выполнив команды:
+
+   ```console
+   kubectl get gateway cafe-gateway
+   kubectl get httproute cafe-route
+   ```
+
+   Будет видна информация о том, что есть работающие ресурсы Gateway и HTTPRoute.
+
+1. Подождите несколько минут, пока балансировщик нагрузки получит внешний IP-адрес, и выполните команду, чтобы его узнать:
+
+   ```console
+   kubectl get svc cafe-gateway
+   ```
+
+   Запишите значение `EXTERNAL-IP` для балансировщика нагрузки.
 
 ## 7. Проверьте работоспособность всех созданных ресурсов в кластере
 
-Чтобы проверить работоспособность примера, выполните с помощью `curl` запросы к IP-адресу `192.0.2.2` балансировщика нагрузки. Связанный с балансировщиком Ingress-контроллер затем доставит эти запросы нужным приложениям.
+Чтобы проверить работоспособность примера, выполните с помощью `curl` запросы к IP-адресу `192.0.2.2` балансировщика нагрузки. Связанный с балансировщиком Kgateway затем доставит эти запросы нужным приложениям.
 
 Запросы:
 
@@ -784,8 +822,8 @@ Server name: tea-8697dc7b86-s5vgn
 Date: 24/Aug/2022:09:27:34 +0000
 URI: /tea
 Request ID: ed83bd555afd25c103bfa05ee12cbfff
-Remote address (NGINX Ingress Controller): <IP-адрес Ingress-контроллера>
-X-Forwarded-For (Request source): <IP-адрес хоста, с которого выполнялся запрос>
+Remote address (Kgateway): <IP_АДРЕС_KGATEWAY>
+X-Forwarded-For (Request source): <IP_АДРЕС_ИСТОЧНИКА_ЗАПРОСА>
 
 K8S Persistent Volume status: present
 ```
@@ -807,8 +845,8 @@ Server name: coffee-5f48899848-4q97z
 Date: 24/Aug/2022:09:35:57 +0000
 URI: /coffee
 Request ID: 35e93a2538be8843c1c1fcd65b5aac4c
-Remote address (NGINX Ingress Controller): <IP-адрес Ingress-контроллера>
-X-Forwarded-For (Request source): <IP-адрес хоста, с которого выполнялся запрос>
+Remote address (Kgateway): <IP_АДРЕС_KGATEWAY>
+X-Forwarded-For (Request source): <IP_АДРЕС_ИСТОЧНИКА_ЗАПРОСА>
 
 K8S Persistent Volume status: present
 ```
@@ -820,7 +858,7 @@ K8S Persistent Volume status: present
 
 1. Можно запускать приложения, использующие Docker-образы из кластерного реестра Docker.
 1. Можно монтировать хранилище VK Cloud к подам с помощью Persistent Volume Claim.
-1. Предоставляемый с кластером Ingress-контроллер настроен корректно, так как показывает реальный IP-адрес источника запроса.
+1. Установленный в кластере Kgateway настроен корректно, так как маршрутизирует запросы к нужным приложениям.
 
 ## Удалите неиспользуемые ресурсы {params[number=1.2;position=prefix;anchor=mk8s-quick-start-delete-resources]}
 
@@ -833,5 +871,6 @@ K8S Persistent Volume status: present
 ## Что дальше? {params[number=1.3;position=prefix;anchor=mk8s-quick-start-what-next]}
 
 - [Познакомьтесь со сценариями использования](../how-to-guides#mk8s-how-to-guides) кластера.
+- [Познакомьтесь с практическим руководством по работе с Kgateway](../how-to-guides/kgateway#mk8s-kgateway).
 - [Познакомьтесь с концепциями](../concepts#mk8s-concepts) сервиса Managed Containers.
 - [Познакомьтесь с подробными инструкциями](../connect#mk8s-connect) по подключению к кластеру.

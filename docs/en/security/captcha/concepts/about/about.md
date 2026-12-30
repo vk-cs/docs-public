@@ -96,7 +96,7 @@ The VK Капча service offers _visible_ and _invisible_ captchas.
 
 _The invisible captcha_ allows verifying the user in the background. If the service considers the user suspicious, the invisible captcha will be automatically replaced with a visible one.
 
-The invisible captcha is available only on iOS and in web applications in the [frontend-initiated captcha](#captcha-about-frontend-first) scenario.
+The invisible captcha is available in mobile apps on iOS and Android. In a web application, it is available in the [frontend-initiated captcha](#captcha-about-frontend-first) scenario.
 
 _The visible captcha_ works both in the [frontend-initiated captcha](#captcha-about-frontend-first) scenario and in the [backend-initiated captcha](#captcha-about-backend-first) scenario. Three types of visible captcha are available:
 

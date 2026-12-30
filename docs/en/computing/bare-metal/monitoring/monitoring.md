@@ -20,7 +20,7 @@ The monitoring agent is available only when installing an OS from VK Cloud image
 
 The agent collects Bare Metal server metrics and sends them to the [Cloud Monitoring](../../../monitoring-services/monitoring#monitoring) service. This allows you to track CPU load, memory and disk space usage, network load, and other indicators.
 
-You can [view](../instructions/manage-server#bare-metal-server-get-info) a minimal set of server metrics in the server card in the VK Cloud management console or [create](../../../monitoring-services/monitoring/instructions/manage-dashboards#monitoring-create-custom-chart) your own dashboard with charts.
+You can [view](../instructions/manage-server#bare-metal-server-get-info) a minimal set of server metrics in the server card in the VK Cloud management console or [create](../../../monitoring-services/monitoring/instructions/manage-dashboards/manage-charts#monitoring-create-custom-chart) your own dashboard with charts.
 
 ## Bare Metal server metrics {params[number=1.1;position=prefix;anchor=bare-metal-monitoring-metrics]}
 
