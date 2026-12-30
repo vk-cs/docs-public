@@ -19,6 +19,8 @@ In the GFS strategy, backup includes three hierarchy levels:
 
 The retention period for backups is set separately for each level. Typically, the periods are chosen to comply with legal requirements or corporate policies.
 
+You don't have to enable all levels. For example, you can use only the weekly level, or the weekly and monthly levels without the yearly one.
+
 The following settings are most commonly used:
 
 - Retain weekly backups: 4 weeks.
@@ -45,6 +47,9 @@ If you change the GFS settings, the changes will be applied at the next successf
 As a result of the creation and deletion processes, the following hierarchical set of stored backups is formed:
 
 - Weekly backups — full and incremental backups for the number of weeks specified in the settings.
+
+  The retention period applies to full backups. Incremental backups are stored and deleted with the full backup they are based on. For example, if the retention period for weekly backups is 4 weeks, the service stores 4 chains, each made of a full backup and its incremental backups.
+
 - Monthly backups — full backups taken at the beginning of the month, for the number of calendar months specified in the settings. Incremental backups are deleted.
 - Yearly backups — full backups taken at the beginning of the year, for the number of years specified in the settings (including the current calendar year). Incremental backups are deleted.
 
@@ -54,3 +59,5 @@ As a result of the creation and deletion processes, the following hierarchical s
 The same backup cannot be both monthly and weekly (or yearly and monthly) at the same time. Each backup is tagged with one of the following tags: "weekly", "monthly", or "yearly".
 
 </info>
+
+To compare GFS with the [limitation on the number of backups](../forward-incremental#backup-forward-incremental) strategy, refer to [Service architecture](../architecture#backup-architecture-strategies-comparison). To learn how it affects costs, refer to [Tariffication](/en/storage/backups/tariffication#backup-tariffication).

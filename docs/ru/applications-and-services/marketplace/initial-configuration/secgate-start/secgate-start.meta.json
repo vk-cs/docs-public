@@ -4,5 +4,5 @@
     "metaDescription": "Практическое руководство по первичной настройке VK Security Gate после развертывания: загрузка и настройка CodeQL, подключение LLM для AI-триажа находок и интеграция с Jira",
     "sectionTitle": "Развертывание VK Security Gate",
     "icon": "",
-    "weight": 21
+    "weight": 22
 }

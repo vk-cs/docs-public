@@ -151,9 +151,11 @@ By configuring backups according to these rules, you will get reliable data prot
 - Keep track of the relevance of [manual](../../instructions/create-backup-copy#backup-copy-create) backups and delete unnecessary ones.
 - When [configuring](../../instructions/create-backup-plan#backup-plan-create) a backup plan, reduce the number of days on which it runs.
 - Use incremental copies for [non-critical](#backup-noncritical-data) data.
-- Choose a more optimal backup retention strategy:
+- Choose the right retention strategy:
 
-  - Deleting copies after a certain period using the [GFS strategy](../gfs-backup#backup-gfs).
-  - A fixed [limit](../forward-incremental#backup-forward-incremental) on the number of backups, upon exceeding which old copies will be deleted automatically.
+  - Use a [limitation on the number of backups](../forward-incremental#backup-forward-incremental) if you only need the latest backups.
+  - Use [GFS](../gfs-backup#backup-gfs) if you need backups from the beginning of a month or year. Enable only the levels you need and set the shortest retention periods that work for you.
+
+  For a comparison of retention strategies, refer to [Service architecture](../architecture#backup-architecture-strategies-comparison).
 
 - Use [deletion protection](/en/storage/backups/concepts/blocked-backup#backup-blocked) only when necessary. The longer deletion protection is active, the longer the copy retention period and the larger the data volume, which increases storage costs.

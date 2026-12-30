@@ -13,6 +13,17 @@ The maximum number of stored automatic backups is 200. When the storage limit is
 </details>
 
 <details>
+<summary>How much does a manually created disk backup cost?</summary>
+
+
+The cost of a manual backup is the fee for the temporary disk snapshot created for copying plus the fee for storing the backup in object storage. The price of storing 1 GB doesn't depend on the disk type or the backup settings. The backup is stored and billed until you delete it.
+
+Manual backups are always full: they contain all disk data. The backup size is shown in the **Volume** column on the backup page. It can be smaller than the disk size due to compression.
+
+Current prices are available in the [price list](https://cloud.vk.com/pricelist). For details on what is charged, refer to [Tariffication](../tariffication#backup-tariffication).
+</details>
+
+<details>
 <summary>Can the backups be lost?</summary>
 
 

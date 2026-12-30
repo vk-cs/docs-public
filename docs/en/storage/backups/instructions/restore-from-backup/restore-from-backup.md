@@ -1,5 +1,23 @@
 # Restoring from backups {params[number=1;position=prefix;anchor=backup-restore]}
 
+You can restore a virtual machine, a database instance, an analytical database instance, or a separate VM disk from a backup.
+
+You can restore a VM in one of two ways:
+
+- To the original instance. This rolls the VM back to its state at the time of the backup. No new VM is created.
+- To a new instance. This clones the VM or restores a deleted one. The service creates a new VM from the backup, and the original VM stays unchanged.
+
+To restore the data of a separate VM disk, [create a new disk from the backup](#backup-restore-volume). You can [attach](../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk) the restored disk to a VM.
+
+You can restore from one backup as many times as you need.
+
+<warn>
+
+
+The restore operation isn't billed. Restored resources are billed at the rates of the corresponding services. For details, refer to [Tariffication](/en/storage/backups/tariffication#backup-tariffication).
+
+</warn>
+
 ## Restoring instance from backup {params[number=1.1;position=prefix;anchor=backup-restore-instance]}
 
 <tabs>
@@ -175,6 +193,8 @@
 </tabs>
 
 ## Restoring VM disk from backup {params[number=1.2;position=prefix;anchor=backup-restore-volume]}
+
+Restoring a disk creates a new disk from the backup. You can attach the disk to a VM during the restore by enabling the **Attach a volume to VM** option, or [manually](../../../../computing/iaas/instructions/volumes/volumes-connect#iaas-volumes-connect-mount-disk) later. The VM and its other disks stay unchanged. The new disk is billed at the LINK_NOT_DEFINED(/en/computing/iaas/tariffication).
 
 <tabs>
 <tablist>

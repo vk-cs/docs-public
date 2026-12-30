@@ -15,41 +15,119 @@ Cloud Backup состоит из двух частей: *оркестратор�
 
 ## Хранилище резервных копий {params[number=1.2;position=prefix;anchor=backup-architecture-storage]}
 
-Все резервные копии помещаются в объектное хранилище VK Object Storage в автоматически создаваемые бакеты с [классом хранения](../../../s3/concepts/about#s3-concepts-about) `BackupBucket`. Этот класс предназначен для хранения резервных копий. Копии хранятся отдельно от исходных дисков и ресурсов.
+Все резервные копии помещаются в объектное хранилище VK Object Storage в автоматически создаваемые бакеты с [классом хранения](../../../s3/concepts/about#s3-concepts-about) `BackupBucket`. Этот класс предназначен для хранения резервных копий.
 
 План резервного копирования задает расписание и правила хранения автоматических копий. Ручные копии хранятся до удаления пользователем. Перед выгрузкой в хранилище данные сжимаются, что уменьшает объем хранения.
 
-Для резервных копий ВМ доступна [блокировка от удаления](../blocked-backup#backup-blocked), которая запрещает удалять и перезаписывать копии. Срок защиты и возможность ее снятия зависят от выбранного типа и режима.
-
 Стоимость хранения зависит от объема копий, на который влияют тип копий и правила хранения. Подробнее в разделе [Тарификация](../../tariffication#backup-backup-cost).
 
-## Типы резервных копий {params[number=1.3;position=prefix;anchor=backup-architecture-types]}
+## Ручные и автоматические копии {params[number=1.3;position=prefix;anchor=backup-architecture-manual-auto]}
+
+Резервные копии создаются вручную или автоматически в рамках плана резервного копирования. План задает расписание и правила хранения автоматических копий.
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Характеристика</th>
+<th class="tableblock halign-left valign-top">Ручные копии</th>
+<th class="tableblock halign-left valign-top">Автоматические копии</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Как создаются</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">По запросу на странице сервиса или инстанса</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">По расписанию плана резервного копирования</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Тип копий</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Всегда полные</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Полные и инкрементальные, в зависимости от настроек плана</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Блокировка копий ВМ от удаления</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Устанавливается при создании копии</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Наследуется от плана</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Срок хранения</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">До удаления пользователем</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Определяется стратегией хранения плана</p></td>
+</tr>
+</tbody>
+</table>
+
+## Типы резервных копий {params[number=1.4;position=prefix;anchor=backup-architecture-types]}
 
 Резервные копии бывают полными и инкрементальными. Полная копия содержит все данные, инкрементальная — только изменения, внесенные после предыдущей копии, и такая копия занимает меньше места. Срок хранения копий определяет стратегия хранения:
 
 - [Ограничение числа копий](../forward-incremental#backup-forward-incremental). Если число полных копий превышает лимит, сервис удаляет самые старые с учетом правил хранения и защиты от удаления.
 - [GFS](../gfs-backup#backup-gfs) (Grandfather-Father-Son, «дед-отец-сын»). Определяет разные сроки хранения для недельных, месячных и годовых копий.
 
-## Создание резервной копии {params[number=1.4;position=prefix;anchor=backup-architecture-creation]}
+### Сравнение стратегий хранения {params[number=1.4.1;position=prefix;anchor=backup-architecture-strategies-comparison]}
+
+<table class="tableblock frame-all grid-all stretch">
+<colgroup>
+<col style="width: 20%;">
+<col style="width: 40%;">
+<col style="width: 40%;">
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Характеристика</th>
+<th class="tableblock halign-left valign-top">Ограничение числа копий</th>
+<th class="tableblock halign-left valign-top">GFS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Что удаляется</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Самые старые полные копии и их инкрементальные копии, когда полных копий становится больше лимита</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Копии, у которых истек срок хранения своего уровня</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Инкрементальные копии</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Хранятся вместе со своей полной копией и удаляются вместе с ней</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Есть только среди недельных копий и хранятся вместе со своей полной копией. Месячные и годовые копии всегда полные</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Долгосрочное хранение</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нет</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Да. Месячные и годовые полные копии</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Блокировка от удаления</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Можно включить</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">Нельзя включить вместе с GFS</p></td>
+</tr>
+</tbody>
+</table>
+
+## Создание резервной копии {params[number=1.5;position=prefix;anchor=backup-architecture-creation]}
 
 Порядок создания копии зависит от типа ресурса:
 
 - [Виртуальная машина (ВМ)](#backup-architecture-creation-vm) — копия создается из снимка дисков с участием гостевого агента QEMU.
 - [Инстанс базы данных](#backup-architecture-creation-db) или аналитической базы данных — копия создается штатными средствами СУБД, без снимка диска.
 
-### Виртуальная машина {params[number=1.4.1;position=prefix;anchor=backup-architecture-creation-vm]}
+### Виртуальная машина {params[number=1.5.1;position=prefix;anchor=backup-architecture-creation-vm]}
 
 Сервис создает снимки выбранных дисков ВМ и затем на их основе формирует резервную копию. Обработка и загрузка данных в хранилище выполняются в фоновом режиме.
 
-В зависимости от настроек плана создается полная или инкрементальная резервная копия. Ручная копия всегда полная. Из снимка считываются данные дисков и метаданные ВМ, данные сжимаются и загружаются в хранилище. После этого применяются настроенные для копии правила хранения.
+В зависимости от настроек плана создается полная или инкрементальная резервная копия. Из снимка считываются данные дисков и метаданные ВМ, данные сжимаются и загружаются в хранилище. После этого применяются настроенные для копии правила хранения.
 
 Набор подключенных дисков, которые сохраняются в резервной копии, определяется при настройке резервного копирования. Если исключить часть дисков, например большие data-диски, сократятся время резервного копирования и размер копии. Выбор дисков доступен и в ручном, и в автоматическом режиме.
 
-### Инстанс базы данных {params[number=1.4.2;position=prefix;anchor=backup-architecture-creation-db]}
+### Инстанс базы данных {params[number=1.5.2;position=prefix;anchor=backup-architecture-creation-db]}
 
 Для инстансов БД и аналитических БД резервное копирование также запускает оркестратор, но копия создается штатными средствами СУБД через сервис управляемых баз данных — без снимка диска и без участия гостевого агента QEMU. Согласованность данных обеспечивается на уровне СУБД. Готовая копия загружается в хранилище так же, как и копия ВМ.
 
-## Метрики RPO и RTO {params[number=1.5;position=prefix;anchor=backup-architecture-rpo-rto]}
+## Метрики RPO и RTO {params[number=1.6;position=prefix;anchor=backup-architecture-rpo-rto]}
 
 При планировании резервного копирования используются две метрики:
 
@@ -58,7 +136,7 @@ Cloud Backup состоит из двух частей: *оркестратор�
 
 Выбор значений RPO и RTO для разных категорий данных приведен в разделе [Лучшие практики по настройке резервного копирования](../best-practices#backup-categorization).
 
-### Факторы, влияющие на RPO {params[number=1.5.1;position=prefix;anchor=backup-architecture-rpo]}
+### Факторы, влияющие на RPO {params[number=1.6.1;position=prefix;anchor=backup-architecture-rpo]}
 
 На глубину возможной потери данных влияют частота резервного копирования, время создания копий и неуспешные запуски.
 
@@ -72,7 +150,7 @@ Cloud Backup состоит из двух частей: *оркестратор�
 
 При одинаковой частоте создания доступных точек восстановления тип копии сам по себе не меняет глубину возможной потери данных.
 
-### Факторы, влияющие на RTO {params[number=1.5.2;position=prefix;anchor=backup-architecture-rto]}
+### Факторы, влияющие на RTO {params[number=1.6.2;position=prefix;anchor=backup-architecture-rto]}
 
 Время восстановления зависит от следующих факторов:
 
@@ -83,15 +161,15 @@ Cloud Backup состоит из двух частей: *оркестратор�
 
 Точное время восстановления заранее не фиксировано: оно зависит от сочетания этих факторов. Оценить длительность поможет статистика предыдущих восстановлений в проекте. Подробнее в разделе [Восстановление из резервной копии](../../instructions/restore-from-backup#backup-restore).
 
-## Безопасность {params[number=1.6;position=prefix;anchor=backup-architecture-security]}
+## Безопасность {params[number=1.7;position=prefix;anchor=backup-architecture-security]}
 
 Целостность и безопасность резервных копий обеспечивают следующие механизмы:
 
-- Защита от удаления — настраиваемая [блокировка](../blocked-backup#backup-blocked) резервных копий ВМ.
+- Защита от удаления — настраиваемая [блокировка](../blocked-backup#backup-blocked) резервных копий ВМ, которая запрещает удалять и перезаписывать копии. Срок защиты и возможность ее снятия зависят от выбранного типа и режима.
 - Изоляция данных — резервные копии каждого проекта хранятся в отдельных бакетах и недоступны из других проектов.
 - Управление доступом — операции резервного копирования доступны владельцу и суперадминистратору проекта.
 
-## Доступность и надежность {params[number=1.7;position=prefix;anchor=backup-architecture-availability]}
+## Доступность и надежность {params[number=1.8;position=prefix;anchor=backup-architecture-availability]}
 
 Оркестратор Cloud Backup работает в составе VK Cloud и не требует от вас дополнительных действий для обеспечения доступности.
 

@@ -60,3 +60,5 @@
 При удалении полной резервной копии также будут удалены все созданные на ее основе инкрементальные резервные копии. 
 
 </err>
+
+Сравнение этой стратегии со стратегией [GFS](../gfs-backup#backup-gfs) приведено в разделе [Сравнение стратегий хранения](../architecture#backup-architecture-strategies-comparison). О влиянии стратегии на стоимость — в разделе [Тарификация](/ru/storage/backups/tariffication#backup-tariffication).

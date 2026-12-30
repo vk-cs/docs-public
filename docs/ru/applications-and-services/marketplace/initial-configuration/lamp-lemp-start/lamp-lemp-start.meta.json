@@ -1,0 +1,8 @@
+{
+    "title": "Развертывание LAMP/LEMP",
+    "shortDescription": "Развертывание LAMP/LEMP для размещения PHP-приложений на одной виртуальной машине",
+    "metaDescription": "Развертывание и первоначальная настройка стека LAMP/LEMP в VK Cloud: веб-сервер Apache или Nginx, PHP-FPM и MariaDB, подключение собственного домена",
+    "sectionTitle": "Развертывание LAMP/LEMP",
+    "icon": "",
+    "weight": 10
+}

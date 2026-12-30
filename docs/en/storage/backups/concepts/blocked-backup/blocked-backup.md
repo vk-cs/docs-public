@@ -11,6 +11,13 @@ This article was translated with the help of artificial intelligence.
 
 The Cloud Backup service allows you to create backups with deletion protection (locking). This can be done both [within a backup plan](../../instructions/create-backup-plan#backup-plan-create) and [when manually creating a backup](../../instructions/create-backup-copy#backup-copy-create).
 
+<warn>
+
+
+You can lock only VM backups. Database backups can't be locked, including in the `Compliance` mode.
+
+</warn>
+
 Locking parameters for a backup plan are set when creating or modifying the plan. All backups created within the plan inherit the current locking parameters of the plan.
 
 You can enable or disable locking in a backup plan at any time, as well as change the plan's locking parameters: type, mode, or protection period. These changes affect only new backups; the locking parameters of previously created backups remain unchanged.

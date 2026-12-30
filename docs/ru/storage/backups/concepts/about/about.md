@@ -16,6 +16,8 @@ Cloud Backup позволяет создавать резервные копии
 
    Для копирования по расписанию доступны стратегии хранения: [ограничение числа полных копий](../forward-incremental#backup-forward-incremental) или [GFS](../gfs-backup#backup-gfs) (Grandfather-Father-Son, «дед-отец-сын»).
 
+Подробнее об отличиях ручных и автоматических копий и о сравнении стратегий хранения в разделе [Архитектура сервиса](../architecture#backup-architecture-manual-auto).
+
 Чтобы защитить резервные копии ВМ от удаления, настройте [блокировку](../blocked-backup#backup-blocked). Блокировка от удаления несовместима со стратегией хранения GFS.
 
 Для СУБД PostgreSQL также поддерживается механизм непрерывного архивирования и восстановления на момент времени ([Point-in-Time Recovery, PITR](../../instructions/point-in-time-recovery-pitr#backup-pitr)).

@@ -79,11 +79,11 @@ When restoring a virtual machine from a backup, a new virtual machine with a new
    
    
 
-   No parameters need to be specified to restore to the original VM.
+   No parameters need to be specified to restore to the original VM. The cost shown on the page is the cost of the original VM.
 
    Features of restoring the VM and its attached disks to the original instance:
    
-   - New disks will be created from the disk copies saved in the VM backup. They will be attached to the original VM. The old disks will be detached from the VM and remain in the project. [Delete](../../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-delete) them if they are no longer needed.
+   - New disks will be created from the disk copies saved in the VM backup. They will be attached to the original VM. The old disks will be detached from the VM and remain in the project. They are still billed, like the new disks. [Delete](../../../../../computing/iaas/instructions/volumes/volumes-manage#iaas-volumes-manage-delete) them if they are no longer needed.
    - Disks attached to the VM that were not saved in its backup will not change their state.
    - After restoring the VM from a backup created as part of a backup plan, the plan will automatically update and the disk selection for the VM will change to `All disks`. If necessary, [adjust](../../../../../storage/backups/instructions/manage-backup-plan#backup-plan-edit) the plan settings after restoring the VM.
    

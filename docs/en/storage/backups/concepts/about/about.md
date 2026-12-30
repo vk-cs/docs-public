@@ -13,6 +13,8 @@ You can create backups:
 
   For scheduled backups, you can choose one of the storage strategies: a [limit on the number of full copies](../forward-incremental#backup-forward-incremental) or [GFS](../gfs-backup#backup-gfs) (Grandfather-Father-Son).
 
+For details on how manual and automatic backups differ and how retention strategies compare, refer to [Service architecture](../architecture#backup-architecture-manual-auto).
+
 To protect VM backups from deletion, set up a [lock](../blocked-backup#backup-blocked). You can't use a deletion lock with the GFS strategy.
 
 For PostgreSQL, Cloud Backup also supports continuous archiving and point-in-time recovery ([Point-in-Time Recovery, PITR](../../instructions/point-in-time-recovery-pitr#backup-pitr)).

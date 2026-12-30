@@ -67,3 +67,5 @@ The following backups will remain:
 When a full backup is deleted, all incremental backups created based on it will also be deleted.
 
 </err>
+
+To compare this strategy with [GFS](../gfs-backup#backup-gfs), refer to [Service architecture](../architecture#backup-architecture-strategies-comparison). To learn how it affects costs, refer to [Tariffication](/en/storage/backups/tariffication#backup-tariffication).

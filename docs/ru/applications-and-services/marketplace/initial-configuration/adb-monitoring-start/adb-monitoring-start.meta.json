@@ -4,5 +4,5 @@
     "metaDescription": "Готовый мониторинг Arenadata DB на базе Prometheus и Grafana: сбор метрик, дашборды и алерты в Telegram и MAX.",
     "sectionTitle": "Развертывание сервиса Мониторинг для Arenadata DB",
     "icon": "",
-    "weight": 25
+    "weight": 26
 }

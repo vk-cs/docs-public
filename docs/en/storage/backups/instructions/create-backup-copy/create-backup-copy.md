@@ -15,6 +15,10 @@ Backups are stored in the VK Object Storage with the Backup storage class.
 
 </info>
 
+A manual backup is always full. It contains all data from the selected VM disks or database instance. It's stored until you delete it.
+
+When you back up a VM manually, you pay for temporary disk snapshots and for backup storage. When you back up a database instance manually, you pay for backup storage. For details, refer to [Tariffication](../../tariffication#backup-tariffication).
+
 ## Creating backup copy via Cloud Backup service {params[number=1.1;position=prefix;anchor=backup-copy-create-via-service]}
 
 <tabs>

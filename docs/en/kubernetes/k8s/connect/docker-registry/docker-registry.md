@@ -86,7 +86,7 @@ On the host from which you plan to connect to the registry:
 1. Sign in into the registry:
 
    ```console
-   docker login <DOCKER_REGISTRY_IP_ADDRESS> --username <DOCKER_REGISTRY_USERNAME>
+   docker login <DOCKER_REGISTRY_IP_ADDRESS>:<DOCKER_REGISTRY_PORT> --username <DOCKER_REGISTRY_USERNAME>
    ```
 
    Enter the password for the Docker registry.
@@ -152,7 +152,7 @@ In order to deploy workloads in a cluster using images from the Docker registry:
 
 1. Specify in the workload manifest:
 
-   - Name of the created secret in the `ìmagePullSecrets` parameter.
+   - Name of the created secret in the `imagePullSecrets` parameter.
 
    - Path to the image from the registry in the `containers.image` parameter.
 
